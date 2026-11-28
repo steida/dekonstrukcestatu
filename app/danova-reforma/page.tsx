@@ -38,7 +38,7 @@ export default async function DanovaReformaPage() {
     splitIndex > 0 ? html.slice(splitIndex + (splitMatch?.[0].length ?? 0)) : "";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
@@ -69,9 +69,9 @@ export default async function DanovaReformaPage() {
         />
       </div>
 
-      <article className="mx-auto max-w-3xl">
+      <article className="mx-auto max-w-[54rem]">
         <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
-          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-wider text-[var(--ink-muted)] uppercase tabular-nums">
+          <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[0.8125rem] leading-5 tracking-wider text-[var(--ink-muted)] uppercase tabular-nums">
             <span className="font-semibold text-[var(--accent)]">
               Daňová reforma
             </span>
@@ -84,7 +84,7 @@ export default async function DanovaReformaPage() {
             <span aria-hidden="true">/</span>
             <span>cca {readingMinutes} min čtení</span>
           </div>
-          <h1 className="text-3xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+          <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
             {DANOVA_REFORMA_DOC.title}
           </h1>
         </header>
@@ -107,7 +107,7 @@ export default async function DanovaReformaPage() {
 
         <aside
           aria-label="Implementace v rámci EU"
-          className="no-print mt-10 rounded-[var(--radius)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--surface)]/70 px-4 py-3.5 text-sm leading-relaxed text-[var(--ink-muted)]"
+          className="no-print mt-10 rounded-[var(--radius)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--surface)]/70 px-4 py-3.5 text-base leading-6 text-[var(--ink-muted)]"
         >
           <strong className="font-semibold text-[var(--ink)]">
             A jak tohle provést v praxi uvnitř EU?
@@ -130,7 +130,7 @@ export default async function DanovaReformaPage() {
           aria-label="Pokračujte hlouběji"
           className="no-print mt-12 border-t border-[var(--border-strong)] pt-8"
         >
-          <p className="mb-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
+          <p className="mb-4 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
             Pokračujte hlouběji
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -138,10 +138,10 @@ export default async function DanovaReformaPage() {
               href="/danova-reforma/doplneni"
               className="group rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
             >
-              <div className="font-mono text-xs text-[var(--accent)] uppercase">
+              <div className="font-mono text-[0.8125rem] leading-5 text-[var(--accent)] uppercase">
                 Doplnění #1–#9
               </div>
-              <div className="mt-1 text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+              <div className="mt-1 text-base leading-6 font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                 Odpovědi na námitky z diskuse{" "}
                 <span aria-hidden="true">→</span>
               </div>
@@ -151,10 +151,10 @@ export default async function DanovaReformaPage() {
               href="/danova-reforma/vyzkum"
               className="group rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
             >
-              <div className="font-mono text-xs text-[var(--accent)] uppercase">
+              <div className="font-mono text-[0.8125rem] leading-5 text-[var(--accent)] uppercase">
                 5 podkladových studií
               </div>
-              <div className="mt-1 text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+              <div className="mt-1 text-base leading-6 font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                 Výzkum Hall–Rabushka (01–05) <span aria-hidden="true">→</span>
               </div>
             </Link>

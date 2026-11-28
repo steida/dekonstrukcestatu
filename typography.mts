@@ -24,43 +24,48 @@ const typographyStyles: Config = {
 
           maxWidth: "none",
           color: "var(--ink)",
-          fontSize: "1.0625rem",
-          lineHeight: "1.72",
+          fontSize: "1.125rem",
+          lineHeight: "2rem",
 
           p: {
-            marginTop: "1.15em",
-            marginBottom: "1.15em",
+            marginTop: "1.5rem",
+            marginBottom: "1.5rem",
           },
 
           h2: {
             color: "var(--ink)",
             fontWeight: "700",
-            fontSize: "1.45rem",
-            lineHeight: "1.28",
+            fontSize: "1.625rem",
+            lineHeight: "2.25rem",
             letterSpacing: "-0.02em",
-            marginTop: "2.6em",
-            marginBottom: "0.75em",
-            paddingBottom: "0.4em",
-            borderBottom: "1px solid var(--border)",
+            marginTop: "3rem",
+            marginBottom: "1rem",
+            paddingTop: "calc(1.5rem - 1px)",
+            borderTop: "1px solid var(--border)",
+          },
+
+          "> h2:first-child": {
+            borderTop: "none",
+            paddingTop: "0",
           },
 
           h3: {
             color: "var(--ink)",
             fontWeight: "650",
-            fontSize: "1.1875rem",
-            lineHeight: "1.35",
+            fontSize: "1.25rem",
+            lineHeight: "1.75rem",
             letterSpacing: "-0.015em",
-            marginTop: "2em",
-            marginBottom: "0.55em",
+            marginTop: "2rem",
+            marginBottom: "0.75rem",
           },
 
           h4: {
             color: "var(--ink)",
-            fontWeight: "650",
-            fontSize: "1.05rem",
-            lineHeight: "1.4",
-            marginTop: "1.5em",
-            marginBottom: "0.4em",
+            fontWeight: "600",
+            fontSize: "1.125rem",
+            lineHeight: "1.5rem",
+            marginTop: "1.5rem",
+            marginBottom: "0.5rem",
           },
 
           a: {
@@ -101,11 +106,11 @@ const typographyStyles: Config = {
             borderLeftColor: "var(--accent)",
             borderRadius: "0 var(--radius) var(--radius) 0",
             backgroundColor: "var(--surface)",
-            marginTop: "1.5em",
-            marginBottom: "1.5em",
-            padding: "0.95rem 1.2rem",
-            fontSize: "0.975rem",
-            lineHeight: "1.65",
+            marginTop: "1.5rem",
+            marginBottom: "1.5rem",
+            padding: "1rem 1.25rem",
+            fontSize: "1.0625rem",
+            lineHeight: "1.75rem",
           },
 
           "blockquote p:first-of-type": {
@@ -122,18 +127,18 @@ const typographyStyles: Config = {
           },
 
           ul: {
-            marginTop: "1em",
-            marginBottom: "1em",
-            paddingLeft: "1.45rem",
+            marginTop: "1rem",
+            marginBottom: "1rem",
+            paddingLeft: "1.5rem",
             listStyleType: "square",
           },
           "ul > li::marker": {
             color: "var(--accent)",
           },
           ol: {
-            marginTop: "1em",
-            marginBottom: "1em",
-            paddingLeft: "1.45rem",
+            marginTop: "1rem",
+            marginBottom: "1rem",
+            paddingLeft: "1.5rem",
             listStyleType: "decimal",
           },
           "ol > li::marker": {
@@ -141,19 +146,22 @@ const typographyStyles: Config = {
             fontVariantNumeric: "tabular-nums",
           },
           li: {
-            marginTop: "0.4em",
-            marginBottom: "0.4em",
+            marginTop: "0.5rem",
+            marginBottom: "0.5rem",
           },
           "li > p": {
-            marginTop: "0.45em",
-            marginBottom: "0.45em",
+            marginTop: "0.5rem",
+            marginBottom: "0.5rem",
           },
 
           hr: {
             borderColor: "var(--border-strong)",
             borderTopWidth: "1px",
-            marginTop: "2.4em",
-            marginBottom: "2.4em",
+            marginTop: "2rem",
+            marginBottom: "calc(2rem - 1px)",
+          },
+          "hr:has(+ h2)": {
+            display: "none",
           },
 
           code: {
@@ -163,7 +171,7 @@ const typographyStyles: Config = {
             borderRadius: "var(--radius-sm)",
             padding: "0.1em 0.35em",
             fontSize: "0.86em",
-            fontWeight: "450",
+            fontWeight: "500",
             fontVariantNumeric: "tabular-nums",
           },
           "code::before": {
@@ -172,15 +180,18 @@ const typographyStyles: Config = {
           "code::after": {
             content: "none",
           },
+          "blockquote code": {
+            backgroundColor: "var(--surface-elevated)",
+          },
 
           pre: {
             backgroundColor: "var(--surface)",
             color: "var(--ink)",
             border: "1px solid var(--border)",
             borderRadius: "var(--radius)",
-            padding: "1rem 1.15rem",
-            fontSize: "0.875rem",
-            lineHeight: "1.6",
+            padding: "1rem 1.25rem",
+            fontSize: "0.9375rem",
+            lineHeight: "1.5rem",
             overflowX: "auto",
           },
           "pre code": {
@@ -196,12 +207,12 @@ const typographyStyles: Config = {
             marginTop: "0",
             marginBottom: "0",
             borderCollapse: "collapse",
-            fontSize: "0.888rem",
-            lineHeight: "1.52",
+            fontSize: "0.9375rem",
+            lineHeight: "1.5rem",
             fontVariantNumeric: "tabular-nums",
           },
           thead: {
-            backgroundColor: "var(--surface)",
+            backgroundColor: "color-mix(in srgb, var(--surface) 88%, transparent)",
             borderBottomWidth: "1px",
             borderBottomColor: "var(--border-strong)",
           },
@@ -210,7 +221,7 @@ const typographyStyles: Config = {
             fontWeight: "650",
             textAlign: "left",
             verticalAlign: "bottom",
-            padding: "0.65rem 0.85rem",
+            padding: "0.75rem 0.875rem calc(0.75rem - 1px)",
             whiteSpace: "nowrap",
           },
           "tbody tr": {
@@ -222,7 +233,7 @@ const typographyStyles: Config = {
           },
           "tbody td": {
             verticalAlign: "top",
-            padding: "0.65rem 0.85rem",
+            padding: "0.75rem 0.875rem calc(0.75rem - 1px)",
             color: "var(--ink)",
           },
 

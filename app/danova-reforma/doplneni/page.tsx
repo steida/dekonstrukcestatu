@@ -33,7 +33,7 @@ export default async function DoplneniPage() {
   const supplements = toc.filter((item) => item.level === 2);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
@@ -53,9 +53,9 @@ export default async function DoplneniPage() {
 
       <TaxSubNav active="doplneni" />
 
-      <article className="mx-auto max-w-3xl">
+      <article className="mx-auto max-w-[54rem]">
         <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
-          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-wider text-[var(--ink-muted)] uppercase tabular-nums">
+          <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[0.8125rem] leading-5 tracking-wider text-[var(--ink-muted)] uppercase tabular-nums">
             <span className="font-semibold text-[var(--accent)]">
               Doplnění #1–#9
             </span>
@@ -71,7 +71,7 @@ export default async function DoplneniPage() {
             <span aria-hidden="true">/</span>
             <span>cca {readingMinutes} min čtení</span>
           </div>
-          <h1 className="text-2xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+          <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
             {DOPLNENI_DOC.title}
           </h1>
         </header>
@@ -80,19 +80,19 @@ export default async function DoplneniPage() {
         {supplements.length > 0 && (
           <nav
             aria-label="Rychlý přehled doplnění"
-            className="no-print mb-9 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]/70 p-5"
+            className="no-print mb-8 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]/70 p-5"
           >
-            <p className="mb-3 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
+            <p className="mb-3 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
               Rychlý obsah (#1 až #{supplements.length})
             </p>
-            <ol className="space-y-1 text-sm leading-snug">
+            <ol className="space-y-1 text-base leading-6">
               {supplements.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="group flex min-h-7 items-baseline gap-2.5 py-1 text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+                    className="group flex min-h-8 items-baseline gap-2.5 py-1 text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
                   >
-                    <span className="shrink-0 font-mono text-xs font-semibold text-[var(--accent)] tabular-nums group-hover:underline">
+                    <span className="shrink-0 font-mono text-[0.8125rem] leading-5 font-semibold text-[var(--accent)] tabular-nums group-hover:underline">
                       #{item.id}
                     </span>
                     <span>
@@ -112,7 +112,7 @@ export default async function DoplneniPage() {
 
         <nav
           aria-label="Navigace mezi sekcemi"
-          className="no-print mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-strong)] pt-6 text-sm"
+          className="no-print mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-strong)] pt-6 text-base leading-6"
         >
           <Link
             href="/danova-reforma"

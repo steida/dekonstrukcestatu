@@ -60,7 +60,7 @@ const AUTHOR_TRIPTYCH = [
 
 export default function OAutoroviPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -98,13 +98,13 @@ export default function OAutoroviPage() {
 
       <header className="mb-10 border-b-2 border-[var(--ink)] pb-8">
         <div>
-          <p className="mb-2.5 font-mono text-xs font-semibold tracking-widest text-[var(--accent)] uppercase">
+          <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
             O autorovi · Press &amp; Speaker Kit
           </p>
-          <h1 className="max-w-3xl text-3xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+          <h1 className="max-w-[54rem] text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
             Daniel Steigerwald
           </h1>
-          <p className="mt-3 text-lg leading-relaxed font-medium text-[var(--ink-muted)]">
+          <p className="mt-3 text-lg leading-7 font-medium text-[var(--ink-muted)] sm:text-xl sm:leading-8">
             Zakladatel a autor nezávislého think&#8209;tanku Dekonstrukce státu.
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function OAutoroviPage() {
           {AUTHOR_TRIPTYCH.map((panel) => (
             <div
               key={panel.src}
-              className="overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--ink)]"
+              className="overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[#141312]"
             >
               <Image
                 src={panel.src}
@@ -130,7 +130,7 @@ export default function OAutoroviPage() {
       </header>
 
       {/* Main narrative (1st person singular, strictly focused on Dekonstrukce státu) */}
-      <section className="max-w-3xl space-y-4 text-[1.0625rem] leading-[1.72] text-[var(--ink)]">
+      <section className="max-w-[54rem] space-y-5 text-base leading-7 text-[var(--ink)] sm:space-y-6 sm:text-lg sm:leading-8">
         <p>
           <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100%
           nezávislý think&#8209;tank. Neberu žádné peníze od státu — žádné
@@ -189,9 +189,9 @@ export default function OAutoroviPage() {
 
         <aside
           aria-label="Zdroje, metodika a opravy"
-          className="mt-8 rounded-[var(--radius)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--surface)]/65 p-5 text-sm leading-relaxed text-[var(--ink-muted)]"
+          className="mt-8 rounded-[var(--radius)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--surface)]/65 p-6 text-base leading-6 text-[var(--ink-muted)]"
         >
-          <p className="mb-1.5 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
+          <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
             Zdroje, metodika a opravy
           </p>
           <p>
@@ -205,7 +205,7 @@ export default function OAutoroviPage() {
               rel="noopener noreferrer"
               className="font-medium text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-2 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
             >
-              GitHubu <span aria-hidden="true">↗</span>
+              GitHubu&#160;<span aria-hidden="true">↗</span>
               <span className="sr-only"> (otevře se v novém okně)</span>
             </a>
             . Najdete-li chybu nebo máte námitku, otevřete{" "}
@@ -215,7 +215,7 @@ export default function OAutoroviPage() {
               rel="noopener noreferrer"
               className="font-medium text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-2 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
             >
-              GitHub Issue <span aria-hidden="true">↗</span>
+              GitHub Issue&#160;<span aria-hidden="true">↗</span>
               <span className="sr-only"> (otevře se v novém okně)</span>
             </a>{" "}
             nebo napište na{" "}
@@ -233,15 +233,15 @@ export default function OAutoroviPage() {
       {/* Press / Speaker Kit */}
       <section
         id="press-kit"
-        className="mt-14 border-t-2 border-[var(--ink)] pt-10"
+        className="mt-12 border-t-2 border-[var(--ink)] pt-10"
       >
-        <p className="font-mono text-xs font-semibold tracking-widest text-[var(--accent)] uppercase">
+        <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
           Press &amp; Speaker Kit
         </p>
-        <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)]">
+        <h2 className="text-2xl leading-8 font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem] sm:leading-9">
           Pro novináře, podcasty a organizátory akcí
         </h2>
-        <p className="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 max-w-3xl text-base leading-6 text-[var(--ink-muted)]">
           Ozvěte se mi rovnou na{" "}
           <a
             href="mailto:daniel@steigerwald.cz"
@@ -256,7 +256,7 @@ export default function OAutoroviPage() {
             rel="noopener noreferrer"
             className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)] focus-visible:decoration-[var(--accent)]"
           >
-            @steidacz <span aria-hidden="true">↗</span>
+            @steidacz&#160;<span aria-hidden="true">↗</span>
             <span className="sr-only"> (otevře se v novém okně)</span>
           </a>
           . Přehled vybraných debat a přednášek najdete v sekci{" "}
@@ -271,23 +271,23 @@ export default function OAutoroviPage() {
 
         {/* 3 focused speaking topics */}
         <div className="mt-8">
-          <h3 className="mb-4 font-mono text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+          <h3 className="mb-4 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
             3 hlavní okruhy pro debaty, podcasty a přednášky
           </h3>
           <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {SPEAKING_TOPICS.map((topic) => (
               <li
                 key={topic.code}
-                className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:gap-5"
+                className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-6"
               >
-                <span className="w-8 shrink-0 font-mono text-sm font-bold text-[var(--accent)] tabular-nums">
+                <span className="w-8 shrink-0 font-mono text-base leading-6 font-bold text-[var(--accent)] tabular-nums">
                   {topic.code}
                 </span>
                 <div>
-                  <h4 className="text-base font-bold text-[var(--ink)]">
+                  <h4 className="text-lg leading-7 font-bold text-[var(--ink)]">
                     {topic.title}
                   </h4>
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  <p className="mt-1 text-base leading-6 text-[var(--ink-muted)]">
                     {topic.desc}
                   </p>
                 </div>
@@ -297,11 +297,11 @@ export default function OAutoroviPage() {
         </div>
 
         {/* Copyable bios */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="flex flex-col justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
             <div>
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="font-mono text-xs font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <span className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
                   Jednořádkový titulek (TV / podcast)
                 </span>
                 <CopyTextButton
@@ -309,21 +309,21 @@ export default function OAutoroviPage() {
                   label="Zkopírovat titulek"
                 />
               </div>
-              <p className="text-sm leading-relaxed text-[var(--ink)]">
+              <p className="text-base leading-6 text-[var(--ink)]">
                 {SHORT_CAPTION_BIO}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+          <div className="flex flex-col justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
             <div>
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="font-mono text-xs font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <span className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
                   Krátké bio na konferenci (~30 slov)
                 </span>
                 <CopyTextButton text={CONFERENCE_BIO} label="Zkopírovat bio" />
               </div>
-              <p className="text-sm leading-relaxed text-[var(--ink)]">
+              <p className="text-base leading-6 text-[var(--ink)]">
                 {CONFERENCE_BIO}
               </p>
             </div>
@@ -331,23 +331,23 @@ export default function OAutoroviPage() {
         </div>
 
         {/* Press photo download */}
-        <div className="mt-8 flex flex-col gap-5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
+        <div className="mt-8 flex flex-col gap-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <Image
               src="/images/daniel-steigerwald.jpg"
               alt="Portrétní fotografie Daniela Steigerwalda pro média"
               width={80}
               height={80}
-              className="h-18 w-18 shrink-0 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--ink)] object-cover"
+              className="h-20 w-20 shrink-0 rounded-[var(--radius)] border border-[var(--border)] bg-[#141312] object-cover"
             />
             <div>
-              <span className="font-mono text-xs font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
+              <span className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
                 Portrétní fotografie (Press Kit)
               </span>
-              <p className="mt-1 text-sm font-semibold text-[var(--ink)]">
+              <p className="mt-1 text-base leading-6 font-semibold text-[var(--ink)]">
                 Daniel Steigerwald — čtvercový portrét (1080 × 1080 px, JPG)
               </p>
-              <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+              <p className="mt-1 text-sm leading-5 text-[var(--ink-muted)]">
                 Pro náhledy podcastů, programy konferencí a redakční použití.
               </p>
             </div>
@@ -355,7 +355,7 @@ export default function OAutoroviPage() {
           <a
             href="/images/daniel-steigerwald-press.jpg"
             download="daniel-steigerwald.jpg"
-            className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2 font-mono text-xs font-semibold tracking-wide text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-5 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
           >
             Stáhnout JPG <span aria-hidden="true">↓</span>
           </a>
@@ -363,15 +363,15 @@ export default function OAutoroviPage() {
 
         {/* Direct contacts & links */}
         <div className="mt-8 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]/65 p-6">
-          <h3 className="mb-3 font-mono text-xs font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
+          <h3 className="mb-3 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
             Přímé kontakty a odkazy
           </h3>
-          <ul className="grid grid-cols-1 gap-x-8 gap-y-1 text-sm sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-base leading-6 sm:grid-cols-2">
             <li>
               <span className="text-[var(--ink-faint)]">E-mail: </span>
               <a
                 href="mailto:daniel@steigerwald.cz"
-                className="inline-block py-1 font-mono font-semibold text-[var(--accent)] hover:underline"
+                className="-my-1 inline-block py-1 font-mono font-semibold text-[var(--accent)] hover:underline"
               >
                 daniel@steigerwald.cz
               </a>
@@ -382,9 +382,9 @@ export default function OAutoroviPage() {
                 href="https://x.com/steidacz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block py-1 font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                className="-my-1 inline-block py-1 font-medium text-[var(--ink)] hover:text-[var(--accent)]"
               >
-                x.com/steidacz <span aria-hidden="true">↗</span>
+                x.com/steidacz&#160;<span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
             </li>
@@ -396,9 +396,9 @@ export default function OAutoroviPage() {
                 href="https://github.com/steida/dekonstrukcestatu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block py-1 font-medium break-words text-[var(--ink)] hover:text-[var(--accent)]"
+                className="-my-1 inline-block py-1 font-medium [overflow-wrap:anywhere] text-[var(--ink)] hover:text-[var(--accent)]"
               >
-                github.com/steida/dekonstrukcestatu{" "}
+                github.com/steida/dekonstrukcestatu&#160;
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
@@ -409,9 +409,9 @@ export default function OAutoroviPage() {
                 href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block py-1 font-medium break-words text-[var(--ink)] hover:text-[var(--accent)]"
+                className="-my-1 inline-block py-1 font-medium [overflow-wrap:anywhere] text-[var(--ink)] hover:text-[var(--accent)]"
               >
-                startovac.cz/projekty/kniha-dekonstrukce-statu{" "}
+                startovac.cz/projekty/kniha-dekonstrukce-statu&#160;
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
@@ -424,9 +424,9 @@ export default function OAutoroviPage() {
                 href="https://www.evolu.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block py-1 font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                className="-my-1 inline-block py-1 font-medium text-[var(--ink)] hover:text-[var(--accent)]"
               >
-                evolu.dev <span aria-hidden="true">↗</span>
+                evolu.dev&#160;<span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
             </li>
@@ -434,9 +434,9 @@ export default function OAutoroviPage() {
               <span className="text-[var(--ink-faint)]">Podpora výzkumu: </span>
               <Link
                 href="/podpora"
-                className="inline-block py-1 font-mono font-medium text-[var(--ink)] hover:text-[var(--accent)] tabular-nums"
+                className="-my-1 inline-block py-1 font-mono font-medium text-[var(--ink)] hover:text-[var(--accent)] tabular-nums"
               >
-                1000701012/3030 <span aria-hidden="true">→</span>
+                1000701012/3030&#160;<span aria-hidden="true">→</span>
               </Link>
             </li>
           </ul>

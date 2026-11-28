@@ -101,7 +101,7 @@ const CURATED_MEDIA: MediaEntry[] = [
 
 export default function MediaPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -119,13 +119,13 @@ export default function MediaPage() {
       />
 
       <header className="mb-10 border-b-2 border-[var(--ink)] pb-6">
-        <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-[var(--accent)] uppercase">
+        <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
           Vybraná vystoupení · {CURATED_MEDIA.length} záznamů
         </p>
-        <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+        <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
           Média, rozhovory a přednášky
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-3 max-w-3xl text-lg leading-7 text-[var(--ink-muted)]">
           Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu —
           složitost státu, daňová jednoduchost, demonopolizace a zdravé peníze.
         </p>
@@ -135,13 +135,13 @@ export default function MediaPage() {
         {CURATED_MEDIA.map((item, index) => (
           <li
             key={item.href}
-            className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-6"
+            className="flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-6"
           >
-            <span className="w-8 shrink-0 font-mono text-sm font-bold text-[var(--accent)] tabular-nums">
+            <span className="w-8 shrink-0 font-mono text-base leading-6 font-bold text-[var(--accent)] tabular-nums">
               {String(index + 1).padStart(2, "0")}
             </span>
             <div className="min-w-0 flex-1">
-              <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-xs uppercase tabular-nums">
+              <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
                 <span className="font-semibold text-[var(--accent)]">
                   {item.outlet}
                 </span>
@@ -156,14 +156,14 @@ export default function MediaPage() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block py-1 text-base font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+                className="inline-block text-lg leading-7 font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
               >
-                <span lang={item.titleLang}>{item.title}</span>{" "}
+                <span lang={item.titleLang}>{item.title}</span>&#160;
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
               {(item.note || (item.extras && item.extras.length > 0)) && (
-                <p className="mt-1 text-sm text-[var(--ink-muted)]">
+                <p className="mt-1 text-base leading-6 text-[var(--ink-muted)]">
                   {item.note}
                   {item.extras && item.extras.length > 0 && (
                     <>
@@ -177,7 +177,7 @@ export default function MediaPage() {
                             rel="noopener noreferrer"
                             className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
                           >
-                            {extra.label} <span aria-hidden="true">↗</span>
+                            {extra.label}&#160;<span aria-hidden="true">↗</span>
                             <span className="sr-only">
                               {" "}
                               (otevře se v novém okně)
@@ -197,13 +197,13 @@ export default function MediaPage() {
       {/* Bottom Speaker / Press CTA */}
       <aside
         aria-label="Pozvání do médií a na přednášky"
-        className="mt-12 flex flex-col justify-between gap-5 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] p-6 sm:flex-row sm:items-center"
+        className="mt-12 flex flex-col justify-between gap-6 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] p-6 sm:flex-row sm:items-center sm:p-8"
       >
-        <div className="max-w-xl">
-          <p className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
+        <div className="max-w-3xl">
+          <p className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
             Pozvání do médií a na přednášky
           </p>
-          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
             Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište
             mi přímo na{" "}
             <a
@@ -224,7 +224,7 @@ export default function MediaPage() {
         </div>
         <Link
           href="/o-autorovi"
-          className="inline-flex shrink-0 items-center justify-center gap-1 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-xs font-semibold text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
+          className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-5 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
         >
           O autorovi &amp; Press Kit <span aria-hidden="true">→</span>
         </Link>

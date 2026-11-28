@@ -12,19 +12,19 @@ export const PrintPostcardsButton: FC = () => {
   const handlePrint = () => {
     document.body.setAttribute("data-print-postcards", "true");
 
-    const cleanup = () => {
-      document.body.removeAttribute("data-print-postcards");
-    };
-
-    window.addEventListener("afterprint", cleanup, { once: true });
-
     const mediaQuery = window.matchMedia?.("print");
     const onMediaChange = (e: MediaQueryListEvent) => {
       if (!e.matches) {
         cleanup();
-        mediaQuery?.removeEventListener("change", onMediaChange);
       }
     };
+    const cleanup = () => {
+      document.body.removeAttribute("data-print-postcards");
+      window.removeEventListener("afterprint", cleanup);
+      mediaQuery?.removeEventListener?.("change", onMediaChange);
+    };
+
+    window.addEventListener("afterprint", cleanup, { once: true });
     mediaQuery?.addEventListener?.("change", onMediaChange);
 
     window.print();
@@ -34,7 +34,7 @@ export const PrintPostcardsButton: FC = () => {
     <button
       type="button"
       onClick={handlePrint}
-      className="no-print inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      className="no-print inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 font-mono text-[0.8125rem] leading-5 font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
     >
       <svg
         viewBox="0 0 24 24"

@@ -3,6 +3,11 @@
 @config "../typography.mts";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 :root {
   color-scheme: light;
   --bg: #f7f4ed;
@@ -16,6 +21,7 @@
   --accent: #a81e1e;
   --accent-hover: #871616;
   --accent-soft: rgba(168, 30, 30, 0.08);
+  --scroll-shadow: rgba(23, 22, 20, 0.14);
   --radius: 0px;
   --radius-sm: 0px;
 }
@@ -33,6 +39,7 @@
   --accent: #ed7368;
   --accent-hover: #f58b81;
   --accent-soft: rgba(237, 115, 104, 0.12);
+  --scroll-shadow: rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-contrast: more) {
@@ -64,27 +71,13 @@
   html {
     background-color: var(--bg);
     color: var(--ink);
-    font-size: 106.25%;
+    font-size: 100%;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    font-family:
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      Roboto,
-      "Helvetica Neue",
-      sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-
-  @media (min-width: 640px) {
-    html {
-      font-size: 112.5%;
-    }
   }
 
   body {
@@ -97,7 +90,7 @@
 
   /* Offset anchor scroll position for sticky header (2-row on mobile, 1-row on md+) */
   [id] {
-    scroll-margin-top: 7.25rem;
+    scroll-margin-top: 7.5rem;
   }
 
   @media (min-width: 768px) {
@@ -149,16 +142,8 @@
   background-image:
     linear-gradient(to right, var(--bg), var(--bg)),
     linear-gradient(to right, var(--bg), var(--bg)),
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--ink) 14%, transparent),
-      transparent
-    ),
-    linear-gradient(
-      to left,
-      color-mix(in srgb, var(--ink) 14%, transparent),
-      transparent
-    );
+    linear-gradient(to right, var(--scroll-shadow), transparent),
+    linear-gradient(to left, var(--scroll-shadow), transparent);
   background-position:
     left center,
     right center,
@@ -176,6 +161,15 @@
 /* Editorial prose enhancements */
 .prose-ds {
   overflow-wrap: break-word;
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .prose-ds {
+    font-size: 1.125rem;
+    line-height: 2rem;
+  }
 }
 
 .prose-ds a,
@@ -184,8 +178,8 @@
 }
 
 .prose-ds .table-wrap {
-  margin-top: 1.65rem;
-  margin-bottom: 1.65rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -196,16 +190,8 @@
   background-image:
     linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
     linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--ink) 14%, transparent),
-      transparent
-    ),
-    linear-gradient(
-      to left,
-      color-mix(in srgb, var(--ink) 14%, transparent),
-      transparent
-    );
+    linear-gradient(to right, var(--scroll-shadow), transparent),
+    linear-gradient(to left, var(--scroll-shadow), transparent);
   background-position:
     left center,
     right center,
@@ -247,13 +233,13 @@
 
 @media (max-width: 639px) {
   .prose-ds .table-wrap table {
-    font-size: 0.82rem;
-    line-height: 1.45;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 
   .prose-ds .table-wrap thead th,
   .prose-ds .table-wrap tbody td {
-    padding: 0.55rem 0.55rem;
+    padding: 0.5rem 0.625rem calc(0.5rem - 1px);
     min-width: 5.5rem;
   }
 
@@ -283,7 +269,7 @@
 .prose-ds .heading-anchor {
   margin-left: 0.45rem;
   color: var(--ink-faint);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-weight: 400;
   font-size: 0.8em;
   text-decoration: none;
@@ -318,22 +304,14 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 0.65rem 0.4rem;
-  margin: 1.25rem 0;
+  padding: 0.75rem 0.5rem;
+  margin: 1.5rem 0;
   background-color: var(--bg);
   background-image:
     linear-gradient(to right, var(--bg), var(--bg)),
     linear-gradient(to right, var(--bg), var(--bg)),
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--ink) 14%, transparent),
-      transparent
-    ),
-    linear-gradient(
-      to left,
-      color-mix(in srgb, var(--ink) 14%, transparent),
-      transparent
-    );
+    linear-gradient(to right, var(--scroll-shadow), transparent),
+    linear-gradient(to left, var(--scroll-shadow), transparent);
   background-position:
     left center,
     right center,
@@ -355,6 +333,7 @@
 .prose-ds .katex {
   position: relative;
   font-size: 1.02em;
+  line-height: 1;
 }
 
 /* Tabular numbers utility */
@@ -483,11 +462,17 @@
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     border-top: none !important;
+    border-bottom: none !important;
     padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
 
   a {
     color: #000000 !important;
     text-decoration: underline !important;
+  }
+
+  .postcard-card a {
+    text-decoration: none !important;
   }
 }

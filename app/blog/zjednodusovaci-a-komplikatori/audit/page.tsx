@@ -41,7 +41,7 @@ export default async function PitvaPaqAuditPage() {
   const quickJumpBox = (
     <aside
       aria-label="Rychlá orientace v pitvě"
-      className="no-print mb-6 space-y-1.5 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] px-4 py-3.5 text-sm leading-relaxed text-[var(--ink-muted)]"
+      className="no-print mb-6 space-y-2 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] px-4 py-4 text-base leading-6 text-[var(--ink-muted)]"
     >
       <p>
         <strong className="font-semibold text-[var(--ink)]">

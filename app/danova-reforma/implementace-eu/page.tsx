@@ -180,7 +180,7 @@ const ROADMAP_ITEMS = [
 
 export default function ImplementaceEuPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
@@ -200,9 +200,9 @@ export default function ImplementaceEuPage() {
 
       <TaxSubNav active="implementace" />
 
-      <article className="mx-auto max-w-3xl">
+      <article className="mx-auto max-w-[54rem]">
         <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
-          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-wider text-[var(--ink-muted)] uppercase tabular-nums">
+          <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[0.8125rem] leading-5 tracking-wider text-[var(--ink-muted)] uppercase tabular-nums">
             <span className="font-semibold text-[var(--accent)]">
               Rozpracovaný návrh · Implementace v praxi
             </span>
@@ -211,12 +211,12 @@ export default function ImplementaceEuPage() {
             <span aria-hidden="true">/</span>
             <time dateTime="2026-11-25">25. 11. 2026</time>
           </div>
-          <h1 className="text-2xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+          <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
             {PAGE_TITLE}
           </h1>
         </header>
 
-        <p className="text-[1.0625rem] leading-[1.72] text-[var(--ink)]">
+        <p className="text-base leading-7 text-[var(--ink)] sm:text-lg sm:leading-8">
           Hlavní text{" "}
           <Link
             href="/danova-reforma"
@@ -237,12 +237,12 @@ export default function ImplementaceEuPage() {
 
         <aside
           aria-label="Orientační sazba Y v EU-hybridu"
-          className="mt-6 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] px-5 py-4 text-sm leading-relaxed text-[var(--ink-muted)]"
+          className="mt-6 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] px-5 py-4 text-base leading-6 text-[var(--ink-muted)]"
         >
-          <p className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
+          <p className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
             Orientační sazba Y % v EU-hybridu (vedle 15% DPH a spotřebních daní)
           </p>
-          <p className="mt-1.5 text-[var(--ink)]">
+          <p className="mt-2 text-[var(--ink)]">
             Při dnešních daňových a pojistných příjmech (~3 bil. Kč, hotovostně
             2 865 mld. Kč) vychází{" "}
             <strong className="tabular-nums">Y ≈ 44–62 %</strong> podle výše
@@ -267,10 +267,10 @@ export default function ImplementaceEuPage() {
 
         <section className="mt-10">
           <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[var(--border-strong)] pb-2">
-            <h2 className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
+            <h2 className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
               6 konkrétních okruhů, které rozpracovávám
             </h2>
-            <span className="shrink-0 whitespace-nowrap font-mono text-xs text-[var(--ink-faint)] tabular-nums">
+            <span className="shrink-0 whitespace-nowrap font-mono text-[0.8125rem] leading-5 text-[var(--ink-faint)] tabular-nums">
               01–06
             </span>
           </div>
@@ -281,14 +281,14 @@ export default function ImplementaceEuPage() {
                 key={item.code}
                 className="flex flex-col gap-1.5 py-5 sm:flex-row sm:items-baseline sm:gap-5"
               >
-                <span className="w-8 shrink-0 font-mono text-sm font-bold text-[var(--accent)] tabular-nums">
+                <span className="w-8 shrink-0 font-mono text-base leading-6 font-bold text-[var(--accent)] tabular-nums">
                   {item.code}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold tracking-tight text-[var(--ink)] sm:text-lg">
+                  <h3 className="text-lg leading-7 font-bold tracking-tight text-[var(--ink)] sm:text-xl sm:leading-7">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[var(--ink-muted)]">
+                  <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
                     {item.body}
                   </p>
                 </div>
@@ -302,7 +302,7 @@ export default function ImplementaceEuPage() {
           aria-label="Hotové podklady k tomuto návrhu"
           className="no-print mt-12"
         >
-          <p className="mb-4 font-mono text-xs font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
+          <p className="mb-4 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
             Hotové podklady k tomuto návrhu
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -310,10 +310,10 @@ export default function ImplementaceEuPage() {
               href="/danova-reforma"
               className="group rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
             >
-              <div className="font-mono text-xs text-[var(--accent)] uppercase">
+              <div className="font-mono text-[0.8125rem] leading-5 text-[var(--accent)] uppercase">
                 První principy
               </div>
-              <div className="mt-1 text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+              <div className="mt-1 text-base leading-6 font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                 <span aria-hidden="true">←</span> Daňová reforma (dvě
                 pohlednice)
               </div>
@@ -323,10 +323,10 @@ export default function ImplementaceEuPage() {
               href="/danova-reforma/doplneni"
               className="group rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
             >
-              <div className="font-mono text-xs text-[var(--accent)] uppercase">
+              <div className="font-mono text-[0.8125rem] leading-5 text-[var(--accent)] uppercase">
                 Doplnění #1–#9
               </div>
-              <div className="mt-1 text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+              <div className="mt-1 text-base leading-6 font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                 Zpřesnění a odpovědi z diskuse{" "}
                 <span aria-hidden="true">→</span>
               </div>
@@ -336,10 +336,10 @@ export default function ImplementaceEuPage() {
               href="/danova-reforma/vyzkum"
               className="group rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
             >
-              <div className="font-mono text-xs text-[var(--accent)] uppercase">
+              <div className="font-mono text-[0.8125rem] leading-5 text-[var(--accent)] uppercase">
                 Studie 01–05
               </div>
-              <div className="mt-1 text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+              <div className="mt-1 text-base leading-6 font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                 Výzkum Hall–Rabushka <span aria-hidden="true">→</span>
               </div>
             </Link>

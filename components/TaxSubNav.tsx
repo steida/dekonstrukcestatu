@@ -53,7 +53,7 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
     >
       <ul
         ref={listRef}
-        className="scroll-fade-x -mb-px flex flex-nowrap gap-x-4 overflow-x-auto overscroll-x-contain whitespace-nowrap text-sm sm:gap-x-5"
+        className="scroll-fade-x -mb-px flex flex-nowrap gap-x-4 overflow-x-auto overscroll-x-contain whitespace-nowrap text-base leading-6 sm:gap-x-6"
       >
         {TABS.map((tab) => {
           const isActive = tab.key === active;

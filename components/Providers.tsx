@@ -2,6 +2,7 @@
 
 import { ThemeProvider, useTheme } from "next-themes";
 import { type FC, type ReactNode, useEffect } from "react";
+import { GridOverlay } from "./GridOverlay";
 
 // Syncs manual overrides back to "system" once the OS theme matches the chosen theme.
 const ThemeWatcher: FC = () => {
@@ -35,6 +36,7 @@ export const Providers: FC<{ children: ReactNode }> = ({ children }) => (
     disableTransitionOnChange
   >
     <ThemeWatcher />
+    <GridOverlay />
     {children}
   </ThemeProvider>
 );

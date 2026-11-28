@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function PodporaPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -54,15 +54,15 @@ export default function PodporaPage() {
         }}
       />
 
-      <div className="mx-auto max-w-3xl">
-        <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
-          <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-[var(--accent)] uppercase">
+      <div className="max-w-[54rem]">
+        <header className="mb-10 border-b-2 border-[var(--ink)] pb-6">
+          <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
             Dobrovolná podpora · 0 Kč od státu
           </p>
-          <h1 className="text-3xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+          <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
             Podpořte Dekonstrukci státu
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-3 text-lg leading-7 text-[var(--ink-muted)]">
             Dekonstrukce státu funguje bez jakýchkoli peněz od státu — bez
             dotací, veřejných grantů i státních zakázek. Pokud vám analýzy,
             fact-checky a návrhy reforem dávají smysl, můžete mou práci podpořit
@@ -75,17 +75,17 @@ export default function PodporaPage() {
           aria-labelledby="bankovni-prevod"
           className="rounded-[var(--radius)] border border-[var(--border)] border-t-2 border-t-[var(--ink)] bg-[var(--surface-elevated)] p-6 sm:p-8"
         >
-          <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
-            <div className="min-w-0 space-y-2.5">
+          <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
+            <div className="min-w-0 space-y-3">
               <h2
                 id="bankovni-prevod"
-                className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase"
+                className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase"
               >
                 Bankovní převod (CZK)
               </h2>
 
               <div className="flex flex-wrap items-center gap-3">
-                <p className="font-mono text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl tabular-nums">
+                <p className="font-mono text-2xl leading-8 font-bold tracking-tight text-[var(--ink)] sm:text-[2rem] sm:leading-10 tabular-nums">
                   1000701012/3030
                 </p>
                 <CopyTextButton
@@ -94,7 +94,7 @@ export default function PodporaPage() {
                 />
               </div>
 
-              <dl className="space-y-1.5 pt-2 text-sm text-[var(--ink-muted)]">
+              <dl className="space-y-2 pt-2 text-base leading-6 text-[var(--ink-muted)]">
                 <div className="flex flex-wrap gap-x-2">
                   <dt className="text-[var(--ink-faint)]">Majitel účtu:</dt>
                   <dd className="text-[var(--ink)]">
@@ -103,7 +103,7 @@ export default function PodporaPage() {
                 </div>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <dt className="text-[var(--ink-faint)]">IBAN:</dt>
-                  <dd className="flex flex-wrap items-center gap-2 font-mono text-xs leading-5 text-[var(--ink)] tabular-nums">
+                  <dd className="flex flex-wrap items-center gap-2 font-mono text-sm leading-5 text-[var(--ink)] tabular-nums">
                     <span>CZ36 3030 0000 0010 0070 1012</span>
                     <CopyTextButton
                       text="CZ36 3030 0000 0010 0070 1012"
@@ -117,7 +117,7 @@ export default function PodporaPage() {
                 </div>
               </dl>
 
-              <p className="pt-1 font-mono text-xs text-[var(--ink-faint)]">
+              <p className="pt-1 font-mono text-[0.8125rem] leading-5 text-[var(--ink-faint)]">
                 Air Bank · QR Platba (SPAYD) · libovolná částka
               </p>
             </div>
@@ -142,11 +142,11 @@ export default function PodporaPage() {
         >
           <h2
             id="na-co-podpora-jde"
-            className="text-lg font-bold tracking-tight text-[var(--ink)]"
+            className="text-xl leading-7 font-bold tracking-tight text-[var(--ink)]"
           >
             Co vaše podpora umožňuje
           </h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-6 text-[var(--ink-muted)]">
             <li>
               Čas na hloubkový výzkum, ověřování primárních dat a psaní nových
               publikací i knihy.
@@ -160,7 +160,7 @@ export default function PodporaPage() {
                 rel="noopener noreferrer"
                 className="font-medium text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-2 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
               >
-                GitHubu <span aria-hidden="true">↗</span>
+                GitHubu&#160;<span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
               .
@@ -168,7 +168,7 @@ export default function PodporaPage() {
             <li>Plnou nezávislost.</li>
           </ul>
 
-          <p className="mt-6 text-sm text-[var(--ink-muted)]">
+          <p className="mt-6 text-base leading-6 text-[var(--ink-muted)]">
             Máte dotaz k podpoře nebo chcete probrat větší dar? Napište mi přímo
             na{" "}
             <a
@@ -183,17 +183,17 @@ export default function PodporaPage() {
 
         <nav
           aria-label="Navigace"
-          className="no-print mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-strong)] pt-6 text-sm"
+          className="no-print mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-strong)] pt-6 text-base leading-6"
         >
           <Link
             href="/"
-            className="inline-flex min-h-7 items-center gap-1 py-1 font-semibold text-[var(--accent)] hover:underline"
+            className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
           >
             <span aria-hidden="true">←</span> Zpět na úvod
           </Link>
           <Link
             href="/publikace"
-            className="inline-flex min-h-7 items-center gap-1 py-1 font-semibold text-[var(--accent)] hover:underline"
+            className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
           >
             Publikace a výzkum <span aria-hidden="true">→</span>
           </Link>

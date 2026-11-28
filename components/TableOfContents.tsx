@@ -32,12 +32,12 @@ export const TableOfContents: FC<{
       open={defaultOpen}
       className="toc-box no-print group mb-8 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]/65"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-[var(--ink)] select-none [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-base leading-6 font-semibold text-[var(--ink)] select-none [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
+          <span className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
             {label}
           </span>
-          <span className="font-mono text-xs font-normal text-[var(--ink-faint)] tabular-nums">
+          <span className="font-mono text-[0.8125rem] leading-5 font-normal text-[var(--ink-faint)] tabular-nums">
             <span aria-hidden="true">· </span>
             {items.length}
           </span>
@@ -57,14 +57,14 @@ export const TableOfContents: FC<{
         aria-label={label}
         className="border-t border-[var(--border)] px-4 py-3.5"
       >
-        <ol className="space-y-1 leading-snug">
+        <ol className="space-y-1">
           {groups.map(({ item, children }) => (
             <li
               key={item.id}
               className={
                 item.level === 3
-                  ? "pl-4 text-[0.8125rem] text-[var(--ink-muted)]"
-                  : "pt-0.5 text-sm font-medium text-[var(--ink)] first:pt-0"
+                  ? "pl-4 text-sm leading-5 text-[var(--ink-muted)]"
+                  : "pt-0.5 text-base leading-6 font-medium text-[var(--ink)] first:pt-0"
               }
             >
               <a
@@ -78,7 +78,7 @@ export const TableOfContents: FC<{
                   {children.map((sub) => (
                     <li
                       key={sub.id}
-                      className="text-[0.8125rem] font-normal text-[var(--ink-muted)]"
+                      className="text-sm leading-5 font-normal text-[var(--ink-muted)]"
                     >
                       <a
                         href={`#${sub.id}`}

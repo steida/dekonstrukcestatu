@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function VyzkumIndexPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -42,14 +42,14 @@ export default function VyzkumIndexPage() {
 
       <TaxSubNav active="vyzkum" />
 
-      <header className="mb-10 border-b-2 border-[var(--ink)] pb-6">
-        <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-[var(--accent)] uppercase">
+      <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
+        <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
           Podkladové studie · 01–05
         </p>
-        <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)]">
+        <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
           Hloubkový výzkum Hall–Rabushka Flat Tax
         </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-3 max-w-[54rem] text-lg leading-7 text-[var(--ink-muted)]">
           Pět odborných studií, které jdou za rámec úvodního článku: přesná
           mechanika a okrajové případy, zkušenosti ze světa, makroekonomické
           propočty pro Českou republiku v rámci EU, nejsilnější verze kritiky a
@@ -61,11 +61,11 @@ export default function VyzkumIndexPage() {
         {VYZKUM_HR_STUDIES.map((study) => (
           <li key={study.slug} className="py-6">
             <article className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
-              <div className="shrink-0 font-mono text-2xl font-bold text-[var(--accent)] tabular-nums sm:w-12">
+              <div className="shrink-0 font-mono text-2xl leading-8 font-bold text-[var(--accent)] tabular-nums sm:w-12">
                 {study.code}
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="text-xl leading-snug font-bold tracking-tight text-[var(--ink)]">
+                <h2 className="text-xl leading-7 font-bold tracking-tight text-[var(--ink)] sm:text-2xl sm:leading-8">
                   <Link
                     href={study.url}
                     className="transition-colors hover:text-[var(--accent)]"
@@ -73,19 +73,19 @@ export default function VyzkumIndexPage() {
                     {study.title}
                   </Link>
                 </h2>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--ink-muted)]">
+                <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
                   {study.description}
                 </p>
-                <div className="mt-2.5 flex items-center gap-4 text-sm">
+                <div className="mt-2.5 flex items-center gap-4 text-base leading-6">
                   <Link
                     href={study.url}
-                    className="inline-flex min-h-7 items-center gap-1 py-1 font-semibold text-[var(--accent)] hover:underline"
+                    className="inline-flex min-h-8 items-center gap-1 py-1 font-semibold text-[var(--accent)] hover:underline"
                   >
                     Číst studii <span aria-hidden="true">→</span>
                   </Link>
                   <time
                     dateTime={study.isoDate}
-                    className="font-mono text-xs text-[var(--ink-faint)] tabular-nums"
+                    className="font-mono text-[0.8125rem] leading-5 text-[var(--ink-faint)] tabular-nums"
                   >
                     {study.date}
                   </time>
