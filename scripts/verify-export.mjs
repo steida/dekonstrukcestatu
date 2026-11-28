@@ -61,6 +61,7 @@ const EXPECTED_FILES = [
   "kniha.webp",
   "apple-icon.png",
   "favicon.ico",
+  "icon.svg",
   "_headers",
   "_redirects",
 ];
