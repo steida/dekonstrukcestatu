@@ -58,7 +58,7 @@ A nezachrání to ani oblíbená zkratka s **daní z hodnoty půdy**, kterou kdy
 ### Proč je tedy nutné řešit náklady?
 Rozdíl mezi kotlem a dovolenou v Japonsku je jednoduchý: **kotel (stejně jako nafta, svářečka nebo AI tokeny) vstupuje do dalších transakcí — je to vstup do výroby. Dovolená v Japonsku už do dalších transakcí nevstupuje — je to koncová spotřeba.**
 
-Jenže z pouhého pohybu peněz na účtu tenhle **jediný zásadní rozdíl** (*vstup do podnikání vs. soukromá spotřeba*) nevyčteme. A proto platí nepříjemný matematický fakt: **pokud nechceme danit vlastnictví a zároveň nechceme zničit obchod a specializaci, tak se nějakému oddělení podnikatelských nákladů od soukromé spotřeby nevyhneme.**
+Jenže z pouhého pohybu peněz na účtu tenhle **jediný zásadní rozdíl** (*vstup do podnikání vs. soukromá spotřeba*) nevyčteme. A proto platí nepříjemný fakt: **pokud nechceme danit vlastnictví a zároveň nechceme zničit obchod a specializaci, tak se nějakému oddělení podnikatelských nákladů od soukromé spotřeby nevyhneme.**
 
 ---
 
@@ -85,7 +85,7 @@ Nebude. Bipolární stát má dál oba knoflíky (**X** a **Y %**) a vybere pře
 
 Stát pak v praxi hlídá jen dvě věci: aby si podnikatel na Pohlednici 2 neodečítal soukromou dovolenou v Japonsku nebo rodinný nákup v supermarketu — a u nadnárodních korporací umělé přesuny zisků k zahraniční matce (což ostatně nejlíp řeší nízká sazba **Y %**, při které se drahé daňové akrobacie nevyplatí; daňová konkurence států je navíc zdravá brzda proti příliš vysokým daním). *(V rámci EU bohužel pořád visí nad hlavou povinná minimální 15% základní sazba DPH i minima spotřebních daní — jak DPH co nejčistěji „vykuchat“ uvnitř EU, rozebírám v [Doplnění #6](/danova-reforma/doplneni#6).)*
 
-Jádro tohoto systému není můj výmysl — už v 80. letech ho navrhli ekonomové Robert Hall a Alvin Rabushka ze Stanfordu (**Hall–Rabushka Flat Tax**); moje rozšíření je sloučit do dvou pohlednic i pojistné a další daně. Je o dva řády jednodušší než dnešní český chaos i než [224stránkový návrh PAQ Research, CVF a IDEA](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) (na obojí si člověk musí vzít dovolenou, jen aby si to celé přečetl).
+Jádro tohoto systému není můj výmysl — už v 80. letech ho navrhli ekonomové Robert Hall (v říjnu 2026 dostal [Nobelovu cenu za ekonomii](https://www.nobelprize.org/prizes/economic-sciences/2026/hall/facts/)) a Alvin Rabushka ze Stanfordu (**Hall–Rabushka Flat Tax**); moje rozšíření je sloučit do dvou pohlednic i pojistné a další daně. Je o dva řády jednodušší než dnešní český chaos i než [224stránkový návrh PAQ Research, CVF a IDEA](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) (na obojí si člověk musí vzít dovolenou, jen aby si to celé přečetl).
 
 ---
 
@@ -118,7 +118,7 @@ Pokud by na tom většina zákazníků opravdu trvala (třeba tím, že by plati
 Jak říkal Thomas Sowell: *neexistují řešení, jen trade-offy*. A na stole jsou nakonec jen dvě možnosti:
 
 1. **Dobrovolná platba za služby (jako Spotify) — nebo ve státě paušální poplatek (poll tax):** Lidé platí cenu služby a nepenalizují bohaté za úspěch — pak není co kontrolovat, odpadá finančák i řešení nákladů.
-2. **Většina chce, aby bohatí platili víc a chudí nic:** Pak se minimálnímu oddělení podnikatelských nákladů od soukromé spotřeby matematicky nevyhneme — a nejméně škodlivá cesta jsou **dvě pohlednice a dva parametry** (Hall–Rabushka).
+2. **Většina chce, aby bohatí platili víc a chudí nic:** Pak se minimálnímu oddělení podnikatelských nákladů od soukromé spotřeby z principu nevyhneme — a nejméně škodlivá cesta jsou **dvě pohlednice a dva parametry** (Hall–Rabushka).
 
 Všechno ostatní — dnešní český slepenec, ale i 224stránkové návrhy na přelaďování sedmi různých daní, cenových map, dědictví, časových testů a speciálních výjimek — je jen drahé sociální inženýrství. Složitost v daních totiž neslouží chudým. Slouží hlavně k tomu, aby běžný člověk netušil, kolik mu stát skutečně bere.
 

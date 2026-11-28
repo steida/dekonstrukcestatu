@@ -260,7 +260,7 @@ Na pravici proti Rothbardovi stojí silná trojice klasiků liberální a ústav
 
 #### C. Jak na Rothbarda odpovídá pozice *Dekonstrukce státu*
 Hlavní článek [Daňová reforma podle Dekonstrukce státu](/danova-reforma) staví proti rothbardovské kritice syntézu dvou bodů:
-1. **H–R není morální ideál, ale obrana v reálném světě:** Ideálem je dobrovolné předplatné („Spotify za stát“, případně paušální poplatek u minimálního státu za ~3 tis. Kč/měs. na soudy, policii a armádu). Ale dokud stát bere 3 biliony — nebo dokonce i v „socialistickém ankapu“, kde si většina zákazníků vybojkotuje progresivní cenotvorbu pro bohaté — je oddělení podnikatelských nákladů od soukromé spotřeby matematickou nutností.
+1. **H–R není morální ideál, ale obrana v reálném světě:** Ideálem je dobrovolné předplatné („Spotify za stát“, případně paušální poplatek u minimálního státu za ~3 tis. Kč/měs. na soudy, policii a armádu). Ale dokud stát bere 3 biliony — nebo dokonce i v „socialistickém ankapu“, kde si většina zákazníků vybojkotuje progresivní cenotvorbu pro bohaté — je oddělení podnikatelských nákladů od soukromé spotřeby z principu nevyhnutelné.
 2. **H–R Leviathanovi škodí víc, než mu pomáhá:** Na rozdíl od skryté DPH a „odvodů zaměstnavatele“, které fungují jako narkotický plyn fiskální iluze, **jediná veřejná sazba `Y` (55,6 % už při `X = 0` a 65–74 % jako mezní sazba při `X = 150–250 tis. Kč`) občany probudí**. A hlavně: **snižuje náklady na dodržování daní pro malé firmy a běžné pracující** — dnešní chaos totiž nebrzdí stát, ale likviduje malé podnikatele, kteří si na rozdíl od korporací nemohou zaplatit daňové právníky.
 
 ---
