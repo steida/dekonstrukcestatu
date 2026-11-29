@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DocReaderLayout } from "@/components/DocReaderLayout";
-import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { ArticleJsonLd } from "@/components/JsonLd";
 import {
   getPrevNext,
   getVyzkumStudy,
   VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildDocMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -24,16 +24,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const doc = getVyzkumStudy(slug);
   if (!doc) return {};
-  return buildPageMetadata({
-    path: doc.url,
-    title: doc.seoTitle ?? doc.title,
-    description: doc.description,
-    type: "article",
-    image: doc.ogImage,
-    imageAlt: doc.ogImageAlt,
-    publishedTime: doc.publishedTime ?? doc.isoDate,
-    modifiedTime: doc.modifiedIsoDate,
-  });
+  return buildDocMetadata(doc);
 }
 
 export default async function VyzkumStudyPage({
@@ -50,22 +41,15 @@ export default async function VyzkumStudyPage({
 
   return (
     <>
-      <JsonLd
-        data={buildArticleJsonLd({
-          type: "ScholarlyArticle",
-          url: doc.url,
-          title: doc.title,
-          description: doc.description,
-          datePublished: doc.publishedTime ?? doc.isoDate,
-          dateModified: doc.modifiedIsoDate,
-          image: doc.ogImage,
-          breadcrumbs: [
-            { name: "Domů", path: "/" },
-            { name: "Daňová reforma", path: "/danova-reforma" },
-            { name: "Výzkum Hall–Rabushka", path: "/danova-reforma/vyzkum" },
-            { name: `${doc.code} — ${doc.shortTitle}`, path: doc.url },
-          ],
-        })}
+      <ArticleJsonLd
+        doc={doc}
+        type="ScholarlyArticle"
+        breadcrumbs={[
+          { name: "Domů", path: "/" },
+          { name: "Daňová reforma", path: "/danova-reforma" },
+          { name: "Výzkum Hall–Rabushka", path: "/danova-reforma/vyzkum" },
+          { name: `${doc.code} — ${doc.shortTitle}`, path: doc.url },
+        ]}
       />
       <DocReaderLayout
         sectionKey="vyzkum"

@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CopyValue } from "@/components/CopyValue";
-import { AUTHOR_PERSON_LD, JsonLd, ORGANIZATION_LD } from "@/components/JsonLd";
+import { Cz } from "@/components/Cz";
+import { ExternalLink } from "@/components/ExternalLink";
+import {
+  AUTHOR_PERSON_LD,
+  buildBreadcrumbList,
+  JsonLd,
+  ORGANIZATION_LD,
+} from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
-import { Cz } from "@/components/Cz";
 import { BANK_ACCOUNT } from "@/lib/payment";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -75,23 +81,10 @@ export default function OAutoroviPage() {
             },
             AUTHOR_PERSON_LD,
             ORGANIZATION_LD,
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Domů",
-                  item: SITE_URL,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "O autorovi",
-                  item: `${SITE_URL}/o-autorovi`,
-                },
-              ],
-            },
+            buildBreadcrumbList([
+              { name: "Domů", path: "/" },
+              { name: "O autorovi", path: "/o-autorovi" },
+            ]),
           ],
         }}
       />
@@ -132,15 +125,9 @@ export default function OAutoroviPage() {
         <p className="ds-body ds-body--ink">
           Vystudoval jsem ekonomii a více než dvacet let pracuji jako
           programátor. Dnes vyvíjím local-first open-source platformu{" "}
-          <a
-            href="https://www.evolu.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ds-link"
-          >
-            Evolu&nbsp;<span aria-hidden="true">↗</span>
-            <span className="sr-only"> (otevře se v novém okně)</span>
-          </a>
+          <ExternalLink href="https://www.evolu.dev/" className="ds-link">
+            Evolu
+          </ExternalLink>
           , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu.
           Časem mi došlo, že moji práci v obou oborech spojuje jediná věc —{" "}
           <strong>obnova vlastnictví</strong>, tedy jak lidem vrátit to, co by
@@ -179,25 +166,19 @@ export default function OAutoroviPage() {
             Eurostatu / DG TAXUD, OECD a MF ČR; sekundární zdroje (např. Tax
             Foundation) jsou vždy výslovně uvedeny u konkrétního údaje.
             Kompletní zdrojové texty jsou veřejně na{" "}
-            <a
+            <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu"
-              target="_blank"
-              rel="noopener noreferrer"
               className="ds-link ds-link--ink"
             >
-              GitHubu&#160;<span aria-hidden="true">↗</span>
-              <span className="sr-only"> (otevře se v novém okně)</span>
-            </a>
+              GitHubu
+            </ExternalLink>
             . Najdete-li chybu nebo máte námitku, otevřete{" "}
-            <a
+            <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu/issues"
-              target="_blank"
-              rel="noopener noreferrer"
               className="ds-link ds-link--ink"
             >
-              GitHub Issue&#160;<span aria-hidden="true">↗</span>
-              <span className="sr-only"> (otevře se v novém okně)</span>
-            </a>{" "}
+              GitHub Issue
+            </ExternalLink>{" "}
             nebo napište na{" "}
             <a
               href="mailto:daniel@steigerwald.cz"
@@ -223,15 +204,9 @@ export default function OAutoroviPage() {
             daniel@steigerwald.cz
           </a>{" "}
           nebo přes{" "}
-          <a
-            href="https://x.com/steidacz"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ds-link"
-          >
-            @steidacz&#160;<span aria-hidden="true">↗</span>
-            <span className="sr-only"> (otevře se v novém okně)</span>
-          </a>
+          <ExternalLink href="https://x.com/steidacz" className="ds-link">
+            @steidacz
+          </ExternalLink>
           . Přehled vybraných debat a přednášek najdete v sekci{" "}
           <Link href="/media" className="ds-link">
             Média
@@ -334,55 +309,41 @@ export default function OAutoroviPage() {
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">X (Twitter): </span>
-              <a
+              <ExternalLink
                 href="https://x.com/steidacz"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-title-link"
               >
-                x.com/steidacz&#160;<span aria-hidden="true">↗</span>
-                <span className="sr-only"> (otevře se v novém okně)</span>
-              </a>
+                x.com/steidacz
+              </ExternalLink>
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">
                 GitHub (Dekonstrukce státu):{" "}
               </span>
-              <a
+              <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-links-list__a"
               >
-                github.com/steida/dekonstrukcestatu&#160;
-                <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (otevře se v novém okně)</span>
-              </a>
+                github.com/steida/dekonstrukcestatu
+              </ExternalLink>
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">Kniha (Startovač): </span>
-              <a
+              <ExternalLink
                 href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-links-list__a"
               >
-                startovac.cz/projekty/kniha-dekonstrukce-statu&#160;
-                <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (otevře se v novém okně)</span>
-              </a>
+                startovac.cz/projekty/kniha-dekonstrukce-statu
+              </ExternalLink>
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">Open-source projekt: </span>
-              <a
+              <ExternalLink
                 href="https://www.evolu.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-title-link"
               >
-                evolu.dev&#160;<span aria-hidden="true">↗</span>
-                <span className="sr-only"> (otevře se v novém okně)</span>
-              </a>
+                evolu.dev
+              </ExternalLink>
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">Podpora výzkumu: </span>

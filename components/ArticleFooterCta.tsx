@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { FC } from "react";
 import { Cz } from "@/components/Cz";
+import { ExternalLink } from "@/components/ExternalLink";
 import { BANK_ACCOUNT } from "@/lib/payment";
 
 export const ArticleFooterCta: FC = () => (
@@ -20,24 +21,20 @@ export const ArticleFooterCta: FC = () => (
           </p>
         </div>
         <div className="ds-footer-cta__bar ds-footer-cta__bar--inline">
-          <a
+          <ExternalLink
             href="https://github.com/steida/dekonstrukcestatu/issues/new"
-            target="_blank"
-            rel="noopener noreferrer"
             className="ds-card__action-primary ds-bl"
+            icon="→"
           >
-            Otevřít GitHub Issue&#160;<span aria-hidden="true">→</span>
-            <span className="sr-only"> (otevře se v novém okně)</span>
-          </a>
-          <a
+            Otevřít GitHub Issue
+          </ExternalLink>
+          <ExternalLink
             href="https://github.com/steida/dekonstrukcestatu/issues"
-            target="_blank"
-            rel="noopener noreferrer"
             className="ds-links-list__a ds-bl"
+            icon={null}
           >
             Všechny issues
-            <span className="sr-only"> (otevře se v novém okně)</span>
-          </a>
+          </ExternalLink>
         </div>
       </div>
 

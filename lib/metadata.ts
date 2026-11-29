@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./documents";
+import { type DocMeta, SITE_URL } from "./documents";
 
 export interface PageMetadataInput {
   path: string;
@@ -90,4 +90,21 @@ export function buildPageMetadata({
       images: [{ url: image, alt: imageAlt }],
     },
   };
+}
+
+export function buildDocMetadata(
+  doc: DocMeta,
+  overrides: Partial<PageMetadataInput> = {},
+): Metadata {
+  return buildPageMetadata({
+    path: doc.url,
+    ...(overrides.absoluteTitle ? {} : { title: doc.seoTitle ?? doc.title }),
+    description: doc.description,
+    type: "article",
+    image: doc.ogImage,
+    imageAlt: doc.ogImageAlt,
+    publishedTime: doc.publishedTime ?? doc.isoDate,
+    modifiedTime: doc.modifiedIsoDate,
+    ...overrides,
+  });
 }

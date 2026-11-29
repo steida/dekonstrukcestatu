@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { FC } from "react";
+import { ExternalLink } from "./ExternalLink";
 
 export const SiteFooter: FC = () => (
   <footer className="ds-footer no-print">
@@ -14,45 +15,37 @@ export const SiteFooter: FC = () => (
         <span aria-hidden="true" data-grid-dot="true" className="ds-footer__dot">
           ·
         </span>
-        <a
+        <ExternalLink
           href="https://creativecommons.org/licenses/by/4.0/deed.cs"
-          target="_blank"
-          rel="noopener noreferrer"
           className="ds-footer__link ds-footer__link--mono"
+          icon={null}
         >
           CC BY 4.0
-          <span className="sr-only"> (otevře se v novém okně)</span>
-        </a>
+        </ExternalLink>
       </div>
 
       <nav aria-label="Odkazy v patičce" className="ds-footer__nav">
-        <a
+        <ExternalLink
           href="https://x.com/steidacz"
-          target="_blank"
-          rel="noopener noreferrer"
           className="ds-footer__link"
+          icon={null}
         >
           X (@steidacz)
-          <span className="sr-only"> (otevře se v novém okně)</span>
-        </a>
-        <a
+        </ExternalLink>
+        <ExternalLink
           href="https://github.com/steida/dekonstrukcestatu"
-          target="_blank"
-          rel="noopener noreferrer"
           className="ds-footer__link"
+          icon={null}
         >
           GitHub
-          <span className="sr-only"> (otevře se v novém okně)</span>
-        </a>
-        <a
+        </ExternalLink>
+        <ExternalLink
           href="https://github.com/steida/dekonstrukcestatu/issues"
-          target="_blank"
-          rel="noopener noreferrer"
           className="ds-footer__link"
+          icon={null}
         >
           Issues
-          <span className="sr-only"> (otevře se v novém okně)</span>
-        </a>
+        </ExternalLink>
         <a href="/rss.xml" className="ds-footer__link ds-footer__link--mono">
           RSS
         </a>

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BottomNav } from "@/components/BottomNav";
 import { CopyValue } from "@/components/CopyValue";
-import { JsonLd, ORGANIZATION_LD } from "@/components/JsonLd";
+import { Cz } from "@/components/Cz";
+import { ExternalLink } from "@/components/ExternalLink";
+import {
+  buildBreadcrumbList,
+  JsonLd,
+  ORGANIZATION_LD,
+} from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
@@ -13,7 +19,6 @@ import {
   PAYMENT_NOTE,
   paymentQrSvg,
 } from "@/lib/payment";
-import { Cz } from "@/components/Cz";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/podpora",
@@ -41,23 +46,10 @@ export default function PodporaPage() {
               inLanguage: "cs-CZ",
             },
             ORGANIZATION_LD,
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Domů",
-                  item: SITE_URL,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Podpora",
-                  item: `${SITE_URL}/podpora`,
-                },
-              ],
-            },
+            buildBreadcrumbList([
+              { name: "Domů", path: "/" },
+              { name: "Podpora", path: "/podpora" },
+            ]),
           ],
         }}
       />
@@ -144,15 +136,12 @@ export default function PodporaPage() {
             <li className="ds-body">
               Otevřený web — všechny texty jsou veřejně dostupné pod licencí CC
               BY 4.0 na{" "}
-              <a
+              <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-link ds-link--ink"
               >
-                GitHubu&#160;<span aria-hidden="true">↗</span>
-                <span className="sr-only"> (otevře se v novém okně)</span>
-              </a>
+                GitHubu
+              </ExternalLink>
               .
             </li>
             <li className="ds-body">Plnou nezávislost.</li>
@@ -171,14 +160,11 @@ export default function PodporaPage() {
           </p>
         </section>
 
-        <nav aria-label="Navigace" className="ds-bottom-nav no-print">
-          <Link href="/" className="ds-card__action-primary ds-bl">
-            <span aria-hidden="true">←</span> Zpět na úvod
-          </Link>
-          <Link href="/publikace" className="ds-card__action-primary ds-bl">
-            Publikace a výzkum <span aria-hidden="true">→</span>
-          </Link>
-        </nav>
+        <BottomNav
+          ariaLabel="Navigace"
+          prev={{ href: "/", label: "Zpět na úvod" }}
+          next={{ href: "/publikace", label: "Publikace a výzkum" }}
+        />
       </div>
     </div>
   );

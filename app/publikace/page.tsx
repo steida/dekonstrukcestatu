@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd } from "@/components/JsonLd";
+import { Cz } from "@/components/Cz";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { czechNbsp } from "@/lib/czech-typography";
 import {
   DANOVA_REFORMA_DOC,
   DOPLNENI_DOC,
-  SITE_URL,
   VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
-import { czechNbsp } from "@/lib/czech-typography";
-import { Cz } from "@/components/Cz";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/publikace",
@@ -23,25 +22,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function PublikacePage() {
   const page = (
     <div className="ds-page">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Domů",
-              item: SITE_URL,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Publikace",
-              item: `${SITE_URL}/publikace`,
-            },
-          ],
-        }}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Domů", path: "/" },
+          { name: "Publikace", path: "/publikace" },
+        ]}
       />
 
       <header className="ds-page-head">

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd } from "@/components/JsonLd";
-import { TaxSubNav } from "@/components/TaxSubNav";
-import { SITE_URL, VYZKUM_HR_STUDIES } from "@/lib/documents";
-import { buildPageMetadata } from "@/lib/metadata";
-import { czechNbsp } from "@/lib/czech-typography";
 import { Cz } from "@/components/Cz";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { TaxSubNav } from "@/components/TaxSubNav";
+import { czechNbsp } from "@/lib/czech-typography";
+import { VYZKUM_HR_STUDIES } from "@/lib/documents";
+import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/danova-reforma/vyzkum",
@@ -20,31 +20,12 @@ export const metadata: Metadata = buildPageMetadata({
 export default function VyzkumIndexPage() {
   const page = (
     <div className="ds-page">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Domů",
-              item: SITE_URL,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Daňová reforma",
-              item: `${SITE_URL}/danova-reforma`,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: "Výzkum Hall–Rabushka",
-              item: `${SITE_URL}/danova-reforma/vyzkum`,
-            },
-          ],
-        }}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Domů", path: "/" },
+          { name: "Daňová reforma", path: "/danova-reforma" },
+          { name: "Výzkum Hall–Rabushka", path: "/danova-reforma/vyzkum" },
+        ]}
       />
 
       <TaxSubNav active="vyzkum" />

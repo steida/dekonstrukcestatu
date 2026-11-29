@@ -2,25 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
-import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { ArticleHeader } from "@/components/ArticleHeader";
+import { Cz } from "@/components/Cz";
+import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { TwoPostcards } from "@/components/TwoPostcards";
 import { DANOVA_REFORMA_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
-import { buildPageMetadata } from "@/lib/metadata";
-import { czechNbsp } from "@/lib/czech-typography";
-import { Cz } from "@/components/Cz";
+import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: DANOVA_REFORMA_DOC.url,
+export const metadata: Metadata = buildDocMetadata(DANOVA_REFORMA_DOC, {
   absoluteTitle: "Daňová reforma podle Dekonstrukce státu",
-  description: DANOVA_REFORMA_DOC.description,
-  type: "article",
-  image: DANOVA_REFORMA_DOC.ogImage,
-  imageAlt: DANOVA_REFORMA_DOC.ogImageAlt,
-  publishedTime: DANOVA_REFORMA_DOC.publishedTime ?? DANOVA_REFORMA_DOC.isoDate,
-  modifiedTime: DANOVA_REFORMA_DOC.modifiedIsoDate,
 });
 
 export default async function DanovaReformaPage() {
@@ -43,21 +36,12 @@ export default async function DanovaReformaPage() {
 
   const page = (
     <div className="ds-page">
-      <JsonLd
-        data={buildArticleJsonLd({
-          type: "Article",
-          url: DANOVA_REFORMA_DOC.url,
-          title: DANOVA_REFORMA_DOC.title,
-          description: DANOVA_REFORMA_DOC.description,
-          datePublished:
-            DANOVA_REFORMA_DOC.publishedTime ?? DANOVA_REFORMA_DOC.isoDate,
-          dateModified: DANOVA_REFORMA_DOC.modifiedIsoDate,
-          image: DANOVA_REFORMA_DOC.ogImage,
-          breadcrumbs: [
-            { name: "Domů", path: "/" },
-            { name: "Daňová reforma", path: "/danova-reforma" },
-          ],
-        })}
+      <ArticleJsonLd
+        doc={DANOVA_REFORMA_DOC}
+        breadcrumbs={[
+          { name: "Domů", path: "/" },
+          { name: "Daňová reforma", path: "/danova-reforma" },
+        ]}
       />
 
       <TaxSubNav active="clanek" />
@@ -75,21 +59,14 @@ export default async function DanovaReformaPage() {
           />
         </div>
 
-        <header className="ds-article-head">
-          <div className="ds-meta">
-            <span className="ds-meta__accent">Daňová reforma</span>
-            <span className="ds-meta__rest">
-              <span>Daniel Steigerwald</span>
-              <span aria-hidden="true">/</span>
-              <time dateTime={DANOVA_REFORMA_DOC.isoDate}>
-                {czechNbsp(DANOVA_REFORMA_DOC.date)}
-              </time>
-              <span aria-hidden="true">/</span>
-              <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
-            </span>
-          </div>
-          <h1 className="ds-h1">{czechNbsp(DANOVA_REFORMA_DOC.title)}</h1>
-        </header>
+        <ArticleHeader
+          rubric="Daňová reforma"
+          title={DANOVA_REFORMA_DOC.title}
+          leadingMeta={["Daniel Steigerwald"]}
+          date={DANOVA_REFORMA_DOC.date}
+          isoDate={DANOVA_REFORMA_DOC.isoDate}
+          readingMinutes={readingMinutes}
+        />
 
         <TableOfContents items={toc} />
 

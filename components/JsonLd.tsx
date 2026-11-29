@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { SITE_URL } from "@/lib/documents";
+import { type DocMeta, SITE_URL } from "@/lib/documents";
 
 export const JsonLd: FC<{ data: Record<string, unknown> | Record<string, unknown>[] }> = ({
   data,
@@ -60,6 +60,34 @@ export const WEBSITE_LD = {
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export function buildBreadcrumbList(items: BreadcrumbItem[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((crumb, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: crumb.name,
+      item: `${SITE_URL}${crumb.path === "/" ? "" : crumb.path}`,
+    })),
+  };
+}
+
+export const BreadcrumbJsonLd: FC<{ items: BreadcrumbItem[] }> = ({
+  items,
+}) => (
+  <JsonLd
+    data={{
+      "@context": "https://schema.org",
+      ...buildBreadcrumbList(items),
+    }}
+  />
+);
+
 export function buildArticleJsonLd({
   type = "Article",
   url,
@@ -77,7 +105,7 @@ export function buildArticleJsonLd({
   datePublished: string;
   dateModified?: string;
   image?: string;
-  breadcrumbs: { name: string; path: string }[];
+  breadcrumbs: BreadcrumbItem[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -98,15 +126,26 @@ export function buildArticleJsonLd({
           "@id": `${SITE_URL}${url}`,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumbs.map((crumb, idx) => ({
-          "@type": "ListItem",
-          position: idx + 1,
-          name: crumb.name,
-          item: `${SITE_URL}${crumb.path === "/" ? "" : crumb.path}`,
-        })),
-      },
+      buildBreadcrumbList(breadcrumbs),
     ],
   };
 }
+
+export const ArticleJsonLd: FC<{
+  doc: DocMeta;
+  type?: "Article" | "ScholarlyArticle";
+  breadcrumbs: BreadcrumbItem[];
+}> = ({ doc, type = "Article", breadcrumbs }) => (
+  <JsonLd
+    data={buildArticleJsonLd({
+      type,
+      url: doc.url,
+      title: doc.title,
+      description: doc.description,
+      datePublished: doc.publishedTime ?? doc.isoDate,
+      dateModified: doc.modifiedIsoDate,
+      image: doc.ogImage,
+      breadcrumbs,
+    })}
+  />
+);

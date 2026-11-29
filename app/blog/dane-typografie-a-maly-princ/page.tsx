@@ -1,36 +1,25 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
+import { ArticleHeader } from "@/components/ArticleHeader";
+import { BottomNav } from "@/components/BottomNav";
+import { DiagramFigure } from "@/components/DiagramFigure";
 import { GridToggleButton } from "@/components/GridToggleButton";
-import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
+import {
+  type DiagramSpec,
+  readDiagramSvg,
+  splitArticleSegments,
+} from "@/lib/diagrams";
 import { DANE_TYPOGRAFIE_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
-import { buildPageMetadata } from "@/lib/metadata";
-import { czechNbsp } from "@/lib/czech-typography";
+import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: DANE_TYPOGRAFIE_DOC.url,
-  title: DANE_TYPOGRAFIE_DOC.seoTitle,
-  description: DANE_TYPOGRAFIE_DOC.description,
-  type: "article",
-  image: DANE_TYPOGRAFIE_DOC.ogImage,
-  imageAlt: DANE_TYPOGRAFIE_DOC.ogImageAlt,
-  publishedTime:
-    DANE_TYPOGRAFIE_DOC.publishedTime ?? DANE_TYPOGRAFIE_DOC.isoDate,
-  modifiedTime: DANE_TYPOGRAFIE_DOC.modifiedIsoDate,
-});
-
-const DIAGRAMS_DIR = path.join(process.cwd(), "content/blog/diagrams");
+export const metadata: Metadata = buildDocMetadata(DANE_TYPOGRAFIE_DOC);
 
 type DiagramKey = "DIAGRAM_REDUKCE" | "DIAGRAM_SCHODY" | "DIAGRAM_VYKRES";
 
-const DIAGRAMS: Record<
-  DiagramKey,
-  { file: string; caption: string; description: string }
-> = {
+const DIAGRAMS: Record<DiagramKey, DiagramSpec> = {
   DIAGRAM_REDUKCE: {
     file: "redukce-chaosu.svg",
     caption: "Redukce na kostru: dvě pohlednice a čtyři konstanty.",
@@ -51,61 +40,6 @@ const DIAGRAMS: Record<
   },
 };
 
-const MARKER_RE =
-  /<!--\s*(GRID_TOGGLE|DIAGRAM_REDUKCE|DIAGRAM_SCHODY|DIAGRAM_VYKRES)\s*-->/g;
-
-type ContentSegment =
-  | { type: "html"; html: string }
-  | { type: "grid-toggle" }
-  | {
-      type: "diagram";
-      key: DiagramKey;
-      svg: string;
-      caption: string;
-      description: string;
-    };
-
-function readDiagramSvg(file: string): string {
-  return fs.readFileSync(path.join(DIAGRAMS_DIR, file), "utf8").trim();
-}
-
-function splitArticleSegments(html: string): ContentSegment[] {
-  const segments: ContentSegment[] = [];
-  let lastIndex = 0;
-
-  for (const match of html.matchAll(MARKER_RE)) {
-    const index = match.index ?? 0;
-    const before = html.slice(lastIndex, index).trim();
-    if (before) {
-      segments.push({ type: "html", html: before });
-    }
-
-    const token = match[1];
-    if (token === "GRID_TOGGLE") {
-      segments.push({ type: "grid-toggle" });
-    } else if (token in DIAGRAMS) {
-      const key = token as DiagramKey;
-      const spec = DIAGRAMS[key];
-      segments.push({
-        type: "diagram",
-        key,
-        svg: readDiagramSvg(spec.file),
-        caption: spec.caption,
-        description: spec.description,
-      });
-    }
-
-    lastIndex = index + match[0].length;
-  }
-
-  const tail = html.slice(lastIndex).trim();
-  if (tail) {
-    segments.push({ type: "html", html: tail });
-  }
-
-  return segments;
-}
-
 export default async function BlogDaneTypografieMalyPrincPage() {
   const { html, toc, readingMinutes } = await renderMarkdownFile(
     DANE_TYPOGRAFIE_DOC.filePath,
@@ -113,75 +47,45 @@ export default async function BlogDaneTypografieMalyPrincPage() {
   );
 
   const heroSvg = readDiagramSvg("matylda-hlavicka.svg");
-  const segments = splitArticleSegments(html);
+  const segments = splitArticleSegments(html, DIAGRAMS, ["GRID_TOGGLE"] as const);
 
   return (
     <div className="ds-page">
-      <JsonLd
-        data={buildArticleJsonLd({
-          type: "Article",
-          url: DANE_TYPOGRAFIE_DOC.url,
-          title: DANE_TYPOGRAFIE_DOC.title,
-          description: DANE_TYPOGRAFIE_DOC.description,
-          datePublished:
-            DANE_TYPOGRAFIE_DOC.publishedTime ?? DANE_TYPOGRAFIE_DOC.isoDate,
-          dateModified: DANE_TYPOGRAFIE_DOC.modifiedIsoDate,
-          image: DANE_TYPOGRAFIE_DOC.ogImage,
-          breadcrumbs: [
-            { name: "Domů", path: "/" },
-            { name: "Blog", path: "/blog" },
-            {
-              name: DANE_TYPOGRAFIE_DOC.title,
-              path: DANE_TYPOGRAFIE_DOC.url,
-            },
-          ],
-        })}
+      <ArticleJsonLd
+        doc={DANE_TYPOGRAFIE_DOC}
+        breadcrumbs={[
+          { name: "Domů", path: "/" },
+          { name: "Blog", path: "/blog" },
+          {
+            name: DANE_TYPOGRAFIE_DOC.title,
+            path: DANE_TYPOGRAFIE_DOC.url,
+          },
+        ]}
       />
 
       <article>
-        <figure
-          className="ds-figure ds-figure--hero"
-          aria-describedby="hero-matylda-popis"
-        >
-          <div
-            className="ds-figure__frame"
-            dangerouslySetInnerHTML={{ __html: heroSvg }}
-          />
-          <p id="hero-matylda-popis" hidden>
-            Bauhaus koláž z ručně kreslených tahů fixou: vlevo tři zvířátka pod
-            deseti oblouky, uprostřed modré spirály větru a červené X, vpravo
-            žluté slunce a Malý princ na planetě se dvěma obálkami.
-          </p>
-          <figcaption className="ds-figure__caption ds-bl">
-            {czechNbsp(
-              "Pejsek, kočička a třetí kamarád (PAQ Research, CVF a IDEA) vaří dort; vpravo Malý princ se dvěma pohlednicemi.",
-            )}
-            <br />
-            <span className="ds-figure__credit">
-              {czechNbsp("Matylda (6 let), 2026 · fixa na papíře (0 % AI)")}
-            </span>
-          </figcaption>
-        </figure>
+        <DiagramFigure
+          id="hero-matylda"
+          variant="hero"
+          svg={heroSvg}
+          description="Bauhaus koláž z ručně kreslených tahů fixou: vlevo tři zvířátka pod deseti oblouky, uprostřed modré spirály větru a červené X, vpravo žluté slunce a Malý princ na planetě se dvěma obálkami."
+          caption="Pejsek, kočička a třetí kamarád (PAQ Research, CVF a IDEA) vaří dort; vpravo Malý princ se dvěma pohlednicemi."
+          credit="Matylda (6 let), 2026 · fixa na papíře (0 % AI)"
+        />
 
         <div className="ds-narrow">
-          <header className="ds-article-head">
-            <div className="ds-meta">
-              <span className="ds-meta__accent">Blog · Design &amp; stát</span>
-              <span className="ds-meta__rest">
-                <time dateTime={DANE_TYPOGRAFIE_DOC.isoDate}>
-                  {czechNbsp(DANE_TYPOGRAFIE_DOC.date)}
-                </time>
-                <span aria-hidden="true">/</span>
-                <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
-              </span>
-            </div>
-            <h1 className="ds-h1">{czechNbsp(DANE_TYPOGRAFIE_DOC.title)}</h1>
-          </header>
+          <ArticleHeader
+            rubric="Blog · Design & stát"
+            title={DANE_TYPOGRAFIE_DOC.title}
+            date={DANE_TYPOGRAFIE_DOC.date}
+            isoDate={DANE_TYPOGRAFIE_DOC.isoDate}
+            readingMinutes={readingMinutes}
+          />
           <TableOfContents items={toc} />
         </div>
 
         {segments.map((segment, index) => {
-          if (segment.type === "grid-toggle") {
+          if (segment.type === "extra") {
             return (
               <div
                 key={`grid-${index}`}
@@ -195,27 +99,13 @@ export default async function BlogDaneTypografieMalyPrincPage() {
 
           if (segment.type === "diagram") {
             return (
-              <figure
+              <DiagramFigure
                 key={segment.key}
-                className="ds-figure"
-                aria-describedby={`${segment.key}-popis`}
-              >
-                {/* Browsers make the frame focusable only when it scrolls (narrow screens). */}
-                <div
-                  className="ds-figure__frame"
-                  dangerouslySetInnerHTML={{ __html: segment.svg }}
-                />
-                {/* Hidden, yet still the region's description */}
-                <p id={`${segment.key}-popis`} hidden>
-                  {segment.description}
-                </p>
-                <p className="ds-figure__hint ds-bl" aria-hidden="true">
-                  Diagram posuňte do strany →
-                </p>
-                <figcaption className="ds-figure__caption ds-bl">
-                  {czechNbsp(segment.caption)}
-                </figcaption>
-              </figure>
+                id={segment.key}
+                svg={segment.svg}
+                description={segment.description}
+                caption={segment.caption}
+              />
             );
           }
 
@@ -229,20 +119,10 @@ export default async function BlogDaneTypografieMalyPrincPage() {
         })}
 
         <div className="ds-narrow">
-          <nav
-            aria-label="Navigace mezi sekcemi"
-            className="ds-bottom-nav no-print"
-          >
-            <Link href="/blog" className="ds-card__action-primary ds-bl">
-              <span aria-hidden="true">←</span> Zpět na blog
-            </Link>
-            <Link
-              href="/danova-reforma"
-              className="ds-card__action-primary ds-bl"
-            >
-              Daně na dvě pohlednice <span aria-hidden="true">→</span>
-            </Link>
-          </nav>
+          <BottomNav
+            prev={{ href: "/blog", label: "Zpět na blog" }}
+            next={{ href: "/danova-reforma", label: "Daně na dvě pohlednice" }}
+          />
 
           <ArticleFooterCta />
         </div>

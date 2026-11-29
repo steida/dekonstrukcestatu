@@ -1,10 +1,12 @@
 import "katex/dist/katex.min.css";
 import Link from "next/link";
 import type { FC, ReactNode } from "react";
+import { czechNbsp } from "@/lib/czech-typography";
 import type { DocMeta } from "@/lib/documents";
 import type { TocItem } from "@/lib/markdown";
-import { czechNbsp } from "@/lib/czech-typography";
 import { ArticleFooterCta } from "./ArticleFooterCta";
+import { ArticleHeader } from "./ArticleHeader";
+import { DisclosureChevron } from "./DisclosureChevron";
 import { TableOfContents } from "./TableOfContents";
 import { type TaxSectionKey, TaxSubNav } from "./TaxSubNav";
 
@@ -22,6 +24,37 @@ interface DocReaderLayoutProps {
   prev?: DocMeta;
   next?: DocMeta;
 }
+
+const SidebarDocList: FC<{
+  items: DocMeta[];
+  currentUrl: string;
+  labelledBy?: string;
+}> = ({ items, currentUrl, labelledBy }) => (
+  <ul aria-labelledby={labelledBy} className="ds-sidebar__list">
+    {items.map((item) => {
+      const isActive = item.url === currentUrl;
+      return (
+        <li key={item.url}>
+          <Link
+            href={item.url}
+            prefetch={false}
+            aria-current={isActive ? "page" : undefined}
+            className={
+              item.code
+                ? "ds-sidebar__link ds-sidebar__link--coded"
+                : "ds-sidebar__link"
+            }
+          >
+            {item.code && (
+              <span className="ds-sidebar__code">{item.code}</span>
+            )}
+            <span>{czechNbsp(item.shortTitle)}</span>
+          </Link>
+        </li>
+      );
+    })}
+  </ul>
+);
 
 export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
   sectionKey,
@@ -114,33 +147,11 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                 </p>
               )}
 
-              <ul
-                aria-labelledby={essayItem ? "sidebar-group-audit" : undefined}
-                className="ds-sidebar__list"
-              >
-                {numberedItems.map((item) => {
-                  const isActive = item.url === currentDoc.url;
-                  return (
-                    <li key={item.url}>
-                      <Link
-                        href={item.url}
-                        prefetch={false}
-                        aria-current={isActive ? "page" : undefined}
-                        className={
-                          item.code
-                            ? "ds-sidebar__link ds-sidebar__link--coded"
-                            : "ds-sidebar__link"
-                        }
-                      >
-                        {item.code && (
-                          <span className="ds-sidebar__code">{item.code}</span>
-                        )}
-                        <span>{czechNbsp(item.shortTitle)}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+              <SidebarDocList
+                items={numberedItems}
+                currentUrl={currentDoc.url}
+                labelledBy={essayItem ? "sidebar-group-audit" : undefined}
+              />
 
               {followupItems.length > 0 && (
                 <div className="ds-sidebar__group--top">
@@ -150,35 +161,11 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   >
                     Navazující fact-checky
                   </p>
-                  <ul
-                    aria-labelledby="sidebar-group-followups"
-                    className="ds-sidebar__list"
-                  >
-                    {followupItems.map((item) => {
-                      const isActive = item.url === currentDoc.url;
-                      return (
-                        <li key={item.url}>
-                          <Link
-                            href={item.url}
-                            prefetch={false}
-                            aria-current={isActive ? "page" : undefined}
-                            className={
-                              item.code
-                                ? "ds-sidebar__link ds-sidebar__link--coded"
-                                : "ds-sidebar__link"
-                            }
-                          >
-                            {item.code && (
-                              <span className="ds-sidebar__code">
-                                {item.code}
-                              </span>
-                            )}
-                            <span>{czechNbsp(item.shortTitle)}</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <SidebarDocList
+                    items={followupItems}
+                    currentUrl={currentDoc.url}
+                    labelledBy="sidebar-group-followups"
+                  />
                 </div>
               )}
             </nav>
@@ -199,20 +186,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>{sidebarTitle}</span>
               </span>
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                className="ds-disclosure__chevron"
-                aria-hidden="true"
-              >
-                <path
-                  d="m5 7.5 5 5 5-5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <DisclosureChevron />
             </summary>
             <nav aria-label={sidebarTitle} className="ds-disclosure__body">
               {essayItem && (
@@ -230,30 +204,10 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   </Link>
                 </div>
               )}
-              <ul className="ds-sidebar__list">
-                {numberedItems.map((item) => {
-                  const isActive = item.url === currentDoc.url;
-                  return (
-                    <li key={item.url}>
-                      <Link
-                        href={item.url}
-                        prefetch={false}
-                        aria-current={isActive ? "page" : undefined}
-                        className={
-                          item.code
-                            ? "ds-sidebar__link ds-sidebar__link--coded"
-                            : "ds-sidebar__link"
-                        }
-                      >
-                        {item.code && (
-                          <span className="ds-sidebar__code">{item.code}</span>
-                        )}
-                        <span>{czechNbsp(item.shortTitle)}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+              <SidebarDocList
+                items={numberedItems}
+                currentUrl={currentDoc.url}
+              />
               {followupItems.length > 0 && (
                 <div className="ds-sidebar__group--top">
                   <p
@@ -262,62 +216,25 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   >
                     Navazující fact-checky
                   </p>
-                  <ul
-                    aria-labelledby="mobile-group-followups"
-                    className="ds-sidebar__list"
-                  >
-                    {followupItems.map((item) => {
-                      const isActive = item.url === currentDoc.url;
-                      return (
-                        <li key={item.url}>
-                          <Link
-                            href={item.url}
-                            prefetch={false}
-                            aria-current={isActive ? "page" : undefined}
-                            className={
-                              item.code
-                                ? "ds-sidebar__link ds-sidebar__link--coded"
-                                : "ds-sidebar__link"
-                            }
-                          >
-                            {item.code && (
-                              <span className="ds-sidebar__code">
-                                {item.code}
-                              </span>
-                            )}
-                            <span>{czechNbsp(item.shortTitle)}</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <SidebarDocList
+                    items={followupItems}
+                    currentUrl={currentDoc.url}
+                    labelledBy="mobile-group-followups"
+                  />
                 </div>
               )}
             </nav>
           </details>
 
           <article>
-            <header className="ds-article-head">
-              <div className="ds-meta">
-                <span className="ds-meta__accent">
-                  {currentDoc.code ? `${currentDoc.code} · ` : ""}
-                  {czechNbsp(seriesLabel)}
-                </span>
-                <span className="ds-meta__rest">
-                  {currentDoc.pages && (
-                    <>
-                      <span>{currentDoc.pages}</span>
-                      <span aria-hidden="true">/</span>
-                    </>
-                  )}
-                  <time dateTime={currentDoc.isoDate}>{czechNbsp(currentDoc.date)}</time>
-                  <span aria-hidden="true">/</span>
-                  <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
-                </span>
-              </div>
-
-              <h1 className="ds-h1">{czechNbsp(currentDoc.title)}</h1>
-            </header>
+            <ArticleHeader
+              rubric={`${currentDoc.code ? `${currentDoc.code} · ` : ""}${seriesLabel}`}
+              title={currentDoc.title}
+              leadingMeta={[currentDoc.pages]}
+              date={currentDoc.date}
+              isoDate={currentDoc.isoDate}
+              readingMinutes={readingMinutes}
+            />
 
             {headerNotice}
 

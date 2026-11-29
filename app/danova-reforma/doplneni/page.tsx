@@ -1,23 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
-import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { ArticleHeader } from "@/components/ArticleHeader";
+import { BottomNav } from "@/components/BottomNav";
+import { ArticleJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { DOPLNENI_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
-import { buildPageMetadata } from "@/lib/metadata";
-import { czechNbsp } from "@/lib/czech-typography";
+import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: DOPLNENI_DOC.url,
-  title: DOPLNENI_DOC.seoTitle,
-  description: DOPLNENI_DOC.description,
-  type: "article",
-  image: DOPLNENI_DOC.ogImage,
-  imageAlt: DOPLNENI_DOC.ogImageAlt,
-  publishedTime: DOPLNENI_DOC.publishedTime ?? DOPLNENI_DOC.isoDate,
-  modifiedTime: DOPLNENI_DOC.modifiedIsoDate,
-});
+export const metadata: Metadata = buildDocMetadata(DOPLNENI_DOC);
 
 export default async function DoplneniPage() {
   const { html, toc, readingMinutes } = await renderMarkdownFile(
@@ -35,44 +26,26 @@ export default async function DoplneniPage() {
 
   return (
     <div className="ds-page">
-      <JsonLd
-        data={buildArticleJsonLd({
-          type: "Article",
-          url: DOPLNENI_DOC.url,
-          title: DOPLNENI_DOC.title,
-          description: DOPLNENI_DOC.description,
-          datePublished: DOPLNENI_DOC.publishedTime ?? DOPLNENI_DOC.isoDate,
-          dateModified: DOPLNENI_DOC.modifiedIsoDate,
-          image: DOPLNENI_DOC.ogImage,
-          breadcrumbs: [
-            { name: "Domů", path: "/" },
-            { name: "Daňová reforma", path: "/danova-reforma" },
-            { name: "Doplnění #1–#9", path: "/danova-reforma/doplneni" },
-          ],
-        })}
+      <ArticleJsonLd
+        doc={DOPLNENI_DOC}
+        breadcrumbs={[
+          { name: "Domů", path: "/" },
+          { name: "Daňová reforma", path: "/danova-reforma" },
+          { name: "Doplnění #1–#9", path: "/danova-reforma/doplneni" },
+        ]}
       />
 
       <TaxSubNav active="doplneni" />
 
       <article className="ds-narrow">
-        <header className="ds-article-head">
-          <div className="ds-meta">
-            <span className="ds-meta__accent">Doplnění #1–#9</span>
-            <span className="ds-meta__rest">
-              <span>
-                Aktualizováno{" "}
-                <time
-                  dateTime={DOPLNENI_DOC.modifiedIsoDate ?? DOPLNENI_DOC.isoDate}
-                >
-                  {czechNbsp(DOPLNENI_DOC.modifiedDate ?? DOPLNENI_DOC.date)}
-                </time>
-              </span>
-              <span aria-hidden="true">/</span>
-              <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
-            </span>
-          </div>
-          <h1 className="ds-h1">{czechNbsp(DOPLNENI_DOC.title)}</h1>
-        </header>
+        <ArticleHeader
+          rubric="Doplnění #1–#9"
+          title={DOPLNENI_DOC.title}
+          datePrefix="Aktualizováno"
+          date={DOPLNENI_DOC.modifiedDate ?? DOPLNENI_DOC.date}
+          isoDate={DOPLNENI_DOC.modifiedIsoDate ?? DOPLNENI_DOC.isoDate}
+          readingMinutes={readingMinutes}
+        />
 
         {/* Quick-jump index #1..#9 */}
         {supplements.length > 0 && (
@@ -101,21 +74,13 @@ export default async function DoplneniPage() {
           dangerouslySetInnerHTML={{ __html: html }}
         />
 
-        <nav
-          aria-label="Navigace mezi sekcemi"
-          className="ds-bottom-nav no-print"
-        >
-          <Link href="/danova-reforma" className="ds-card__action-primary ds-bl">
-            <span aria-hidden="true">←</span> Zpět na hlavní článek
-          </Link>
-          <Link
-            href="/danova-reforma/vyzkum"
-            className="ds-card__action-primary ds-bl"
-          >
-            Hloubkový výzkum Hall–Rabushka (01–05){" "}
-            <span aria-hidden="true">→</span>
-          </Link>
-        </nav>
+        <BottomNav
+          prev={{ href: "/danova-reforma", label: "Zpět na hlavní článek" }}
+          next={{
+            href: "/danova-reforma/vyzkum",
+            label: "Hloubkový výzkum Hall–Rabushka (01–05)",
+          }}
+        />
 
         <ArticleFooterCta />
       </article>

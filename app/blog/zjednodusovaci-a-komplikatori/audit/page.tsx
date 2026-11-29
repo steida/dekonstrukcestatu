@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocReaderLayout } from "@/components/DocReaderLayout";
-import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { ArticleJsonLd } from "@/components/JsonLd";
 import {
   getPrevNext,
   PITVA_PAQ_ALL,
@@ -9,18 +9,9 @@ import {
   PITVA_PAQ_MAIN,
 } from "@/lib/documents";
 import { getMarkdownReadingMinutes, renderMarkdownFile } from "@/lib/markdown";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: PITVA_PAQ_MAIN.url,
-  title: PITVA_PAQ_MAIN.seoTitle,
-  description: PITVA_PAQ_MAIN.description,
-  type: "article",
-  image: PITVA_PAQ_MAIN.ogImage,
-  imageAlt: PITVA_PAQ_MAIN.ogImageAlt,
-  publishedTime: PITVA_PAQ_MAIN.publishedTime ?? PITVA_PAQ_MAIN.isoDate,
-  modifiedTime: PITVA_PAQ_MAIN.modifiedIsoDate,
-});
+export const metadata: Metadata = buildDocMetadata(PITVA_PAQ_MAIN);
 
 export default async function PitvaPaqAuditPage() {
   const { html, toc, readingMinutes } = await renderMarkdownFile(
@@ -71,22 +62,15 @@ export default async function PitvaPaqAuditPage() {
 
   return (
     <>
-      <JsonLd
-        data={buildArticleJsonLd({
-          type: "ScholarlyArticle",
-          url: PITVA_PAQ_MAIN.url,
-          title: PITVA_PAQ_MAIN.title,
-          description: PITVA_PAQ_MAIN.description,
-          datePublished: PITVA_PAQ_MAIN.publishedTime ?? PITVA_PAQ_MAIN.isoDate,
-          dateModified: PITVA_PAQ_MAIN.modifiedIsoDate,
-          image: PITVA_PAQ_MAIN.ogImage,
-          breadcrumbs: [
-            { name: "Domů", path: "/" },
-            { name: "Blog", path: "/blog" },
-            { name: PITVA_PAQ_ESSAY.shortTitle, path: PITVA_PAQ_ESSAY.url },
-            { name: "Hlavní forenzní syntéza", path: PITVA_PAQ_MAIN.url },
-          ],
-        })}
+      <ArticleJsonLd
+        doc={PITVA_PAQ_MAIN}
+        type="ScholarlyArticle"
+        breadcrumbs={[
+          { name: "Domů", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: PITVA_PAQ_ESSAY.shortTitle, path: PITVA_PAQ_ESSAY.url },
+          { name: "Hlavní forenzní syntéza", path: PITVA_PAQ_MAIN.url },
+        ]}
       />
       <DocReaderLayout
         sectionKey="pitva"

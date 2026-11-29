@@ -1,29 +1,18 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
-import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { ArticleHeader } from "@/components/ArticleHeader";
+import { BottomNav } from "@/components/BottomNav";
+import { DiagramFigure } from "@/components/DiagramFigure";
+import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
+import { type DiagramSpec, splitArticleSegments } from "@/lib/diagrams";
 import { PROC_STAT_DANI_UZ_ZDANENE_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
-import { buildPageMetadata } from "@/lib/metadata";
-import { czechNbsp } from "@/lib/czech-typography";
+import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: PROC_STAT_DANI_UZ_ZDANENE_DOC.url,
-  title: PROC_STAT_DANI_UZ_ZDANENE_DOC.seoTitle,
-  description: PROC_STAT_DANI_UZ_ZDANENE_DOC.description,
-  type: "article",
-  image: PROC_STAT_DANI_UZ_ZDANENE_DOC.ogImage,
-  imageAlt: PROC_STAT_DANI_UZ_ZDANENE_DOC.ogImageAlt,
-  publishedTime:
-    PROC_STAT_DANI_UZ_ZDANENE_DOC.publishedTime ??
-    PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate,
-  modifiedTime: PROC_STAT_DANI_UZ_ZDANENE_DOC.modifiedIsoDate,
-});
-
-const DIAGRAMS_DIR = path.join(process.cwd(), "content/blog/diagrams");
+export const metadata: Metadata = buildDocMetadata(
+  PROC_STAT_DANI_UZ_ZDANENE_DOC,
+);
 
 type DiagramKey =
   | "DIAGRAM_CESTA_KORUNY"
@@ -32,10 +21,7 @@ type DiagramKey =
   | "DIAGRAM_CESTA_POHLEDNICE"
   | "DIAGRAM_FISKALNI_MLHA";
 
-const DIAGRAMS: Record<
-  DiagramKey,
-  { file: string; caption: string; description: string }
-> = {
+const DIAGRAMS: Record<DiagramKey, DiagramSpec> = {
   DIAGRAM_CESTA_KORUNY: {
     file: "cesta-koruny.svg",
     caption:
@@ -73,106 +59,36 @@ const DIAGRAMS: Record<
   },
 };
 
-const MARKER_RE =
-  /<!--\s*(DIAGRAM_CESTA_KORUNY|DIAGRAM_FIXNI_KOLAC|DIAGRAM_DAN_Z_INFLACE|DIAGRAM_CESTA_POHLEDNICE|DIAGRAM_FISKALNI_MLHA)\s*-->/g;
-
-type ContentSegment =
-  | { type: "html"; html: string }
-  | {
-      type: "diagram";
-      key: DiagramKey;
-      svg: string;
-      caption: string;
-      description: string;
-    };
-
-function readDiagramSvg(file: string): string {
-  return fs.readFileSync(path.join(DIAGRAMS_DIR, file), "utf8").trim();
-}
-
-function splitArticleSegments(html: string): ContentSegment[] {
-  const segments: ContentSegment[] = [];
-  let lastIndex = 0;
-
-  for (const match of html.matchAll(MARKER_RE)) {
-    const index = match.index ?? 0;
-    const before = html.slice(lastIndex, index).trim();
-    if (before) {
-      segments.push({ type: "html", html: before });
-    }
-
-    const token = match[1];
-    if (token in DIAGRAMS) {
-      const key = token as DiagramKey;
-      const spec = DIAGRAMS[key];
-      segments.push({
-        type: "diagram",
-        key,
-        svg: readDiagramSvg(spec.file),
-        caption: spec.caption,
-        description: spec.description,
-      });
-    }
-
-    lastIndex = index + match[0].length;
-  }
-
-  const tail = html.slice(lastIndex).trim();
-  if (tail) {
-    segments.push({ type: "html", html: tail });
-  }
-
-  return segments;
-}
-
 export default async function BlogProcStatDaniUzZdanenePage() {
   const { html, toc, readingMinutes } = await renderMarkdownFile(
     PROC_STAT_DANI_UZ_ZDANENE_DOC.filePath,
     { linkifyXHandles: true },
   );
-  const segments = splitArticleSegments(html);
+  const segments = splitArticleSegments(html, DIAGRAMS);
 
   return (
     <div className="ds-page">
-      <JsonLd
-        data={buildArticleJsonLd({
-          type: "Article",
-          url: PROC_STAT_DANI_UZ_ZDANENE_DOC.url,
-          title: PROC_STAT_DANI_UZ_ZDANENE_DOC.title,
-          description: PROC_STAT_DANI_UZ_ZDANENE_DOC.description,
-          datePublished:
-            PROC_STAT_DANI_UZ_ZDANENE_DOC.publishedTime ??
-            PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate,
-          dateModified: PROC_STAT_DANI_UZ_ZDANENE_DOC.modifiedIsoDate,
-          image: PROC_STAT_DANI_UZ_ZDANENE_DOC.ogImage,
-          breadcrumbs: [
-            { name: "Domů", path: "/" },
-            { name: "Blog", path: "/blog" },
-            {
-              name: PROC_STAT_DANI_UZ_ZDANENE_DOC.title,
-              path: PROC_STAT_DANI_UZ_ZDANENE_DOC.url,
-            },
-          ],
-        })}
+      <ArticleJsonLd
+        doc={PROC_STAT_DANI_UZ_ZDANENE_DOC}
+        breadcrumbs={[
+          { name: "Domů", path: "/" },
+          { name: "Blog", path: "/blog" },
+          {
+            name: PROC_STAT_DANI_UZ_ZDANENE_DOC.title,
+            path: PROC_STAT_DANI_UZ_ZDANENE_DOC.url,
+          },
+        ]}
       />
 
       <article>
         <div className="ds-narrow">
-          <header className="ds-article-head">
-            <div className="ds-meta">
-              <span className="ds-meta__accent">Blog · Esej</span>
-              <span className="ds-meta__rest">
-                <time dateTime={PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate}>
-                  {czechNbsp(PROC_STAT_DANI_UZ_ZDANENE_DOC.date)}
-                </time>
-                <span aria-hidden="true">/</span>
-                <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
-              </span>
-            </div>
-            <h1 className="ds-h1">
-              {czechNbsp(PROC_STAT_DANI_UZ_ZDANENE_DOC.title)}
-            </h1>
-          </header>
+          <ArticleHeader
+            rubric="Blog · Esej"
+            title={PROC_STAT_DANI_UZ_ZDANENE_DOC.title}
+            date={PROC_STAT_DANI_UZ_ZDANENE_DOC.date}
+            isoDate={PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate}
+            readingMinutes={readingMinutes}
+          />
 
           <TableOfContents items={toc} />
         </div>
@@ -180,25 +96,13 @@ export default async function BlogProcStatDaniUzZdanenePage() {
         {segments.map((segment, index) => {
           if (segment.type === "diagram") {
             return (
-              <figure
+              <DiagramFigure
                 key={segment.key}
-                className="ds-figure"
-                aria-describedby={`${segment.key}-popis`}
-              >
-                <div
-                  className="ds-figure__frame"
-                  dangerouslySetInnerHTML={{ __html: segment.svg }}
-                />
-                <p id={`${segment.key}-popis`} hidden>
-                  {segment.description}
-                </p>
-                <p className="ds-figure__hint ds-bl" aria-hidden="true">
-                  Diagram posuňte do strany →
-                </p>
-                <figcaption className="ds-figure__caption ds-bl">
-                  {czechNbsp(segment.caption)}
-                </figcaption>
-              </figure>
+                id={segment.key}
+                svg={segment.svg}
+                description={segment.description}
+                caption={segment.caption}
+              />
             );
           }
 
@@ -212,20 +116,10 @@ export default async function BlogProcStatDaniUzZdanenePage() {
         })}
 
         <div className="ds-narrow">
-          <nav
-            aria-label="Navigace mezi sekcemi"
-            className="ds-bottom-nav no-print"
-          >
-            <Link href="/blog" className="ds-card__action-primary ds-bl">
-              <span aria-hidden="true">←</span> Zpět na blog
-            </Link>
-            <Link
-              href="/danova-reforma"
-              className="ds-card__action-primary ds-bl"
-            >
-              Daně na dvě pohlednice <span aria-hidden="true">→</span>
-            </Link>
-          </nav>
+          <BottomNav
+            prev={{ href: "/blog", label: "Zpět na blog" }}
+            next={{ href: "/danova-reforma", label: "Daně na dvě pohlednice" }}
+          />
 
           <ArticleFooterCta />
         </div>

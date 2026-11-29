@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
+import { ArticleHeader } from "@/components/ArticleHeader";
+import { Cz } from "@/components/Cz";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { TwoPostcards } from "@/components/TwoPostcards";
 import { buildPageMetadata } from "@/lib/metadata";
-import { czechNbsp } from "@/lib/czech-typography";
-import { Cz } from "@/components/Cz";
 
 const PAGE_URL = "/danova-reforma/implementace-eu";
 const PAGE_TITLE =
@@ -201,19 +201,13 @@ export default function ImplementaceEuPage() {
       <TaxSubNav active="implementace" />
 
       <article className="ds-narrow">
-        <header className="ds-article-head">
-          <div className="ds-meta">
-            <span className="ds-meta__accent">
-              Rozpracovaný návrh · Implementace v praxi
-            </span>
-            <span className="ds-meta__rest">
-              <span>Daniel Steigerwald</span>
-              <span aria-hidden="true">/</span>
-              <time dateTime="2026-11-25">25.&nbsp;11.&nbsp;2026</time>
-            </span>
-          </div>
-          <h1 className="ds-h1">{czechNbsp(PAGE_TITLE)}</h1>
-        </header>
+        <ArticleHeader
+          rubric="Rozpracovaný návrh · Implementace v praxi"
+          title={PAGE_TITLE}
+          leadingMeta={["Daniel Steigerwald"]}
+          date="25. 11. 2026"
+          isoDate="2026-11-25"
+        />
 
         <p className="ds-body ds-body--ink">
           Hlavní text{" "}
