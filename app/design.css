@@ -2041,11 +2041,25 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   .ds-figure__hint {
     display: none;
   }
+
+  .ds-figure__caption {
+    text-align: end;
+  }
 }
 
 .ds-figure__hint {
   font-family: var(--font-mono);
   font-size: var(--ds-step--2);
+  color: var(--ink-faint);
+}
+
+.ds-figure__caption {
+  font-size: var(--ds-step--2);
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.ds-figure__credit {
   color: var(--ink-faint);
 }
 
@@ -2069,6 +2083,10 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
   .ds-figure__hint {
     display: none;
+  }
+
+  .ds-figure__caption {
+    text-align: end;
   }
 }
 

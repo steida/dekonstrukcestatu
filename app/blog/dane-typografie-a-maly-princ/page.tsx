@@ -142,22 +142,25 @@ export default async function BlogDaneTypografieMalyPrincPage() {
         <figure
           className="ds-figure ds-figure--hero"
           aria-describedby="hero-matylda-popis"
-          title={
-            "Pejsek, kočička a třetí kamarád (PAQ Research, CVF a IDEA) vaří dort; vpravo Malý princ se dvěma pohlednicemi\nMatylda (6 let), 2026 · fixa na papíře (0 % AI)"
-          }
         >
           <div
             className="ds-figure__frame"
             dangerouslySetInnerHTML={{ __html: heroSvg }}
           />
           <p id="hero-matylda-popis" hidden>
-            Pejsek, kočička a třetí kamarád (PAQ Research, CVF a IDEA) vaří
-            dort; vpravo Malý princ se dvěma pohlednicemi. Matylda (6 let), 2026
-            · fixa na papíře (0 % AI). Bauhaus koláž z ručně kreslených tahů
-            fixou: vlevo tři zvířátka pod deseti oblouky, uprostřed modré
-            spirály větru a červené X, vpravo žluté slunce a Malý princ na
-            planetě se dvěma obálkami.
+            Bauhaus koláž z ručně kreslených tahů fixou: vlevo tři zvířátka pod
+            deseti oblouky, uprostřed modré spirály větru a červené X, vpravo
+            žluté slunce a Malý princ na planetě se dvěma obálkami.
           </p>
+          <figcaption className="ds-figure__caption ds-bl">
+            {czechNbsp(
+              "Pejsek, kočička a třetí kamarád (PAQ Research, CVF a IDEA) vaří dort; vpravo Malý princ se dvěma pohlednicemi.",
+            )}
+            <br />
+            <span className="ds-figure__credit">
+              {czechNbsp("Matylda (6 let), 2026 · fixa na papíře (0 % AI)")}
+            </span>
+          </figcaption>
         </figure>
 
         <div className="ds-narrow">
@@ -195,7 +198,6 @@ export default async function BlogDaneTypografieMalyPrincPage() {
                 key={segment.key}
                 className="ds-figure"
                 aria-describedby={`${segment.key}-popis`}
-                title={segment.caption}
               >
                 {/* Browsers make the frame focusable only when it scrolls (narrow screens). */}
                 <div
@@ -204,11 +206,14 @@ export default async function BlogDaneTypografieMalyPrincPage() {
                 />
                 {/* Hidden, yet still the region's description */}
                 <p id={`${segment.key}-popis`} hidden>
-                  {segment.caption} {segment.description}
+                  {segment.description}
                 </p>
                 <p className="ds-figure__hint ds-bl" aria-hidden="true">
                   Diagram posuňte do strany →
                 </p>
+                <figcaption className="ds-figure__caption ds-bl">
+                  {czechNbsp(segment.caption)}
+                </figcaption>
               </figure>
             );
           }
