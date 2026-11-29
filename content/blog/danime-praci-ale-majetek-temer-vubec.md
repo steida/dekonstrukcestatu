@@ -23,7 +23,7 @@ Ve středu 25. 11. 2026 vyšel na iROZHLASu psaný výtah z dalšího dílu — 
 
 | Bod | Tvrzení v iROZHLASu | Typ chyby / verdikt | Realita v jedné větě |
 |---:|---|---|---|
-| **1** | „Daníme majetek téměř vůbec“ *(titulek)* | **Metodologická chyba** | Vyhodil pod čáru firemní daň (5. nejvyšší v EU) — s ní jsme přesně na mediánu EU. |
+| **1** | „Daníme majetek téměř vůbec“ *(titulek)* | **Metodologická chyba** | Vyhodil pod čáru firemní daň (5. nejvyšší v EU) — s ní je Česko přesně na mediánu EU. |
 | **2** | „Práci daníme nadprůměrně“ | **Shoda v diagnóze** *(rozpor v léčbě)* | Pravda — ale reforma PAQ srazí zdanění práce jen o 0,1 bodu HDP a celkově zvedne daně o 73 mld. Kč. |
 | **3** | „Rychlejší odpisy pro firmy“ | **Shoda v principu** *(rozpor v léčbě)* | Souhlas — ale PAQ je rozbije výjimkami a nižší inkaso dohání vyšší firemní daní (22–23 %). |
 | **4** | „Daňový ráj pro kapitálové příjmy“ | **Faktická + metodologická chyba** | V datech EK vybírá český stát nad mediánem EU; pod „normou“ PAQ (171 mld.) je 20 z 27 zemí. |
@@ -90,7 +90,7 @@ Nulová daň při prodeji firemního podílu brání dvojímu zdanění — firm
 
 > „Máme také například daň z nemovitosti, která není vázaná na hodnotu nemovitosti. Nemáme žádnou majetkovou daň, dědickou daň a podobně. Jsme tedy unikátní v tom, že nám všechny tyto daně chybějí.“
 
-**Skrytá politická volba vydávaná za vědu:** Že nám majetková či dědická daň „chybějí“, není vědecký fakt, ale politické přání — devět evropských zemí daň z bohatství zrušilo.
+**Skrytá politická volba vydávaná za vědu:** Že Česku majetková či dědická daň „chybějí“, není vědecký fakt, ale politické přání — devět evropských zemí daň z bohatství zrušilo.
 
 Kombinace nulových osobních daní z prodeje po časovém testu, z dědictví a z bohatství je v EU skutečně vzácná. Samotnou daň z bohatství ale nemá **29 ze 32 sledovaných zemí** (devět evropských států ji od roku 1994 zrušilo). Nejde tedy o „prázdný řádek“, nýbrž o jiný daňový mix: český stát kapitál daní u zdroje přes firmy místo dodatečných daní z držby a ze smrti (viz bod 1).
 

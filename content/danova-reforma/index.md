@@ -95,7 +95,7 @@ Jádro tohoto systému není můj výmysl — už v 80. letech ho navrhli ekonom
 
 Tady se hodí krátké ankap okénko. Anarchokapitalismus je užitečný model reality (a pro některé i ideál), protože — přesně k tomu modely jsou — abstrahuje vybrané principy pro jejich lepší pochopení.
 
-Než se zeptáme na daně, jedna důležitá poznámka: ankap není žádná záruka, že lidé většinově nebudou chtít hlouposti nebo nespravedlnosti. NAP (princip neagrese) a podobné morální imperativy jsou spíš teologie — jakýsi centrální plán ankapu, protože NAP nelze jednou provždy přesně specifikovat. Když si nakreslíte úsečku, na jejímž jednom konci je totální ankap a na druhém totální stát, neexistuje přesný bod, ve kterém by šlo říct: *tady končí stát a tady začíná ankap*. Ankap se od státu liší jednou jedinou věcí — **demonopolizací**, tedy konkurencí a možností výběru. A protože člověk nepoptává jednu jedinou věc, ale věcí nesčetně, žijeme v mixu svobody a nesvobody.
+Než se zeptáme na daně, jedna důležitá poznámka: ankap není žádná záruka, že lidé většinově nebudou chtít hlouposti nebo nespravedlnosti. NAP (princip neagrese) a podobné morální imperativy jsou spíš teologií — jakýmsi centrálním plánem ankapu, protože NAP nelze jednou provždy přesně specifikovat. Když si nakreslíte úsečku, na jejímž jednom konci je totální ankap a na druhém totální stát, neexistuje přesný bod, ve kterém by šlo říct: *tady končí stát a tady začíná ankap*. Ankap se od státu liší jednou jedinou věcí — **demonopolizací**, tedy konkurencí a možností výběru. A protože člověk nepoptává jednu jedinou věc, ale věcí nesčetně, žijeme v mixu svobody a nesvobody.
 
 *(Technická poznámka: naprostý ankap existuje nad státy — státy žijí v ankapu, nad nimi už žádný další stát není. Mezinárodní právo, kterého se státisté tak rádi dovolávají, je doslova ankap. Jenže to jsme se definičně posunuli do vesmíru. Vraťme se na zem.)*
 
@@ -118,7 +118,7 @@ Pokud by na tom většina zákazníků opravdu trvala (třeba tím, že by plati
 Jak říkal Thomas Sowell: *neexistují řešení, jen trade-offy*. A na stole jsou nakonec jen dvě možnosti:
 
 1. **Dobrovolná platba za služby (jako Spotify) — nebo ve státě paušální poplatek (poll tax):** Lidé platí cenu služby a nepenalizují bohaté za úspěch — pak není co kontrolovat, odpadá finančák i řešení nákladů.
-2. **Většina chce, aby bohatí platili víc a chudí nic:** Pak se minimálnímu oddělení podnikatelských nákladů od soukromé spotřeby z principu nevyhneme — a nejméně škodlivá cesta jsou **dvě pohlednice a dva parametry** (Hall–Rabushka).
+2. **Většina chce, aby bohatí platili víc a chudí nic:** Pak se minimálnímu oddělení podnikatelských nákladů od soukromé spotřeby z principu nevyhneme — a nejméně škodlivou cestou jsou **dvě pohlednice a dva parametry** (Hall–Rabushka).
 
 Všechno ostatní — dnešní český slepenec, ale i 224stránkové návrhy na přelaďování sedmi různých daní, cenových map, dědictví, časových testů a speciálních výjimek — je jen drahé sociální inženýrství. Složitost v daních totiž neslouží chudým. Slouží hlavně k tomu, aby běžný člověk netušil, kolik mu stát skutečně bere.
 

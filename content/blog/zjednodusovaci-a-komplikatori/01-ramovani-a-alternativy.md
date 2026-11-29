@@ -188,7 +188,7 @@ Aby byla kritika studie PAQ Research, CVF a IDEA neprůstřelná a intelektuáln
 ### Citace 2 — Otevřená kapitulace před transparentností daní (str. 56)
 > „Nízká srozumitelnost daňového systému omezuje informovanost veřejnosti o skutečném rozsahu a struktuře zdanění, a tím tak snižuje tlak na efektivní a férovou tvorbu daňové politiky. Příkladem nedostatků je daňové zatížení zaměstnanců, které je částečně skryto ve vysokém pojistném placeném zaměstnavatelem. Sjednocení základů pro zdanění práce, které zmiňujeme výše, by vedly ke zlepšení situace a doporučuje je i Mirrlees Review (Mirrlees, 2011). Jejich zavedení by znamenalo výraznou změnu konstrukce zdanění příjmů fyzických osob. I z toho důvodu není zvýšení transparentnosti mezi hlavními cíli námi navrhované reformy.“
 
-- **Komentář:** Autoři sami uznávají, že skryté odvody zaměstnavatele jsou nedostatek a sjednocení základů by pomohlo — jenže kvůli náročnosti změny konstrukce DPFO nechávají v návrhu starý stav, takže občan skutečnou cenovku státu dál nevidí.
+- **Komentář:** Autoři sami uznávají, že skryté odvody zaměstnavatele jsou nedostatkem a sjednocení základů by pomohlo — jenže kvůli náročnosti změny konstrukce DPFO nechávají v návrhu starý stav, takže občan skutečnou cenovku státu dál nevidí.
 
 ### Citace 3 — Zbytečný kolotoč státu: vlastní citace proti státu jako přerozdělovači (str. 18)
 > „...dolní pětina pracujících domácností odvedla v roce 2024 na daních a pojistném cca 69 miliard Kč, zatímco na dávkách státní sociální podpory a hmotné nouze jim je vyplaceno cca 5 miliard korun ročně (Vilím, 2024). To s sebou nese dodatečné náklady na daňovou a dávkovou administraci.“

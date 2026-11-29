@@ -50,7 +50,7 @@ PAQ tím popírá vlastní zákaz z [*Chytřejších daní* (s. 68)](https://www
 | **Národní účty (`nama_10_pe`)** | **14,3 %** | **14,2 %** | 14,2 % | **10./27** *(na průměru EU; pod BE, NL, PL, SI)* |
 | *Kontext: solo OSVČ (15+)* | *13,3 %* | *9,3 %* | *12,4 %* | *3./27 (OSVČ se zam. jen 2,2 % vs. 4,4 %)* |
 
-V národních účtech jsme přesně na průměru EU (férový kontext *solo* OSVČ v posledním řádku jen podtrhuje zbytečnost faulu s „22 %“). Recyklovaný **Graf 1** z r. **2022** má navíc u **nemovitostí** (NACE L) chybu **+16 p. b.**: kreslí EU-27 na **~42,7 %**, ačkoli Eurostat (`lfsa_esgan2 / lfsa_egan2`, 2022) vykazuje **25,5 %** (15–64), resp. **27,0 %** (15+) — puntík se podezřele kryje s ČR 15+ = 43,2 %.
+V národních účtech je Česko přesně na průměru EU (férový kontext *solo* OSVČ v posledním řádku jen podtrhuje zbytečnost faulu s „22 %“). Recyklovaný **Graf 1** z r. **2022** má navíc u **nemovitostí** (NACE L) chybu **+16 p. b.**: kreslí EU-27 na **~42,7 %**, ačkoli Eurostat (`lfsa_esgan2 / lfsa_egan2`, 2022) vykazuje **25,5 %** (15–64), resp. **27,0 %** (15+) — puntík se podezřele kryje s ČR 15+ = 43,2 %.
 
 ---
 

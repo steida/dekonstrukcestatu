@@ -22,13 +22,13 @@ Pojďme se podívat, jak spolu souvisí daně, typografie a Malý princ.
 
 Vezměme si dnešní českou debatu o daních. Na jedné straně stojí 224stránková studie [*Chytřejší daně*](/blog/dekonstrukce-statu-vs-chytrejsi-dane) od PAQ Research, CVF a IDEA. Působí, jako kdyby tým prošel všechny myslitelné způsoby zdanění na světě a naházel je do jednoho kotle jako pejsek s kočičkou, když vařili dort. Od oborových paušálů a tří pásem tichého vína přes cenové mapy nemovitostí až po dědickou daň a zvažovanou daň z odchodu ze země.
 
-Každá přísada má v té studii vlastní graf, tabulku i dobrý úmysl. Jenže dohromady z takového dortu bolí břicho. Opačným směrem jdou naše **[Daně na dvě pohlednice](/danova-reforma)** — neptáme se, co ještě do už tak dost komplikovaného systému výběru daní přihodit, ale co všechno z něj můžeme vyhodit.
+Každá přísada má v té studii vlastní graf, tabulku i dobrý úmysl. Jenže dohromady z takového dortu bolí břicho. Opačným směrem jdou **[Daně na dvě pohlednice](/danova-reforma)** — neptám se, co ještě do už tak dost komplikovaného systému výběru daní přihodit, ale co všechno z něj jde vyhodit.
 
 Autor *Malého prince* Antoine de Saint-Exupéry to vystihl v knize *Země lidí* (1939):
 
 > „Dokonalosti není dosaženo tehdy, když už není co přidat, ale tehdy, když už není co odebrat.“
 
-Proč jsou naše Daně na dvě pohlednice právě **dvě** (jedna pro člověka se mzdou a druhá pro podnikání), a ne jen jedna? Stačí myšlenkový experiment: zkusme vyhodit **odečitatelné náklady** a vybírat daň ze všeho, co přijde na účet. Hned narazíte na Saint-Exupéryho zeď. Stát pak topenáři zdaní nejen jeho patnáctitisícový výdělek, ale i kotel za 85 tisíc — a vyrobí kaskádovou daň z obratu, kdy se totéž zboží zdaní při každém přeprodeji, což zničí specializaci i malé firmy.
+Proč jsou Daně na dvě pohlednice právě **dvě** (jedna pro člověka se mzdou a druhá pro podnikání), a ne jen jedna? Stačí myšlenkový experiment: zkusme vyhodit **odečitatelné náklady** a vybírat daň ze všeho, co přijde na účet. Hned narazíte na Saint-Exupéryho zeď. Stát pak topenáři zdaní nejen jeho patnáctitisícový výdělek, ale i kotel za 85 tisíc — a vyrobí kaskádovou daň z obratu, kdy se totéž zboží zdaní při každém přeprodeji, což zničí specializaci i malé firmy.
 
 A když stát naopak dovolí odečíst každou odchozí platbu z účtu, spadne daňový výběr za týden na nulu. Dokonalost neznamená „nula pravidel“ — znamená bod, ze kterého už nemůžete vyndat jediný šroubek, aniž by se konstrukce rozpadla.
 
@@ -84,7 +84,7 @@ A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS �
 
 ### 1. Čtyři konstanty a živá geometrická škála
 
-Místo desítek ručně laděných velikostí definujeme v `:root` jen meze viewportu `320 → 1152 px` a **čtyři typografické konstanty**: rozsah základního písma `18 → 20 px` a poměr modulární škály `1.15 → 1.22`. Díky běžné funkci `pow()` a nové `progress()` (Baseline 2026: Chrome 138+, Safari 26+, Firefox 155+) se celá osmistupňová škála počítá živě přímo v prohlížeči:
+Místo desítek ručně laděných velikostí definuji v `:root` jen meze viewportu `320 → 1152 px` a **čtyři typografické konstanty**: rozsah základního písma `18 → 20 px` a poměr modulární škály `1.15 → 1.22`. Díky běžné funkci `pow()` a nové `progress()` (Baseline 2026: Chrome 138+, Safari 26+, Firefox 155+) se celá osmistupňová škála počítá živě přímo v prohlížeči:
 
 ```css
 :root {
@@ -130,7 +130,7 @@ Starší prohlížeče bez podpory funkce `progress()` automaticky použijí zá
 
 ### 2. Celočíselný rytmus 1rlh
 
-Vertikální rytmus celého webu stojí na jediné jednotce: základní výšce řádku kořenového elementu `1rlh`. Pomocí funkce `round(nearest, ..., 1px)` roste z **30 px** na mobilu po **33 px** na desktopu — záměrně po celých pixelech, aby se v prohlížeči nenasčítaly zlomkové chyby. I když u kompaktního obsahu článku nebo hlavičky tabulky použijeme párový půlkrok (`0.5rlh + 1.5rlh = 2rlh`), každý blok v součtu drží celočíselný násobek:
+Vertikální rytmus celého webu stojí na jediné jednotce: základní výšce řádku kořenového elementu `1rlh`. Pomocí funkce `round(nearest, ..., 1px)` roste z **30 px** na mobilu po **33 px** na desktopu — záměrně po celých pixelech, aby se v prohlížeči nenasčítaly zlomkové chyby. I když u kompaktního obsahu článku nebo hlavičky tabulky používám párový půlkrok (`0.5rlh + 1.5rlh = 2rlh`), každý blok v součtu drží celočíselný násobek:
 
 ```css
 :root {
@@ -219,9 +219,9 @@ Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrom
 
 ### 4. Okraje bez driftu, obrázky na mřížce a em breakpointy
 
-I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i linky v hlavičce a tabulkách proto kreslíme přes `box-shadow` (**0 px** výšky). Kde zůstal skutečný `border` (mezi položkami seznamů, nad nadpisy článku a u bloků kódu), odečteme jeho pixel z odsazení přes `calc(var(--v-1) - 1px)`.
+I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i linky v hlavičce a tabulkách proto kreslím přes `box-shadow` (**0 px** výšky). Kde zůstal skutečný `border` (mezi položkami seznamů, nad nadpisy článku a u bloků kódu), odečítám jeho pixel z odsazení přes `calc(var(--v-1) - 1px)`.
 
-A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držíme v pixelech (`clamp(16px, 3vi, 24px)`) a rozvržení přepínají výhradně typografické breakpointy `40em`, `48em` a `64em`:
+A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držím v pixelech (`clamp(16px, 3vi, 24px)`) a rozvržení přepínají výhradně typografické breakpointy `40em`, `48em` a `64em`:
 
 ```css
 :root {

@@ -152,7 +152,7 @@ Zatímco slogan „dvě pohlednice“ působí dokonale čistě, skutečné ekon
 #### Proč úroky u běžných firem a lidí mizí z obou pohlednic
 V originálním H&R si nefinanční firma **nemůže odečíst zaplacené úroky** na Form 2 a fyzická osoba (ani firma) **nedaní přijaté úroky** na Form 1 ani Form 2. Důvod je čistě ekonomický:
 - Úrok je pouze přerozdělením výnosu z reálného aktiva mezi vlastníka a věřitele. Protože celý peněžní tok z reálného aktiva už podléhá 19% dani na Form 2 u dlužníka (který aktivum provozuje), úrokový tok je už „zdaněn u zdroje“.
-- Tím zcela mizí **daňové zvýhodnění dluhu oproti vlastnímu kapitálu (*debt bias*)**, které v současných systémech (kde jsou úroky náklad a dividendy nikoli) motivuje firmy k nadměrnému zadlužování.
+- Tím zcela mizí **daňové zvýhodnění dluhu oproti vlastnímu kapitálu (*debt bias*)**, které v současných systémech (kde jsou úroky nákladem a dividendy nikoli) motivuje firmy k nadměrnému zadlužování.
 - Hall a Rabushka argumentují, že zrušení daně z úroků u věřitelů a odečitatelnosti u dlužníků okamžitě **stlačí tržní úrokové sazby dolů** (věřitel nepotřebuje kompenzaci za daň z úroku, dlužník nedostává daňové zvýhodnění dluhu — úrokový štít).
 
 #### Kde se čistá `R-base` láme: Banky a finanční zprostředkovatelé

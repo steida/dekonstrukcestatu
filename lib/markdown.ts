@@ -1262,6 +1262,243 @@ function rehypeExternalLinks() {
   };
 }
 
+const SUPERSCRIPT_TO_ASCII: Record<string, string> = {
+  "⁰": "0",
+  "¹": "1",
+  "²": "2",
+  "³": "3",
+  "⁴": "4",
+  "⁵": "5",
+  "⁶": "6",
+  "⁷": "7",
+  "⁸": "8",
+  "⁹": "9",
+};
+
+const ASCII_TO_SUPERSCRIPT: Record<string, string> = {
+  "0": "⁰",
+  "1": "¹",
+  "2": "²",
+  "3": "³",
+  "4": "⁴",
+  "5": "⁵",
+  "6": "⁶",
+  "7": "⁷",
+  "8": "⁸",
+  "9": "⁹",
+};
+
+const SUPERSCRIPT_RE = /[¹²³⁴⁵⁶⁷⁸⁹][⁰¹²³⁴⁵⁶⁷⁸⁹]*/g;
+const LEADING_SUPERSCRIPT_RE = /^([¹²³⁴⁵⁶⁷⁸⁹][⁰¹²³⁴⁵⁶⁷⁸⁹]*)(?=\s)/;
+// Skip SI/metric units (m², km², 100m², m/s², m³) and statistics (R²) on ²/³.
+const UNIT_BEFORE_SQUARE_CUBE_RE = /(?:^|[\s(/„“\d])(?:[kcmd]?m|s|R)$/;
+const FN_SKIP_TAGS = new Set([
+  "a",
+  "code",
+  "pre",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "svg",
+  "math",
+  "script",
+  "style",
+]);
+
+function decodeSuperscript(token: string): number {
+  let digits = "";
+  for (const ch of token) {
+    digits += SUPERSCRIPT_TO_ASCII[ch] ?? "";
+  }
+  return Number.parseInt(digits, 10);
+}
+
+function encodeSuperscript(n: number): string {
+  return String(n)
+    .split("")
+    .map((d) => ASCII_TO_SUPERSCRIPT[d] ?? d)
+    .join("");
+}
+
+function addClass(node: Element, cls: string) {
+  const existing = node.properties?.className;
+  const list = Array.isArray(existing)
+    ? existing.map(String)
+    : typeof existing === "string"
+      ? [existing]
+      : [];
+  if (!list.includes(cls)) {
+    node.properties = { ...node.properties, className: [...list, cls] };
+  }
+}
+
+/**
+ * Automatically turns plain Unicode superscript footnote markers (`¹`, `²`, …)
+ * into bidirectional links whenever a document has a `## Poznámky pod čarou`
+ * section, keeping `.md` source files clean for GitHub and `llms-full.txt`.
+ */
+function rehypeLinkFootnotes() {
+  return () => (tree: Root) => {
+    const headingIndex = tree.children.findIndex(
+      (child) =>
+        child.type === "element" &&
+        child.tagName === "h2" &&
+        hastToString(child).replace(/\s+/g, " ").trim() ===
+          "Poznámky pod čarou",
+    );
+    if (headingIndex === -1) return;
+
+    // 1. Collect footnote definition paragraphs under `## Poznámky pod čarou`.
+    const definedNotes = new Map<number, Element>();
+    for (let i = headingIndex + 1; i < tree.children.length; i++) {
+      const node = tree.children[i];
+      if (node.type !== "element") continue;
+      if (node.tagName === "h2" || node.tagName === "hr") break;
+      if (node.tagName !== "p") continue;
+
+      const first = node.children[0];
+      if (!first || first.type !== "text") continue;
+      const match = first.value.match(LEADING_SUPERSCRIPT_RE);
+      if (!match) continue;
+
+      const num = decodeSuperscript(match[1]);
+      if (!Number.isFinite(num) || definedNotes.has(num)) continue;
+
+      node.properties = { ...node.properties, id: `fn-${num}` };
+      addClass(node, "ds-fn-item");
+      definedNotes.set(num, node);
+    }
+
+    if (definedNotes.size === 0) return;
+
+    // 2. Link matching Unicode superscripts in the body before the footnotes heading.
+    const refCounts = new Map<number, number>();
+
+    const linkBodyNode = (node: Element) => {
+      if (FN_SKIP_TAGS.has(node.tagName) || hasClass(node, "katex")) return;
+
+      const nextChildren: ElementContent[] = [];
+      let changed = false;
+
+      for (const child of node.children) {
+        if (child.type === "element") {
+          linkBodyNode(child);
+          nextChildren.push(child);
+          continue;
+        }
+        if (child.type !== "text") {
+          nextChildren.push(child);
+          continue;
+        }
+
+        SUPERSCRIPT_RE.lastIndex = 0;
+        if (!SUPERSCRIPT_RE.test(child.value)) {
+          nextChildren.push(child);
+          continue;
+        }
+
+        SUPERSCRIPT_RE.lastIndex = 0;
+        let lastIndex = 0;
+        let match: RegExpExecArray | null;
+        let nodeChanged = false;
+
+        while ((match = SUPERSCRIPT_RE.exec(child.value)) !== null) {
+          const token = match[0];
+          const num = decodeSuperscript(token);
+          if (!definedNotes.has(num)) continue;
+
+          const before = child.value.slice(0, match.index);
+          if (
+            (token === "²" || token === "³") &&
+            UNIT_BEFORE_SQUARE_CUBE_RE.test(before)
+          ) {
+            continue;
+          }
+
+          nodeChanged = true;
+          if (match.index > lastIndex) {
+            nextChildren.push({
+              type: "text",
+              value: child.value.slice(lastIndex, match.index),
+            });
+          }
+
+          const count = (refCounts.get(num) ?? 0) + 1;
+          refCounts.set(num, count);
+          const refId = count === 1 ? `fnref-${num}` : `fnref-${num}-${count}`;
+
+          nextChildren.push({
+            type: "element",
+            tagName: "a",
+            properties: {
+              id: refId,
+              href: `#fn-${num}`,
+              className: ["ds-fn-ref"],
+              ariaLabel: `Poznámka pod čarou ${num}`,
+            },
+            children: [{ type: "text", value: token }],
+          });
+
+          lastIndex = match.index + token.length;
+        }
+
+        if (nodeChanged) {
+          changed = true;
+          if (lastIndex < child.value.length) {
+            nextChildren.push({
+              type: "text",
+              value: child.value.slice(lastIndex),
+            });
+          }
+        } else {
+          nextChildren.push(child);
+        }
+      }
+
+      if (changed) {
+        node.children = nextChildren;
+      }
+    };
+
+    for (let i = 0; i < headingIndex; i++) {
+      const node = tree.children[i];
+      if (node.type === "element") {
+        linkBodyNode(node);
+      }
+    }
+
+    // 3. Append back-links (`↩︎`) to every footnote that was referenced in the body.
+    for (const [num, noteEl] of definedNotes) {
+      const count = refCounts.get(num) ?? 0;
+      if (count === 0) continue;
+
+      for (let k = 1; k <= count; k++) {
+        const targetId = k === 1 ? `fnref-${num}` : `fnref-${num}-${k}`;
+        const label =
+          count === 1
+            ? `Zpět k textu (poznámka ${num})`
+            : `Zpět k textu (poznámka ${num}, výskyt ${k})`;
+        const glyph = count === 1 ? "↩\uFE0E" : `↩\uFE0E${encodeSuperscript(k)}`;
+
+        noteEl.children.push({ type: "text", value: "\u00A0" });
+        noteEl.children.push({
+          type: "element",
+          tagName: "a",
+          properties: {
+            href: `#${targetId}`,
+            className: ["ds-fn-back", "no-print"],
+            ariaLabel: label,
+          },
+          children: [{ type: "text", value: glyph }],
+        });
+      }
+    }
+  };
+}
+
 function prepareMarkdown(
   relativeFilePath: string,
   options: Pick<RenderOptions, "linkifyXHandles"> = {},
@@ -1323,6 +1560,7 @@ export async function renderMarkdownFile(
     .use(rehypeCustomHeadingIds(options.customHeadingId))
     // After heading ids are final, so the slugs never see U+00A0.
     .use(rehypeCzechNbsp)
+    .use(rehypeLinkFootnotes())
     .use(rehypeCollectToc(toc))
     .use(rehypeAccessibleKatexDisplay())
     .use(rehypeWrapTables())

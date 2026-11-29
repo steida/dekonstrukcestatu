@@ -2930,6 +2930,84 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   text-decoration-color: var(--accent-hover);
 }
 
+/* Clickable footnotes (rehypeLinkFootnotes): line-height: 0 keeps the glyph
+   strictly inside the 1rlh line box (0px grid drift) while compact inline
+   padding widens the tap area without bleeding into neighboring lines. */
+.ds-prose .ds-fn-ref {
+  text-decoration: none;
+  line-height: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding-block: 0.15em;
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
+  scroll-margin-top: var(--v-1);
+}
+
+.ds-prose .ds-fn-ref:hover {
+  text-decoration: underline;
+}
+
+.ds-prose .ds-fn-item {
+  position: relative;
+  scroll-margin-top: var(--v-1);
+}
+
+.ds-prose .ds-fn-item:target::before {
+  content: "";
+  position: absolute;
+  inset: 0.25em auto 0.25em -0.625rem;
+  width: 2px;
+  background: var(--accent);
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-prose .ds-fn-item:target::before {
+    inset: var(--bl-lock) auto 0 -0.625rem;
+  }
+}
+
+.ds-prose .ds-fn-back {
+  text-decoration: none;
+  line-height: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding-block: 0.15em;
+  padding-inline: 0.25em;
+  margin-inline: -0.15em;
+  color: var(--ink-muted);
+}
+
+.ds-prose .ds-fn-back:hover {
+  color: var(--accent);
+}
+
+.ds-prose .ds-fn-ref:target {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+@media (forced-colors: active) {
+  .ds-prose .ds-fn-item:target::before {
+    background: Highlight;
+  }
+
+  .ds-prose .ds-fn-ref:target {
+    outline: 1px solid Highlight;
+  }
+}
+
+@media print {
+  .ds-prose .ds-fn-ref {
+    color: inherit !important;
+    text-decoration: none !important;
+    background: none !important;
+  }
+
+  .ds-prose .ds-fn-item:target::before {
+    display: none;
+  }
+}
+
 .ds-prose :is(h2, h3, h4, h5) {
   position: relative;
 }
