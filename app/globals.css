@@ -313,10 +313,7 @@ details > summary:focus-visible {
     line-height: 1.85;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
+  :is(h1, h2, h3, h4):not(.ds-eyebrow),
   .ds-h1,
   .ds-h1-hero,
   .ds-h2,
@@ -325,7 +322,7 @@ details > summary:focus-visible {
   .ds-title-link {
     line-height: 1.25 !important;
     text-box: normal !important;
-    padding-block-start: 0 !important;
+    padding-block-start: var(--bl-pad, 0rlh) !important;
   }
 
   :is(.ds-eyebrow, .ds-meta) + :is(.ds-h1, .ds-h2, .ds-h3, .ds-h4) {
@@ -379,6 +376,10 @@ details > summary:focus-visible {
   pre,
   .postcard-card,
   .ds-callout,
+  .ds-cta-box,
+  .ds-card:not(.ds-card--flagship),
+  .ds-quickjump,
+  .ds-prevnext__card,
   .ds-press-card,
   .ds-press-photo,
   .ds-contacts,

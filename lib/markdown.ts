@@ -1049,25 +1049,67 @@ function rehypeShiki() {
   };
 }
 
-const LIST_BLOCK_TAGS = new Set([
-  "p",
-  "ul",
-  "ol",
-  "blockquote",
-  "pre",
-  "div",
-  "table",
-  "hr",
-  "h1",
-  "h2",
-  "h3",
-  "h4",
-  "h5",
-  "h6",
+const PHRASING_TAGS = new Set([
+  "a",
+  "abbr",
+  "audio",
+  "b",
+  "bdi",
+  "bdo",
+  "br",
+  "button",
+  "canvas",
+  "cite",
+  "code",
+  "data",
+  "datalist",
+  "del",
+  "dfn",
+  "em",
+  "i",
+  "img",
+  "input",
+  "ins",
+  "kbd",
+  "label",
+  "map",
+  "mark",
+  "math",
+  "meter",
+  "noscript",
+  "output",
+  "picture",
+  "progress",
+  "q",
+  "rp",
+  "rt",
+  "ruby",
+  "s",
+  "samp",
+  "select",
+  "slot",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "svg",
+  "time",
+  "u",
+  "var",
+  "video",
+  "wbr",
 ]);
 
 function isListBlockChild(node: ElementContent): boolean {
-  return node.type === "element" && LIST_BLOCK_TAGS.has(node.tagName);
+  return node.type === "element" && !PHRASING_TAGS.has(node.tagName);
+}
+
+function isIgnorableInPhrasing(node: ElementContent): boolean {
+  return (
+    node.type === "comment" ||
+    (node.type === "text" && node.value.trim().length === 0)
+  );
 }
 
 /**
@@ -1088,40 +1130,51 @@ function rehypeWrapCompoundListText() {
 
       const flushPhrasing = () => {
         const hasContent = phrasing.some(
-          (child) => child.type !== "text" || child.value.trim().length > 0,
+          (child) => !isIgnorableInPhrasing(child),
         );
-        if (hasContent) {
-          // Strip boundary-only newlines so the wrapped <p> stays clean.
-          while (phrasing.length > 0) {
-            const head = phrasing[0];
-            if (head.type !== "text" || head.value.trim().length > 0) break;
-            phrasing.shift();
+        if (!hasContent) {
+          for (const child of phrasing) {
+            if (child.type === "comment") nextChildren.push(child);
           }
-          while (phrasing.length > 0) {
-            const tail = phrasing[phrasing.length - 1];
-            if (tail.type !== "text" || tail.value.trim().length > 0) break;
-            phrasing.pop();
-          }
-          if (phrasing[0]?.type === "text") {
-            phrasing[0] = {
-              ...phrasing[0],
-              value: phrasing[0].value.replace(/^\s+/, ""),
-            };
-          }
-          const last = phrasing[phrasing.length - 1];
-          if (last?.type === "text") {
-            phrasing[phrasing.length - 1] = {
-              ...last,
-              value: last.value.replace(/\s+$/, ""),
-            };
-          }
-          nextChildren.push({
-            type: "element",
-            tagName: "p",
-            properties: {},
-            children: phrasing,
-          });
+          phrasing = [];
+          return;
         }
+
+        // Preserve boundary comments outside <p> and drop boundary-only whitespace.
+        const leadingComments: ElementContent[] = [];
+        const trailingComments: ElementContent[] = [];
+        while (phrasing.length > 0 && isIgnorableInPhrasing(phrasing[0])) {
+          const head = phrasing.shift()!;
+          if (head.type === "comment") leadingComments.push(head);
+        }
+        while (
+          phrasing.length > 0 &&
+          isIgnorableInPhrasing(phrasing[phrasing.length - 1])
+        ) {
+          const tail = phrasing.pop()!;
+          if (tail.type === "comment") trailingComments.unshift(tail);
+        }
+        if (phrasing[0]?.type === "text") {
+          phrasing[0] = {
+            ...phrasing[0],
+            value: phrasing[0].value.replace(/^\s+/, ""),
+          };
+        }
+        const last = phrasing[phrasing.length - 1];
+        if (last?.type === "text") {
+          phrasing[phrasing.length - 1] = {
+            ...last,
+            value: last.value.replace(/\s+$/, ""),
+          };
+        }
+        nextChildren.push(...leadingComments);
+        nextChildren.push({
+          type: "element",
+          tagName: "p",
+          properties: {},
+          children: phrasing,
+        });
+        nextChildren.push(...trailingComments);
         phrasing = [];
       };
 
@@ -1136,6 +1189,47 @@ function rehypeWrapCompoundListText() {
       flushPhrasing();
       node.children = nextChildren;
     });
+  };
+}
+
+/**
+ * Prevent short inline <code> chips from breaking across lines into two
+ * half-chips (e.g. `12 col`, `light-dark()`, `1rlh - 1cap`, `var(--v-1)`)
+ * without putting U+00A0 inside copyable CSS tokens. Chips <= 18 chars stay
+ * unbroken at all widths (320px+); chips 19-28 chars stay unbroken from 24em+.
+ * Skips <pre> blocks and table cells.
+ */
+function rehypeInlineCodeNowrap() {
+  const SKIP_PARENTS = new Set(["pre", "td", "th"]);
+  return () => (tree: Root) => {
+    const walk = (node: Root | Element) => {
+      for (const child of node.children) {
+        if (child.type !== "element") continue;
+        if (SKIP_PARENTS.has(child.tagName)) continue;
+        if (child.tagName === "code") {
+          const len = hastToString(child).length;
+          const cls =
+            len > 0 && len <= 18
+              ? "ds-code-nowrap"
+              : len <= 28
+                ? "ds-code-nowrap--md"
+                : null;
+          if (cls) {
+            const existing = child.properties?.className;
+            const list = Array.isArray(existing)
+              ? [...existing]
+              : typeof existing === "string"
+                ? [existing]
+                : [];
+            if (!list.includes(cls)) list.push(cls);
+            child.properties = { ...child.properties, className: list };
+          }
+          continue;
+        }
+        walk(child);
+      }
+    };
+    walk(tree);
   };
 }
 
@@ -1244,6 +1338,7 @@ export async function renderMarkdownFile(
     .use(rehypeEnglishLanguageParts())
     .use(rehypeExternalLinks())
     .use(rehypeShiki())
+    .use(rehypeInlineCodeNowrap())
     .use(rehypeStringify)
     .process(prepared);
 

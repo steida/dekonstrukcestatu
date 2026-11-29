@@ -361,6 +361,7 @@
 }
 
 .ds-disclosure__summary .ds-meta {
+  position: relative;
   text-box: normal;
   padding-block-start: 0;
   min-width: 0;
@@ -983,6 +984,12 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 .ds-subnav__link:focus-visible,
 .ds-sidebar__sticky a:focus-visible {
   outline-offset: -2px;
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-sidebar__sticky :is(a, button).ds-bl:focus-visible::after {
+    inset-inline: 2px;
+  }
 }
 
 /* The underline spans the label only, not the side padding */
@@ -1862,18 +1869,19 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   transition: color 150ms ease;
 }
 
+/* Keep inset-inline-start at 0 so the hit area never overlaps the trailing
+   digit or gap (avoids Firefox drag-selection truncation on IBAN / bios). */
 .ds-copy-btn::after {
   content: "";
   position: absolute;
   inset: -0.5rem;
+  inset-inline-start: 0;
 }
 
 .ds-copy-btn__icon {
   display: block;
-  width: 0.85em;
-  height: 0.85em;
-  min-width: 0.75rem;
-  min-height: 0.75rem;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 @media (hover: hover) {
@@ -2409,12 +2417,17 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 /* Inside the inline mobile switcher, use integer 1rlh metrics so opening the
    disclosure never pushes the article below off the baseline grid. */
 .ds-mobile-switcher .ds-disclosure__body {
-  padding: 0 0.5rem calc(var(--v-1) - 1px);
+  padding: 0.5rlh 0.5rem calc(0.5rlh - 1px);
 }
 
-.ds-mobile-switcher .ds-sidebar__group + .ds-sidebar__group {
-  margin-block-start: 0;
-  padding-block-start: calc(var(--v-1) - 1px);
+.ds-mobile-switcher .ds-sidebar__group {
+  margin-block-end: 0.5rlh;
+  padding-block-end: calc(0.5rlh - 1px);
+}
+
+.ds-mobile-switcher .ds-sidebar__group--top {
+  margin-block-start: 0.5rlh;
+  padding-block-start: calc(0.5rlh - 1px);
 }
 
 .ds-mobile-switcher .ds-sidebar__group-label {
@@ -2431,8 +2444,10 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   line-height: var(--v-1);
 }
 
+/* line-height: 1 keeps baseline alignment with the 1rlh title without pushing
+   the grid row to 1rlh + 1px across mixed font sizes. */
 .ds-mobile-switcher .ds-sidebar__code {
-  line-height: var(--v-1);
+  line-height: 1;
 }
 
 .ds-mobile-switcher .ds-sidebar__link--coded {
@@ -2988,6 +3003,18 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   box-decoration-break: clone;
 }
 
+.ds-prose code.ds-code-nowrap {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+@media (min-width: 24em) {
+  .ds-prose code.ds-code-nowrap--md {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
+
 .ds-prose blockquote code {
   background: var(--surface-elevated);
 }
@@ -3110,6 +3137,7 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   .ds-prose .ds-code pre,
   .ds-code pre {
     height: auto !important;
+    padding-block-end: var(--v-1);
     overflow: visible;
   }
 
@@ -3345,8 +3373,10 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 /* Hide JS-only interactive controls when scripting is disabled */
 @media (scripting: none) {
   .ds-theme-toggle,
+  .ds-header__sep:has(+ .ds-theme-toggle),
   .ds-copy-btn,
-  [data-grid-toggle] {
+  [data-grid-toggle],
+  .ds-btn-row:has(> [data-grid-toggle]) {
     display: none;
   }
 }

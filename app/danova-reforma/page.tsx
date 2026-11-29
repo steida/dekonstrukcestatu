@@ -62,19 +62,19 @@ export default async function DanovaReformaPage() {
 
       <TaxSubNav active="clanek" />
 
-      <div className="ds-article-banner">
-        <Image
-          src="/images/danova-reforma-header.webp"
-          alt="Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici"
-          width={1600}
-          height={640}
-          loading="eager"
-          fetchPriority="high"
-          className="ds-article-banner__img"
-        />
-      </div>
-
       <article className="ds-narrow">
+        <div className="ds-article-banner">
+          <Image
+            src="/images/danova-reforma-header.webp"
+            alt="Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici"
+            width={1600}
+            height={640}
+            loading="eager"
+            fetchPriority="high"
+            className="ds-article-banner__img"
+          />
+        </div>
+
         <header className="ds-article-head">
           <div className="ds-meta">
             <span className="ds-meta__accent">Daňová reforma</span>

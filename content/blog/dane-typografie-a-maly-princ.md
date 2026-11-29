@@ -8,7 +8,7 @@ Proto jsem pro vás připravil tento speciální článek: na první pohled tém
 
 <!-- GRID_TOGGLE -->
 
-Právě se vám přes celý web rozsvítily vodorovné linky typografické mřížky. Všimněte si, že spodky písmen, nadpisy, obrázky i bloky kódu sedí na nich — v celočíselných násobcích jediné základní výšky řádku (`1rlh`). Mřížku kdykoliv zapnete i vypnete zkratkou **`Shift + G`**.
+Právě se vám přes celý web rozsvítily vodorovné linky typografické mřížky. Všimněte si, že spodky písmen, nadpisy, obrázky i bloky kódu sedí na nich — v celočíselných násobcích jediné základní výšky řádku (`1rlh`). Mřížku kdykoliv zapnete i vypnete zkratkou **`Shift + G`**.
 
 Slouží jako rentgen pro kontrolu — bez něj drobné odchylky přehlédne lidské oko i AI (stejně jako člověk bez průhledné cenovky přehlédne skutečnou cenu státu).
 
@@ -44,7 +44,7 @@ Zákony fungují jako letitý zdrojový kód bez jediného refaktoringu — jen 
 
 ## Plynulá škála místo daňových pásem
 
-Zkuste teď na počítači pomalu zúžit a zase roztáhnout okno prohlížeče — nebo si tenhle článek otevřete na mobilu vedle notebooku. Velikost písma i nadpisů se plynule mění od malého telefonu `320 px` až po široký monitor `1152 px`. Bez jediného skoku. Škálu řídí jediný vzorec postavený na čtyřech konstantách.
+Zkuste teď na počítači pomalu zúžit a zase roztáhnout okno prohlížeče — nebo si tenhle článek otevřete na mobilu vedle notebooku. Velikost písma i nadpisů se plynule mění od malého telefonu `320 px` až po široký monitor `1152 px`. Bez jediného skoku. Škálu řídí jediný vzorec postavený na čtyřech konstantách.
 
 Většina webů to řeší jinak: pro mobil, tablet a monitor se zvlášť nastavují pevné velikosti písma, nadpisů i mezer. Jenže obrazovek je bezpočet — malé i velké mobily, skládací telefony, tablety na výšku i na šířku, notebooky, široké monitory, a k tomu čtenáři se zvětšeným písmem. Jakmile místo jednoho vzorce určíte pevné skoky (třeba při 640, 768 a 1024 px), musíte pro každý nadpis, kartu i okraj přidávat zvláštní pravidla a výjimky. Styly pak bobtnají jako daňový zákon — a na dalším displeji se to stejně rozpadne.
 
@@ -84,7 +84,7 @@ A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS �
 
 ### 1. Čtyři konstanty a živá geometrická škála
 
-Místo desítek ručně laděných velikostí definujeme v `:root` jen meze viewportu `320 → 1152 px` a **čtyři typografické konstanty**: rozsah základního písma `18 → 20 px` a poměr modulární škály `1.15 → 1.22`. Díky běžné funkci `pow()` a nové `progress()` (Baseline 2026: Chrome 138+, Safari 26+, Firefox 155+) se celá osmistupňová škála počítá živě přímo v prohlížeči:
+Místo desítek ručně laděných velikostí definujeme v `:root` jen meze viewportu `320 → 1152 px` a **čtyři typografické konstanty**: rozsah základního písma `18 → 20 px` a poměr modulární škály `1.15 → 1.22`. Díky běžné funkci `pow()` a nové `progress()` (Baseline 2026: Chrome 138+, Safari 26+, Firefox 155+) se celá osmistupňová škála počítá živě přímo v prohlížeči:
 
 ```css
 :root {
@@ -156,11 +156,17 @@ html {
 
 ### 3. Písmo usazené na účaří přes text-box-trim
 
-Pokud máte rozsvícenou mřížku, všimněte si, že písmena neplavou „někde uprostřed řádku“, ale spodní hranou sedí na linkách mřížky. Zařizuje to novinka Baseline 2026 — vlastnost `text-box: trim-both cap alphabetic` (Chrome 133+, Safari 18.2+, Firefox 154+). Ořízne prázdné místo nad verzálkami a pod účařím a zbytek dorovná posun `1rlh - 1cap` zaokrouhlený na layoutovou jednotku prohlížeče (`1/64 px`, aby se po desítkách odstavců nenasčítaly zlomkové chyby):
+Pokud máte rozsvícenou mřížku, všimněte si, že písmena neplavou „někde uprostřed řádku“, ale spodní hranou sedí na linkách mřížky. Zařizuje to novinka Baseline 2026 — vlastnost `text-box: trim-both cap alphabetic` (Chrome 133+, Safari 18.2+, Firefox 154+). Ořízne prázdné místo nad verzálkami a pod účařím a zbytek dorovná posun `1rlh - 1cap` zaokrouhlený na layoutovou jednotku prohlížeče (`1/64 px`, aby se po desítkách odstavců nenasčítaly zlomkové chyby):
 
 ```css
 :root {
   --bl-lock: round(nearest, 1rlh - 1cap, 0.015625px);
+}
+
+@supports (hanging-punctuation: first) {
+  :root {
+    --bl-lock: round(up, 1rlh - 1cap, 0.015625px);
+  }
 }
 
 @supports (text-box-trim: trim-both) {
@@ -184,7 +190,9 @@ Pokud máte rozsvícenou mřížku, všimněte si, že písmena neplavou „něk
 
 ### 4. Okraje bez driftu, obrázky na mřížce a em breakpointy
 
-I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Linky hlavičky, tabulek i rámečky karet a boxů proto kreslíme přes `box-shadow` (**0 px** výšky; pravý `1px` okraj odečtený přes `calc(var(--v-1) - 1px)` zůstává jen u oddělovačů nadpisů a bloků kódu). Protože `text-box-trim` už nechává mezeru `1rlh - 1cap` nad prvním řádkem textu, stačí každému textovému boxu jedno společné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držíme v pixelech (`clamp(16px, 3vi, 24px)`, aby velké písmo neukusovalo řádek), a rozvržení přepínají výhradně typografické breakpointy `40em`, `48em` a `64em`:
+I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i linky v hlavičce a tabulkách proto kreslíme přes `box-shadow` (**0 px** výšky). Kde zůstal skutečný `border` (mezi položkami seznamů, nad nadpisy článku a u bloků kódu), odečteme jeho pixel z odsazení přes `calc(var(--v-1) - 1px)`.
+
+A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držíme v pixelech (`clamp(16px, 3vi, 24px)`) a rozvržení přepínají výhradně typografické breakpointy `40em`, `48em` a `64em`:
 
 ```css
 :root {
@@ -240,7 +248,7 @@ Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna 
 }
 ```
 
-Bez JavaScriptu ale web není: Next.js a React v prohlížeči obsluhují navigaci, ruční přepínač motivu a samotnou mřížku `GridOverlay` (kromě `Shift + G` a `Esc` ji přepnete také kliknutím na tečku `·` v patičce nebo `Shift + klikem` na logo vlevo nahoře; dvanáct sloupců zapíná tlačítko `12 col` v liště vpravo dole).
+Bez JavaScriptu ale web není: Next.js a React v prohlížeči obsluhují navigaci, ruční přepínač motivu a samotnou mřížku `GridOverlay` (kromě `Shift + G` a `Esc` ji přepnete také kliknutím na tečku `·` v patičce nebo `Shift + klikem` na logo vlevo nahoře; dvanáct sloupců zapíná tlačítko `12 col` v liště vpravo dole).
 
 Za tímhle webem stojí čtveřice inspirací: **mezinárodní švýcarský typografický styl** Josefa Müller-Brockmanna, fluidní typografie **Utopia**, přístup *Intrinsic Web Design* **Jen Simmons** z týmu WebKitu (včetně `text-wrap: balance` a `pretty`) a tip **Namana Goela** na spojení jednotky `lh` s `text-box-trim`. Celý zdrojový kód webu je otevřený na [GitHubu](https://github.com/steida/dekonstrukcestatu) — můžete si ho prohlédnout, rozebrat nebo klidně převzít. Dobrý web i dobrý zákon totiž mají jednu věc společnou: má jít otevřít jejich zdroják a pochopit ho za jedno odpoledne.
 

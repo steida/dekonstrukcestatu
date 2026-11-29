@@ -88,7 +88,7 @@ export const CopyValue: FC<{
         className="ds-copy-btn no-print"
         data-status={status}
         aria-label={`Zkopírovat: ${label}`}
-        title={status === "copied" ? "Zkopírováno" : `Zkopírovat: ${label}`}
+        title={status === "copied" ? "Zkopírováno" : undefined}
       >
         <svg
           aria-hidden="true"
