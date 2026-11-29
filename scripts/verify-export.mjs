@@ -12,6 +12,7 @@ const EXPECTED_FILES = [
   "index.html",
   "publikace.html",
   "blog.html",
+  "blog/proc-stat-dani-uz-zdanene.html",
   "blog/dane-typografie-a-maly-princ.html",
   "blog/fact-check-svarcsystem.html",
   "blog/dekonstrukce-statu-vs-chytrejsi-dane.html",
@@ -52,6 +53,7 @@ const EXPECTED_FILES = [
   "images/og-danovy-raj-evropy.png",
   "images/og-svarcsystem.png",
   "images/og-dane-typografie-a-maly-princ.png",
+  "images/og-proc-stat-dani-uz-zdanene.png",
   "images/og-podpora.png",
   "images/logo.png",
   "images/danova-reforma-header.webp",
@@ -523,6 +525,7 @@ if (fs.existsSync(llmsPath)) {
   const llmsTxt = readText(llmsPath);
   for (const required of [
     "daniel@steigerwald.cz",
+    "/blog/proc-stat-dani-uz-zdanene",
     "/blog/dane-typografie-a-maly-princ",
     "/blog/fact-check-svarcsystem",
     "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
@@ -580,6 +583,7 @@ if (fs.existsSync(rssPath)) {
     }
   }
   for (const required of [
+    "/blog/proc-stat-dani-uz-zdanene",
     "/blog/dane-typografie-a-maly-princ",
     "/blog/fact-check-svarcsystem",
     "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
@@ -653,23 +657,32 @@ if (
   );
 }
 
-// 11. Article markers on /blog/dane-typografie-a-maly-princ were all replaced
-const typoHtmlPath = path.join(
-  OUT_DIR,
-  "blog",
-  "dane-typografie-a-maly-princ.html",
-);
-if (fs.existsSync(typoHtmlPath)) {
-  const typoHtml = fs.readFileSync(typoHtmlPath, "utf8");
-  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z_]+)\s*-->/.test(typoHtml)) {
+// 11. Article markers on diagram essays were all replaced and expected figures rendered
+const DIAGRAM_PAGE_EXPECTATIONS = [
+  {
+    rel: "blog/dane-typografie-a-maly-princ.html",
+    minFigures: 4,
+    desc: "hero + 3 diagrams",
+  },
+  {
+    rel: "blog/proc-stat-dani-uz-zdanene.html",
+    minFigures: 5,
+    desc: "5 diagrams",
+  },
+];
+for (const { rel, minFigures, desc } of DIAGRAM_PAGE_EXPECTATIONS) {
+  const pageHtmlPath = path.join(OUT_DIR, rel);
+  if (!fs.existsSync(pageHtmlPath)) continue;
+  const pageHtml = fs.readFileSync(pageHtmlPath, "utf8");
+  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z_]+)\s*-->/.test(pageHtml)) {
     errors.push(
-      "Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/blog/dane-typografie-a-maly-princ.html",
+      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/${rel}`,
     );
   }
-  const figureCount = (typoHtml.match(/<figure\b/g) ?? []).length;
-  if (figureCount < 4) {
+  const figureCount = (pageHtml.match(/<figure\b/g) ?? []).length;
+  if (figureCount < minFigures) {
     errors.push(
-      `Expected 4 <figure> blocks (hero + 3 diagrams) in out/blog/dane-typografie-a-maly-princ.html, found ${figureCount}`,
+      `Expected ${minFigures} <figure> blocks (${desc}) in out/${rel}, found ${figureCount}`,
     );
   }
 }

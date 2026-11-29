@@ -7,7 +7,7 @@
 - Kontakt (podcasty, debaty, přednášky): daniel@steigerwald.cz
 - GitHub: https://github.com/steida/dekonstrukcestatu
 - RSS: https://www.dekonstrukcestatu.cz/rss.xml
-- Výběr hlavních textů v plném znění (9 z 22 článků): https://www.dekonstrukcestatu.cz/llms-full.txt
+- Výběr hlavních textů v plném znění (10 z 23 článků): https://www.dekonstrukcestatu.cz/llms-full.txt
 
 ## Hlavní stránky
 
@@ -21,6 +21,7 @@
 
 ## Blog — Eseje a srovnání
 
+- [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene): Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.
 - [Jak spolu souvisí daně, typografie a Malý princ?](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ): Jak čtyři konstanty v CSS, celočíselná typografická mřížka (1rlh) a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice — proč jednoduchost a přirozené hranice fungují v typografii, v daních i ve státě (včetně živé mřížky a ukázek kódu).
 - [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane): Férové tříminutové srovnání dvou pohlednic (Hall–Rabushka) a 224stránkové studie Chytřejší daně (PAQ Research, CVF a IDEA, 2025) — tabulka v 8 oblastech, shody i zásadní rozdíly.
 

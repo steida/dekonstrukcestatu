@@ -188,7 +188,7 @@ Dokonce i mainstreamová OECD, jejíž data PAQ používá, v plném znění [*H
 
 ## 5. Primární zdroje
 
-1. **PAQ Research (16. 11. 2026, akt. 19. 11. 2026):** [*Daňový ráj Evropy. Kapitál a majetek na rozdíl od práce takřka nedaníme*](https://www.paqresearch.cz/post/kapital-majetek/) ([archiv](https://web.archive.org/web/20261127203111/https://www.paqresearch.cz/post/kapital-majetek/))
+1. **PAQ Research (16. 11. 2026, akt. 19. 11. 2026):** [*Daňový ráj Evropy. Kapitál a majetek na rozdíl od práce takřka nedaníme*](https://www.paqresearch.cz/post/kapital-majetek/) ([archiv](https://web.archive.org/web/20261129085121/https://www.paqresearch.cz/post/kapital-majetek/))
 2. **PAQ Research (2026):** [Datová příloha srovnání 32 zemí (Google Sheets)](https://docs.google.com/spreadsheets/d/1_2-fut5plsRD8-iAx5NWx3f-kDPgYjXjH7vB2xLJ914/edit?gid=116646897#gid=116646897)
 3. **PAQ Research (3. 6. 2026, P. Vilím & M. Žůček):** [*Česko vybírá na daních v přepočtu o 135 až 198 miliard méně než podobné země*](https://www.paqresearch.cz/post/vyber-dane-srovnani/) ([archiv](https://web.archive.org/web/20260813155622/https://www.paqresearch.cz/post/vyber-dane-srovnani/))
 4. **Evropská komise — DG TAXUD (2026):** [*Data on Taxation Trends (2026 edition, data za 2024)*](https://taxation-customs.ec.europa.eu/taxation-1/economic-analysis-taxation/data-taxation-trends_en) *(soubory `Part2_country_profiles.xlsx`, `Taxes on capital`, `Effective tax rates`, `Implicit tax rates`; doplněno o Eurostat `gov_10a_main` a `nasa_10_f_bs`)*

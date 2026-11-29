@@ -1,0 +1,242 @@
+<svg class="svg-i" viewBox="0 0 1600 640" role="img" aria-label="Inflace jako tichý spolupachatel: při 3% úroku a 2% inflaci ukrojí 15% srážková daň 0,45 procentního bodu, tedy 45 % skutečného jednoprocentního reálného výnosu" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .svg-i {
+      --b-blue: #1d63b8;
+      --b-yellow: #d9a11b;
+      --i-grid-op: 0.16;
+      font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+      color: var(--ink, #171614);
+    }
+    .svg-i text {
+      font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+      fill: var(--ink, #171614);
+    }
+    .svg-i .i-mono {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+    }
+    .svg-i .i-eyebrow {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      fill: var(--accent, #a81e1e);
+    }
+    .svg-i .i-tag {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-i .i-col-num {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-i .i-col-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      fill: var(--ink, #171614);
+    }
+    .svg-i .i-sub {
+      font-size: 17px;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-i .i-small {
+      font-size: 15px;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-i .i-footer {
+      font-size: 18px;
+      fill: var(--ink-muted, #524d46);
+    }
+
+    @keyframes iDashFlow {
+      to { stroke-dashoffset: -32; }
+    }
+    @keyframes iTaxPulse {
+      0%, 100% { stroke-opacity: 0.45; }
+      50% { stroke-opacity: 1; }
+    }
+    .svg-i .i-flow {
+      stroke-dasharray: 8 8;
+      animation: iDashFlow 1.3s linear infinite;
+    }
+    .svg-i .i-tax-pulse {
+      animation: iTaxPulse 3.6s ease-in-out infinite;
+    }
+
+    @media screen {
+      .dark .svg-i {
+        --b-blue: #6aa9f0;
+        --b-yellow: #e8bd4a;
+        --i-grid-op: 0.22;
+      }
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      :root:not(.light) .svg-i {
+        --b-blue: #6aa9f0;
+        --b-yellow: #e8bd4a;
+        --i-grid-op: 0.22;
+      }
+    }
+    @media print, (prefers-reduced-motion: reduce) {
+      .svg-i .i-flow,
+      .svg-i .i-tax-pulse {
+        animation: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Neutral diagonal hatch for empty inflation -->
+    <pattern id="i-hatch-infl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--ink-faint, #666057)" stroke-opacity="0.34" stroke-width="1.6" />
+    </pattern>
+    <!-- Crimson diagonal hatch for tax carved out of inflation -->
+    <pattern id="i-hatch-red" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--accent, #a81e1e)" stroke-opacity="0.32" stroke-width="1.8" />
+    </pattern>
+    <!-- Blue subtle hatch for kept real return -->
+    <pattern id="i-hatch-blue" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--b-blue)" stroke-opacity="0.16" stroke-width="1.5" />
+    </pattern>
+    <marker id="i-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1,1.5 L 8.5,5 L 1,8.5 Z" fill="var(--accent, #a81e1e)" />
+    </marker>
+  </defs>
+
+  <!-- Subtle column separator washes -->
+  <rect x="1044" y="62" width="528" height="504" fill="var(--surface, #efebe1)" fill-opacity="0.52" />
+
+  <!-- Top & bottom Swiss rules -->
+  <line x1="28" y1="62" x2="1572" y2="62" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.5" />
+  <line x1="28" y1="566" x2="1572" y2="566" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1.5" />
+
+  <!-- Column divider hairlines -->
+  <line x1="520" y1="62" x2="520" y2="566" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1.2" />
+  <line x1="1044" y1="62" x2="1044" y2="566" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.8" />
+
+  <!-- Header metadata -->
+  <text x="28" y="42" class="i-eyebrow">INFLACE JAKO TICHÝ SPOLUPACHATEL</text>
+  <text x="1572" y="42" text-anchor="end" class="i-tag">PŘÍKLAD ZE STUDIE CHYTŘEJŠÍ DANĚ (STR. 154)</text>
+
+  <!-- ================================================================
+       STEP 1 (x=28..500): 3 % NOMINAL INTEREST = 2 % INFLATION + 1 % REAL
+       Scale: 1.00 % = 104 px -> 3.00 % = 312 px (y=198..510)
+       ================================================================ -->
+  <g>
+    <text x="36" y="100" class="i-col-num">KROK 1 · VÝPIS Z BANKY</text>
+    <text x="36" y="132" class="i-col-title">Úrok 3 %, inflace 2 %</text>
+
+    <!-- Baseline 0% axis -->
+    <line x1="56" y1="510" x2="340" y2="510" stroke="var(--ink, #171614)" stroke-width="2" />
+    <text x="46" y="515" text-anchor="end" class="i-mono" font-size="14" style="fill: var(--ink-faint, #666057)">0 %</text>
+
+    <!-- Top label above full bar -->
+    <text x="152" y="182" text-anchor="middle" class="i-mono" font-size="22" font-weight="700">+3,00 % nominálně</text>
+
+    <!-- Top 1.00 %: Real Return (y=198..302, h=104) -->
+    <rect x="76" y="198" width="152" height="104" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--b-blue)" stroke-width="2.4" />
+    <rect x="76" y="198" width="152" height="104" fill="url(#i-hatch-blue)" />
+    <text x="152" y="246" text-anchor="middle" class="i-mono" font-size="24" font-weight="700" style="fill: var(--b-blue)">+1,00 %</text>
+    <text x="152" y="272" text-anchor="middle" class="i-small" style="fill: var(--b-blue)">reálný výnos</text>
+
+    <!-- Bottom 2.00 %: Inflation (y=302..510, h=208) -->
+    <rect x="76" y="302" width="152" height="208" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink-faint, #666057)" stroke-width="2" />
+    <rect x="76" y="302" width="152" height="208" fill="url(#i-hatch-infl)" />
+    <text x="152" y="400" text-anchor="middle" class="i-mono" font-size="24" font-weight="700" style="fill: var(--ink-muted, #524d46)">2,00 %</text>
+    <text x="152" y="426" text-anchor="middle" class="i-small">čistá inflace</text>
+
+    <!-- Right-side callout notes -->
+    <line x1="238" y1="250" x2="274" y2="250" stroke="var(--b-blue)" stroke-width="1.6" />
+    <text x="284" y="244" class="i-mono" font-size="16" font-weight="700" style="fill: var(--b-blue)">Jediný zisk</text>
+    <text x="284" y="268" class="i-small">skutečná kupní síla</text>
+
+    <line x1="238" y1="406" x2="274" y2="406" stroke="var(--ink-faint, #666057)" stroke-width="1.5" />
+    <text x="284" y="400" class="i-mono" font-size="16" font-weight="700" style="fill: var(--ink-muted, #524d46)">Papírový růst</text>
+    <text x="284" y="424" class="i-small">nezbohatl jsi ani o haléř</text>
+  </g>
+
+  <!-- ================================================================
+       STEP 2 (x=548..1020): STATE TAKES 15 % OF THE ENTIRE 3.00 % (= 0.45 p. b.)
+       ================================================================ -->
+  <g>
+    <text x="556" y="100" class="i-col-num">KROK 2 · VÝMĚR STÁTU</text>
+    <text x="556" y="132" class="i-col-title">15 % bere z celých 3 %</text>
+
+    <!-- Bracket covering full 3 % height -->
+    <path d="M 594,198 L 574,198 L 574,510 L 594,510" fill="none" stroke="var(--accent, #a81e1e)" stroke-width="2.4" />
+    <text x="556" y="354" text-anchor="middle" transform="rotate(-90 556 354)" class="i-mono" font-size="15" font-weight="700" style="fill: var(--accent, #a81e1e)">ZÁKLAD DANĚ = CELÁ 3,00 %</text>
+
+    <!-- Breakdown cards of the two pieces of the 15% tax -->
+    <!-- Card A: 15% of 1% real return = 0.15 p.b. -->
+    <rect x="614" y="206" width="320" height="92" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--accent, #a81e1e)" stroke-width="2" />
+    <rect x="614" y="206" width="10" height="92" fill="var(--accent, #a81e1e)" />
+    <text x="640" y="242" class="i-mono" font-size="18" font-weight="700">15 % × 1 % výnos</text>
+    <text x="640" y="274" class="i-mono" font-size="22" font-weight="700" style="fill: var(--accent, #a81e1e)">= 0,15 p. b.</text>
+
+    <!-- Card B: 15% of 2% inflation = 0.30 p.b. -->
+    <rect x="614" y="324" width="320" height="114" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--accent, #a81e1e)" stroke-width="2" />
+    <rect x="614" y="324" width="320" height="114" fill="url(#i-hatch-red)" />
+    <rect x="614" y="324" width="10" height="114" fill="var(--accent, #a81e1e)" />
+    <text x="640" y="362" class="i-mono" font-size="18" font-weight="700">15 % × 2 % inflace</text>
+    <text x="640" y="394" class="i-mono" font-size="22" font-weight="700" style="fill: var(--accent, #a81e1e)">= 0,30 p. b.</text>
+    <text x="640" y="420" class="i-small" style="fill: var(--accent, #a81e1e)">daň ze znehodnocení měny</text>
+
+    <!-- Total sum bar below -->
+    <line x1="614" y1="458" x2="934" y2="458" stroke="var(--ink, #171614)" stroke-width="2" />
+    <text x="614" y="492" class="i-mono" font-size="18" font-weight="700">CELKEM:</text>
+    <text x="934" y="494" text-anchor="end" class="i-mono" font-size="26" font-weight="700" style="fill: var(--accent, #a81e1e)">−0,45 p. b.</text>
+
+    <!-- Animated flowing crimson transfer arrow into Step 3 -->
+    <path d="M 944,252 L 992,252 L 992,268 L 1078,268" fill="none" stroke="var(--accent, #a81e1e)" stroke-width="3" class="i-flow" marker-end="url(#i-arr-red)" />
+    <path d="M 944,380 L 992,380 L 992,268" fill="none" stroke="var(--accent, #a81e1e)" stroke-width="3" class="i-flow" />
+  </g>
+
+  <!-- ================================================================
+       STEP 3 (x=1076..1560): ZOOMED REAL RETURN (1.00 % = 100 %)
+       Top 45 % = State (140 px: y=198..338)
+       Bottom 55 % = You (172 px: y=338..510)
+       ================================================================ -->
+  <g>
+    <text x="1080" y="100" class="i-col-num" style="fill: var(--accent, #a81e1e)">KROK 3 · REÁLNÝ DOPAD</text>
+    <text x="1080" y="132" class="i-col-title">Z 15 % je najednou 45 %</text>
+
+    <text x="1202" y="182" text-anchor="middle" class="i-mono" font-size="18" font-weight="700" style="fill: var(--b-blue)">DETAIL: 1,00 % REÁLNÝ VÝNOS</text>
+
+    <!-- Top 45 %: STATE TAKES 0.45 p.b. (h=140.4px -> y=198..338) -->
+    <rect x="1094" y="198" width="216" height="140" fill="var(--accent, #a81e1e)" fill-opacity="0.14" stroke="var(--accent, #a81e1e)" stroke-width="3" class="i-tax-pulse" />
+    <rect x="1094" y="198" width="216" height="140" fill="url(#i-hatch-red)" />
+    <!-- Subtle breakdown divider inside the 45 % block -->
+    <line x1="1114" y1="294" x2="1290" y2="294" stroke="var(--accent, #a81e1e)" stroke-opacity="0.45" stroke-width="1.2" />
+    <text x="1202" y="250" text-anchor="middle" class="i-mono" font-size="38" font-weight="700" style="fill: var(--accent, #a81e1e)">45 %</text>
+    <text x="1202" y="278" text-anchor="middle" class="i-mono" font-size="14" font-weight="700" style="fill: var(--accent, #a81e1e)">BERE STÁT</text>
+    <text x="1202" y="320" text-anchor="middle" class="i-mono" font-size="13" font-weight="500" style="fill: var(--ink, #171614); fill-opacity: 0.85">30 % inflace + 15 % výnos</text>
+
+    <!-- Bottom 55 %: YOU KEEP 0.55 p.b. (h=172px -> y=338..510) -->
+    <rect x="1094" y="338" width="216" height="172" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--b-blue)" stroke-width="2.5" />
+    <rect x="1094" y="338" width="216" height="172" fill="url(#i-hatch-blue)" />
+    <text x="1202" y="422" text-anchor="middle" class="i-mono" font-size="36" font-weight="700" style="fill: var(--b-blue)">55 %</text>
+    <text x="1202" y="452" text-anchor="middle" class="i-mono" font-size="14" font-weight="600" style="fill: var(--b-blue)">ZBYDE TOBĚ</text>
+    <text x="1202" y="478" text-anchor="middle" class="i-small">(+0,55 % reálně)</text>
+
+    <!-- Right-side punchline annotations -->
+    <line x1="1320" y1="268" x2="1348" y2="268" stroke="var(--accent, #a81e1e)" stroke-width="2" />
+    <text x="1358" y="256" class="i-mono" font-size="19" font-weight="700" style="fill: var(--accent, #a81e1e)">3× vyšší</text>
+    <text x="1358" y="280" class="i-small">než na papíře</text>
+    <text x="1358" y="302" class="i-small">psaných 15 %</text>
+
+    <line x1="1320" y1="424" x2="1348" y2="424" stroke="var(--ink-faint, #666057)" stroke-width="1.5" />
+    <text x="1358" y="416" class="i-mono" font-size="16" font-weight="700">A při 3% inflaci?</text>
+    <text x="1358" y="440" class="i-small">Reálný výnos = 0 %,</text>
+    <text x="1358" y="462" class="i-small" style="fill: var(--accent, #a81e1e)">reálně končíš −0,45 %.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="28" y="608" class="i-footer">Bez indexace inflace stát daní papírový růst i tehdy, když jsi reálně nezbohatl — totéž hrozí po zrušení časových testů.</text>
+  <text x="1572" y="608" text-anchor="end" class="i-mono" font-size="15" style="fill: var(--ink-faint, #666057)">DEKONSTRUKCE STÁTU · 2026</text>
+</svg>

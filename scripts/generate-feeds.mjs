@@ -24,8 +24,13 @@ function prepareForLlmsFull(raw, docUrl) {
   );
 }
 
-// Generate public/llms-full.txt from flagship texts (9 of 22 articles)
+// Generate public/llms-full.txt from flagship texts (10 of 23 articles)
 const flagshipDocs = [
+  {
+    file: "content/blog/proc-stat-dani-uz-zdanene.md",
+    url: `${SITE_URL}/blog/proc-stat-dani-uz-zdanene`,
+    label: "Proč stát daní už zdaněné?",
+  },
   {
     file: "content/blog/dane-typografie-a-maly-princ.md",
     url: `${SITE_URL}/blog/dane-typografie-a-maly-princ`,
@@ -75,7 +80,7 @@ const flagshipDocs = [
   },
 ];
 
-const TOTAL_ARTICLES = 22;
+const TOTAL_ARTICLES = 23;
 
 const LLMS_TXT = `# Dekonstrukce státu
 
@@ -100,6 +105,7 @@ const LLMS_TXT = `# Dekonstrukce státu
 
 ## Blog — Eseje a srovnání
 
+- [Proč stát daní už zdaněné?](${SITE_URL}/blog/proc-stat-dani-uz-zdanene): Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.
 - [Jak spolu souvisí daně, typografie a Malý princ?](${SITE_URL}/blog/dane-typografie-a-maly-princ): Jak čtyři konstanty v CSS, celočíselná typografická mřížka (1rlh) a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice — proč jednoduchost a přirozené hranice fungují v typografii, v daních i ve státě (včetně živé mřížky a ukázek kódu).
 - [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](${SITE_URL}/blog/dekonstrukce-statu-vs-chytrejsi-dane): Férové tříminutové srovnání dvou pohlednic (Hall–Rabushka) a 224stránkové studie Chytřejší daně (PAQ Research, CVF a IDEA, 2025) — tabulka v 8 oblastech, shody i zásadní rozdíly.
 
@@ -179,6 +185,13 @@ function escapeXml(str) {
 }
 
 const RSS_ITEMS = [
+  {
+    title: "Proč stát daní už zdaněné?",
+    url: `${SITE_URL}/blog/proc-stat-dani-uz-zdanene`,
+    pubDate: "Sun, 29 Nov 2026 09:00:00 +0100",
+    description:
+      "Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.",
+  },
   {
     title: "Jak spolu souvisí daně, typografie a Malý princ?",
     url: `${SITE_URL}/blog/dane-typografie-a-maly-princ`,

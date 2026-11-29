@@ -296,6 +296,47 @@ export default function HomePage() {
         <ul className="ds-stream">
           <li className="ds-stream__item">
             <div className="ds-meta">
+              <time dateTime="2026-11-29">29.&nbsp;11.&nbsp;2026</time>
+              <span aria-hidden="true">/</span>
+              <span className="ds-meta__accent">Esej</span>
+            </div>
+            <h3 className="ds-h3">
+              <Link
+                href="/blog/proc-stat-dani-uz-zdanene"
+                className="ds-title-link"
+              >
+                Proč stát daní už zdaněné?
+              </Link>
+            </h3>
+            <p className="ds-body">
+              Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč
+              vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik
+              danit, jen jak systém zjednodušit.
+            </p>
+            <div className="ds-stream__links">
+              <Link
+                href="/blog/proc-stat-dani-uz-zdanene"
+                className="ds-card__action-primary ds-bl"
+              >
+                Číst esej <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/danova-reforma"
+                className="ds-card__action-secondary ds-bl"
+              >
+                Daně na dvě pohlednice
+              </Link>
+              <Link
+                href="/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku"
+                className="ds-card__action-secondary ds-bl"
+              >
+                Zdanění majetku (audit 04)
+              </Link>
+            </div>
+          </li>
+
+          <li className="ds-stream__item">
+            <div className="ds-meta">
               <time dateTime="2026-11-28">28.&nbsp;11.&nbsp;2026</time>
               <span aria-hidden="true">/</span>
               <span className="ds-meta__accent">Design &amp; stát</span>

@@ -33,7 +33,13 @@ content/
     ├── danime-praci-ale-majetek-temer-vubec.md     → /blog/danime-praci-ale-majetek-temer-vubec
     ├── fact-check-danovy-raj-evropy.md             → /blog/fact-check-danovy-raj-evropy
     ├── fact-check-svarcsystem.md                   → /blog/fact-check-svarcsystem
-    ├── diagrams/                                   → SVG ilustrace a diagramy k /blog/dane-typografie-a-maly-princ
+    ├── proc-stat-dani-uz-zdanene.md                → /blog/proc-stat-dani-uz-zdanene
+    ├── diagrams/                                   → SVG ilustrace a diagramy k blogovým esejím
+    │   ├── cesta-koruny.svg
+    │   ├── cesta-koruny-pohlednice.svg
+    │   ├── dan-z-inflace.svg
+    │   ├── fiskalni-mlha.svg
+    │   ├── fixni-kolac.svg
     │   ├── matylda-hlavicka.svg
     │   ├── redukce-chaosu.svg
     │   ├── schody-vs-krivka.svg
@@ -68,9 +74,19 @@ pnpm verify      # kontrola vyexportovaného webu v out/
 
 ## Nasazení
 
-Next.js vytváří čistě statický export do adresáře `out/` (`output: "export"` v [`next.config.mjs`](next.config.mjs)), který běží bez serverového kódu na **Cloudflare Workers Static Assets** ([`wrangler.jsonc`](wrangler.jsonc)).
+Next.js vytváří čistě statický export do adresáře `out/` (`output: "export"` v [`next.config.mjs`](next.config.mjs)), který běží bez serverového kódu na **Cloudflare Workers Static Assets** ([`wrangler.jsonc`](wrangler.jsonc)). Doména `www.dekonstrukcestatu.cz` je nastavená jako Custom Domain Workeru `dekonstrukcestatu` a kořenová doména `dekonstrukcestatu.cz` na ni přesměrovává přes Redirect Rule v Cloudflare zóně.
 
-Každý push do větve `main` spouští dvoufázový workflow [`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml): job `build` bez přístupových tajemství provede `pnpm build`, `pnpm typecheck` a `pnpm verify` a předá `out/` jako artefakt oddělenému jobu `deploy`. Ten ze sparse checkoutu adresáře [`deploy/`](deploy) nainstaluje zafixovaný Wrangler bez instalačních skriptů a nasadí aktuální commit větve `main`.
+Každý push do větve `main` spouští dvoufázový workflow [`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml):
+
+1. **`build`** bez přístupových tajemství provede `pnpm build`, `pnpm typecheck` a `pnpm verify` a předá `out/` jako artefakt.
+2. **`deploy`** ze sparse checkoutu adresáře [`deploy/`](deploy) nainstaluje zafixovaný Wrangler bez instalačních skriptů (`deploy/.npmrc`) a nasadí aktuální commit větve `main` — žádný kód ze závislostí webu v něm neběží.
+
+Job `deploy` používá GitHub environment `cloudflare` (*Settings → Environments*), kam smí nasazovat jen větev `main`. Obsahuje:
+
+- secret `CLOUDFLARE_API_TOKEN` — účtový Cloudflare API token *„dekonstrukcestatu.cz deploy (GitHub Actions)“* omezený na *Account Settings: Read*, *Admin* pouze na Worker `dekonstrukcestatu` a *Workers Routes: Edit* pouze na zóně `dekonstrukcestatu.cz`,
+- proměnnou `CLOUDFLARE_ACCOUNT_ID`.
+
+Pro aktualizaci Wrangleru stačí změnit verzi v [`deploy/package.json`](deploy/package.json) a spustit `npm install` v `deploy/` (`deploy/.npmrc` drží vypnuté instalační skripty i minimální stáří balíčků 1 den).
 
 ## Odkazy, kontakt a licence
 

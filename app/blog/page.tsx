@@ -9,6 +9,7 @@ import {
   PITVA_PAQ_IROZHLAS,
   PITVA_PAQ_MAIN,
   PITVA_PAQ_SVARCSYSTEM,
+  PROC_STAT_DANI_UZ_ZDANENE_DOC,
   SITE_URL,
   SROVNANI_REFOREM_DOC,
 } from "@/lib/documents";
@@ -20,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/blog",
   title: "Blog",
   description:
-    "Eseje, forenzní audity a fact-checky Dekonstrukce státu — daně, typografie a Malý princ, Chytřejší daně, Daňový ráj Evropy i studie PAQ Research o švarcsystému.",
+    "Eseje, forenzní audity a fact-checky Dekonstrukce státu: daně, složitost státu, veřejné finance a rozbory daňových studií (včetně PAQ Research).",
   image: "/images/og-default.png",
   imageAlt: "Blog — Dekonstrukce státu",
 });
@@ -68,7 +69,49 @@ export default function BlogPage() {
       </header>
 
       <div className="ds-stream ds-stream--no-top">
-        {/* Post 1 (newest): Jak spolu souvisí daně, typografie a Malý princ? */}
+        {/* Post 1 (newest): Proč stát daní už zdaněné? */}
+        <article className="ds-stream__item">
+          <div className="ds-meta">
+            <time dateTime={PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate}>
+              {czechNbsp(PROC_STAT_DANI_UZ_ZDANENE_DOC.date)}
+            </time>
+            <span aria-hidden="true">/</span>
+            <span className="ds-meta__accent">Esej</span>
+          </div>
+          <h2 className="ds-h2">
+            <Link
+              href={PROC_STAT_DANI_UZ_ZDANENE_DOC.url}
+              className="ds-title-link"
+            >
+              {PROC_STAT_DANI_UZ_ZDANENE_DOC.title}
+            </Link>
+          </h2>
+          <p className="ds-body">
+            {czechNbsp(PROC_STAT_DANI_UZ_ZDANENE_DOC.description)}
+          </p>
+          <div className="ds-stream__links">
+            <Link
+              href={PROC_STAT_DANI_UZ_ZDANENE_DOC.url}
+              className="ds-card__action-primary ds-bl"
+            >
+              Číst esej <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/danova-reforma"
+              className="ds-card__action-secondary ds-bl"
+            >
+              Daně na dvě pohlednice
+            </Link>
+            <Link
+              href="/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku"
+              className="ds-card__action-secondary ds-bl"
+            >
+              Zdanění majetku (audit 04)
+            </Link>
+          </div>
+        </article>
+
+        {/* Post 2: Jak spolu souvisí daně, typografie a Malý princ? */}
         <article className="ds-stream__item">
           <div className="ds-meta">
             <time dateTime={DANE_TYPOGRAFIE_DOC.isoDate}>
@@ -107,7 +150,7 @@ export default function BlogPage() {
           </div>
         </article>
 
-        {/* Post 2: Fact-check studie PAQ Research o švarcsystému */}
+        {/* Post 3: Fact-check studie PAQ Research o švarcsystému */}
         <article className="ds-stream__item">
           <div className="ds-meta">
             <time dateTime={PITVA_PAQ_SVARCSYSTEM.isoDate}>
@@ -146,7 +189,7 @@ export default function BlogPage() {
           </div>
         </article>
 
-        {/* Post 2: Srovnání obou daňových reforem za tři minuty */}
+        {/* Post 4: Srovnání obou daňových reforem za tři minuty */}
         <article className="ds-stream__item">
           <div className="ds-meta">
             <time dateTime={SROVNANI_REFOREM_DOC.isoDate}>
@@ -185,7 +228,7 @@ export default function BlogPage() {
           </div>
         </article>
 
-        {/* Post 3: Daniel Prokop na iROZHLASu */}
+        {/* Post 5: Daniel Prokop na iROZHLASu */}
         <article className="ds-stream__item">
           <div className="ds-meta">
             <time dateTime={PITVA_PAQ_IROZHLAS.isoDate}>
@@ -216,7 +259,7 @@ export default function BlogPage() {
           </div>
         </article>
 
-        {/* Post 4: Audit Chytřejších daní (PAQ, CVF, IDEA) + 6-chapter audit */}
+        {/* Post 6: Audit Chytřejších daní (PAQ, CVF, IDEA) + 6-chapter audit */}
         <article className="ds-stream__item">
           <div className="ds-meta">
             <time dateTime={PITVA_PAQ_ESSAY.isoDate}>
@@ -271,7 +314,7 @@ export default function BlogPage() {
           </div>
         </article>
 
-        {/* Post 5: Fact-check Daňový ráj Evropy (11/2026) */}
+        {/* Post 7: Fact-check Daňový ráj Evropy (11/2026) */}
         <article className="ds-stream__item">
           <div className="ds-meta">
             <time dateTime={PITVA_PAQ_DANOVY_RAJ.isoDate}>

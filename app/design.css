@@ -2542,34 +2542,9 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   border: 1px solid var(--border);
 }
 
-.ds-toc__list > li:has(> .ds-toc__sublist):not(:last-child) {
-  margin-block-end: var(--v-1);
-}
-
-.ds-toc__list > li + li:has(> .ds-toc__sublist) {
-  margin-block-start: var(--v-1);
-}
-
+/* Indented beyond the 1.25em hanging indent of wrapped H2 entries */
 .ds-toc__sublist {
-  position: relative;
-  margin-inline-start: 0.25rem;
-  padding-inline-start: 1rem;
-}
-
-/* The rule spans the sub-entries text, from the first cap top to the last
-   baseline (as the essay pull quote), so it does not touch the parent entry */
-.ds-toc__sublist::before {
-  content: "";
-  position: absolute;
-  inset: 0.35em auto 0.25em 0;
-  border-left: 1px solid var(--border);
-  font-size: var(--ds-step--1); /* 1cap of the sub-entries */
-}
-
-@supports (text-box-trim: trim-both) {
-  .ds-toc__sublist::before {
-    inset: calc(1rlh - 1cap) auto 0 0;
-  }
+  padding-inline-start: 1.5rem;
 }
 
 .ds-toc__link {

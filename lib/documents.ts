@@ -59,6 +59,23 @@ export const DOPLNENI_DOC: DocMeta = {
   ogImageAlt: OG_ALT_DANOVA_REFORMA,
 };
 
+export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = {
+  slug: "proc-stat-dani-uz-zdanene",
+  shortTitle: "Proč stát daní už zdaněné?",
+  title: "Proč stát daní už zdaněné?",
+  seoTitle: "Proč stát daní už zdaněné?",
+  description:
+    "Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.",
+  filePath: "content/blog/proc-stat-dani-uz-zdanene.md",
+  url: "/blog/proc-stat-dani-uz-zdanene",
+  date: "29. 11. 2026",
+  isoDate: "2026-11-29",
+  publishedTime: "2026-11-29T09:00:00+01:00",
+  ogImage: "/images/og-proc-stat-dani-uz-zdanene.png",
+  ogImageAlt:
+    "Proč stát daní už zdaněné? — fiskální mlha, střet dvou modelů a Daně na dvě pohlednice",
+};
+
 export const DANE_TYPOGRAFIE_DOC: DocMeta = {
   slug: "dane-typografie-a-maly-princ",
   shortTitle: "Jak spolu souvisí daně, typografie a Malý princ?",

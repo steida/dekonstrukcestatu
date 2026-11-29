@@ -1,0 +1,330 @@
+<svg class="svg-m" viewBox="0 0 1600 640" role="img" aria-label="Fiskální mlha versus rozsvícená cenovka: vlevo dnešní vrstvy daní a odvodů i návrhy PAQ v mlze, vpravo dvě čisté pohlednice a dva viditelné knoflíky X a Y procent" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .svg-m {
+      --b-blue: #1d63b8;
+      --b-yellow: #d9a11b;
+      --m-fog-op: 0.72;
+      --m-beam-op: 0.16;
+      font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+      color: var(--ink, #171614);
+    }
+    .svg-m text {
+      font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+      fill: var(--ink, #171614);
+    }
+    .svg-m .m-mono {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+    }
+    .svg-m .m-eyebrow-red {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      fill: var(--accent, #a81e1e);
+    }
+    .svg-m .m-eyebrow-blue {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      fill: var(--b-blue);
+    }
+    .svg-m .m-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      fill: var(--ink, #171614);
+    }
+    .svg-m .m-sub {
+      font-size: 19px;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-m .m-effect {
+      font-size: 16.5px;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-m .m-slice-label {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 13px;
+      font-weight: 500;
+      fill: var(--ink, #171614);
+    }
+    .svg-m .m-slice-note {
+      font-size: 13.5px;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-m .m-card-head {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .svg-m .m-card-formula {
+      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+      font-size: 18px;
+      font-weight: 600;
+      fill: var(--ink, #171614);
+    }
+    .svg-m .m-card-note {
+      font-size: 15px;
+      fill: var(--ink-muted, #524d46);
+    }
+    .svg-m .m-footer {
+      font-size: 18px;
+      fill: var(--ink-muted, #524d46);
+    }
+
+    @keyframes mDriftA {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
+    }
+    @keyframes mDriftB {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-9px); }
+    }
+    @keyframes mDialX {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes mDialY {
+      0%, 100% { transform: rotate(-35deg); }
+      50% { transform: rotate(32deg); }
+    }
+    @keyframes mBeamPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    .svg-m .m-drift-a { animation: mDriftA 5.8s ease-in-out infinite; }
+    .svg-m .m-drift-b { animation: mDriftB 6.6s ease-in-out infinite; }
+    .svg-m .m-dial-x {
+      transform-origin: 896px 436px;
+      animation: mDialX 5.6s ease-in-out infinite;
+    }
+    .svg-m .m-dial-y {
+      transform-origin: 1264px 436px;
+      animation: mDialY 5.6s ease-in-out infinite;
+    }
+    .svg-m .m-beam { animation: mBeamPulse 4.6s ease-in-out infinite; }
+
+    @media screen {
+      .dark .svg-m {
+        --b-blue: #6aa9f0;
+        --b-yellow: #e8bd4a;
+        --m-fog-op: 0.58;
+        --m-beam-op: 0.14;
+      }
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      :root:not(.light) .svg-m {
+        --b-blue: #6aa9f0;
+        --b-yellow: #e8bd4a;
+        --m-fog-op: 0.58;
+        --m-beam-op: 0.14;
+      }
+    }
+    @media print, (prefers-reduced-motion: reduce) {
+      .svg-m .m-drift-a,
+      .svg-m .m-drift-b,
+      .svg-m .m-dial-x,
+      .svg-m .m-dial-y,
+      .svg-m .m-beam {
+        animation: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Misty horizontal fade for left side (fiscal fog) -->
+    <linearGradient id="m-fog-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--surface, #efebe1)" stop-opacity="0.1" />
+      <stop offset="68%" stop-color="var(--surface, #efebe1)" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="var(--surface, #efebe1)" stop-opacity="0.96" />
+    </linearGradient>
+
+    <!-- Warm Bauhaus spotlight beam on right side -->
+    <linearGradient id="m-light-beam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="var(--b-yellow)" stop-opacity="var(--m-beam-op)" />
+      <stop offset="100%" stop-color="var(--b-yellow)" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="m-hatch-red" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--accent, #a81e1e)" stroke-opacity="0.22" stroke-width="1.4" />
+    </pattern>
+  </defs>
+
+  <!-- Left panel foggy backdrop -->
+  <rect x="0" y="0" width="776" height="568" fill="var(--surface, #efebe1)" fill-opacity="0.65" />
+
+  <!-- Right panel subtle spotlight cone -->
+  <polygon class="m-beam" points="1188,39 1212,39 1572,568 820,568" fill="url(#m-light-beam)" />
+
+  <!-- Center structural divider & bottom rule -->
+  <line x1="776" y1="24" x2="776" y2="568" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="2" />
+  <line x1="28" y1="568" x2="1572" y2="568" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1.5" />
+
+  <!-- ================================================================
+       LEFT PANEL: FISCAL FOG — 12 FRAGMENTED SLICES (9 TODAY + 3 PAQ)
+       ================================================================ -->
+  <g>
+    <text x="36" y="46" class="m-eyebrow-red">01 · FISKÁLNÍ MLHA (DNES + PAQ)</text>
+    <text x="36" y="92" class="m-title">Účet rozsekaný na plátky</text>
+    <text x="36" y="126" class="m-sub">Na první pohled vidíš jen „15 %“ — zbytek mizí v mlze.</text>
+
+    <!-- 12 stacked staggered slices (y=150..498, aligned with right knobs at y=498) -->
+    <!-- Visible slice #1 -->
+    <g>
+      <rect x="36" y="150" width="460" height="26" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="1.6" />
+      <rect x="36" y="150" width="8" height="26" fill="var(--accent, #a81e1e)" />
+      <text x="58" y="168" class="m-slice-label">Daň z příjmu (15 / 23 %)</text>
+      <text x="482" y="168" text-anchor="end" class="m-slice-note">to první, co vidíš</text>
+    </g>
+
+    <!-- Hidden / foggy slices #2–#12 with subtle horizontal mist drift -->
+    <g class="m-drift-a" opacity="0.94">
+      <rect x="48" y="184" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--accent, #a81e1e)" stroke-width="1.3" stroke-opacity="0.7" />
+      <rect x="48" y="184" width="460" height="24" fill="url(#m-hatch-red)" />
+      <text x="64" y="200" class="m-slice-label">Skryté odvody zaměstnavatele (33,8 %)</text>
+    </g>
+
+    <g class="m-drift-b" opacity="0.90">
+      <rect x="38" y="213" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <text x="54" y="229" class="m-slice-label">Sociální odvod zaměstnance (7,1 %)</text>
+    </g>
+
+    <g class="m-drift-a" opacity="0.86">
+      <rect x="52" y="242" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <text x="68" y="258" class="m-slice-label">Zdravotní odvod zaměstnance (4,5 %)</text>
+    </g>
+
+    <g class="m-drift-b" opacity="0.82">
+      <rect x="40" y="271" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <text x="56" y="287" class="m-slice-label">DPH (12 / 21 %) + spotřební daně v cenách</text>
+    </g>
+
+    <g class="m-drift-a" opacity="0.78">
+      <rect x="54" y="300" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <text x="70" y="316" class="m-slice-label">Firemní daň (21 %) + dividenda (15 %)</text>
+    </g>
+
+    <g class="m-drift-b" opacity="0.74">
+      <rect x="44" y="329" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <text x="60" y="345" class="m-slice-label">Daň z úroků ze spoření (15 %)</text>
+    </g>
+
+    <g class="m-drift-a" opacity="0.70">
+      <rect x="50" y="358" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <text x="66" y="374" class="m-slice-label">Každoroční daň z bytu a pozemku</text>
+    </g>
+
+    <g class="m-drift-b" opacity="0.66">
+      <rect x="38" y="387" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <text x="54" y="403" class="m-slice-label">Inflace jako skrytá daň (schodky a ČNB)</text>
+    </g>
+
+    <g class="m-drift-a" opacity="0.62">
+      <rect x="56" y="416" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--accent, #a81e1e)" stroke-width="1.2" stroke-dasharray="5 4" />
+      <text x="72" y="432" class="m-slice-label">PAQ: stropy na akcie, zlato, obrazy…</text>
+    </g>
+
+    <g class="m-drift-b" opacity="0.58">
+      <rect x="42" y="445" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--accent, #a81e1e)" stroke-width="1.2" stroke-dasharray="5 4" />
+      <text x="58" y="461" class="m-slice-label">PAQ: exit tax (daň z opuštění republiky)</text>
+    </g>
+
+    <g class="m-drift-a" opacity="0.54">
+      <rect x="50" y="474" width="460" height="24" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--accent, #a81e1e)" stroke-width="1.2" stroke-dasharray="5 4" />
+      <text x="66" y="490" class="m-slice-label">PAQ: daň ze smrti (dědictví 23–40 %)</text>
+    </g>
+
+    <!-- Soft fog veil fading right side into mystery "? %" -->
+    <rect x="430" y="180" width="330" height="324" fill="url(#m-fog-grad)" />
+
+    <!-- Right-side mystery price tag "? %" -->
+    <rect x="556" y="266" width="184" height="148" fill="var(--surface-elevated, #fcfbf8)" fill-opacity="0.84" stroke="var(--accent, #a81e1e)" stroke-width="2" stroke-dasharray="7 5" />
+    <text x="648" y="346" text-anchor="middle" class="m-mono" font-size="56" font-weight="700" style="fill: var(--accent, #a81e1e)">? %</text>
+    <text x="648" y="378" text-anchor="middle" class="m-mono" font-size="13" font-weight="600" style="fill: var(--ink-muted, #524d46)">SKUTEČNÁ CENOVKA</text>
+    <text x="648" y="398" text-anchor="middle" class="m-slice-note">skrytá v mlze</text>
+
+    <!-- Bottom summary -->
+    <text x="36" y="538" class="m-mono" font-size="15" font-weight="700" style="fill: var(--accent, #a81e1e)">EFEKT:</text>
+    <text x="114" y="538" class="m-effect">Rozdělit účet na patnáct daní bolí méně — mlha chrání výdaje.</text>
+  </g>
+
+  <!-- ================================================================
+       RIGHT PANEL: TURNING ON THE LIGHT — TWO POSTCARDS & TWO KNOBS
+       ================================================================ -->
+  <g>
+    <!-- Minimal Bauhaus light source indicator at top of beam -->
+    <circle cx="1200" cy="39" r="10" fill="var(--b-yellow)" stroke="var(--ink, #171614)" stroke-width="1.8" />
+
+    <text x="816" y="46" class="m-eyebrow-blue">02 · ROZSVÍCENO (ČISTÝ MODEL)</text>
+    <text x="816" y="92" class="m-title">Jediná poctivá cenovka</text>
+    <text x="816" y="126" class="m-sub">Stejný rozpočet — všechno na světle ve dvou pohlednicích.</text>
+
+    <!-- POSTCARD 1: ČLOVĚK -->
+    <g>
+      <rect x="816" y="162" width="356" height="176" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="2.2" />
+      <rect x="816" y="162" width="356" height="8" fill="var(--b-blue)" />
+      <text x="838" y="198" class="m-card-head" style="fill: var(--b-blue)">POHLEDNICE 1 · ČLOVĚK</text>
+      <text x="838" y="238" class="m-card-formula">(Mzda − X) × Y %</text>
+      <line x1="838" y1="258" x2="1150" y2="258" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1.2" />
+      <text x="838" y="286" class="m-card-note">Úspory, vlastní byt, akcie, zlato,</text>
+      <text x="838" y="310" class="m-card-note">obrazy, odchod ze země i smrt: <tspan class="m-mono" font-weight="700" style="fill: var(--b-blue)">0 %</tspan></text>
+    </g>
+
+    <!-- POSTCARD 2: PODNIKÁNÍ -->
+    <g>
+      <rect x="1196" y="162" width="372" height="176" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="2.2" />
+      <rect x="1196" y="162" width="372" height="8" fill="var(--accent, #a81e1e)" />
+      <text x="1218" y="198" class="m-card-head" style="fill: var(--accent, #a81e1e)">POHLEDNICE 2 · PODNIKÁNÍ</text>
+      <text x="1218" y="238" class="m-card-formula" style="font-size: 16.5px">(Tržby − náklady − mzdy) × Y %</text>
+      <line x1="1218" y1="258" x2="1546" y2="258" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1.2" />
+      <text x="1218" y="286" class="m-card-note">100% okamžitý odpis investic,</text>
+      <text x="1218" y="310" class="m-card-note">vyplacený zisk majiteli: <tspan class="m-mono" font-weight="700" style="fill: var(--b-blue)">0 %</tspan></text>
+    </g>
+
+    <!-- TWO VISIBLE KNOBS: X and Y % -->
+    <!-- Knob 1: X -->
+    <g>
+      <rect x="816" y="366" width="356" height="132" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--b-blue)" stroke-width="2" />
+      <!-- Circular Bauhaus dial at (896, 436) -->
+      <circle cx="896" cy="436" r="42" fill="var(--bg, #f7f4ed)" stroke="var(--ink, #171614)" stroke-width="2.2" />
+      <circle cx="896" cy="436" r="32" fill="none" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" stroke-dasharray="4 4" />
+      <g class="m-dial-x">
+        <line x1="896" y1="436" x2="896" y2="400" stroke="var(--b-blue)" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <circle cx="896" cy="436" r="16" fill="var(--b-blue)" />
+      <text x="896" y="443" text-anchor="middle" class="m-mono" font-size="20" font-weight="700" style="fill: var(--surface-elevated, #fcfbf8)">X</text>
+
+      <text x="958" y="410" class="m-mono" font-size="17" font-weight="700" style="fill: var(--b-blue)">Knoflík X</text>
+      <text x="958" y="436" class="m-card-note">Nezdanitelné minimum</text>
+      <text x="958" y="460" class="m-slice-note">ochrana nízkých příjmů</text>
+    </g>
+
+    <!-- Knob 2: Y % -->
+    <g>
+      <rect x="1196" y="366" width="372" height="132" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--accent, #a81e1e)" stroke-width="2" />
+      <!-- Circular Bauhaus dial at (1264, 436) -->
+      <circle cx="1264" cy="436" r="42" fill="var(--bg, #f7f4ed)" stroke="var(--ink, #171614)" stroke-width="2.2" />
+      <circle cx="1264" cy="436" r="32" fill="none" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" stroke-dasharray="4 4" />
+      <g class="m-dial-y">
+        <line x1="1264" y1="436" x2="1264" y2="400" stroke="var(--accent, #a81e1e)" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <circle cx="1264" cy="436" r="18" fill="var(--accent, #a81e1e)" />
+      <text x="1264" y="443" text-anchor="middle" class="m-mono" font-size="18" font-weight="700" style="fill: var(--surface-elevated, #fcfbf8)">Y%</text>
+
+      <text x="1324" y="410" class="m-mono" font-size="17" font-weight="700" style="fill: var(--accent, #a81e1e)">Knoflík Y %</text>
+      <text x="1324" y="436" class="m-card-note">Celá cenovka na 1 řádku</text>
+      <text x="1324" y="460" class="m-slice-note">v EU vedle povinné 15% DPH</text>
+    </g>
+
+    <!-- Bottom summary -->
+    <text x="816" y="538" class="m-mono" font-size="15" font-weight="700" style="fill: var(--b-blue)">EFEKT:</text>
+    <text x="894" y="538" class="m-effect">Když každý vidí cenu státu, konečně začne debata o plýtvání.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="28" y="608" class="m-footer">Dekonstrukce státu neříká kolik — jen ukazuje skutečnou cenu státu.</text>
+  <text x="1572" y="608" text-anchor="end" class="m-mono" font-size="15" style="fill: var(--ink-faint, #666057)">DEKONSTRUKCE STÁTU · 2026</text>
+</svg>
