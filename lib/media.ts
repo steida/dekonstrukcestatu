@@ -18,8 +18,8 @@ export const CURATED_MEDIA: MediaEntry[] = [
     date: "23. 11. 2026",
     dateIso: "2026-11-23",
     title:
-      "Ostrý duel o daních: 30 miliard lze vybrat na nemovitostech, říká Vilím. Dopadne to na chudé, oponuje Steigerwald",
-    href: "https://www.dvtv.cz/videos/ostry-duel-o-danich-30-miliard-lze-vybrat-na-nemovitostech-rika-vilim-dopadne-to-na-chude-oponuje-steigerwald",
+      "Ostrý duel o daních: 30 miliard lze vybrat na nemovitostech, říká Vilím. Dopadne to na chudé, namítá Steigerwald",
+    href: "https://www.dvtv.cz/videos/ostry-duel-o-danich-30-miliard-lze-vybrat-na-nemovitostech-rika-vilim-dopadne-to-na-chude-namita-steigerwald",
     note: "Duel s Petrem Vilímem (PAQ Research) o daních z nemovitostí a dvou pohlednicích.",
     homeNote: "Debata s Petrem Vilímem (PAQ Research).",
     featured: true,
