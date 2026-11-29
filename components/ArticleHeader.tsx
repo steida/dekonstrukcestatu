@@ -51,10 +51,20 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
     <header className="ds-article-head">
       <div className="ds-meta">
         <span className="ds-meta__accent">{czechNbsp(rubric)}</span>
+        {/* A real space keeps the rubric apart where the flex gap does not
+            apply (no :has() support, reader modes, plain text); white space
+            between flex items is not rendered. */}{" "}
         <span className="ds-meta__rest">
           {restItems.map((item, index) => (
             <Fragment key={index}>
-              {index > 0 && <span aria-hidden="true">/</span>}
+              {index > 0 && (
+                <>
+                  {/* The visual "/" is hidden from screen readers, so they
+                      get a comma instead of words running together. */}
+                  <span className="sr-only">, </span>
+                  <span aria-hidden="true">/</span>
+                </>
+              )}
               {item}
             </Fragment>
           ))}

@@ -165,7 +165,7 @@ Proto jsem pro vás připravil tento speciální článek: na první pohled tém
 
 (Na webu je zde tlačítko pro zapnutí typografické mřížky, zkratka Shift + G.)
 
-Právě se vám přes celý web rozsvítily vodorovné linky typografické mřížky. Všimněte si, že spodky písmen, nadpisy, obrázky i bloky kódu sedí na nich — v celočíselných násobcích jediné základní výšky řádku (`1rlh`). Mřížku kdykoliv zapnete i vypnete zkratkou **`Shift + G`**.
+Právě se vám přes celý web rozsvítily vodorovné linky typografické mřížky. Všimněte si, že spodky písmen v běžném textu, spodní řádky nadpisů, obrázky i bloky kódu sedí na nich — v celočíselných násobcích jediné základní výšky řádku (`1rlh`). Mřížku kdykoliv zapnete i vypnete zkratkou **`Shift + G`**.
 
 Slouží jako rentgen pro kontrolu — bez něj drobné odchylky přehlédne lidské oko i AI (stejně jako člověk bez průhledné cenovky přehlédne skutečnou cenu státu).
 
@@ -341,7 +341,7 @@ Pokud máte rozsvícenou mřížku, všimněte si, že písmena neplavou „něk
 }
 ```
 
-V knižní typografii přitom na základní mřížce sedí hlavně běžný text — velký nadpis nebo drobný popisek pod obrázkem má mít řádkování podle vlastní velikosti písma (jinak se víceřádkový titulek na mobilu rozpadá), a na linku se vrací až blok pod ním. Nová funkce `calc-size()` tohle konečně umí i v čistém CSS bez JavaScriptu: titulky (`1.15`), popisky i metadata (`1.4`) si vezmou vlastní těsné řádkování, celá výška bloku se zaokrouhlí nahoru na celé `1rlh` a `align-content: end` u `H1` přicvakne poslední účaří na spodní linku (stejné zaokrouhlení navíc brání subpixelovému driftu na displejích s DPR 2 a 3):
+V knižní typografii přitom na základní mřížce sedí hlavně běžný text — velký nadpis nebo drobný popisek pod obrázkem má mít řádkování podle vlastní velikosti písma (jinak se víceřádkový titulek na mobilu rozpadá), a na linku se vrací až blok pod ním. Nová funkce `calc-size()` tohle konečně umí i v čistém CSS bez JavaScriptu: titulky (`1.15`), popisky i metadata (`1.4`) si vezmou vlastní těsné řádkování, celá výška bloku se zaokrouhlí nahoru na celé `1rlh` a `align-content: unsafe end` u `H1` přicvakne poslední účaří na spodní linku:
 
 ```css
 @media screen {
@@ -351,18 +351,24 @@ V knižní typografii přitom na základní mřížce sedí hlavně běžný tex
       line-height: 1.15;
       padding-block-start: calc(var(--bl-pad, 0rlh) + 0.5rlh);
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
-      align-content: end;
+      align-content: unsafe end;
     }
 
     .ds-figure__caption {
       line-height: 1.4;
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
     }
+
+    :where(.ds-prose :is(p, h2, h3, h4, h5, li)) {
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
   }
 }
 ```
 
-Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrome 129+, Edge) — v Safari (včetně iPhonu) a Firefoxu zatím nefunguje. Díky podmínce `@supports` se v nich pravidlo čistě přeskočí a zůstane záložní řádkování na mřížce (`2rlh` / `1rlh`). Jakmile `calc-size()` ze standardu CSS Values 5 přidají i Safari a Firefox, naskočí tam těsnější titulky a popisky automaticky samy.
+Stejně se přichytává i každý běžný textový blok. Chrome totiž na displejích s DPR 2 a 3 zaokrouhluje výšku ořezaného textu jinak než na obyčejném displeji a samotné `--bl-lock` by rozdíl nedorovnalo — na dlouhé stránce by mřížka ujela i o víc než pixel. Slůvko `unsafe` zase hlídá, aby titulek nesklouzl pod linku, ani když o zlomek pixelu přeteče.
+
+Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrome 129+, Edge) — v Safari (včetně iPhonu) a Firefoxu zatím nefunguje. Díky podmínce `@supports` se v nich pravidlo čistě přeskočí a zůstane záložní řádkování na mřížce (`2rlh` / `1rlh`). Jakmile `calc-size()` z návrhu CSS Box Sizing 4 přidají i Safari a Firefox, naskočí tam těsnější titulky a popisky automaticky samy.
 
 ### 4. Okraje bez driftu, obrázky na mřížce a em breakpointy
 

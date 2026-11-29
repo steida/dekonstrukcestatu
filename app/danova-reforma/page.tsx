@@ -62,7 +62,6 @@ export default async function DanovaReformaPage() {
         <ArticleHeader
           rubric="Daňová reforma"
           title={DANOVA_REFORMA_DOC.title}
-          leadingMeta={["Daniel Steigerwald"]}
           date={DANOVA_REFORMA_DOC.date}
           isoDate={DANOVA_REFORMA_DOC.isoDate}
           readingMinutes={readingMinutes}

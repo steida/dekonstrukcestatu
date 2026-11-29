@@ -204,7 +204,6 @@ export default function ImplementaceEuPage() {
         <ArticleHeader
           rubric="Rozpracovaný návrh · Implementace v praxi"
           title={PAGE_TITLE}
-          leadingMeta={["Daniel Steigerwald"]}
           date="25. 11. 2026"
           isoDate="2026-11-25"
         />

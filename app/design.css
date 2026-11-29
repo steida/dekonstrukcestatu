@@ -261,8 +261,10 @@
    baseline locked, the first line no longer needs the 2rlh slot above its
    caps, so the top padding drops from 1rlh + --bl-lock to a half step: a
    one-line heading still fills 2rlh, a wrapped one stops carrying an extra
-   empty line above it. The 0.5px absorbs sub-pixel rounding. Chromium only
-   for now; other browsers keep the 2rlh leading above. */
+   empty line above it. The 0.5px absorbs sub-pixel rounding; when it rounds
+   down, the content overflows by that fraction, and only "unsafe" end keeps
+   the last baseline on the box bottom instead of falling back to start.
+   Chromium only for now; other browsers keep the 2rlh leading above. */
 @media screen {
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
     .ds-h1,
@@ -270,7 +272,7 @@
       line-height: 1.15;
       padding-block-start: calc(var(--bl-pad, 0rlh) + 0.5rlh);
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
-      align-content: end;
+      align-content: unsafe end;
     }
   }
 }
@@ -392,6 +394,12 @@
   content: " ";
 }
 
+/* The comma before each "/" is for screen readers only; keep it out of
+   copied text, which still gets the visible "/". */
+.ds-meta__rest > .sr-only {
+  user-select: none;
+}
+
 .ds-meta {
   overflow-wrap: break-word;
 }
@@ -421,7 +429,8 @@
    whole rlh with the remainder below, so the first baseline never moves and
    rows aligned to it (align-items: baseline in .ds-group-head) stay on the
    grid. A line that introduces a heading puts the remainder above instead,
-   so it stays close to that heading. The 0.5px absorbs sub-pixel --bl-lock
+   so it stays close to that heading ("unsafe", as on the H1, so a sub-pixel
+   overflow cannot fall back to start). The 0.5px absorbs sub-pixel --bl-lock
    rounding. Disclosure summaries keep their single centred line. Chromium
    only for now. */
 @media screen {
@@ -432,7 +441,7 @@
     }
 
     .ds-meta:not(.ds-disclosure__summary *):has(+ :is(h1, h2, h3, h4)) {
-      align-content: end;
+      align-content: unsafe end;
     }
   }
 }
