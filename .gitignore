@@ -137,3 +137,9 @@ dist
 
 # Next.js dev auto-generated file
 AGENTS.md
+
+# Local, non-public working notes and agent config (never publish)
+.agents/
+.claude/
+CLAUDE.md
+research/

@@ -6,14 +6,15 @@ import { GridOverlay } from "./GridOverlay";
 
 // Syncs manual overrides back to "system" once the OS theme matches the chosen theme.
 const ThemeWatcher: FC = () => {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
 
     const onMediaChange = () => {
       const systemTheme = media.matches ? "dark" : "light";
-      if (resolvedTheme === systemTheme) {
+      // Only a manual choice is reset, so "system" is not rewritten on every load.
+      if (theme !== "system" && resolvedTheme === systemTheme) {
         setTheme("system");
       }
     };
@@ -24,7 +25,7 @@ const ThemeWatcher: FC = () => {
     return () => {
       media.removeEventListener("change", onMediaChange);
     };
-  }, [resolvedTheme, setTheme]);
+  }, [theme, resolvedTheme, setTheme]);
 
   return null;
 };

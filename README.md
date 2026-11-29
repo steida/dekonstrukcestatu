@@ -28,9 +28,16 @@ content/
 │       ├── 08-hr-kritika-a-protiargumenty.md
 │       └── 09-hr-dph-obchod-a-hacky.md
 └── blog/                                           → /blog
+    ├── dane-typografie-a-maly-princ.md             → /blog/dane-typografie-a-maly-princ
     ├── dekonstrukce-statu-vs-chytrejsi-dane.md     → /blog/dekonstrukce-statu-vs-chytrejsi-dane
     ├── danime-praci-ale-majetek-temer-vubec.md     → /blog/danime-praci-ale-majetek-temer-vubec
     ├── fact-check-danovy-raj-evropy.md             → /blog/fact-check-danovy-raj-evropy
+    ├── fact-check-svarcsystem.md                   → /blog/fact-check-svarcsystem
+    ├── diagrams/                                   → SVG ilustrace a diagramy k /blog/dane-typografie-a-maly-princ
+    │   ├── matylda-hlavicka.svg
+    │   ├── redukce-chaosu.svg
+    │   ├── schody-vs-krivka.svg
+    │   └── technicky-vykres.svg
     └── zjednodusovaci-a-komplikatori/              → /blog/zjednodusovaci-a-komplikatori
         ├── index.md                                → /blog/zjednodusovaci-a-komplikatori
         ├── audit.md                                → /blog/zjednodusovaci-a-komplikatori/audit
@@ -42,7 +49,7 @@ content/
         └── 06-metodika-a-obskurantismus.md
 ```
 
-Přehledové a speciální stránky (úvod, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace-eu`) jsou přímo v [`app/`](app).
+Přehledové a speciální stránky (úvod, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/podpora`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace-eu`) jsou přímo v [`app/`](app).
 
 ## Lokální vývoj a ověření
 
@@ -57,7 +64,7 @@ pnpm verify      # kontrola vyexportovaného webu v out/
 ```
 
 - `pnpm build` před samotným exportem do `out/` automaticky spustí `prebuild` ([`scripts/generate-feeds.mjs`](scripts/generate-feeds.mjs)), který vygeneruje [`public/llms.txt`](public/llms.txt), [`public/llms-full.txt`](public/llms-full.txt) a [`public/rss.xml`](public/rss.xml) (samostatně lze spustit přes `pnpm generate-feeds`).
-- `pnpm verify` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)) ověří vyexportovaný adresář `out/`: přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML i textových souborů.
+- `pnpm verify` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)) ověří vyexportovaný adresář `out/`: přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML i textových souborů. Kromě toho projde zdrojové soubory webu (`content/`, `app/`, `components/`, `lib/`), jestli neobsahují lokální cesty nebo interní poznámky.
 
 ## Nasazení
 
@@ -72,4 +79,4 @@ Každý push do větve `main` spouští dvoufázový workflow [`.github/workflow
 - **llms.txt:** [www.dekonstrukcestatu.cz/llms.txt](https://www.dekonstrukcestatu.cz/llms.txt) · plný text: [llms-full.txt](https://www.dekonstrukcestatu.cz/llms-full.txt)
 - **X:** [@steidacz](https://x.com/steidacz)
 - **Kontakt:** [daniel@steigerwald.cz](mailto:daniel@steigerwald.cz)
-- **Licence:** MIT ([`LICENSE`](LICENSE))
+- **Licence:** texty [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs), kód MIT ([`LICENSE`](LICENSE))

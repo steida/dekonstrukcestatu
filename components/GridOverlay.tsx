@@ -1,23 +1,33 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { type FC, useCallback, useEffect, useState } from "react";
 
 const STORAGE_KEY = "ds-grid-overlay";
+export const GRID_CHANGE_EVENT = "ds-grid-change";
 
-type GridStep = 8 | 4;
+type GridMode = "1rlh" | "half";
 
 interface GridState {
   enabled: boolean;
-  step: GridStep;
+  mode: GridMode;
   columns: boolean;
 }
 
 const DEFAULT_STATE: GridState = {
   enabled: false,
-  step: 8,
-  columns: true,
+  mode: "1rlh",
+  columns: false,
 };
+
+export function readStoredGridEnabled(): boolean {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    return Boolean((JSON.parse(raw) as Partial<GridState>).enabled);
+  } catch {
+    return false;
+  }
+}
 
 function readStoredState(): GridState {
   try {
@@ -26,8 +36,8 @@ function readStoredState(): GridState {
     const parsed = JSON.parse(raw) as Partial<GridState>;
     return {
       enabled: Boolean(parsed.enabled),
-      step: parsed.step === 4 ? 4 : 8,
-      columns: parsed.columns !== false,
+      mode: parsed.mode === "half" ? "half" : "1rlh",
+      columns: Boolean(parsed.columns),
     };
   } catch {
     return DEFAULT_STATE;
@@ -42,60 +52,68 @@ function writeStoredState(state: GridState): void {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
   } catch {
-    // Ignore storage errors (private mode / restricted storage)
+    // Ignore storage errors
   }
+  window.dispatchEvent(
+    new CustomEvent(GRID_CHANGE_EVENT, { detail: { enabled: state.enabled } }),
+  );
 }
 
 export const GridOverlay: FC = () => {
-  const pathname = usePathname();
-  const [state, setState] = useState<GridState>(DEFAULT_STATE);
-  const [docHeight, setDocHeight] = useState(0);
+  const [state, setState] = useState<GridState | null>(null);
   const [viewportWidth, setViewportWidth] = useState(0);
+  const [rlhPx, setRlhPx] = useState(30);
 
   const updateState = useCallback((updater: (prev: GridState) => GridState) => {
-    setState((prev) => {
-      const next = updater(prev);
-      writeStoredState(next);
-      return next;
-    });
+    setState((prev) => updater(prev ?? DEFAULT_STATE));
   }, []);
 
   const toggleGrid = useCallback(() => {
     updateState((prev) => ({ ...prev, enabled: !prev.enabled }));
   }, [updateState]);
 
-  // Restore persisted state or activate via ?grid=1 / ?grid=4 URL parameter
+  // Restore persisted state or activate via ?grid=1 / ?grid=half (&cols=1) URL parameter
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const gridParam = params.get("grid");
-    if (gridParam === "1" || gridParam === "8" || gridParam === "true") {
-      const next: GridState = { enabled: true, step: 8, columns: true };
-      writeStoredState(next);
-      setState(next);
+    const colsParam = params.get("cols") === "1";
+    if (gridParam === "1" || gridParam === "true" || gridParam === "rlh") {
+      setState({ enabled: true, mode: "1rlh", columns: colsParam });
       return;
     }
-    if (gridParam === "4") {
-      const next: GridState = { enabled: true, step: 4, columns: true };
-      writeStoredState(next);
-      setState(next);
+    if (gridParam === "half" || gridParam === "0.5") {
+      setState({ enabled: true, mode: "half", columns: colsParam });
       return;
     }
     if (gridParam === "0" || gridParam === "false") {
-      writeStoredState(DEFAULT_STATE);
       setState(DEFAULT_STATE);
       return;
     }
     setState(readStoredState());
   }, []);
 
-  // Global Easter egg triggers:
-  // 1) Shift + click on header brand logo ([data-grid-logo])
-  // 2) Click on subtle middle dot in footer ([data-grid-dot])
-  // 3) Shift + G anywhere outside editable inputs (Esc closes)
+  // Persist grid state to sessionStorage and notify listeners after commit
+  useEffect(() => {
+    if (state === null) return;
+    writeStoredState(state);
+  }, [state]);
+
+  // Global triggers:
+  // 1) Any interactive [data-grid-toggle] button (e.g. GridToggleButton in articles)
+  // 2) Shift + click on header brand logo ([data-grid-logo])
+  // 3) Click on subtle middle dot in footer ([data-grid-dot])
+  // 4) Shift + G anywhere outside editable inputs (Esc closes)
   useEffect(() => {
     const onClickCapture = (e: MouseEvent) => {
       const target = e.target;
       if (!(target instanceof Element)) return;
+
+      if (target.closest("[data-grid-toggle]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleGrid();
+        return;
+      }
 
       if (e.shiftKey && target.closest("[data-grid-logo]")) {
         e.preventDefault();
@@ -148,128 +166,196 @@ export const GridOverlay: FC = () => {
     };
   }, [toggleGrid, updateState]);
 
-  // Keep overlay height & viewport width in sync when active
+  const enabled = state?.enabled ?? false;
+
+  // The readout only; the overlay itself is sized by CSS (inset: 0 on body).
   useEffect(() => {
-    if (!state.enabled) return;
+    if (!enabled) return;
 
     const measure = () => {
-      setDocHeight(
-        Math.max(
-          document.documentElement.scrollHeight,
-          document.body.scrollHeight,
-          window.innerHeight,
-        ),
-      );
       setViewportWidth(window.innerWidth);
+      const computedRlh = Number.parseFloat(
+        window.getComputedStyle(document.documentElement).lineHeight,
+      );
+      if (Number.isFinite(computedRlh)) {
+        setRlhPx(Math.round(computedRlh * 10) / 10);
+      }
     };
 
     measure();
-    const rafId = window.requestAnimationFrame(measure);
-    const ro = new ResizeObserver(measure);
-    ro.observe(document.documentElement);
-    ro.observe(document.body);
     window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [enabled]);
 
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [state.enabled, pathname]);
-
-  if (!state.enabled) return null;
+  if (!state?.enabled) return null;
 
   const baselineBg =
-    state.step === 4
+    state.mode === "half"
       ? {
           backgroundImage: [
-            "linear-gradient(to bottom, color-mix(in srgb, var(--accent) 36%, transparent) 1px, transparent 1px)",
-            "linear-gradient(to bottom, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px)",
-            "linear-gradient(to bottom, color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px)",
+            "linear-gradient(to bottom, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1px)",
+            "linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px)",
           ].join(", "),
-          backgroundSize: "100% 32px, 100% 8px, 100% 4px",
+          backgroundSize: "100% 1rlh, 100% 0.5rlh",
         }
       : {
-          backgroundImage: [
-            "linear-gradient(to bottom, color-mix(in srgb, var(--accent) 34%, transparent) 1px, transparent 1px)",
-            "linear-gradient(to bottom, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px)",
-          ].join(", "),
-          backgroundSize: "100% 32px, 100% 8px",
+          backgroundImage:
+            "linear-gradient(to bottom, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px)",
+          backgroundSize: "100% 1rlh",
         };
 
   return (
     <>
-      {/* Full-document Swiss baseline & column overlay */}
       <div
         aria-hidden="true"
         data-grid-overlay-root="true"
-        className="no-print pointer-events-none absolute inset-x-0 top-0 z-[9998] overflow-hidden"
-        style={{ height: docHeight || "100%", ...baselineBg }}
+        className="no-print"
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          zIndex: 9998,
+          overflow: "hidden",
+          ...baselineBg,
+        }}
       >
         {state.columns && (
-          <div className="mx-auto h-full max-w-6xl border-x border-dashed border-sky-600/35 px-4 sm:px-6 dark:border-sky-400/35">
-            <div className="relative h-full border-x border-sky-600/40 dark:border-sky-400/40">
-              {/* 12-column Swiss guides */}
-              <div className="grid h-full grid-cols-4 gap-4 sm:grid-cols-8 sm:gap-6 lg:grid-cols-12">
-                {Array.from({ length: 12 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className={`h-full bg-sky-600/[0.045] dark:bg-sky-400/[0.06] ${
-                      i >= 8
-                        ? "hidden lg:block"
-                        : i >= 4
-                          ? "hidden sm:block"
-                          : ""
-                    }`}
-                  />
-                ))}
-              </div>
+          <div
+            style={{
+              width: "100%",
+              maxWidth: "var(--ds-container)",
+              height: "100%",
+              marginInline: "auto",
+              paddingInline: "var(--ds-pad-x)",
+              borderLeft:
+                "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
+              borderRight:
+                "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
+              boxSizing: "border-box",
+            }}
+          >
+            <div
+              className="ds-grid"
+              style={{
+                height: "100%",
+                rowGap: 0,
+                borderLeft:
+                  "1px solid color-mix(in srgb, var(--ink) 24%, transparent)",
+                borderRight:
+                  "1px solid color-mix(in srgb, var(--ink) 24%, transparent)",
+              }}
+            >
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={i >= 4 ? "ds-grid-overlay__col--desktop" : undefined}
+                  style={{
+                    height: "100%",
+                    background:
+                      "color-mix(in srgb, var(--ink) 4.5%, transparent)",
+                  }}
+                />
+              ))}
             </div>
           </div>
         )}
       </div>
 
-      {/* Compact Swiss HUD control pill */}
       <div
         role="region"
         aria-label="Ovládání mřížky"
-        className="no-print fixed right-4 bottom-4 z-[9999] flex items-center gap-1 border border-[var(--border-strong)] bg-[var(--surface-elevated)]/95 p-1 font-mono text-xs leading-4 text-[var(--ink)] shadow-sm backdrop-blur-sm"
+        className="no-print"
+        style={{
+          position: "fixed",
+          right: "1rem",
+          bottom: "1rem",
+          zIndex: 9999,
+          display: "flex",
+          flexWrap: "wrap",
+          maxWidth: "calc(100vw - 2rem)",
+          alignItems: "center",
+          gap: "0.25rem",
+          padding: "0.25rem",
+          border: "1px solid var(--border-strong)",
+          background:
+            "color-mix(in srgb, var(--surface-elevated) 95%, transparent)",
+          backdropFilter: "blur(6px)",
+          fontFamily: "var(--font-mono)",
+          fontSize: "0.75rem",
+          lineHeight: "1rem",
+          color: "var(--ink)",
+        }}
       >
-        <span className="px-1.5 text-[var(--ink-faint)] tabular-nums">
-          {viewportWidth}px
+        <span
+          style={{
+            paddingInline: "0.375rem",
+            color: "var(--ink-faint)",
+            fontVariantNumeric: "tabular-nums",
+          }}
+        >
+          {viewportWidth}px · 1rlh={rlhPx}px
         </span>
-        <span aria-hidden="true" className="h-4 w-px bg-[var(--border)]" />
+        <span
+          aria-hidden="true"
+          style={{ width: 1, height: "1rem", background: "var(--border)" }}
+        />
         <button
           type="button"
           onClick={() =>
-            updateState((prev) => ({ ...prev, step: prev.step === 8 ? 4 : 8 }))
+            updateState((prev) => ({
+              ...prev,
+              mode: prev.mode === "1rlh" ? "half" : "1rlh",
+            }))
           }
-          className="inline-flex h-6 cursor-pointer items-center px-2 font-medium transition-colors hover:bg-[var(--surface)] hover:text-[var(--accent)]"
-          title="Přepnout krok 8px / 4px"
+          style={{
+            height: "1.5rem",
+            paddingInline: "0.5rem",
+            border: 0,
+            background: "transparent",
+            color: "inherit",
+            cursor: "pointer",
+            fontWeight: 500,
+          }}
+          title="Přepnout 1rlh / 0.5rlh"
         >
-          {state.step}px/32px
+          {state.mode === "1rlh" ? "1rlh" : "0.5rlh"}
         </button>
         <button
           type="button"
+          aria-pressed={state.columns}
           onClick={() =>
             updateState((prev) => ({ ...prev, columns: !prev.columns }))
           }
-          className={`inline-flex h-6 cursor-pointer items-center px-2 font-medium transition-colors hover:bg-[var(--surface)] ${
-            state.columns
-              ? "text-[var(--accent)]"
-              : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-          }`}
-          title="Zapnout/vypnout svislé sloupce (1152px)"
+          style={{
+            height: "1.5rem",
+            paddingInline: "0.5rem",
+            border: 0,
+            background: "transparent",
+            color: state.columns ? "var(--accent)" : "var(--ink-muted)",
+            cursor: "pointer",
+            fontWeight: 500,
+          }}
+          title="Zapnout/vypnout 12 sloupců"
         >
-          Sloupce
+          12 col
         </button>
-        <span aria-hidden="true" className="h-4 w-px bg-[var(--border)]" />
+        <span
+          aria-hidden="true"
+          style={{ width: 1, height: "1rem", background: "var(--border)" }}
+        />
         <button
           type="button"
           onClick={() => updateState((prev) => ({ ...prev, enabled: false }))}
           aria-label="Zavřít mřížku (Esc)"
           title="Zavřít mřížku (Esc)"
-          className="inline-flex h-6 w-6 cursor-pointer items-center justify-center text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--accent)]"
+          style={{
+            width: "1.5rem",
+            height: "1.5rem",
+            border: 0,
+            background: "transparent",
+            color: "var(--ink-muted)",
+            cursor: "pointer",
+          }}
         >
           ×
         </button>

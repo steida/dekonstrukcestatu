@@ -1,0 +1,468 @@
+<svg class="svg-f" viewBox="0 0 1600 640" role="img" aria-label="Technický výkres propojující typografii webu a Daně na dvě pohlednice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .svg-f {
+        --b-blue: #1d63b8;
+        --b-yellow: #d9a11b;
+        font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+        text-rendering: geometricPrecision;
+      }
+      .svg-f .f-sans {
+        font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+      }
+      .svg-f .f-mono {
+        font-family: var(--font-mono, "IBM Plex Mono", monospace);
+        font-variant-numeric: tabular-nums;
+      }
+      .svg-f .f-italic {
+        font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+        font-style: italic;
+      }
+      /* Dark accents on screen only, print stays light */
+      @media screen {
+        .dark .svg-f {
+          --b-blue: #6aa9f0;
+          --b-yellow: #e8bd4a;
+        }
+      }
+      @media screen and (prefers-color-scheme: dark) {
+        :root:not(.light) .svg-f {
+          --b-blue: #6aa9f0;
+          --b-yellow: #e8bd4a;
+        }
+      }
+    </style>
+
+    <!-- Subtle 32px drafting module dot grid -->
+    <pattern id="f-grid-32" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+
+    <!-- 45-degree architectural void hatch for 1rlh whitespace -->
+    <pattern id="f-hatch-ws" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--b-blue)" stroke-width="1" opacity="0.22"/>
+    </pattern>
+
+    <!-- Subtle margin hatch outside 56ch measure -->
+    <pattern id="f-hatch-margin" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+
+    <!-- Precision engineering arrowheads -->
+    <marker id="f-arr-ink" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,1 L 9.5,4 L 0,7 L 2,4 Z" fill="var(--ink, #171614)"/>
+    </marker>
+    <marker id="f-arr-muted" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0,1 L 9.5,4 L 0,7 L 2,4 Z" fill="var(--ink-muted, #524d46)"/>
+    </marker>
+    <marker id="f-arr-acc" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,1 L 9.5,4 L 0,7 L 2,4 Z" fill="var(--accent, #a81e1e)"/>
+    </marker>
+    <marker id="f-arr-blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,1 L 9.5,4 L 0,7 L 2,4 Z" fill="var(--b-blue)"/>
+    </marker>
+
+    <!-- Architectural 45-degree tick mark for dimension chains -->
+    <marker id="f-tick-acc" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <line x1="2" y1="8" x2="8" y2="2" stroke="var(--accent, #a81e1e)" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- =======================================================================
+       1. ARCHITECTURAL DRAWING SHEET, OUTER FRAME & REGISTRATION MARKS
+       ======================================================================= -->
+  <rect x="0" y="0" width="1600" height="640" fill="var(--bg, #f7f4ed)"/>
+  <rect x="28" y="24" width="1544" height="592" fill="url(#f-grid-32)"/>
+  <rect x="28" y="24" width="1544" height="592" fill="none" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.5"/>
+
+  <!-- Outer corner registration L-brackets & crosshairs -->
+  <g stroke="var(--ink-faint, #666057)" stroke-width="1.2" fill="none" opacity="0.7">
+    <!-- Top-left -->
+    <path d="M 14,34 L 14,12 L 38,12"/>
+    <circle cx="28" cy="24" r="3" fill="var(--bg, #f7f4ed)" stroke="var(--ink, #171614)" stroke-width="1.2"/>
+    <!-- Top-right -->
+    <path d="M 1562,12 L 1586,12 L 1586,34"/>
+    <circle cx="1572" cy="24" r="3" fill="var(--bg, #f7f4ed)" stroke="var(--ink, #171614)" stroke-width="1.2"/>
+    <!-- Bottom-left -->
+    <path d="M 14,606 L 14,628 L 38,628"/>
+    <circle cx="28" cy="616" r="3" fill="var(--bg, #f7f4ed)" stroke="var(--ink, #171614)" stroke-width="1.2"/>
+    <!-- Bottom-right -->
+    <path d="M 1562,628 L 1586,628 L 1586,606"/>
+    <circle cx="1572" cy="616" r="3" fill="var(--bg, #f7f4ed)" stroke="var(--ink, #171614)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Perimeter precision ruler ticks (12-column architectural rhythm) -->
+  <g stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1">
+    <!-- Top edge ticks -->
+    <line x1="156" y1="18" x2="156" y2="24"/><line x1="285" y1="18" x2="285" y2="24"/>
+    <line x1="414" y1="18" x2="414" y2="24"/><line x1="542" y1="18" x2="542" y2="24"/>
+    <line x1="671" y1="18" x2="671" y2="24"/><line x1="800" y1="16" x2="800" y2="24"/>
+    <line x1="929" y1="18" x2="929" y2="24"/><line x1="1057" y1="18" x2="1057" y2="24"/>
+    <line x1="1186" y1="18" x2="1186" y2="24"/><line x1="1315" y1="18" x2="1315" y2="24"/>
+    <line x1="1443" y1="18" x2="1443" y2="24"/>
+    <!-- Bottom edge ticks -->
+    <line x1="156" y1="616" x2="156" y2="622"/><line x1="285" y1="616" x2="285" y2="622"/>
+    <line x1="414" y1="616" x2="414" y2="622"/><line x1="542" y1="616" x2="542" y2="622"/>
+    <line x1="671" y1="616" x2="671" y2="622"/><line x1="800" y1="616" x2="800" y2="624"/>
+    <line x1="929" y1="616" x2="929" y2="622"/><line x1="1057" y1="616" x2="1057" y2="622"/>
+    <line x1="1186" y1="616" x2="1186" y2="622"/><line x1="1315" y1="616" x2="1315" y2="622"/>
+    <line x1="1443" y1="616" x2="1443" y2="622"/>
+  </g>
+
+  <!-- Center architectural mirror divider between Bay A-A and Bay B-B -->
+  <line x1="836" y1="24" x2="836" y2="616" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <!-- Mirror symmetry target nodes (clear of bottom-right title block) -->
+  <g transform="translate(836, 243)">
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="var(--accent, #a81e1e)" stroke-width="1.2"/>
+    <polygon points="0,-5 5,0 0,5 -5,0" fill="var(--bg, #f7f4ed)" stroke="var(--accent, #a81e1e)" stroke-width="1.4"/>
+  </g>
+  <g transform="translate(836, 383)">
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="var(--b-blue)" stroke-width="1.2"/>
+    <polygon points="0,-5 5,0 0,5 -5,0" fill="var(--bg, #f7f4ed)" stroke="var(--b-blue)" stroke-width="1.4"/>
+  </g>
+
+  <!-- =======================================================================
+       2. LEFT BAY — ŘEZ A–A: ARCHITEKTURA WEBU & TYPOGRAFIE (x=28..836)
+       ======================================================================= -->
+  <!-- Section Header -->
+  <rect x="56" y="42" width="54" height="30" fill="var(--accent, #a81e1e)"/>
+  <text x="83" y="63" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" fill="var(--bg, #f7f4ed)">A–A</text>
+  <text x="122" y="65" class="f-sans" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="var(--ink, #171614)">Architektura webu &amp; typografie</text>
+  <text x="796" y="63" text-anchor="end" class="f-mono" font-size="15" font-weight="500" letter-spacing="0.04em" fill="var(--ink-faint, #666057)">ŘEZ 01</text>
+  <line x1="56" y1="84" x2="796" y2="84" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+
+  <!-- Top Dimension Chain: Fluidní rozsah 320 -> 1152 px (x=176..796, span=620px) -->
+  <!-- Witness lines -->
+  <g stroke="var(--ink-faint, #666057)" stroke-width="1">
+    <line x1="176" y1="98" x2="176" y2="164"/>
+    <line x1="796" y1="98" x2="796" y2="164"/>
+  </g>
+  <!-- Full-span fluid range dimension line -->
+  <line x1="181" y1="108" x2="791" y2="108" stroke="var(--ink, #171614)" stroke-width="1.2" marker-start="url(#f-arr-ink)" marker-end="url(#f-arr-ink)"/>
+  <!-- Centered knockout pill for fluid range with symmetric padding & inline vector arrow -->
+  <rect x="336" y="94" width="300" height="26" fill="var(--bg, #f7f4ed)"/>
+  <text x="519" y="113" text-anchor="end" class="f-mono" font-size="15" font-weight="600" fill="var(--ink, #171614)">Fluidní rozsah <tspan fill="var(--accent, #a81e1e)">320</tspan></text>
+  <g stroke="var(--accent, #a81e1e)" stroke-width="1.5" fill="none">
+    <line x1="527" y1="108" x2="543" y2="108"/>
+    <path d="M 539,104 L 544,108 L 539,112"/>
+  </g>
+  <text x="551" y="113" text-anchor="start" class="f-mono" font-size="15" font-weight="600" fill="var(--accent, #a81e1e)">1152 px</text>
+
+  <!-- Typographic Breakpoints Rail (exact math along 320..1152px: 40em=415, 48em=510, 64em=701) -->
+  <line x1="176" y1="150" x2="796" y2="150" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2"/>
+  <text x="164" y="144" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">zlomy</text>
+  <text x="182" y="143" text-anchor="start" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">320</text>
+  <text x="790" y="143" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">1152</text>
+
+  <!-- Breakpoint markers + vertical projection lines through both elevations -->
+  <g>
+    <!-- 40em (x=415) -->
+    <line x1="415" y1="150" x2="415" y2="564" stroke="var(--b-blue)" stroke-width="1" stroke-dasharray="4 4" opacity="0.32"/>
+    <circle cx="415" cy="150" r="3.5" fill="var(--b-blue)"/>
+    <text x="415" y="141" text-anchor="middle" class="f-mono" font-size="15" font-weight="600" fill="var(--b-blue)">40em</text>
+
+    <!-- 48em (x=510) -->
+    <line x1="510" y1="150" x2="510" y2="564" stroke="var(--b-blue)" stroke-width="1" stroke-dasharray="4 4" opacity="0.32"/>
+    <circle cx="510" cy="150" r="3.5" fill="var(--b-blue)"/>
+    <text x="510" y="141" text-anchor="middle" class="f-mono" font-size="15" font-weight="600" fill="var(--b-blue)">48em</text>
+
+    <!-- 64em (x=701) -->
+    <line x1="701" y1="150" x2="701" y2="564" stroke="var(--b-blue)" stroke-width="1" stroke-dasharray="4 4" opacity="0.32"/>
+    <circle cx="701" cy="150" r="3.5" fill="var(--b-blue)"/>
+    <text x="701" y="141" text-anchor="middle" class="f-mono" font-size="15" font-weight="600" fill="var(--b-blue)">64em</text>
+  </g>
+
+  <!-- UPPER ELEVATION: Typografická mřížka 1rlh, whitespace, 56ch (x=176..796, y=164..356, H=192 = 6 x 32px) -->
+  <rect x="176" y="164" width="620" height="192" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.25"/>
+
+  <!-- Re-draw breakpoint guides lightly inside elevation box so they sit nicely behind text -->
+  <g stroke="var(--b-blue)" stroke-width="1" stroke-dasharray="3 4" opacity="0.22">
+    <line x1="415" y1="164" x2="415" y2="356"/>
+    <line x1="510" y1="164" x2="510" y2="356"/>
+    <line x1="701" y1="164" x2="701" y2="356"/>
+  </g>
+
+  <!-- Row 3 (y=228..260, 1rlh): Whitespace hatched band -->
+  <rect x="177" y="228" width="618" height="32" fill="url(#f-hatch-ws)"/>
+  <!-- Outside-56ch margin hatch on rows 4-5 (x=592..795, y=260..324) -->
+  <rect x="592" y="260" width="203" height="64" fill="url(#f-hatch-margin)"/>
+
+  <!-- 6 Horizontal red 1rlh baseline grid lines (every 32px) -->
+  <g stroke="var(--accent, #a81e1e)" stroke-width="1" opacity="0.38">
+    <line x1="176" y1="196" x2="796" y2="196"/>
+    <line x1="176" y1="228" x2="796" y2="228" opacity="0.62"/>
+    <line x1="176" y1="260" x2="796" y2="260"/>
+    <line x1="176" y1="292" x2="796" y2="292" opacity="0.62"/>
+    <line x1="176" y1="324" x2="796" y2="324" opacity="0.62"/>
+  </g>
+
+  <!-- Left Vertical 1rlh Dimension Rail (x=56..170) -->
+  <g>
+    <!-- Extension ticks from elevation box -->
+    <line x1="154" y1="164" x2="176" y2="164" stroke="var(--accent, #a81e1e)" stroke-width="1"/>
+    <line x1="154" y1="196" x2="176" y2="196" stroke="var(--accent, #a81e1e)" stroke-width="1"/>
+    <line x1="158" y1="228" x2="176" y2="228" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+    <line x1="158" y1="260" x2="176" y2="260" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+    <line x1="158" y1="292" x2="176" y2="292" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+    <line x1="158" y1="324" x2="176" y2="324" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+    <line x1="158" y1="356" x2="176" y2="356" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+
+    <!-- Continuous vertical rhythm ruler rail -->
+    <line x1="162" y1="196" x2="162" y2="356" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+    <!-- Highlighted 1rlh top bracket -->
+    <line x1="162" y1="164" x2="162" y2="196" stroke="var(--accent, #a81e1e)" stroke-width="2" marker-start="url(#f-tick-acc)" marker-end="url(#f-tick-acc)"/>
+
+    <!-- 1rlh (30 -> 33 px) callout -->
+    <text x="150" y="185" text-anchor="end" class="f-mono" font-size="16" font-weight="700" fill="var(--accent, #a81e1e)">1rlh</text>
+    <text x="78" y="210" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">30</text>
+    <g stroke="var(--ink-muted, #524d46)" stroke-width="1.3" fill="none">
+      <line x1="83" y1="205" x2="96" y2="205"/>
+      <path d="M 92,201.5 L 97,205 L 92,208.5"/>
+    </g>
+    <text x="150" y="210" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">33 px</text>
+
+    <!-- Integer multiples annotation -->
+    <text x="150" y="250" text-anchor="end" class="f-mono" font-size="15" font-weight="600" fill="var(--b-blue)">1rlh</text>
+    <text x="150" y="302" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">n × 1rlh</text>
+  </g>
+
+  <!-- Inside Elevation Row 1-2 (y=164..228, 2rlh): Baseline-locked heading specimen -->
+  <text x="196" y="228" class="f-sans" font-size="44" font-weight="700" letter-spacing="-0.03em" fill="var(--ink, #171614)">Aa</text>
+  <!-- Subtle cap-height architectural witness bracket on Aa -->
+  <line x1="186" y1="196" x2="195" y2="196" stroke="var(--b-blue)" stroke-width="1.2"/>
+  <line x1="186" y1="228" x2="195" y2="228" stroke="var(--b-blue)" stroke-width="1.2"/>
+  <line x1="189" y1="196" x2="189" y2="228" stroke="var(--b-blue)" stroke-width="1"/>
+
+  <text x="266" y="228" class="f-sans" font-size="25" font-weight="700" letter-spacing="-0.02em" fill="var(--ink, #171614)">Typografická mřížka</text>
+  <!-- Right 2rlh height tag inside elevation -->
+  <line x1="774" y1="168" x2="774" y2="224" stroke="var(--ink-faint, #666057)" stroke-width="1" marker-start="url(#f-arr-muted)" marker-end="url(#f-arr-muted)"/>
+  <text x="764" y="202" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">2rlh</text>
+
+  <!-- Inside Elevation Row 3 (y=228..260, 1rlh): Whitespace pill clear of heading descenders -->
+  <rect x="386" y="233" width="336" height="22" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--b-blue)" stroke-width="0.8" stroke-opacity="0.45"/>
+  <text x="554" y="249" text-anchor="middle" class="f-mono" font-size="15" font-weight="600" fill="var(--b-blue)">1rlh · bílý prostor (whitespace)</text>
+
+  <!-- Inside Elevation Rows 4-5 (y=260..324): Prose lines locked DEAD-ON red baselines, bounded by 56ch -->
+  <text x="196" y="292" class="f-sans" font-size="16" font-weight="400" fill="var(--ink, #171614)">Řád bez zbytečných výjimek a ručních skoků.</text>
+  <text x="196" y="324" class="f-sans" font-size="16" font-weight="400" fill="var(--ink-muted, #524d46)">Text sedí přesně na účaří v násobcích 1rlh.</text>
+  <!-- Vertical 56ch natural measure boundary line -->
+  <line x1="592" y1="260" x2="592" y2="352" stroke="var(--accent, #a81e1e)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="196" y1="260" x2="196" y2="352" stroke="var(--ink-faint, #666057)" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Margin callout in hatched right area -->
+  <rect x="612" y="280" width="164" height="24" fill="var(--surface-elevated, #fcfbf8)"/>
+  <text x="694" y="297" text-anchor="middle" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">vzduch · n×1rlh</text>
+
+  <!-- Inside Elevation Row 6 (y=324..356): 56ch horizontal dimension arrows -->
+  <line x1="202" y1="343" x2="586" y2="343" stroke="var(--ink, #171614)" stroke-width="1.3" marker-start="url(#f-arr-ink)" marker-end="url(#f-arr-ink)"/>
+  <rect x="268" y="331" width="252" height="22" fill="var(--surface-elevated, #fcfbf8)"/>
+  <text x="394" y="347" text-anchor="middle" class="f-mono" font-size="15" font-weight="600" fill="var(--ink, #171614)"><tspan fill="var(--accent, #a81e1e)">56ch</tspan> · šířka řádku</text>
+
+  <!-- LOWER ELEVATION: Fluid Geometric Modular Scale base x ratio^n (x=176..796, y=380..564, H=184) -->
+  <rect x="176" y="380" width="620" height="184" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.25"/>
+
+  <!-- Subtle internal horizontal scale lines & continued breakpoint guides -->
+  <g stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="0.9">
+    <line x1="176" y1="417" x2="796" y2="417"/>
+    <line x1="176" y1="454" x2="796" y2="454"/>
+    <line x1="176" y1="491" x2="796" y2="491"/>
+    <line x1="176" y1="528" x2="796" y2="528"/>
+  </g>
+  <g stroke="var(--b-blue)" stroke-width="1" stroke-dasharray="3 4" opacity="0.22">
+    <line x1="415" y1="380" x2="415" y2="564"/>
+    <line x1="510" y1="380" x2="510" y2="564"/>
+    <line x1="701" y1="380" x2="701" y2="564"/>
+  </g>
+
+  <!-- Soft accent area fill between step 5 and step 0 curves -->
+  <path d="M 176,471 Q 486,449 796,422 L 796,538 Q 486,542 176,546 Z" fill="var(--accent-soft, rgba(168,30,30,0.08))"/>
+
+  <!-- Smooth mathematical fluid scale curves (base 18->20px, ratio 1.15->1.22, zero steps!) -->
+  <!-- step 0 (16.0 -> 18.0 px) -->
+  <path d="M 176,546 Q 486,542 796,538" fill="none" stroke="var(--ink-muted, #524d46)" stroke-width="1.6"/>
+  <!-- step 1 (18.7 -> 22.0 px) -->
+  <path d="M 176,532 Q 486,526 796,520" fill="none" stroke="var(--ink-faint, #666057)" stroke-width="1.1" opacity="0.65"/>
+  <!-- step 2 (21.9 -> 26.8 px) -->
+  <path d="M 176,518 Q 486,509 796,499" fill="none" stroke="var(--b-blue)" stroke-width="1.9"/>
+  <!-- step 3 (25.6 -> 32.7 px) -->
+  <path d="M 176,504 Q 486,492 796,478" fill="none" stroke="var(--ink-faint, #666057)" stroke-width="1.1" opacity="0.65"/>
+  <!-- step 4 (30.0 -> 39.9 px) -->
+  <path d="M 176,488 Q 486,472 796,452" fill="none" stroke="var(--ink-muted, #524d46)" stroke-width="1.3" opacity="0.82"/>
+  <!-- step 5 (35.1 -> 48.6 px) hero curve -->
+  <path d="M 176,471 Q 486,449 796,422" fill="none" stroke="var(--accent, #a81e1e)" stroke-width="2.6"/>
+
+  <!-- Precision curve endpoint dots -->
+  <g fill="var(--surface-elevated, #fcfbf8)" stroke-width="2">
+    <circle cx="176" cy="471" r="4" stroke="var(--accent, #a81e1e)"/>
+    <circle cx="796" cy="422" r="4" stroke="var(--accent, #a81e1e)"/>
+    <circle cx="176" cy="518" r="3.5" stroke="var(--b-blue)"/>
+    <circle cx="796" cy="499" r="3.5" stroke="var(--b-blue)"/>
+    <circle cx="176" cy="546" r="3.5" stroke="var(--ink-muted, #524d46)"/>
+    <circle cx="796" cy="538" r="3.5" stroke="var(--ink-muted, #524d46)"/>
+  </g>
+
+  <!-- Left Y-axis labels for modular steps -->
+  <text x="164" y="476" text-anchor="end" class="f-mono" font-size="15" font-weight="600" fill="var(--accent, #a81e1e)">step 5</text>
+  <text x="164" y="523" text-anchor="end" class="f-mono" font-size="15" font-weight="600" fill="var(--b-blue)">step 2</text>
+  <text x="164" y="551" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">step 0</text>
+  <text x="164" y="405" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">škála</text>
+
+  <!-- Right endpoint size callouts inside curve elevation -->
+  <text x="786" y="411" text-anchor="end" class="f-mono" font-size="15" font-weight="600" fill="var(--accent, #a81e1e)">54 px</text>
+  <text x="786" y="492" text-anchor="end" class="f-mono" font-size="15" font-weight="600" fill="var(--b-blue)">30 px</text>
+  <text x="786" y="557" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">20 px</text>
+
+  <!-- Formula Callout Box floating cleanly in top-left void of curve elevation -->
+  <rect x="192" y="392" width="302" height="44" fill="var(--bg, #f7f4ed)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+  <rect x="192" y="392" width="4" height="44" fill="var(--accent, #a81e1e)"/>
+  <text x="208" y="421" class="f-mono" font-size="19" font-weight="700" fill="var(--ink, #171614)">base × ratio<tspan dy="-7" font-size="14">n</tspan><tspan dy="7" font-size="15" font-weight="600" fill="var(--accent, #a81e1e)"> · 4 konstanty</tspan></text>
+
+  <!-- Bottom technical footer spec for Bay A-A -->
+  <text x="176" y="593" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">base 18–20 px  ·  ratio 1.15–1.22  ·  plynulá škála bez skoků</text>
+
+  <!-- =======================================================================
+       3. RIGHT BAY — ŘEZ B–B: ARCHITEKTURA DANÍ & STÁTU (x=836..1572, y=24..444)
+       ======================================================================= -->
+  <!-- Section Header -->
+  <rect x="864" y="42" width="54" height="30" fill="var(--b-blue)"/>
+  <text x="891" y="63" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" fill="var(--bg, #f7f4ed)">B–B</text>
+  <text x="930" y="65" class="f-sans" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="var(--ink, #171614)">Architektura daní &amp; státu</text>
+  <text x="1544" y="63" text-anchor="end" class="f-mono" font-size="15" font-weight="500" letter-spacing="0.04em" fill="var(--ink-faint, #666057)">ŘEZ 02</text>
+  <line x1="864" y1="84" x2="1544" y2="84" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+
+  <!-- Top Dimension Span across both Postcards (x=864..1544, W=680px) -->
+  <line x1="864" y1="98" x2="864" y2="132" stroke="var(--ink-faint, #666057)" stroke-width="1"/>
+  <line x1="1544" y1="98" x2="1544" y2="132" stroke="var(--ink-faint, #666057)" stroke-width="1"/>
+  <line x1="869" y1="108" x2="1539" y2="108" stroke="var(--ink, #171614)" stroke-width="1.2" marker-start="url(#f-arr-ink)" marker-end="url(#f-arr-ink)"/>
+  <rect x="974" y="94" width="460" height="26" fill="var(--bg, #f7f4ed)"/>
+  <text x="1204" y="113" text-anchor="middle" class="f-mono" font-size="15" font-weight="600" fill="var(--ink, #171614)">Daně na dvě pohlednice · <tspan fill="var(--accent, #a81e1e)">2 parametry (X, Y %)</tspan></text>
+
+  <!-- POSTCARD 01: Člověk (x=864..1188, W=324, y=136..324, H=188) -->
+  <g>
+    <rect x="864" y="136" width="324" height="188" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.3"/>
+    <rect x="864" y="136" width="5" height="188" fill="var(--accent, #a81e1e)"/>
+    <!-- Subtle internal blueprint baseline guides echoing 1rlh -->
+    <line x1="869" y1="176" x2="1188" y2="176" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="0.8"/>
+    <line x1="869" y1="284" x2="1188" y2="284" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="0.8"/>
+
+    <!-- Postage stamp architectural corner index -->
+    <rect x="1138" y="148" width="36" height="36" fill="none" stroke="var(--accent, #a81e1e)" stroke-width="1" stroke-dasharray="3 2" opacity="0.75"/>
+    <text x="1156" y="172" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" fill="var(--accent, #a81e1e)">01</text>
+
+    <text x="886" y="164" class="f-mono" font-size="15" font-weight="600" letter-spacing="0.05em" fill="var(--accent, #a81e1e)">POHLEDNICE 01</text>
+    <text x="886" y="201" class="f-sans" font-size="26" font-weight="700" letter-spacing="-0.02em" fill="var(--ink, #171614)">Člověk</text>
+    <text x="984" y="200" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">mzdy · odměny</text>
+
+    <!-- Formula box -->
+    <rect x="884" y="216" width="284" height="54" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+    <text x="1026" y="250" text-anchor="middle" class="f-mono" font-size="20" font-weight="700" fill="var(--ink, #171614)">(mzda − <tspan fill="var(--accent, #a81e1e)">X</tspan>) × <tspan fill="var(--accent, #a81e1e)">Y %</tspan></text>
+
+    <text x="886" y="308" class="f-sans" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">Bez účetnictví · 0 % z úspor</text>
+  </g>
+
+  <!-- Shared single rate Y % architectural connector between Postcard 01 and Postcard 02 -->
+  <g>
+    <line x1="1188" y1="243" x2="1220" y2="243" stroke="var(--ink, #171614)" stroke-width="1.5"/>
+    <circle cx="1204" cy="243" r="10" fill="var(--bg, #f7f4ed)" stroke="var(--ink, #171614)" stroke-width="1.4"/>
+    <text x="1204" y="248" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" fill="var(--ink, #171614)">=</text>
+  </g>
+
+  <!-- POSTCARD 02: Podnikání (x=1220..1544, W=324, y=136..324, H=188) -->
+  <g>
+    <rect x="1220" y="136" width="324" height="188" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.3"/>
+    <rect x="1220" y="136" width="5" height="188" fill="var(--b-blue)"/>
+    <!-- Subtle internal blueprint baseline guides -->
+    <line x1="1225" y1="176" x2="1544" y2="176" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="0.8"/>
+    <line x1="1225" y1="284" x2="1544" y2="284" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="0.8"/>
+
+    <!-- Postage stamp architectural corner index -->
+    <rect x="1494" y="148" width="36" height="36" fill="none" stroke="var(--b-blue)" stroke-width="1" stroke-dasharray="3 2" opacity="0.75"/>
+    <text x="1512" y="172" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" fill="var(--b-blue)">02</text>
+
+    <text x="1242" y="164" class="f-mono" font-size="15" font-weight="600" letter-spacing="0.05em" fill="var(--b-blue)">POHLEDNICE 02</text>
+    <text x="1242" y="201" class="f-sans" font-size="26" font-weight="700" letter-spacing="-0.02em" fill="var(--ink, #171614)">Podnikání</text>
+    <text x="1378" y="200" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">OSVČ · s. r. o.</text>
+
+    <!-- Formula box -->
+    <rect x="1240" y="216" width="284" height="54" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1"/>
+    <text x="1382" y="250" text-anchor="middle" class="f-mono" font-size="20" font-weight="700" fill="var(--ink, #171614)">cash flow × <tspan fill="var(--b-blue)">Y %</tspan></text>
+
+    <text x="1242" y="308" class="f-sans" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">Tržby − náklady − mzdy</text>
+  </g>
+
+  <!-- LOWER STRUCTURAL STRIP IN BAY B-B (y=342..424, H=82) -->
+  <!-- Left spec block: 0 daňových pásem -->
+  <g>
+    <rect x="864" y="342" width="324" height="82" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2"/>
+    <!-- Architectural mini-schematic: smooth continuous tax curve vs ghosted brackets -->
+    <g transform="translate(880, 356)">
+      <rect x="0" y="0" width="66" height="54" fill="var(--surface, #efebe1)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1"/>
+      <!-- Ghosted jagged tax brackets (crossed out visually by smooth line) -->
+      <path d="M 6,46 L 20,46 L 20,34 L 38,34 L 38,21 L 52,21 L 52,10 L 60,10" fill="none" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <!-- Smooth flat threshold X + single linear slope Y% -->
+      <path d="M 6,46 L 22,46 L 60,10" fill="none" stroke="var(--accent, #a81e1e)" stroke-width="2.4"/>
+      <circle cx="22" cy="46" r="3" fill="var(--bg, #f7f4ed)" stroke="var(--accent, #a81e1e)" stroke-width="1.6"/>
+      <circle cx="60" cy="10" r="3" fill="var(--accent, #a81e1e)"/>
+    </g>
+    <text x="962" y="378" class="f-sans" font-size="19" font-weight="700" fill="var(--ink, #171614)"><tspan class="f-mono" fill="var(--accent, #a81e1e)">0</tspan> daňových pásem</text>
+    <text x="962" y="405" class="f-sans" font-size="15" font-weight="400" fill="var(--ink-muted, #524d46)">Plynulá škála bez skoků</text>
+  </g>
+
+  <!-- Right spec block: Dobrovolná volba místo jednoho mustru -->
+  <g>
+    <rect x="1220" y="342" width="324" height="82" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2"/>
+    <!-- Architectural mini-schematic: Dieter Rams dual parameter sliders (voluntary choice) -->
+    <g transform="translate(1236, 356)">
+      <rect x="0" y="0" width="66" height="54" fill="var(--surface, #efebe1)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1"/>
+      <!-- Rail 1 (X) -->
+      <line x1="10" y1="18" x2="56" y2="18" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="2"/>
+      <line x1="10" y1="18" x2="30" y2="18" stroke="var(--b-yellow)" stroke-width="2.6"/>
+      <rect x="26" y="12" width="9" height="12" fill="var(--b-yellow)" stroke="var(--ink, #171614)" stroke-width="1.2"/>
+      <!-- Rail 2 (Y%) -->
+      <line x1="10" y1="37" x2="56" y2="37" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="2"/>
+      <line x1="10" y1="37" x2="42" y2="37" stroke="var(--b-blue)" stroke-width="2.6"/>
+      <rect x="38" y="31" width="9" height="12" fill="var(--b-blue)" stroke="var(--ink, #171614)" stroke-width="1.2"/>
+    </g>
+    <text x="1318" y="378" class="f-sans" font-size="19" font-weight="700" fill="var(--ink, #171614)">Dobrovolná volba</text>
+    <text x="1318" y="405" class="f-sans" font-size="15" font-weight="400" fill="var(--ink-muted, #524d46)">Místo jednoho mustru</text>
+  </g>
+
+  <!-- =======================================================================
+       4. ARCHITECTURAL TITLE BLOCK / POPISOVÉ POLE (Bottom-Right Corner)
+          x=836..1572 (W=736), y=446..616 (H=170)
+       ======================================================================= -->
+  <g>
+    <!-- Crisp outer title block shell -->
+    <rect x="836" y="446" width="736" height="170" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="1.6"/>
+
+    <!-- Cell dividers -->
+    <line x1="968" y1="446" x2="968" y2="616" stroke="var(--ink, #171614)" stroke-width="1.4"/>
+    <line x1="968" y1="498" x2="1572" y2="498" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.1"/>
+    <line x1="1408" y1="446" x2="1408" y2="498" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.1"/>
+    <line x1="968" y1="552" x2="1572" y2="552" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.1"/>
+
+    <!-- Left Brand Cell: Exact Bauhaus C LogoMark from LogoMark.tsx -->
+    <g transform="translate(866, 468) scale(0.72)" fill="var(--ink, #171614)" fill-rule="evenodd" clip-rule="evenodd">
+      <path d="M 38,100 L 0,100 L 0,0 L 17.649,0 A 39.5,39.5 0 0 0 30.826,52.845 L 48.453,64.038 A 19.5,19.5 0 0 1 38,100 Z"/>
+      <path d="M 52,0 A 48,50 0 0 1 75.205,93.769 A 39.5,39.5 0 0 0 59.174,47.155 L 41.547,35.962 A 19.5,19.5 0 0 1 52,0 Z"/>
+    </g>
+    <!-- Bauhaus triad micro-bars under LogoMark -->
+    <rect x="875" y="560" width="14" height="5" fill="var(--accent, #a81e1e)"/>
+    <rect x="895" y="560" width="14" height="5" fill="var(--b-blue)"/>
+    <rect x="915" y="560" width="14" height="5" fill="var(--b-yellow)"/>
+    <text x="902" y="594" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" letter-spacing="0.06em" fill="var(--ink, #171614)">DS · 01</text>
+
+    <!-- Row 1: Document Title & Format -->
+    <text x="988" y="479" class="f-sans" font-size="18" font-weight="700" letter-spacing="0.04em" fill="var(--ink, #171614)">DEKONSTRUKCE STÁTU</text>
+    <text x="1390" y="478" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-faint, #666057)">TECHNICKÝ LIST</text>
+    <text x="1490" y="478" text-anchor="middle" class="f-mono" font-size="15" font-weight="600" fill="var(--ink-muted, #524d46)">LIST 01 / 01</text>
+
+    <!-- Row 2: Scale / Měřítko -->
+    <text x="988" y="531" class="f-mono" font-size="16" font-weight="600" fill="var(--ink, #171614)"><tspan font-weight="500" fill="var(--ink-faint, #666057)">Měřítko: </tspan><tspan fill="var(--accent, #a81e1e)">2</tspan> parametry · <tspan fill="var(--b-blue)">4</tspan> konstanty · 1 jednotka</text>
+
+    <!-- Row 3: Saint-Exupéry Reduction Principle -->
+    <rect x="969" y="553" width="602" height="62" fill="var(--surface, #efebe1)"/>
+    <rect x="968" y="552" width="5" height="64" fill="var(--accent, #a81e1e)"/>
+    <text x="988" y="590" class="f-sans" font-size="17" font-weight="600" fill="var(--ink-muted, #524d46)">Dokonalost: <tspan class="f-italic" font-weight="500" fill="var(--ink, #171614)">„…když už není co odebrat.“</tspan></text>
+    <text x="1552" y="590" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">— Saint-Exupéry</text>
+  </g>
+</svg>

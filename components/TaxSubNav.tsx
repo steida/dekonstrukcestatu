@@ -47,14 +47,8 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
   }, [active]);
 
   return (
-    <nav
-      aria-label="Sekce daňové reformy"
-      className="no-print mb-8 border-b border-[var(--border)]"
-    >
-      <ul
-        ref={listRef}
-        className="scroll-fade-x -mb-px flex flex-nowrap gap-x-4 overflow-x-auto overscroll-x-contain whitespace-nowrap text-base leading-6 sm:gap-x-6"
-      >
+    <nav aria-label="Sekce daňové reformy" className="ds-subnav no-print">
+      <ul ref={listRef} className="ds-subnav__list scroll-fade-x">
         {TABS.map((tab) => {
           const isActive = tab.key === active;
           const isExact = pathname === tab.href;
@@ -64,11 +58,8 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
                 ref={isActive ? activeRef : undefined}
                 href={tab.href}
                 aria-current={isExact ? "page" : isActive ? "true" : undefined}
-                className={
-                  isActive
-                    ? "inline-block border-b-2 border-[var(--accent)] px-0.5 py-2 font-semibold text-[var(--ink)] focus-visible:outline-offset-[-2px]"
-                    : "inline-block border-b-2 border-transparent px-0.5 py-2 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] focus-visible:outline-offset-[-2px]"
-                }
+                data-active={isActive ? "true" : undefined}
+                className="ds-subnav__link"
               >
                 {tab.label}
               </Link>

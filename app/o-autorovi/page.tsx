@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CopyTextButton } from "@/components/CopyTextButton";
-import {
-  AUTHOR_PERSON_LD,
-  JsonLd,
-  ORGANIZATION_LD,
-} from "@/components/JsonLd";
+import { CopyValue } from "@/components/CopyValue";
+import { AUTHOR_PERSON_LD, JsonLd, ORGANIZATION_LD } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
+import { Cz } from "@/components/Cz";
+import { BANK_ACCOUNT } from "@/lib/payment";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/o-autorovi",
@@ -59,8 +57,8 @@ const AUTHOR_TRIPTYCH = [
 ] as const;
 
 export default function OAutoroviPage() {
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+  const page = (
+    <div className="ds-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -71,7 +69,9 @@ export default function OAutoroviPage() {
               url: `${SITE_URL}/o-autorovi`,
               name: "O autorovi & Press Kit — Daniel Steigerwald",
               inLanguage: "cs-CZ",
-              mainEntity: { "@id": `${SITE_URL}/o-autorovi#daniel-steigerwald` },
+              mainEntity: {
+                "@id": `${SITE_URL}/o-autorovi#daniel-steigerwald`,
+              },
             },
             AUTHOR_PERSON_LD,
             ORGANIZATION_LD,
@@ -96,42 +96,32 @@ export default function OAutoroviPage() {
         }}
       />
 
-      <header className="mb-10 border-b-2 border-[var(--ink)] pb-8">
-        <div>
-          <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
-            O autorovi · Press &amp; Speaker Kit
-          </p>
-          <h1 className="max-w-[54rem] text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
-            Daniel Steigerwald
-          </h1>
-          <p className="mt-3 text-lg leading-7 font-medium text-[var(--ink-muted)] sm:text-xl sm:leading-8">
-            Zakladatel a autor nezávislého think&#8209;tanku Dekonstrukce státu.
-          </p>
-        </div>
+      <header className="ds-page-head">
+        <p className="ds-eyebrow">O autorovi · Press &amp; Speaker Kit</p>
+        <h1 className="ds-h1">Daniel Steigerwald</h1>
+        <p className="ds-lead ds-lead--muted">
+          Zakladatel a autor nezávislého think&#8209;tanku Dekonstrukce státu.
+        </p>
 
-        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="ds-triptych">
           {AUTHOR_TRIPTYCH.map((panel) => (
-            <div
-              key={panel.src}
-              className="overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[#141312]"
-            >
+            <div key={panel.src} className="ds-triptych__item">
               <Image
                 src={panel.src}
                 alt={panel.alt}
                 width={1200}
                 height={900}
-                priority
-                sizes="(max-width: 640px) 33vw, 360px"
-                className="block aspect-[4/3] w-full object-cover"
+                loading="eager"
+                className="ds-triptych__img"
               />
             </div>
           ))}
         </div>
       </header>
 
-      {/* Main narrative (1st person singular, strictly focused on Dekonstrukce státu) */}
-      <section className="max-w-[54rem] space-y-5 text-base leading-7 text-[var(--ink)] sm:space-y-6 sm:text-lg sm:leading-8">
-        <p>
+      {/* Main narrative */}
+      <section className="ds-narrow ds-narrow--left ds-narrative">
+        <p className="ds-body ds-body--ink">
           <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100%
           nezávislý think&#8209;tank. Neberu žádné peníze od státu — žádné
           dotace, veřejné granty ani státní zakázky. Žiju z vlastní práce a
@@ -139,62 +129,52 @@ export default function OAutoroviPage() {
           složitost, nefunkční motivace a metodické chyby bez ohledu na to, z
           jakého politického tábora přicházejí.
         </p>
-        <p>
-          Vystudoval jsem ekonomii a více než dvacet let pracuji jako programátor.
-          Dnes vyvíjím local-first open-source platformu{" "}
+        <p className="ds-body ds-body--ink">
+          Vystudoval jsem ekonomii a více než dvacet let pracuji jako
+          programátor. Dnes vyvíjím local-first open-source platformu{" "}
           <a
             href="https://www.evolu.dev/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)]"
+            className="ds-link"
           >
             Evolu&nbsp;<span aria-hidden="true">↗</span>
             <span className="sr-only"> (otevře se v novém okně)</span>
           </a>
-          , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu. Časem mi
-          došlo, že moji práci v obou oborech spojuje jediná věc —{" "}
-          <strong>obnova vlastnictví</strong>, tedy jak lidem vrátit to, co by mělo
-          být jejich: <strong>peníze</strong> (Bitcoin),{" "}
+          , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu.
+          Časem mi došlo, že moji práci v obou oborech spojuje jediná věc —{" "}
+          <strong>obnova vlastnictví</strong>, tedy jak lidem vrátit to, co by
+          mělo být jejich: <strong>peníze</strong> (Bitcoin),{" "}
           <strong>software a data</strong> (Evolu) a <strong>stát</strong>{" "}
-          (Dekonstrukce státu). Ten dnes lidem nepatří, ačkoliv by podle Ústavy patřit měl.
+          (Dekonstrukce státu). Ten dnes lidem nepatří, ačkoliv by podle Ústavy
+          patřit měl.
         </p>
-        <p>
-          Vývoj softwaru mě naučil dvě tvrdé lekce. První: největším
-          nepřítelem každého systému je zbytečná složitost. Každý řádek navíc
-          zvyšuje cenu údržby a plodí chyby, které se navzájem násobí. Přesně totéž
-          se stalo daňovým zákonům, potažmo celému státu — jen bez přirozené zpětné
-          vazby, která by rozbitý systém donutila ke zjednodušení. Druhá: je obrovský
-          rozdíl mezi krásnou teorií nebo technologickým demem a řešením, které
-          škáluje ve velkém.
+        <p className="ds-body ds-body--ink">
+          Vývoj softwaru mě naučil dvě tvrdé lekce. První: největším nepřítelem
+          každého systému je zbytečná složitost. Každý řádek navíc zvyšuje cenu
+          údržby a plodí chyby, které se navzájem násobí. Přesně totéž se stalo
+          daňovým zákonům, potažmo celému státu — jen bez přirozené zpětné
+          vazby, která by rozbitý systém donutila ke zjednodušení. Druhá: je
+          obrovský rozdíl mezi krásnou teorií nebo technologickým demem a
+          řešením, které škáluje ve velkém.
         </p>
-        <p>
+        <p className="ds-body ds-body--ink">
           Proto místo neškálovatelných utopií i dalších záplat na stovky stran
           hledám konkrétní, civilizované kroky: čím začít a jak složitost státu
           ubírat vrstvu po vrstvě — od{" "}
-          <Link
-            href="/danova-reforma"
-            className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)]"
-          >
+          <Link href="/danova-reforma" className="ds-link">
             daňové reformy na dvě pohlednice
           </Link>{" "}
           přes{" "}
-          <Link
-            href="/blog/zjednodusovaci-a-komplikatori"
-            className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)]"
-          >
+          <Link href="/blog/zjednodusovaci-a-komplikatori" className="ds-link">
             forenzní pitvy komplikátorů
           </Link>{" "}
           až po postupnou dekonstrukci státních agend.
         </p>
 
-        <aside
-          aria-label="Zdroje, metodika a opravy"
-          className="mt-8 rounded-[var(--radius)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--surface)]/65 p-6 text-base leading-6 text-[var(--ink-muted)]"
-        >
-          <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
-            Zdroje, metodika a opravy
-          </p>
-          <p>
+        <aside aria-label="Zdroje, metodika a opravy" className="ds-callout">
+          <p className="ds-eyebrow">Zdroje, metodika a opravy</p>
+          <p className="ds-body">
             Analýzy a fact-checky vycházejí především z primárních PDF a dat
             Eurostatu / DG TAXUD, OECD a MF ČR; sekundární zdroje (např. Tax
             Foundation) jsou vždy výslovně uvedeny u konkrétního údaje.
@@ -203,7 +183,7 @@ export default function OAutoroviPage() {
               href="https://github.com/steida/dekonstrukcestatu"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-2 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+              className="ds-link ds-link--ink"
             >
               GitHubu&#160;<span aria-hidden="true">↗</span>
               <span className="sr-only"> (otevře se v novém okně)</span>
@@ -213,7 +193,7 @@ export default function OAutoroviPage() {
               href="https://github.com/steida/dekonstrukcestatu/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-2 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+              className="ds-link ds-link--ink"
             >
               GitHub Issue&#160;<span aria-hidden="true">↗</span>
               <span className="sr-only"> (otevře se v novém okně)</span>
@@ -221,7 +201,7 @@ export default function OAutoroviPage() {
             nebo napište na{" "}
             <a
               href="mailto:daniel@steigerwald.cz"
-              className="font-mono font-semibold text-[var(--ink)] underline decoration-[var(--accent)]/50 underline-offset-2 hover:text-[var(--accent)]"
+              className="ds-link ds-link--mono"
             >
               daniel@steigerwald.cz
             </a>
@@ -231,21 +211,14 @@ export default function OAutoroviPage() {
       </section>
 
       {/* Press / Speaker Kit */}
-      <section
-        id="press-kit"
-        className="mt-12 border-t-2 border-[var(--ink)] pt-10"
-      >
-        <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
-          Press &amp; Speaker Kit
-        </p>
-        <h2 className="text-2xl leading-8 font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem] sm:leading-9">
-          Pro novináře, podcasty a organizátory akcí
-        </h2>
-        <p className="mt-2 max-w-3xl text-base leading-6 text-[var(--ink-muted)]">
+      <section id="press-kit" className="ds-section ds-section--strong">
+        <p className="ds-eyebrow">Press &amp; Speaker Kit</p>
+        <h2 className="ds-h2">Pro novináře, podcasty a organizátory akcí</h2>
+        <p className="ds-body">
           Ozvěte se mi rovnou na{" "}
           <a
             href="mailto:daniel@steigerwald.cz"
-            className="font-mono font-semibold text-[var(--ink)] underline decoration-[var(--accent)]/50 underline-offset-3 hover:text-[var(--accent)]"
+            className="ds-link ds-link--mono"
           >
             daniel@steigerwald.cz
           </a>{" "}
@@ -254,42 +227,34 @@ export default function OAutoroviPage() {
             href="https://x.com/steidacz"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)] focus-visible:decoration-[var(--accent)]"
+            className="ds-link"
           >
             @steidacz&#160;<span aria-hidden="true">↗</span>
             <span className="sr-only"> (otevře se v novém okně)</span>
           </a>
           . Přehled vybraných debat a přednášek najdete v sekci{" "}
-          <Link
-            href="/media"
-            className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)] focus-visible:decoration-[var(--accent)]"
-          >
+          <Link href="/media" className="ds-link">
             Média
           </Link>
           .
         </p>
 
         {/* 3 focused speaking topics */}
-        <div className="mt-8">
-          <h3 className="mb-4 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-            3 hlavní okruhy pro debaty, podcasty a přednášky
-          </h3>
-          <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        <div className="ds-subblock">
+          <div className="ds-group-head">
+            <h3 className="ds-eyebrow ds-eyebrow--ink-muted">
+              3 hlavní okruhy pro debaty, podcasty a přednášky
+            </h3>
+          </div>
+          <ol className="ds-stream ds-stream--no-top">
             {SPEAKING_TOPICS.map((topic) => (
-              <li
-                key={topic.code}
-                className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-6"
-              >
-                <span className="w-8 shrink-0 font-mono text-base leading-6 font-bold text-[var(--accent)] tabular-nums">
+              <li key={topic.code} className="ds-numbered-item">
+                <span className="ds-numbered-item__num ds-bl">
                   {topic.code}
                 </span>
-                <div>
-                  <h4 className="text-lg leading-7 font-bold text-[var(--ink)]">
-                    {topic.title}
-                  </h4>
-                  <p className="mt-1 text-base leading-6 text-[var(--ink-muted)]">
-                    {topic.desc}
-                  </p>
+                <div className="ds-numbered-item__body">
+                  <h4 className="ds-h3">{topic.title}</h4>
+                  <p className="ds-body">{topic.desc}</p>
                 </div>
               </li>
             ))}
@@ -297,57 +262,48 @@ export default function OAutoroviPage() {
         </div>
 
         {/* Copyable bios */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
-            <div>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <span className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
-                  Jednořádkový titulek (TV / podcast)
-                </span>
-                <CopyTextButton
-                  text={SHORT_CAPTION_BIO}
-                  label="Zkopírovat titulek"
-                />
-              </div>
-              <p className="text-base leading-6 text-[var(--ink)]">
+        <div className="ds-press-bios">
+          <div className="ds-press-card">
+            <p className="ds-eyebrow ds-eyebrow--muted">
+              Jednořádkový titulek (TV / podcast)
+            </p>
+            <p className="ds-body ds-body--ink">
+              <CopyValue text={SHORT_CAPTION_BIO} label="Jednořádkový titulek">
                 {SHORT_CAPTION_BIO}
-              </p>
-            </div>
+              </CopyValue>
+            </p>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
-            <div>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <span className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
-                  Krátké bio na konferenci (~30 slov)
-                </span>
-                <CopyTextButton text={CONFERENCE_BIO} label="Zkopírovat bio" />
-              </div>
-              <p className="text-base leading-6 text-[var(--ink)]">
+          <div className="ds-press-card">
+            <p className="ds-eyebrow ds-eyebrow--muted">
+              Krátké bio na konferenci (~30 slov)
+            </p>
+            <p className="ds-body ds-body--ink">
+              <CopyValue text={CONFERENCE_BIO} label="Krátké bio">
                 {CONFERENCE_BIO}
-              </p>
-            </div>
+              </CopyValue>
+            </p>
           </div>
         </div>
 
         {/* Press photo download */}
-        <div className="mt-8 flex flex-col gap-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <div className="ds-press-photo">
+          <div className="ds-press-photo__lead">
             <Image
               src="/images/daniel-steigerwald.jpg"
               alt="Portrétní fotografie Daniela Steigerwalda pro média"
-              width={80}
-              height={80}
-              className="h-20 w-20 shrink-0 rounded-[var(--radius)] border border-[var(--border)] bg-[#141312] object-cover"
+              width={90}
+              height={90}
+              className="ds-press-photo__img"
             />
             <div>
-              <span className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
+              <span className="ds-eyebrow ds-eyebrow--muted">
                 Portrétní fotografie (Press Kit)
               </span>
-              <p className="mt-1 text-base leading-6 font-semibold text-[var(--ink)]">
+              <p className="ds-h4">
                 Daniel Steigerwald — čtvercový portrét (1080 × 1080 px, JPG)
               </p>
-              <p className="mt-1 text-sm leading-5 text-[var(--ink-muted)]">
+              <p className="ds-small">
                 Pro náhledy podcastů, programy konferencí a redakční použití.
               </p>
             </div>
@@ -355,88 +311,83 @@ export default function OAutoroviPage() {
           <a
             href="/images/daniel-steigerwald-press.jpg"
             download="daniel-steigerwald.jpg"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-5 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
+            className="ds-btn"
           >
             Stáhnout JPG <span aria-hidden="true">↓</span>
           </a>
         </div>
 
         {/* Direct contacts & links */}
-        <div className="mt-8 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]/65 p-6">
-          <h3 className="mb-3 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
+        <div className="ds-contacts">
+          <h3 className="ds-eyebrow ds-eyebrow--muted">
             Přímé kontakty a odkazy
           </h3>
-          <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-base leading-6 sm:grid-cols-2">
-            <li>
-              <span className="text-[var(--ink-faint)]">E-mail: </span>
+          <ul className="ds-contacts__list">
+            <li className="ds-body ds-body--ink">
+              <span className="ds-contacts__label">E-mail: </span>
               <a
                 href="mailto:daniel@steigerwald.cz"
-                className="-my-1 inline-block py-1 font-mono font-semibold text-[var(--accent)] hover:underline"
+                className="ds-link ds-link--mono"
               >
                 daniel@steigerwald.cz
               </a>
             </li>
-            <li>
-              <span className="text-[var(--ink-faint)]">X (Twitter): </span>
+            <li className="ds-body ds-body--ink">
+              <span className="ds-contacts__label">X (Twitter): </span>
               <a
                 href="https://x.com/steidacz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="-my-1 inline-block py-1 font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                className="ds-title-link"
               >
                 x.com/steidacz&#160;<span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
             </li>
-            <li className="min-w-0">
-              <span className="text-[var(--ink-faint)]">
+            <li className="ds-body ds-body--ink">
+              <span className="ds-contacts__label">
                 GitHub (Dekonstrukce státu):{" "}
               </span>
               <a
                 href="https://github.com/steida/dekonstrukcestatu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="-my-1 inline-block py-1 font-medium [overflow-wrap:anywhere] text-[var(--ink)] hover:text-[var(--accent)]"
+                className="ds-links-list__a"
               >
                 github.com/steida/dekonstrukcestatu&#160;
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
             </li>
-            <li className="min-w-0">
-              <span className="text-[var(--ink-faint)]">Kniha (Startovač): </span>
+            <li className="ds-body ds-body--ink">
+              <span className="ds-contacts__label">Kniha (Startovač): </span>
               <a
                 href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="-my-1 inline-block py-1 font-medium [overflow-wrap:anywhere] text-[var(--ink)] hover:text-[var(--accent)]"
+                className="ds-links-list__a"
               >
                 startovac.cz/projekty/kniha-dekonstrukce-statu&#160;
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
             </li>
-            <li>
-              <span className="text-[var(--ink-faint)]">
-                Open-source projekt:{" "}
-              </span>
+            <li className="ds-body ds-body--ink">
+              <span className="ds-contacts__label">Open-source projekt: </span>
               <a
                 href="https://www.evolu.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="-my-1 inline-block py-1 font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                className="ds-title-link"
               >
                 evolu.dev&#160;<span aria-hidden="true">↗</span>
                 <span className="sr-only"> (otevře se v novém okně)</span>
               </a>
             </li>
-            <li>
-              <span className="text-[var(--ink-faint)]">Podpora výzkumu: </span>
-              <Link
-                href="/podpora"
-                className="-my-1 inline-block py-1 font-mono font-medium text-[var(--ink)] hover:text-[var(--accent)] tabular-nums"
-              >
-                1000701012/3030&#160;<span aria-hidden="true">→</span>
+            <li className="ds-body ds-body--ink">
+              <span className="ds-contacts__label">Podpora výzkumu: </span>
+              <Link href="/podpora" className="ds-title-link ds-mono">
+                {BANK_ACCOUNT}&#160;<span aria-hidden="true">→</span>
               </Link>
             </li>
           </ul>
@@ -444,4 +395,6 @@ export default function OAutoroviPage() {
       </section>
     </div>
   );
+
+  return <Cz>{page}</Cz>;
 }

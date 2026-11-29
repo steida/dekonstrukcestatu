@@ -22,7 +22,7 @@ Každé podnikání na své Pohlednici 2 zdaní zisk sazbou **Y %**. Peníze, kt
 
 K čemu je tedy „mzda sám sobě“? Jen aby podnikateli nepropadlo jeho lidské **X**. Žádná pracovní smlouva sám se sebou ani byrokracie: na Pohlednici 2 si odečte vlastní odměnu (až do výše **X**) jako náklad — podnik z ní tedy nic nezdaní — a tu samou částku zapíše na svou Pohlednici 1, kde se o **X** vynuluje (daň 0 Kč). Na Pohlednici 2 se pak zdaní až zbytek nad **X**. (A kdo už si **X** vyčerpal jako zaměstnanec v práci, nepřevádí nic.)
 
-A všechno nad **X** už je úplně fuk: ať si to podnikatel vyplatí jako odměnu přes Pohlednici 1, nebo jako zisk přes Pohlednici 2, vždycky zaplatí na korunu úplně stejnou daň **Y %**. Jediná práce pro daňové poradce tak bude jedna věta: „Nezapomeňte si z podnikání napsat vlastní odměnu X na Pohlednici 1.“ 😉
+A všechno nad **X** už je úplně fuk: ať si to podnikatel vyplatí jako odměnu přes Pohlednici 1, nebo jako zisk přes Pohlednici 2, vždycky zaplatí na korunu úplně stejnou daň **Y %**. Jediná práce pro daňové poradce tak bude jedna věta: „Nezapomeňte si z podnikání napsat vlastní odměnu X na Pohlednici 1.“ 😄
 
 ---
 

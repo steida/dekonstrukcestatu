@@ -41,40 +41,27 @@ export default async function PitvaPaqAuditPage() {
   const quickJumpBox = (
     <aside
       aria-label="Rychlá orientace v pitvě"
-      className="no-print mb-6 space-y-2 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] px-4 py-4 text-base leading-6 text-[var(--ink-muted)]"
+      className="ds-callout ds-callout--elevated no-print"
     >
-      <p>
-        <strong className="font-semibold text-[var(--ink)]">
+      <p className="ds-body">
+        <strong>
           Hledáte čtivý přehled (cca {essayReadingMinutes} min)?
         </strong>{" "}
-        <Link
-          href="/blog/zjednodusovaci-a-komplikatori"
-          className="font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
-        >
+        <Link href="/blog/zjednodusovaci-a-komplikatori" className="ds-link">
           Zjednodušovači, komplikátoři a 224 stran Chytřejších daní{" "}
           <span aria-hidden="true">→</span>
         </Link>
       </p>
-      <p>
-        <strong className="font-semibold text-[var(--ink)]">
-          Chcete rovnou důkazy?
-        </strong>{" "}
-        <a
-          href="#katalog-12-chyb"
-          className="font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
-        >
+      <p className="ds-body">
+        <strong>Chcete rovnou důkazy?</strong>{" "}
+        <a href="#katalog-12-chyb" className="ds-link">
           Přeskočit na katalog 12 ověřených chyb v PDF{" "}
           <span aria-hidden="true">↓</span>
         </a>
       </p>
-      <p>
-        <strong className="font-semibold text-[var(--ink)]">
-          Hledáte fact-check k debatě v DVTV?
-        </strong>{" "}
-        <Link
-          href="/blog/fact-check-danovy-raj-evropy"
-          className="font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
-        >
+      <p className="ds-body">
+        <strong>Hledáte fact-check k debatě v DVTV?</strong>{" "}
+        <Link href="/blog/fact-check-danovy-raj-evropy" className="ds-link">
           Fact-check: Daňový ráj Evropy (PAQ, 11/2026){" "}
           <span aria-hidden="true">→</span>
         </Link>

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { paymentQrSvg } from "../lib/payment.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, "..");
@@ -11,6 +12,7 @@ const EXPECTED_FILES = [
   "index.html",
   "publikace.html",
   "blog.html",
+  "blog/dane-typografie-a-maly-princ.html",
   "blog/fact-check-svarcsystem.html",
   "blog/dekonstrukce-statu-vs-chytrejsi-dane.html",
   "blog/danime-praci-ale-majetek-temer-vubec.html",
@@ -49,6 +51,7 @@ const EXPECTED_FILES = [
   "images/og-irozhlas-prokop.png",
   "images/og-danovy-raj-evropy.png",
   "images/og-svarcsystem.png",
+  "images/og-dane-typografie-a-maly-princ.png",
   "images/og-podpora.png",
   "images/logo.png",
   "images/danova-reforma-header.webp",
@@ -57,7 +60,6 @@ const EXPECTED_FILES = [
   "images/daniel-triptych-1.webp",
   "images/daniel-triptych-2.webp",
   "images/daniel-triptych-3.webp",
-  "images/qr-podpora.png",
   "kniha.webp",
   "apple-icon.png",
   "favicon.ico",
@@ -78,33 +80,20 @@ const FORBIDDEN_INTERNAL_TOKENS = [
   // Broken curly-quote URL encoding
   "%E2%80%9C",
   "%E2%80%9D",
-  // Raw source markdown / txt filenames (published docs only; generic .md regex checked below)
-  "clanek-dane-x.md",
-  "clanek-dane-doplneni.md",
-  "clanek-pitva-paq-x.md",
-  "clanek-srovnani-reforem.md",
-  "clanek-irozhlas-prokop.md",
-  "Chytrejsi_dane_2025-1.txt",
-  "00-komplikatori-hlavni-pitva.md",
-  "01-ramovani-a-alternativy.md",
-  "02-zdaneni-prace.md",
-  "03-zdaneni-spotreby.md",
-  "04-zdaneni-majetku.md",
-  "05-zdaneni-firem.md",
-  "06-metodika-a-obskurantismus.md",
-  "07-danovy-raj-evropy.md",
-  "01-archiv-a-grafy.md",
-  "02-statistika-a-data.md",
-  "03-pravo-a-eu.md",
-  "04-ekonomie-a-svetonazor.md",
-  "05-verifikace-a-verdikt.md",
-  "paq-svarcsystem-text.txt",
-  "05-hr-mechanika-a-okrajove-pripady.md",
-  "06-hr-praxe-ve-svete-a-historie.md",
-  "07-hr-cesko-eu-a-makro-cisla.md",
-  "08-hr-kritika-a-protiargumenty.md",
-  "09-hr-dph-obchod-a-hacky.md",
 ];
+
+// Public .txt files that may be named in the export; any other *.txt or any
+// *.md filename in out/ is a leaked source/working file name.
+const PUBLIC_TXT_FILES = new Set(["llms.txt", "llms-full.txt", "robots.txt"]);
+
+// Czech typography inserts U+00A0 (no-break space); compare text with plain spaces.
+function normalizeSpaces(text) {
+  return text.replace(/\u00A0|&nbsp;|&#160;|&#x[aA]0;/g, " ");
+}
+
+function readText(filePath) {
+  return normalizeSpaces(fs.readFileSync(filePath, "utf8"));
+}
 
 const errors = [];
 
@@ -166,12 +155,12 @@ function expectedCanonicalForRel(rel) {
 }
 
 /**
- * Extract full inner HTML of every `<div class="prose prose-ds"...>...</div>`
- * using balanced div depth counting so nested `.table-wrap` divs never truncate the scan.
+ * Extract full inner HTML of every `<div class="ds-prose"...>...</div>`
+ * using balanced div depth counting so nested `.table-wrap` or `.ds-code` divs never truncate the scan.
  */
 function extractProseBlocks(html) {
   const blocks = [];
-  const openRe = /<div\b[^>]*\bclass="[^"]*\bprose-ds\b[^"]*"[^>]*>/g;
+  const openRe = /<div\b[^>]*\bclass="[^"]*\bds-prose\b[^"]*"[^>]*>/g;
   const tagRe = /<\/?div\b[^>]*>/gi;
   let openMatch;
   while ((openMatch = openRe.exec(html)) !== null) {
@@ -207,7 +196,7 @@ let checkedJsonLdCount = 0;
 const htmlContents = new Map();
 const htmlIds = new Map();
 for (const filePath of htmlFiles) {
-  const content = fs.readFileSync(filePath, "utf8");
+  const content = readText(filePath);
   htmlContents.set(filePath, content);
   const ids = new Set();
   const idRe = /\bid="([^"]+)"/g;
@@ -221,7 +210,7 @@ for (const filePath of htmlFiles) {
 // 2. Zero internal leaks across ALL HTML + TXT + XML files in out/
 for (const filePath of textFiles) {
   const rel = path.relative(OUT_DIR, filePath);
-  const content = htmlContents.get(filePath) ?? fs.readFileSync(filePath, "utf8");
+  const content = htmlContents.get(filePath) ?? readText(filePath);
   const contentLower = content.toLowerCase();
 
   for (const token of FORBIDDEN_INTERNAL_TOKENS) {
@@ -237,6 +226,21 @@ for (const filePath of textFiles) {
     )
   ) {
     errors.push(`Raw .md link leaked into out/${rel}`);
+  }
+
+  // Generic guard: zero source/working file names (*.md, non-public *.txt).
+  // Absolute external URLs (e.g. a GitHub README.md link) are allowed.
+  const leakedNames = new Set();
+  const withoutExternalUrls = content.replace(/https?:\/\/[^\s"'<>)]+/g, "");
+  for (const m of withoutExternalUrls.matchAll(
+    /(?<![\p{L}\p{N}_.-])([\p{L}\p{N}_.-]+\.(?:md|txt))(?![\p{L}\p{N}_])/giu,
+  )) {
+    if (!PUBLIC_TXT_FILES.has(m[1].toLowerCase())) leakedNames.add(m[1]);
+  }
+  if (leakedNames.size > 0) {
+    errors.push(
+      `Source file name(s) ${[...leakedNames].join(", ")} leaked into out/${rel}`,
+    );
   }
 }
 
@@ -464,12 +468,20 @@ if (fs.existsSync(paqClanekPath)) {
 }
 
 // 7b. Verify zero raw uncleaned @handles across 100% of rendered article prose
+let scannedProseBlocks = 0;
+let scannedProsePages = 0;
 for (const filePath of htmlFiles) {
   const rel = path.relative(OUT_DIR, filePath);
   const content = htmlContents.get(filePath);
   const proseBlocks = extractProseBlocks(content);
   if (proseBlocks.length > 0) {
-    const proseText = proseBlocks.join(" ").replace(/<[^>]+>/g, " ");
+    scannedProsePages++;
+    scannedProseBlocks += proseBlocks.length;
+    const proseText = proseBlocks
+      .join(" ")
+      .replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, " ")
+      .replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
     const rawHandles = proseText.match(
       /(?<![\w/.])@(?!steidacz\b)[A-Za-z0-9_]{3,15}\b/g,
     );
@@ -508,9 +520,10 @@ if (fs.existsSync(danovaPath)) {
 }
 const llmsPath = path.join(OUT_DIR, "llms.txt");
 if (fs.existsSync(llmsPath)) {
-  const llmsTxt = fs.readFileSync(llmsPath, "utf8");
+  const llmsTxt = readText(llmsPath);
   for (const required of [
     "daniel@steigerwald.cz",
+    "/blog/dane-typografie-a-maly-princ",
     "/blog/fact-check-svarcsystem",
     "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
     "/blog/danime-praci-ale-majetek-temer-vubec",
@@ -526,7 +539,7 @@ if (fs.existsSync(llmsPath)) {
 
 const sitemapPath = path.join(OUT_DIR, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
-  const sitemapXml = fs.readFileSync(sitemapPath, "utf8");
+  const sitemapXml = readText(sitemapPath);
   const sitemapUrls = new Set(
     [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
       normalizeUrl(m[1].trim()),
@@ -551,7 +564,7 @@ if (fs.existsSync(sitemapPath)) {
 
 const rssPath = path.join(OUT_DIR, "rss.xml");
 if (fs.existsSync(rssPath)) {
-  const rssXml = fs.readFileSync(rssPath, "utf8");
+  const rssXml = readText(rssPath);
   if (!rssXml.includes("<rss ") || !rssXml.includes("<channel>")) {
     errors.push(`Invalid RSS root structure in out/rss.xml`);
   }
@@ -567,6 +580,7 @@ if (fs.existsSync(rssPath)) {
     }
   }
   for (const required of [
+    "/blog/dane-typografie-a-maly-princ",
     "/blog/fact-check-svarcsystem",
     "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
     "/blog/danime-praci-ale-majetek-temer-vubec",
@@ -582,7 +596,7 @@ if (fs.existsSync(rssPath)) {
 
 const headersPath = path.join(OUT_DIR, "_headers");
 if (fs.existsSync(headersPath)) {
-  const headersTxt = fs.readFileSync(headersPath, "utf8");
+  const headersTxt = readText(headersPath);
   for (const required of [
     "/llms.txt",
     "/llms-full.txt",
@@ -596,6 +610,70 @@ if (fs.existsSync(headersPath)) {
   }
 }
 
+// 9. Source leak guard: generic patterns in the source files that feed the site
+const SOURCE_LEAK_PATTERNS = [
+  ["local file URL", /file:\/\//i],
+  ["local macOS path", /\/Users\//],
+  ["local Windows path", /C:\\Users/i],
+  [
+    "editorial metadata line",
+    /^\s*\*?\s*\*{0,2}(?:Zpracoval|Autor auditu)\s*:/im,
+  ],
+  [
+    "relative .md link",
+    /\]\((?![a-z][a-z\d+.-]*:|\/|#)[^)\s]*\.md(?:#[^)\s]*)?\)/i,
+  ],
+];
+const sourceFiles = [
+  ...walkFiles(path.join(WEB_ROOT, "content"), [".md"]),
+  ...walkFiles(path.join(WEB_ROOT, "content"), [".svg"]),
+  ...walkFiles(path.join(WEB_ROOT, "app"), [".tsx", ".ts"]),
+  ...walkFiles(path.join(WEB_ROOT, "components"), [".tsx"]),
+  ...walkFiles(path.join(WEB_ROOT, "lib"), [".ts"]),
+];
+for (const filePath of sourceFiles) {
+  const rel = path.relative(WEB_ROOT, filePath);
+  const lines = fs.readFileSync(filePath, "utf8").split("\n");
+  for (const [label, pattern] of SOURCE_LEAK_PATTERNS) {
+    const lineIndex = lines.findIndex((line) => pattern.test(line));
+    if (lineIndex !== -1) {
+      errors.push(`Source leak (${label}) in ${rel}:${lineIndex + 1}`);
+    }
+  }
+}
+
+// 10. The QR Platba on /podpora is exactly the code for the IBAN in lib/payment.ts
+const podporaHtmlPath = path.join(OUT_DIR, "podpora.html");
+if (
+  fs.existsSync(podporaHtmlPath) &&
+  !fs.readFileSync(podporaHtmlPath, "utf8").includes(paymentQrSvg())
+) {
+  errors.push(
+    "QR Platba SVG in out/podpora.html does not match lib/payment.ts",
+  );
+}
+
+// 11. Article markers on /blog/dane-typografie-a-maly-princ were all replaced
+const typoHtmlPath = path.join(
+  OUT_DIR,
+  "blog",
+  "dane-typografie-a-maly-princ.html",
+);
+if (fs.existsSync(typoHtmlPath)) {
+  const typoHtml = fs.readFileSync(typoHtmlPath, "utf8");
+  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z_]+)\s*-->/.test(typoHtml)) {
+    errors.push(
+      "Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/blog/dane-typografie-a-maly-princ.html",
+    );
+  }
+  const figureCount = (typoHtml.match(/<figure\b/g) ?? []).length;
+  if (figureCount < 4) {
+    errors.push(
+      `Expected 4 <figure> blocks (hero + 3 diagrams) in out/blog/dane-typografie-a-maly-princ.html, found ${figureCount}`,
+    );
+  }
+}
+
 if (errors.length > 0) {
   console.error("VERIFY FAILED:");
   for (const err of errors) {
@@ -605,5 +683,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${htmlFiles.length} HTML pages (+ sitemap/robots/rss/llms/_headers) scanned, ${checkedLinkCount} internal links & ${checkedFragmentCount} fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid, 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed.`,
+  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${htmlFiles.length} HTML pages (+ sitemap/robots/rss/llms/_headers) scanned, ${checkedLinkCount} internal links & ${checkedFragmentCount} fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid, 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
 );

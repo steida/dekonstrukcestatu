@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ManifestPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="ds-page">
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
@@ -33,52 +33,41 @@ export default function ManifestPage() {
         })}
       />
 
-      <article className="mx-auto max-w-3xl">
+      <article className="ds-narrow">
         <nav
           aria-label="Drobečková navigace"
-          className="no-print mb-6 flex items-center gap-2 font-mono text-xs text-[var(--ink-faint)] uppercase"
+          className="ds-breadcrumb ds-meta no-print"
         >
-          <Link href="/" className="transition-colors hover:text-[var(--accent)]">
+          <Link href="/" className="ds-title-link">
             Domů
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-[var(--ink-muted)]">Manifest</span>
+          <span className="ds-meta__muted">Manifest</span>
         </nav>
 
-        <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
-          <p className="mb-2.5 font-mono text-xs font-semibold tracking-widest text-[var(--accent)] uppercase">
-            Programový text · Návrh
-          </p>
-          <h1 className="text-3xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
-            Manifest dekonstrukce státu (návrh)
-          </h1>
-          <p className="mt-4 border-l-2 border-[var(--accent)] pl-4 text-base italic text-[var(--ink-muted)]">
+        <header className="ds-page-head">
+          <p className="ds-eyebrow">Programový text · Návrh</p>
+          <h1 className="ds-h1">Manifest dekonstrukce státu (návrh)</h1>
+          <p className="ds-body ds-page-head__quote">
             „První politický směr, který skutečně dá všechno všem, a je skutečně
             pro všechny.“
           </p>
         </header>
 
         {/* Subtle editorial draft notice */}
-        <aside
-          aria-label="Poznámka k verzi textu"
-          className="mb-8 rounded-[var(--radius)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--surface)]/75 px-4 py-3.5 text-sm leading-relaxed text-[var(--ink-muted)]"
-        >
-          <strong className="font-semibold text-[var(--ink)]">
-            Pracovní návrh:
-          </strong>{" "}
-          Toto je původní verze Manifestu. Brzy ji aktualizuji a zpřesním na
-          základě poznámek a debat z posledních let — konkrétní rozpracované
-          návrhy už teď najdete v{" "}
-          <Link
-            href="/danova-reforma"
-            className="font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
-          >
-            Daňové reformě
-          </Link>
-          .
+        <aside aria-label="Poznámka k verzi textu" className="ds-callout">
+          <p className="ds-small">
+            <strong>Pracovní návrh:</strong> Toto je původní verze Manifestu.
+            Brzy ji aktualizuji a zpřesním na základě poznámek a debat z
+            posledních let — konkrétní rozpracované návrhy už teď najdete v{" "}
+            <Link href="/danova-reforma" className="ds-link">
+              Daňové reformě
+            </Link>
+            .
+          </p>
         </aside>
 
-        <div className="prose prose-ds">
+        <div className="ds-prose">
           <h2>Problém</h2>
           <p>
             Máme problém. Ten problém je složitost státu. Stát se stal postupem
@@ -397,18 +386,12 @@ export default function ManifestPage() {
 
         <nav
           aria-label="Navigace mezi sekcemi"
-          className="no-print mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-strong)] pt-6 text-sm"
+          className="ds-bottom-nav no-print"
         >
-          <Link
-            href="/"
-            className="font-semibold text-[var(--accent)] hover:underline"
-          >
+          <Link href="/" className="ds-card__action-primary ds-bl">
             ← Zpět na úvod
           </Link>
-          <Link
-            href="/danova-reforma"
-            className="font-semibold text-[var(--accent)] hover:underline"
-          >
+          <Link href="/danova-reforma" className="ds-card__action-primary ds-bl">
             Daňová reforma podle Dekonstrukce státu →
           </Link>
         </nav>

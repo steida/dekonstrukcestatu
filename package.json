@@ -3,11 +3,17 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.27.1",
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4",
+    "ios_saf 16.4"
+  ],
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/generate-feeds.mjs",
     "build": "next build",
-    "start": "next start",
     "typecheck": "tsc --noEmit",
     "generate-feeds": "node scripts/generate-feeds.mjs",
     "verify": "node scripts/verify-export.mjs"
@@ -32,15 +38,13 @@
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@tailwindcss/typography": "^0.5.19",
     "@types/hast": "^3.0.4",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.7.1",
-    "tailwindcss": "^4.3.5",
+    "qr": "0.7.2",
+    "shiki": "^4.6.0",
     "typescript": "~5.9.3"
   }
 }

@@ -5,6 +5,7 @@ import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { SROVNANI_REFOREM_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildPageMetadata } from "@/lib/metadata";
+import { czechNbsp } from "@/lib/czech-typography";
 
 export const metadata: Metadata = buildPageMetadata({
   path: SROVNANI_REFOREM_DOC.url,
@@ -25,7 +26,7 @@ export default async function BlogSrovnaniReforemPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="ds-page">
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
@@ -47,43 +48,33 @@ export default async function BlogSrovnaniReforemPage() {
         })}
       />
 
-      <article className="mx-auto max-w-[54rem]">
-        <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
-          <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[0.8125rem] leading-5 tracking-wider text-[var(--ink-muted)] uppercase tabular-nums">
-            <span className="font-semibold text-[var(--accent)]">
-              Blog · Srovnání
-            </span>
+      <article className="ds-narrow">
+        <header className="ds-article-head">
+          <div className="ds-meta">
+            <span className="ds-meta__accent">Blog · Srovnání</span>
             <span aria-hidden="true">/</span>
             <time dateTime={SROVNANI_REFOREM_DOC.isoDate}>
-              {SROVNANI_REFOREM_DOC.date}
+              {czechNbsp(SROVNANI_REFOREM_DOC.date)}
             </time>
             <span aria-hidden="true">/</span>
-            <span>cca {readingMinutes} min čtení</span>
+            <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
           </div>
-          <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
-            {SROVNANI_REFOREM_DOC.title}
-          </h1>
+          <h1 className="ds-h1">{czechNbsp(SROVNANI_REFOREM_DOC.title)}</h1>
         </header>
 
         <div
-          className="prose prose-ds"
+          className="ds-prose"
           dangerouslySetInnerHTML={{ __html: html }}
         />
 
         <nav
           aria-label="Navigace mezi sekcemi"
-          className="no-print mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-strong)] pt-6 text-base leading-6"
+          className="ds-bottom-nav no-print"
         >
-          <Link
-            href="/blog"
-            className="inline-flex min-h-7 items-center gap-1 py-1 font-semibold text-[var(--accent)] hover:underline"
-          >
+          <Link href="/blog" className="ds-card__action-primary ds-bl">
             <span aria-hidden="true">←</span> Zpět na blog
           </Link>
-          <Link
-            href="/danova-reforma"
-            className="inline-flex min-h-7 items-center gap-1 py-1 font-semibold text-[var(--accent)] hover:underline"
-          >
+          <Link href="/danova-reforma" className="ds-card__action-primary ds-bl">
             Daňová reforma podle Dekonstrukce státu{" "}
             <span aria-hidden="true">→</span>
           </Link>

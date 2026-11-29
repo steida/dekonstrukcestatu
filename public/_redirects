@@ -1,2 +1,4 @@
+/cz / 301
+/cz/manifest /manifest 301
 # Vercel redirected trailing slashes with 308; Cloudflare's default is 307.
 /*/ /:splat 308

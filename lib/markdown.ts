@@ -11,8 +11,10 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
+import { getSingletonHighlighter, type Highlighter } from "shiki";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
+import { czechNbsp, rehypeCzechNbsp } from "./czech-typography";
 
 export interface TocItem {
   id: string;
@@ -32,212 +34,19 @@ export interface RenderOptions {
   customHeadingId?: (text: string, defaultId: string) => string;
 }
 
-const PAQ_PUBLIC_PDF =
-  "https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf";
-
-const PUBLISHED_FILE_META: Record<string, { url: string; label: string }> = {
-  "clanek-dane-x.md": {
-    url: "/danova-reforma",
-    label: "Daňová reforma podle Dekonstrukce státu",
-  },
-  "clanek-dane-doplneni.md": {
-    url: "/danova-reforma/doplneni",
-    label: "Doplnění #1–#9 k Daňové reformě",
-  },
-  "clanek-srovnani-reforem.md": {
-    url: "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
-    label: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
-  },
-  "clanek-irozhlas-prokop.md": {
-    url: "/blog/danime-praci-ale-majetek-temer-vubec",
-    label: "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
-  },
-  "clanek-pitva-paq-x.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori",
-    label: "Zjednodušovači, komplikátoři a 224 stran Chytřejších daní",
-  },
-  "00-komplikatori-hlavni-pitva.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori/audit",
-    label: "Komplikátoři v praxi (hlavní syntéza)",
-  },
-  "01-ramovani-a-alternativy.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy",
-    label: "Kapitola 1: Rámování a alternativy",
-  },
-  "02-zdaneni-prace.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace",
-    label: "Kapitola 2: Zdanění práce",
-  },
-  "03-zdaneni-spotreby.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby",
-    label: "Kapitola 3: Zdanění spotřeby",
-  },
-  "04-zdaneni-majetku.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku",
-    label: "Kapitola 4: Zdanění majetku",
-  },
-  "05-zdaneni-firem.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem",
-    label: "Kapitola 5: Zdanění zisků firem",
-  },
-  "06-metodika-a-obskurantismus.md": {
-    url: "/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus",
-    label: "Kapitola 6: Metodika a obskurantismus",
-  },
-  "07-danovy-raj-evropy.md": {
-    url: "/blog/fact-check-danovy-raj-evropy",
-    label: "Fact-check: Daňový ráj Evropy (11/2026)",
-  },
-  "05-hr-mechanika-a-okrajove-pripady.md": {
-    url: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
-    label: "studie Mechanika a okrajové případy",
-  },
-  "06-hr-praxe-ve-svete-a-historie.md": {
-    url: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
-    label: "studie Praxe ve světě a historie",
-  },
-  "07-hr-cesko-eu-a-makro-cisla.md": {
-    url: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
-    label: "studie Česko, EU a makroekonomické propočty",
-  },
-  "08-hr-kritika-a-protiargumenty.md": {
-    url: "/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty",
-    label: "studie Kritika a protiargumenty",
-  },
-  "09-hr-dph-obchod-a-hacky.md": {
-    url: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
-    label: "studie DPH, obchod a 5 hacků",
-  },
-};
-
-const EDITORIAL_METADATA_LINE_REGEX =
-  /^\s*\*?\s*\*{0,2}(?:Zpracoval|Autor auditu)\s*:/i;
-
 function stripLeadingH1(markdown: string): string {
   return markdown.replace(/^\uFEFF?\s*#\s+[^\n]+\n+/, "");
 }
 
-function isRawFilenameLabel(label: string): boolean {
-  const clean = label.replace(/^`|`$/g, "").trim();
-  return /\.(?:md|txt|pdf)$/i.test(clean);
-}
-
 /**
- * Normalize editorial metadata lines and local source paths before rendering.
+ * Normalize canonical self-links to internal routes so they navigate in-tab
+ * and get validated as internal links by verify-export.
  */
-function sanitizePublicMarkdown(markdown: string): string {
-  // 1. Remove editorial metadata lines
-  let out = markdown
-    .split("\n")
-    .filter((line) => !EDITORIAL_METADATA_LINE_REGEX.test(line))
-    .join("\n");
-
-  // 2. Clean redundant double .txt + .pdf source corpus line in 00-komplikatori
-  out = out.replace(
-    /Kompletní text \[Chytrejsi_dane_2025-1\.txt\]\([^)]+\) a originální PDF \[Chytrejsi_dane_2025-1\.pdf\]\([^)]+\)/g,
-    `Originální publikace [Chytřejší daně (PDF, PAQ Research)](${PAQ_PUBLIC_PDF})`,
-  );
-
-  // Clean raw txt line-range prefix before Chytrejsi_dane link (e.g. "; řádky 7932–8760 v [...]")
-  out = out.replace(
-    /;\s*řádky\s+\d+[–-]\d+\s+v\s+\[`?Chytrejsi_dane_2025-1\.txt`?\]\([^)]+\)/g,
-    ` v [${"Chytřejší daně (PDF)"}](${PAQ_PUBLIC_PDF})`,
-  );
-
-  // 3. Rewrite all markdown links pointing to file:///...
-  out = out.replace(
-    /\[([^\]]+)\]\(file:\/\/([^)\s]+)\)/g,
-    (_match, label: string, rawPath: string) => {
-      const cleanPath = rawPath.replace(/#.*$/, "");
-      const basename = path.posix.basename(cleanPath);
-
-      if (basename in PUBLISHED_FILE_META) {
-        const meta = PUBLISHED_FILE_META[basename];
-        const displayLabel = isRawFilenameLabel(label) ? meta.label : label;
-        return `[${displayLabel}](${meta.url})`;
-      }
-
-      if (
-        basename === "Chytrejsi_dane_2025-1.pdf" ||
-        basename === "Chytrejsi_dane_2025-1.txt"
-      ) {
-        const displayLabel = isRawFilenameLabel(label)
-          ? "Chytřejší daně (PDF)"
-          : label;
-        return `[${displayLabel}](${PAQ_PUBLIC_PDF})`;
-      }
-
-      // Any other local file reference: strip link and remove raw .md/.txt extension
-      return isRawFilenameLabel(label)
-        ? label.replace(/^`|`$/g, "").replace(/\.(?:md|txt)$/i, "")
-        : label;
-    },
-  );
-
-  // Defensive removal of any bare file:/// URLs
-  out = out.replace(/file:\/\/\/[^\s)>\]]+/g, "");
-
-  // Normalize canonical self-links to internal routes so they navigate in-tab
-  // and get validated as internal links by verify-export.
-  out = out.replace(
+function normalizeSelfLinks(markdown: string): string {
+  return markdown.replace(
     /\]\(https?:\/\/(?:www\.)?dekonstrukcestatu\.cz(\/[^)\s]*)?\)/gi,
     (_m, relPath: string | undefined) => `](${relPath || "/"})`,
   );
-
-  // 4. Clean remaining bare / backticked references to our working .md / .txt files
-  //    Line-by-line so headings never receive nested links.
-  out = out
-    .split("\n")
-    .map((line) => {
-      const isHeading = /^#{1,6}\s/.test(line);
-
-      // Clean raw Chytrejsi_dane_2025-1.txt mentions
-      line = line.replace(
-        /`?Chytrejsi_dane_2025-1\.txt`?/g,
-        isHeading
-          ? "Chytřejší daně (PDF)"
-          : `[Chytřejší daně (PDF)](${PAQ_PUBLIC_PDF})`,
-      );
-
-      // Clean raw clanek-dane-x.md mentions (backticked or bare, not inside URLs)
-      line = line.replace(
-        /`clanek-dane-x\.md`|(?<![/\w-])clanek-dane-x\.md\b/g,
-        isHeading
-          ? "Daňová reforma podle Dekonstrukce státu"
-          : "[Daňová reforma podle Dekonstrukce státu](/danova-reforma)",
-      );
-
-      // Clean raw research/06-hr-praxe-ve-svete-a-historie.md mentions
-      line = line.replace(
-        /`(?:research\/)?06-hr-praxe-ve-svete-a-historie\.md`/g,
-        isHeading
-          ? "studie Praxe ve světě a historie"
-          : "[studie Praxe ve světě a historie](/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie)",
-      );
-
-      // Clean any remaining backticked published .md filenames
-      for (const [filename, meta] of Object.entries(PUBLISHED_FILE_META)) {
-        const escaped = filename.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const re = new RegExp(`\`(?:research/(?:paq-audit/)?)?${escaped}\``, "g");
-        line = line.replace(
-          re,
-          isHeading ? meta.label : `[${meta.label}](${meta.url})`,
-        );
-      }
-
-      return line;
-    })
-    .join("\n");
-
-  // Prevent remark-gfm autolink from swallowing Czech closing quotes (https://...“)
-  out = mapOutsideCode(out, (segment) =>
-    segment.replace(
-      /(?<!\(|\[)(https?:\/\/[^\s)<>„“”]+)([“”])/g,
-      "[$1]($1)$2",
-    ),
-  );
-
-  return out;
 }
 
 /**
@@ -323,7 +132,7 @@ function rehypeCollectToc(toc: TocItem[]) {
       if (node.tagName === "h2" || node.tagName === "h3") {
         const id =
           typeof node.properties?.id === "string" ? node.properties.id : "";
-        const text = hastToString(node).trim();
+        const text = czechNbsp(hastToString(node).trim());
         if (id && text) {
           toc.push({
             id,
@@ -336,37 +145,26 @@ function rehypeCollectToc(toc: TocItem[]) {
   };
 }
 
+// KaTeX may emit either the modifier letter acute (ˊ) or the acute accent (´).
+const KATEX_ACUTE_COMPOSE: Record<string, string> = {
+  a: "á",
+  e: "é",
+  ı: "í",
+  i: "í",
+  o: "ó",
+  u: "ú",
+  y: "ý",
+  A: "Á",
+  E: "É",
+  I: "Í",
+  O: "Ó",
+  U: "Ú",
+  Y: "Ý",
+};
+
 const KATEX_ACCENT_COMPOSE: Record<string, Record<string, string>> = {
-  "ˊ": {
-    a: "á",
-    e: "é",
-    ı: "í",
-    i: "í",
-    o: "ó",
-    u: "ú",
-    y: "ý",
-    A: "Á",
-    E: "É",
-    I: "Í",
-    O: "Ó",
-    U: "Ú",
-    Y: "Ý",
-  },
-  "´": {
-    a: "á",
-    e: "é",
-    ı: "í",
-    i: "í",
-    o: "ó",
-    u: "ú",
-    y: "ý",
-    A: "Á",
-    E: "É",
-    I: "Í",
-    O: "Ó",
-    U: "Ú",
-    Y: "Ý",
-  },
+  "ˊ": KATEX_ACUTE_COMPOSE,
+  "´": KATEX_ACUTE_COMPOSE,
   "ˇ": {
     c: "č",
     d: "ď",
@@ -904,7 +702,7 @@ const INLINE_QUOTE_RE = /(„[^“\n]{18,}“|“[^”\n]{18,}”)/g;
  */
 function rehypeEnglishLanguageParts() {
   return () => (tree: Root) => {
-    const walk = (node: Root | Element, inEnglish: boolean) => {
+    const walk = (node: Root | Element) => {
       if (node.type === "element") {
         if (
           node.tagName === "code" ||
@@ -922,7 +720,7 @@ function rehypeEnglishLanguageParts() {
           return;
         }
 
-        if (!inEnglish && node.tagName === "blockquote") {
+        if (node.tagName === "blockquote") {
           const text = hastToString(node);
           if (isClearlyEnglish(text, 6, 3)) {
             node.properties = { ...node.properties, lang: "en" };
@@ -930,7 +728,7 @@ function rehypeEnglishLanguageParts() {
           }
         }
 
-        if (!inEnglish && node.tagName === "em") {
+        if (node.tagName === "em") {
           const text = hastToString(node);
           if (isClearlyEnglish(text, 4, 2)) {
             node.properties = { ...node.properties, lang: "en" };
@@ -944,7 +742,6 @@ function rehypeEnglishLanguageParts() {
       const nextChildren: ElementContent[] = [];
       for (const child of node.children) {
         if (
-          !inEnglish &&
           child.type === "text" &&
           node.type === "element" &&
           (node.tagName === "p" ||
@@ -987,7 +784,7 @@ function rehypeEnglishLanguageParts() {
         }
 
         if (child.type === "element") {
-          walk(child, inEnglish);
+          walk(child);
         }
         nextChildren.push(child as ElementContent);
       }
@@ -997,7 +794,348 @@ function rehypeEnglishLanguageParts() {
       }
     };
 
-    walk(tree, false);
+    walk(tree);
+  };
+}
+
+const SHIKI_LIGHT_THEME = "github-light-high-contrast";
+const SHIKI_DARK_THEME = "vesper";
+
+const SHIKI_LANGS = [
+  "css",
+  "tsx",
+  "ts",
+  "html",
+  "js",
+  "json",
+  "bash",
+] as const;
+
+type SupportedShikiLang = (typeof SHIKI_LANGS)[number];
+
+const SHIKI_LANG_ALIASES: Record<string, SupportedShikiLang> = {
+  css: "css",
+  tsx: "tsx",
+  jsx: "tsx",
+  ts: "ts",
+  typescript: "ts",
+  html: "html",
+  js: "js",
+  javascript: "js",
+  json: "json",
+  bash: "bash",
+  sh: "bash",
+  shell: "bash",
+};
+
+const SHIKI_LANG_LABELS: Record<string, string> = {
+  css: "CSS",
+  tsx: "TSX",
+  jsx: "JSX",
+  ts: "TypeScript",
+  typescript: "TypeScript",
+  html: "HTML",
+  js: "JavaScript",
+  javascript: "JavaScript",
+  json: "JSON",
+  bash: "Bash",
+  sh: "Shell",
+  shell: "Shell",
+};
+
+const SHIKI_PLAIN_LANGS = new Set(["text", "txt", "plaintext"]);
+
+const SHIKI_COLOR_REPLACEMENTS: Record<string, Record<string, string>> = {
+  // Lift Vesper's translucent comment gray (#8b8b8b94 -> 2.57:1) to warm dark --ink-faint (#a0988d -> 6.0:1 on #1d1b19)
+  [SHIKI_DARK_THEME]: {
+    "#8b8b8b94": "#a0988d",
+    "#65737e": "#a0988d",
+  },
+};
+
+let shikiHighlighterPromise: Promise<Highlighter> | undefined;
+
+function getShikiHighlighter(): Promise<Highlighter> {
+  shikiHighlighterPromise ??= getSingletonHighlighter({
+    themes: [SHIKI_LIGHT_THEME, SHIKI_DARK_THEME],
+    langs: [...SHIKI_LANGS],
+  });
+  return shikiHighlighterPromise;
+}
+
+function extractCodeLanguage(codeNode: Element): string {
+  const cls = codeNode.properties?.className;
+  if (!Array.isArray(cls)) return "";
+  for (const item of cls) {
+    if (typeof item === "string" && item.startsWith("language-")) {
+      return item.slice("language-".length).trim().toLowerCase();
+    }
+  }
+  return "";
+}
+
+/**
+ * Build-time syntax highlighting via Shiki (zero client JS) with dual light/dark
+ * CSS variables (`defaultColor: false`), semantic `.ds-code` container, optional
+ * `1rlh` language header bar, and keyboard-accessible scroll regions.
+ */
+/** Number of rendered lines in a code block (Shiki renders one per "\n"). */
+function countCodeLines(code: string): number {
+  return code.replace(/\n+$/, "").split("\n").length;
+}
+
+function rehypeShiki() {
+  return () => async (tree: Root) => {
+    interface CodeTarget {
+      codeNode: Element;
+      parent: Root | Element;
+      index: number;
+      rawLang: string;
+      codeText: string;
+    }
+
+    const targets: CodeTarget[] = [];
+
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (
+        node.tagName !== "pre" ||
+        !parent ||
+        typeof index !== "number" ||
+        (parent.type === "element" && hasClass(parent, "ds-code"))
+      ) {
+        return;
+      }
+
+      const codeNode = node.children.find(
+        (child): child is Element =>
+          child.type === "element" && child.tagName === "code",
+      );
+      if (!codeNode) return;
+
+      const rawLang = extractCodeLanguage(codeNode);
+      const codeText = hastToString(codeNode)
+        .replace(/\r\n/g, "\n")
+        .replace(/\n$/, "");
+
+      targets.push({
+        codeNode,
+        parent: parent as Root | Element,
+        index,
+        rawLang,
+        codeText,
+      });
+    });
+
+    if (targets.length === 0) return;
+
+    const needsHighlighter = targets.some(
+      (t) => t.rawLang in SHIKI_LANG_ALIASES,
+    );
+    const highlighter = needsHighlighter ? await getShikiHighlighter() : null;
+    const usedLabels = new Map<string, number>();
+
+    for (const target of targets) {
+      const shikiLang = SHIKI_LANG_ALIASES[target.rawLang];
+      const displayLabel =
+        SHIKI_LANG_LABELS[target.rawLang] ??
+        (target.rawLang && !SHIKI_PLAIN_LANGS.has(target.rawLang)
+          ? target.rawLang.toUpperCase()
+          : "");
+
+      const baseAriaLabel = displayLabel
+        ? `Ukázka kódu (${displayLabel})`
+        : "Ukázka kódu";
+      const ariaLabel = makeUniqueRegionLabel(baseAriaLabel, usedLabels);
+
+      let preElement: Element;
+
+      if (shikiLang && highlighter) {
+        const shikiRoot = highlighter.codeToHast(target.codeText, {
+          lang: shikiLang,
+          themes: {
+            light: SHIKI_LIGHT_THEME,
+            dark: SHIKI_DARK_THEME,
+          },
+          defaultColor: false,
+          colorReplacements: SHIKI_COLOR_REPLACEMENTS,
+        });
+
+        // Shiki's codeToHast always returns a root with a single <pre>.
+        const shikiPre = shikiRoot.children.find(
+          (child): child is Element =>
+            child.type === "element" && child.tagName === "pre",
+        );
+        if (!shikiPre) {
+          throw new Error(`Shiki returned no <pre> for ${target.rawLang}`);
+        }
+
+        const existingClass = shikiPre.properties?.class;
+        const classList =
+          typeof existingClass === "string"
+            ? existingClass.split(/\s+/).filter(Boolean)
+            : ["shiki", "shiki-themes", SHIKI_LIGHT_THEME, SHIKI_DARK_THEME];
+
+        // The line count lets CSS round the block height to whole rlh.
+        const shikiStyle =
+          typeof shikiPre.properties?.style === "string"
+            ? shikiPre.properties.style.replace(/;?\s*$/, ";")
+            : "";
+        preElement = {
+          ...shikiPre,
+          properties: {
+            className: classList,
+            style: `${shikiStyle}--lines:${countCodeLines(target.codeText)}`,
+            tabIndex: 0,
+            role: "region",
+            ariaLabel,
+          },
+        };
+      } else {
+        preElement = {
+          type: "element",
+          tagName: "pre",
+          properties: {
+            style: `--lines:${countCodeLines(target.codeText)}`,
+            tabIndex: 0,
+            role: "region",
+            ariaLabel,
+          },
+          children: [
+            {
+              type: "element",
+              tagName: "code",
+              properties: target.codeNode.properties,
+              children: [{ type: "text", value: target.codeText }],
+            },
+          ],
+        };
+      }
+
+      const wrapperChildren: ElementContent[] = [];
+      if (displayLabel) {
+        wrapperChildren.push({
+          type: "element",
+          tagName: "div",
+          properties: {
+            className: ["ds-code__bar"],
+            ariaHidden: "true",
+          },
+          children: [
+            {
+              type: "element",
+              tagName: "span",
+              properties: { className: ["ds-code__lang"] },
+              children: [{ type: "text", value: displayLabel }],
+            },
+          ],
+        });
+      }
+      wrapperChildren.push(preElement);
+
+      const wrapper: Element = {
+        type: "element",
+        tagName: "div",
+        properties: {
+          className: ["ds-code"],
+          ...(target.rawLang
+            ? { dataLang: shikiLang ?? target.rawLang }
+            : {}),
+        },
+        children: wrapperChildren,
+      };
+
+      target.parent.children[target.index] = wrapper;
+    }
+  };
+}
+
+const LIST_BLOCK_TAGS = new Set([
+  "p",
+  "ul",
+  "ol",
+  "blockquote",
+  "pre",
+  "div",
+  "table",
+  "hr",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+]);
+
+function isListBlockChild(node: ElementContent): boolean {
+  return node.type === "element" && LIST_BLOCK_TAGS.has(node.tagName);
+}
+
+/**
+ * In tight Markdown lists an <li> can mix direct phrasing content with a nested
+ * <ul>/<ol>/<blockquote>. CSS drops baseline-lock on such compound <li> elements
+ * so the nested block is not trimmed; wrapping any phrasing run in <p> lets
+ * `.ds-prose li > p` keep every line on the 1rlh grid (and removes Firefox's
+ * 0.5px compound-<li> rounding drift).
+ */
+function rehypeWrapCompoundListText() {
+  return () => (tree: Root) => {
+    visit(tree, "element", (node: Element) => {
+      if (node.tagName !== "li") return;
+      if (!node.children.some(isListBlockChild)) return;
+
+      const nextChildren: ElementContent[] = [];
+      let phrasing: ElementContent[] = [];
+
+      const flushPhrasing = () => {
+        const hasContent = phrasing.some(
+          (child) => child.type !== "text" || child.value.trim().length > 0,
+        );
+        if (hasContent) {
+          // Strip boundary-only newlines so the wrapped <p> stays clean.
+          while (phrasing.length > 0) {
+            const head = phrasing[0];
+            if (head.type !== "text" || head.value.trim().length > 0) break;
+            phrasing.shift();
+          }
+          while (phrasing.length > 0) {
+            const tail = phrasing[phrasing.length - 1];
+            if (tail.type !== "text" || tail.value.trim().length > 0) break;
+            phrasing.pop();
+          }
+          if (phrasing[0]?.type === "text") {
+            phrasing[0] = {
+              ...phrasing[0],
+              value: phrasing[0].value.replace(/^\s+/, ""),
+            };
+          }
+          const last = phrasing[phrasing.length - 1];
+          if (last?.type === "text") {
+            phrasing[phrasing.length - 1] = {
+              ...last,
+              value: last.value.replace(/\s+$/, ""),
+            };
+          }
+          nextChildren.push({
+            type: "element",
+            tagName: "p",
+            properties: {},
+            children: phrasing,
+          });
+        }
+        phrasing = [];
+      };
+
+      for (const child of node.children) {
+        if (isListBlockChild(child)) {
+          flushPhrasing();
+          nextChildren.push(child);
+        } else {
+          phrasing.push(child);
+        }
+      }
+      flushPhrasing();
+      node.children = nextChildren;
+    });
   };
 }
 
@@ -1038,7 +1176,7 @@ function prepareMarkdown(
   const raw = fs.readFileSync(absolutePath, "utf8");
 
   let prepared = stripLeadingH1(raw);
-  prepared = sanitizePublicMarkdown(prepared);
+  prepared = normalizeSelfLinks(prepared);
   if (options.linkifyXHandles) {
     prepared = linkifyHandles(prepared);
   }
@@ -1084,10 +1222,13 @@ export async function renderMarkdownFile(
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
+    .use(rehypeWrapCompoundListText())
     .use(rehypeKatex, { strict: false, trust: false })
     .use(rehypeFixKatexCzechDiacritics())
     .use(rehypeSlug)
     .use(rehypeCustomHeadingIds(options.customHeadingId))
+    // After heading ids are final, so the slugs never see U+00A0.
+    .use(rehypeCzechNbsp)
     .use(rehypeCollectToc(toc))
     .use(rehypeAccessibleKatexDisplay())
     .use(rehypeWrapTables())
@@ -1102,6 +1243,7 @@ export async function renderMarkdownFile(
     })
     .use(rehypeEnglishLanguageParts())
     .use(rehypeExternalLinks())
+    .use(rehypeShiki())
     .use(rehypeStringify)
     .process(prepared);
 

@@ -59,6 +59,23 @@ export const DOPLNENI_DOC: DocMeta = {
   ogImageAlt: OG_ALT_DANOVA_REFORMA,
 };
 
+export const DANE_TYPOGRAFIE_DOC: DocMeta = {
+  slug: "dane-typografie-a-maly-princ",
+  shortTitle: "Jak spolu souvisí daně, typografie a Malý princ?",
+  title: "Jak spolu souvisí daně, typografie a Malý princ?",
+  seoTitle: "Jak spolu souvisí daně, typografie a Malý princ?",
+  description:
+    "Jak čtyři konstanty v CSS, celočíselná typografická mřížka a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.",
+  filePath: "content/blog/dane-typografie-a-maly-princ.md",
+  url: "/blog/dane-typografie-a-maly-princ",
+  date: "28. 11. 2026",
+  isoDate: "2026-11-28",
+  publishedTime: "2026-11-28T09:00:00+01:00",
+  ogImage: "/images/og-dane-typografie-a-maly-princ.png",
+  ogImageAlt:
+    "Jak spolu souvisí daně, typografie a Malý princ? — jednoduchost v typografii, v daních i ve státě",
+};
+
 export const SROVNANI_REFOREM_DOC: DocMeta = {
   slug: "dekonstrukce-statu-vs-chytrejsi-dane",
   shortTitle: "Srovnání: dvě pohlednice vs. Chytřejší daně",

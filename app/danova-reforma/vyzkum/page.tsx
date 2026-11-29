@@ -4,6 +4,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { SITE_URL, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
+import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "@/components/Cz";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/danova-reforma/vyzkum",
@@ -16,14 +18,19 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function VyzkumIndexPage() {
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+  const page = (
+    <div className="ds-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Domů", item: SITE_URL },
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Domů",
+              item: SITE_URL,
+            },
             {
               "@type": "ListItem",
               position: 2,
@@ -42,14 +49,10 @@ export default function VyzkumIndexPage() {
 
       <TaxSubNav active="vyzkum" />
 
-      <header className="mb-8 border-b-2 border-[var(--ink)] pb-6">
-        <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
-          Podkladové studie · 01–05
-        </p>
-        <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
-          Hloubkový výzkum Hall–Rabushka Flat Tax
-        </h1>
-        <p className="mt-3 max-w-[54rem] text-lg leading-7 text-[var(--ink-muted)]">
+      <header className="ds-page-head">
+        <p className="ds-eyebrow">Podkladové studie · 01–05</p>
+        <h1 className="ds-h1">Hloubkový výzkum Hall–Rabushka Flat Tax</h1>
+        <p className="ds-lead ds-lead--muted">
           Pět odborných studií, které jdou za rámec úvodního článku: přesná
           mechanika a okrajové případy, zkušenosti ze světa, makroekonomické
           propočty pro Českou republiku v rámci EU, nejsilnější verze kritiky a
@@ -57,39 +60,29 @@ export default function VyzkumIndexPage() {
         </p>
       </header>
 
-      <ol className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+      <ol className="ds-stream ds-stream--no-top">
         {VYZKUM_HR_STUDIES.map((study) => (
-          <li key={study.slug} className="py-6">
-            <article className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
-              <div className="shrink-0 font-mono text-2xl leading-8 font-bold text-[var(--accent)] tabular-nums sm:w-12">
-                {study.code}
-              </div>
-              <div className="min-w-0 flex-1">
-                <h2 className="text-xl leading-7 font-bold tracking-tight text-[var(--ink)] sm:text-2xl sm:leading-8">
-                  <Link
-                    href={study.url}
-                    className="transition-colors hover:text-[var(--accent)]"
-                  >
-                    {study.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
-                  {study.description}
-                </p>
-                <div className="mt-2.5 flex items-center gap-4 text-base leading-6">
-                  <Link
-                    href={study.url}
-                    className="inline-flex min-h-8 items-center gap-1 py-1 font-semibold text-[var(--accent)] hover:underline"
-                  >
-                    Číst studii <span aria-hidden="true">→</span>
-                  </Link>
-                  <time
-                    dateTime={study.isoDate}
-                    className="font-mono text-[0.8125rem] leading-5 text-[var(--ink-faint)] tabular-nums"
-                  >
-                    {study.date}
-                  </time>
-                </div>
+          <li key={study.slug} className="ds-numbered-item">
+            <div className="ds-numbered-item__num ds-numbered-item__num--lg ds-bl">
+              {study.code}
+            </div>
+            <article className="ds-numbered-item__body">
+              <h2 className="ds-h2">
+                <Link href={study.url} className="ds-title-link">
+                  {czechNbsp(study.title)}
+                </Link>
+              </h2>
+              <p className="ds-body">{czechNbsp(study.description)}</p>
+              <div className="ds-stream__links">
+                <Link
+                  href={study.url}
+                  className="ds-card__action-primary ds-bl"
+                >
+                  Číst studii <span aria-hidden="true">→</span>
+                </Link>
+                <time dateTime={study.isoDate} className="ds-meta">
+                  {czechNbsp(study.date)}
+                </time>
               </div>
             </article>
           </li>
@@ -97,4 +90,6 @@ export default function VyzkumIndexPage() {
       </ol>
     </div>
   );
+
+  return <Cz>{page}</Cz>;
 }

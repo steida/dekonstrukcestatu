@@ -71,20 +71,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="relative flex min-h-dvh flex-col bg-[var(--bg)] font-sans text-[var(--ink)]">
-        <a
-          href="#main-content"
-          className="sr-only top-0 left-0 focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--bg)]"
-        >
+      <body className="ds-shell">
+        <a href="#main-content" className="skip-link">
           Přeskočit na obsah
         </a>
         <Providers>
           <SiteHeader />
-          <main
-            id="main-content"
-            tabIndex={-1}
-            className="w-full min-w-0 flex-1 focus:outline-none"
-          >
+          <main id="main-content" tabIndex={-1} className="ds-main">
             {children}
           </main>
           <SiteFooter />

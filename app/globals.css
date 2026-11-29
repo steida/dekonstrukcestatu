@@ -1,129 +1,226 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
-@config "../typography.mts";
-@custom-variant dark (&:where(.dark, .dark *));
+@import "./design.css";
 
-@theme inline {
+/* Light and dark colors side by side: light-dark() follows color-scheme.
+   Without JS the operating system decides; next-themes adds .light or .dark
+   to <html> to override it. */
+:root {
+  color-scheme: light dark;
   --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --bg: light-dark(#f7f4ed, #141312);
+  --surface: light-dark(#efebe1, #1d1b19);
+  --surface-elevated: light-dark(#fcfbf8, #24211e);
+  --ink: light-dark(#171614, #ebe5da);
+  --ink-muted: light-dark(#524d46, #a8a095);
+  --ink-faint: light-dark(#666057, #a0988d);
+  --border: light-dark(rgba(23, 22, 20, 0.13), rgba(244, 239, 230, 0.13));
+  --border-strong: light-dark(rgba(23, 22, 20, 0.28), rgba(244, 239, 230, 0.28));
+  --accent: light-dark(#a81e1e, #ed7368);
+  --accent-hover: light-dark(#871616, #f58b81);
+  --accent-soft: light-dark(rgba(168, 30, 30, 0.08), rgba(237, 115, 104, 0.12));
+  --scroll-shadow: light-dark(rgba(23, 22, 20, 0.14), rgba(0, 0, 0, 0.45));
+  /* Heavy rules: full ink on paper, softened on the dark background */
+  --rule-strong: light-dark(#171614, #aaa69e);
+  /* Cover backdrop; the dark value matches the cover's brightness(0.85) */
+  --cover-bg: light-dark(#c8aa87, color-mix(in srgb, #c8aa87 85%, #000));
 }
 
-:root {
+.light {
   color-scheme: light;
-  --bg: #f7f4ed;
-  --surface: #efebe1;
-  --surface-elevated: #fcfbf8;
-  --ink: #171614;
-  --ink-muted: #524d46;
-  --ink-faint: #666057;
-  --border: rgba(23, 22, 20, 0.13);
-  --border-strong: rgba(23, 22, 20, 0.28);
-  --accent: #a81e1e;
-  --accent-hover: #871616;
-  --accent-soft: rgba(168, 30, 30, 0.08);
-  --scroll-shadow: rgba(23, 22, 20, 0.14);
-  --radius: 0px;
-  --radius-sm: 0px;
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #141312;
-  --surface: #1d1b19;
-  --surface-elevated: #24211e;
-  --ink: #ebe5da;
-  --ink-muted: #a8a095;
-  --ink-faint: #a0988d;
-  --border: rgba(244, 239, 230, 0.13);
-  --border-strong: rgba(244, 239, 230, 0.28);
-  --accent: #ed7368;
-  --accent-hover: #f58b81;
-  --accent-soft: rgba(237, 115, 104, 0.12);
-  --scroll-shadow: rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --ink: #000000;
-    --ink-muted: #26231f;
-    --ink-faint: #3b3732;
-    --border: rgba(0, 0, 0, 0.35);
-    --border-strong: rgba(0, 0, 0, 0.65);
-    --accent: #8c1212;
-    --accent-hover: #690c0c;
-  }
-
-  .dark {
-    --bg: #0c0b0a;
-    --surface: #171513;
-    --surface-elevated: #201d1a;
-    --ink: #ffffff;
-    --ink-muted: #ded8cd;
-    --ink-faint: #cbc3b7;
-    --border: rgba(255, 255, 255, 0.32);
-    --border-strong: rgba(255, 255, 255, 0.62);
-    --accent: #ff8e83;
-    --accent-hover: #ffaaa1;
+    --bg: light-dark(#f7f4ed, #0c0b0a);
+    --surface: light-dark(#efebe1, #171513);
+    --surface-elevated: light-dark(#fcfbf8, #201d1a);
+    --ink: light-dark(#000000, #ffffff);
+    --ink-muted: light-dark(#26231f, #ded8cd);
+    --ink-faint: light-dark(#3b3732, #cbc3b7);
+    --border: light-dark(rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.32));
+    --border-strong: light-dark(rgba(0, 0, 0, 0.65), rgba(255, 255, 255, 0.62));
+    --accent: light-dark(#8c1212, #ff8e83);
+    --accent-hover: light-dark(#690c0c, #ffaaa1);
+    --rule-strong: light-dark(#000000, #ffffff);
   }
 }
 
-@layer base {
+/* Minimal modern CSS reset (zero framework dependencies) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 100%;
+  line-height: var(--ds-rlh);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+dl,
+dd,
+figure,
+pre {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* Keep anchor targets and keyboard focus clear of the sticky header.
+   On the root element rlh resolves against initial values, so use --ds-rlh. */
+html {
+  scroll-padding-top: calc(var(--ds-rlh) * 4.5);
+}
+
+@media (min-width: 48em) {
   html {
-    background-color: var(--bg);
-    color: var(--ink);
-    font-size: 100%;
-    overflow-x: clip;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--ds-rlh) * 3);
   }
+}
 
-  body {
-    background-color: var(--bg);
-    color: var(--ink);
-    min-height: 100dvh;
-    overflow-x: clip;
-    overflow-wrap: break-word;
-  }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
-  /* Offset anchor scroll position for sticky header (2-row on mobile, 1-row on md+) */
-  [id] {
-    scroll-margin-top: 7.5rem;
-  }
+details > summary:focus-visible {
+  outline-offset: -3px;
+}
 
-  @media (min-width: 768px) {
-    [id] {
-      scroll-margin-top: 5.5rem;
-    }
-  }
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  color: var(--ink);
+}
 
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+.ds-btn::selection,
+.ds-btn ::selection {
+  background-color: var(--accent);
+  color: var(--bg);
+}
 
-  details > summary:focus-visible {
-    outline-offset: -3px;
-  }
+/* Accessibility utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
 
-  ::selection {
-    background-color: color-mix(in srgb, var(--accent) 22%, var(--bg));
-    color: var(--ink);
-  }
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
 
-  [class~="bg-[var(--ink)]"]::selection,
-  [class~="bg-[var(--ink)]"] ::selection {
-    background-color: var(--accent);
-    color: var(--bg);
-  }
+.skip-link:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--ds-step--1);
+  line-height: var(--v-1);
+  font-weight: 600;
+}
 
-  [class~="bg-[var(--accent)]"]::selection,
-  [class~="bg-[var(--accent)]"] ::selection {
-    background-color: var(--ink);
-    color: var(--bg);
-  }
+.ds-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.ds-main {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.ds-main:focus {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,189 +255,6 @@
   background-attachment: local, local, scroll, scroll;
 }
 
-/* Editorial prose enhancements */
-.prose-ds {
-  overflow-wrap: break-word;
-  font-size: 1rem;
-  line-height: 1.75rem;
-}
-
-@media (min-width: 640px) {
-  .prose-ds {
-    font-size: 1.125rem;
-    line-height: 2rem;
-  }
-}
-
-.prose-ds a,
-.prose-ds code {
-  overflow-wrap: anywhere;
-}
-
-.prose-ds .table-wrap {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background-color: var(--surface-elevated);
-  background-image:
-    linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
-    linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
-    linear-gradient(to right, var(--scroll-shadow), transparent),
-    linear-gradient(to left, var(--scroll-shadow), transparent);
-  background-position:
-    left center,
-    right center,
-    left center,
-    right center;
-  background-repeat: no-repeat;
-  background-size:
-    20px 100%,
-    20px 100%,
-    14px 100%,
-    14px 100%;
-  background-attachment: local, local, scroll, scroll;
-}
-
-.prose-ds .table-wrap table {
-  min-width: 100%;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
-.prose-ds .table-wrap table a,
-.prose-ds .table-wrap table code {
-  overflow-wrap: break-word;
-}
-
-.prose-ds .table-wrap thead th {
-  white-space: normal;
-  min-width: 7rem;
-}
-
-.prose-ds .table-wrap tbody td {
-  min-width: 6.5rem;
-}
-
-.prose-ds .table-wrap thead th:first-child,
-.prose-ds .table-wrap tbody td:first-child {
-  min-width: auto;
-}
-
-@media (max-width: 639px) {
-  .prose-ds .table-wrap table {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  .prose-ds .table-wrap thead th,
-  .prose-ds .table-wrap tbody td {
-    padding: 0.5rem 0.625rem calc(0.5rem - 1px);
-    min-width: 5.5rem;
-  }
-
-  .prose-ds .table-wrap thead th:first-child,
-  .prose-ds .table-wrap tbody td:first-child {
-    min-width: auto;
-  }
-}
-
-.prose-ds .table-wrap th[align="right"] {
-  text-align: right;
-}
-
-.prose-ds .table-wrap th[align="center"] {
-  text-align: center;
-}
-
-.prose-ds .table-wrap tbody tr:nth-child(even) {
-  background-color: color-mix(in srgb, var(--surface) 45%, transparent);
-}
-
-/* Heading autolink anchor (#) */
-.prose-ds :is(h2, h3, h4, h5) {
-  position: relative;
-}
-
-.prose-ds .heading-anchor {
-  margin-left: 0.45rem;
-  color: var(--ink-faint);
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 0.8em;
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 150ms ease, color 150ms ease;
-}
-
-.prose-ds :is(h2, h3, h4, h5):hover .heading-anchor,
-.prose-ds .heading-anchor:focus-visible {
-  opacity: 1;
-}
-
-.prose-ds .heading-anchor:hover {
-  color: var(--accent);
-}
-
-@media (hover: none) {
-  .prose-ds .heading-anchor {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.5rem;
-    min-height: 1.5rem;
-    opacity: 1;
-  }
-}
-
-/* Math / KaTeX overflow safety */
-.prose-ds .katex-display {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: 0.75rem 0.5rem;
-  margin: 1.5rem 0;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(to right, var(--bg), var(--bg)),
-    linear-gradient(to right, var(--bg), var(--bg)),
-    linear-gradient(to right, var(--scroll-shadow), transparent),
-    linear-gradient(to left, var(--scroll-shadow), transparent);
-  background-position:
-    left center,
-    right center,
-    left center,
-    right center;
-  background-repeat: no-repeat;
-  background-size:
-    20px 100%,
-    20px 100%,
-    14px 100%,
-    14px 100%;
-  background-attachment: local, local, scroll, scroll;
-}
-
-.prose-ds .katex-display:focus-visible {
-  outline-offset: -2px;
-}
-
-.prose-ds .katex {
-  position: relative;
-  font-size: 1.02em;
-  line-height: 1;
-}
-
-/* Tabular numbers utility */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
 /* Windows High Contrast / Forced Colors accessibility */
 @media (forced-colors: active) {
   :focus-visible {
@@ -349,31 +263,33 @@
   }
 
   .scroll-fade-x,
-  .prose-ds .table-wrap,
-  .prose-ds .katex-display {
+  .ds-prose .table-wrap,
+  .ds-prose .katex-display {
     background-image: none !important;
   }
 
   button,
   [role="button"],
-  .postcard-card,
   .toc-box,
-  [class~="bg-[var(--accent)]"],
-  [class~="bg-[var(--ink)]"] {
+  .ds-btn,
+  .ds-btn-outline,
+  .ds-btn-sm {
     border: 1px solid CanvasText;
   }
 
   a[aria-current="page"],
   a[aria-current="true"] {
-    border-color: Highlight;
+    outline: 1px solid Highlight;
   }
 }
 
 /* Print stylesheet: crisp black-on-white editorial print */
 @media print {
   :root,
+  .light,
   .dark {
-    color-scheme: light;
+    color-scheme: light !important;
+    --rule-strong: #000000;
     --bg: #ffffff;
     --surface: #f5f5f5;
     --surface-elevated: #ffffff;
@@ -391,17 +307,53 @@
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 11pt;
+    /* 9.5pt root keeps --ds-step-0 (~1.2rem) at ~11pt body and 1rlh at ~17.5pt
+       (~1.54 body leading) so print text and lead paragraphs never collide. */
+    font-size: 9.5pt;
+    line-height: 1.85;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .ds-h1,
+  .ds-h1-hero,
+  .ds-h2,
+  .ds-h3,
+  .ds-h4,
+  .ds-title-link {
+    line-height: 1.25 !important;
+    text-box: normal !important;
+    padding-block-start: 0 !important;
+  }
+
+  :is(.ds-eyebrow, .ds-meta) + :is(.ds-h1, .ds-h2, .ds-h3, .ds-h4) {
+    margin-block-start: 0.25em;
+  }
+
+  .ds-page {
+    padding-block: 0 !important;
+  }
+
+  .ds-prose > :last-child,
+  .ds-figure:last-child {
+    margin-block-end: 0 !important;
   }
 
   body > header,
   footer,
   nav,
-  aside,
   .no-print,
   details.toc-box,
-  .prose-ds .heading-anchor {
+  .ds-prose .heading-anchor {
     display: none !important;
+  }
+
+  /* Printed links are black, so a filled button would print as a black bar */
+  .ds-btn {
+    background: none !important;
+    border: 1px solid #000000;
   }
 
   main {
@@ -409,7 +361,8 @@
   }
 
   article,
-  .prose-ds {
+  .ds-narrow,
+  .ds-prose {
     max-width: 100% !important;
   }
 
@@ -424,30 +377,38 @@
   table,
   blockquote,
   pre,
-  .postcard-card {
+  .postcard-card,
+  .ds-callout,
+  .ds-press-card,
+  .ds-press-photo,
+  .ds-contacts,
+  .ds-payment,
+  .ds-tile,
+  .ds-figure {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .prose-ds .table-wrap {
+  .ds-prose .table-wrap {
     overflow: visible !important;
     background-image: none !important;
+    box-shadow: none !important;
     border: 1px solid #000000 !important;
   }
 
-  .prose-ds .table-wrap table {
+  .ds-prose .table-wrap table {
     font-size: 8.5pt !important;
     line-height: 1.35 !important;
   }
 
-  .prose-ds .table-wrap thead th,
-  .prose-ds .table-wrap tbody td {
+  .ds-prose .table-wrap thead th,
+  .ds-prose .table-wrap tbody td {
     min-width: 0 !important;
     padding: 0.3rem 0.4rem !important;
     white-space: normal !important;
   }
 
-  .prose-ds .katex-display {
+  .ds-prose .katex-display {
     overflow: visible !important;
     background-image: none !important;
   }
@@ -459,12 +420,10 @@
   }
 
   body[data-print-postcards="true"] .postcards-print {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    border-top: none !important;
-    border-bottom: none !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
   }
 
   a {
@@ -472,7 +431,18 @@
     text-decoration: underline !important;
   }
 
+  .postcard-card {
+    box-shadow: none !important;
+    border-color: #000000 !important;
+  }
+
   .postcard-card a {
     text-decoration: none !important;
+  }
+
+  .ds-postcard__chip {
+    background: transparent !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
   }
 }

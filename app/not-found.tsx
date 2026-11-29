@@ -11,35 +11,22 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <div className="max-w-[54rem]">
-        <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
-          Chyba 404
-        </p>
-        <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
-          Stránka nenalezena
-        </h1>
-        <p className="mt-3 text-lg leading-7 text-[var(--ink-muted)]">
+    <div className="ds-page">
+      <div className="ds-narrow ds-narrow--left">
+        <p className="ds-eyebrow">Chyba 404</p>
+        <h1 className="ds-h1">Stránka nenalezena</h1>
+        <p className="ds-lead ds-lead--muted">
           Požadovaná adresa na webu Dekonstrukce státu neexistuje nebo byla
           přesunuta.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-5 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
-          >
+        <div className="ds-btn-row">
+          <Link href="/" className="ds-btn">
             Zpět na úvod
           </Link>
-          <Link
-            href="/publikace"
-            className="inline-flex h-11 items-center justify-center rounded-[var(--radius)] border border-[var(--border-strong)] px-4 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
+          <Link href="/publikace" className="ds-btn-outline">
             Publikace
           </Link>
-          <Link
-            href="/blog"
-            className="inline-flex h-11 items-center justify-center rounded-[var(--radius)] border border-[var(--border-strong)] px-4 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
+          <Link href="/blog" className="ds-btn-outline">
             Blog
           </Link>
         </div>

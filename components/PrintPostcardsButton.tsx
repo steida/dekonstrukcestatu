@@ -34,14 +34,14 @@ export const PrintPostcardsButton: FC = () => {
     <button
       type="button"
       onClick={handlePrint}
-      className="no-print inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 font-mono text-[0.8125rem] leading-5 font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      className="ds-btn-sm ds-btn-sm--elevated no-print"
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.8"
-        className="h-3.5 w-3.5"
+        className="ds-btn-sm__icon"
         aria-hidden="true"
       >
         <path d="M6 9V2h12v7" />

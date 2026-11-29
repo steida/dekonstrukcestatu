@@ -8,10 +8,13 @@ import {
   WEBSITE_LD,
 } from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
+import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "@/components/Cz";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/",
-  absoluteTitle: "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda",
+  absoluteTitle:
+    "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda",
   description:
     "Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.",
   image: "/images/og-default.png",
@@ -92,8 +95,8 @@ const TOP_MEDIA: {
 ];
 
 export default function HomePage() {
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+  const page = (
+    <div className="ds-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -101,45 +104,53 @@ export default function HomePage() {
         }}
       />
 
-      {/* Compact editorial intro */}
-      <section className="flex flex-col-reverse gap-6 border-b-2 border-[var(--ink)] pb-10 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-        <div className="min-w-0 max-w-3xl">
-          <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
-            Nezávislý think&#8209;tank
+      {/* Editorial hero — 12-column typographic grid (8 cols copy + 3 cols portrait) */}
+      <section className="ds-grid ds-hero">
+        <div className="ds-hero__copy">
+          <p className="ds-eyebrow">Nezávislý think&#8209;tank</p>
+          <h1 className="ds-h1-hero">Dekonstrukce státu</h1>
+          <p className="ds-lead">
+            Máme problém. Ten problém je složitost státu. Stát se stal tak
+            složitým, že je téměř nemožné jej řídit prostřednictvím volebního
+            procesu. Jeden hlas nemůže rozhodnout o prakticky nekonečném
+            množství otázek týkajících se státu.
           </p>
-          <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12 lg:text-[3rem] lg:leading-[3.5rem]">
-            Dekonstrukce státu
-          </h1>
-          <div className="mt-4 space-y-4 text-lg leading-7 text-[var(--ink)] sm:mt-6 sm:text-xl sm:leading-8">
-            <p>
-              Máme problém. Ten problém je složitost státu. Stát se stal tak
-              složitým, že je nemožné jej řídit prostřednictvím volebního
-              procesu. Jeden hlas nemůže rozhodnout o téměř nekonečném množství
-              otázek týkajících se státu.
-            </p>
-            <p className="text-[var(--ink-muted)]">
-              Dekonstrukce státu je nezávislý think&#8209;tank pracující (nejen) na
-              tomto problému.
-            </p>
-          </div>
-          <p className="mt-6 text-base leading-6 text-[var(--ink-muted)]">
-            Založil a píše{" "}
-            <strong className="font-semibold text-[var(--ink)]">
-              Daniel Steigerwald
-            </strong>
-            {" — "}
+          <p className="ds-lead ds-lead--muted">
+            Dekonstrukce státu je nezávislý think&#8209;tank pracující (nejen)
+            na tomto problému.
+          </p>
+          <p className="ds-body ds-hero__byline">
+            {/* Phones only; the same file as the big portrait, so one download */}
             <Link
               href="/o-autorovi"
-              className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)]"
+              className="ds-hero__avatar-link"
+              aria-hidden="true"
+              tabIndex={-1}
             >
-              O autorovi &amp; Press Kit&#160;<span aria-hidden="true">→</span>
+              <Image
+                src="/images/daniel-steigerwald.jpg"
+                alt=""
+                width={256}
+                height={256}
+                loading="eager"
+                className="ds-hero__avatar"
+              />
             </Link>
+            <span>
+              Založil a píše{" "}
+              <strong className="ds-body--ink">Daniel Steigerwald</strong>
+              {" — "}
+              <Link href="/o-autorovi" className="ds-link">
+                O autorovi &amp; Press Kit&#160;
+                <span aria-hidden="true">→</span>
+              </Link>
+            </span>
           </p>
         </div>
 
         <Link
           href="/o-autorovi"
-          className="group shrink-0 self-start sm:self-center"
+          className="ds-hero__portrait-link"
           aria-label="Daniel Steigerwald — O autorovi a Press Kit"
         >
           <Image
@@ -147,37 +158,80 @@ export default function HomePage() {
             alt="Daniel Steigerwald — zakladatel think-tanku Dekonstrukce státu"
             width={256}
             height={256}
-            priority
-            className="h-40 w-40 rounded-[var(--radius)] border border-[var(--border)] bg-[#141312] object-cover transition-opacity group-hover:opacity-95 sm:h-52 sm:w-52 md:h-64 md:w-64"
+            loading="eager"
+            className="ds-hero__portrait"
           />
         </Link>
       </section>
 
       {/* Publikace — flagship pillars of Dekonstrukce státu */}
-      <section id="publikace" className="py-12">
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-[var(--border)] pb-3">
+      <section id="publikace" className="ds-section">
+        <div className="ds-section__head ds-section__head--ruled">
           <div>
-            <h2 className="text-2xl leading-8 font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem] sm:leading-9">
-              Publikace
-            </h2>
-            <p className="mt-1 text-base leading-6 text-[var(--ink-muted)]">
+            <h2 className="ds-h2">Publikace</h2>
+            <p className="ds-body">
               Hlavní programové a výzkumné texty Dekonstrukce státu.
             </p>
           </div>
-          <Link
-            href="/publikace"
-            className="inline-flex h-8 items-center gap-1 font-mono text-[0.8125rem] leading-5 font-medium tracking-wider text-[var(--accent)] uppercase hover:underline"
-          >
+          <Link href="/publikace" className="ds-action-link ds-bl">
             Všechny publikace <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        <div className="space-y-6">
-          {/* Flagship 1: Daňová reforma */}
-          <article className="group rounded-[var(--radius)] border border-[var(--border)] border-t-2 border-t-[var(--ink)] bg-[var(--surface-elevated)] transition-colors hover:border-[var(--border-strong)] hover:border-t-[var(--ink)]">
+        <div className="ds-stack-1">
+          {/* Flagship 1: Daňová reforma — side-by-side 6+6 grid columns on desktop */}
+          <article className="ds-card ds-card--flagship">
+            <div className="ds-card__body">
+              <div>
+                <div className="ds-meta">
+                  <span className="ds-meta__accent">Publikace</span>
+                  <span aria-hidden="true">/</span>
+                  <time dateTime="2026-11-24">24.&nbsp;11.&nbsp;2026</time>
+                </div>
+                <h3 className="ds-h2">
+                  <Link href="/danova-reforma" className="ds-title-link">
+                    Daňová reforma podle Dekonstrukce státu
+                  </Link>
+                </h3>
+                <p className="ds-body">
+                  Dvě pohlednice, dva parametry (<strong>X</strong> a{" "}
+                  <strong>Y %</strong>). Jak by vypadal nejméně škodlivý daňový
+                  systém odolný vůči bipolární poruše státu — od modelu Halla a
+                  Rabushky až po ankap okénko.
+                </p>
+              </div>
+
+              <div className="ds-card__actions">
+                <Link
+                  href="/danova-reforma"
+                  className="ds-card__action-primary ds-bl"
+                >
+                  Číst publikaci <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  href="/danova-reforma/doplneni"
+                  className="ds-card__action-secondary ds-bl"
+                >
+                  Doplnění #1–#9
+                </Link>
+                <Link
+                  href="/danova-reforma/vyzkum"
+                  className="ds-card__action-secondary ds-bl"
+                >
+                  Studie (01–05)
+                </Link>
+                <Link
+                  href="/danova-reforma/implementace-eu"
+                  className="ds-card__action-secondary ds-bl"
+                >
+                  Implementace v EU
+                </Link>
+              </div>
+            </div>
+
             <Link
               href="/danova-reforma"
-              className="block aspect-[5/2] overflow-hidden border-b border-[var(--border)] bg-[#c8aa87]"
+              className="ds-banner-link"
               aria-label="Otevřít publikaci Daňová reforma podle Dekonstrukce státu"
             >
               <Image
@@ -185,331 +239,280 @@ export default function HomePage() {
                 alt="Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici"
                 width={1600}
                 height={640}
-                priority
-                className="block h-full w-full object-cover object-center"
+                loading="eager"
+                className="ds-banner-img"
               />
             </Link>
-
-            <div className="p-6 sm:p-8">
-              <div className="mb-2 flex items-center gap-2 font-mono text-[0.8125rem] leading-5 text-[var(--ink-faint)] uppercase tabular-nums">
-                <span className="font-semibold text-[var(--accent)]">
-                  Publikace
-                </span>
-                <span aria-hidden="true">/</span>
-                <time dateTime="2026-11-24">24. 11. 2026</time>
-              </div>
-              <h3 className="text-xl leading-7 font-bold tracking-tight text-[var(--ink)] sm:text-2xl sm:leading-8">
-                <Link
-                  href="/danova-reforma"
-                  className="transition-colors hover:text-[var(--accent)]"
-                >
-                  Daňová reforma podle Dekonstrukce státu
-                </Link>
-              </h3>
-              <p className="mt-3 max-w-[54rem] text-base leading-6 text-[var(--ink-muted)]">
-                Dvě pohlednice, dva parametry (<strong>X</strong> a{" "}
-                <strong>Y %</strong>). Jak by vypadal nejméně škodlivý
-                daňový systém odolný vůči bipolární poruše státu — od modelu
-                Halla a Rabushky až po ankap okénko.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border)] pt-4 text-base leading-6">
-                <Link
-                  href="/danova-reforma"
-                  className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
-                >
-                  Číst publikaci <span aria-hidden="true">→</span>
-                </Link>
-                <Link
-                  href="/danova-reforma/doplneni"
-                  className="inline-flex h-8 items-center text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
-                >
-                  Doplnění #1–#9
-                </Link>
-                <Link
-                  href="/danova-reforma/vyzkum"
-                  className="inline-flex h-8 items-center text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
-                >
-                  Studie (01–05)
-                </Link>
-                <Link
-                  href="/danova-reforma/implementace-eu"
-                  className="inline-flex h-8 items-center text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
-                >
-                  Implementace v EU
-                </Link>
-              </div>
-            </div>
           </article>
 
           {/* Flagship 2: Manifest (understated draft status) */}
-          <article className="flex flex-col justify-between gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 transition-colors hover:border-[var(--border-strong)] sm:flex-row sm:items-center sm:px-8">
-            <div className="max-w-3xl">
-              <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 text-[var(--ink-faint)] uppercase">
-                <span className="font-semibold text-[var(--ink-muted)]">
-                  Základní program
-                </span>
+          <article className="ds-card ds-card--row">
+            <div className="ds-card--row__copy">
+              <div className="ds-meta">
+                <span className="ds-meta__muted">Základní program</span>
                 <span aria-hidden="true">/</span>
                 <span>Pracovní návrh</span>
               </div>
-              <h3 className="text-xl leading-7 font-bold tracking-tight text-[var(--ink)] sm:text-2xl sm:leading-8">
-                <Link
-                  href="/manifest"
-                  className="transition-colors hover:text-[var(--accent)]"
-                >
+              <h3 className="ds-h2">
+                <Link href="/manifest" className="ds-title-link">
                   Manifest dekonstrukce státu
                 </Link>
               </h3>
-              <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
+              <p className="ds-body">
                 Proč se stát nedá řídit jedním volebním hlasem, komu stát
                 doopravdy patří a jak jeho agendy postupně vrátit občanům.
               </p>
             </div>
-            <Link
-              href="/manifest"
-              className="inline-flex h-8 shrink-0 items-center gap-1 text-base leading-6 font-semibold text-[var(--accent)] hover:underline"
-            >
+            <Link href="/manifest" className="ds-card__action-primary ds-bl">
               Číst manifest <span aria-hidden="true">→</span>
             </Link>
           </article>
         </div>
       </section>
 
-      {/* Blog — lighter editorial stream for essays, audits & commentaries */}
-      <section id="blog" className="border-t border-[var(--border)] py-12">
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+      {/* Blog — editorial stream for essays, audits & commentaries */}
+      <section id="blog" className="ds-section ds-section--ruled">
+        <div className="ds-section__head">
           <div>
-            <h2 className="text-2xl leading-8 font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem] sm:leading-9">
-              Blog
-            </h2>
-            <p className="mt-1 text-base leading-6 text-[var(--ink-muted)]">
+            <h2 className="ds-h2">Blog</h2>
+            <p className="ds-body">
               Eseje, forenzní pitvy cizích studií a komentáře k aktuálním
               návrhům.
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/blog"
-              className="inline-flex h-8 items-center gap-1 font-mono text-[0.8125rem] leading-5 font-medium tracking-wider text-[var(--accent)] uppercase hover:underline"
-            >
+          <div className="ds-section__head-actions">
+            <Link href="/blog" className="ds-action-link ds-bl">
               Vše na blogu <span aria-hidden="true">→</span>
             </Link>
             <a
               href="/rss.xml"
-              className="inline-flex h-8 items-center font-mono text-[0.8125rem] leading-5 font-medium tracking-wider text-[var(--ink-muted)] uppercase transition-colors hover:text-[var(--accent)]"
+              className="ds-action-link ds-action-link--muted ds-bl"
             >
               RSS
             </a>
           </div>
         </div>
 
-        <ul className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-          <li className="py-6">
-            <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
-              <time dateTime="2026-11-26" className="text-[var(--ink-faint)]">
-                26. 11. 2026
-              </time>
-              <span aria-hidden="true" className="text-[var(--ink-faint)]">
-                /
-              </span>
-              <span className="font-semibold text-[var(--accent)]">
-                Fact-check
-              </span>
+        <ul className="ds-stream">
+          <li className="ds-stream__item">
+            <div className="ds-meta">
+              <time dateTime="2026-11-28">28.&nbsp;11.&nbsp;2026</time>
+              <span aria-hidden="true">/</span>
+              <span className="ds-meta__accent">Design &amp; stát</span>
             </div>
-            <h3 className="max-w-[54rem] text-xl leading-7 font-bold tracking-tight text-[var(--ink)]">
+            <h3 className="ds-h3">
+              <Link
+                href="/blog/dane-typografie-a-maly-princ"
+                className="ds-title-link"
+              >
+                Jak spolu souvisí daně, typografie a Malý princ?
+              </Link>
+            </h3>
+            <p className="ds-body">
+              Jak čtyři konstanty v CSS, celočíselná typografická mřížka a
+              typografické em breakpointy ukazují totéž co Daně na dvě
+              pohlednice: proč jednoduchost a přirozené hranice porážejí
+              složitost i direktivní přepisování reality — včetně interaktivní
+              mřížky a kódu pod kapotou.
+            </p>
+            <div className="ds-stream__links">
+              <Link
+                href="/blog/dane-typografie-a-maly-princ"
+                className="ds-card__action-primary ds-bl"
+              >
+                Číst esej <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/danova-reforma"
+                className="ds-card__action-secondary ds-bl"
+              >
+                Daně na dvě pohlednice
+              </Link>
+              <Link
+                href="/blog/dane-typografie-a-maly-princ#pod-kapotou-pro-webdesignery"
+                className="ds-card__action-secondary ds-bl"
+              >
+                Pod kapotou (CSS)
+              </Link>
+            </div>
+          </li>
+
+          <li className="ds-stream__item">
+            <div className="ds-meta">
+              <time dateTime="2026-11-26">26.&nbsp;11.&nbsp;2026</time>
+              <span aria-hidden="true">/</span>
+              <span className="ds-meta__accent">Fact-check</span>
+            </div>
+            <h3 className="ds-h3">
               <Link
                 href="/blog/fact-check-svarcsystem"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="ds-title-link"
               >
                 Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ
                 Research o švarcsystému
               </Link>
             </h3>
-            <p className="mt-2 max-w-[54rem] text-base leading-6 text-[var(--ink-muted)]">
+            <p className="ds-body">
               Celý zákoník práce může klidně zůstat — jen ať je dobrovolný.
               Ověření zářijové studie PAQ Research o švarcsystému proti
               sněmovnímu tisku ST 300/0, Eurostatu, rozsudku NSS i datům OECD:
               fantom „určené pracovní doby“, 10násobná chyba u HDP a klec přes
               41% daňového klínu s nejrigidnějším zákoníkem práce v OECD.
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-base leading-6 text-[var(--ink-muted)]">
+            <div className="ds-stream__links">
               <Link
                 href="/blog/fact-check-svarcsystem"
-                className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
+                className="ds-card__action-primary ds-bl"
               >
                 Číst fact-check <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/danova-reforma"
-                className="inline-flex h-8 items-center transition-colors hover:text-[var(--accent)]"
+                className="ds-card__action-secondary ds-bl"
               >
                 Daňová reforma
               </Link>
               <Link
                 href="/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace"
-                className="inline-flex h-8 items-center transition-colors hover:text-[var(--accent)]"
+                className="ds-card__action-secondary ds-bl"
               >
                 Zdanění práce (audit 02)
               </Link>
             </div>
           </li>
 
-          <li className="py-6">
-            <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
-              <time dateTime="2026-11-25" className="text-[var(--ink-faint)]">
-                25. 11. 2026
-              </time>
-              <span aria-hidden="true" className="text-[var(--ink-faint)]">
-                /
-              </span>
-              <span className="font-semibold text-[var(--accent)]">
-                Srovnání
-              </span>
+          <li className="ds-stream__item">
+            <div className="ds-meta">
+              <time dateTime="2026-11-25">25.&nbsp;11.&nbsp;2026</time>
+              <span aria-hidden="true">/</span>
+              <span className="ds-meta__accent">Srovnání</span>
             </div>
-            <h3 className="max-w-[54rem] text-xl leading-7 font-bold tracking-tight text-[var(--ink)]">
+            <h3 className="ds-h3">
               <Link
                 href="/blog/dekonstrukce-statu-vs-chytrejsi-dane"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="ds-title-link"
               >
                 Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty
               </Link>
             </h3>
-            <p className="mt-2 max-w-[54rem] text-base leading-6 text-[var(--ink-muted)]">
+            <p className="ds-body">
               Férové tříminutové srovnání dvou pohlednic a 224 stran Chytřejších
               daní (PAQ Research, CVF a IDEA): tabulka v 8 oblastech, shody i
               zásadní rozdíly.
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-base leading-6 text-[var(--ink-muted)]">
+            <div className="ds-stream__links">
               <Link
                 href="/blog/dekonstrukce-statu-vs-chytrejsi-dane"
-                className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
+                className="ds-card__action-primary ds-bl"
               >
                 Číst srovnání <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/danova-reforma"
-                className="inline-flex h-8 items-center transition-colors hover:text-[var(--accent)]"
+                className="ds-card__action-secondary ds-bl"
               >
                 Daňová reforma
               </Link>
               <Link
                 href="/blog/zjednodusovaci-a-komplikatori"
-                className="inline-flex h-8 items-center transition-colors hover:text-[var(--accent)]"
+                className="ds-card__action-secondary ds-bl"
               >
                 Pitva Chytřejších daní
               </Link>
             </div>
           </li>
 
-          <li className="py-6">
-            <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
-              <time dateTime="2026-11-25" className="text-[var(--ink-faint)]">
-                25. 11. 2026
-              </time>
-              <span aria-hidden="true" className="text-[var(--ink-faint)]">
-                /
-              </span>
-              <span className="font-semibold text-[var(--accent)]">
-                Fact-check
-              </span>
+          <li className="ds-stream__item">
+            <div className="ds-meta">
+              <time dateTime="2026-11-25">25.&nbsp;11.&nbsp;2026</time>
+              <span aria-hidden="true">/</span>
+              <span className="ds-meta__accent">Fact-check</span>
             </div>
-            <h3 className="max-w-[54rem] text-xl leading-7 font-bold tracking-tight text-[var(--ink)]">
+            <h3 className="ds-h3">
               <Link
                 href="/blog/danime-praci-ale-majetek-temer-vubec"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="ds-title-link"
               >
                 „Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)
               </Link>
             </h3>
-            <p className="mt-2 max-w-[54rem] text-base leading-6 text-[var(--ink-muted)]">
+            <p className="ds-body">
               48 záznamů Daniela Prokopa v Českém rozhlase za 12 měsíců,
               pravidelný týdenní pořad bez oponenta a fact-check titulku a 9
               klíčových výroků z rozhovoru na iROZHLASu.
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-base leading-6 text-[var(--ink-muted)]">
+            <div className="ds-stream__links">
               <Link
                 href="/blog/danime-praci-ale-majetek-temer-vubec"
-                className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
+                className="ds-card__action-primary ds-bl"
               >
                 Číst fact-check <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/blog/fact-check-danovy-raj-evropy"
-                className="inline-flex h-8 items-center transition-colors hover:text-[var(--accent)]"
+                className="ds-card__action-secondary ds-bl"
               >
                 Podkladový fact-check
               </Link>
             </div>
           </li>
 
-          <li className="py-6">
-            <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
-              <time dateTime="2026-11-25" className="text-[var(--ink-faint)]">
-                25. 11. 2026
-              </time>
-              <span aria-hidden="true" className="text-[var(--ink-faint)]">
-                /
-              </span>
-              <span className="font-semibold text-[var(--accent)]">
-                Esej &amp; audit
-              </span>
+          <li className="ds-stream__item">
+            <div className="ds-meta">
+              <time dateTime="2026-11-25">25.&nbsp;11.&nbsp;2026</time>
+              <span aria-hidden="true">/</span>
+              <span className="ds-meta__accent">Esej &amp; audit</span>
             </div>
-            <h3 className="max-w-[54rem] text-xl leading-7 font-bold tracking-tight text-[var(--ink)]">
+            <h3 className="ds-h3">
               <Link
                 href="/blog/zjednodusovaci-a-komplikatori"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="ds-title-link"
               >
                 Zjednodušovači, komplikátoři a 224 stran Chytřejších daní
               </Link>
             </h3>
-            <p className="mt-2 max-w-[54rem] text-base leading-6 text-[var(--ink-muted)]">
+            <p className="ds-body">
               Proč studie PAQ Research, CVF a IDEA místo přestavby starého
               daňového systému od základů lepí přes třicet nových záplat, kde se
               kapitoly perou samy se sebou — a v čem mají autoři pravdu.
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-base leading-6 text-[var(--ink-muted)]">
+            <div className="ds-stream__links">
               <Link
                 href="/blog/zjednodusovaci-a-komplikatori"
-                className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
+                className="ds-card__action-primary ds-bl"
               >
                 Číst esej <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/blog/zjednodusovaci-a-komplikatori/audit"
-                className="inline-flex h-8 items-center transition-colors hover:text-[var(--accent)]"
+                className="ds-card__action-secondary ds-bl"
               >
                 Forenzní audit (00–06)
               </Link>
               <Link
                 href="/blog/zjednodusovaci-a-komplikatori/audit#katalog-12-chyb"
-                className="inline-flex h-8 items-center transition-colors hover:text-[var(--accent)]"
+                className="ds-card__action-secondary ds-bl"
               >
                 Katalog 12 ověřených chyb
               </Link>
             </div>
           </li>
 
-          <li className="py-6">
-            <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
-              <time dateTime="2026-11-25" className="text-[var(--ink-faint)]">
-                25. 11. 2026
-              </time>
-              <span aria-hidden="true" className="text-[var(--ink-faint)]">
-                /
-              </span>
-              <span className="font-semibold text-[var(--accent)]">
-                Fact-check
-              </span>
+          <li className="ds-stream__item">
+            <div className="ds-meta">
+              <time dateTime="2026-11-25">25.&nbsp;11.&nbsp;2026</time>
+              <span aria-hidden="true">/</span>
+              <span className="ds-meta__accent">Fact-check</span>
             </div>
-            <h3 className="max-w-[54rem] text-xl leading-7 font-bold tracking-tight text-[var(--ink)]">
+            <h3 className="ds-h3">
               <Link
                 href="/blog/fact-check-danovy-raj-evropy"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="ds-title-link"
               >
                 Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)
               </Link>
             </h3>
-            <p className="mt-2 max-w-[54rem] text-base leading-6 text-[var(--ink-muted)]">
+            <p className="ds-body">
               Ověření listopadové studie PAQ Research podle primárních dat
               Evropské komise, OECD a citovaných akademických studií: po
               započtení firemní daně (DPPO) k ukazateli PAQ (bez OSVČ) leží
@@ -517,10 +520,10 @@ export default function HomePage() {
               dočasné daně z neočekávaných zisků (~5,17 %) vybírá víc než
               všichni sousedé (v celkovém ukazateli EK vč. OSVČ je ČR 17. z 27).
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-base leading-6 text-[var(--ink-muted)]">
+            <div className="ds-stream__links">
               <Link
                 href="/blog/fact-check-danovy-raj-evropy"
-                className="inline-flex h-8 items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
+                className="ds-card__action-primary ds-bl"
               >
                 Číst fact-check <span aria-hidden="true">→</span>
               </Link>
@@ -530,44 +533,35 @@ export default function HomePage() {
       </section>
 
       {/* Rozhovory a přednášky — Curated TOP 6 */}
-      <section className="border-t border-[var(--border)] py-12">
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-          <h2 className="text-2xl leading-8 font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem] sm:leading-9">
-            Rozhovory a přednášky
-          </h2>
-          <Link
-            href="/media"
-            className="inline-flex h-8 items-center gap-1 font-mono text-[0.8125rem] leading-5 font-medium tracking-wider text-[var(--accent)] uppercase hover:underline"
-          >
+      <section className="ds-section ds-section--ruled">
+        <div className="ds-section__head">
+          <h2 className="ds-h2">Rozhovory a přednášky</h2>
+          <Link href="/media" className="ds-action-link ds-bl">
             Všechna vystoupení <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        <ul className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        <ul className="ds-stream">
           {TOP_MEDIA.map((item) => (
-            <li key={item.href} className="py-5">
-              <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
-                <span className="font-semibold text-[var(--accent)]">
-                  {item.outlet}
-                </span>
-                <span aria-hidden="true" className="text-[var(--ink-faint)]">
-                  /
-                </span>
-                <time dateTime={item.dateIso} className="text-[var(--ink-faint)]">
-                  {item.date}
-                </time>
+            <li key={item.href} className="ds-stream__item">
+              <div className="ds-meta">
+                <span className="ds-meta__accent">{item.outlet}</span>
+                <span aria-hidden="true">/</span>
+                <time dateTime={item.dateIso}>{czechNbsp(item.date)}</time>
               </div>
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-lg leading-7 font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
-              >
-                <span lang={item.titleLang}>{item.title}</span>&#160;
-                <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (otevře se v novém okně)</span>
-              </a>
-              <p className="mt-1 text-base leading-6 text-[var(--ink-muted)]">
+              <h3 className="ds-h3">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ds-title-link"
+                >
+                  <span lang={item.titleLang}>{item.title}</span>&#160;
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (otevře se v novém okně)</span>
+                </a>
+              </h3>
+              <p className="ds-body">
                 {item.note}
                 {item.extras.length > 0 && (
                   <>
@@ -579,7 +573,7 @@ export default function HomePage() {
                           href={extra.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
+                          className="ds-link"
                         >
                           {extra.label}&#160;<span aria-hidden="true">↗</span>
                           <span className="sr-only">
@@ -597,43 +591,24 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* Kniha & odkazy */}
-      <section className="border-t border-[var(--border)] py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            <a
-              href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Kniha Dekonstrukce státu na Startovači (otevře se v novém okně)"
-              className="w-32 shrink-0 overflow-hidden rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--surface)] transition-opacity hover:opacity-90"
-            >
-              <Image
-                src="/kniha.webp"
-                alt="Obálka knihy Dekonstrukce státu — Daniel Steigerwald"
-                width={400}
-                height={400}
-                className="h-auto w-full object-cover"
-              />
-            </a>
-            <div className="min-w-0">
-              <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
-                Kniha
-              </p>
-              <h2 className="text-2xl leading-8 font-bold tracking-tight text-[var(--ink)]">
-                Kniha Dekonstrukce státu
-              </h2>
-              <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
+      {/* Kniha & odkazy — 12-column grid split (7 + 5 cols) */}
+      <section className="ds-section ds-section--ruled">
+        <div className="ds-grid">
+          <div className="ds-book-col">
+            <div className="ds-book-copy">
+              <p className="ds-eyebrow">Kniha</p>
+              <h2 className="ds-h2">Kniha Dekonstrukce státu</h2>
+              <p className="ds-body">
                 Rozpracovaný knižní projekt o složitosti státu a možnostech jeho
                 postupné dekonstrukce — jednotlivé kapitoly a výzkumné podklady
                 průběžně vycházejí otevřeně přímo tady na webu.
               </p>
-              <p className="mt-4 text-base leading-6">
+              <p className="ds-body">
                 <a
                   href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold break-words text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)]"
+                  className="ds-link"
                 >
                   startovac.cz/projekty/kniha-dekonstrukce-statu&#160;
                   <span aria-hidden="true">↗</span>
@@ -641,53 +616,61 @@ export default function HomePage() {
                 </a>
               </p>
             </div>
+            <a
+              href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Kniha Dekonstrukce státu na Startovači (otevře se v novém okně)"
+              className="ds-book-cover-link"
+            >
+              <Image
+                src="/kniha.webp"
+                alt="Obálka knihy Dekonstrukce státu — Daniel Steigerwald"
+                width={400}
+                height={400}
+                className="ds-book-cover"
+              />
+            </a>
           </div>
 
-          <div className="min-w-0 border-t border-[var(--border)] pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-            <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--ink-faint)] uppercase">
-              Odkazy
-            </p>
-            <h2 className="text-2xl leading-8 font-bold tracking-tight text-[var(--ink)]">
-              Sledovat a číst zdroje
-            </h2>
-            <ul className="mt-2 space-y-2 text-base leading-6">
-              <li className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+          <div className="ds-links-col">
+            <p className="ds-eyebrow ds-eyebrow--muted">Odkazy</p>
+            <h2 className="ds-h2">Sledovat a číst zdroje</h2>
+            <ul className="ds-links-list">
+              <li className="ds-links-list__item ds-bl">
                 <a
                   href="https://x.com/steidacz"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="-my-1 inline-block max-w-full py-1 font-medium break-words text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-3 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                  className="ds-links-list__a"
                 >
                   x.com/steidacz&#160;<span aria-hidden="true">↗</span>
                   <span className="sr-only"> (otevře se v novém okně)</span>
                 </a>
-                <span className="text-sm leading-5 text-[var(--ink-muted)]">
+                <span className="ds-links-list__note">
                   —&#160;komentáře a diskuse
                 </span>
               </li>
-              <li className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+              <li className="ds-links-list__item ds-bl">
                 <a
                   href="https://github.com/steida/dekonstrukcestatu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="-my-1 inline-block max-w-full py-1 font-medium [overflow-wrap:anywhere] text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-3 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                  className="ds-links-list__a"
                 >
                   github.com/steida/dekonstrukcestatu&#160;
                   <span aria-hidden="true">↗</span>
                   <span className="sr-only"> (otevře se v novém okně)</span>
                 </a>
-                <span className="text-sm leading-5 text-[var(--ink-muted)]">
+                <span className="ds-links-list__note">
                   —&#160;otevřené zdrojové texty
                 </span>
               </li>
-              <li className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-                <a
-                  href="/rss.xml"
-                  className="-my-1 inline-block max-w-full py-1 font-medium text-[var(--ink)] underline decoration-[var(--ink-muted)] underline-offset-3 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-                >
+              <li className="ds-links-list__item ds-bl">
+                <a href="/rss.xml" className="ds-links-list__a">
                   RSS kanál
                 </a>
-                <span className="text-sm leading-5 text-[var(--ink-muted)]">
+                <span className="ds-links-list__note">
                   —&#160;odběr nových textů
                 </span>
               </li>
@@ -697,32 +680,24 @@ export default function HomePage() {
       </section>
 
       {/* Podpora — compact CTA linking to dedicated /podpora page */}
-      <section
-        id="podpora"
-        className="border-t-2 border-[var(--ink)] pt-12"
-      >
-        <div className="flex flex-col justify-between gap-6 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="max-w-3xl">
-            <p className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
-              Dobrovolná podpora · 0 Kč od státu
-            </p>
-            <h2 className="mt-2 text-2xl leading-8 font-bold tracking-tight text-[var(--ink)]">
-              Podpořte nezávislý výzkum
-            </h2>
-            <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
+      <section id="podpora" className="ds-section ds-section--strong">
+        <div className="ds-cta-box">
+          <div className="ds-cta-box__copy">
+            <p className="ds-eyebrow">Dobrovolná podpora</p>
+            <h2 className="ds-h2">Podpořte nezávislý výzkum</h2>
+            <p className="ds-body">
               Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací,
-              veřejných grantů i zakázek). Pokud vám texty a analýzy dávají
+              veřejných grantů i&nbsp;zakázek). Pokud vám texty a analýzy dávají
               smysl, můžete mou práci podpořit dobrovolným příspěvkem.
             </p>
           </div>
-          <Link
-            href="/podpora"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-5 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
-          >
+          <Link href="/podpora" className="ds-btn">
             Podpořit mou práci <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
     </div>
   );
+
+  return <Cz>{page}</Cz>;
 }

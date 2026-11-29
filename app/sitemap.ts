@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import {
   DANOVA_REFORMA_DOC,
+  DANE_TYPOGRAFIE_DOC,
   DOPLNENI_DOC,
   PITVA_PAQ_CHAPTERS,
   PITVA_PAQ_DANOVY_RAJ,
@@ -18,7 +19,13 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: { path: string; lastModified: string; priority: number }[] =
     [
-      { path: "", lastModified: "2026-11-26", priority: 1.0 },
+      { path: "", lastModified: "2026-11-28", priority: 1.0 },
+      {
+        path: DANE_TYPOGRAFIE_DOC.url,
+        lastModified:
+          DANE_TYPOGRAFIE_DOC.modifiedIsoDate ?? DANE_TYPOGRAFIE_DOC.isoDate,
+        priority: 0.95,
+      },
       {
         path: DANOVA_REFORMA_DOC.url,
         lastModified:
@@ -76,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.95,
       },
       { path: "/publikace", lastModified: "2026-11-26", priority: 0.9 },
-      { path: "/blog", lastModified: "2026-11-26", priority: 0.9 },
+      { path: "/blog", lastModified: "2026-11-28", priority: 0.9 },
       { path: "/manifest", lastModified: "2020-09-01", priority: 0.8 },
       { path: "/o-autorovi", lastModified: "2026-11-26", priority: 0.8 },
       { path: "/media", lastModified: "2026-11-26", priority: 0.8 },

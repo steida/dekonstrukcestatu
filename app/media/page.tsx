@@ -3,6 +3,8 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
+import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "@/components/Cz";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/media",
@@ -100,14 +102,19 @@ const CURATED_MEDIA: MediaEntry[] = [
 ];
 
 export default function MediaPage() {
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+  const page = (
+    <div className="ds-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Domů", item: SITE_URL },
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Domů",
+              item: SITE_URL,
+            },
             {
               "@type": "ListItem",
               position: 2,
@@ -118,52 +125,43 @@ export default function MediaPage() {
         }}
       />
 
-      <header className="mb-10 border-b-2 border-[var(--ink)] pb-6">
-        <p className="mb-2 font-mono text-[0.8125rem] leading-5 font-semibold tracking-widest text-[var(--accent)] uppercase">
+      <header className="ds-page-head">
+        <p className="ds-eyebrow">
           Vybraná vystoupení · {CURATED_MEDIA.length} záznamů
         </p>
-        <h1 className="text-[2rem] leading-10 font-bold tracking-tight text-[var(--ink)] sm:text-[2.5rem] sm:leading-12">
-          Média, rozhovory a přednášky
-        </h1>
-        <p className="mt-3 max-w-3xl text-lg leading-7 text-[var(--ink-muted)]">
+        <h1 className="ds-h1">Média, rozhovory a&nbsp;přednášky</h1>
+        <p className="ds-lead ds-lead--muted">
           Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu —
           složitost státu, daňová jednoduchost, demonopolizace a zdravé peníze.
         </p>
       </header>
 
-      <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+      <ol className="ds-stream">
         {CURATED_MEDIA.map((item, index) => (
-          <li
-            key={item.href}
-            className="flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-6"
-          >
-            <span className="w-8 shrink-0 font-mono text-base leading-6 font-bold text-[var(--accent)] tabular-nums">
+          <li key={item.href} className="ds-numbered-item">
+            <span className="ds-numbered-item__num ds-bl">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <div className="min-w-0 flex-1">
-              <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] leading-5 uppercase tabular-nums">
-                <span className="font-semibold text-[var(--accent)]">
-                  {item.outlet}
-                </span>
-                <span aria-hidden="true" className="text-[var(--ink-faint)]">
-                  /
-                </span>
-                <time dateTime={item.dateIso} className="text-[var(--ink-faint)]">
-                  {item.date}
-                </time>
+            <div className="ds-numbered-item__body">
+              <div className="ds-meta">
+                <span className="ds-meta__accent">{item.outlet}</span>
+                <span aria-hidden="true">/</span>
+                <time dateTime={item.dateIso}>{czechNbsp(item.date)}</time>
               </div>
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-lg leading-7 font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
-              >
-                <span lang={item.titleLang}>{item.title}</span>&#160;
-                <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (otevře se v novém okně)</span>
-              </a>
+              <h2 className="ds-h3">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ds-title-link"
+                >
+                  <span lang={item.titleLang}>{item.title}</span>&#160;
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (otevře se v novém okně)</span>
+                </a>
+              </h2>
               {(item.note || (item.extras && item.extras.length > 0)) && (
-                <p className="mt-1 text-base leading-6 text-[var(--ink-muted)]">
+                <p className="ds-body">
                   {item.note}
                   {item.extras && item.extras.length > 0 && (
                     <>
@@ -175,9 +173,10 @@ export default function MediaPage() {
                             href={extra.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
+                            className="ds-link"
                           >
-                            {extra.label}&#160;<span aria-hidden="true">↗</span>
+                            {extra.label}&#160;
+                            <span aria-hidden="true">↗</span>
                             <span className="sr-only">
                               {" "}
                               (otevře se v novém okně)
@@ -194,41 +193,36 @@ export default function MediaPage() {
         ))}
       </ol>
 
-      {/* Bottom Speaker / Press CTA */}
-      <aside
-        aria-label="Pozvání do médií a na přednášky"
-        className="mt-12 flex flex-col justify-between gap-6 rounded-[var(--radius)] border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-elevated)] p-6 sm:flex-row sm:items-center sm:p-8"
-      >
-        <div className="max-w-3xl">
-          <p className="font-mono text-[0.8125rem] leading-5 font-semibold tracking-wider text-[var(--accent)] uppercase">
-            Pozvání do médií a na přednášky
-          </p>
-          <p className="mt-2 text-base leading-6 text-[var(--ink-muted)]">
-            Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište
-            mi přímo na{" "}
-            <a
-              href="mailto:daniel@steigerwald.cz"
-              className="font-mono font-semibold text-[var(--ink)] underline decoration-[var(--accent)]/50 underline-offset-3 hover:text-[var(--accent)]"
-            >
-              daniel@steigerwald.cz
-            </a>{" "}
-            nebo se podívejte na připravené okruhy a bio v{" "}
-            <Link
-              href="/o-autorovi"
-              className="font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-3 hover:decoration-[var(--accent)] focus-visible:decoration-[var(--accent)]"
-            >
-              Press Kitu
-            </Link>
-            .
-          </p>
-        </div>
-        <Link
-          href="/o-autorovi"
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius)] border border-[var(--ink)] bg-[var(--ink)] px-5 font-mono text-[0.8125rem] leading-5 font-semibold tracking-wide text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]"
+      <section className="ds-section">
+        <aside
+          aria-label="Pozvání do médií a na přednášky"
+          className="ds-cta-box"
         >
-          O autorovi &amp; Press Kit <span aria-hidden="true">→</span>
-        </Link>
-      </aside>
+          <div className="ds-cta-box__copy">
+            <p className="ds-eyebrow">Pozvání do médií a na přednášky</p>
+            <p className="ds-body">
+              Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište
+              mi přímo na{" "}
+              <a
+                href="mailto:daniel@steigerwald.cz"
+                className="ds-link ds-link--mono"
+              >
+                daniel@steigerwald.cz
+              </a>{" "}
+              nebo se podívejte na připravené okruhy a bio v{" "}
+              <Link href="/o-autorovi" className="ds-link">
+                Press Kitu
+              </Link>
+              .
+            </p>
+          </div>
+          <Link href="/o-autorovi" className="ds-btn">
+            O autorovi &amp; Press Kit <span aria-hidden="true">→</span>
+          </Link>
+        </aside>
+      </section>
     </div>
   );
+
+  return <Cz>{page}</Cz>;
 }

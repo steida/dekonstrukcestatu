@@ -16,16 +16,18 @@ const NAV_ITEMS = [
   { href: "/podpora", label: "Podpora", match: ["/podpora"] },
 ] as const;
 
-export const SiteNav: FC<{ className?: string; linkClassName?: string }> = ({
-  className,
-  linkClassName,
+export const SiteNav: FC<{ variant?: "desktop" | "mobile" }> = ({
+  variant = "desktop",
 }) => {
   const rawPathname = usePathname() || "/";
   const pathname =
     rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
 
   return (
-    <nav aria-label="Hlavní navigace" className={className}>
+    <nav
+      aria-label="Hlavní navigace"
+      className={variant === "mobile" ? "ds-nav--mobile" : "ds-nav--desktop"}
+    >
       {NAV_ITEMS.map((item) => {
         const isExact = pathname === item.href;
         const isActive =
@@ -33,15 +35,13 @@ export const SiteNav: FC<{ className?: string; linkClassName?: string }> = ({
           item.match.some(
             (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
           );
-        const baseClass = isActive
-          ? "whitespace-nowrap font-semibold text-[var(--accent)] underline decoration-2 decoration-[var(--accent)] underline-offset-[6px] transition-colors"
-          : "whitespace-nowrap font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]";
         return (
           <Link
             key={item.href}
             href={item.href}
             aria-current={isExact ? "page" : isActive ? "true" : undefined}
-            className={linkClassName ? `${baseClass} ${linkClassName}` : baseClass}
+            data-active={isActive ? "true" : undefined}
+            className="ds-nav__link"
           >
             {item.label}
           </Link>
