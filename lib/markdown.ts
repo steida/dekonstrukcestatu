@@ -1112,6 +1112,100 @@ function isIgnorableInPhrasing(node: ElementContent): boolean {
   );
 }
 
+/** About one line of body text at the reading measure (56ch ≈ 70 chars). */
+const SPACED_LIST_MIN_AVG_CHARS = 80;
+
+const isListElement = (node: ElementContent): node is Element =>
+  node.type === "element" && (node.tagName === "ul" || node.tagName === "ol");
+
+const listItems = (list: Element): Element[] =>
+  list.children.filter(
+    (child): child is Element =>
+      child.type === "element" && child.tagName === "li",
+  );
+
+/** A bare URL as link text (references), which says nothing about prose length. */
+const URL_TEXT = /^(?:https?:\/\/|www\.)\S+$/i;
+
+/**
+ * Text length of an <li> without its nested lists and bare-URL link texts,
+ * whitespace collapsed.
+ */
+function listItemOwnTextLength(item: Element): number {
+  let text = "";
+  const walk = (node: ElementContent) => {
+    if (node.type === "text") text += node.value;
+    else if (
+      node.type === "element" &&
+      node.tagName !== "ul" &&
+      node.tagName !== "ol"
+    ) {
+      if (node.tagName === "a" && URL_TEXT.test(hastToString(node).trim())) {
+        return;
+      }
+      node.children.forEach(walk);
+    }
+  };
+  item.children.forEach(walk);
+  return text.replace(/\s+/g, " ").trim().length;
+}
+
+/** Loose in Markdown (items hold <p>), or items average over a line of text. */
+function listReadsAsParagraphs(list: Element): boolean {
+  const items = listItems(list);
+  if (items.length === 0) return false;
+  const loose = items.some((item) =>
+    item.children.some(
+      (child) => child.type === "element" && child.tagName === "p",
+    ),
+  );
+  if (loose) return true;
+  const averageChars =
+    items.reduce((sum, item) => sum + listItemOwnTextLength(item), 0) /
+    items.length;
+  return averageChars > SPACED_LIST_MIN_AVG_CHARS;
+}
+
+function markSpacedList(list: Element) {
+  const className = list.properties.className;
+  const classes = Array.isArray(className)
+    ? className.map(String)
+    : className
+      ? [String(className)]
+      : [];
+  if (!classes.includes("ds-list--spaced")) {
+    list.properties.className = [...classes, "ds-list--spaced"];
+  }
+}
+
+/**
+ * Lists of long items read as a run of paragraphs, so they get the paragraph
+ * gap between items: `.ds-list--spaced` (see `.ds-prose .ds-list--spaced` in
+ * design.css). A list is spaced when it is loose in Markdown (items separated
+ * by a blank line, so they hold <p>) or when its items average more than about
+ * one line of text. Short data and definition lists stay tight. The sublists
+ * of one list share a single decision (spaced if any of them qualifies), so
+ * sibling items keep one rhythm. Runs before rehypeWrapCompoundListText,
+ * which adds <p> to tight compound items.
+ */
+function rehypeMarkSpacedLists() {
+  return () => (tree: Root) => {
+    visit(tree, "element", (node: Element, _index, parent) => {
+      if (!isListElement(node)) return;
+
+      const isSublist = parent?.type === "element" && parent.tagName === "li";
+      if (!isSublist && listReadsAsParagraphs(node)) markSpacedList(node);
+
+      const sublists = listItems(node).flatMap((item) =>
+        item.children.filter(isListElement),
+      );
+      if (sublists.some(listReadsAsParagraphs)) {
+        sublists.forEach(markSpacedList);
+      }
+    });
+  };
+}
+
 /**
  * In tight Markdown lists an <li> can mix direct phrasing content with a nested
  * <ul>/<ol>/<blockquote>. CSS drops baseline-lock on such compound <li> elements
@@ -1553,6 +1647,7 @@ export async function renderMarkdownFile(
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
+    .use(rehypeMarkSpacedLists())
     .use(rehypeWrapCompoundListText())
     .use(rehypeKatex, { strict: false, trust: false })
     .use(rehypeFixKatexCzechDiacritics())

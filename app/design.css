@@ -2274,10 +2274,14 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   margin-block-start: var(--v-1);
 }
 
+/* The number hangs in the indent but stays in the line, so it sits on the
+   text's baseline (an absolutely positioned number took its top from the line
+   box and, in a smaller mono face, landed 1-2px above the grid line). */
 .ds-quickjump__link {
   display: block;
   position: relative;
-  padding-inline-start: 2.25rem;
+  padding-inline-start: 2.5rem;
+  text-indent: -2.5rem;
   font-size: var(--ds-step-0);
   color: var(--ink);
   text-decoration: none;
@@ -2289,8 +2293,11 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-quickjump__num {
-  position: absolute;
-  left: 0;
+  display: inline-block;
+  width: 2.5rem;
+  text-indent: 0;
+  /* Keeps the smaller mono box inside the line, so the line stays 1rlh */
+  line-height: 1;
   font-family: var(--font-mono);
   font-size: var(--ds-step--1);
   font-weight: 600;
@@ -3186,6 +3193,53 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 
 .ds-prose li > p + p {
   margin-block-start: var(--v-1);
+}
+
+/* Items of long text read as a run of paragraphs, so they sit a line apart
+   like paragraphs (and like the paragraphs inside a loose item). The Markdown
+   renderer marks such lists .ds-list--spaced: loose lists, or items averaging
+   over a line of text. Short data and definition lists, and hand-written
+   lists such as the manifest's, stay tight. A spaced sublist keeps a line
+   from its parent's text and from the next parent item. */
+.ds-prose .ds-list--spaced > li + li,
+.ds-prose li > .ds-list--spaced,
+.ds-prose li > .ds-list--spaced + *,
+.ds-prose li:has(> .ds-list--spaced) + li {
+  margin-block-start: var(--v-1);
+}
+
+/* On screen a trimmed quote box ends with 1rlh of padding, which already is
+   the empty line after it, so whatever follows a box that ends an item, a
+   sublist or a whole list gets no margin on top of it. Print and forced
+   colors draw a symmetric box with no such line, so they keep the margin. */
+@supports (text-box-trim: trim-both) {
+  @media screen and (forced-colors: none) {
+    .ds-prose li:has(> blockquote:last-child) + li,
+    .ds-prose
+      li:has(> :is(ul, ol):last-child > li:last-child > blockquote:last-child)
+      + li,
+    .ds-prose li > blockquote + .ds-list--spaced,
+    .ds-prose
+      li
+      > .ds-list--spaced:has(> li:last-child > blockquote:last-child)
+      + *,
+    .ds-prose
+      :is(ul, ol):has(> li:last-child > blockquote:last-child)
+      + :not(h2):not(h3) {
+      margin-block-start: 0;
+    }
+
+    .ds-prose :is(ul, ol):has(> li:last-child > blockquote:last-child) {
+      margin-block-end: 0;
+    }
+  }
+}
+
+/* Keep an item's label with the sublist or quote it introduces */
+@media print {
+  .ds-prose li > p:has(+ :is(ul, ol, blockquote)) {
+    break-after: avoid;
+  }
 }
 
 .ds-prose hr {
