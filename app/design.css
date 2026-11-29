@@ -69,7 +69,8 @@
   /* Baseline-lock padding (1rlh - 1cap), rounded to the 1/64px layout unit the
      way the engine rounds the trimmed text box, so n locked blocks add up to
      exactly n rlh instead of drifting 1/64px per block. 1cap resolves where it
-     is used, on each text element. */
+     is used, on each text element. DPR 2 and 3 screens round the box finer;
+     the block snap below keeps that from adding up. */
   --bl-lock: round(nearest, 1rlh - 1cap, 0.015625px);
 
   /* 0px-height inset rules for mobile nav row, card dividers, banner & tables */
@@ -189,6 +190,29 @@
   margin: 0;
 }
 
+/* Every baseline-locked text block snaps to whole rlh too. Chrome rounds the
+   trimmed text box to 1/64px at DPR 1 but to device-pixel fractions on DPR 2
+   and 3 screens, which no single --bl-lock rounding matches; the error per
+   block drifted long pages over 1px off the grid. :where() keeps any
+   explicit height (buttons, controls) winning. */
+@media screen {
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    :where(
+      .ds-bl,
+      .ds-eyebrow,
+      .ds-h2,
+      .ds-h3,
+      .ds-h4,
+      .ds-lead,
+      .ds-body,
+      .ds-small,
+      .ds-prose :is(p, h2, h3, h4, h5, li)
+    ) {
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+  }
+}
+
 @supports (text-box-trim: trim-both) {
   .ds-bl,
   .ds-eyebrow,
@@ -226,6 +250,28 @@
     inset: calc(var(--bl-lock) - 0.25em) -4px -0.3em;
     outline: 2px solid var(--accent);
     pointer-events: none;
+  }
+}
+
+/* Display headings take leading from their own size, as in print: 2rlh would
+   loosen a wrapped H1 to ~1.9x its size on phones. Only the block snaps up to
+   whole rlh, so the text below returns to the grid. align-content: end keeps
+   the last baseline on the box bottom and puts the remainder above the
+   heading, which stays close to the text it introduces. With the last
+   baseline locked, the first line no longer needs the 2rlh slot above its
+   caps, so the top padding drops from 1rlh + --bl-lock to a half step: a
+   one-line heading still fills 2rlh, a wrapped one stops carrying an extra
+   empty line above it. The 0.5px absorbs sub-pixel rounding. Chromium only
+   for now; other browsers keep the 2rlh leading above. */
+@media screen {
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    .ds-h1,
+    .ds-h1-hero {
+      line-height: 1.15;
+      padding-block-start: calc(var(--bl-pad, 0rlh) + 0.5rlh);
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+      align-content: end;
+    }
   }
 }
 
@@ -338,11 +384,11 @@
 
 /* Separators carry the spacing: glued to the segment before (no-break space),
    breakable after (space). A wrapped line starts flush and never with "/". */
-.ds-meta > [aria-hidden="true"]::before {
+:is(.ds-meta, .ds-meta__rest) > [aria-hidden="true"]::before {
   content: "\00a0";
 }
 
-.ds-meta > [aria-hidden="true"]::after {
+:is(.ds-meta, .ds-meta__rest) > [aria-hidden="true"]::after {
   content: " ";
 }
 
@@ -368,6 +414,69 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* A wrapped metadata line takes leading from its own small size, as headings
+   and captions do, instead of 1rlh (~2.2x at 13.5px). The block snaps up to
+   whole rlh with the remainder below, so the first baseline never moves and
+   rows aligned to it (align-items: baseline in .ds-group-head) stay on the
+   grid. A line that introduces a heading puts the remainder above instead,
+   so it stays close to that heading. The 0.5px absorbs sub-pixel --bl-lock
+   rounding. Disclosure summaries keep their single centred line. Chromium
+   only for now. */
+@media screen {
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    .ds-meta:not(.ds-disclosure__summary *) {
+      line-height: 1.4;
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+
+    .ds-meta:not(.ds-disclosure__summary *):has(+ :is(h1, h2, h3, h4)) {
+      align-content: end;
+    }
+  }
+}
+
+/* Article-head metadata: the rubric and the rest (date, reading time…) wrap
+   as two units with the width, no breakpoint. The rest stays beside the
+   rubric while it fits, moves down whole when it does not, and wraps inside
+   only when it is longer than a line, so no "/" ever hangs after the rubric.
+   The flex column gap takes the place of that "/" and, unlike an inline
+   margin, never indents the moved line. A flex container is not trimmed, so
+   the baseline lock moves to the two items, as in .ds-hero__byline. */
+.ds-meta:has(> .ds-meta__rest) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2ch;
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-meta:has(> .ds-meta__rest) {
+    text-box: normal;
+    padding-block-start: 0;
+  }
+
+  .ds-meta:has(> .ds-meta__rest) > * {
+    text-box: trim-both cap alphabetic;
+    padding-block-start: var(--bl-lock);
+  }
+}
+
+/* With the 1.4 leading above, the moved rest sits one line (1lh) below the
+   rubric, as the lines inside the rest do, not a whole rlh: the lock stays on
+   the container and the row gap adds what the trimmed items leave out. */
+@media screen {
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    .ds-meta:has(> .ds-meta__rest) {
+      row-gap: calc(1lh - 1cap);
+      padding-block-start: var(--bl-lock);
+    }
+
+    .ds-meta:has(> .ds-meta__rest) > * {
+      padding-block-start: 0;
+    }
+  }
 }
 
 /* Inline & action links */
@@ -1591,6 +1700,9 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 .ds-links-list__note {
   margin-inline-start: 0.5rem;
   font-size: var(--ds-step--1);
+  /* A smaller inline box with the inherited 1rlh leading sits lower on the
+     baseline and grew its line by 0.5px; line-height: 1 keeps it inside */
+  line-height: 1;
   color: var(--ink-muted);
 }
 
@@ -1922,7 +2034,16 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   }
 }
 
+/* Out of flow, the SVG just fills the square. In flow, Safari sized the frame
+   to the SVG's own height, 2px over the aspect-ratio, which pushed the rest
+   of the stacked mobile page 2px off the grid. */
+.ds-payment__qr-frame {
+  position: relative;
+}
+
 .ds-payment__qr-frame > svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -2061,6 +2182,21 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 .ds-figure__credit {
   color: var(--ink-faint);
+}
+
+/* Captions take leading from their own small size, as in print, not the
+   body's 1rlh (~2.2x at 13.5px). The first baseline stays locked under the
+   figure; the block snaps up to whole rlh with the remainder below, so the
+   caption stays with its figure and the text after it returns to the grid.
+   The 0.5px absorbs sub-pixel --bl-lock rounding. Chromium only for now;
+   other browsers keep 1rlh. */
+@media screen {
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    .ds-figure__caption {
+      line-height: 1.4;
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+  }
 }
 
 @media screen and (min-width: 40em) {
@@ -2370,6 +2506,8 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   padding-inline: 0.75rem;
   margin-block-end: 0.375rem;
   line-height: 1.4;
+  /* Off the grid on purpose, so not snapped to whole rlh either */
+  height: auto;
 }
 
 .ds-sidebar__list {

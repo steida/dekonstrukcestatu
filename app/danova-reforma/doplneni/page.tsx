@@ -58,17 +58,18 @@ export default async function DoplneniPage() {
         <header className="ds-article-head">
           <div className="ds-meta">
             <span className="ds-meta__accent">Doplnění #1–#9</span>
-            <span aria-hidden="true">/</span>
-            <span>
-              Aktualizováno{" "}
-              <time
-                dateTime={DOPLNENI_DOC.modifiedIsoDate ?? DOPLNENI_DOC.isoDate}
-              >
-                {czechNbsp(DOPLNENI_DOC.modifiedDate ?? DOPLNENI_DOC.date)}
-              </time>
+            <span className="ds-meta__rest">
+              <span>
+                Aktualizováno{" "}
+                <time
+                  dateTime={DOPLNENI_DOC.modifiedIsoDate ?? DOPLNENI_DOC.isoDate}
+                >
+                  {czechNbsp(DOPLNENI_DOC.modifiedDate ?? DOPLNENI_DOC.date)}
+                </time>
+              </span>
+              <span aria-hidden="true">/</span>
+              <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
             </span>
-            <span aria-hidden="true">/</span>
-            <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
           </div>
           <h1 className="ds-h1">{czechNbsp(DOPLNENI_DOC.title)}</h1>
         </header>

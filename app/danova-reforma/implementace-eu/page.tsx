@@ -206,10 +206,11 @@ export default function ImplementaceEuPage() {
             <span className="ds-meta__accent">
               Rozpracovaný návrh · Implementace v praxi
             </span>
-            <span aria-hidden="true">/</span>
-            <span>Daniel Steigerwald</span>
-            <span aria-hidden="true">/</span>
-            <time dateTime="2026-11-25">25.&nbsp;11.&nbsp;2026</time>
+            <span className="ds-meta__rest">
+              <span>Daniel Steigerwald</span>
+              <span aria-hidden="true">/</span>
+              <time dateTime="2026-11-25">25.&nbsp;11.&nbsp;2026</time>
+            </span>
           </div>
           <h1 className="ds-h1">{czechNbsp(PAGE_TITLE)}</h1>
         </header>

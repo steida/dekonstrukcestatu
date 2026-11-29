@@ -341,6 +341,29 @@ Pokud máte rozsvícenou mřížku, všimněte si, že písmena neplavou „něk
 }
 ```
 
+V knižní typografii přitom na základní mřížce sedí hlavně běžný text — velký nadpis nebo drobný popisek pod obrázkem má mít řádkování podle vlastní velikosti písma (jinak se víceřádkový titulek na mobilu rozpadá), a na linku se vrací až blok pod ním. Nová funkce `calc-size()` tohle konečně umí i v čistém CSS bez JavaScriptu: titulky (`1.15`), popisky i metadata (`1.4`) si vezmou vlastní těsné řádkování, celá výška bloku se zaokrouhlí nahoru na celé `1rlh` a `align-content: end` u `H1` přicvakne poslední účaří na spodní linku (stejné zaokrouhlení navíc brání subpixelovému driftu na displejích s DPR 2 a 3):
+
+```css
+@media screen {
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    .ds-h1,
+    .ds-h1-hero {
+      line-height: 1.15;
+      padding-block-start: calc(var(--bl-pad, 0rlh) + 0.5rlh);
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+      align-content: end;
+    }
+
+    .ds-figure__caption {
+      line-height: 1.4;
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+  }
+}
+```
+
+Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrome 129+, Edge) — v Safari (včetně iPhonu) a Firefoxu zatím nefunguje. Díky podmínce `@supports` se v nich pravidlo čistě přeskočí a zůstane záložní řádkování na mřížce (`2rlh` / `1rlh`). Jakmile `calc-size()` ze standardu CSS Values 5 přidají i Safari a Firefox, naskočí tam těsnější titulky a popisky automaticky samy.
+
 ### 4. Okraje bez driftu, obrázky na mřížce a em breakpointy
 
 I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i linky v hlavičce a tabulkách proto kreslíme přes `box-shadow` (**0 px** výšky). Kde zůstal skutečný `border` (mezi položkami seznamů, nad nadpisy článku a u bloků kódu), odečteme jeho pixel z odsazení přes `calc(var(--v-1) - 1px)`.

@@ -78,14 +78,15 @@ export default async function DanovaReformaPage() {
         <header className="ds-article-head">
           <div className="ds-meta">
             <span className="ds-meta__accent">Daňová reforma</span>
-            <span aria-hidden="true">/</span>
-            <span>Daniel Steigerwald</span>
-            <span aria-hidden="true">/</span>
-            <time dateTime={DANOVA_REFORMA_DOC.isoDate}>
-              {czechNbsp(DANOVA_REFORMA_DOC.date)}
-            </time>
-            <span aria-hidden="true">/</span>
-            <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+            <span className="ds-meta__rest">
+              <span>Daniel Steigerwald</span>
+              <span aria-hidden="true">/</span>
+              <time dateTime={DANOVA_REFORMA_DOC.isoDate}>
+                {czechNbsp(DANOVA_REFORMA_DOC.date)}
+              </time>
+              <span aria-hidden="true">/</span>
+              <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+            </span>
           </div>
           <h1 className="ds-h1">{czechNbsp(DANOVA_REFORMA_DOC.title)}</h1>
         </header>

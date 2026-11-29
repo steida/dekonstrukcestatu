@@ -161,12 +161,13 @@ export default async function BlogProcStatDaniUzZdanenePage() {
           <header className="ds-article-head">
             <div className="ds-meta">
               <span className="ds-meta__accent">Blog · Esej</span>
-              <span aria-hidden="true">/</span>
-              <time dateTime={PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate}>
-                {czechNbsp(PROC_STAT_DANI_UZ_ZDANENE_DOC.date)}
-              </time>
-              <span aria-hidden="true">/</span>
-              <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+              <span className="ds-meta__rest">
+                <time dateTime={PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate}>
+                  {czechNbsp(PROC_STAT_DANI_UZ_ZDANENE_DOC.date)}
+                </time>
+                <span aria-hidden="true">/</span>
+                <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+              </span>
             </div>
             <h1 className="ds-h1">
               {czechNbsp(PROC_STAT_DANI_UZ_ZDANENE_DOC.title)}

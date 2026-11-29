@@ -303,16 +303,17 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   {currentDoc.code ? `${currentDoc.code} · ` : ""}
                   {czechNbsp(seriesLabel)}
                 </span>
-                {currentDoc.pages && (
-                  <>
-                    <span aria-hidden="true">/</span>
-                    <span>{currentDoc.pages}</span>
-                  </>
-                )}
-                <span aria-hidden="true">/</span>
-                <time dateTime={currentDoc.isoDate}>{czechNbsp(currentDoc.date)}</time>
-                <span aria-hidden="true">/</span>
-                <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+                <span className="ds-meta__rest">
+                  {currentDoc.pages && (
+                    <>
+                      <span>{currentDoc.pages}</span>
+                      <span aria-hidden="true">/</span>
+                    </>
+                  )}
+                  <time dateTime={currentDoc.isoDate}>{czechNbsp(currentDoc.date)}</time>
+                  <span aria-hidden="true">/</span>
+                  <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+                </span>
               </div>
 
               <h1 className="ds-h1">{czechNbsp(currentDoc.title)}</h1>

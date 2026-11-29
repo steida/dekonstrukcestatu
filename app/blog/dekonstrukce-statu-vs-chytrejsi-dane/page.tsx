@@ -52,12 +52,13 @@ export default async function BlogSrovnaniReforemPage() {
         <header className="ds-article-head">
           <div className="ds-meta">
             <span className="ds-meta__accent">Blog · Srovnání</span>
-            <span aria-hidden="true">/</span>
-            <time dateTime={SROVNANI_REFOREM_DOC.isoDate}>
-              {czechNbsp(SROVNANI_REFOREM_DOC.date)}
-            </time>
-            <span aria-hidden="true">/</span>
-            <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+            <span className="ds-meta__rest">
+              <time dateTime={SROVNANI_REFOREM_DOC.isoDate}>
+                {czechNbsp(SROVNANI_REFOREM_DOC.date)}
+              </time>
+              <span aria-hidden="true">/</span>
+              <span>cca&nbsp;{readingMinutes}&nbsp;min&nbsp;čtení</span>
+            </span>
           </div>
           <h1 className="ds-h1">{czechNbsp(SROVNANI_REFOREM_DOC.title)}</h1>
         </header>

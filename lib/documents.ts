@@ -88,6 +88,7 @@ export const DANE_TYPOGRAFIE_DOC: DocMeta = {
   date: "28. 11. 2026",
   isoDate: "2026-11-28",
   publishedTime: "2026-11-28T09:00:00+01:00",
+  modifiedIsoDate: "2026-11-29",
   ogImage: "/images/og-dane-typografie-a-maly-princ.png",
   ogImageAlt:
     "Jak spolu souvisí daně, typografie a Malý princ? — jednoduchost v typografii, v daních i ve státě",
