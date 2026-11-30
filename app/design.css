@@ -73,8 +73,17 @@
      the block snap below keeps that from adding up. */
   --bl-lock: round(nearest, 1rlh - 1cap, 0.015625px);
 
-  /* 0px-height inset rules for mobile nav row, card dividers, banner & tables */
+  /* 0px-height inset rules. Rules and frames on the grid never use a top or
+     bottom border: on a fractional-DPR screen (Android, Windows at 125-150 %)
+     the browser snaps a border to whole device pixels (1px is 0.711px at DPR
+     2.8125), while the padding beside it still subtracts a whole pixel, so
+     every bordered box moved the text below it up and off the grid. A shadow
+     takes no layout height. Where the old border's pixel was part of the
+     rhythm, it stays as padding, which is never snapped, and a frame draws its
+     ring in it (see the boxed-surface primitive). */
   --rule-top: inset 0 1px 0 var(--border);
+  --rule-top-med: inset 0 1px 0 var(--border-strong);
+  --rule-top-strong: inset 0 2px 0 var(--rule-strong);
   --rule-bottom: inset 0 -1px 0 var(--border);
   --rule-bottom-med: inset 0 -1px 0 var(--border-strong);
   /* A separator drawn just under its box, on the grid row where the next
@@ -83,6 +92,8 @@
   --rule-under-med: 0 1px 0 var(--border-strong);
   --rule-under-strong: 0 2px 0 var(--rule-strong);
   --rule-box: inset 0 0 0 1px var(--border);
+  /* An empty entry for a shadow list whose rules switch off one by one */
+  --no-rule: 0 0 transparent;
 }
 
 /* WebKit rounds the trimmed text box the other way. hanging-punctuation is
@@ -737,7 +748,10 @@
 /* Boxed text surfaces — one shared primitive for every framed card/box.
    Baseline-locked text already leaves (1rlh - 1cap) above its caps and 0 below
    its baseline, so every text box uses 0 top / 1rlh bottom padding. Inset
-   box-shadow borders take 0px layout height (no -1px/-2px or --bl-pad hacks). */
+   box-shadow borders take 0px layout height (no -1px/-2px or --bl-pad hacks).
+   An inset ring paints under the children, so a frame whose children paint a
+   background or a scrollbar (the code bar, the TOC) keeps 1px of padding: its
+   children then start inside the ring and never cover it. */
 :where(
   .ds-card,
   .ds-callout,
@@ -750,7 +764,10 @@
   .ds-postcard,
   .ds-prevnext__card,
   .ds-footer-cta__card,
-  .ds-cta-box
+  .ds-cta-box,
+  .ds-toc,
+  .ds-mobile-switcher,
+  .ds-code
 ) {
   border: 0;
   box-shadow:
@@ -995,14 +1012,14 @@
 /* Footer */
 .ds-footer {
   background: color-mix(in srgb, var(--surface) 55%, transparent);
-  border-top: 1px solid var(--border-strong);
+  box-shadow: var(--rule-top-med);
 }
 
 .ds-footer__inner {
   display: flex;
   flex-direction: column;
   gap: var(--v-1);
-  padding-block: calc(var(--v-1) - 1px) var(--v-1);
+  padding-block: var(--v-1);
   font-size: var(--ds-step--1);
   line-height: var(--v-1);
   color: var(--ink-muted);
@@ -1082,6 +1099,30 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   white-space: nowrap;
+}
+
+/* A classic scrollbar (Windows, macOS with a mouse attached) adds its 15px to
+   a horizontal scroller and pushed everything below it off the grid. These
+   scrollers snap up to whole rlh, so the bar gets a line of its own; an
+   overlay scrollbar takes no space and leaves the height as it is. The snap
+   can round a box down by under 0.5px (110-133 % zoom), so overflow-y is
+   hidden: that sliver must not turn into a vertical scrollbar. The tabs sit
+   on the bar, as they did before, with the spare half line above them.
+   Firefox has no calc-size yet and keeps the push. Forced colors turn the
+   table rules into borders, which the snap would pad out to a blank line. */
+@media screen and (forced-colors: none) {
+  @supports (height: calc-size(auto, size)) {
+    .ds-subnav__list,
+    .ds-prose .table-wrap,
+    .ds-prose .katex-display {
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+      overflow-y: hidden;
+    }
+
+    .ds-subnav__list {
+      align-items: flex-end;
+    }
+  }
 }
 
 .ds-subnav__link {
@@ -1241,8 +1282,8 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 }
 
 .ds-section--ruled {
-  border-top: 1px solid var(--border);
-  padding-block-start: calc(var(--v-2) - 1px);
+  box-shadow: var(--rule-top);
+  padding-block-start: var(--v-2);
 }
 
 /* A list that ends its section hands the closing rule to the next section,
@@ -1253,19 +1294,19 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 
 .ds-section:has(+ :is(.ds-section--ruled, .ds-section--strong)) > .ds-stream:last-child {
   border-bottom: 0;
-  box-shadow: none;
+  --stream-under: var(--no-rule);
 }
 
 /* The same when the next section opens with its own ruled group head: the
    list ends in white space, so the head's label is not framed by two rules. */
 section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   border-bottom: 0;
-  box-shadow: none;
+  --stream-under: var(--no-rule);
 }
 
 .ds-section--strong {
-  border-top: 2px solid var(--rule-strong);
-  padding-block: calc(var(--v-2) - 2px) 0;
+  box-shadow: var(--rule-top-strong);
+  padding-block: var(--v-2) 0;
 }
 
 .ds-section--compact {
@@ -1446,20 +1487,17 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 /* Editorial stream list */
 .ds-stream {
-  border-top: 1px solid var(--border);
-  box-shadow: var(--rule-under);
+  --stream-top: var(--rule-top);
+  --stream-under: var(--rule-under);
+  box-shadow: var(--stream-top), var(--stream-under);
 }
 
 .ds-stream--no-top {
-  border-top: 0;
+  --stream-top: var(--no-rule);
 }
 
 .ds-stream__item {
   padding-block: var(--v-1);
-}
-
-.ds-stream:not(.ds-stream--no-top) > :first-child {
-  padding-block-start: calc(var(--v-1) - 1px);
 }
 
 .ds-stream > :last-child {
@@ -1467,8 +1505,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-stream__item + .ds-stream__item {
-  border-top: 1px solid var(--border);
-  padding-block-start: calc(var(--v-1) - 1px);
+  box-shadow: var(--rule-top);
 }
 
 .ds-stream__item > .ds-body {
@@ -1516,8 +1553,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-numbered-item + .ds-numbered-item {
-  border-top: 1px solid var(--border);
-  padding-block-start: calc(var(--v-1) - 1px);
+  box-shadow: var(--rule-top);
 }
 
 .ds-numbered-item__num {
@@ -1685,8 +1721,8 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 .ds-links-col {
   grid-column: 1 / -1;
-  padding-block-start: calc(var(--v-1) - 1px);
-  border-top: 1px solid var(--border);
+  padding-block-start: var(--v-1);
+  box-shadow: var(--rule-top);
 }
 
 .ds-links-list__item {
@@ -1728,7 +1764,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
     grid-column: 8 / span 5;
     padding-block-start: 0;
     padding-inline-start: var(--ds-gutter);
-    border-top: 0;
+    box-shadow: none;
     border-left: 1px solid var(--border);
   }
 }
@@ -1772,14 +1808,14 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   justify-content: space-between;
   column-gap: 1.5rem;
   margin-block-start: var(--v-2);
-  padding-block-start: calc(var(--v-1) - 1px);
-  border-top: 1px solid var(--border-strong);
+  padding-block-start: var(--v-1);
+  box-shadow: var(--rule-top-med);
 }
 
 .ds-continuation {
   margin-block-start: var(--v-2);
-  padding-block-start: calc(var(--v-1) - 1px);
-  border-top: 1px solid var(--border-strong);
+  padding-block-start: var(--v-1);
+  box-shadow: var(--rule-top-med);
 }
 
 /* --------------------------------------------------------------------------
@@ -2317,9 +2353,8 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 /* TwoPostcards component (/danova-reforma) */
 .ds-postcards {
   margin-block: var(--v-2);
-  padding-block: calc(var(--v-1) - 2px) var(--v-1);
-  border-top: 2px solid var(--rule-strong);
-  box-shadow: var(--rule-under-strong);
+  padding-block: var(--v-1);
+  box-shadow: var(--rule-top-strong), var(--rule-under-strong);
 }
 
 .ds-postcards + .ds-section {
@@ -2592,23 +2627,28 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 .ds-mobile-switcher {
   margin-block: 0.5rlh var(--v-1);
   background: color-mix(in srgb, var(--surface) 75%, transparent);
-  border: 1px solid var(--border);
+  padding: 1px;
 }
 
 /* Inside the inline mobile switcher, use integer 1rlh metrics so opening the
-   disclosure never pushes the article below off the baseline grid. */
+   disclosure never pushes the article below off the baseline grid. The extra
+   1px on top is the slot of the body's rule. */
 .ds-mobile-switcher .ds-disclosure__body {
-  padding: 0.5rlh 0.5rem calc(0.5rlh - 1px);
+  padding: calc(0.5rlh + 1px) 0.5rem calc(0.5rlh - 1px);
 }
 
 .ds-mobile-switcher .ds-sidebar__group {
   margin-block-end: 0.5rlh;
-  padding-block-end: calc(0.5rlh - 1px);
+  padding-block-end: 0.5rlh;
+  border-bottom: 0;
+  box-shadow: var(--rule-bottom);
 }
 
 .ds-mobile-switcher .ds-sidebar__group--top {
   margin-block-start: 0.5rlh;
-  padding-block-start: calc(0.5rlh - 1px);
+  padding-block-start: 0.5rlh;
+  border-top: 0;
+  box-shadow: var(--rule-top);
 }
 
 .ds-mobile-switcher .ds-sidebar__group-label {
@@ -2678,10 +2718,11 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 }
 
 /* No empty line above the first entry: the baseline lock already leaves
-   (1rlh - 1cap) above its caps, about what the last line leaves below. */
+   (1rlh - 1cap) above its caps, about what the last line leaves below.
+   The 1px top padding is the slot of the rule drawn in it. */
 .ds-disclosure__body {
-  padding: 0 1rem calc(var(--v-1) - 1px);
-  border-top: 1px solid var(--border);
+  padding: 1px 1rem calc(var(--v-1) - 1px);
+  box-shadow: var(--rule-top);
 }
 
 /* Article header. Its rule and the TOC end where the text ends; code, CTA
@@ -2702,7 +2743,7 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   max-width: var(--ds-measure);
   margin-block: 0.5rlh var(--v-1);
   background: color-mix(in srgb, var(--surface) 65%, transparent);
-  border: 1px solid var(--border);
+  padding: 1px;
 }
 
 /* Indented beyond the 1.25em hanging indent of wrapped H2 entries */
@@ -2788,8 +2829,8 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   column-gap: var(--ds-gutter);
   row-gap: var(--v-1);
   margin-block-start: var(--v-2);
-  padding-block-start: calc(var(--v-2) - 2px);
-  border-top: 2px solid var(--rule-strong);
+  padding-block-start: var(--v-2);
+  box-shadow: var(--rule-top-strong);
 }
 
 @media (min-width: 40em) {
@@ -2879,12 +2920,12 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   /* 1rlh above the rule, 2rlh from the rule to the heading, 1rlh to the text:
      the heading belongs to its text, the rule closes the previous section */
   margin-block: var(--v-1) var(--v-1);
-  border-top: 1px solid var(--border);
-  --bl-pad: calc(var(--v-2) - 1px);
+  box-shadow: var(--rule-top);
+  --bl-pad: var(--v-2);
 }
 
 .ds-prose > h2:first-child {
-  border-top: 0;
+  box-shadow: none;
   --bl-pad: 0rlh;
 }
 
@@ -3300,12 +3341,13 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   background: var(--surface-elevated);
 }
 
-/* Syntax-highlighted code blocks (.ds-code from rehypeShiki) — strict integer 1rlh height */
+/* Syntax-highlighted code blocks (.ds-code from rehypeShiki) — strict integer 1rlh height.
+   The frame is the boxed-surface ring, with its 1px padding slot for the bar. */
 .ds-code {
   margin-block: var(--v-1);
   max-width: 100%;
   background: light-dark(var(--surface-elevated), var(--surface));
-  border: 1px solid var(--border);
+  padding: 1px;
 }
 
 .ds-code__bar {
@@ -3392,13 +3434,21 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
+/* Forced colors and print drop the ring, so the frame is a border again in
+   place of the padding slot */
 @media (forced-colors: active) {
   .ds-code {
     border: 1px solid CanvasText;
+    padding: 0;
   }
 
   .ds-code__bar {
     border-bottom: 1px solid CanvasText;
+  }
+
+  .ds-prose .ds-code pre:focus-visible,
+  .ds-code pre:focus-visible {
+    outline-color: Highlight;
   }
 }
 
@@ -3408,6 +3458,7 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
     page-break-inside: avoid;
     box-shadow: none;
     border: 1px solid #000000;
+    padding: 0;
   }
 
   .ds-code__bar {
@@ -3431,14 +3482,20 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   }
 }
 
-/* Tables (.table-wrap from rehype) */
+/* Tables (.table-wrap from rehype). A scroller, so a full ring would sit
+   under the table scrolled into its padding: the sides are borders instead,
+   which clip the table and never move text vertically. The top and bottom
+   are inset rules in a 1px padding slot. The scroll shadows stay between the
+   rules, as they stayed inside the old border. */
 .ds-prose .table-wrap {
   position: relative;
   margin-block: var(--v-1);
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  border: 1px solid var(--border);
+  border-inline: 1px solid var(--border);
+  padding-block: 1px;
+  box-shadow: var(--rule-top), var(--rule-bottom);
   background-color: var(--surface-elevated);
   background-image:
     linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
@@ -3454,8 +3511,8 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   background-size:
     20px 100%,
     20px 100%,
-    14px 100%,
-    14px 100%;
+    14px calc(100% - 2px),
+    14px calc(100% - 2px);
   background-attachment: local, local, scroll, scroll;
 }
 
@@ -3637,6 +3694,69 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   :is(.ds-hero, .ds-page-head, .ds-article-head, .ds-postcards) {
     box-shadow: none;
     border-bottom: 2px solid var(--rule-strong);
+  }
+
+  /* The rules that stand in for borders on screen (see --rule-top). Plain
+     selector lists, so each keeps its own specificity against the overrides
+     below. */
+  .ds-section--ruled,
+  .ds-stream:not(.ds-stream--no-top),
+  .ds-stream__item + .ds-stream__item,
+  .ds-numbered-item + .ds-numbered-item,
+  .ds-links-col,
+  .ds-disclosure__body,
+  .ds-prose h2 {
+    box-shadow: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .ds-prose > h2:first-child {
+    border-top: 0;
+  }
+
+  @media (min-width: 48em) {
+    .ds-links-col {
+      border-top: 0;
+    }
+  }
+
+  .ds-bottom-nav,
+  .ds-continuation,
+  .ds-footer {
+    box-shadow: none;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .ds-section--strong,
+  .ds-footer-cta,
+  .ds-postcards {
+    box-shadow: none;
+    border-top: 2px solid var(--rule-strong);
+  }
+
+  .ds-mobile-switcher .ds-sidebar__group {
+    box-shadow: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ds-mobile-switcher .ds-sidebar__group--top {
+    box-shadow: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Frames with a 1px padding slot: the border takes the slot's place (.ds-code
+     has its own rules, with a black print border) */
+  .ds-toc,
+  .ds-mobile-switcher {
+    box-shadow: none;
+    border: 1px solid var(--border);
+    padding: 0;
+  }
+
+  .ds-prose .table-wrap {
+    box-shadow: none;
+    border-block: 1px solid var(--border);
+    padding-block: 0;
   }
 }
 

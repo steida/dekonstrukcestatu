@@ -270,7 +270,6 @@ details > summary:focus-visible {
 
   button,
   [role="button"],
-  .toc-box,
   .ds-btn,
   .ds-btn-outline,
   .ds-btn-sm {
@@ -395,6 +394,7 @@ details > summary:focus-visible {
     background-image: none !important;
     box-shadow: none !important;
     border: 1px solid #000000 !important;
+    padding-block: 0 !important;
   }
 
   .ds-prose .table-wrap table {
