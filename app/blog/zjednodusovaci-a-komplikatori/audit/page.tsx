@@ -14,7 +14,7 @@ import { buildDocMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildDocMetadata(PITVA_PAQ_MAIN);
 
 export default async function PitvaPaqAuditPage() {
-  const { html, toc, readingMinutes } = await renderMarkdownFile(
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
     PITVA_PAQ_MAIN.filePath,
     {
       customHeadingId: (text, defaultId) => {
@@ -65,6 +65,7 @@ export default async function PitvaPaqAuditPage() {
       <ArticleJsonLd
         doc={PITVA_PAQ_MAIN}
         type="ScholarlyArticle"
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Blog", path: "/blog" },

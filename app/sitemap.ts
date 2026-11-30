@@ -1,124 +1,65 @@
 import type { MetadataRoute } from "next";
 import {
-  DANOVA_REFORMA_DOC,
-  DANE_TYPOGRAFIE_DOC,
-  DOPLNENI_DOC,
-  PITVA_PAQ_CHAPTERS,
-  PITVA_PAQ_DANOVY_RAJ,
-  PITVA_PAQ_ESSAY,
-  PITVA_PAQ_IROZHLAS,
-  PITVA_PAQ_MAIN,
-  PITVA_PAQ_SVARCSYSTEM,
-  PROC_STAT_DANI_UZ_ZDANENE_DOC,
+  ALL_DOCS,
   SITE_URL,
-  SROVNANI_REFOREM_DOC,
-  VYZKUM_HR_STUDIES,
+  STATIC_SITE_PAGES,
+  type SitemapHub,
 } from "@/lib/documents";
 
 export const dynamic = "force-static";
 
+function maxIsoDate(dates: string[]): string {
+  return dates.reduce((latest, current) =>
+    current > latest ? current : latest,
+  );
+}
+
+function docLastModified(doc: { isoDate: string; modifiedIsoDate?: string }) {
+  return doc.modifiedIsoDate ?? doc.isoDate;
+}
+
+function hubDates(hub: SitemapHub): string[] {
+  return [
+    ...ALL_DOCS.filter((doc) => doc.sitemapHub === hub).map(docLastModified),
+    ...STATIC_SITE_PAGES.filter((page) => page.sitemapHub === hub).map(
+      (page) => page.modifiedIsoDate,
+    ),
+  ];
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes: { path: string; lastModified: string; priority: number }[] =
-    [
-      { path: "", lastModified: "2026-11-29", priority: 1.0 },
-      {
-        path: PROC_STAT_DANI_UZ_ZDANENE_DOC.url,
-        lastModified:
-          PROC_STAT_DANI_UZ_ZDANENE_DOC.modifiedIsoDate ??
-          PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate,
-        priority: 0.95,
-      },
-      {
-        path: DANE_TYPOGRAFIE_DOC.url,
-        lastModified:
-          DANE_TYPOGRAFIE_DOC.modifiedIsoDate ?? DANE_TYPOGRAFIE_DOC.isoDate,
-        priority: 0.95,
-      },
-      {
-        path: DANOVA_REFORMA_DOC.url,
-        lastModified:
-          DANOVA_REFORMA_DOC.modifiedIsoDate ?? DANOVA_REFORMA_DOC.isoDate,
-        priority: 0.95,
-      },
-      {
-        path: DOPLNENI_DOC.url,
-        lastModified: DOPLNENI_DOC.modifiedIsoDate ?? DOPLNENI_DOC.isoDate,
-        priority: 0.9,
-      },
-      {
-        path: "/danova-reforma/vyzkum",
-        lastModified: "2026-11-26",
-        priority: 0.85,
-      },
-      {
-        path: "/danova-reforma/implementace-eu",
-        lastModified: "2026-11-26",
-        priority: 0.85,
-      },
-      {
-        path: PITVA_PAQ_SVARCSYSTEM.url,
-        lastModified:
-          PITVA_PAQ_SVARCSYSTEM.modifiedIsoDate ?? PITVA_PAQ_SVARCSYSTEM.isoDate,
-        priority: 0.95,
-      },
-      {
-        path: SROVNANI_REFOREM_DOC.url,
-        lastModified:
-          SROVNANI_REFOREM_DOC.modifiedIsoDate ?? SROVNANI_REFOREM_DOC.isoDate,
-        priority: 0.95,
-      },
-      {
-        path: PITVA_PAQ_IROZHLAS.url,
-        lastModified:
-          PITVA_PAQ_IROZHLAS.modifiedIsoDate ?? PITVA_PAQ_IROZHLAS.isoDate,
-        priority: 0.95,
-      },
-      {
-        path: PITVA_PAQ_ESSAY.url,
-        lastModified:
-          PITVA_PAQ_ESSAY.modifiedIsoDate ?? PITVA_PAQ_ESSAY.isoDate,
-        priority: 0.95,
-      },
-      {
-        path: PITVA_PAQ_DANOVY_RAJ.url,
-        lastModified:
-          PITVA_PAQ_DANOVY_RAJ.modifiedIsoDate ?? PITVA_PAQ_DANOVY_RAJ.isoDate,
-        priority: 0.9,
-      },
-      {
-        path: PITVA_PAQ_MAIN.url,
-        lastModified: PITVA_PAQ_MAIN.modifiedIsoDate ?? PITVA_PAQ_MAIN.isoDate,
-        priority: 0.95,
-      },
-      { path: "/publikace", lastModified: "2026-11-26", priority: 0.9 },
-      { path: "/blog", lastModified: "2026-11-29", priority: 0.9 },
-      { path: "/manifest", lastModified: "2020-09-01", priority: 0.8 },
-      { path: "/o-autorovi", lastModified: "2026-11-26", priority: 0.8 },
-      { path: "/media", lastModified: "2026-11-26", priority: 0.8 },
-      { path: "/podpora", lastModified: "2026-11-27", priority: 0.8 },
-    ];
+  const vyzkumDates = hubDates("vyzkum");
+  const blogDates = hubDates("blog");
+  const publikaceDates = [...hubDates("publikace"), ...vyzkumDates];
 
-  const entries: MetadataRoute.Sitemap = staticRoutes.map((item) => ({
-    url: `${SITE_URL}${item.path}`,
-    lastModified: item.lastModified,
-    priority: item.priority,
-  }));
+  const allDates = [
+    ...ALL_DOCS.map(docLastModified),
+    ...STATIC_SITE_PAGES.map((page) => page.modifiedIsoDate),
+  ];
+  const siteLastModified = maxIsoDate(allDates);
 
-  for (const chapter of PITVA_PAQ_CHAPTERS) {
-    entries.push({
-      url: `${SITE_URL}${chapter.url}`,
-      lastModified: chapter.modifiedIsoDate ?? chapter.isoDate,
-      priority: 0.8,
-    });
-  }
+  const resolvedLastModified = (url: string, fallback: string): string => {
+    if (url === "/") return siteLastModified;
+    if (url === "/blog") return maxIsoDate([fallback, ...blogDates]);
+    if (url === "/publikace") {
+      return maxIsoDate([fallback, ...publikaceDates]);
+    }
+    if (url === "/danova-reforma/vyzkum") {
+      return maxIsoDate([fallback, ...vyzkumDates]);
+    }
+    return fallback;
+  };
 
-  for (const study of VYZKUM_HR_STUDIES) {
-    entries.push({
-      url: `${SITE_URL}${study.url}`,
-      lastModified: study.modifiedIsoDate ?? study.isoDate,
-      priority: 0.8,
-    });
-  }
-
-  return entries;
+  return [
+    ...STATIC_SITE_PAGES.map((page) => ({
+      url: page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`,
+      lastModified: resolvedLastModified(page.url, page.modifiedIsoDate),
+      priority: page.sitemapPriority,
+    })),
+    ...ALL_DOCS.map((doc) => ({
+      url: `${SITE_URL}${doc.url}`,
+      lastModified: docLastModified(doc),
+      priority: doc.sitemapPriority,
+    })),
+  ];
 }

@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { type DocMeta, SITE_URL } from "./documents";
+import {
+  DEFAULT_OG_ALT,
+  DEFAULT_OG_IMAGE,
+  type DocMeta,
+  SITE_URL,
+  type StaticSitePageMeta,
+} from "./documents";
 
 export interface PageMetadataInput {
   path: string;
@@ -14,8 +20,6 @@ export interface PageMetadataInput {
   noIndex?: boolean;
 }
 
-const DEFAULT_OG_IMAGE = "/images/og-default.png";
-const DEFAULT_OG_ALT = "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda";
 const SITE_NAME = "Dekonstrukce státu";
 
 export function buildPageMetadata({
@@ -31,11 +35,18 @@ export function buildPageMetadata({
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
-  const fullTitle = absoluteTitle
+  const socialTitle = absoluteTitle
     ? absoluteTitle
     : title
-      ? `${title} | ${SITE_NAME}`
+      ? title
       : SITE_NAME;
+  const imageType = image.endsWith(".png")
+    ? "image/png"
+    : image.endsWith(".webp")
+      ? "image/webp"
+      : image.endsWith(".jpg") || image.endsWith(".jpeg")
+        ? "image/jpeg"
+        : undefined;
 
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
@@ -63,13 +74,14 @@ export function buildPageMetadata({
         ? {}
         : { url: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}` }),
       siteName: SITE_NAME,
-      title: fullTitle,
+      title: socialTitle,
       description,
       images: [
         {
           url: image,
           width: 1200,
           height: 630,
+          ...(imageType ? { type: imageType } : {}),
           alt: imageAlt,
         },
       ],
@@ -85,7 +97,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       site: "@steidacz",
       creator: "@steidacz",
-      title: fullTitle,
+      title: socialTitle,
       description,
       images: [{ url: image, alt: imageAlt }],
     },
@@ -105,6 +117,25 @@ export function buildDocMetadata(
     imageAlt: doc.ogImageAlt,
     publishedTime: doc.publishedTime ?? doc.isoDate,
     modifiedTime: doc.modifiedIsoDate,
+    ...overrides,
+  });
+}
+
+export function buildStaticPageMetadata(
+  page: StaticSitePageMeta,
+  overrides: Partial<PageMetadataInput> = {},
+): Metadata {
+  return buildPageMetadata({
+    path: page.url,
+    ...(page.absoluteTitle
+      ? { absoluteTitle: page.absoluteTitle }
+      : { title: page.seoTitle ?? page.title }),
+    description: page.description,
+    type: page.type ?? "website",
+    image: page.ogImage,
+    imageAlt: page.ogImageAlt,
+    publishedTime: page.publishedTime,
+    modifiedTime: page.type === "article" ? page.modifiedIsoDate : undefined,
     ...overrides,
   });
 }

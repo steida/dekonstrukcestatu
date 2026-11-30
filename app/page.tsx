@@ -12,18 +12,13 @@ import {
 } from "@/components/JsonLd";
 import { MediaStreamItem } from "@/components/MediaStreamItem";
 import { BLOG_FEED } from "@/lib/blog-feed";
+import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { FEATURED_MEDIA } from "@/lib/media";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/",
-  absoluteTitle:
-    "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda",
-  description:
-    "Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.",
-  image: "/images/og-default.png",
-  imageAlt: "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda",
-});
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/"),
+);
 
 export default function HomePage() {
   const page = (
@@ -58,14 +53,21 @@ export default function HomePage() {
               aria-hidden="true"
               tabIndex={-1}
             >
-              <Image
-                src="/images/daniel-steigerwald.jpg"
-                alt=""
-                width={256}
-                height={256}
-                loading="eager"
-                className="ds-hero__avatar"
-              />
+              <picture className="ds-picture">
+                <source
+                  srcSet="/images/daniel-steigerwald.webp"
+                  type="image/webp"
+                />
+                <img
+                  src="/images/daniel-steigerwald.jpg"
+                  alt=""
+                  width={256}
+                  height={256}
+                  loading="eager"
+                  fetchPriority="high"
+                  className="ds-hero__avatar"
+                />
+              </picture>
             </Link>
             <span>
               Založil a píše{" "}
@@ -84,14 +86,21 @@ export default function HomePage() {
           className="ds-hero__portrait-link"
           aria-label="Daniel Steigerwald — O autorovi a Press Kit"
         >
-          <Image
-            src="/images/daniel-steigerwald.jpg"
-            alt="Daniel Steigerwald — zakladatel think-tanku Dekonstrukce státu"
-            width={256}
-            height={256}
-            loading="eager"
-            className="ds-hero__portrait"
-          />
+          <picture className="ds-picture">
+            <source
+              srcSet="/images/daniel-steigerwald.webp"
+              type="image/webp"
+            />
+            <img
+              src="/images/daniel-steigerwald.jpg"
+              alt="Daniel Steigerwald — zakladatel think-tanku Dekonstrukce státu"
+              width={256}
+              height={256}
+              loading="eager"
+              fetchPriority="high"
+              className="ds-hero__portrait"
+            />
+          </picture>
         </Link>
       </section>
 
@@ -149,7 +158,8 @@ export default function HomePage() {
                   href="/danova-reforma/vyzkum"
                   className="ds-card__action-secondary ds-bl"
                 >
-                  Studie (01–05)
+                  Studie (01–
+                  {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
                 </Link>
                 <Link
                   href="/danova-reforma/implementace-eu"

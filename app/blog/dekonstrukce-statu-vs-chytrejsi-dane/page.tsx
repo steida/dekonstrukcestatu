@@ -10,7 +10,7 @@ import { buildDocMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildDocMetadata(SROVNANI_REFOREM_DOC);
 
 export default async function BlogSrovnaniReforemPage() {
-  const { html, readingMinutes } = await renderMarkdownFile(
+  const { html, wordCount, readingMinutes } = await renderMarkdownFile(
     SROVNANI_REFOREM_DOC.filePath,
     { linkifyXHandles: true },
   );
@@ -19,11 +19,12 @@ export default async function BlogSrovnaniReforemPage() {
     <div className="ds-page">
       <ArticleJsonLd
         doc={SROVNANI_REFOREM_DOC}
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Blog", path: "/blog" },
           {
-            name: SROVNANI_REFOREM_DOC.title,
+            name: SROVNANI_REFOREM_DOC.shortTitle,
             path: SROVNANI_REFOREM_DOC.url,
           },
         ]}

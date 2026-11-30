@@ -10,18 +10,13 @@ import {
   JsonLd,
   ORGANIZATION_LD,
 } from "@/components/JsonLd";
-import { SITE_URL } from "@/lib/documents";
-import { buildPageMetadata } from "@/lib/metadata";
+import { getStaticPageMeta, SITE_URL } from "@/lib/documents";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 import { BANK_ACCOUNT } from "@/lib/payment";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/o-autorovi",
-  title: "O autorovi & Press Kit — Daniel Steigerwald",
-  description:
-    "Daniel Steigerwald — zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.",
-  image: "/images/og-default.png",
-  imageAlt: "Daniel Steigerwald — O autorovi a Press Kit | Dekonstrukce státu",
-});
+const PAGE_META = getStaticPageMeta("/o-autorovi");
+
+export const metadata: Metadata = buildStaticPageMetadata(PAGE_META);
 
 const SHORT_CAPTION_BIO =
   "Zakladatel a autor nezávislého think-tanku Dekonstrukce státu.";
@@ -73,7 +68,8 @@ export default function OAutoroviPage() {
               "@type": "ProfilePage",
               "@id": `${SITE_URL}/o-autorovi#profilepage`,
               url: `${SITE_URL}/o-autorovi`,
-              name: "O autorovi & Press Kit — Daniel Steigerwald",
+              name: PAGE_META.seoTitle ?? PAGE_META.title,
+              description: PAGE_META.description,
               inLanguage: "cs-CZ",
               mainEntity: {
                 "@id": `${SITE_URL}/o-autorovi#daniel-steigerwald`,
@@ -264,13 +260,20 @@ export default function OAutoroviPage() {
         {/* Press photo download */}
         <div className="ds-press-photo">
           <div className="ds-press-photo__lead">
-            <Image
-              src="/images/daniel-steigerwald.jpg"
-              alt="Portrétní fotografie Daniela Steigerwalda pro média"
-              width={90}
-              height={90}
-              className="ds-press-photo__img"
-            />
+            <picture className="ds-press-photo__picture">
+              <source
+                srcSet="/images/daniel-steigerwald-180.webp"
+                type="image/webp"
+              />
+              <img
+                src="/images/daniel-steigerwald.jpg"
+                alt="Portrétní fotografie Daniela Steigerwalda pro média"
+                width={90}
+                height={90}
+                decoding="async"
+                className="ds-press-photo__img"
+              />
+            </picture>
             <div>
               <span className="ds-eyebrow ds-eyebrow--muted">
                 Portrétní fotografie (Press Kit)

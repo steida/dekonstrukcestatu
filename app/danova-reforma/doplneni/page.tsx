@@ -4,14 +4,14 @@ import { ArticleHeader } from "@/components/ArticleHeader";
 import { BottomNav } from "@/components/BottomNav";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
-import { DOPLNENI_DOC } from "@/lib/documents";
+import { DOPLNENI_DOC, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildDocMetadata(DOPLNENI_DOC);
 
 export default async function DoplneniPage() {
-  const { html, toc, readingMinutes } = await renderMarkdownFile(
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
     DOPLNENI_DOC.filePath,
     {
       linkifyXHandles: true,
@@ -28,6 +28,7 @@ export default async function DoplneniPage() {
     <div className="ds-page">
       <ArticleJsonLd
         doc={DOPLNENI_DOC}
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Daňová reforma", path: "/danova-reforma" },
@@ -69,16 +70,13 @@ export default async function DoplneniPage() {
           </nav>
         )}
 
-        <div
-          className="ds-prose"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
+        <div className="ds-prose" dangerouslySetInnerHTML={{ __html: html }} />
 
         <BottomNav
           prev={{ href: "/danova-reforma", label: "Zpět na hlavní článek" }}
           next={{
             href: "/danova-reforma/vyzkum",
-            label: "Hloubkový výzkum Hall–Rabushka (01–05)",
+            label: `Hloubkový výzkum Hall–Rabushka (01–${String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})`,
           }}
         />
 

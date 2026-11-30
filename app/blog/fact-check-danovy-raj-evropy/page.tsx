@@ -12,7 +12,7 @@ import { buildDocMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildDocMetadata(PITVA_PAQ_DANOVY_RAJ);
 
 export default async function BlogPitvaPaqDanovyRajEvropyPage() {
-  const { html, toc, readingMinutes } = await renderMarkdownFile(
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
     PITVA_PAQ_DANOVY_RAJ.filePath,
   );
   const { prev, next } = getPrevNext(PITVA_PAQ_ALL, PITVA_PAQ_DANOVY_RAJ.url);
@@ -22,11 +22,12 @@ export default async function BlogPitvaPaqDanovyRajEvropyPage() {
       <ArticleJsonLd
         doc={PITVA_PAQ_DANOVY_RAJ}
         type="ScholarlyArticle"
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Blog", path: "/blog" },
           {
-            name: "Fact-check: Daňový ráj Evropy",
+            name: PITVA_PAQ_DANOVY_RAJ.shortTitle,
             path: PITVA_PAQ_DANOVY_RAJ.url,
           },
         ]}

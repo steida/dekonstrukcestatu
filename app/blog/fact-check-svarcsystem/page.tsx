@@ -12,7 +12,7 @@ import { buildDocMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildDocMetadata(PITVA_PAQ_SVARCSYSTEM);
 
 export default async function BlogFactCheckSvarcsystemPage() {
-  const { html, toc, readingMinutes } = await renderMarkdownFile(
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
     PITVA_PAQ_SVARCSYSTEM.filePath,
   );
   const { prev, next } = getPrevNext(PITVA_PAQ_ALL, PITVA_PAQ_SVARCSYSTEM.url);
@@ -22,11 +22,12 @@ export default async function BlogFactCheckSvarcsystemPage() {
       <ArticleJsonLd
         doc={PITVA_PAQ_SVARCSYSTEM}
         type="ScholarlyArticle"
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Blog", path: "/blog" },
           {
-            name: "Fact-check: Švarcsystém (PAQ)",
+            name: PITVA_PAQ_SVARCSYSTEM.shortTitle,
             path: PITVA_PAQ_SVARCSYSTEM.url,
           },
         ]}

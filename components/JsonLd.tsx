@@ -1,9 +1,17 @@
 import type { FC } from "react";
-import { type DocMeta, SITE_URL } from "@/lib/documents";
+import {
+  type DocMeta,
+  type SchemaCitation,
+  type SchemaEntityRef,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from "@/lib/documents";
 
-export const JsonLd: FC<{ data: Record<string, unknown> | Record<string, unknown>[] }> = ({
-  data,
-}) => (
+const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/";
+
+export const JsonLd: FC<{
+  data: Record<string, unknown> | Record<string, unknown>[];
+}> = ({ data }) => (
   <script
     type="application/ld+json"
     dangerouslySetInnerHTML={{
@@ -35,8 +43,7 @@ export const ORGANIZATION_LD = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: "Dekonstrukce státu",
-  description:
-    "Nezávislý český think-tank Daniela Steigerwalda zaměřený na odstraňování složitosti státu, daňovou jednoduchost a institucionální reformy.",
+  description: SITE_DESCRIPTION,
   url: SITE_URL,
   logo: {
     "@type": "ImageObject",
@@ -45,10 +52,7 @@ export const ORGANIZATION_LD = {
     height: 512,
   },
   founder: { "@id": `${SITE_URL}/o-autorovi#daniel-steigerwald` },
-  sameAs: [
-    "https://x.com/steidacz",
-    "https://github.com/steida/dekonstrukcestatu",
-  ],
+  sameAs: ["https://github.com/steida/dekonstrukcestatu"],
 };
 
 export const WEBSITE_LD = {
@@ -56,6 +60,7 @@ export const WEBSITE_LD = {
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
   name: "Dekonstrukce státu",
+  description: SITE_DESCRIPTION,
   inLanguage: "cs-CZ",
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
@@ -96,6 +101,10 @@ export function buildArticleJsonLd({
   datePublished,
   dateModified,
   image = "/images/og-default.png",
+  wordCount,
+  about,
+  citation,
+  isPartOf,
   breadcrumbs,
 }: {
   type?: "Article" | "ScholarlyArticle";
@@ -105,6 +114,10 @@ export function buildArticleJsonLd({
   datePublished: string;
   dateModified?: string;
   image?: string;
+  wordCount?: number;
+  about?: SchemaEntityRef[];
+  citation?: SchemaCitation[];
+  isPartOf?: { name: string; url: string };
   breadcrumbs: BreadcrumbItem[];
 }) {
   return {
@@ -118,7 +131,25 @@ export function buildArticleJsonLd({
         datePublished,
         dateModified: dateModified ?? datePublished,
         inLanguage: "cs-CZ",
-        image: `${SITE_URL}${image}`,
+        license: CC_BY_4_URL,
+        image: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${image}`,
+          width: 1200,
+          height: 630,
+        },
+        ...(wordCount ? { wordCount } : {}),
+        ...(about && about.length > 0 ? { about } : {}),
+        ...(citation && citation.length > 0 ? { citation } : {}),
+        ...(isPartOf
+          ? {
+              isPartOf: {
+                "@type": "CreativeWork",
+                name: isPartOf.name,
+                url: `${SITE_URL}${isPartOf.url}`,
+              },
+            }
+          : {}),
         author: AUTHOR_PERSON_LD,
         publisher: ORGANIZATION_LD,
         mainEntityOfPage: {
@@ -134,8 +165,9 @@ export function buildArticleJsonLd({
 export const ArticleJsonLd: FC<{
   doc: DocMeta;
   type?: "Article" | "ScholarlyArticle";
+  wordCount?: number;
   breadcrumbs: BreadcrumbItem[];
-}> = ({ doc, type = "Article", breadcrumbs }) => (
+}> = ({ doc, type = "Article", wordCount, breadcrumbs }) => (
   <JsonLd
     data={buildArticleJsonLd({
       type,
@@ -145,6 +177,10 @@ export const ArticleJsonLd: FC<{
       datePublished: doc.publishedTime ?? doc.isoDate,
       dateModified: doc.modifiedIsoDate,
       image: doc.ogImage,
+      wordCount,
+      about: doc.about,
+      citation: doc.citation,
+      isPartOf: doc.isPartOf,
       breadcrumbs,
     })}
   />

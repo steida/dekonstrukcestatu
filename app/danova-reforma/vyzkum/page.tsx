@@ -4,20 +4,16 @@ import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { czechNbsp } from "@/lib/czech-typography";
-import { VYZKUM_HR_STUDIES } from "@/lib/documents";
-import { buildPageMetadata } from "@/lib/metadata";
+import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/danova-reforma/vyzkum",
-  title: "Výzkum Hall–Rabushka Flat Tax (01–05)",
-  description:
-    "Pět hloubkových ekonomických, právních a historických studií k modelu Hall–Rabushka Flat Tax v Česku, EU a světové praxi.",
-  image: "/images/og-danova-reforma.png",
-  imageAlt:
-    "Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici (Hall–Rabushka)",
-});
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/danova-reforma/vyzkum"),
+);
 
 export default function VyzkumIndexPage() {
+  const studyRange = `01–${String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}`;
+
   const page = (
     <div className="ds-page">
       <BreadcrumbJsonLd
@@ -31,7 +27,7 @@ export default function VyzkumIndexPage() {
       <TaxSubNav active="vyzkum" />
 
       <header className="ds-page-head">
-        <p className="ds-eyebrow">Podkladové studie · 01–05</p>
+        <p className="ds-eyebrow">Podkladové studie · {studyRange}</p>
         <h1 className="ds-h1">Hloubkový výzkum Hall–Rabushka Flat Tax</h1>
         <p className="ds-lead ds-lead--muted">
           Pět odborných studií, které jdou za rámec úvodního článku: přesná

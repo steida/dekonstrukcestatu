@@ -4,17 +4,16 @@ import { BlogStreamItem } from "@/components/BlogStreamItem";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { BLOG_FEED } from "@/lib/blog-feed";
-import { PITVA_PAQ_CHAPTERS, PITVA_PAQ_ESSAY } from "@/lib/documents";
-import { buildPageMetadata } from "@/lib/metadata";
+import {
+  getStaticPageMeta,
+  PITVA_PAQ_CHAPTERS,
+  PITVA_PAQ_ESSAY,
+} from "@/lib/documents";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/blog",
-  title: "Blog",
-  description:
-    "Eseje, forenzní audity a fact-checky Dekonstrukce státu: daně, složitost státu, veřejné finance a rozbory daňových studií (včetně PAQ Research).",
-  image: "/images/og-default.png",
-  imageAlt: "Blog — Dekonstrukce státu",
-});
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/blog"),
+);
 
 export default function BlogPage() {
   const page = (
@@ -50,7 +49,8 @@ export default function BlogPage() {
             {entry.doc === PITVA_PAQ_ESSAY && (
               <div className="ds-subblock">
                 <p className="ds-eyebrow ds-eyebrow--muted">
-                  Podkladový audit po kapitolách (01–06)
+                  Podkladový audit po kapitolách (01–
+                  {String(PITVA_PAQ_CHAPTERS.length).padStart(2, "0")})
                 </p>
                 <ul className="ds-tile-grid ds-tile-grid--3">
                   {PITVA_PAQ_CHAPTERS.map((chapter) => (

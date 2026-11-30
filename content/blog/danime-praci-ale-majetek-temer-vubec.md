@@ -26,7 +26,7 @@ Ve středu 25. 11. 2026 vyšel na iROZHLASu psaný výtah z dalšího dílu — 
 | **1** | „Daníme majetek téměř vůbec“ *(titulek)* | **Metodologická chyba** | Vyhodil pod čáru firemní daň (5. nejvyšší v EU) — s ní je Česko přesně na mediánu EU. |
 | **2** | „Práci daníme nadprůměrně“ | **Shoda v diagnóze** *(rozpor v léčbě)* | Pravda — ale reforma PAQ srazí zdanění práce jen o 0,1 bodu HDP a celkově zvedne daně o 73 mld. Kč. |
 | **3** | „Rychlejší odpisy pro firmy“ | **Shoda v principu** *(rozpor v léčbě)* | Souhlas — ale PAQ je rozbije výjimkami a nižší inkaso dohání vyšší firemní daní (22–23 %). |
-| **4** | „Daňový ráj pro kapitálové příjmy“ | **Faktická + metodologická chyba** | V datech EK vybírá český stát nad mediánem EU; pod „normou“ PAQ (171 mld.) je 20 z 27 zemí. |
+| **4** | „Daňový ráj pro kapitálové příjmy“ | **Faktická + metodologická chyba** | V datech Evropské komise vybírá český stát nad mediánem EU; pod „normou“ PAQ (171 mld.) je 20 z 27 zemí. |
 | **5** | „Výjimečné časové testy“ | **Metodologický trik** | Pojistka proti dvojímu zdanění a inflaci na 7× mělčím trhu — rušení by poškodilo startupy. |
 | **6** | „Všechny tyto daně nám chybějí“ | **Politická volba jako věda** | Ne „chybějí“, ale jiný mix — daň z bohatství zrušilo 9 zemí EU; PAQ zmiňuje i převod aktiv na stát. |
 | **7** | „Švýcarsko nedaní kapitálové příjmy“ | **Přímá faktická chyba** *(+ rozpor mapy)* | Švýcarsko dividendy a úroky tvrdě daní (22–43 %); mapa PAQ navíc popírá jejich vlastní graf. |
@@ -54,7 +54,7 @@ Jakmile firemní daň vrátíte zpět, Česko vyskočí na **5,62 % HDP** — p�
 
 Tady má Prokop pravdu: u poloviny průměrné mzdy sebere stát **37,7 %** ceny práce (průměr EU27 je 31,6 %), hlavně přes povinné mzdové odvody (tzv. „pojistné“).
 
-Studie *Chytřejší daně* (PAQ, CVF a IDEA) ale v hlavní variantě zvedá celkové daně o **+73 miliard Kč**: zaměstnancům sice uleví o **−43 miliard**, ale živnostníkům zároveň přidá **+24 miliard Kč**. Celkové zdanění práce tak podle vlastního grafu studie klesne jen o jedinou desetinu bodu (**18,3 % → 18,2 % HDP**).² Sjednotit pravidla pro zaměstnance a OSVČ dává smysl směrem dolů k jednoduchosti — jedinou sazbou **Y %** nad vysokým nezdanitelným minimem **X** ([Daňová reforma](/danova-reforma)), nikoli přiškrcením OSVČ a dalšími oborovými škatulkami ([Zjednodušovači a komplikátoři](/blog/zjednodusovaci-a-komplikatori)).
+Studie *Chytřejší daně* (PAQ Research, CVF a IDEA) ale v hlavní variantě zvedá celkové daně o **+73 miliard Kč**: zaměstnancům sice uleví o **−43 miliard**, ale živnostníkům zároveň přidá **+24 miliard Kč**. Celkové zdanění práce tak podle vlastního grafu studie klesne jen o jedinou desetinu bodu (**18,3 % → 18,2 % HDP**).² Sjednotit pravidla pro zaměstnance a OSVČ dává smysl směrem dolů k jednoduchosti — jedinou sazbou **Y %** nad vysokým nezdanitelným minimem **X** ([Daňová reforma](/danova-reforma)), nikoli přiškrcením OSVČ a dalšími oborovými škatulkami ([Zjednodušovači a komplikátoři](/blog/zjednodusovaci-a-komplikatori)).
 
 ## 3. Firmy a rychlejší odpisy
 
@@ -112,7 +112,7 @@ Vlastní mapa PAQ navíc přiřazuje „vysoké zdanění majetku“ Nizozemsku,
 
 **Metodologický trik (+ rozpor se slovy o šetření):** Za strukturálním schodkem od roku 2019 stojí skok vládních výdajů, v *Chytřejších daních* není slovo „škrt“ ani jednou a v Evropě majetkové daně práci nenahrazují.
 
-Za propadem salda českého vládního sektoru mezi lety **2019 a 2027** (z +0,3 % na −3,5 % HDP podle Fiskálního výhledu MF ČR) stojí jasně strukturální nárůst výdajů státu o **+3,0 procentního bodu** (**40,4 % → 43,4 % HDP**), zatímco daňová kvóta klesla jen o **−0,6 bodu** (35,2 % → 34,6 % HDP).⁸ Výdaje českého státu už leží nad průměrem OECD — bez jejich zkrocení žádný „daňový mix“ rozpočet nevyrovná.
+Za propadem salda českého vládního sektoru mezi lety **2019 a 2027** (z +0,3 % na −3,5 % HDP podle Fiskálního výhledu Ministerstva financí ČR) stojí jasně strukturální nárůst výdajů státu o **+3,0 procentního bodu** (**40,4 % → 43,4 % HDP**), zatímco daňová kvóta klesla jen o **−0,6 bodu** (35,2 % → 34,6 % HDP).⁸ Výdaje českého státu už leží nad průměrem OECD — bez jejich zkrocení žádný „daňový mix“ rozpočet nevyrovná.
 
 V 224stránkových *Chytřejších daních* přitom slovo **škrt** nezazní ani jednou (`0×`): úspory odbudou pár větami a odkazem na jiný text, zatímco daně zvedají o **+73 miliard Kč**. A čtyři ze sedmi států EU nad průměrem ve zdanění kapitálu a majetku (Dánsko, Belgie, Francie, Itálie) patří zároveň do první sedmičky EU v nejvyšším zdanění práce (**23,9–25,1 %** vs. českých **18,9 % HDP**). Vyšší majetkové daně v Evropě zdanění práce automaticky nesnižují.
 
@@ -122,7 +122,7 @@ V 224stránkových *Chytřejších daních* přitom slovo **škrt** nezazní ani
 
 **Přímá faktická chyba (falešný konsenzus):** Ekonomové se neshodnou — a i studie citovaná samotným PAQ ukazuje, že z každé plánované koruny daně z bohatství se 76 haléřů vypaří.
 
-Ne, neshodnou. Vrstvení daní na tentýž tok příjmu (mzda → investice → držba → inflace → dědictví → DPH) násobí byrokracii a kumulativně trestá úspory ([Audit kapitoly 4](/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku)). Před vrstvením daní na kapitál a úspory varuje i významná část ekonomické teorie (Chamley–Judd, *Mirrlees Review* u běžného výnosu z kapitálu či model Hall–Rabushka).⁹
+Ne, neshodnou. [Vrstvení daní na tentýž tok příjmu](/blog/proc-stat-dani-uz-zdanene) (mzda → investice → držba → inflace → dědictví → DPH) násobí byrokracii a kumulativně trestá úspory ([Audit kapitoly 4](/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku)). Před vrstvením daní na kapitál a úspory varuje i významná část ekonomické teorie (Chamley–Judd, *Mirrlees Review* u běžného výnosu z kapitálu či model *Hall–Rabushka Flat Tax*).⁹
 
 Dokonce i severská studie Jakobsena a kol. (2026), kterou cituje samo PAQ, spočítala, že u daně z bohatství se změnou chování a emigrací ztratí **0,76 Kč z každé koruny** plánovaného výnosu. Každá čistá koruna do státní kasy tak stojí soukromý sektor **4,2 Kč** — jednu korunu daně a 3,2 koruny ztracené hodnoty ([Fact-check Daňový ráj Evropy](/blog/fact-check-danovy-raj-evropy)).⁹
 
@@ -132,7 +132,7 @@ Dokonce i severská studie Jakobsena a kol. (2026), kterou cituje samo PAQ, spo�
 
 **Logická chyba (otočení příčiny a následku):** Švarcsystém nevzniká z „jedné velké daně“, ale z chaosu tří odvodů a různě zdaněných škatulek.
 
-Přesně obráceně: švarcsystém i dohody nevznikají z „jedné velké daně“, ale ze **tří paralelních odvodů a různě zdaněných forem práce** (zaměstnání, dohody, OSVČ, s. r. o.). Víc „menších“ daní (cenové mapy, kontrola oborů živností, dědická daň, EET, sedm záplat za časové testy) žádné „díry“ nezavře — jen vyrobí spoustu nových arbitráží a schová cenu státu do mlhy ([Zjednodušovači a komplikátoři](/blog/zjednodusovaci-a-komplikatori)). Konec švarcsystému přinese **jediná viditelná sazba Y % nad nezdanitelným minimem X**, stejná pro zaměstnance, OSVČ i firmy ([Daňová reforma](/danova-reforma)).
+Přesně obráceně: [švarcsystém](/blog/fact-check-svarcsystem) i dohody nevznikají z „jedné velké daně“, ale ze **tří paralelních odvodů a různě zdaněných forem práce** (zaměstnání, dohody, OSVČ, s. r. o.). Víc „menších“ daní (cenové mapy, kontrola oborů živností, dědická daň, EET, sedm záplat za časové testy) žádné „díry“ nezavře — jen vyrobí spoustu nových arbitráží a schová cenu státu do mlhy ([Zjednodušovači a komplikátoři](/blog/zjednodusovaci-a-komplikatori)). Konec švarcsystému přinese **jediná viditelná sazba Y % nad nezdanitelným minimem X**, stejná pro zaměstnance, OSVČ i firmy ([Daňová reforma](/danova-reforma)).
 
 ---
 

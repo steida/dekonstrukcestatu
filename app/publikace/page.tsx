@@ -6,20 +6,18 @@ import { czechNbsp } from "@/lib/czech-typography";
 import {
   DANOVA_REFORMA_DOC,
   DOPLNENI_DOC,
+  getStaticPageMeta,
   VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/publikace",
-  title: "Publikace",
-  description:
-    "Vlajkové publikace a výzkumné texty think-tanku Dekonstrukce státu: Daňová reforma na dvě pohlednice (včetně 5 podkladových studií) a Manifest.",
-  image: "/images/og-default.png",
-  imageAlt: "Publikace — Dekonstrukce státu",
-});
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/publikace"),
+);
 
 export default function PublikacePage() {
+  const leadTaxDocs = [DANOVA_REFORMA_DOC, DOPLNENI_DOC];
+
   const page = (
     <div className="ds-page">
       <BreadcrumbJsonLd
@@ -49,11 +47,13 @@ export default function PublikacePage() {
           <h2 className="ds-eyebrow">
             01 · Daňová reforma podle Dekonstrukce státu
           </h2>
-          <span className="ds-eyebrow ds-eyebrow--muted">7 textů</span>
+          <span className="ds-eyebrow ds-eyebrow--muted">
+            {leadTaxDocs.length + VYZKUM_HR_STUDIES.length} textů
+          </span>
         </div>
 
         <div className="ds-stream ds-stream--no-top">
-          {[DANOVA_REFORMA_DOC, DOPLNENI_DOC].map((doc) => (
+          {leadTaxDocs.map((doc) => (
             <article key={doc.url} className="ds-stream__item">
               <div className="ds-stream__item-head">
                 <h3 className="ds-h3">
@@ -68,14 +68,17 @@ export default function PublikacePage() {
                   {czechNbsp(doc.date)}
                 </time>
               </div>
-              <p className="ds-body">{czechNbsp(doc.description)}</p>
+              <p className="ds-body">
+                {czechNbsp(doc.cardDescription ?? doc.description)}
+              </p>
             </article>
           ))}
 
           <div className="ds-stream__item">
             <h3 className="ds-h3">
               <Link href="/danova-reforma/vyzkum" className="ds-title-link">
-                Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)&#160;
+                Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–
+                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
                 <span aria-hidden="true">→</span>
               </Link>
             </h3>

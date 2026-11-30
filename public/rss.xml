@@ -1,38 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Dekonstrukce státu</title>
     <link>https://www.dekonstrukcestatu.cz</link>
-    <description>Nezávislý think-tank Daniela Steigerwalda zaměřený na odstraňování složitosti státu, daňovou jednoduchost a forenzní analýzy.</description>
+    <description>Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.</description>
     <language>cs</language>
     <atom:link href="https://www.dekonstrukcestatu.cz/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <image>
+      <url>https://www.dekonstrukcestatu.cz/images/rss-icon-144.png</url>
+      <title>Dekonstrukce státu</title>
+      <link>https://www.dekonstrukcestatu.cz</link>
+      <width>144</width>
+      <height>144</height>
+    </image>
     <item>
       <title>Proč stát daní už zdaněné?</title>
       <link>https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene</guid>
       <pubDate>Sun, 29 Nov 2026 09:00:00 +0100</pubDate>
-      <description>Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Esej</category>
+      <description>Od výplaty, šperků a zlata po exit tax a dědictví. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak daně zjednodušit.</description>
     </item>
     <item>
       <title>Jak spolu souvisí daně, typografie a Malý princ?</title>
       <link>https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ</guid>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0100</pubDate>
-      <description>Jak čtyři konstanty v CSS, celočíselná typografická mřížka a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost a přirozené hranice porážejí složitost — včetně interaktivní mřížky a ukázek kódu.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Design &amp; stát</category>
+      <description>Čtyři konstanty v CSS, celočíselná typografická mřížka a em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.</description>
     </item>
     <item>
       <title>Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému</title>
       <link>https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem</guid>
       <pubDate>Thu, 26 Nov 2026 21:00:00 +0100</pubDate>
-      <description>Fact-check studie PAQ Research o švarcsystému (15. 9. 2026, rev. 24. 9.): fantom „určené pracovní doby“ v ST 300/0, jablka s hruškami u OSVČ v EU, 10× chyba u HDP, přehlížená klec přes 41% daňového klínu s #1 nejrigidnějším zákoníkem práce v OECD — a proč stačí dobrovolný zákoník práce a dvě pohlednice.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Fact-check</category>
+      <description>Fact-check studie PAQ Research o švarcsystému: fantom „určené pracovní doby“, 10× chyba u HDP, data Eurostatu i proč stačí dobrovolný zákoník práce.</description>
     </item>
     <item>
       <title>Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty</title>
       <link>https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane</guid>
       <pubDate>Wed, 25 Nov 2026 23:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Srovnání</category>
       <description>Férové tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): tabulka v 8 oblastech, shody i zásadní rozdíly.</description>
     </item>
     <item>
@@ -40,76 +55,98 @@
       <link>https://www.dekonstrukcestatu.cz/blog/danime-praci-ale-majetek-temer-vubec</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/danime-praci-ale-majetek-temer-vubec</guid>
       <pubDate>Wed, 25 Nov 2026 20:00:00 +0100</pubDate>
-      <description>48 záznamů Daniela Prokopa v Českém rozhlase za 12 měsíců, pravidelný týdenní pořad bez oponenta a fact-check titulku a 9 klíčových výroků z rozhovoru na iROZHLASu (25. 11. 2026).</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Fact-check</category>
+      <description>48 záznamů Daniela Prokopa v ČRo za 12 měsíců, týdenní pořad bez oponenta a fact-check titulku i 9 klíčových výroků z rozhovoru na iROZHLASu.</description>
     </item>
     <item>
       <title>Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)</title>
       <link>https://www.dekonstrukcestatu.cz/blog/fact-check-danovy-raj-evropy</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/fact-check-danovy-raj-evropy</guid>
       <pubDate>Wed, 25 Nov 2026 16:00:00 +0100</pubDate>
-      <description>Metodologické a datové ověření studie PAQ Research Daňový ráj Evropy (16. 11. 2026): po započtení DPPO (4,46 % HDP, 5. nejvyšší výběr v EU) k ukazateli PAQ (bez OSVČ) leží ČR přesně na mediánu EU27 (5,62 % HDP) a i bez dočasné daně z neočekávaných zisků (~5,17 %) vybírá víc než všichni sousedé (v celkovém ukazateli EK vč. OSVČ 17. z 27); 82,1 % rozdílu uváděného PAQ tvoří složka Stock of capital (0,44 vs. 2,07 % HDP).</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Fact-check</category>
+      <description>Fact-check PAQ Research Daňový ráj Evropy: s firemní daní je zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax).</description>
     </item>
     <item>
       <title>Zjednodušovači, komplikátoři a 224 stran Chytřejších daní</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori</guid>
       <pubDate>Wed, 25 Nov 2026 14:00:00 +0100</pubDate>
-      <description>Proč 224stránková studie PAQ Research, CVF a IDEA místo přestavby daňového systému od základů lepí přes třicet nových záplat, kde se kapitoly perou samy se sebou, co ukazuje černá skříňka modelů — a v čem mají autoři pravdu.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Esej &amp; forenzní audit</category>
+      <description>Proč 224stránková studie PAQ Research, CVF a IDEA při CERGE-EI místo zjednodušení lepí přes 30 záplat, kde si protiřečí a v čem mají autoři pravdu.</description>
     </item>
     <item>
       <title>Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně (PAQ Research, CVF a IDEA)</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/audit</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/audit</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
-      <description>Forenzní audit 224stránkové studie Chytřejší daně (PAQ Research / CVF / IDEA, 2025): všechny tabulky, výpočty, katalog 12 ověřených chyb a ověřené citace v kapitolových auditech.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Forenzní audit</category>
+      <description>Forenzní audit 224 stran Chytřejších daní (PAQ Research, CVF, IDEA při CERGE-EI): výpočty, katalog 12 chyb, citace a srovnání se dvěma pohlednicemi.</description>
     </item>
     <item>
-      <title>Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ</title>
+      <title>Audit Chytřejších daní — Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Forenzní audit</category>
       <description>Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.</description>
     </item>
     <item>
-      <title>Kapitola 2: Zdanění práce</title>
+      <title>Audit Chytřejších daní — Kapitola 2: Zdanění práce</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
-      <description>Audit kapitoly 2 (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Forenzní audit</category>
+      <description>Audit kap. 2 Chytřejších daní (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.</description>
     </item>
     <item>
-      <title>Kapitola 3: Zdanění spotřeby</title>
+      <title>Audit Chytřejších daní — Kapitola 3: Zdanění spotřeby</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
-      <description>Audit kapitoly 3 (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Forenzní audit</category>
+      <description>Audit kap. 3 Chytřejších daní (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.</description>
     </item>
     <item>
-      <title>Kapitola 4: Zdanění majetku</title>
+      <title>Audit Chytřejších daní — Kapitola 4: Zdanění majetku</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
-      <description>Audit kapitoly 4 (str. 136–182): cenové mapy pozemků, nelikvidita vlastníků, 8 cenových skupin katastrálních území, dědická daň, daň z bohatství a exit tax.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Forenzní audit</category>
+      <description>Audit kap. 4 Chytřejších daní (str. 136–182): daň z nemovitostí a cenové mapy pozemků, nelikvidita vlastníků, dědická daň, daň z bohatství a exit tax.</description>
     </item>
     <item>
-      <title>Kapitola 5: Zdanění zisků firem</title>
+      <title>Audit Chytřejších daní — Kapitola 5: Zdanění zisků firem</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
-      <description>Audit kapitoly 5 (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a etatistickým vybíráním vítězů.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Forenzní audit</category>
+      <description>Audit kap. 5 Chytřejších daní (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a vybíráním vítězů.</description>
     </item>
     <item>
-      <title>Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu</title>
+      <title>Audit Chytřejších daní — Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu</title>
       <link>https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0100</pubDate>
-      <description>Audit příloh (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření tvrdých čísel studie.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Forenzní audit</category>
+      <description>Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.</description>
     </item>
     <item>
       <title>Daňová reforma: Realistická implementace pro Česko v rámci EU</title>
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu</guid>
       <pubDate>Wed, 25 Nov 2026 11:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Publikace</category>
       <description>Jak převést dvě pohlednice (Hall–Rabushka) do praxe v EU: jednotná 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely a pojistky.</description>
     </item>
     <item>
@@ -117,27 +154,35 @@
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/doplneni</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/doplneni</guid>
       <pubDate>Wed, 25 Nov 2026 10:00:00 +0100</pubDate>
-      <description>Průběžný archiv zpřesnění a odpovědí na praktické námitky z diskuse: přenos ztrát, OSVČ, dvě pohlednice, dividendy, vykuchaná 15% DPH v EU, pojišťovny, 0 % z kapitálových výnosů a rodiny s dětmi.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Publikace</category>
+      <description>Odpovědi na námitky z diskuse: přenos ztrát, OSVČ, dvě pohlednice, dividendy, 15% DPH v EU, pojišťovny, 0 % z kapitálových výnosů a rodiny s dětmi.</description>
     </item>
     <item>
       <title>Daňová reforma podle Dekonstrukce státu</title>
       <link>https://www.dekonstrukcestatu.cz/danova-reforma</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma</guid>
       <pubDate>Tue, 24 Nov 2026 14:00:00 +0100</pubDate>
-      <description>Dvě pohlednice, dva parametry (X a Y %). Jak by vypadal nejméně škodlivý daňový systém odolný vůči bipolární poruše státu — podle modelu Hall–Rabushka Flat Tax.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Publikace</category>
+      <description>Daně na dvě pohlednice (Hall–Rabushka): rovná daň se dvěma parametry X a Y %. Nejméně škodlivý systém pro státisty i anarchisty, bez výjimek a záplat.</description>
     </item>
     <item>
       <title>Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)</title>
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum</guid>
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
-      <description>Pět odborných studií k modelu Hall–Rabushka Flat Tax: mechanika, světová praxe, makroekonomické propočty pro ČR v rámci EU, nejsilnější verze kritiky a audit 5 „hacků“ na DPH.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Výzkum Hall–Rabushka</category>
+      <description>Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a 15% DPH v obchodě.</description>
     </item>
     <item>
       <title>Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty</title>
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady</guid>
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Výzkum Hall–Rabushka</category>
       <description>Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.</description>
     </item>
     <item>
@@ -145,6 +190,8 @@
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie</guid>
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Výzkum Hall–Rabushka</category>
       <description>Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a compliance nákladech.</description>
     </item>
     <item>
@@ -152,6 +199,8 @@
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla</guid>
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Výzkum Hall–Rabushka</category>
       <description>Makroekonomický propočet sazeb (X, Y %) pro 3bilionový český stát, 15% DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.</description>
     </item>
     <item>
@@ -159,6 +208,8 @@
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty</guid>
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Výzkum Hall–Rabushka</category>
       <description>Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy — 5 hlavních min a 15 nejtvrdších otázek.</description>
     </item>
     <item>
@@ -166,6 +217,8 @@
       <link>https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky</guid>
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Výzkum Hall–Rabushka</category>
       <description>Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jen 15% DPH s hotovostním režimem.</description>
     </item>
     <item>
@@ -173,7 +226,9 @@
       <link>https://www.dekonstrukcestatu.cz/manifest</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/manifest</guid>
       <pubDate>Tue, 01 Sep 2020 12:00:00 +0200</pubDate>
-      <description>Základní text o problému složitosti státu, jeho postupné dekonstrukci a odpovědích v listárně.</description>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Publikace</category>
+      <description>První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.</description>
     </item>
   </channel>
 </rss>

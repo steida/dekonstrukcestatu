@@ -1,142 +1,184 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ALL_DIAGRAMS_BY_ID } from "../lib/diagram-specs.ts";
+import {
+  ALL_DOCS,
+  DANOVA_REFORMA_DOC,
+  DOPLNENI_DOC,
+  FLAGSHIP_DOCS,
+  PITVA_PAQ_CHAPTERS,
+  PITVA_PAQ_ESSAY,
+  PITVA_PAQ_MAIN,
+  SITE_DESCRIPTION,
+  SITE_URL,
+  STATIC_SITE_PAGES,
+  VYZKUM_HR_STUDIES,
+} from "../lib/documents.ts";
+import { renderImplementaceEuMarkdown } from "../lib/implementace-eu-content.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, "..");
-const SITE_URL = "https://www.dekonstrukcestatu.cz";
+
+function absUrl(relPath) {
+  return relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`;
+}
+
+function mapOutsideCode(markdown, fn) {
+  const codePattern = /(```[\s\S]*?```|`[^`\n]+`)/g;
+  return markdown
+    .split(codePattern)
+    .map((part, index) => (index % 2 === 1 ? part : fn(part)))
+    .join("");
+}
 
 // Prepare markdown for the standalone llms-full.txt
 function prepareForLlmsFull(raw, docUrl) {
-  return (
-    raw
-      // Replace the interactive grid button marker with a plain-text note
+  const withMarkers = raw
+    // Replace the interactive grid button marker with a plain-text note
+    .replace(
+      /<!--\s*GRID_TOGGLE\s*-->\s*/g,
+      "(Na webu je zde tlačítko pro zapnutí typografické mřížky, zkratka Shift + G.)\n\n",
+    )
+    // Replace inline diagram placeholders with their full structured descriptions
+    .replace(/<!--\s*(DIAGRAM_[A-Z0-9_]+)\s*-->\s*/g, (_match, key) => {
+      const spec = ALL_DIAGRAMS_BY_ID[key];
+      if (!spec) {
+        console.error(
+          `ERROR: Unknown diagram marker "${key}" while generating llms-full.txt for ${docUrl}`,
+        );
+        process.exit(1);
+      }
+      const cleanCaption = spec.caption.trim().replace(/[.:\s]+$/, "");
+      const terminal = /[!?]$/.test(cleanCaption) ? "" : ".";
+      return `> **Diagram — ${cleanCaption}${terminal}** ${spec.description}\n\n`;
+    });
+
+  return mapOutsideCode(withMarkers, (segment) =>
+    segment
+      // Keep consistent • bullets inside table cells and convert standalone <br> to "; "
+      .replace(/\s*<br\s*\/?>\s*•\s*/gi, " • ")
+      .replace(/\s*<br\s*\/?>\s*/gi, "; ")
+      // Normalize any canonical/non-www self-links (parity with lib/markdown.ts)
       .replace(
-        /<!--\s*GRID_TOGGLE\s*-->\s*/g,
-        "(Na webu je zde tlačítko pro zapnutí typografické mřížky, zkratka Shift + G.)\n\n",
+        /\]\(https?:\/\/(?:www\.)?dekonstrukcestatu\.cz(\/[^)\s]*)?\)/gi,
+        (_m, relPath) =>
+          `](${!relPath || relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`})`,
       )
-      // Strip inline diagram placeholders
-      .replace(/<!--\s*DIAGRAM_[A-Z_]+\s*-->\s*/g, "")
       // Make internal markdown links and bare #fragment anchors absolute URLs
-      .replace(/\]\((\/[^)\s]*)\)/g, `](${SITE_URL}$1)`)
-      .replace(/\]\((#[^)\s]+)\)/g, `](${docUrl}$1)`)
-      .trim()
-  );
+      .replace(/\]\((\/[^)\s]*)\)/g, (_m, relPath) => `](${absUrl(relPath)})`)
+      .replace(/\]\((#[^)\s]+)\)/g, `](${docUrl}$1)`),
+  ).trim();
 }
 
-// Generate public/llms-full.txt from flagship texts (10 of 23 articles)
-const flagshipDocs = [
-  {
-    file: "content/blog/proc-stat-dani-uz-zdanene.md",
-    url: `${SITE_URL}/blog/proc-stat-dani-uz-zdanene`,
-    label: "Proč stát daní už zdaněné?",
-  },
-  {
-    file: "content/blog/dane-typografie-a-maly-princ.md",
-    url: `${SITE_URL}/blog/dane-typografie-a-maly-princ`,
-    label: "Jak spolu souvisí daně, typografie a Malý princ?",
-  },
-  {
-    file: "content/blog/fact-check-svarcsystem.md",
-    url: `${SITE_URL}/blog/fact-check-svarcsystem`,
-    label:
-      "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
-  },
-  {
-    file: "content/blog/dekonstrukce-statu-vs-chytrejsi-dane.md",
-    url: `${SITE_URL}/blog/dekonstrukce-statu-vs-chytrejsi-dane`,
-    label: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
-  },
-  {
-    file: "content/blog/danime-praci-ale-majetek-temer-vubec.md",
-    url: `${SITE_URL}/blog/danime-praci-ale-majetek-temer-vubec`,
-    label: "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
-  },
-  {
-    file: "content/blog/zjednodusovaci-a-komplikatori/index.md",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori`,
-    label: "Zjednodušovači, komplikátoři a 224 stran Chytřejších daní",
-  },
-  {
-    file: "content/danova-reforma/index.md",
-    url: `${SITE_URL}/danova-reforma`,
-    label: "Daňová reforma podle Dekonstrukce státu",
-  },
-  {
-    file: "content/danova-reforma/doplneni.md",
-    url: `${SITE_URL}/danova-reforma/doplneni`,
-    label: "Doplnění k článku „Daňová reforma podle Dekonstrukce státu“",
-  },
-  {
-    file: "content/blog/zjednodusovaci-a-komplikatori/audit.md",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/audit`,
-    label:
-      "Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně (PAQ Research, CVF a IDEA)",
-  },
-  {
-    file: "content/blog/fact-check-danovy-raj-evropy.md",
-    url: `${SITE_URL}/blog/fact-check-danovy-raj-evropy`,
-    label: "Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)",
-  },
-];
+const implementaceEuPage = STATIC_SITE_PAGES.find(
+  (page) => page.url === "/danova-reforma/implementace-eu",
+);
+const vyzkumIndexPage = STATIC_SITE_PAGES.find(
+  (page) => page.url === "/danova-reforma/vyzkum",
+);
+if (!implementaceEuPage || !vyzkumIndexPage) {
+  console.error(
+    "ERROR: Required static pages (/danova-reforma/implementace-eu, /danova-reforma/vyzkum) missing from STATIC_SITE_PAGES.",
+  );
+  process.exit(1);
+}
 
-const TOTAL_ARTICLES = 23;
+const mainPages = STATIC_SITE_PAGES.filter(
+  (page) => page.llmsSection === "main",
+);
+const blogEssays = ALL_DOCS.filter((doc) => doc.llmsSection === "blog-essays");
+const factChecks = ALL_DOCS.filter((doc) => doc.llmsSection === "fact-checks");
+const standaloneArticles = STATIC_SITE_PAGES.filter(
+  (page) => page.type === "article",
+);
+
+function formatFullSection({ url, isoDate, modifiedIsoDate, body }) {
+  return `\n---\n\nURL: ${url}\nDatum: ${isoDate}\nAktualizováno: ${modifiedIsoDate ?? isoDate}\nAutor: Daniel Steigerwald (Dekonstrukce státu)\n\n${body}\n`;
+}
+
+// Build flagship article bodies first so counts are derived directly from rendered entries
+const fullArticleSections = [];
+for (const doc of FLAGSHIP_DOCS) {
+  const abs = path.join(WEB_ROOT, doc.filePath);
+  if (!fs.existsSync(abs)) {
+    console.error(`ERROR: Flagship markdown not found: ${abs}`);
+    process.exit(1);
+  }
+  const docUrl = absUrl(doc.url);
+  const cleaned = prepareForLlmsFull(fs.readFileSync(abs, "utf8"), docUrl);
+  fullArticleSections.push(
+    formatFullSection({
+      url: docUrl,
+      isoDate: doc.isoDate,
+      modifiedIsoDate: doc.modifiedIsoDate,
+      body: cleaned,
+    }),
+  );
+
+  // Place the practical EU implementation roadmap right after Doplnění #1–#9
+  if (doc.url === DOPLNENI_DOC.url) {
+    fullArticleSections.push(
+      formatFullSection({
+        url: absUrl(implementaceEuPage.url),
+        isoDate: implementaceEuPage.isoDate,
+        modifiedIsoDate: implementaceEuPage.modifiedIsoDate,
+        body: renderImplementaceEuMarkdown(implementaceEuPage.title, SITE_URL),
+      }),
+    );
+  }
+}
+
+const TOTAL_ARTICLES = ALL_DOCS.length + standaloneArticles.length;
+const FULL_DOC_COUNT = fullArticleSections.length;
+
+function formatBullet(title, url, description, indent = "") {
+  return `${indent}- [${title}](${absUrl(url)}): ${description}`;
+}
 
 const LLMS_TXT = `# Dekonstrukce státu
 
-> Nezávislý český think-tank Daniela Steigerwalda zaměřený na odstraňování složitosti státu, daňovou jednoduchost a institucionální reformy.
+> ${SITE_DESCRIPTION}
 
 - Web: ${SITE_URL}
 - Autor: Daniel Steigerwald — programátor (Evolu) a zakladatel Dekonstrukce státu (${SITE_URL}/o-autorovi · https://x.com/steidacz)
 - Kontakt (podcasty, debaty, přednášky): daniel@steigerwald.cz
 - GitHub: https://github.com/steida/dekonstrukcestatu
+- Sitemap: ${SITE_URL}/sitemap.xml
 - RSS: ${SITE_URL}/rss.xml
-- Výběr hlavních textů v plném znění (${flagshipDocs.length} z ${TOTAL_ARTICLES} článků): ${SITE_URL}/llms-full.txt
+- Výběr hlavních textů v plném znění (${FULL_DOC_COUNT} z ${TOTAL_ARTICLES} článků): ${SITE_URL}/llms-full.txt
+
+## Klíčová témata, pozice a sledované instituce
+
+- **Východisko Dekonstrukce státu:** Velikost státu a míra přerozdělování jsou politickou volbou občanů, nikoli vědeckým výsledkem. Think-tank Daniela Steigerwalda neříká, kolik má stát vybírat — ukazuje skutečnou cenovku státu, trade-offy a jednodušší řešení.
+- **Vlajkový návrh (*Daně na dvě pohlednice*):** Daňová reforma podle modelu **Hall–Rabushka Flat Tax** (Robert E. Hall a Alvin Rabushka) — sloučení přímých daní a povinných odvodů do dvou formulářů a dvou parametrů (**X** nezdanitelné minimum, **Y %** jednotná sazba), včetně realistické implementace pro Česko uvnitř pravidel EU.
+- **Pitvané studie a sledované instituce:** Forenzní audity a fact-checky studie *Chytřejší daně* (2025) od konsorcia **PAQ Research**, **Centra veřejných financí (CVF)** a **IDEA při CERGE-EI** (editoři Petr Vilím, Markéta Malá a Daniel Prokop), dále fact-checky dílčích studií **PAQ Research** (*Daňový ráj Evropy*, *švarcsystém*) a rozhovoru Daniela Prokopa na iROZHLASu, ověřované proti primárním datům **Ministerstva financí ČR (MF ČR)**, ČSÚ, Eurostatu / DG TAXUD a OECD.
 
 ## Hlavní stránky
 
-- [Úvod](${SITE_URL}): Představení think-tanku, výběr textů, rozhovory a podpora projektu.
-- [Publikace](${SITE_URL}/publikace): Hlavní programové a výzkumné publikace (Daňová reforma, 5 studií Hall–Rabushka, Manifest).
-- [Blog](${SITE_URL}/blog): Eseje, forenzní audity a fact-checky (Chytřejší daně, Daňový ráj Evropy, švarcsystém).
-- [O autorovi & Press Kit](${SITE_URL}/o-autorovi): Daniel Steigerwald — profil, témata pro debaty a podklady pro média.
-- [Média, rozhovory a přednášky](${SITE_URL}/media): Výběr debat a přednášek k dekonstrukci státu, daním a demonopolizaci.
-- [Podpora](${SITE_URL}/podpora): Dobrovolná podpora nezávislého výzkumu bez státních peněz (bankovní převod, QR Platba).
-- [Manifest dekonstrukce státu (návrh)](${SITE_URL}/manifest): Základní esej o problému složitosti státu, jeho dekonstrukci a odpovědích v listárně.
+${mainPages.map((page) => formatBullet(page.title, page.url, page.description)).join("\n")}
 
 ## Blog — Eseje a srovnání
 
-- [Proč stát daní už zdaněné?](${SITE_URL}/blog/proc-stat-dani-uz-zdanene): Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.
-- [Jak spolu souvisí daně, typografie a Malý princ?](${SITE_URL}/blog/dane-typografie-a-maly-princ): Jak čtyři konstanty v CSS, celočíselná typografická mřížka (1rlh) a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice — proč jednoduchost a přirozené hranice fungují v typografii, v daních i ve státě (včetně živé mřížky a ukázek kódu).
-- [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](${SITE_URL}/blog/dekonstrukce-statu-vs-chytrejsi-dane): Férové tříminutové srovnání dvou pohlednic (Hall–Rabushka) a 224stránkové studie Chytřejší daně (PAQ Research, CVF a IDEA, 2025) — tabulka v 8 oblastech, shody i zásadní rozdíly.
+${blogEssays.map((doc) => formatBullet(doc.title, doc.url, doc.description)).join("\n")}
 
 ## Fact-checky PAQ Research (11/2026)
 
-- [Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému](${SITE_URL}/blog/fact-check-svarcsystem): Forenzní ověření studie PAQ Research o švarcsystému (15. 9. 2026, rev. 24. 9. 2026) proti sněmovnímu tisku ST 300/0, Eurostatu, rozsudku NSS 22 Ads 168/2025-51 i datům OECD — fantom „určené pracovní doby“, 10násobná chyba u HDP, chybné srovnání s EU a proč místo zákazů stačí dobrovolný zákoník práce a sjednocené daně na dvou pohlednicích.
-- [„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)](${SITE_URL}/blog/danime-praci-ale-majetek-temer-vubec): 48 záznamů Daniela Prokopa v Českém rozhlase za 12 měsíců, pravidelný týdenní pořad bez oponenta a fact-check titulku a 9 klíčových výroků z rozhovoru na iROZHLASu (25. 11. 2026).
-- [Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)](${SITE_URL}/blog/fact-check-danovy-raj-evropy): Datové a metodologické ověření listopadové studie PAQ Research (2026) debatované v DVTV — po započtení DPPO (4,46 % HDP, 5. nejvyšší výběr v EU) k ukazateli PAQ (bez OSVČ) je Česko přesně na mediánu EU27 (5,62 % HDP) a i bez dočasné daně z neočekávaných zisků (~5,17 %) vybírá víc než všichni sousedé (v celkovém ukazateli EK vč. OSVČ 17. z 27).
+${factChecks.map((doc) => formatBullet(doc.title, doc.url, doc.description)).join("\n")}
 
-## Pitva studie Chytřejší daně (PAQ Research, CVF a IDEA, 2025)
+## Pitva studie Chytřejší daně (PAQ Research, CVF, IDEA)
 
-- [Zjednodušovači, komplikátoři a 224 stran Chytřejších daní](${SITE_URL}/blog/zjednodusovaci-a-komplikatori): Hlavní esej o zbytečné složitosti v daních, švech mezi kapitolami studie Chytřejší daně, černé skříňce modelů a férovém účtu, kde mají autoři pravdu.
-- [Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně (PAQ Research, CVF a IDEA)](${SITE_URL}/blog/zjednodusovaci-a-komplikatori/audit): Hlavní forenzní syntéza (00) se všemi tabulkami, výpočty, katalogem 12 chyb a rozcestníkem na ověřené citace v kapitolových auditech.
-  - [01 — Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ](${SITE_URL}/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy)
-  - [02 — Kapitola 2: Zdanění práce](${SITE_URL}/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace)
-  - [03 — Kapitola 3: Zdanění spotřeby](${SITE_URL}/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby)
-  - [04 — Kapitola 4: Zdanění majetku](${SITE_URL}/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku)
-  - [05 — Kapitola 5: Zdanění zisků firem](${SITE_URL}/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem)
-  - [06 — Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu](${SITE_URL}/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus)
+${formatBullet(PITVA_PAQ_ESSAY.title, PITVA_PAQ_ESSAY.url, PITVA_PAQ_ESSAY.description)}
+${formatBullet(PITVA_PAQ_MAIN.title, PITVA_PAQ_MAIN.url, PITVA_PAQ_MAIN.description)}
+${PITVA_PAQ_CHAPTERS.map((chapter) => formatBullet(chapter.title, chapter.url, chapter.description, "  ")).join("\n")}
 
-## Daňová reforma podle Dekonstrukce státu
+## Daňová reforma podle Dekonstrukce státu (Daně na dvě pohlednice · Hall–Rabushka Flat Tax)
 
-- [Daňová reforma podle Dekonstrukce státu](${SITE_URL}/danova-reforma): Hlavní text — dvě pohlednice, dva parametry (X a Y %), systém podle modelu Hall–Rabushka Flat Tax a ankap okénko.
-- [Doplnění k článku „Daňová reforma podle Dekonstrukce státu“](${SITE_URL}/danova-reforma/doplneni): Průběžný archiv zpřesnění a odpovědí na námitky z diskuse (ztráty z odpisů, OSVČ, dvě pohlednice, dividendy, 15% DPH v EU, pojišťovny, kapitálové výnosy a rodiny s dětmi).
-- [Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)](${SITE_URL}/danova-reforma/vyzkum): Pět hloubkových ekonomických, právních a historických studií k modelu Hall–Rabushka Flat Tax.
-  - [01 — Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty](${SITE_URL}/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady)
-  - [02 — Hall–Rabushka Flat Tax a příbuzné daňové reformy v reálném světě: historie, data a empirické lekce](${SITE_URL}/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie)
-  - [03 — Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely](${SITE_URL}/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)
-  - [04 — Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek](${SITE_URL}/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty)
-  - [05 — Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH](${SITE_URL}/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky)
-- [Daňová reforma: Realistická implementace pro Česko v rámci EU](${SITE_URL}/danova-reforma/implementace-eu): Šest rozpracovaných okruhů pro realistické nasazení dvou pohlednic v rámci pravidel EU (orientační sazba Y ≈ 44–62 % při dnešním výběru daní a pojistného vedle 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely (ES) č. 883/2004 a Pl. ÚS 8/07, přechodová pravidla a pojistky proti lobbistům).
+${formatBullet(DANOVA_REFORMA_DOC.title, DANOVA_REFORMA_DOC.url, DANOVA_REFORMA_DOC.description)}
+${formatBullet(DOPLNENI_DOC.title, DOPLNENI_DOC.url, DOPLNENI_DOC.description)}
+${formatBullet(vyzkumIndexPage.title, vyzkumIndexPage.url, vyzkumIndexPage.description)}
+${VYZKUM_HR_STUDIES.map((study) => formatBullet(`${study.code} — ${study.title}`, study.url, study.description, "  ")).join("\n")}
+${formatBullet(implementaceEuPage.title, implementaceEuPage.url, implementaceEuPage.description)}
 `;
 
 fs.writeFileSync(path.join(WEB_ROOT, "public/llms.txt"), LLMS_TXT, "utf8");
@@ -144,29 +186,32 @@ fs.writeFileSync(path.join(WEB_ROOT, "public/llms.txt"), LLMS_TXT, "utf8");
 // Dynamically count unique indexed site pages linked in llms.txt
 const escapedSite = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const indexedPageCount = new Set(
-  [...LLMS_TXT.matchAll(new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"))]
+  [
+    ...LLMS_TXT.matchAll(
+      new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"),
+    ),
+  ]
     .map((m) => m[1])
     .filter((u) => !/\.(?:xml|txt)$/i.test(u)),
 ).size;
 
+const expectedTotalPages = ALL_DOCS.length + STATIC_SITE_PAGES.length;
+if (indexedPageCount !== expectedTotalPages) {
+  console.error(
+    `ERROR: llms.txt indexed ${indexedPageCount} pages, expected ${expectedTotalPages} (ALL_DOCS + STATIC_SITE_PAGES).`,
+  );
+  process.exit(1);
+}
+
 const fullSections = [
-  `# Dekonstrukce státu — Výběr hlavních textů v plném znění (${flagshipDocs.length} z ${TOTAL_ARTICLES} článků)
+  `# Dekonstrukce státu — Výběr hlavních textů v plném znění (${FULL_DOC_COUNT} z ${TOTAL_ARTICLES} článků)
 
 - Zdroj: ${SITE_URL}
-- Kompletní rozcestník všech ${indexedPageCount} stránek webu (včetně 6 kapitol auditu PAQ a 5 studií Hall–Rabushka): ${SITE_URL}/llms.txt
+- Kompletní rozcestník všech ${indexedPageCount} stránek webu (včetně ${PITVA_PAQ_CHAPTERS.length} kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a ${VYZKUM_HR_STUDIES.length} výzkumných studií Hall–Rabushka Flat Tax): ${SITE_URL}/llms.txt
 - Autor: Daniel Steigerwald (daniel@steigerwald.cz · https://x.com/steidacz)
 `,
+  ...fullArticleSections,
 ];
-
-for (const doc of flagshipDocs) {
-  const abs = path.join(WEB_ROOT, doc.file);
-  if (!fs.existsSync(abs)) {
-    console.error(`ERROR: Flagship markdown not found: ${abs}`);
-    process.exit(1);
-  }
-  const cleaned = prepareForLlmsFull(fs.readFileSync(abs, "utf8"), doc.url);
-  fullSections.push(`\n---\n\nURL: ${doc.url}\n\n${cleaned}\n`);
-}
 
 fs.writeFileSync(
   path.join(WEB_ROOT, "public/llms-full.txt"),
@@ -174,7 +219,7 @@ fs.writeFileSync(
   "utf8",
 );
 
-// Generate valid RSS 2.0 feed (public/rss.xml)
+// Generate valid RSS 2.0 feed (public/rss.xml) from SSOT
 function escapeXml(str) {
   return str
     .replace(/&/g, "&amp;")
@@ -184,203 +229,114 @@ function escapeXml(str) {
     .replace(/'/g, "&apos;");
 }
 
-const RSS_ITEMS = [
-  {
-    title: "Proč stát daní už zdaněné?",
-    url: `${SITE_URL}/blog/proc-stat-dani-uz-zdanene`,
-    pubDate: "Sun, 29 Nov 2026 09:00:00 +0100",
-    description:
-      "Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.",
-  },
-  {
-    title: "Jak spolu souvisí daně, typografie a Malý princ?",
-    url: `${SITE_URL}/blog/dane-typografie-a-maly-princ`,
-    pubDate: "Sat, 28 Nov 2026 09:00:00 +0100",
-    description:
-      "Jak čtyři konstanty v CSS, celočíselná typografická mřížka a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost a přirozené hranice porážejí složitost — včetně interaktivní mřížky a ukázek kódu.",
-  },
-  {
-    title:
-      "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
-    url: `${SITE_URL}/blog/fact-check-svarcsystem`,
-    pubDate: "Thu, 26 Nov 2026 21:00:00 +0100",
-    description:
-      "Fact-check studie PAQ Research o švarcsystému (15. 9. 2026, rev. 24. 9.): fantom „určené pracovní doby“ v ST 300/0, jablka s hruškami u OSVČ v EU, 10× chyba u HDP, přehlížená klec přes 41% daňového klínu s #1 nejrigidnějším zákoníkem práce v OECD — a proč stačí dobrovolný zákoník práce a dvě pohlednice.",
-  },
-  {
-    title: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
-    url: `${SITE_URL}/blog/dekonstrukce-statu-vs-chytrejsi-dane`,
-    pubDate: "Wed, 25 Nov 2026 23:00:00 +0100",
-    description:
-      "Férové tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): tabulka v 8 oblastech, shody i zásadní rozdíly.",
-  },
-  {
-    title: "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
-    url: `${SITE_URL}/blog/danime-praci-ale-majetek-temer-vubec`,
-    pubDate: "Wed, 25 Nov 2026 20:00:00 +0100",
-    description:
-      "48 záznamů Daniela Prokopa v Českém rozhlase za 12 měsíců, pravidelný týdenní pořad bez oponenta a fact-check titulku a 9 klíčových výroků z rozhovoru na iROZHLASu (25. 11. 2026).",
-  },
-  {
-    title: "Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)",
-    url: `${SITE_URL}/blog/fact-check-danovy-raj-evropy`,
-    pubDate: "Wed, 25 Nov 2026 16:00:00 +0100",
-    description:
-      "Metodologické a datové ověření studie PAQ Research Daňový ráj Evropy (16. 11. 2026): po započtení DPPO (4,46 % HDP, 5. nejvyšší výběr v EU) k ukazateli PAQ (bez OSVČ) leží ČR přesně na mediánu EU27 (5,62 % HDP) a i bez dočasné daně z neočekávaných zisků (~5,17 %) vybírá víc než všichni sousedé (v celkovém ukazateli EK vč. OSVČ 17. z 27); 82,1 % rozdílu uváděného PAQ tvoří složka Stock of capital (0,44 vs. 2,07 % HDP).",
-  },
-  {
-    title: "Zjednodušovači, komplikátoři a 224 stran Chytřejších daní",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori`,
-    pubDate: "Wed, 25 Nov 2026 14:00:00 +0100",
-    description:
-      "Proč 224stránková studie PAQ Research, CVF a IDEA místo přestavby daňového systému od základů lepí přes třicet nových záplat, kde se kapitoly perou samy se sebou, co ukazuje černá skříňka modelů — a v čem mají autoři pravdu.",
-  },
-  {
-    title:
-      "Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně (PAQ Research, CVF a IDEA)",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/audit`,
-    pubDate: "Wed, 25 Nov 2026 12:00:00 +0100",
-    description:
-      "Forenzní audit 224stránkové studie Chytřejší daně (PAQ Research / CVF / IDEA, 2025): všechny tabulky, výpočty, katalog 12 ověřených chyb a ověřené citace v kapitolových auditech.",
-  },
-  {
-    title: "Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy`,
-    pubDate: "Wed, 25 Nov 2026 12:00:00 +0100",
-    description:
-      "Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.",
-  },
-  {
-    title: "Kapitola 2: Zdanění práce",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace`,
-    pubDate: "Wed, 25 Nov 2026 12:00:00 +0100",
-    description:
-      "Audit kapitoly 2 (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.",
-  },
-  {
-    title: "Kapitola 3: Zdanění spotřeby",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby`,
-    pubDate: "Wed, 25 Nov 2026 12:00:00 +0100",
-    description:
-      "Audit kapitoly 3 (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.",
-  },
-  {
-    title: "Kapitola 4: Zdanění majetku",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku`,
-    pubDate: "Wed, 25 Nov 2026 12:00:00 +0100",
-    description:
-      "Audit kapitoly 4 (str. 136–182): cenové mapy pozemků, nelikvidita vlastníků, 8 cenových skupin katastrálních území, dědická daň, daň z bohatství a exit tax.",
-  },
-  {
-    title: "Kapitola 5: Zdanění zisků firem",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem`,
-    pubDate: "Wed, 25 Nov 2026 12:00:00 +0100",
-    description:
-      "Audit kapitoly 5 (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a etatistickým vybíráním vítězů.",
-  },
-  {
-    title:
-      "Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
-    url: `${SITE_URL}/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus`,
-    pubDate: "Wed, 25 Nov 2026 12:00:00 +0100",
-    description:
-      "Audit příloh (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření tvrdých čísel studie.",
-  },
-  {
-    title: "Daňová reforma: Realistická implementace pro Česko v rámci EU",
-    url: `${SITE_URL}/danova-reforma/implementace-eu`,
-    pubDate: "Wed, 25 Nov 2026 11:00:00 +0100",
-    description:
-      "Jak převést dvě pohlednice (Hall–Rabushka) do praxe v EU: jednotná 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely a pojistky.",
-  },
-  {
-    title: "Doplnění k článku „Daňová reforma podle Dekonstrukce státu“",
-    url: `${SITE_URL}/danova-reforma/doplneni`,
-    pubDate: "Wed, 25 Nov 2026 10:00:00 +0100",
-    description:
-      "Průběžný archiv zpřesnění a odpovědí na praktické námitky z diskuse: přenos ztrát, OSVČ, dvě pohlednice, dividendy, vykuchaná 15% DPH v EU, pojišťovny, 0 % z kapitálových výnosů a rodiny s dětmi.",
-  },
-  {
-    title: "Daňová reforma podle Dekonstrukce státu",
-    url: `${SITE_URL}/danova-reforma`,
-    pubDate: "Tue, 24 Nov 2026 14:00:00 +0100",
-    description:
-      "Dvě pohlednice, dva parametry (X a Y %). Jak by vypadal nejméně škodlivý daňový systém odolný vůči bipolární poruše státu — podle modelu Hall–Rabushka Flat Tax.",
-  },
-  {
-    title: "Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)",
-    url: `${SITE_URL}/danova-reforma/vyzkum`,
-    pubDate: "Tue, 24 Nov 2026 12:00:00 +0100",
-    description:
-      "Pět odborných studií k modelu Hall–Rabushka Flat Tax: mechanika, světová praxe, makroekonomické propočty pro ČR v rámci EU, nejsilnější verze kritiky a audit 5 „hacků“ na DPH.",
-  },
-  {
-    title:
-      "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
-    url: `${SITE_URL}/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady`,
-    pubDate: "Tue, 24 Nov 2026 12:00:00 +0100",
-    description:
-      "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
-  },
-  {
-    title:
-      "Hall–Rabushka Flat Tax a příbuzné daňové reformy v reálném světě: historie, data a empirické lekce",
-    url: `${SITE_URL}/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie`,
-    pubDate: "Tue, 24 Nov 2026 12:00:00 +0100",
-    description:
-      "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a compliance nákladech.",
-  },
-  {
-    title:
-      "Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely",
-    url: `${SITE_URL}/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla`,
-    pubDate: "Tue, 24 Nov 2026 12:00:00 +0100",
-    description:
-      "Makroekonomický propočet sazeb (X, Y %) pro 3bilionový český stát, 15% DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
-  },
-  {
-    title:
-      "Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek",
-    url: `${SITE_URL}/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty`,
-    pubDate: "Tue, 24 Nov 2026 12:00:00 +0100",
-    description:
-      "Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy — 5 hlavních min a 15 nejtvrdších otázek.",
-  },
-  {
-    title:
-      "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
-    url: `${SITE_URL}/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky`,
-    pubDate: "Tue, 24 Nov 2026 12:00:00 +0100",
-    description:
-      "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jen 15% DPH s hotovostním režimem.",
-  },
-  {
-    title: "Manifest dekonstrukce státu (návrh)",
-    url: `${SITE_URL}/manifest`,
-    pubDate: "Tue, 01 Sep 2020 12:00:00 +0200",
-    description:
-      "Základní text o problému složitosti státu, jeho postupné dekonstrukci a odpovědích v listárně.",
-  },
+const RFC822_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const RFC822_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
+function normalizeIsoTimestamp(isoString) {
+  return isoString.includes("T") ? isoString : `${isoString}T12:00:00+01:00`;
+}
+
+function isoToRfc822(isoString) {
+  const normalized = normalizeIsoTimestamp(isoString);
+  const match = normalized.match(
+    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-])(\d{2}):(\d{2})$/,
+  );
+  if (!match) {
+    console.error(`ERROR: Unsupported ISO date format for RSS: "${isoString}"`);
+    process.exit(1);
+  }
+  const [, yyyy, mm, dd, hh, min, ss, sign, tzH, tzM] = match;
+  const weekday =
+    RFC822_DAYS[
+      new Date(Date.UTC(Number(yyyy), Number(mm) - 1, Number(dd))).getUTCDay()
+    ];
+  const month = RFC822_MONTHS[Number(mm) - 1];
+  return `${weekday}, ${dd} ${month} ${yyyy} ${hh}:${min}:${ss} ${sign}${tzH}${tzM}`;
+}
+
+function toRssItem(entry, fallbackCategory) {
+  const pubIso = normalizeIsoTimestamp(entry.publishedTime ?? entry.isoDate);
+  const pubTimestamp = Date.parse(pubIso);
+  const modIso = entry.modifiedIsoDate
+    ? normalizeIsoTimestamp(entry.modifiedIsoDate)
+    : null;
+  const modTimestamp = modIso ? Date.parse(modIso) : Number.NEGATIVE_INFINITY;
+  const latestIso = modTimestamp > pubTimestamp ? modIso : pubIso;
+
+  return {
+    title: entry.title,
+    url: absUrl(entry.url),
+    pubDate: isoToRfc822(pubIso),
+    timestamp: pubTimestamp,
+    latestIso,
+    latestTimestamp: Math.max(pubTimestamp, modTimestamp),
+    category: entry.category ?? fallbackCategory,
+    description: entry.description,
+  };
+}
+
+const RSS_IMAGE_PATH = "/images/rss-icon-144.png";
+const RSS_IMAGE_SIZE = 144;
+
+const rssItems = [
+  ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map((page) =>
+    toRssItem(page, "Publikace"),
+  ),
+  ...ALL_DOCS.map((doc) => toRssItem(doc, "Publikace")),
+]
+  .map((item, order) => ({ ...item, order }))
+  .sort(
+    (a, b) =>
+      Date.parse(b.pubDate) - Date.parse(a.pubDate) || a.order - b.order,
+  );
+
+const latestBuildItem = rssItems.reduce((latest, current) =>
+  current.latestTimestamp > latest.latestTimestamp ? current : latest,
+);
+const rssLastBuildDate = isoToRfc822(latestBuildItem.latestIso);
+
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Dekonstrukce státu</title>
     <link>${SITE_URL}</link>
-    <description>Nezávislý think-tank Daniela Steigerwalda zaměřený na odstraňování složitosti státu, daňovou jednoduchost a forenzní analýzy.</description>
+    <description>${escapeXml(SITE_DESCRIPTION)}</description>
     <language>cs</language>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>${RSS_ITEMS[0].pubDate}</lastBuildDate>
-${RSS_ITEMS.map(
-  (item) => `    <item>
+    <lastBuildDate>${rssLastBuildDate}</lastBuildDate>
+    <image>
+      <url>${absUrl(RSS_IMAGE_PATH)}</url>
+      <title>Dekonstrukce státu</title>
+      <link>${SITE_URL}</link>
+      <width>${RSS_IMAGE_SIZE}</width>
+      <height>${RSS_IMAGE_SIZE}</height>
+    </image>
+${rssItems
+  .map(
+    (item) => `    <item>
       <title>${escapeXml(item.title)}</title>
       <link>${item.url}</link>
       <guid isPermaLink="true">${item.url}</guid>
       <pubDate>${item.pubDate}</pubDate>
+      <dc:creator>${escapeXml("Daniel Steigerwald")}</dc:creator>
+      <category>${escapeXml(item.category)}</category>
       <description>${escapeXml(item.description)}</description>
     </item>`,
-).join("\n")}
+  )
+  .join("\n")}
   </channel>
 </rss>
 `;
@@ -388,5 +344,5 @@ ${RSS_ITEMS.map(
 fs.writeFileSync(path.join(WEB_ROOT, "public/rss.xml"), rssXml, "utf8");
 
 console.log(
-  `Generated public/llms.txt (${indexedPageCount} indexed pages), public/llms-full.txt (${flagshipDocs.length}/${TOTAL_ARTICLES} flagship articles), and public/rss.xml (${RSS_ITEMS.length} items) from content/.`,
+  `Generated public/llms.txt (${indexedPageCount} indexed pages), public/llms-full.txt (${FULL_DOC_COUNT}/${TOTAL_ARTICLES} flagship articles), and public/rss.xml (${rssItems.length} items, lastBuildDate: ${rssLastBuildDate}) from SSOT.`,
 );

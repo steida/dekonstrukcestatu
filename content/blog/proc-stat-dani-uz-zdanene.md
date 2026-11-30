@@ -28,7 +28,7 @@ Kdo ale peníze neutratí a **odloží si je na horší časy nebo na stáří**
 
 ## Od šperků a zlata až po opuštění republiky a smrt
 
-A nejde jen o historické nánosy starých zákonů. Stačí otevřít studii [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) (PAQ Research, CVF a IDEA, 2025) a navazující text [*Daňový ráj Evropy*](https://www.paqresearch.cz/post/kapital-majetek/) (listopad 2026). To, co jejich autoři dávají na stůl, ukazuje logiku vícenásobného zdanění bez příkras:
+A nejde jen o historické nánosy starých zákonů. Stačí otevřít studii [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) (PAQ Research, CVF a IDEA, 2025) a navazující text [*Daňový ráj Evropy*](https://www.paqresearch.cz/post/kapital-majetek/) z listopadu 2026. To, co jejich autoři dávají na stůl, ukazuje logiku vícenásobného zdanění bez příkras:
 
 - **Obrazy, šperky a mince:** V širší diskusi mimo hlavní návrhový balík (str. 160) studie zvažuje zdanění prodeje drahých sběratelských předmětů nad pevný limit a doslova jmenuje *„obrazy, šperky, mince“*.
 - **Zlato, umění a auta přes pojišťovny:** V diskusi o dani z čistého bohatství (do hlavního balíku ji zatím nezařazuje, str. 170) zmiňuje oceňování kategorií jako *„vozidla, umělecká díla, šperky či cenné kovy“* pomocí systémů, které běžně používají pojišťovny.
@@ -144,7 +144,7 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 ## Zdroje
 
 - **PAQ Research, CVF a IDEA (2025):** [*Chytřejší daně* (PDF)](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) ([archiv v Internet Archive](https://web.archive.org/web/20251105062343/https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf)) — zejména kapitola 4 (*Zdanění majetku*, str. 136–182) a [audit kapitoly 4](/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku).
-- **PAQ Research (16. 11. 2026):** [*Daňový ráj Evropy*](https://www.paqresearch.cz/post/kapital-majetek/) ([archiv v Internet Archive](https://web.archive.org/web/20261129085121/https://www.paqresearch.cz/post/kapital-majetek/)) a [datový fact-check](/blog/fact-check-danovy-raj-evropy).
+- **PAQ Research (16. 11. 2026):** [*Daňový ráj Evropy*](https://www.paqresearch.cz/post/kapital-majetek/) ([archiv v Internet Archive](https://web.archive.org/web/20261129085121/https://www.paqresearch.cz/post/kapital-majetek/)) a [fact-check studie Daňový ráj Evropy](/blog/fact-check-danovy-raj-evropy).
 - **Eurostat / INSEE (2025):** Veřejné finance Francie (daňová kvóta 46,0 % HDP, výdaje 57,2 % HDP, schodek 5,1 % HDP).
 - **Ekonomická literatura k jednomu zdanění a fiskální iluzi:** John Stuart Mill (*Principles of Political Economy*, 1848, Book V, Ch. II, § 4), Anne Robert Jacques Turgot (dopis Davidu Humovi, 1766), Amilcare Puviani (*Teoria della illusione finanziaria*, 1903), James M. Buchanan (*Public Finance in Democratic Process*, 1967), Robert E. Hall & Alvin Rabushka (*The Flat Tax*, 1985/2007; [Nobelova cena za ekonomii 2026](https://www.nobelprize.org/prizes/economic-sciences/2026/hall/facts/)).
 - **Návrh Dekonstrukce státu:** [Daně na dvě pohlednice](/danova-reforma) a [srovnání obou reforem za tři minuty](/blog/dekonstrukce-statu-vs-chytrejsi-dane).

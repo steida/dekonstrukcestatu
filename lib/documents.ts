@@ -1,3 +1,32 @@
+export interface SchemaEntityRef {
+  "@type": "Thing" | "Organization" | "Person" | "CreativeWork" | "Report";
+  "@id"?: string;
+  name: string;
+  jobTitle?: string;
+  affiliation?: {
+    "@type": "Organization";
+    name: string;
+    url?: string;
+  };
+  url?: string;
+  sameAs?: string | string[];
+}
+
+export interface SchemaCitation {
+  "@type":
+    "CreativeWork" | "Report" | "Article" | "NewsArticle" | "ScholarlyArticle";
+  "@id"?: string;
+  name: string;
+  author?: { "@type": "Organization" | "Person"; name: string; url?: string }[];
+  datePublished?: string;
+  url: string;
+}
+
+export type LlmsSection =
+  "main" | "blog-essays" | "fact-checks" | "pitva-paq" | "danova-reforma";
+
+export type SitemapHub = "publikace" | "blog" | "vyzkum";
+
 export interface DocMeta {
   slug: string;
   code?: string;
@@ -5,6 +34,7 @@ export interface DocMeta {
   title: string;
   seoTitle?: string;
   description: string;
+  cardDescription?: string;
   filePath: string;
   url: string;
   date: string;
@@ -15,30 +45,236 @@ export interface DocMeta {
   pages?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  category: string;
+  llmsSection: Exclude<LlmsSection, "main">;
+  sitemapHub: SitemapHub;
+  isFlagship?: boolean;
+  sitemapPriority: number;
+  about?: SchemaEntityRef[];
+  citation?: SchemaCitation[];
+  isPartOf?: {
+    name: string;
+    url: string;
+  };
+}
+
+export interface StaticSitePageMeta {
+  url: string;
+  title: string;
+  seoTitle?: string;
+  absoluteTitle?: string;
+  description: string;
+  type?: "website" | "article";
+  ogImage: string;
+  ogImageAlt: string;
+  date?: string;
+  isoDate: string;
+  publishedTime?: string;
+  modifiedIsoDate: string;
+  sitemapPriority: number;
+  sitemapHub?: SitemapHub;
+  llmsSection: LlmsSection;
+  includeInRss?: boolean;
+  category?: string;
 }
 
 export const SITE_URL = "https://www.dekonstrukcestatu.cz";
 
+export const SITE_DESCRIPTION =
+  "Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.";
+
+export const DEFAULT_OG_IMAGE = "/images/og-default.png";
+export const DEFAULT_OG_ALT =
+  "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda";
+
+const CHYTREJSI_DANE_PDF_URL =
+  "https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf";
+
+export const ENTITY_PAQ: SchemaEntityRef = {
+  "@type": "Organization",
+  name: "PAQ Research",
+  url: "https://www.paqresearch.cz/",
+};
+
+export const ENTITY_CVF: SchemaEntityRef = {
+  "@type": "Organization",
+  name: "Centrum veřejných financí (CVF)",
+  url: "https://centrumverejnychfinanci.cz/",
+};
+
+export const ENTITY_IDEA: SchemaEntityRef = {
+  "@type": "Organization",
+  name: "IDEA při CERGE-EI",
+  url: "https://idea.cerge-ei.cz/",
+};
+
+export const ENTITY_PROKOP: SchemaEntityRef = {
+  "@type": "Person",
+  name: "Daniel Prokop",
+  jobTitle: "Sociolog a zakladatel PAQ Research",
+  affiliation: {
+    "@type": "Organization",
+    name: "PAQ Research",
+    url: "https://www.paqresearch.cz/",
+  },
+  sameAs: [
+    "https://x.com/dan_prokop",
+    "https://www.linkedin.com/in/daniel-prokop-819b2035/",
+  ],
+};
+
+export const ENTITY_HALL_RABUSHKA: SchemaEntityRef = {
+  "@type": "Thing",
+  name: "Hall–Rabushka Flat Tax (rovná daň na dvě pohlednice)",
+};
+
+export const ENTITY_CHYTREJSI_DANE: SchemaEntityRef = {
+  "@type": "Report",
+  "@id": CHYTREJSI_DANE_PDF_URL,
+  name: "Chytřejší daně: Návrh reformy pro odolné a prosperující Česko",
+  url: CHYTREJSI_DANE_PDF_URL,
+};
+
+export const CITATION_HALL_RABUSHKA: SchemaCitation = {
+  "@type": "CreativeWork",
+  name: "The Flat Tax (Silver Anniversary Edition)",
+  author: [
+    { "@type": "Person", name: "Robert E. Hall" },
+    { "@type": "Person", name: "Alvin Rabushka" },
+  ],
+  datePublished: "2007",
+  url: "https://www.hoover.org/sites/default/files/flat_tax_silver_anniversary.pdf",
+};
+
+export const CITATION_CHYTREJSI_DANE: SchemaCitation = {
+  "@type": "Report",
+  "@id": CHYTREJSI_DANE_PDF_URL,
+  name: "Chytřejší daně: Návrh reformy pro odolné a prosperující Česko",
+  author: [
+    {
+      "@type": "Organization",
+      name: "PAQ Research",
+      url: "https://www.paqresearch.cz/",
+    },
+    {
+      "@type": "Organization",
+      name: "Centrum veřejných financí (CVF)",
+      url: "https://centrumverejnychfinanci.cz/",
+    },
+    {
+      "@type": "Organization",
+      name: "IDEA při CERGE-EI",
+      url: "https://idea.cerge-ei.cz/",
+    },
+  ],
+  datePublished: "2025-09-11",
+  url: CHYTREJSI_DANE_PDF_URL,
+};
+
+export const CITATION_PAQ_DANOVY_RAJ: SchemaCitation = {
+  "@type": "Report",
+  name: "Daňový ráj Evropy. Kapitál a majetek na rozdíl od práce takřka nedaníme",
+  author: [
+    {
+      "@type": "Organization",
+      name: "PAQ Research",
+      url: "https://www.paqresearch.cz/",
+    },
+  ],
+  datePublished: "2026-11-16",
+  url: "https://www.paqresearch.cz/post/kapital-majetek/",
+};
+
+export const CITATION_EC_TAXATION_TRENDS: SchemaCitation = {
+  "@type": "CreativeWork",
+  name: "Data on Taxation Trends (DG TAXUD, Evropská komise)",
+  author: [{ "@type": "Organization", name: "Evropská komise — DG TAXUD" }],
+  datePublished: "2026",
+  url: "https://taxation-customs.ec.europa.eu/taxation-1/economic-analysis-taxation/data-taxation-trends_en",
+};
+
+export const CITATION_IROZHLAS_PROKOP: SchemaCitation = {
+  "@type": "NewsArticle",
+  name: "Daníme práci, ale majetek téměř vůbec. Česko je v tom výjimečné, říká sociolog Prokop",
+  author: [{ "@type": "Organization", name: "iROZHLAS.cz (Český rozhlas)" }],
+  datePublished: "2026-11-25",
+  url: "https://www.irozhlas.cz/ekonomika/danime-praci-ale-majetek-temer-vubec-cesko-je-v-tom-vyjimecne-rika-sociolog_2611251700_mst",
+};
+
+export const CITATION_PAQ_SVARCSYSTEM: SchemaCitation = {
+  "@type": "Report",
+  name: "Vláda chystá legalizaci více než 70 % švarcsystému. Zavádí jednu z nejděravějších definic v EU",
+  author: [
+    {
+      "@type": "Organization",
+      name: "PAQ Research",
+      url: "https://www.paqresearch.cz/",
+    },
+  ],
+  datePublished: "2026-09-15",
+  url: "https://www.paqresearch.cz/post/vlada-chysta-legalizaci-vice-nez-70-svarcsystemu-zavadi-jednu-z-nejderavejsi-definic-v-eu/",
+};
+
+export const CITATION_PAQ_OSVC: SchemaCitation = {
+  "@type": "Report",
+  name: "Rovnější zdanění OSVČ",
+  author: [
+    {
+      "@type": "Organization",
+      name: "PAQ Research",
+      url: "https://www.paqresearch.cz/",
+    },
+  ],
+  datePublished: "2025-06",
+  url: "https://www.paqresearch.cz/content/files/2025/06/PAQ_OSVC_Studie-3.pdf",
+};
+
 const OG_ALT_DANOVA_REFORMA =
   "Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici (Hall–Rabushka)";
 const OG_ALT_PITVA_PAQ =
-  "Zjednodušovači, komplikátoři a 224 stran Chytřejších daní — Forenzní audit studie PAQ Research, CVF a IDEA";
+  "Forenzní audit studie Chytřejší daně (PAQ Research, CVF a IDEA)";
+
+const PITVA_PAQ_ABOUT: SchemaEntityRef[] = [
+  ENTITY_CHYTREJSI_DANE,
+  ENTITY_PAQ,
+  ENTITY_CVF,
+  ENTITY_IDEA,
+];
+
+const PITVA_PAQ_CHAPTER_PARENT = {
+  name: "Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně",
+  url: "/blog/zjednodusovaci-a-komplikatori/audit",
+};
+
+const VYZKUM_HR_PARENT = {
+  name: "Hloubkový výzkum Hall–Rabushka Flat Tax",
+  url: "/danova-reforma/vyzkum",
+};
 
 export const DANOVA_REFORMA_DOC: DocMeta = {
   slug: "danova-reforma",
   shortTitle: "Daňová reforma",
   title: "Daňová reforma podle Dekonstrukce státu",
-  seoTitle: "Daňová reforma podle Dekonstrukce státu",
+  seoTitle: "Daňová reforma: Daně na dvě pohlednice",
   description:
-    "Dvě pohlednice, dva parametry (X a Y %). Jak by vypadal nejméně škodlivý daňový systém odolný vůči bipolární poruše státu — pro státisty i anarchisty.",
+    "Daně na dvě pohlednice (Hall–Rabushka): rovná daň se dvěma parametry X a Y %. Nejméně škodlivý systém pro státisty i anarchisty, bez výjimek a záplat.",
+  cardDescription:
+    "Jak by vypadal nejméně škodlivý daňový systém odolný vůči bipolární poruše státu, bez výjimek a záplat.",
   filePath: "content/danova-reforma/index.md",
   url: "/danova-reforma",
   date: "24. 11. 2026",
   isoDate: "2026-11-24",
   publishedTime: "2026-11-24T14:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
+  modifiedIsoDate: "2026-11-30",
   ogImage: "/images/og-danova-reforma.png",
   ogImageAlt: OG_ALT_DANOVA_REFORMA,
+  category: "Publikace",
+  llmsSection: "danova-reforma",
+  sitemapHub: "publikace",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [ENTITY_HALL_RABUSHKA],
+  citation: [CITATION_HALL_RABUSHKA, CITATION_CHYTREJSI_DANE],
 };
 
 export const DOPLNENI_DOC: DocMeta = {
@@ -53,36 +289,56 @@ export const DOPLNENI_DOC: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T10:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
-  modifiedDate: "26. 11. 2026",
-  ogImage: "/images/og-danova-reforma.png",
-  ogImageAlt: OG_ALT_DANOVA_REFORMA,
+  modifiedIsoDate: "2026-11-30",
+  modifiedDate: "30. 11. 2026",
+  ogImage: "/images/og-doplneni.png",
+  ogImageAlt:
+    "Doplnění #1–#9 k Daním na dvě pohlednice — odpovědi na klíčové námitky",
+  category: "Publikace",
+  llmsSection: "danova-reforma",
+  sitemapHub: "publikace",
+  isFlagship: true,
+  sitemapPriority: 0.9,
+  about: [ENTITY_HALL_RABUSHKA],
+  citation: [CITATION_HALL_RABUSHKA],
+  isPartOf: {
+    name: DANOVA_REFORMA_DOC.title,
+    url: DANOVA_REFORMA_DOC.url,
+  },
 };
 
 export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = {
   slug: "proc-stat-dani-uz-zdanene",
   shortTitle: "Proč stát daní už zdaněné?",
   title: "Proč stát daní už zdaněné?",
-  seoTitle: "Proč stát daní už zdaněné?",
+  seoTitle: "Proč stát daní už zdaněné? Úspory a majetek",
   description:
-    "Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.",
+    "Od výplaty, šperků a zlata po exit tax a dědictví. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak daně zjednodušit.",
   filePath: "content/blog/proc-stat-dani-uz-zdanene.md",
   url: "/blog/proc-stat-dani-uz-zdanene",
   date: "29. 11. 2026",
   isoDate: "2026-11-29",
   publishedTime: "2026-11-29T09:00:00+01:00",
+  modifiedIsoDate: "2026-11-30",
   ogImage: "/images/og-proc-stat-dani-uz-zdanene.png",
   ogImageAlt:
     "Proč stát daní už zdaněné? — fiskální mlha, střet dvou modelů a Daně na dvě pohlednice",
+  category: "Esej",
+  llmsSection: "blog-essays",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [ENTITY_HALL_RABUSHKA, ENTITY_CHYTREJSI_DANE],
+  citation: [CITATION_CHYTREJSI_DANE],
 };
 
 export const DANE_TYPOGRAFIE_DOC: DocMeta = {
   slug: "dane-typografie-a-maly-princ",
   shortTitle: "Jak spolu souvisí daně, typografie a Malý princ?",
   title: "Jak spolu souvisí daně, typografie a Malý princ?",
-  seoTitle: "Jak spolu souvisí daně, typografie a Malý princ?",
+  seoTitle: "Jak souvisí daně, typografie a Malý princ?",
   description:
-    "Jak čtyři konstanty v CSS, celočíselná typografická mřížka a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.",
+    "Čtyři konstanty v CSS, celočíselná typografická mřížka a em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.",
   filePath: "content/blog/dane-typografie-a-maly-princ.md",
   url: "/blog/dane-typografie-a-maly-princ",
   date: "28. 11. 2026",
@@ -92,6 +348,12 @@ export const DANE_TYPOGRAFIE_DOC: DocMeta = {
   ogImage: "/images/og-dane-typografie-a-maly-princ.png",
   ogImageAlt:
     "Jak spolu souvisí daně, typografie a Malý princ? — jednoduchost v typografii, v daních i ve státě",
+  category: "Design & stát",
+  llmsSection: "blog-essays",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [ENTITY_HALL_RABUSHKA],
 };
 
 export const SROVNANI_REFOREM_DOC: DocMeta = {
@@ -106,10 +368,16 @@ export const SROVNANI_REFOREM_DOC: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T23:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
+  modifiedIsoDate: "2026-11-30",
   ogImage: "/images/og-srovnani-reforem.png",
-  ogImageAlt:
-    "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
+  ogImageAlt: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
+  category: "Srovnání",
+  llmsSection: "blog-essays",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [ENTITY_HALL_RABUSHKA, ...PITVA_PAQ_ABOUT],
+  citation: [CITATION_CHYTREJSI_DANE, CITATION_HALL_RABUSHKA],
 };
 
 export const PITVA_PAQ_ESSAY: DocMeta = {
@@ -117,17 +385,24 @@ export const PITVA_PAQ_ESSAY: DocMeta = {
   code: "Esej",
   shortTitle: "Zjednodušovači a komplikátoři",
   title: "Zjednodušovači, komplikátoři a 224 stran Chytřejších daní",
-  seoTitle: "Zjednodušovači, komplikátoři a Chytřejší daně",
+  seoTitle: "Komplikátoři a 224 stran Chytřejších daní",
   description:
-    "Proč 224stránková studie PAQ Research, CVF a IDEA místo zjednodušení od základů lepí přes třicet záplat, kde se kapitoly perou a v čem mají autoři pravdu.",
+    "Proč 224stránková studie PAQ Research, CVF a IDEA při CERGE-EI místo zjednodušení lepí přes 30 záplat, kde si protiřečí a v čem mají autoři pravdu.",
   filePath: "content/blog/zjednodusovaci-a-komplikatori/index.md",
   url: "/blog/zjednodusovaci-a-komplikatori",
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T14:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
+  modifiedIsoDate: "2026-11-30",
   ogImage: "/images/og-pitva-paq.png",
   ogImageAlt: OG_ALT_PITVA_PAQ,
+  category: "Esej & forenzní audit",
+  llmsSection: "pitva-paq",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: PITVA_PAQ_ABOUT,
+  citation: [CITATION_CHYTREJSI_DANE],
 };
 
 export const PITVA_PAQ_MAIN: DocMeta = {
@@ -138,16 +413,24 @@ export const PITVA_PAQ_MAIN: DocMeta = {
     "Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně (PAQ Research, CVF a IDEA)",
   seoTitle: "Pitva Chytřejších daní (PAQ, CVF, IDEA)",
   description:
-    "Forenzní audit 224stránkové studie Chytřejší daně (PAQ, CVF, IDEA): tabulky, výpočty, katalog 12 chyb, citace a srovnání se dvěma pohlednicemi.",
+    "Forenzní audit 224 stran Chytřejších daní (PAQ Research, CVF, IDEA při CERGE-EI): výpočty, katalog 12 chyb, citace a srovnání se dvěma pohlednicemi.",
   filePath: "content/blog/zjednodusovaci-a-komplikatori/audit.md",
   url: "/blog/zjednodusovaci-a-komplikatori/audit",
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T12:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
+  modifiedIsoDate: "2026-11-30",
   pages: "224 stran studie",
-  ogImage: "/images/og-pitva-paq.png",
-  ogImageAlt: OG_ALT_PITVA_PAQ,
+  ogImage: "/images/og-audit-chytrejsi-dane.png",
+  ogImageAlt:
+    "Forenzní audit studie Chytřejší daně (224 stran) — šestikapitolová pitva návrhu PAQ Research, CVF a IDEA",
+  category: "Forenzní audit",
+  llmsSection: "pitva-paq",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: PITVA_PAQ_ABOUT,
+  citation: [CITATION_CHYTREJSI_DANE],
 };
 
 export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
@@ -156,110 +439,156 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     code: "01",
     shortTitle: "Rámování a alternativy",
     title:
-      "Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ",
+      "Audit Chytřejších daní — Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ",
     seoTitle: "Audit Chytřejších daní · Kap. 1: Rámování",
     description:
       "Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.",
-    filePath: "content/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy.md",
+    filePath:
+      "content/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy.md",
     url: "/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     pages: "str. 1–66",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
+    category: "Forenzní audit",
+    llmsSection: "pitva-paq",
+    sitemapHub: "blog",
+    sitemapPriority: 0.8,
+    about: PITVA_PAQ_ABOUT,
+    citation: [CITATION_CHYTREJSI_DANE],
+    isPartOf: PITVA_PAQ_CHAPTER_PARENT,
   },
   {
     slug: "02-zdaneni-prace",
     code: "02",
     shortTitle: "Zdanění práce",
-    title: "Kapitola 2: Zdanění práce",
+    title: "Audit Chytřejších daní — Kapitola 2: Zdanění práce",
     seoTitle: "Audit Chytřejších daní · Kap. 2: Práce",
     description:
-      "Audit kapitoly 2 (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.",
+      "Audit kap. 2 Chytřejších daní (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace.md",
     url: "/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     pages: "str. 67–97",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
+    category: "Forenzní audit",
+    llmsSection: "pitva-paq",
+    sitemapHub: "blog",
+    sitemapPriority: 0.8,
+    about: PITVA_PAQ_ABOUT,
+    citation: [CITATION_CHYTREJSI_DANE],
+    isPartOf: PITVA_PAQ_CHAPTER_PARENT,
   },
   {
     slug: "03-zdaneni-spotreby",
     code: "03",
     shortTitle: "Zdanění spotřeby",
-    title: "Kapitola 3: Zdanění spotřeby",
+    title: "Audit Chytřejších daní — Kapitola 3: Zdanění spotřeby",
     seoTitle: "Audit Chytřejších daní · Kap. 3: Spotřeba",
     description:
-      "Audit kapitoly 3 (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.",
-    filePath: "content/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby.md",
+      "Audit kap. 3 Chytřejších daní (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.",
+    filePath:
+      "content/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby.md",
     url: "/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     pages: "str. 98–135",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
+    category: "Forenzní audit",
+    llmsSection: "pitva-paq",
+    sitemapHub: "blog",
+    sitemapPriority: 0.8,
+    about: PITVA_PAQ_ABOUT,
+    citation: [CITATION_CHYTREJSI_DANE],
+    isPartOf: PITVA_PAQ_CHAPTER_PARENT,
   },
   {
     slug: "04-zdaneni-majetku",
     code: "04",
     shortTitle: "Zdanění majetku",
-    title: "Kapitola 4: Zdanění majetku",
+    title: "Audit Chytřejších daní — Kapitola 4: Zdanění majetku",
     seoTitle: "Audit Chytřejších daní · Kap. 4: Majetek",
     description:
-      "Audit kapitoly 4 (str. 136–182): cenové mapy pozemků, nelikvidita vlastníků, 8 cenových skupin katastrálních území, dědická daň, daň z bohatství a exit tax.",
-    filePath: "content/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku.md",
+      "Audit kap. 4 Chytřejších daní (str. 136–182): daň z nemovitostí a cenové mapy pozemků, nelikvidita vlastníků, dědická daň, daň z bohatství a exit tax.",
+    filePath:
+      "content/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku.md",
     url: "/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     pages: "str. 136–182",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
+    category: "Forenzní audit",
+    llmsSection: "pitva-paq",
+    sitemapHub: "blog",
+    sitemapPriority: 0.8,
+    about: PITVA_PAQ_ABOUT,
+    citation: [CITATION_CHYTREJSI_DANE],
+    isPartOf: PITVA_PAQ_CHAPTER_PARENT,
   },
   {
     slug: "05-zdaneni-firem",
     code: "05",
     shortTitle: "Zdanění zisků firem",
-    title: "Kapitola 5: Zdanění zisků firem",
+    title: "Audit Chytřejších daní — Kapitola 5: Zdanění zisků firem",
     seoTitle: "Audit Chytřejších daní · Kap. 5: Firmy",
     description:
-      "Audit kapitoly 5 (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a etatistickým vybíráním vítězů.",
+      "Audit kap. 5 Chytřejších daní (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a vybíráním vítězů.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem.md",
     url: "/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     pages: "str. 183–202",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
+    category: "Forenzní audit",
+    llmsSection: "pitva-paq",
+    sitemapHub: "blog",
+    sitemapPriority: 0.8,
+    about: PITVA_PAQ_ABOUT,
+    citation: [CITATION_CHYTREJSI_DANE],
+    isPartOf: PITVA_PAQ_CHAPTER_PARENT,
   },
   {
     slug: "06-metodika-a-obskurantismus",
     code: "06",
     shortTitle: "Metodika a obskurantismus",
     title:
-      "Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
+      "Audit Chytřejších daní — Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
     seoTitle: "Audit Chytřejších daní · Kap. 6: Metodika",
     description:
-      "Audit příloh (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření tvrdých čísel studie.",
-    filePath: "content/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus.md",
+      "Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.",
+    filePath:
+      "content/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus.md",
     url: "/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     pages: "str. 203–222",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
+    category: "Forenzní audit",
+    llmsSection: "pitva-paq",
+    sitemapHub: "blog",
+    sitemapPriority: 0.8,
+    about: PITVA_PAQ_ABOUT,
+    citation: [CITATION_CHYTREJSI_DANE],
+    isPartOf: PITVA_PAQ_CHAPTER_PARENT,
   },
 ];
 
@@ -270,16 +599,23 @@ export const PITVA_PAQ_DANOVY_RAJ: DocMeta = {
   title: "Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)",
   seoTitle: "Fact-check: Daňový ráj Evropy (PAQ 2026)",
   description:
-    "Fact-check PAQ Daňový ráj Evropy (11/2026): s DPPO k ukazateli PAQ (bez OSVČ) je ČR na mediánu EU27 (5,62 % HDP), bez windfall (~5,17 %) nad sousedy.",
+    "Fact-check PAQ Research Daňový ráj Evropy: s firemní daní je zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax).",
   filePath: "content/blog/fact-check-danovy-raj-evropy.md",
   url: "/blog/fact-check-danovy-raj-evropy",
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T16:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
+  modifiedIsoDate: "2026-11-30",
   pages: "Studie PAQ 11/2026",
   ogImage: "/images/og-danovy-raj-evropy.png",
   ogImageAlt: "Fact-check studie PAQ Research Daňový ráj Evropy (11/2026)",
+  category: "Fact-check",
+  llmsSection: "fact-checks",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.9,
+  about: [ENTITY_PAQ, ENTITY_PROKOP],
+  citation: [CITATION_PAQ_DANOVY_RAJ, CITATION_EC_TAXATION_TRENDS],
 };
 
 export const PITVA_PAQ_IROZHLAS: DocMeta = {
@@ -287,7 +623,7 @@ export const PITVA_PAQ_IROZHLAS: DocMeta = {
   code: "08",
   shortTitle: "Fact-check iROZHLASu (11/2026)",
   title: "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
-  seoTitle: "Fact-check: „Daníme práci, ale majetek téměř vůbec?“",
+  seoTitle: "Fact-check: Prokop a zdanění majetku",
   description:
     "48 záznamů Daniela Prokopa v ČRo za 12 měsíců, týdenní pořad bez oponenta a fact-check titulku i 9 klíčových výroků z rozhovoru na iROZHLASu.",
   filePath: "content/blog/danime-praci-ale-majetek-temer-vubec.md",
@@ -295,9 +631,16 @@ export const PITVA_PAQ_IROZHLAS: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T20:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
+  modifiedIsoDate: "2026-11-30",
   ogImage: "/images/og-irozhlas-prokop.png",
   ogImageAlt: "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
+  category: "Fact-check",
+  llmsSection: "fact-checks",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [ENTITY_PROKOP, ENTITY_PAQ],
+  citation: [CITATION_IROZHLAS_PROKOP, CITATION_PAQ_DANOVY_RAJ],
 };
 
 export const PITVA_PAQ_SVARCSYSTEM: DocMeta = {
@@ -306,7 +649,7 @@ export const PITVA_PAQ_SVARCSYSTEM: DocMeta = {
   shortTitle: "Fact-check: Švarcsystém (PAQ)",
   title:
     "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
-  seoTitle: "Fact-check: Studie PAQ Research o švarcsystému",
+  seoTitle: "Švarcsystém: fact-check studie PAQ Research",
   description:
     "Fact-check studie PAQ Research o švarcsystému: fantom „určené pracovní doby“, 10× chyba u HDP, data Eurostatu i proč stačí dobrovolný zákoník práce.",
   filePath: "content/blog/fact-check-svarcsystem.md",
@@ -314,10 +657,18 @@ export const PITVA_PAQ_SVARCSYSTEM: DocMeta = {
   date: "26. 11. 2026",
   isoDate: "2026-11-26",
   publishedTime: "2026-11-26T21:00:00+01:00",
+  modifiedIsoDate: "2026-11-30",
   pages: "Studie PAQ 9/2026",
   ogImage: "/images/og-svarcsystem.png",
   ogImageAlt:
     "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
+  category: "Fact-check",
+  llmsSection: "fact-checks",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [ENTITY_PAQ, ENTITY_PROKOP],
+  citation: [CITATION_PAQ_SVARCSYSTEM, CITATION_PAQ_OSVC],
 };
 
 export const PITVA_PAQ_ALL: DocMeta[] = [
@@ -336,17 +687,25 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     shortTitle: "Mechanika a okrajové případy",
     title:
       "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
-    seoTitle: "Hall–Rabushka 01: Mechanika a okrajové případy",
+    seoTitle: "Hall–Rabushka 01: Mechanika rovné daně",
     description:
       "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
-    filePath: "content/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.md",
+    filePath:
+      "content/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.md",
     url: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
+    category: "Výzkum Hall–Rabushka",
+    llmsSection: "danova-reforma",
+    sitemapHub: "vyzkum",
+    sitemapPriority: 0.8,
+    about: [ENTITY_HALL_RABUSHKA],
+    citation: [CITATION_HALL_RABUSHKA],
+    isPartOf: VYZKUM_HR_PARENT,
   },
   {
     slug: "06-hr-praxe-ve-svete-a-historie",
@@ -357,14 +716,22 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     seoTitle: "Hall–Rabushka 02: Praxe ve světě a historie",
     description:
       "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a compliance nákladech.",
-    filePath: "content/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.md",
+    filePath:
+      "content/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.md",
     url: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
+    category: "Výzkum Hall–Rabushka",
+    llmsSection: "danova-reforma",
+    sitemapHub: "vyzkum",
+    sitemapPriority: 0.8,
+    about: [ENTITY_HALL_RABUSHKA],
+    citation: [CITATION_HALL_RABUSHKA],
+    isPartOf: VYZKUM_HR_PARENT,
   },
   {
     slug: "07-hr-cesko-eu-a-makro-cisla",
@@ -380,9 +747,16 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
+    category: "Výzkum Hall–Rabushka",
+    llmsSection: "danova-reforma",
+    sitemapHub: "vyzkum",
+    sitemapPriority: 0.8,
+    about: [ENTITY_HALL_RABUSHKA],
+    citation: [CITATION_HALL_RABUSHKA],
+    isPartOf: VYZKUM_HR_PARENT,
   },
   {
     slug: "08-hr-kritika-a-protiargumenty",
@@ -398,9 +772,16 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
+    category: "Výzkum Hall–Rabushka",
+    llmsSection: "danova-reforma",
+    sitemapHub: "vyzkum",
+    sitemapPriority: 0.8,
+    about: [ENTITY_HALL_RABUSHKA],
+    citation: [CITATION_HALL_RABUSHKA],
+    isPartOf: VYZKUM_HR_PARENT,
   },
   {
     slug: "09-hr-dph-obchod-a-hacky",
@@ -416,11 +797,185 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-11-30",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
+    category: "Výzkum Hall–Rabushka",
+    llmsSection: "danova-reforma",
+    sitemapHub: "vyzkum",
+    sitemapPriority: 0.8,
+    about: [ENTITY_HALL_RABUSHKA],
+    citation: [CITATION_HALL_RABUSHKA],
+    isPartOf: VYZKUM_HR_PARENT,
   },
 ];
+
+/** Single source of truth for all Markdown documents on the site. */
+export const ALL_DOCS: DocMeta[] = [
+  PROC_STAT_DANI_UZ_ZDANENE_DOC,
+  DANE_TYPOGRAFIE_DOC,
+  PITVA_PAQ_SVARCSYSTEM,
+  SROVNANI_REFOREM_DOC,
+  PITVA_PAQ_IROZHLAS,
+  PITVA_PAQ_ESSAY,
+  DANOVA_REFORMA_DOC,
+  DOPLNENI_DOC,
+  PITVA_PAQ_MAIN,
+  PITVA_PAQ_DANOVY_RAJ,
+  ...PITVA_PAQ_CHAPTERS,
+  ...VYZKUM_HR_STUDIES,
+];
+
+/** Flagship Markdown texts included in full in public/llms-full.txt (derived from ALL_DOCS). */
+export const FLAGSHIP_DOCS: DocMeta[] = ALL_DOCS.filter(
+  (doc) => doc.isFlagship,
+);
+
+const VYZKUM_RANGE = `01–${String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}`;
+
+/** Single source of truth for all TSX-only indexable routes. */
+export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
+  {
+    url: "/",
+    title: "Úvod",
+    absoluteTitle:
+      "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda",
+    description: SITE_DESCRIPTION,
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: DEFAULT_OG_ALT,
+    isoDate: "2026-11-24",
+    modifiedIsoDate: "2026-11-29",
+    sitemapPriority: 1.0,
+    llmsSection: "main",
+  },
+  {
+    url: "/publikace",
+    title: "Publikace",
+    seoTitle: "Publikace: daňová reforma a výzkum",
+    description: `Vlajkové publikace a výzkumné texty think-tanku Dekonstrukce státu: Daňová reforma na dvě pohlednice (včetně ${VYZKUM_HR_STUDIES.length} podkladových studií) a Manifest.`,
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: DEFAULT_OG_ALT,
+    isoDate: "2026-11-24",
+    modifiedIsoDate: "2026-11-26",
+    sitemapPriority: 0.9,
+    llmsSection: "main",
+  },
+  {
+    url: "/blog",
+    title: "Blog",
+    seoTitle: "Blog: eseje, audity a fact-checky o daních",
+    description:
+      "Eseje, forenzní audity a fact-checky Dekonstrukce státu: daně, složitost státu a rozbory daňových studií PAQ Research, CVF a IDEA při CERGE-EI.",
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: DEFAULT_OG_ALT,
+    isoDate: "2026-11-25",
+    modifiedIsoDate: "2026-11-29",
+    sitemapPriority: 0.9,
+    llmsSection: "main",
+  },
+  {
+    url: "/o-autorovi",
+    title: "O autorovi & Press Kit",
+    seoTitle: "O autorovi & Press Kit — Daniel Steigerwald",
+    description:
+      "Daniel Steigerwald — zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.",
+    ogImage: "/images/og-o-autorovi.png",
+    ogImageAlt: "Daniel Steigerwald — O autorovi, Press & Speaker Kit",
+    isoDate: "2026-11-24",
+    modifiedIsoDate: "2026-11-26",
+    sitemapPriority: 0.8,
+    llmsSection: "main",
+  },
+  {
+    url: "/media",
+    title: "Média, rozhovory a přednášky",
+    seoTitle: "Rozhovory a přednášky — Daniel Steigerwald",
+    description:
+      "Vybrané debaty, rozhovory a konferenční přednášky Daniela Steigerwalda k dekonstrukci státu, daňové reformě, demonopolizaci a zdravým penězům.",
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: DEFAULT_OG_ALT,
+    isoDate: "2026-11-24",
+    modifiedIsoDate: "2026-11-29",
+    sitemapPriority: 0.8,
+    llmsSection: "main",
+  },
+  {
+    url: "/podpora",
+    title: "Podpora",
+    seoTitle: "Podpořte nezávislý výzkum (0 Kč od státu)",
+    description:
+      "Podpořte nezávislý výzkum Dekonstrukce státu bez státních dotací, grantů a zakázek. Dobrovolný příspěvek bankovním převodem nebo přes QR Platbu.",
+    ogImage: "/images/og-podpora.png",
+    ogImageAlt:
+      "Podpořte Dekonstrukci státu — 0 Kč od státu, bankovní převod a QR Platba",
+    isoDate: "2026-11-24",
+    modifiedIsoDate: "2026-11-27",
+    sitemapPriority: 0.8,
+    llmsSection: "main",
+  },
+  {
+    url: "/manifest",
+    title: "Manifest dekonstrukce státu (návrh)",
+    absoluteTitle: "Manifest dekonstrukce státu (návrh)",
+    description:
+      "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.",
+    type: "article",
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: "Manifest dekonstrukce státu (návrh) — Daniel Steigerwald",
+    isoDate: "2020-09-01",
+    publishedTime: "2020-09-01T12:00:00+02:00",
+    modifiedIsoDate: "2020-09-01",
+    sitemapPriority: 0.8,
+    sitemapHub: "publikace",
+    llmsSection: "main",
+    includeInRss: true,
+    category: "Publikace",
+  },
+  {
+    url: "/danova-reforma/implementace-eu",
+    title: "Daňová reforma: Realistická implementace pro Česko v rámci EU",
+    seoTitle: "Daňová reforma: Implementace pro Česko v EU",
+    description:
+      "Jak převést dvě pohlednice (Hall–Rabushka) do praxe v EU: jednotná 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely a pojistky.",
+    type: "article",
+    ogImage: "/images/og-implementace-eu.png",
+    ogImageAlt: "Daňová reforma: Realistická implementace pro Česko v rámci EU",
+    date: "25. 11. 2026",
+    isoDate: "2026-11-25",
+    publishedTime: "2026-11-25T11:00:00+01:00",
+    modifiedIsoDate: "2026-11-30",
+    sitemapPriority: 0.85,
+    sitemapHub: "publikace",
+    llmsSection: "danova-reforma",
+    includeInRss: true,
+    category: "Publikace",
+  },
+  {
+    url: "/danova-reforma/vyzkum",
+    title: `Hloubkový výzkum Hall–Rabushka Flat Tax (studie ${VYZKUM_RANGE})`,
+    seoTitle: `Výzkum Hall–Rabushka Flat Tax (${VYZKUM_RANGE})`,
+    description:
+      "Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a 15% DPH v obchodě.",
+    ogImage: "/images/og-danova-reforma.png",
+    ogImageAlt: OG_ALT_DANOVA_REFORMA,
+    isoDate: "2026-11-24",
+    publishedTime: "2026-11-24T12:00:00+01:00",
+    modifiedIsoDate: "2026-11-26",
+    sitemapPriority: 0.85,
+    sitemapHub: "publikace",
+    llmsSection: "danova-reforma",
+    includeInRss: true,
+    category: "Výzkum Hall–Rabushka",
+  },
+];
+
+export function getStaticPageMeta(url: string): StaticSitePageMeta {
+  const page = STATIC_SITE_PAGES.find((item) => item.url === url);
+  if (!page) {
+    throw new Error(`Unknown static site page URL: "${url}"`);
+  }
+  return page;
+}
 
 export function getPitvaChapter(slug: string): DocMeta | undefined {
   return PITVA_PAQ_CHAPTERS.find((doc) => doc.slug === slug);

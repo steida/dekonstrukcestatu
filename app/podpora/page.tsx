@@ -4,12 +4,13 @@ import { CopyValue } from "@/components/CopyValue";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
 import {
+  AUTHOR_PERSON_LD,
   buildBreadcrumbList,
   JsonLd,
   ORGANIZATION_LD,
 } from "@/components/JsonLd";
-import { SITE_URL } from "@/lib/documents";
-import { buildPageMetadata } from "@/lib/metadata";
+import { getStaticPageMeta, SITE_URL } from "@/lib/documents";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 import {
   BANK_ACCOUNT,
   BANK_ACCOUNT_NUMBER,
@@ -20,12 +21,9 @@ import {
   paymentQrSvg,
 } from "@/lib/payment";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/podpora",
-  title: "Podpora",
-  description:
-    "Podpořte nezávislý výzkum think-tanku Dekonstrukce státu. Funguje bez jakýchkoli státních dotací, grantů i zakázek — dobrovolný bankovní převod a QR Platba.",
-  image: "/images/og-podpora.png",
+const PAGE_META = getStaticPageMeta("/podpora");
+
+export const metadata: Metadata = buildStaticPageMetadata(PAGE_META, {
   imageAlt: `Podpořte Dekonstrukci státu — 0 Kč od státu, účet ${BANK_ACCOUNT} a QR Platba`,
 });
 
@@ -41,11 +39,11 @@ export default function PodporaPage() {
               "@id": `${SITE_URL}/podpora#webpage`,
               url: `${SITE_URL}/podpora`,
               name: "Podpořte Dekonstrukci státu",
-              description:
-                "Dobrovolná podpora nezávislého think-tanku Dekonstrukce státu bez jakýchkoli peněz od státu.",
+              description: PAGE_META.description,
               inLanguage: "cs-CZ",
             },
             ORGANIZATION_LD,
+            AUTHOR_PERSON_LD,
             buildBreadcrumbList([
               { name: "Domů", path: "/" },
               { name: "Podpora", path: "/podpora" },

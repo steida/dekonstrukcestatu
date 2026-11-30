@@ -1,55 +1,62 @@
 # Dekonstrukce státu
 
-> Nezávislý český think-tank Daniela Steigerwalda zaměřený na odstraňování složitosti státu, daňovou jednoduchost a institucionální reformy.
+> Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.
 
 - Web: https://www.dekonstrukcestatu.cz
 - Autor: Daniel Steigerwald — programátor (Evolu) a zakladatel Dekonstrukce státu (https://www.dekonstrukcestatu.cz/o-autorovi · https://x.com/steidacz)
 - Kontakt (podcasty, debaty, přednášky): daniel@steigerwald.cz
 - GitHub: https://github.com/steida/dekonstrukcestatu
+- Sitemap: https://www.dekonstrukcestatu.cz/sitemap.xml
 - RSS: https://www.dekonstrukcestatu.cz/rss.xml
-- Výběr hlavních textů v plném znění (10 z 23 článků): https://www.dekonstrukcestatu.cz/llms-full.txt
+- Výběr hlavních textů v plném znění (11 z 23 článků): https://www.dekonstrukcestatu.cz/llms-full.txt
+
+## Klíčová témata, pozice a sledované instituce
+
+- **Východisko Dekonstrukce státu:** Velikost státu a míra přerozdělování jsou politickou volbou občanů, nikoli vědeckým výsledkem. Think-tank Daniela Steigerwalda neříká, kolik má stát vybírat — ukazuje skutečnou cenovku státu, trade-offy a jednodušší řešení.
+- **Vlajkový návrh (*Daně na dvě pohlednice*):** Daňová reforma podle modelu **Hall–Rabushka Flat Tax** (Robert E. Hall a Alvin Rabushka) — sloučení přímých daní a povinných odvodů do dvou formulářů a dvou parametrů (**X** nezdanitelné minimum, **Y %** jednotná sazba), včetně realistické implementace pro Česko uvnitř pravidel EU.
+- **Pitvané studie a sledované instituce:** Forenzní audity a fact-checky studie *Chytřejší daně* (2025) od konsorcia **PAQ Research**, **Centra veřejných financí (CVF)** a **IDEA při CERGE-EI** (editoři Petr Vilím, Markéta Malá a Daniel Prokop), dále fact-checky dílčích studií **PAQ Research** (*Daňový ráj Evropy*, *švarcsystém*) a rozhovoru Daniela Prokopa na iROZHLASu, ověřované proti primárním datům **Ministerstva financí ČR (MF ČR)**, ČSÚ, Eurostatu / DG TAXUD a OECD.
 
 ## Hlavní stránky
 
-- [Úvod](https://www.dekonstrukcestatu.cz): Představení think-tanku, výběr textů, rozhovory a podpora projektu.
-- [Publikace](https://www.dekonstrukcestatu.cz/publikace): Hlavní programové a výzkumné publikace (Daňová reforma, 5 studií Hall–Rabushka, Manifest).
-- [Blog](https://www.dekonstrukcestatu.cz/blog): Eseje, forenzní audity a fact-checky (Chytřejší daně, Daňový ráj Evropy, švarcsystém).
-- [O autorovi & Press Kit](https://www.dekonstrukcestatu.cz/o-autorovi): Daniel Steigerwald — profil, témata pro debaty a podklady pro média.
-- [Média, rozhovory a přednášky](https://www.dekonstrukcestatu.cz/media): Výběr debat a přednášek k dekonstrukci státu, daním a demonopolizaci.
-- [Podpora](https://www.dekonstrukcestatu.cz/podpora): Dobrovolná podpora nezávislého výzkumu bez státních peněz (bankovní převod, QR Platba).
-- [Manifest dekonstrukce státu (návrh)](https://www.dekonstrukcestatu.cz/manifest): Základní esej o problému složitosti státu, jeho dekonstrukci a odpovědích v listárně.
+- [Úvod](https://www.dekonstrukcestatu.cz): Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.
+- [Publikace](https://www.dekonstrukcestatu.cz/publikace): Vlajkové publikace a výzkumné texty think-tanku Dekonstrukce státu: Daňová reforma na dvě pohlednice (včetně 5 podkladových studií) a Manifest.
+- [Blog](https://www.dekonstrukcestatu.cz/blog): Eseje, forenzní audity a fact-checky Dekonstrukce státu: daně, složitost státu a rozbory daňových studií PAQ Research, CVF a IDEA při CERGE-EI.
+- [O autorovi & Press Kit](https://www.dekonstrukcestatu.cz/o-autorovi): Daniel Steigerwald — zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.
+- [Média, rozhovory a přednášky](https://www.dekonstrukcestatu.cz/media): Vybrané debaty, rozhovory a konferenční přednášky Daniela Steigerwalda k dekonstrukci státu, daňové reformě, demonopolizaci a zdravým penězům.
+- [Podpora](https://www.dekonstrukcestatu.cz/podpora): Podpořte nezávislý výzkum Dekonstrukce státu bez státních dotací, grantů a zakázek. Dobrovolný příspěvek bankovním převodem nebo přes QR Platbu.
+- [Manifest dekonstrukce státu (návrh)](https://www.dekonstrukcestatu.cz/manifest): První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.
 
 ## Blog — Eseje a srovnání
 
-- [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene): Od výplaty, šperků a zlata až po opuštění republiky a smrt. Proč vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak systém zjednodušit.
-- [Jak spolu souvisí daně, typografie a Malý princ?](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ): Jak čtyři konstanty v CSS, celočíselná typografická mřížka (1rlh) a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice — proč jednoduchost a přirozené hranice fungují v typografii, v daních i ve státě (včetně živé mřížky a ukázek kódu).
-- [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane): Férové tříminutové srovnání dvou pohlednic (Hall–Rabushka) a 224stránkové studie Chytřejší daně (PAQ Research, CVF a IDEA, 2025) — tabulka v 8 oblastech, shody i zásadní rozdíly.
+- [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene): Od výplaty, šperků a zlata po exit tax a dědictví. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak daně zjednodušit.
+- [Jak spolu souvisí daně, typografie a Malý princ?](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ): Čtyři konstanty v CSS, celočíselná typografická mřížka a em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.
+- [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane): Férové tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): tabulka v 8 oblastech, shody i zásadní rozdíly.
 
 ## Fact-checky PAQ Research (11/2026)
 
-- [Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem): Forenzní ověření studie PAQ Research o švarcsystému (15. 9. 2026, rev. 24. 9. 2026) proti sněmovnímu tisku ST 300/0, Eurostatu, rozsudku NSS 22 Ads 168/2025-51 i datům OECD — fantom „určené pracovní doby“, 10násobná chyba u HDP, chybné srovnání s EU a proč místo zákazů stačí dobrovolný zákoník práce a sjednocené daně na dvou pohlednicích.
-- [„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)](https://www.dekonstrukcestatu.cz/blog/danime-praci-ale-majetek-temer-vubec): 48 záznamů Daniela Prokopa v Českém rozhlase za 12 měsíců, pravidelný týdenní pořad bez oponenta a fact-check titulku a 9 klíčových výroků z rozhovoru na iROZHLASu (25. 11. 2026).
-- [Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)](https://www.dekonstrukcestatu.cz/blog/fact-check-danovy-raj-evropy): Datové a metodologické ověření listopadové studie PAQ Research (2026) debatované v DVTV — po započtení DPPO (4,46 % HDP, 5. nejvyšší výběr v EU) k ukazateli PAQ (bez OSVČ) je Česko přesně na mediánu EU27 (5,62 % HDP) a i bez dočasné daně z neočekávaných zisků (~5,17 %) vybírá víc než všichni sousedé (v celkovém ukazateli EK vč. OSVČ 17. z 27).
+- [Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem): Fact-check studie PAQ Research o švarcsystému: fantom „určené pracovní doby“, 10× chyba u HDP, data Eurostatu i proč stačí dobrovolný zákoník práce.
+- [„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)](https://www.dekonstrukcestatu.cz/blog/danime-praci-ale-majetek-temer-vubec): 48 záznamů Daniela Prokopa v ČRo za 12 měsíců, týdenní pořad bez oponenta a fact-check titulku i 9 klíčových výroků z rozhovoru na iROZHLASu.
+- [Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)](https://www.dekonstrukcestatu.cz/blog/fact-check-danovy-raj-evropy): Fact-check PAQ Research Daňový ráj Evropy: s firemní daní je zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax).
 
-## Pitva studie Chytřejší daně (PAQ Research, CVF a IDEA, 2025)
+## Pitva studie Chytřejší daně (PAQ Research, CVF, IDEA)
 
-- [Zjednodušovači, komplikátoři a 224 stran Chytřejších daní](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori): Hlavní esej o zbytečné složitosti v daních, švech mezi kapitolami studie Chytřejší daně, černé skříňce modelů a férovém účtu, kde mají autoři pravdu.
-- [Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně (PAQ Research, CVF a IDEA)](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/audit): Hlavní forenzní syntéza (00) se všemi tabulkami, výpočty, katalogem 12 chyb a rozcestníkem na ověřené citace v kapitolových auditech.
-  - [01 — Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy)
-  - [02 — Kapitola 2: Zdanění práce](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace)
-  - [03 — Kapitola 3: Zdanění spotřeby](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby)
-  - [04 — Kapitola 4: Zdanění majetku](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku)
-  - [05 — Kapitola 5: Zdanění zisků firem](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem)
-  - [06 — Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus)
+- [Zjednodušovači, komplikátoři a 224 stran Chytřejších daní](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori): Proč 224stránková studie PAQ Research, CVF a IDEA při CERGE-EI místo zjednodušení lepí přes 30 záplat, kde si protiřečí a v čem mají autoři pravdu.
+- [Komplikátoři v praxi: šestikapitolová pitva studie Chytřejší daně (PAQ Research, CVF a IDEA)](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/audit): Forenzní audit 224 stran Chytřejších daní (PAQ Research, CVF, IDEA při CERGE-EI): výpočty, katalog 12 chyb, citace a srovnání se dvěma pohlednicemi.
+  - [Audit Chytřejších daní — Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy): Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.
+  - [Audit Chytřejších daní — Kapitola 2: Zdanění práce](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace): Audit kap. 2 Chytřejších daní (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.
+  - [Audit Chytřejších daní — Kapitola 3: Zdanění spotřeby](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby): Audit kap. 3 Chytřejších daní (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.
+  - [Audit Chytřejších daní — Kapitola 4: Zdanění majetku](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku): Audit kap. 4 Chytřejších daní (str. 136–182): daň z nemovitostí a cenové mapy pozemků, nelikvidita vlastníků, dědická daň, daň z bohatství a exit tax.
+  - [Audit Chytřejších daní — Kapitola 5: Zdanění zisků firem](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem): Audit kap. 5 Chytřejších daní (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a vybíráním vítězů.
+  - [Audit Chytřejších daní — Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus): Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.
 
-## Daňová reforma podle Dekonstrukce státu
+## Daňová reforma podle Dekonstrukce státu (Daně na dvě pohlednice · Hall–Rabushka Flat Tax)
 
-- [Daňová reforma podle Dekonstrukce státu](https://www.dekonstrukcestatu.cz/danova-reforma): Hlavní text — dvě pohlednice, dva parametry (X a Y %), systém podle modelu Hall–Rabushka Flat Tax a ankap okénko.
-- [Doplnění k článku „Daňová reforma podle Dekonstrukce státu“](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni): Průběžný archiv zpřesnění a odpovědí na námitky z diskuse (ztráty z odpisů, OSVČ, dvě pohlednice, dividendy, 15% DPH v EU, pojišťovny, kapitálové výnosy a rodiny s dětmi).
-- [Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum): Pět hloubkových ekonomických, právních a historických studií k modelu Hall–Rabushka Flat Tax.
-  - [01 — Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady)
-  - [02 — Hall–Rabushka Flat Tax a příbuzné daňové reformy v reálném světě: historie, data a empirické lekce](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie)
-  - [03 — Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)
-  - [04 — Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty)
-  - [05 — Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky)
-- [Daňová reforma: Realistická implementace pro Česko v rámci EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu): Šest rozpracovaných okruhů pro realistické nasazení dvou pohlednic v rámci pravidel EU (orientační sazba Y ≈ 44–62 % při dnešním výběru daní a pojistného vedle 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely (ES) č. 883/2004 a Pl. ÚS 8/07, přechodová pravidla a pojistky proti lobbistům).
+- [Daňová reforma podle Dekonstrukce státu](https://www.dekonstrukcestatu.cz/danova-reforma): Daně na dvě pohlednice (Hall–Rabushka): rovná daň se dvěma parametry X a Y %. Nejméně škodlivý systém pro státisty i anarchisty, bez výjimek a záplat.
+- [Doplnění k článku „Daňová reforma podle Dekonstrukce státu“](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni): Odpovědi na námitky z diskuse: přenos ztrát, OSVČ, dvě pohlednice, dividendy, 15% DPH v EU, pojišťovny, 0 % z kapitálových výnosů a rodiny s dětmi.
+- [Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum): Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a 15% DPH v obchodě.
+  - [01 — Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady): Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.
+  - [02 — Hall–Rabushka Flat Tax a příbuzné daňové reformy v reálném světě: historie, data a empirické lekce](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie): Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a compliance nákladech.
+  - [03 — Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla): Makroekonomický propočet sazeb (X, Y %) pro 3bilionový český stát, 15% DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.
+  - [04 — Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty): Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy — 5 hlavních min a 15 nejtvrdších otázek.
+  - [05 — Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky): Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jen 15% DPH s hotovostním režimem.
+- [Daňová reforma: Realistická implementace pro Česko v rámci EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu): Jak převést dvě pohlednice (Hall–Rabushka) do praxe v EU: jednotná 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely a pojistky.

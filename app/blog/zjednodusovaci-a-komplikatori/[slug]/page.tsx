@@ -39,7 +39,9 @@ export default async function PitvaPaqChapterPage({
   const doc = getPitvaChapter(slug);
   if (!doc) notFound();
 
-  const { html, toc, readingMinutes } = await renderMarkdownFile(doc.filePath);
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
+    doc.filePath,
+  );
   const { prev, next } = getPrevNext(PITVA_PAQ_ALL, doc.url);
 
   return (
@@ -47,6 +49,7 @@ export default async function PitvaPaqChapterPage({
       <ArticleJsonLd
         doc={doc}
         type="ScholarlyArticle"
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Blog", path: "/blog" },

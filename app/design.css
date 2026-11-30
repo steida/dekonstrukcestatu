@@ -1154,6 +1154,10 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   gap: 0.75rem;
 }
 
+.ds-picture {
+  display: block;
+}
+
 .ds-hero__avatar-link {
   flex: none;
   display: block;
@@ -1860,6 +1864,11 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
     align-items: center;
     gap: 1.25rem;
   }
+}
+
+.ds-press-photo__picture {
+  display: block;
+  flex-shrink: 0;
 }
 
 .ds-press-photo__img {

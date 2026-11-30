@@ -3,17 +3,13 @@ import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { MediaStreamItem } from "@/components/MediaStreamItem";
+import { getStaticPageMeta } from "@/lib/documents";
 import { CURATED_MEDIA } from "@/lib/media";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/media",
-  title: "Média, rozhovory a přednášky",
-  description:
-    "Vybrané debaty, rozhovory a konferenční přednášky Daniela Steigerwalda k dekonstrukci státu, daňové reformě, demonopolizaci a zdravým penězům.",
-  image: "/images/og-default.png",
-  imageAlt: "Média, rozhovory a přednášky — Dekonstrukce státu",
-});
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/media"),
+);
 
 export default function MediaPage() {
   const page = (

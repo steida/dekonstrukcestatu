@@ -45,9 +45,7 @@ const SidebarDocList: FC<{
                 : "ds-sidebar__link"
             }
           >
-            {item.code && (
-              <span className="ds-sidebar__code">{item.code}</span>
-            )}
+            {item.code && <span className="ds-sidebar__code">{item.code}</span>}
             <span>{czechNbsp(item.shortTitle)}</span>
           </Link>
         </li>
@@ -86,6 +84,10 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
     followupItems.length > 0
       ? remainingItems.filter((item) => !followupSlugs.has(item.slug))
       : remainingItems;
+  const auditRange =
+    numberedItems.length > 0
+      ? `${numberedItems[0].code ?? "00"}–${numberedItems[numberedItems.length - 1].code ?? String(numberedItems.length - 1).padStart(2, "0")}`
+      : "";
 
   return (
     <div className="ds-page">
@@ -143,7 +145,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   id="sidebar-group-audit"
                   className="ds-eyebrow ds-eyebrow--muted ds-sidebar__group-label"
                 >
-                  Forenzní audit (00–06)
+                  Forenzní audit ({auditRange})
                 </p>
               )}
 

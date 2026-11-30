@@ -20,8 +20,8 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({
   const headingClass = isHome ? "ds-h3" : "ds-h2";
 
   const category = isHome
-    ? (entry.home?.category ?? entry.category)
-    : entry.category;
+    ? (entry.home?.category ?? entry.doc.category)
+    : entry.doc.category;
   const description = isHome
     ? (entry.home?.description ?? entry.doc.description)
     : entry.doc.description;

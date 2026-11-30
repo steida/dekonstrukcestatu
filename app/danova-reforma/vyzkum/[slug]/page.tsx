@@ -36,7 +36,9 @@ export default async function VyzkumStudyPage({
   const doc = getVyzkumStudy(slug);
   if (!doc) notFound();
 
-  const { html, toc, readingMinutes } = await renderMarkdownFile(doc.filePath);
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
+    doc.filePath,
+  );
   const { prev, next } = getPrevNext(VYZKUM_HR_STUDIES, doc.url);
 
   return (
@@ -44,6 +46,7 @@ export default async function VyzkumStudyPage({
       <ArticleJsonLd
         doc={doc}
         type="ScholarlyArticle"
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Daňová reforma", path: "/danova-reforma" },

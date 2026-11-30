@@ -81,7 +81,7 @@ function escapeCurrencyDollars(markdown: string): string {
 
 const X_HANDLE_LABELS: Record<string, string> = {
   paq_research: "PAQ Research",
-  idea_thinktank: "IDEA",
+  idea_thinktank: "IDEA při CERGE-EI",
   petrvili: "Petr Vilím",
   petr_jansky: "Petr Janský",
   Daniel_Munich: "Daniel Münich",

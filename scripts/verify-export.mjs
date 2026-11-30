@@ -1,44 +1,65 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  ALL_DOCS,
+  FLAGSHIP_DOCS,
+  SITE_URL,
+  STATIC_SITE_PAGES,
+} from "../lib/documents.ts";
+import {
+  IMPLEMENTACE_EU_CONTENT,
+  getImplementaceEuRoadmapHeading,
+} from "../lib/implementace-eu-content.ts";
 import { paymentQrSvg } from "../lib/payment.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(WEB_ROOT, "out");
-const SITE_URL = "https://www.dekonstrukcestatu.cz";
+
+function urlToHtmlRel(url) {
+  return url === "/" ? "index.html" : `${url.replace(/^\/+/, "")}.html`;
+}
+
+const EXPECTED_HTML_FILES = [
+  ...STATIC_SITE_PAGES.map((page) => urlToHtmlRel(page.url)),
+  ...ALL_DOCS.map((doc) => urlToHtmlRel(doc.url)),
+];
+
+function normalizeUrl(url) {
+  return url.replace(/\/+$/, "");
+}
+
+function expectedCanonicalForRel(rel) {
+  const posixRel = rel.split(path.sep).join("/");
+  if (posixRel === "index.html") return SITE_URL;
+  if (posixRel.endsWith("/index.html")) {
+    return `${SITE_URL}/${posixRel.slice(0, -"/index.html".length)}`;
+  }
+  return `${SITE_URL}/${posixRel.replace(/\.html$/, "")}`;
+}
+
+function hasNoindexMeta(html) {
+  return /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*noindex)[^>]*>/i.test(
+    html,
+  );
+}
+
+function isErrorHtmlRel(rel) {
+  const posixRel = rel.split(path.sep).join("/");
+  return (
+    posixRel === "404.html" ||
+    posixRel === "_not-found.html" ||
+    posixRel === "_not-found/index.html"
+  );
+}
+
+const expectedIndexableUrls = new Set(
+  EXPECTED_HTML_FILES.map((rel) => normalizeUrl(expectedCanonicalForRel(rel))),
+);
 
 const EXPECTED_FILES = [
-  "index.html",
-  "publikace.html",
-  "blog.html",
-  "blog/proc-stat-dani-uz-zdanene.html",
-  "blog/dane-typografie-a-maly-princ.html",
-  "blog/fact-check-svarcsystem.html",
-  "blog/dekonstrukce-statu-vs-chytrejsi-dane.html",
-  "blog/danime-praci-ale-majetek-temer-vubec.html",
-  "blog/zjednodusovaci-a-komplikatori.html",
-  "blog/zjednodusovaci-a-komplikatori/audit.html",
-  "blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy.html",
-  "blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace.html",
-  "blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby.html",
-  "blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku.html",
-  "blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem.html",
-  "blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus.html",
-  "blog/fact-check-danovy-raj-evropy.html",
-  "manifest.html",
-  "o-autorovi.html",
-  "media.html",
-  "podpora.html",
-  "danova-reforma.html",
-  "danova-reforma/doplneni.html",
-  "danova-reforma/implementace-eu.html",
-  "danova-reforma/vyzkum.html",
-  "danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.html",
-  "danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.html",
-  "danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla.html",
-  "danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty.html",
-  "danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky.html",
+  ...EXPECTED_HTML_FILES,
   "404.html",
   "sitemap.xml",
   "robots.txt",
@@ -47,7 +68,11 @@ const EXPECTED_FILES = [
   "llms-full.txt",
   "images/og-default.png",
   "images/og-pitva-paq.png",
+  "images/og-audit-chytrejsi-dane.png",
   "images/og-danova-reforma.png",
+  "images/og-doplneni.png",
+  "images/og-implementace-eu.png",
+  "images/og-o-autorovi.png",
   "images/og-srovnani-reforem.png",
   "images/og-irozhlas-prokop.png",
   "images/og-danovy-raj-evropy.png",
@@ -56,8 +81,11 @@ const EXPECTED_FILES = [
   "images/og-proc-stat-dani-uz-zdanene.png",
   "images/og-podpora.png",
   "images/logo.png",
+  "images/rss-icon-144.png",
   "images/danova-reforma-header.webp",
   "images/daniel-steigerwald.jpg",
+  "images/daniel-steigerwald.webp",
+  "images/daniel-steigerwald-180.webp",
   "images/daniel-steigerwald-press.jpg",
   "images/daniel-triptych-1.webp",
   "images/daniel-triptych-2.webp",
@@ -95,6 +123,10 @@ function normalizeSpaces(text) {
 
 function readText(filePath) {
   return normalizeSpaces(fs.readFileSync(filePath, "utf8"));
+}
+
+function stripMarkdownCode(markdown) {
+  return markdown.replace(/```[\s\S]*?```|`[^`\n]+`/g, "");
 }
 
 const errors = [];
@@ -145,15 +177,6 @@ function resolveInternalFile(href) {
     if (fs.existsSync(c)) return c;
   }
   return null;
-}
-
-function normalizeUrl(url) {
-  return url.replace(/\/+$/, "");
-}
-
-function expectedCanonicalForRel(rel) {
-  if (rel === "index.html") return SITE_URL;
-  return `${SITE_URL}/${rel.replace(/\.html$/, "")}`;
 }
 
 /**
@@ -314,10 +337,18 @@ for (const filePath of htmlFiles) {
     }
   }
 
-  // 3d. SEO / OG / Twitter / noindex metadata checks on every non-404 page
-  const isErrorPage = rel === "404.html" || rel === "_not-found.html";
+  // 3d. SEO / OG / Twitter / RSS alternate / noindex metadata checks on every indexable page
+  const isErrorPage = isErrorHtmlRel(rel);
   if (!isErrorPage) {
     const expectedUrl = expectedCanonicalForRel(rel);
+    if (hasNoindexMeta(content)) {
+      if (expectedIndexableUrls.has(normalizeUrl(expectedUrl))) {
+        errors.push(
+          `Unexpected noindex meta tag on indexable SSOT page out/${rel}`,
+        );
+      }
+      continue;
+    }
     const canonicalMatch = content.match(
       /<link rel="canonical" href="([^"]*)"/,
     );
@@ -341,14 +372,19 @@ for (const filePath of htmlFiles) {
         `og:url (${ogUrlMatch[1]}) !== canonical (${canonicalMatch[1]}) in out/${rel}`,
       );
     }
+    const rssAltMatch = content.match(
+      /<link\b[^>]*rel="alternate"[^>]*type="application\/rss\+xml"[^>]*href="([^"]*)"/,
+    );
+    if (!rssAltMatch || rssAltMatch[1] !== `${SITE_URL}/rss.xml`) {
+      errors.push(
+        `Missing or invalid <link rel="alternate" type="application/rss+xml"> in out/${rel}`,
+      );
+    }
     if (!content.includes('<meta property="og:image"')) {
       errors.push(`Missing <meta property="og:image"> in out/${rel}`);
     }
     if (!content.includes('<meta name="twitter:image:alt"')) {
       errors.push(`Missing <meta name="twitter:image:alt"> in out/${rel}`);
-    }
-    if (/<meta name="robots" content="[^"]*noindex/i.test(content)) {
-      errors.push(`Unexpected noindex meta tag on indexable page out/${rel}`);
     }
     const twitterTitleMatch = content.match(
       /<meta name="twitter:title" content="([^"]*)"/,
@@ -495,7 +531,7 @@ for (const filePath of htmlFiles) {
   }
 }
 
-// 8. Verify contact email on author/support pages, no duplicate title, llms.txt, sitemap 1:1, RSS, and _headers
+// 8. Verify contact email, no duplicate title, sitemap 1:1, llms.txt 1:1, llms-full.txt, robots.txt, RSS, _headers, _redirects
 for (const contactFile of ["o-autorovi.html", "podpora.html"]) {
   const contactPath = path.join(OUT_DIR, contactFile);
   if (fs.existsSync(contactPath)) {
@@ -520,26 +556,32 @@ if (fs.existsSync(danovaPath)) {
     );
   }
 }
-const llmsPath = path.join(OUT_DIR, "llms.txt");
-if (fs.existsSync(llmsPath)) {
-  const llmsTxt = readText(llmsPath);
-  for (const required of [
-    "daniel@steigerwald.cz",
-    "/blog/proc-stat-dani-uz-zdanene",
-    "/blog/dane-typografie-a-maly-princ",
-    "/blog/fact-check-svarcsystem",
-    "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
-    "/blog/danime-praci-ale-majetek-temer-vubec",
-    "/blog/zjednodusovaci-a-komplikatori",
-    "/blog/fact-check-danovy-raj-evropy",
-    "/danova-reforma/implementace-eu",
-  ]) {
-    if (!llmsTxt.includes(required)) {
-      errors.push(`Missing ${required} in out/llms.txt`);
-    }
+
+// 8.0 Real FS tree check (non-tautological): every exported indexable out/**/*.html
+// must match SSOT expectedIndexableUrls 1:1 (excluding 404/_not-found/noindex pages).
+const exportedIndexableUrls = new Set();
+for (const filePath of htmlFiles) {
+  const rel = path.relative(OUT_DIR, filePath);
+  const content = htmlContents.get(filePath);
+  if (isErrorHtmlRel(rel) || hasNoindexMeta(content)) continue;
+  exportedIndexableUrls.add(normalizeUrl(expectedCanonicalForRel(rel)));
+}
+for (const exportedUrl of exportedIndexableUrls) {
+  if (!expectedIndexableUrls.has(exportedUrl)) {
+    errors.push(
+      `Exported indexable HTML not registered in SSOT (lib/documents.ts): ${exportedUrl}`,
+    );
+  }
+}
+for (const expectedUrl of expectedIndexableUrls) {
+  if (!exportedIndexableUrls.has(expectedUrl)) {
+    errors.push(
+      `SSOT URL missing from exported indexable HTML in out/: ${expectedUrl}`,
+    );
   }
 }
 
+// 8a. sitemap.xml 1:1 with all exported indexable pages
 const sitemapPath = path.join(OUT_DIR, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
   const sitemapXml = readText(sitemapPath);
@@ -548,52 +590,432 @@ if (fs.existsSync(sitemapPath)) {
       normalizeUrl(m[1].trim()),
     ),
   );
-  const expectedIndexableUrls = new Set(
-    EXPECTED_FILES.filter(
-      (rel) => rel.endsWith(".html") && rel !== "404.html",
-    ).map((rel) => normalizeUrl(expectedCanonicalForRel(rel))),
-  );
-  for (const expectedUrl of expectedIndexableUrls) {
+  for (const expectedUrl of exportedIndexableUrls) {
     if (!sitemapUrls.has(expectedUrl)) {
       errors.push(`Missing URL in out/sitemap.xml: ${expectedUrl}`);
     }
   }
   for (const actualUrl of sitemapUrls) {
-    if (!expectedIndexableUrls.has(actualUrl)) {
+    if (!exportedIndexableUrls.has(actualUrl)) {
       errors.push(`Unexpected extra URL in out/sitemap.xml: ${actualUrl}`);
     }
   }
 }
 
+function stripSingleLineQuotes(text) {
+  return text.replace(/„[^“\n]*“|"[^"\n]*"/g, "");
+}
+
+function normalizeWhitespace(text) {
+  return normalizeSpaces(text).replace(/\s+/g, " ").trim();
+}
+
+function inlineNodesToPlainText(nodes) {
+  return normalizeWhitespace(
+    nodes.map((node) => (typeof node === "string" ? node : node.text)).join(""),
+  );
+}
+
+function htmlToPlainText(html) {
+  return normalizeWhitespace(
+    html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      .replace(/<\/?(?:strong|em|a|span|code|b|i)\b[^>]*>/gi, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#x27;|&#39;|&apos;/g, "'"),
+  );
+}
+
+function markdownToPlainText(markdown) {
+  return normalizeWhitespace(
+    markdown
+      .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
+      .replace(/\*\*([^*\n]+)\*\*/g, "$1")
+      .replace(/\*([^*\n]+)\*/g, "$1"),
+  );
+}
+
+// 8b. llms.txt 1:1 completeness against exported indexable pages, structure, and newspeak guard
+const llmsPath = path.join(OUT_DIR, "llms.txt");
+if (fs.existsSync(llmsPath)) {
+  const llmsTxt = readText(llmsPath);
+  const escapedSite = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const llmsUrls = new Set(
+    [
+      ...llmsTxt.matchAll(
+        new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"),
+      ),
+    ]
+      .map((m) => normalizeUrl(m[1]))
+      .filter((u) => !/\.(?:xml|txt)$/i.test(u)),
+  );
+  for (const expectedUrl of exportedIndexableUrls) {
+    if (!llmsUrls.has(expectedUrl)) {
+      errors.push(`Missing URL in out/llms.txt: ${expectedUrl}`);
+    }
+  }
+  for (const actualUrl of llmsUrls) {
+    if (!exportedIndexableUrls.has(actualUrl)) {
+      errors.push(`Unexpected extra URL in out/llms.txt: ${actualUrl}`);
+    }
+  }
+  if (!/^# Dekonstrukce státu\s*$/m.test(llmsTxt)) {
+    errors.push(`Missing H1 heading "# Dekonstrukce státu" in out/llms.txt`);
+  }
+  if (!/^> .+/m.test(llmsTxt)) {
+    errors.push(`Missing summary blockquote "> ..." in out/llms.txt`);
+  }
+  for (const required of [
+    "daniel@steigerwald.cz",
+    `${SITE_URL}/sitemap.xml`,
+    `${SITE_URL}/rss.xml`,
+    `${SITE_URL}/llms-full.txt`,
+  ]) {
+    if (!llmsTxt.includes(required)) {
+      errors.push(`Missing "${required}" in out/llms.txt`);
+    }
+  }
+  // Newspeak guard outside single-line citations/quotes
+  if (/pojistn/i.test(stripSingleLineQuotes(llmsTxt))) {
+    errors.push(
+      `Newspeak token "pojistn*" found outside quotes in out/llms.txt`,
+    );
+  }
+}
+
+// 8c. llms-full.txt cleanliness, article count, metadata headers, and link/fragment validation
+const llmsFullPath = path.join(OUT_DIR, "llms-full.txt");
+if (fs.existsSync(llmsFullPath)) {
+  const llmsFull = readText(llmsFullPath);
+  const llmsFullNoCode = stripMarkdownCode(llmsFull);
+
+  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(llmsFullNoCode)) {
+    errors.push(
+      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker leaked into out/llms-full.txt`,
+    );
+  }
+  if (/<!--[\s\S]*?-->/.test(llmsFullNoCode)) {
+    errors.push(`Raw HTML comment leaked into out/llms-full.txt`);
+  }
+  if (/<br\s*\/?>/i.test(llmsFullNoCode)) {
+    errors.push(`Raw <br> HTML tag leaked into out/llms-full.txt`);
+  }
+  if (/^> \*\*Diagram — [^*\n]+:\*\*/m.test(llmsFullNoCode)) {
+    errors.push(
+      `Diagram caption has colon collision (":**") in out/llms-full.txt`,
+    );
+  }
+
+  const extraFullStaticPages = STATIC_SITE_PAGES.filter(
+    (page) => page.url === "/danova-reforma/implementace-eu",
+  );
+  const expectedFullArticles =
+    FLAGSHIP_DOCS.length + extraFullStaticPages.length;
+  const sectionBlocks = llmsFull.split(/\n---\n\nURL: /).slice(1);
+  if (sectionBlocks.length !== expectedFullArticles) {
+    errors.push(
+      `Expected ${expectedFullArticles} articles in out/llms-full.txt, found ${sectionBlocks.length}`,
+    );
+  }
+  let implementaceEuLlmsBlock = null;
+  for (const block of sectionBlocks) {
+    const firstNl = block.indexOf("\n");
+    const url = block.slice(0, firstNl).trim();
+    const headerSlice = block.slice(0, 400);
+    if (
+      !/^Datum:\s+\d{4}-\d{2}-\d{2}$/m.test(headerSlice) ||
+      !/^Aktualizováno:\s+\d{4}-\d{2}-\d{2}$/m.test(headerSlice) ||
+      !/^Autor:\s+Daniel Steigerwald \(Dekonstrukce státu\)$/m.test(headerSlice)
+    ) {
+      errors.push(
+        `Missing Datum/Aktualizováno/Autor header in out/llms-full.txt section for ${url}`,
+      );
+    }
+    if (url === `${SITE_URL}/danova-reforma/implementace-eu`) {
+      implementaceEuLlmsBlock = block;
+      if (/pojistn/i.test(stripSingleLineQuotes(stripMarkdownCode(block)))) {
+        errors.push(
+          `Newspeak token "pojistn*" found outside quotes in out/llms-full.txt section for ${url}`,
+        );
+      }
+    }
+  }
+
+  // Zero-drift parity check: /danova-reforma/implementace-eu HTML vs llms-full.txt vs IMPLEMENTACE_EU_CONTENT
+  const implementaceEuHtmlPath = path.join(
+    OUT_DIR,
+    "danova-reforma/implementace-eu.html",
+  );
+  const implementaceEuMeta = STATIC_SITE_PAGES.find(
+    (page) => page.url === "/danova-reforma/implementace-eu",
+  );
+  if (!implementaceEuLlmsBlock) {
+    errors.push(
+      `Missing /danova-reforma/implementace-eu section in out/llms-full.txt`,
+    );
+  } else if (fs.existsSync(implementaceEuHtmlPath) && implementaceEuMeta) {
+    const htmlPlain = htmlToPlainText(htmlContents.get(implementaceEuHtmlPath));
+    const llmsPlain = markdownToPlainText(implementaceEuLlmsBlock);
+    const paritySegments = [
+      ["title", normalizeWhitespace(implementaceEuMeta.title)],
+      ["intro", inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.intro)],
+      [
+        "rateCalloutTitle",
+        normalizeWhitespace(IMPLEMENTACE_EU_CONTENT.rateCalloutTitle),
+      ],
+      [
+        "rateCalloutBody",
+        inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.rateCalloutBody),
+      ],
+      [
+        "roadmapHeading",
+        normalizeWhitespace(getImplementaceEuRoadmapHeading()),
+      ],
+      ...IMPLEMENTACE_EU_CONTENT.roadmapItems.flatMap((item) => [
+        [`roadmap ${item.code} title`, normalizeWhitespace(item.title)],
+        [`roadmap ${item.code} body`, inlineNodesToPlainText(item.body)],
+      ]),
+    ];
+
+    for (const [label, expectedText] of paritySegments) {
+      if (!htmlPlain.includes(expectedText)) {
+        errors.push(
+          `Parity drift: out/danova-reforma/implementace-eu.html missing ${label} from IMPLEMENTACE_EU_CONTENT`,
+        );
+      }
+      if (!llmsPlain.includes(expectedText)) {
+        errors.push(
+          `Parity drift: out/llms-full.txt (/danova-reforma/implementace-eu) missing ${label} from IMPLEMENTACE_EU_CONTENT`,
+        );
+      }
+    }
+    for (const item of IMPLEMENTACE_EU_CONTENT.roadmapItems) {
+      const mdHeading = `### ${item.code} — ${item.title}`;
+      if (!implementaceEuLlmsBlock.includes(mdHeading)) {
+        errors.push(
+          `Parity drift: out/llms-full.txt missing heading "${mdHeading}"`,
+        );
+      }
+    }
+  }
+
+  for (const m of llmsFullNoCode.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    const href = m[2];
+    if (href.startsWith("mailto:")) continue;
+    if (!href.startsWith("http://") && !href.startsWith("https://")) {
+      errors.push(`Relative link "${href}" left in out/llms-full.txt`);
+      continue;
+    }
+    if (/^https?:\/\/dekonstrukcestatu\.cz(?:\/|$|#)/i.test(href)) {
+      errors.push(`Non-www self-link "${href}" in out/llms-full.txt`);
+      continue;
+    }
+    if (href.startsWith(SITE_URL)) {
+      const relHref = href.slice(SITE_URL.length) || "/";
+      const resolved = resolveInternalFile(relHref);
+      if (!resolved) {
+        errors.push(`Broken internal link "${href}" in out/llms-full.txt`);
+        continue;
+      }
+      const hashIdx = relHref.indexOf("#");
+      if (hashIdx !== -1 && resolved.endsWith(".html")) {
+        const frag = decodeURIComponent(relHref.slice(hashIdx + 1));
+        if (frag && !htmlIds.get(resolved)?.has(frag)) {
+          errors.push(
+            `Broken internal fragment "${href}" in out/llms-full.txt (missing id="${frag}" in out/${path.relative(OUT_DIR, resolved)})`,
+          );
+        }
+      }
+    }
+  }
+}
+
+// 8d. robots.txt checks (Sitemap, default allow, no site-wide Disallow: /)
+const robotsPath = path.join(OUT_DIR, "robots.txt");
+if (fs.existsSync(robotsPath)) {
+  const robotsTxt = readText(robotsPath);
+  if (!robotsTxt.includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) {
+    errors.push(`Missing "Sitemap: ${SITE_URL}/sitemap.xml" in out/robots.txt`);
+  }
+  if (!/^User-Agent:\s*\*\s*$/im.test(robotsTxt)) {
+    errors.push(`Missing "User-Agent: *" rule in out/robots.txt`);
+  }
+  if (!/^Allow:\s*\/\s*$/im.test(robotsTxt)) {
+    errors.push(`Missing "Allow: /" rule in out/robots.txt`);
+  }
+  if (
+    /^Disallow:\s*\/(?:\*?(?:\.txt)?\s*$|_next|llms|rss|sitemap)/im.test(
+      robotsTxt,
+    )
+  ) {
+    errors.push(
+      `Unexpected Disallow directive blocking site, assets, or feeds in out/robots.txt`,
+    );
+  }
+}
+
+// 8e. rss.xml checks (XML escaping, channel <image>, RFC 822 dates, non-increasing order, SSOT completeness)
 const rssPath = path.join(OUT_DIR, "rss.xml");
 if (fs.existsSync(rssPath)) {
   const rssXml = readText(rssPath);
-  if (!rssXml.includes("<rss ") || !rssXml.includes("<channel>")) {
-    errors.push(`Invalid RSS root structure in out/rss.xml`);
+  if (
+    !rssXml.includes('<rss version="2.0"') ||
+    !rssXml.includes('xmlns:atom="http://www.w3.org/2005/Atom"') ||
+    !rssXml.includes('xmlns:dc="http://purl.org/dc/elements/1.1/"') ||
+    !rssXml.includes("<channel>")
+  ) {
+    errors.push(`Invalid RSS root/namespace structure in out/rss.xml`);
   }
+  if (rssXml.includes("<![CDATA[")) {
+    errors.push(`Unexpected CDATA block in out/rss.xml (use XML escaping)`);
+  }
+  if (/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(rssXml)) {
+    errors.push(`Unescaped "&" entity found in out/rss.xml`);
+  }
+
+  const imageMatch = rssXml.match(/<image>([\s\S]*?)<\/image>/);
+  const expectedImageUrl = `${SITE_URL}/images/rss-icon-144.png`;
+  const widthMatch = imageMatch?.[1].match(/<width>(\d+)<\/width>/);
+  const heightMatch = imageMatch?.[1].match(/<height>(\d+)<\/height>/);
+  const imageWidth = widthMatch ? Number(widthMatch[1]) : NaN;
+  const imageHeight = heightMatch ? Number(heightMatch[1]) : NaN;
+  if (
+    !imageMatch ||
+    !imageMatch[1].includes(`<url>${expectedImageUrl}</url>`) ||
+    !/<title>[^<]+<\/title>/.test(imageMatch[1]) ||
+    !imageMatch[1].includes(`<link>${SITE_URL}</link>`) ||
+    !Number.isInteger(imageWidth) ||
+    imageWidth <= 0 ||
+    imageWidth > 144 ||
+    !Number.isInteger(imageHeight) ||
+    imageHeight <= 0 ||
+    imageHeight > 400
+  ) {
+    errors.push(
+      `Missing or invalid <image> element in <channel> of out/rss.xml (expected <url>${expectedImageUrl}</url> with width <= 144 and height <= 400)`,
+    );
+  }
+
+  const expectedRssUrls = new Set([
+    ...ALL_DOCS.map((doc) => normalizeUrl(`${SITE_URL}${doc.url}`)),
+    ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map((page) =>
+      normalizeUrl(page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`),
+    ),
+  ]);
+
   const rssItems = rssXml.match(/<item>[\s\S]*?<\/item>/g) || [];
-  if (rssItems.length < 10) {
-    errors.push(`Too few <item> entries (${rssItems.length}) in out/rss.xml`);
+  if (rssItems.length !== expectedRssUrls.size) {
+    errors.push(
+      `Expected ${expectedRssUrls.size} <item> entries in out/rss.xml, found ${rssItems.length}`,
+    );
   }
+
+  const RFC822_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const RFC822_MONTHS = {
+    Jan: 0,
+    Feb: 1,
+    Mar: 2,
+    Apr: 3,
+    May: 4,
+    Jun: 5,
+    Jul: 6,
+    Aug: 7,
+    Sep: 8,
+    Oct: 9,
+    Nov: 10,
+    Dec: 11,
+  };
+  const rfc822Re =
+    /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat), (\d{2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4}) (\d{2}):(\d{2}):(\d{2}) ([+-]\d{4})$/;
+
+  function parseRfc822(value, label) {
+    const m = value.match(rfc822Re);
+    const ts = Date.parse(value);
+    if (!m || Number.isNaN(ts)) {
+      errors.push(`Invalid RFC 822 ${label} "${value}" in out/rss.xml`);
+      return null;
+    }
+    const expectedDow =
+      RFC822_DAYS[
+        new Date(
+          Date.UTC(Number(m[4]), RFC822_MONTHS[m[3]], Number(m[2])),
+        ).getUTCDay()
+      ];
+    if (expectedDow !== m[1]) {
+      errors.push(
+        `Wrong weekday in ${label} "${value}" (expected ${expectedDow}) in out/rss.xml`,
+      );
+    }
+    return ts;
+  }
+
+  const actualRssUrls = new Set();
+  let prevTimestamp = Infinity;
+  let maxPubDateMs = -Infinity;
+
   for (const itemXml of rssItems) {
-    for (const tag of ["title", "link", "guid", "pubDate", "description"]) {
+    for (const tag of [
+      "title",
+      "link",
+      "guid",
+      "pubDate",
+      "dc:creator",
+      "category",
+      "description",
+    ]) {
       if (!new RegExp(`<${tag}\\b[^>]*>[^<]+</${tag}>`).test(itemXml)) {
         errors.push(`Missing <${tag}> in an RSS item in out/rss.xml`);
       }
     }
+    const linkMatch = itemXml.match(/<link>([^<]+)<\/link>/);
+    if (linkMatch) {
+      actualRssUrls.add(normalizeUrl(linkMatch[1].trim()));
+    }
+    const pubDateMatch = itemXml.match(/<pubDate>([^<]+)<\/pubDate>/);
+    if (pubDateMatch) {
+      const pubDate = pubDateMatch[1].trim();
+      const ts = parseRfc822(pubDate, "<pubDate>");
+      if (ts !== null) {
+        if (ts > maxPubDateMs) maxPubDateMs = ts;
+        if (ts > prevTimestamp) {
+          errors.push(
+            `RSS items out of non-increasing chronological order at "${pubDate}" in out/rss.xml`,
+          );
+        }
+        prevTimestamp = ts;
+      }
+    }
   }
-  for (const required of [
-    "/blog/proc-stat-dani-uz-zdanene",
-    "/blog/dane-typografie-a-maly-princ",
-    "/blog/fact-check-svarcsystem",
-    "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
-    "/blog/danime-praci-ale-majetek-temer-vubec",
-    "/blog/zjednodusovaci-a-komplikatori",
-    "/blog/fact-check-danovy-raj-evropy",
-    "/danova-reforma/implementace-eu",
-  ]) {
-    if (!rssXml.includes(required)) {
-      errors.push(`Missing ${required} in out/rss.xml`);
+
+  const lastBuildMatch = rssXml.match(
+    /<lastBuildDate>([^<]+)<\/lastBuildDate>/,
+  );
+  if (!lastBuildMatch) {
+    errors.push(`Missing <lastBuildDate> in out/rss.xml`);
+  } else {
+    const lastBuildMs = parseRfc822(
+      lastBuildMatch[1].trim(),
+      "<lastBuildDate>",
+    );
+    if (lastBuildMs !== null && lastBuildMs < maxPubDateMs) {
+      errors.push(
+        `<lastBuildDate> ("${lastBuildMatch[1].trim()}") is older than newest item's <pubDate> in out/rss.xml`,
+      );
+    }
+  }
+  for (const expectedUrl of expectedRssUrls) {
+    if (!actualRssUrls.has(expectedUrl)) {
+      errors.push(`Missing item URL in out/rss.xml: ${expectedUrl}`);
+    }
+  }
+  for (const actualUrl of actualRssUrls) {
+    if (!expectedRssUrls.has(actualUrl)) {
+      errors.push(`Unexpected extra item URL in out/rss.xml: ${actualUrl}`);
     }
   }
 }
@@ -610,6 +1032,16 @@ if (fs.existsSync(headersPath)) {
   ]) {
     if (!headersTxt.includes(required)) {
       errors.push(`Missing "${required}" rule in out/_headers`);
+    }
+  }
+}
+
+const redirectsPath = path.join(OUT_DIR, "_redirects");
+if (fs.existsSync(redirectsPath)) {
+  const redirectsTxt = readText(redirectsPath);
+  for (const rule of ["/feed.xml /rss.xml 301", "/feed /rss.xml 301"]) {
+    if (!redirectsTxt.includes(rule)) {
+      errors.push(`Missing "${rule}" rule in out/_redirects`);
     }
   }
 }
@@ -674,7 +1106,7 @@ for (const { rel, minFigures, desc } of DIAGRAM_PAGE_EXPECTATIONS) {
   const pageHtmlPath = path.join(OUT_DIR, rel);
   if (!fs.existsSync(pageHtmlPath)) continue;
   const pageHtml = fs.readFileSync(pageHtmlPath, "utf8");
-  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z_]+)\s*-->/.test(pageHtml)) {
+  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(pageHtml)) {
     errors.push(
       `Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/${rel}`,
     );
@@ -696,5 +1128,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${htmlFiles.length} HTML pages (+ sitemap/robots/rss/llms/_headers) scanned, ${checkedLinkCount} internal links & ${checkedFragmentCount} fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid, 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
+  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid, 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
 );

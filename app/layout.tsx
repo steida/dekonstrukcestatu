@@ -4,7 +4,12 @@ import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SITE_URL } from "@/lib/documents";
+import {
+  DEFAULT_OG_ALT,
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from "@/lib/documents";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -27,8 +32,7 @@ export const metadata: Metadata = {
     default: "Dekonstrukce státu",
     template: "%s | Dekonstrukce státu",
   },
-  description:
-    "Nezávislý český think-tank Daniela Steigerwalda zaměřený na odstraňování složitosti státu, daňovou jednoduchost a srozumitelné institucionální reformy.",
+  description: SITE_DESCRIPTION,
   alternates: {
     types: {
       "application/rss+xml": [
@@ -42,14 +46,14 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "Dekonstrukce státu",
     title: "Dekonstrukce státu",
-    description:
-      "Nezávislý think-tank zaměřený na složitost státu, daňovou reformu na dvě pohlednice a forenzní audity složitých daňových návrhů.",
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/og-default.png",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda",
+        type: "image/png",
+        alt: DEFAULT_OG_ALT,
       },
     ],
   },
@@ -58,9 +62,13 @@ export const metadata: Metadata = {
     site: "@steidacz",
     creator: "@steidacz",
     title: "Dekonstrukce státu",
-    description:
-      "Nezávislý think-tank zaměřený na odstraňování složitosti státu a daňovou jednoduchost.",
-    images: ["/images/og-default.png"],
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        alt: DEFAULT_OG_ALT,
+      },
+    ],
   },
 };
 

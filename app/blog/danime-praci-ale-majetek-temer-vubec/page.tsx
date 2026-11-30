@@ -9,12 +9,10 @@ import {
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildDocMetadata(PITVA_PAQ_IROZHLAS, {
-  absoluteTitle: PITVA_PAQ_IROZHLAS.seoTitle,
-});
+export const metadata: Metadata = buildDocMetadata(PITVA_PAQ_IROZHLAS);
 
 export default async function BlogDanimePraciAleMajetekTemerVubecPage() {
-  const { html, toc, readingMinutes } = await renderMarkdownFile(
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
     PITVA_PAQ_IROZHLAS.filePath,
     { linkifyXHandles: true },
   );
@@ -24,11 +22,12 @@ export default async function BlogDanimePraciAleMajetekTemerVubecPage() {
     <>
       <ArticleJsonLd
         doc={PITVA_PAQ_IROZHLAS}
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Blog", path: "/blog" },
           {
-            name: PITVA_PAQ_IROZHLAS.title,
+            name: PITVA_PAQ_IROZHLAS.shortTitle,
             path: PITVA_PAQ_IROZHLAS.url,
           },
         ]}

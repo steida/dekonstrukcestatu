@@ -1,6 +1,7 @@
 import {
   DANE_TYPOGRAFIE_DOC,
   type DocMeta,
+  PITVA_PAQ_CHAPTERS,
   PITVA_PAQ_DANOVY_RAJ,
   PITVA_PAQ_ESSAY,
   PITVA_PAQ_IROZHLAS,
@@ -17,7 +18,6 @@ export interface BlogFeedLink {
 
 export interface BlogFeedEntry {
   doc: DocMeta;
-  category: string;
   primaryLabel: string;
   links?: BlogFeedLink[];
   /** Optional overrides when rendered on the homepage stream (`/`). */
@@ -31,7 +31,6 @@ export interface BlogFeedEntry {
 export const BLOG_FEED: BlogFeedEntry[] = [
   {
     doc: PROC_STAT_DANI_UZ_ZDANENE_DOC,
-    category: "Esej",
     primaryLabel: "Číst esej",
     links: [
       { label: "Daně na dvě pohlednice", href: "/danova-reforma" },
@@ -43,7 +42,6 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: DANE_TYPOGRAFIE_DOC,
-    category: "Design & stát",
     primaryLabel: "Číst esej",
     links: [
       { label: "Daně na dvě pohlednice", href: "/danova-reforma" },
@@ -63,7 +61,6 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: PITVA_PAQ_SVARCSYSTEM,
-    category: "Fact-check",
     primaryLabel: "Číst fact-check",
     links: [
       { label: "Daňová reforma", href: "/danova-reforma" },
@@ -79,7 +76,6 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: SROVNANI_REFOREM_DOC,
-    category: "Srovnání",
     primaryLabel: "Číst srovnání",
     links: [
       { label: "Daňová reforma", href: "/danova-reforma" },
@@ -88,7 +84,6 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: PITVA_PAQ_IROZHLAS,
-    category: "Fact-check",
     primaryLabel: "Číst fact-check",
     links: [
       {
@@ -106,7 +101,6 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: PITVA_PAQ_ESSAY,
-    category: "Esej & forenzní audit",
     primaryLabel: "Číst esej",
     links: [
       { label: "Hlavní forenzní syntéza (00)", href: PITVA_PAQ_MAIN.url },
@@ -120,7 +114,10 @@ export const BLOG_FEED: BlogFeedEntry[] = [
       description:
         "Proč studie PAQ Research, CVF a IDEA místo přestavby starého daňového systému od základů lepí přes třicet nových záplat, kde se kapitoly perou samy se sebou — a v čem mají autoři pravdu.",
       links: [
-        { label: "Forenzní audit (00–06)", href: PITVA_PAQ_MAIN.url },
+        {
+          label: `Forenzní audit (00–${String(PITVA_PAQ_CHAPTERS.length).padStart(2, "0")})`,
+          href: PITVA_PAQ_MAIN.url,
+        },
         {
           label: "Katalog 12 ověřených chyb",
           href: `${PITVA_PAQ_MAIN.url}#katalog-12-chyb`,
@@ -130,7 +127,6 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: PITVA_PAQ_DANOVY_RAJ,
-    category: "Fact-check",
     primaryLabel: "Číst fact-check",
     home: {
       description:

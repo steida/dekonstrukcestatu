@@ -8,16 +8,14 @@ import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { TwoPostcards } from "@/components/TwoPostcards";
-import { DANOVA_REFORMA_DOC } from "@/lib/documents";
+import { DANOVA_REFORMA_DOC, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildDocMetadata(DANOVA_REFORMA_DOC, {
-  absoluteTitle: "Daňová reforma podle Dekonstrukce státu",
-});
+export const metadata: Metadata = buildDocMetadata(DANOVA_REFORMA_DOC);
 
 export default async function DanovaReformaPage() {
-  const { html, toc, readingMinutes } = await renderMarkdownFile(
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
     DANOVA_REFORMA_DOC.filePath,
     { linkifyXHandles: true },
   );
@@ -38,6 +36,7 @@ export default async function DanovaReformaPage() {
     <div className="ds-page">
       <ArticleJsonLd
         doc={DANOVA_REFORMA_DOC}
+        wordCount={wordCount}
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Daňová reforma", path: "/danova-reforma" },
@@ -115,9 +114,13 @@ export default async function DanovaReformaPage() {
             </Link>
 
             <Link href="/danova-reforma/vyzkum" className="ds-tile">
-              <div className="ds-eyebrow">5 podkladových studií</div>
+              <div className="ds-eyebrow">
+                {VYZKUM_HR_STUDIES.length} podkladových studií
+              </div>
               <div className="ds-tile__title ds-bl">
-                Výzkum Hall–Rabushka (01–05) <span aria-hidden="true">→</span>
+                Výzkum Hall–Rabushka (01–
+                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}){" "}
+                <span aria-hidden="true">→</span>
               </div>
             </Link>
           </div>

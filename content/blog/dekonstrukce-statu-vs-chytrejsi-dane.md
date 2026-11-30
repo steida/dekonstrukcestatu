@@ -1,10 +1,10 @@
 # Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty
 
-Nemáte čas číst 224 stran studie [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) (PAQ Research, CVF a IDEA, 2025) — ani můj 13minutový návrh [Daňové reformy](/danova-reforma) (včetně [implementace pro Česko v EU](/danova-reforma/implementace-eu)), který vám zároveň ukáže, jak *Chytřejší daně* číst? Tady je férové srovnání obou přístupů za tři minuty.
+Nemáte čas číst 224 stran studie [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) z roku 2025 od PAQ Research, Centra veřejných financí (CVF) a IDEA při CERGE-EI — ani můj 13minutový návrh [Daňové reformy](/danova-reforma) (včetně [implementace pro Česko v EU](/danova-reforma/implementace-eu)), který vám zároveň ukáže, jak *Chytřejší daně* číst? Tady je férové srovnání obou přístupů za tři minuty.
 
 | Oblast | Dekonstrukce státu | Chytřejší daně (PAQ, CVF, IDEA) |
 |---|---|---|
-| **Základní princip** | Zjednodušení na dva parametry podle modelu Hall–Rabushka: nezdanitelné minimum **X** a jedinou sazbu **Y %**. | Přeladění a přerozdělování pomocí více než 30 nových mechanismů, pásem a záplat. |
+| **Základní princip** | Zjednodušení na dva parametry podle modelu ekonomů Roberta Halla a Alvina Rabushky (*Hall–Rabushka Flat Tax*, zde *Daně na dvě pohlednice*): nezdanitelné minimum **X** a jedinou sazbu **Y %**. | Přeladění a přerozdělování pomocí více než 30 nových mechanismů, pásem a záplat. |
 | **Celkové daně a stát** | Rozpočtově neutrální rámec — velikost státu si volí občané, reforma jen ukáže skutečnou cenovku (při dnešních 3 bil. Kč kolem 50–60 %, při štíhlém státu kolem 20–30 %).¹ | Hlavní varianta zvedá daně o **+73 mld. Kč** ročně — uleví zaměstnancům (−43 mld.) a přitíží OSVČ (+24 mld.), takže zdanění práce klesne jen z 18,3 % na 18,2 % HDP.² |
 | **Formuláře a pravidla** | Dvě pohlednice (člověk a podnikání), jedna sazba **Y %**; zaměstnanec řeší tři řádky. | Oborové paušály s kontrolou oborů OSVČ, cenové mapy, návrat EET; při rušení časových testů až 7 zvažovaných záplat. |
 | **Práce a OSVČ** | Stejná hranice **X** i sazba **Y %** pro všechny — konec sazbové arbitráže zaměstnanec vs. OSVČ i tří odvodů. | Sleva a vratné bonusy pro nízké mzdy, konec paušální daně mimo 3 obory (limit 1 mil. Kč), oborové paušály a zrušení stropu odvodů („pojistného“) zaměstnavatele — mezní sazba nad 4× průměrné mzdy skočí o **+12,3 p. b.** na 45,8 %.³ |
@@ -33,6 +33,7 @@ Dekonstrukce státu staví na opačném principu: neříká občanům, kolik pen
 - **[Implementace pro Česko v rámci EU](/danova-reforma/implementace-eu)** — jak dvě pohlednice postavit vedle vynucené 15% DPH a unijních minim.
 - **[Zjednodušovači, komplikátoři a 224 stran Chytřejších daní](/blog/zjednodusovaci-a-komplikatori)** — rozbor studie PAQ Research, CVF a IDEA a kompletní [šestikapitolový audit](/blog/zjednodusovaci-a-komplikatori/audit) (včetně archivní kopie PDF v Internet Archive).
 - **[Fact-check studie Daňový ráj Evropy](/blog/fact-check-danovy-raj-evropy)** — data Evropské komise o skutečném zdanění kapitálu a majetku v Česku.
+- **[Fact-check titulku a 9 klíčových výroků Daniela Prokopa na iROZHLAS.cz](/blog/danime-praci-ale-majetek-temer-vubec)** — bodové ověření rozhovoru o zdanění práce, majetku a švarcsystému.
 
 ---
 
@@ -44,6 +45,6 @@ Dekonstrukce státu staví na opačném principu: neříká občanům, kolik pen
 
 ³ **Mezní sazba v pásmu 3×–4× průměrné mzdy:** Zrušení stropu odvodů zaměstnavatele v pásmu 3×–4× průměrné mzdy mezní sazbu naopak snižuje o 5,3 p. b., nad 4× průměrné mzdy ji zvedá o +12,3 p. b. na 45,8 % (přepočet dle str. 83 a 88 studie).
 
-⁴ **Dopad na firmy v *Chytřejších daních*:** Hlavní varianta zvedá sazbu DPPO na 22 % (prorozpočtová varianta na 23 %), aby zčásti kompenzovala přechodně nižší inkaso z okamžitých odpisů. Celkový výběr z firem přitom v hlavní variantě mírně klesá (−15 mld. Kč), ale dvojí zdanění dividend stoupá ze 32,85 % na 33,70–34,55 %.
+⁴ **Dopad na firmy v *Chytřejších daních*:** Hlavní varianta zvedá sazbu firemní daně (DPPO) na 22 % (prorozpočtová varianta na 23 %), aby zčásti kompenzovala přechodně nižší inkaso z okamžitých odpisů. Celkový výběr z firem přitom v hlavní variantě mírně klesá (−15 mld. Kč), ale dvojí zdanění dividend stoupá ze 32,85 % na 33,70–34,55 %.
 
 ⁵ **Detaily majetkových a dědických návrhů PAQ:** V 8. cenové skupině katastrálních území roste mediánová sazba daně z nemovitostí/m² oproti dnešku až **23,9×** u domů (před slevou na bydlení) a **24,8×** u firemních budov. Dědická daň má v Modelu 1 sazbu 23 % (např. nad 10 mil. Kč v přímé linii) a v Modelu 3 až 40 % nad 50 mil. Kč; pro rodinné firmy studie zvažuje odklady a částečné podmíněné osvobození.
