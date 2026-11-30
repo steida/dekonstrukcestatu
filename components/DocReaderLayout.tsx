@@ -261,7 +261,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   </div>
                   <div className="ds-prevnext__title ds-bl">
                     <Cz>
-                      {prev.code ? `${prev.code} — ` : ""}
+                      {prev.code ? `${prev.code} – ` : ""}
                       {prev.shortTitle}
                     </Cz>
                   </div>
@@ -281,7 +281,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   </div>
                   <div className="ds-prevnext__title ds-bl">
                     <Cz>
-                      {next.code ? `${next.code} — ` : ""}
+                      {next.code ? `${next.code} – ` : ""}
                       {next.shortTitle}
                     </Cz>
                   </div>

@@ -55,7 +55,7 @@ export default async function PitvaPaqChapterPage({
           { name: "Blog", path: "/blog" },
           { name: PITVA_PAQ_ESSAY.shortTitle, path: PITVA_PAQ_ESSAY.url },
           { name: "Hlavní forenzní syntéza", path: PITVA_PAQ_MAIN.url },
-          { name: `${doc.code} — ${doc.shortTitle}`, path: doc.url },
+          { name: `${doc.code} – ${doc.shortTitle}`, path: doc.url },
         ]}
       />
       <DocReaderLayout

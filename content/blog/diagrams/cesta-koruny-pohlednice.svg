@@ -117,7 +117,7 @@
   <line x1="484" y1="62" x2="484" y2="566" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" />
 
   <!-- Header metadata -->
-  <text x="28" y="42" class="d-eyebrow">CESTA KORUNY — DANĚ NA DVĚ POHLEDNICE</text>
+  <text x="28" y="42" class="d-eyebrow">CESTA KORUNY – DANĚ NA DVĚ POHLEDNICE</text>
   <text x="1572" y="42" text-anchor="end" class="d-tag">ČISTÝ MODEL · V EU + JEDNOTNÁ 15% DPH</text>
 
   <!-- === DISMANTLED / OPEN 0% GATES (painted BEHIND rails so coins sail cleanly through the middle corridor) === -->
@@ -216,7 +216,7 @@
   <!-- === UPPER BRANCH: SPEND NOW === -->
   <g>
     <text x="514" y="122" class="d-branch-blue">A · Utratíš hned</text>
-    <text x="744" y="122" class="d-note">už zdaněno u zdroje — žádné další přímé daně</text>
+    <text x="744" y="122" class="d-note">už zdaněno u zdroje – žádné další přímé daně</text>
 
     <!-- End badge: Spotřebováno -->
     <rect x="1364" y="142" width="210" height="92" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--b-blue)" stroke-width="2.2" />
@@ -228,7 +228,7 @@
   <!-- === LOWER BRANCH: SAVE & INVEST === -->
   <g>
     <text x="514" y="354" class="d-branch-blue">B · Odložíš, spoříš, buduješ</text>
-    <text x="904" y="354" class="d-note">volná dráha bez trestů — už zdaněné peníze zůstávají tvoje</text>
+    <text x="904" y="354" class="d-note">volná dráha bez trestů – už zdaněné peníze zůstávají tvoje</text>
 
     <!-- End badge: Navždy tvoje -->
     <rect x="1364" y="384" width="210" height="104" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--b-blue)" stroke-width="2.4" />
@@ -244,7 +244,7 @@
 
   <!-- Footer legend -->
   <g>
-    <text x="28" y="608" class="d-footer">Každá koruna projde daní jen jednou u zdroje — spoření ani investice se netrestají. (V EU jen 15% DPH a min. spotřebních daní.)</text>
+    <text x="28" y="608" class="d-footer">Každá koruna projde daní jen jednou u zdroje – spoření ani investice se netrestají. (V EU jen 15% DPH a min. spotřebních daní.)</text>
     <text x="1572" y="608" text-anchor="end" class="d-mono" font-size="15" style="fill: var(--ink-faint, #666057)">DEKONSTRUKCE STÁTU · 2026</text>
   </g>
 </svg>

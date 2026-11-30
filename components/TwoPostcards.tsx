@@ -39,7 +39,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
         </div>
 
         <div className="ds-postcards__grid">
-          {/* Pohlednice 1 — Člověk */}
+          {/* Pohlednice 1 – Člověk */}
           <div className="ds-postcard postcard-card">
             <div>
               <div className="ds-postcard__top">
@@ -111,7 +111,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
             </div>
           </div>
 
-          {/* Pohlednice 2 — Firmy a OSVČ */}
+          {/* Pohlednice 2 – Firmy a OSVČ */}
           <div className="ds-postcard ds-postcard--biz postcard-card">
             <div>
               <div className="ds-postcard__top">

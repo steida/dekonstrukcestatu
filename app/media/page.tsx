@@ -27,7 +27,7 @@ export default function MediaPage() {
         </p>
         <h1 className="ds-h1">Média, rozhovory a&nbsp;přednášky</h1>
         <p className="ds-lead ds-lead--muted">
-          Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu —
+          Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu –
           složitost státu, daňová jednoduchost, demonopolizace a zdravé peníze.
         </p>
       </header>

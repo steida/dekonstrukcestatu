@@ -796,7 +796,7 @@ if (fs.existsSync(llmsFullPath)) {
       }
     }
     for (const item of IMPLEMENTACE_EU_CONTENT.roadmapItems) {
-      const mdHeading = `### ${item.code} — ${item.title}`;
+      const mdHeading = `### ${item.code} – ${item.title}`;
       if (!implementaceEuLlmsBlock.includes(mdHeading)) {
         errors.push(
           `Parity drift: out/llms-full.txt missing heading "${mdHeading}"`,

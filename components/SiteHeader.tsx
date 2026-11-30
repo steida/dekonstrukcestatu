@@ -6,7 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export const SiteHeader: FC = () => (
   <header className="ds-header no-print">
-    {/* Primary bar — exact 2rlh height */}
+    {/* Primary bar – exact 2rlh height */}
     <div className="ds-container ds-header__bar">
       <Link href="/" data-grid-logo="true" className="ds-brand">
         <LogoMark className="ds-brand__mark" />
@@ -21,7 +21,7 @@ export const SiteHeader: FC = () => (
       </div>
     </div>
 
-    {/* Compact mobile navigation row — exact 1rlh height */}
+    {/* Compact mobile navigation row – exact 1rlh height */}
     <div className="ds-header__mobile-row">
       <div className="ds-container">
         <SiteNav variant="mobile" />

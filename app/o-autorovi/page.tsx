@@ -45,15 +45,15 @@ const SPEAKING_TOPICS = [
 const AUTHOR_TRIPTYCH = [
   {
     src: "/images/daniel-triptych-1.webp",
-    alt: "Daniel Steigerwald v rozhovoru — úvod vysvětlování",
+    alt: "Daniel Steigerwald v rozhovoru – úvod vysvětlování",
   },
   {
     src: "/images/daniel-triptych-2.webp",
-    alt: "Daniel Steigerwald v rozhovoru — přesná pointa",
+    alt: "Daniel Steigerwald v rozhovoru – přesná pointa",
   },
   {
     src: "/images/daniel-triptych-3.webp",
-    alt: "Daniel Steigerwald v rozhovoru — klidný závěr s úsměvem",
+    alt: "Daniel Steigerwald v rozhovoru – klidný závěr s úsměvem",
   },
 ] as const;
 
@@ -112,7 +112,7 @@ export default function OAutoroviPage() {
       <section className="ds-narrow ds-narrow--left ds-narrative">
         <p className="ds-body ds-body--ink">
           <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100%
-          nezávislý think&#8209;tank. Neberu žádné peníze od státu — žádné
+          nezávislý think&#8209;tank. Neberu žádné peníze od státu – žádné
           dotace, veřejné granty ani státní zakázky. Žiju z vlastní práce a
           dobrovolné podpory. Díky tomu si mohu dovolit pojmenovat zbytečnou
           složitost, nefunkční motivace a metodické chyby bez ohledu na to, z
@@ -125,7 +125,7 @@ export default function OAutoroviPage() {
             Evolu
           </ExternalLink>
           , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu.
-          Časem mi došlo, že moji práci v obou oborech spojuje jediná věc —{" "}
+          Časem mi došlo, že moji práci v obou oborech spojuje jediná věc –{" "}
           <strong>obnova vlastnictví</strong>, tedy jak lidem vrátit to, co by
           mělo být jejich: <strong>peníze</strong> (Bitcoin),{" "}
           <strong>software a data</strong> (Evolu) a <strong>stát</strong>{" "}
@@ -136,7 +136,7 @@ export default function OAutoroviPage() {
           Vývoj softwaru mě naučil dvě tvrdé lekce. První: největším nepřítelem
           každého systému je zbytečná složitost. Každý řádek navíc zvyšuje cenu
           údržby a plodí chyby, které se navzájem násobí. Přesně totéž se stalo
-          daňovým zákonům, potažmo celému státu — jen bez přirozené zpětné
+          daňovým zákonům, potažmo celému státu – jen bez přirozené zpětné
           vazby, která by rozbitý systém donutila ke zjednodušení. Druhá: je
           obrovský rozdíl mezi krásnou teorií nebo technologickým demem a
           řešením, které škáluje ve velkém.
@@ -144,7 +144,7 @@ export default function OAutoroviPage() {
         <p className="ds-body ds-body--ink">
           Proto místo neškálovatelných utopií i dalších záplat na stovky stran
           hledám konkrétní, civilizované kroky: čím začít a jak složitost státu
-          ubírat vrstvu po vrstvě — od{" "}
+          ubírat vrstvu po vrstvě – od{" "}
           <Link href="/danova-reforma" className="ds-link">
             daňové reformy na dvě pohlednice
           </Link>{" "}
@@ -279,7 +279,7 @@ export default function OAutoroviPage() {
                 Portrétní fotografie (Press Kit)
               </span>
               <p className="ds-h4">
-                Daniel Steigerwald — čtvercový portrét (1080 × 1080 px, JPG)
+                Daniel Steigerwald – čtvercový portrét (1080 × 1080 px, JPG)
               </p>
               <p className="ds-small">
                 Pro náhledy podcastů, programy konferencí a redakční použití.

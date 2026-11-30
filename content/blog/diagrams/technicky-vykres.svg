@@ -122,7 +122,7 @@
   </g>
 
   <!-- =======================================================================
-       2. LEFT BAY — ŘEZ A–A: ARCHITEKTURA WEBU & TYPOGRAFIE (x=28..836)
+       2. LEFT BAY – ŘEZ A–A: ARCHITEKTURA WEBU & TYPOGRAFIE (x=28..836)
        ======================================================================= -->
   <!-- Section Header -->
   <rect x="56" y="42" width="54" height="30" fill="var(--accent, #a81e1e)"/>
@@ -320,7 +320,7 @@
   <text x="176" y="593" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">base 18–20 px  ·  ratio 1.15–1.22  ·  plynulá škála bez skoků</text>
 
   <!-- =======================================================================
-       3. RIGHT BAY — ŘEZ B–B: ARCHITEKTURA DANÍ & STÁTU (x=836..1572, y=24..444)
+       3. RIGHT BAY – ŘEZ B–B: ARCHITEKTURA DANÍ & STÁTU (x=836..1572, y=24..444)
        ======================================================================= -->
   <!-- Section Header -->
   <rect x="864" y="42" width="54" height="30" fill="var(--b-blue)"/>

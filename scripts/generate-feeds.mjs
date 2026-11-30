@@ -51,7 +51,7 @@ function prepareForLlmsFull(raw, docUrl) {
       }
       const cleanCaption = spec.caption.trim().replace(/[.:\s]+$/, "");
       const terminal = /[!?]$/.test(cleanCaption) ? "" : ".";
-      return `> **Diagram — ${cleanCaption}${terminal}** ${spec.description}\n\n`;
+      return `> **Diagram – ${cleanCaption}${terminal}** ${spec.description}\n\n`;
     });
 
   return mapOutsideCode(withMarkers, (segment) =>
@@ -141,7 +141,7 @@ const LLMS_TXT = `# Dekonstrukce státu
 > ${SITE_DESCRIPTION}
 
 - Web: ${SITE_URL}
-- Autor: Daniel Steigerwald — programátor (Evolu) a zakladatel Dekonstrukce státu (${SITE_URL}/o-autorovi · https://x.com/steidacz)
+- Autor: Daniel Steigerwald – programátor (Evolu) a zakladatel Dekonstrukce státu (${SITE_URL}/o-autorovi · https://x.com/steidacz)
 - Kontakt (podcasty, debaty, přednášky): daniel@steigerwald.cz
 - GitHub: https://github.com/steida/dekonstrukcestatu
 - Sitemap: ${SITE_URL}/sitemap.xml
@@ -150,15 +150,15 @@ const LLMS_TXT = `# Dekonstrukce státu
 
 ## Klíčová témata, pozice a sledované instituce
 
-- **Východisko Dekonstrukce státu:** Velikost státu a míra přerozdělování jsou politickou volbou občanů, nikoli vědeckým výsledkem. Think-tank Daniela Steigerwalda neříká, kolik má stát vybírat — ukazuje skutečnou cenovku státu, trade-offy a jednodušší řešení.
-- **Vlajkový návrh (*Daně na dvě pohlednice*):** Daňová reforma podle modelu **Hall–Rabushka Flat Tax** (Robert E. Hall a Alvin Rabushka) — sloučení přímých daní a povinných odvodů do dvou formulářů a dvou parametrů (**X** nezdanitelné minimum, **Y %** jednotná sazba), včetně realistické implementace pro Česko uvnitř pravidel EU.
+- **Východisko Dekonstrukce státu:** Velikost státu a míra přerozdělování jsou politickou volbou občanů, nikoli vědeckým výsledkem. Think-tank Daniela Steigerwalda neříká, kolik má stát vybírat – ukazuje skutečnou cenovku státu, trade-offy a jednodušší řešení.
+- **Vlajkový návrh (*Daně na dvě pohlednice*):** Daňová reforma podle modelu **Hall–Rabushka Flat Tax** (Robert E. Hall a Alvin Rabushka) – sloučení přímých daní a povinných odvodů do dvou formulářů a dvou parametrů (**X** nezdanitelné minimum, **Y %** jednotná sazba), včetně realistické implementace pro Česko uvnitř pravidel EU.
 - **Pitvané studie a sledované instituce:** Forenzní audity a fact-checky studie *Chytřejší daně* (2025) od konsorcia **PAQ Research**, **Centra veřejných financí (CVF)** a **IDEA při CERGE-EI** (editoři Petr Vilím, Markéta Malá a Daniel Prokop), dále fact-checky dílčích studií **PAQ Research** (*Daňový ráj Evropy*, *švarcsystém*) a rozhovoru Daniela Prokopa na iROZHLASu, ověřované proti primárním datům **Ministerstva financí ČR (MF ČR)**, ČSÚ, Eurostatu / DG TAXUD a OECD.
 
 ## Hlavní stránky
 
 ${mainPages.map((page) => formatBullet(page.title, page.url, page.description)).join("\n")}
 
-## Blog — Eseje a srovnání
+## Blog – Eseje a srovnání
 
 ${blogEssays.map((doc) => formatBullet(doc.title, doc.url, doc.description)).join("\n")}
 
@@ -177,7 +177,7 @@ ${PITVA_PAQ_CHAPTERS.map((chapter) => formatBullet(chapter.title, chapter.url, c
 ${formatBullet(DANOVA_REFORMA_DOC.title, DANOVA_REFORMA_DOC.url, DANOVA_REFORMA_DOC.description)}
 ${formatBullet(DOPLNENI_DOC.title, DOPLNENI_DOC.url, DOPLNENI_DOC.description)}
 ${formatBullet(vyzkumIndexPage.title, vyzkumIndexPage.url, vyzkumIndexPage.description)}
-${VYZKUM_HR_STUDIES.map((study) => formatBullet(`${study.code} — ${study.title}`, study.url, study.description, "  ")).join("\n")}
+${VYZKUM_HR_STUDIES.map((study) => formatBullet(`${study.code} – ${study.title}`, study.url, study.description, "  ")).join("\n")}
 ${formatBullet(implementaceEuPage.title, implementaceEuPage.url, implementaceEuPage.description)}
 `;
 
@@ -204,7 +204,7 @@ if (indexedPageCount !== expectedTotalPages) {
 }
 
 const fullSections = [
-  `# Dekonstrukce státu — Výběr hlavních textů v plném znění (${FULL_DOC_COUNT} z ${TOTAL_ARTICLES} článků)
+  `# Dekonstrukce státu – Výběr hlavních textů v plném znění (${FULL_DOC_COUNT} z ${TOTAL_ARTICLES} článků)
 
 - Zdroj: ${SITE_URL}
 - Kompletní rozcestník všech ${indexedPageCount} stránek webu (včetně ${PITVA_PAQ_CHAPTERS.length} kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a ${VYZKUM_HR_STUDIES.length} výzkumných studií Hall–Rabushka Flat Tax): ${SITE_URL}/llms.txt

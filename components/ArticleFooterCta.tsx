@@ -17,7 +17,7 @@ export const ArticleFooterCta: FC = () => (
           </p>
           <p className="ds-body">
             Našli jste chybu nebo máte námitku? Celý obsah webu je na
-            GitHubu&nbsp;— otevřete issue.
+            GitHubu&nbsp;– otevřete issue.
           </p>
         </div>
         <div className="ds-footer-cta__bar ds-footer-cta__bar--inline">

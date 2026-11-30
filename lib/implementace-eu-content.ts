@@ -29,7 +29,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
       text: "Daňová reforma podle Dekonstrukce státu",
       href: "/danova-reforma",
     },
-    " nechávám záměrně čistý — ukazuje první principy a návod, jak o daních přemýšlet bez nánosu politických kompromisů. Tady naopak rozpracovávám druhou, praktickou vrstvu: jak stejný princip převést do realistického návrhu pro dnešní Česko uvnitř pravidel Evropské unie, tak aby obstál před právníky, ministry financí i politiky a v rámci mezinárodních smluv. Unijní daňovou harmonizaci (povinnou DPH, spotřební daně, ATAD či Pilíř 2) přitom beru jen jako zvenčí vnucený právní mantinel, nikoli jako obhajobu DPH — cílem je vše povinné ořezat na nejnižší legální minimum.",
+    " nechávám záměrně čistý – ukazuje první principy a návod, jak o daních přemýšlet bez nánosu politických kompromisů. Tady naopak rozpracovávám druhou, praktickou vrstvu: jak stejný princip převést do realistického návrhu pro dnešní Česko uvnitř pravidel Evropské unie, tak aby obstál před právníky, ministry financí i politiky a v rámci mezinárodních smluv. Unijní daňovou harmonizaci (povinnou DPH, spotřební daně, ATAD či Pilíř 2) přitom beru jen jako zvenčí vnucený právní mantinel, nikoli jako obhajobu DPH – cílem je vše povinné ořezat na nejnižší legální minimum.",
   ],
   rateCalloutAriaLabel: "Orientační sazba Y v EU-hybridu",
   rateCalloutTitle:
@@ -53,7 +53,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
     },
     "). Dlouhodobě udržitelná sazba ",
     { type: "strong", text: "20–27 %", mono: true },
-    " vyžaduje postupné zeštíhlení výběru daní a povinných odvodů směrem k 1,5 bil. Kč (v dlouhodobém ustáleném stavu po doběhu dnešních důchodových závazků) — dvě pohlednice tuto skutečnou cenovku státu jen přestanou schovávat.",
+    " vyžaduje postupné zeštíhlení výběru daní a povinných odvodů směrem k 1,5 bil. Kč (v dlouhodobém ustáleném stavu po doběhu dnešních důchodových závazků) – dvě pohlednice tuto skutečnou cenovku státu jen přestanou schovávat.",
   ],
   roadmapHeadingSuffix: "konkrétních okruhů, které rozpracovávám",
   roadmapItems: [
@@ -61,7 +61,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
       code: "01",
       title: "Jednotná „vykuchaná“ 15% DPH + hotovostní režim",
       body: [
-        "Minimum povolené směrnicí EU (jediná sazba bez snížených a nulových sazeb — zůstanou jen povinná unijní osvobození, zejména bez nároku na odpočet dle čl. 132, 135 a 136 a s nárokem na odpočet u vývozu, dodání do jiného členského státu a mezinárodní dopravy dle čl. 146, 138 a 148, dále např. osvobození dovozu a diplomatická osvobození dle čl. 143 a 151; osvobození malých podniků podle čl. 284 zůstává se stropem až 85 000 EUR) a zavedení v ČR dosud nevyužitého dobrovolného hotovostního režimu (čl. 66 písm. b) směrnice) s odkladem odpočtu podle čl. 167a do obratu 2 mil. EUR (~50 mil. Kč; od 1.\u00A01.\u00A02025 bez konzultace s Výborem pro DPH podle směrnice 2020/285; viz ",
+        "Minimum povolené směrnicí EU (jediná sazba bez snížených a nulových sazeb – zůstanou jen povinná unijní osvobození, zejména bez nároku na odpočet dle čl. 132, 135 a 136 a s nárokem na odpočet u vývozu, dodání do jiného členského státu a mezinárodní dopravy dle čl. 146, 138 a 148, dále např. osvobození dovozu a diplomatická osvobození dle čl. 143 a 151; osvobození malých podniků podle čl. 284 zůstává se stropem až 85 000 EUR) a zavedení v ČR dosud nevyužitého dobrovolného hotovostního režimu (čl. 66 písm. b) směrnice) s odkladem odpočtu podle čl. 167a do obratu 2 mil. EUR (~50 mil. Kč; od 1.\u00A01.\u00A02025 bez konzultace s Výborem pro DPH podle směrnice 2020/285; viz ",
         {
           type: "link",
           text: "Doplnění #6",
@@ -101,7 +101,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
         { type: "em", text: "Banca Popolare di Cremona" },
         " (C-475/03) k čl. 401 směrnice o DPH; (2) sladění s nařízením (ES) č. 883/2004 a judikaturou SDEU (C-34/98, C-169/98, C-623/13 ",
         { type: "em", text: "de Ruyter" },
-        "): osoby s formulářem A1 kryté systémem sociálního zabezpečení v jiném členském státě nesmějí platit účelovou odvodovou složku dvakrát — zákon pro ně buď vyčlení sníženou sazbu ",
+        "): osoby s formulářem A1 kryté systémem sociálního zabezpečení v jiném členském státě nesmějí platit účelovou odvodovou složku dvakrát – zákon pro ně buď vyčlení sníženou sazbu ",
         { type: "strong", text: "Y" },
         " bez odvodové části, nebo u neúčelové obecné daně ",
         { type: "strong", text: "Y" },
@@ -109,7 +109,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
         { type: "strong", text: "Pl. ÚS 8/07" },
         " (a čl. 31 Listiny): sloučením povinných odvodů do nezastropované sazby ",
         { type: "strong", text: "Y" },
-        " zaniká dnešní strop vyměřovacího základu — návrh proto musí buď zachovat zásluhovou vazbu důchodu na celkový příjem vykázaný na Pohlednici 1 (bez drastických redukčních hranic), nebo provést postupný přechod k rovnému základnímu důchodu s dlouhým přechodným obdobím pro dosavadní nároky. Součástí je i přenastavení obecního rozpočtového určení daní (RUD) po zrušení daně z nemovitostí (viz ",
+        " zaniká dnešní strop vyměřovacího základu – návrh proto musí buď zachovat zásluhovou vazbu důchodu na celkový příjem vykázaný na Pohlednici 1 (bez drastických redukčních hranic), nebo provést postupný přechod k rovnému základnímu důchodu s dlouhým přechodným obdobím pro dosavadní nároky. Součástí je i přenastavení obecního rozpočtového určení daní (RUD) po zrušení daně z nemovitostí (viz ",
         {
           type: "link",
           text: "studii o makročíslech a právních mantinelech v ČR a EU",
@@ -160,7 +160,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
           text: "studii Praxe ve světě a historie",
           href: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
         },
-        ") — včetně ústavních pojistek a protijedů z dílny Dekonstrukce státu (",
+        ") – včetně ústavních pojistek a protijedů z dílny Dekonstrukce státu (",
         { type: "strong", text: "asignační daně" },
         " a ",
         {
@@ -205,7 +205,7 @@ export function renderImplementaceEuMarkdown(
   const itemsMd = roadmapItems
     .map(
       (item) =>
-        `### ${item.code} — ${item.title}\n${renderInlineMarkdown(item.body, siteUrl)}`,
+        `### ${item.code} – ${item.title}\n${renderInlineMarkdown(item.body, siteUrl)}`,
     )
     .join("\n\n");
 

@@ -30,7 +30,7 @@ export default function PublikacePage() {
         <p className="ds-eyebrow">Vlajkové publikace</p>
         <h1 className="ds-h1">Publikace</h1>
         <p className="ds-lead ds-lead--muted">
-          Hlavní programové a výzkumné texty Dekonstrukce státu — systematické
+          Hlavní programové a výzkumné texty Dekonstrukce státu – systematické
           návrhy, jak ubírat složitost státu. Kratší eseje, forenzní pitvy
           cizích studií a komentáře najdete na{" "}
           <Link href="/blog" className="ds-link">
@@ -170,7 +170,7 @@ export default function PublikacePage() {
                 „Co kdybychom lidem dali na výběr, jestli 10 % jejich daní půjde
                 na dotace, nebo na důchody?“
               </em>{" "}
-              — přímý protijed na moc lobbistů.
+              – přímý protijed na moc lobbistů.
             </p>
           </li>
 
@@ -179,7 +179,7 @@ export default function PublikacePage() {
               Financování politických stran přímo voliči
             </h3>
             <p className="ds-body">
-              Státní příspěvek nedostávají strany, ale voliči — kdo chce, dá ho
+              Státní příspěvek nedostávají strany, ale voliči – kdo chce, dá ho
               své straně; kdo nevolí, peníze si nechá.
             </p>
           </li>

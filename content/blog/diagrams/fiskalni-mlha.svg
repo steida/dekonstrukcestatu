@@ -164,12 +164,12 @@
   <line x1="28" y1="568" x2="1572" y2="568" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1.5" />
 
   <!-- ================================================================
-       LEFT PANEL: FISCAL FOG — 12 FRAGMENTED SLICES (9 TODAY + 3 PAQ)
+       LEFT PANEL: FISCAL FOG – 12 FRAGMENTED SLICES (9 TODAY + 3 PAQ)
        ================================================================ -->
   <g>
     <text x="36" y="46" class="m-eyebrow-red">01 · FISKÁLNÍ MLHA (DNES + PAQ)</text>
     <text x="36" y="92" class="m-title">Účet rozsekaný na plátky</text>
-    <text x="36" y="126" class="m-sub">Na první pohled vidíš jen „15 %“ — zbytek mizí v mlze.</text>
+    <text x="36" y="126" class="m-sub">Na první pohled vidíš jen „15 %“ – zbytek mizí v mlze.</text>
 
     <!-- 12 stacked staggered slices (y=150..498, aligned with right knobs at y=498) -->
     <!-- Visible slice #1 -->
@@ -248,11 +248,11 @@
 
     <!-- Bottom summary -->
     <text x="36" y="538" class="m-mono" font-size="15" font-weight="700" style="fill: var(--accent, #a81e1e)">EFEKT:</text>
-    <text x="114" y="538" class="m-effect">Rozdělit účet na patnáct daní bolí méně — mlha chrání výdaje.</text>
+    <text x="114" y="538" class="m-effect">Rozdělit účet na patnáct daní bolí méně – mlha chrání výdaje.</text>
   </g>
 
   <!-- ================================================================
-       RIGHT PANEL: TURNING ON THE LIGHT — TWO POSTCARDS & TWO KNOBS
+       RIGHT PANEL: TURNING ON THE LIGHT – TWO POSTCARDS & TWO KNOBS
        ================================================================ -->
   <g>
     <!-- Minimal Bauhaus light source indicator at top of beam -->
@@ -260,7 +260,7 @@
 
     <text x="816" y="46" class="m-eyebrow-blue">02 · ROZSVÍCENO (ČISTÝ MODEL)</text>
     <text x="816" y="92" class="m-title">Jediná poctivá cenovka</text>
-    <text x="816" y="126" class="m-sub">Stejný rozpočet — všechno na světle ve dvou pohlednicích.</text>
+    <text x="816" y="126" class="m-sub">Stejný rozpočet – všechno na světle ve dvou pohlednicích.</text>
 
     <!-- POSTCARD 1: ČLOVĚK -->
     <g>
@@ -325,6 +325,6 @@
   </g>
 
   <!-- Footer -->
-  <text x="28" y="608" class="m-footer">Dekonstrukce státu neříká kolik — jen ukazuje skutečnou cenu státu.</text>
+  <text x="28" y="608" class="m-footer">Dekonstrukce státu neříká kolik – jen ukazuje skutečnou cenu státu.</text>
   <text x="1572" y="608" text-anchor="end" class="m-mono" font-size="15" style="fill: var(--ink-faint, #666057)">DEKONSTRUKCE STÁTU · 2026</text>
 </svg>

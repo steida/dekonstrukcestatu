@@ -51,7 +51,7 @@ export default async function VyzkumStudyPage({
           { name: "Domů", path: "/" },
           { name: "Daňová reforma", path: "/danova-reforma" },
           { name: "Výzkum Hall–Rabushka", path: "/danova-reforma/vyzkum" },
-          { name: `${doc.code} — ${doc.shortTitle}`, path: doc.url },
+          { name: `${doc.code} – ${doc.shortTitle}`, path: doc.url },
         ]}
       />
       <DocReaderLayout

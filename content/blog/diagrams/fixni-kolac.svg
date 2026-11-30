@@ -144,7 +144,7 @@
   <g>
     <text x="40" y="48" class="p-eyebrow-red">01 · OMYL FIXNÍHO KOLÁČE</text>
     <text x="40" y="96" class="p-title">Krájení bez kynutí</text>
-    <text x="40" y="132" class="p-sub">Řeší se jen krájení — a zdaněním úspor ubíráš z těsta.</text>
+    <text x="40" y="132" class="p-sub">Řeší se jen krájení – a zdaněním úspor ubíráš z těsta.</text>
 
     <!-- Fixed pie container: cx=360, cy=344, r=124 -->
     <!-- Architectural dimension brackets proving constant diameter -->
@@ -185,7 +185,7 @@
 
     <!-- Bottom summary -->
     <text x="40" y="534" class="p-mono" font-size="16" font-weight="600" style="fill: var(--accent, #a81e1e)">VÝSLEDEK:</text>
-    <text x="152" y="534" class="p-small" style="font-size: 18px">Co jednomu přidáš, druhému vezmeš — koláč neroste.</text>
+    <text x="152" y="534" class="p-small" style="font-size: 18px">Co jednomu přidáš, druhému vezmeš – koláč neroste.</text>
   </g>
 
   <!-- ================================================================
@@ -194,7 +194,7 @@
   <g>
     <text x="804" y="48" class="p-eyebrow-blue">02 · ODLOŽENÁ SPOTŘEBA = INVESTICE</text>
     <text x="804" y="96" class="p-title">Těsto necháš vykynout</text>
-    <text x="804" y="132" class="p-sub">Část dnešní spotřeby odložíš do strojů a firem — koláč roste.</text>
+    <text x="804" y="132" class="p-sub">Část dnešní spotřeby odložíš do strojů a firem – koláč roste.</text>
 
     <!-- STEP 1: Today (small pie r=64 at cx=878, cy=344) with gold deferred slice pulled out -->
     <g>
@@ -248,7 +248,7 @@
 
     <!-- Bottom summary -->
     <text x="804" y="534" class="p-mono" font-size="16" font-weight="600" style="fill: var(--b-blue)">VÝSLEDEK:</text>
-    <text x="916" y="534" class="p-small" style="font-size: 18px">Vyšší produktivita a mzdy — víc pro celou společnost.</text>
+    <text x="916" y="534" class="p-small" style="font-size: 18px">Vyšší produktivita a mzdy – víc pro celou společnost.</text>
   </g>
 
   <!-- Footer takeaway -->

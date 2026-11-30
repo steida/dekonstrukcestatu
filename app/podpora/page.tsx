@@ -24,7 +24,7 @@ import {
 const PAGE_META = getStaticPageMeta("/podpora");
 
 export const metadata: Metadata = buildStaticPageMetadata(PAGE_META, {
-  imageAlt: `Podpořte Dekonstrukci státu — 0 Kč od státu, účet ${BANK_ACCOUNT} a QR Platba`,
+  imageAlt: `Podpořte Dekonstrukci státu – 0 Kč od státu, účet ${BANK_ACCOUNT} a QR Platba`,
 });
 
 export default function PodporaPage() {
@@ -57,7 +57,7 @@ export default function PodporaPage() {
           <p className="ds-eyebrow">Dobrovolná podpora · 0 Kč od státu</p>
           <h1 className="ds-h1">Podpořte Dekonstrukci státu</h1>
           <p className="ds-lead ds-lead--muted">
-            Dekonstrukce státu funguje bez jakýchkoli peněz od státu — bez
+            Dekonstrukce státu funguje bez jakýchkoli peněz od státu – bez
             dotací, veřejných grantů i státních zakázek. Pokud vám analýzy,
             fact-checky a návrhy reforem dávají smysl, můžete mou práci podpořit
             dobrovolným bankovním převodem.
@@ -132,7 +132,7 @@ export default function PodporaPage() {
               publikací i knihy.
             </li>
             <li className="ds-body">
-              Otevřený web — všechny texty jsou veřejně dostupné pod licencí CC
+              Otevřený web – všechny texty jsou veřejně dostupné pod licencí CC
               BY 4.0 na{" "}
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
