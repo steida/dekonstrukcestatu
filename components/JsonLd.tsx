@@ -26,7 +26,6 @@ export const AUTHOR_PERSON_LD = {
   name: "Daniel Steigerwald",
   url: `${SITE_URL}/o-autorovi`,
   image: `${SITE_URL}/images/daniel-steigerwald.jpg`,
-  email: "mailto:daniel@steigerwald.cz",
   jobTitle: "Programátor a zakladatel Dekonstrukce státu",
   sameAs: ["https://x.com/steidacz", "https://github.com/steida"],
   worksFor: [
@@ -45,6 +44,7 @@ export const ORGANIZATION_LD = {
   name: "Dekonstrukce státu",
   description: SITE_DESCRIPTION,
   url: SITE_URL,
+  email: "info@dekonstrukcestatu.cz",
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/images/logo.png`,
@@ -52,7 +52,10 @@ export const ORGANIZATION_LD = {
     height: 512,
   },
   founder: { "@id": `${SITE_URL}/o-autorovi#daniel-steigerwald` },
-  sameAs: ["https://github.com/steida/dekonstrukcestatu"],
+  sameAs: [
+    "https://x.com/dekonstrukcecz",
+    "https://github.com/steida/dekonstrukcestatu",
+  ],
 };
 
 export const WEBSITE_LD = {

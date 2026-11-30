@@ -95,7 +95,7 @@ export function buildPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      site: "@steidacz",
+      site: "@dekonstrukcecz",
       creator: "@steidacz",
       title: socialTitle,
       description,

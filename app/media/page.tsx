@@ -52,15 +52,15 @@ export default function MediaPage() {
             <p className="ds-eyebrow">Pozvání do médií a na přednášky</p>
             <p className="ds-body">
               Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište
-              mi přímo na{" "}
+              mi na{" "}
               <a
-                href="mailto:daniel@steigerwald.cz"
+                href="mailto:info@dekonstrukcestatu.cz"
                 className="ds-link ds-link--mono"
               >
-                daniel@steigerwald.cz
+                info@<wbr />dekonstrukcestatu.cz
               </a>{" "}
               nebo se podívejte na připravené okruhy a bio v{" "}
-              <Link href="/o-autorovi" className="ds-link">
+              <Link href="/o-autorovi#press-kit" className="ds-link">
                 Press Kitu
               </Link>
               .

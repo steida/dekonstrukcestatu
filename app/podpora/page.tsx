@@ -146,13 +146,12 @@ export default function PodporaPage() {
           </ul>
 
           <p className="ds-body ds-subblock">
-            Máte dotaz k podpoře nebo chcete probrat větší dar? Napište mi přímo
-            na{" "}
+            Máte dotaz k podpoře nebo chcete probrat větší dar? Napište mi na{" "}
             <a
-              href="mailto:daniel@steigerwald.cz"
+              href="mailto:info@dekonstrukcestatu.cz"
               className="ds-link ds-link--mono"
             >
-              daniel@steigerwald.cz
+              info@<wbr />dekonstrukcestatu.cz
             </a>
             .
           </p>

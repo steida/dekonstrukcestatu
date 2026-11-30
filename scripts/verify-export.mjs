@@ -102,6 +102,8 @@ const FORBIDDEN_INTERNAL_TOKENS = [
   // Legacy blog URL slugs
   "/blog/pitva-paq",
   "/blog/daniel-prokop-na-irozhlasu",
+  // Retired personal contact email
+  "steigerwald.cz",
   // Local filesystem / dev server URLs
   "file://",
   "/Users/",
@@ -211,11 +213,31 @@ function extractProseBlocks(html) {
   return blocks;
 }
 
+function collectJsonLdNodes(value, out = []) {
+  if (!value || typeof value !== "object") return out;
+  if (Array.isArray(value)) {
+    for (const item of value) collectJsonLdNodes(item, out);
+    return out;
+  }
+  out.push(value);
+  for (const child of Object.values(value)) collectJsonLdNodes(child, out);
+  return out;
+}
+
+const ORG_LD_ID = `${SITE_URL}/#organization`;
+const PERSON_LD_ID = `${SITE_URL}/o-autorovi#daniel-steigerwald`;
+
 const htmlFiles = walkFiles(OUT_DIR, [".html"]);
 const textFiles = walkFiles(OUT_DIR, [".html", ".txt", ".xml"]);
+const nextStaticDir = path.join(OUT_DIR, "_next", "static");
+const jsFiles = fs.existsSync(nextStaticDir)
+  ? walkFiles(nextStaticDir, [".js"])
+  : [];
 let checkedLinkCount = 0;
 let checkedFragmentCount = 0;
 let checkedJsonLdCount = 0;
+let checkedOrgLdCount = 0;
+let checkedPersonLdCount = 0;
 
 // Pre-index all element IDs per HTML file for fragment anchor validation
 const htmlContents = new Map();
@@ -266,6 +288,20 @@ for (const filePath of textFiles) {
     errors.push(
       `Source file name(s) ${[...leakedNames].join(", ")} leaked into out/${rel}`,
     );
+  }
+}
+
+// 2b. Zero forbidden internal tokens across client JS bundles in out/_next/static/
+for (const filePath of jsFiles) {
+  const rel = path.relative(OUT_DIR, filePath);
+  const contentLower = fs.readFileSync(filePath, "utf8").toLowerCase();
+  // Next.js's Turbopack runtime chunk defines a generic `file:///${...}` URL helper.
+  const isTurbopackRuntime = path.basename(filePath).startsWith("turbopack-");
+  for (const token of FORBIDDEN_INTERNAL_TOKENS) {
+    if (isTurbopackRuntime && token === "file://") continue;
+    if (contentLower.includes(token.toLowerCase())) {
+      errors.push(`Forbidden internal token "${token}" leaked into out/${rel}`);
+    }
   }
 }
 
@@ -322,18 +358,72 @@ for (const filePath of htmlFiles) {
     );
   }
 
-  // 3c. Validate every JSON-LD script block parses cleanly
+  // 3c. Validate every JSON-LD script block parses cleanly and enforces entity invariants
   const jsonLdRe =
     /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
   let ldMatch;
+  let hasOrgLd = false;
+  let hasPersonLd = false;
   while ((ldMatch = jsonLdRe.exec(content)) !== null) {
     checkedJsonLdCount++;
+    let parsed;
     try {
-      JSON.parse(ldMatch[1]);
+      parsed = JSON.parse(ldMatch[1]);
     } catch (err) {
       errors.push(
         `Invalid JSON-LD in out/${rel}: ${err instanceof Error ? err.message : String(err)}`,
       );
+      continue;
+    }
+    for (const node of collectJsonLdNodes(parsed)) {
+      if (node["@type"] === "Organization" && node["@id"] === ORG_LD_ID) {
+        hasOrgLd = true;
+        checkedOrgLdCount++;
+        if (node.email !== "info@dekonstrukcestatu.cz") {
+          errors.push(
+            `JSON-LD Organization.email mismatch in out/${rel}: got "${String(node.email)}"`,
+          );
+        }
+        const sameAs = Array.isArray(node.sameAs) ? node.sameAs : [];
+        if (!sameAs.includes("https://x.com/dekonstrukcecz")) {
+          errors.push(
+            `JSON-LD Organization.sameAs missing "https://x.com/dekonstrukcecz" in out/${rel}`,
+          );
+        }
+        if (sameAs.includes("https://x.com/steidacz")) {
+          errors.push(
+            `JSON-LD Organization.sameAs must not include personal "https://x.com/steidacz" in out/${rel}`,
+          );
+        }
+      }
+      if (node["@type"] === "Person" && node["@id"] === PERSON_LD_ID) {
+        hasPersonLd = true;
+        checkedPersonLdCount++;
+        if (Object.hasOwn(node, "email")) {
+          errors.push(
+            `JSON-LD Person must not define an "email" property in out/${rel}`,
+          );
+        }
+        const sameAs = Array.isArray(node.sameAs) ? node.sameAs : [];
+        if (!sameAs.includes("https://x.com/steidacz")) {
+          errors.push(
+            `JSON-LD Person.sameAs missing "https://x.com/steidacz" in out/${rel}`,
+          );
+        }
+        if (sameAs.includes("https://x.com/dekonstrukcecz")) {
+          errors.push(
+            `JSON-LD Person.sameAs must not include institutional "https://x.com/dekonstrukcecz" in out/${rel}`,
+          );
+        }
+      }
+    }
+  }
+  if (rel === "index.html" || rel === "o-autorovi.html") {
+    if (!hasOrgLd) {
+      errors.push(`Missing Organization JSON-LD (${ORG_LD_ID}) in out/${rel}`);
+    }
+    if (!hasPersonLd) {
+      errors.push(`Missing Person JSON-LD (${PERSON_LD_ID}) in out/${rel}`);
     }
   }
 
@@ -385,6 +475,57 @@ for (const filePath of htmlFiles) {
     }
     if (!content.includes('<meta name="twitter:image:alt"')) {
       errors.push(`Missing <meta name="twitter:image:alt"> in out/${rel}`);
+    }
+    if (
+      !/<meta\b(?=[^>]*\bname="twitter:site")(?=[^>]*\bcontent="@dekonstrukcecz")[^>]*>/i.test(
+        content,
+      )
+    ) {
+      errors.push(
+        `Missing or invalid <meta name="twitter:site" content="@dekonstrukcecz"> in out/${rel}`,
+      );
+    }
+    if (
+      !/<meta\b(?=[^>]*\bname="twitter:creator")(?=[^>]*\bcontent="@steidacz")[^>]*>/i.test(
+        content,
+      )
+    ) {
+      errors.push(
+        `Missing or invalid <meta name="twitter:creator" content="@steidacz"> in out/${rel}`,
+      );
+    }
+    const footerMatch = content.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i);
+    if (!footerMatch) {
+      errors.push(`Missing <footer> element in out/${rel}`);
+    } else {
+      const footerHtml = footerMatch[1];
+      const footerXMatch = footerHtml.match(
+        /<a\b[^>]*\bhref="https:\/\/x\.com\/dekonstrukcecz"[^>]*>([\s\S]*?)<\/a>/i,
+      );
+      if (!footerXMatch) {
+        errors.push(
+          `Missing institutional X link href="https://x.com/dekonstrukcecz" inside <footer> in out/${rel}`,
+        );
+      } else {
+        const footerXText = footerXMatch[1]
+          .replace(/<span\b[^>]*\bclass="sr-only"[^>]*>[\s\S]*?<\/span>/gi, "")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (
+          !footerXText.includes("X") ||
+          !footerXText.includes("@dekonstrukcecz")
+        ) {
+          errors.push(
+            `Institutional X footer link in out/${rel} must include "X" and "@dekonstrukcecz" (got "${footerXText}")`,
+          );
+        }
+      }
+      if (footerHtml.includes("steidacz")) {
+        errors.push(
+          `Unexpected personal @steidacz reference inside <footer> in out/${rel}`,
+        );
+      }
     }
     const twitterTitleMatch = content.match(
       /<meta name="twitter:title" content="([^"]*)"/,
@@ -498,9 +639,9 @@ if (fs.existsSync(paqClanekPath)) {
       `Missing link to /danova-reforma in out/blog/zjednodusovaci-a-komplikatori.html`,
     );
   }
-  if (!paqClanek.includes("mailto:daniel@steigerwald.cz")) {
+  if (!paqClanek.includes('href="mailto:info@dekonstrukcestatu.cz"')) {
     errors.push(
-      `Missing footer contact mailto:daniel@steigerwald.cz in out/blog/zjednodusovaci-a-komplikatori.html`,
+      `Missing footer contact href="mailto:info@dekonstrukcestatu.cz" in out/blog/zjednodusovaci-a-komplikatori.html`,
     );
   }
 }
@@ -521,7 +662,7 @@ for (const filePath of htmlFiles) {
       .replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, " ")
       .replace(/<[^>]+>/g, " ");
     const rawHandles = proseText.match(
-      /(?<![\w/.])@(?!steidacz\b)[A-Za-z0-9_]{3,15}\b/g,
+      /(?<![\w/.])@(?!steidacz\b|dekonstrukcecz\b)[A-Za-z0-9_]{3,15}\b/g,
     );
     if (rawHandles) {
       errors.push(
@@ -532,13 +673,13 @@ for (const filePath of htmlFiles) {
 }
 
 // 8. Verify contact email, no duplicate title, sitemap 1:1, llms.txt 1:1, llms-full.txt, robots.txt, RSS, _headers, _redirects
-for (const contactFile of ["o-autorovi.html", "podpora.html"]) {
+for (const contactFile of ["o-autorovi.html", "podpora.html", "media.html"]) {
   const contactPath = path.join(OUT_DIR, contactFile);
   if (fs.existsSync(contactPath)) {
     const contactHtml = htmlContents.get(contactPath);
-    if (!contactHtml.includes("mailto:daniel@steigerwald.cz")) {
+    if (!contactHtml.includes('href="mailto:info@dekonstrukcestatu.cz"')) {
       errors.push(
-        `Missing contact mailto:daniel@steigerwald.cz in out/${contactFile}`,
+        `Missing contact href="mailto:info@dekonstrukcestatu.cz" in out/${contactFile}`,
       );
     }
   }
@@ -672,7 +813,9 @@ if (fs.existsSync(llmsPath)) {
     errors.push(`Missing summary blockquote "> ..." in out/llms.txt`);
   }
   for (const required of [
-    "daniel@steigerwald.cz",
+    "info@dekonstrukcestatu.cz",
+    "https://x.com/dekonstrukcecz",
+    "https://x.com/steidacz",
     `${SITE_URL}/sitemap.xml`,
     `${SITE_URL}/rss.xml`,
     `${SITE_URL}/llms-full.txt`,
@@ -694,6 +837,16 @@ const llmsFullPath = path.join(OUT_DIR, "llms-full.txt");
 if (fs.existsSync(llmsFullPath)) {
   const llmsFull = readText(llmsFullPath);
   const llmsFullNoCode = stripMarkdownCode(llmsFull);
+
+  for (const required of [
+    "info@dekonstrukcestatu.cz",
+    "https://x.com/dekonstrukcecz",
+    "https://x.com/steidacz",
+  ]) {
+    if (!llmsFull.includes(required)) {
+      errors.push(`Missing "${required}" in out/llms-full.txt`);
+    }
+  }
 
   if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(llmsFullNoCode)) {
     errors.push(
@@ -1052,6 +1205,7 @@ const SOURCE_LEAK_PATTERNS = [
   ["local file URL", /file:\/\//i],
   ["local macOS path", /\/Users\//],
   ["local Windows path", /C:\\Users/i],
+  ["retired personal email", /steigerwald\.cz/i],
   [
     "editorial metadata line",
     /^\s*\*?\s*\*{0,2}(?:Zpracoval|Autor auditu)\s*:/im,
@@ -1120,6 +1274,12 @@ for (const { rel, minFigures, desc } of DIAGRAM_PAGE_EXPECTATIONS) {
   }
 }
 
+if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
+  errors.push(
+    `Expected JSON-LD Organization and Person entities to be verified (found ${checkedOrgLdCount} Organization, ${checkedPersonLdCount} Person)`,
+  );
+}
+
 if (errors.length > 0) {
   console.error("VERIFY FAILED:");
   for (const err of errors) {
@@ -1129,5 +1289,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid, 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
+  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
 );

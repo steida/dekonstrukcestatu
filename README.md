@@ -93,6 +93,6 @@ Pro aktualizaci Wrangleru stačí změnit verzi v [`deploy/package.json`](deploy
 - **Web:** [www.dekonstrukcestatu.cz](https://www.dekonstrukcestatu.cz)
 - **RSS:** [www.dekonstrukcestatu.cz/rss.xml](https://www.dekonstrukcestatu.cz/rss.xml)
 - **llms.txt:** [www.dekonstrukcestatu.cz/llms.txt](https://www.dekonstrukcestatu.cz/llms.txt) · plný text: [llms-full.txt](https://www.dekonstrukcestatu.cz/llms-full.txt)
-- **X:** [@steidacz](https://x.com/steidacz)
-- **Kontakt:** [daniel@steigerwald.cz](mailto:daniel@steigerwald.cz)
+- **X:** [@dekonstrukcecz](https://x.com/dekonstrukcecz) (think-tank) · [@steidacz](https://x.com/steidacz) (autor)
+- **Kontakt:** [info@dekonstrukcestatu.cz](mailto:info@dekonstrukcestatu.cz)
 - **Licence:** texty [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs), kód MIT ([`LICENSE`](LICENSE))

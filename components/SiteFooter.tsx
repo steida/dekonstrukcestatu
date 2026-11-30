@@ -26,11 +26,11 @@ export const SiteFooter: FC = () => (
 
       <nav aria-label="Odkazy v patičce" className="ds-footer__nav">
         <ExternalLink
-          href="https://x.com/steidacz"
+          href="https://x.com/dekonstrukcecz"
           className="ds-footer__link"
           icon={null}
         >
-          X (@steidacz)
+          X&#160;(@dekonstrukcecz)
         </ExternalLink>
         <ExternalLink
           href="https://github.com/steida/dekonstrukcestatu"

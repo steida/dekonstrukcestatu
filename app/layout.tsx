@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@steidacz",
+    site: "@dekonstrukcecz",
     creator: "@steidacz",
     title: "Dekonstrukce státu",
     description: SITE_DESCRIPTION,

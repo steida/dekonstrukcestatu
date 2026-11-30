@@ -141,8 +141,9 @@ const LLMS_TXT = `# Dekonstrukce státu
 > ${SITE_DESCRIPTION}
 
 - Web: ${SITE_URL}
+- X (Dekonstrukce státu): https://x.com/dekonstrukcecz
 - Autor: Daniel Steigerwald – programátor (Evolu) a zakladatel Dekonstrukce státu (${SITE_URL}/o-autorovi · https://x.com/steidacz)
-- Kontakt (podcasty, debaty, přednášky): daniel@steigerwald.cz
+- Kontakt (média, přednášky, opravy, podpora): info@dekonstrukcestatu.cz
 - GitHub: https://github.com/steida/dekonstrukcestatu
 - Sitemap: ${SITE_URL}/sitemap.xml
 - RSS: ${SITE_URL}/rss.xml
@@ -208,7 +209,9 @@ const fullSections = [
 
 - Zdroj: ${SITE_URL}
 - Kompletní rozcestník všech ${indexedPageCount} stránek webu (včetně ${PITVA_PAQ_CHAPTERS.length} kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a ${VYZKUM_HR_STUDIES.length} výzkumných studií Hall–Rabushka Flat Tax): ${SITE_URL}/llms.txt
-- Autor: Daniel Steigerwald (daniel@steigerwald.cz · https://x.com/steidacz)
+- X (Dekonstrukce státu): https://x.com/dekonstrukcecz
+- Autor: Daniel Steigerwald (${SITE_URL}/o-autorovi · https://x.com/steidacz)
+- Kontakt: info@dekonstrukcestatu.cz
 `,
   ...fullArticleSections,
 ];

@@ -301,13 +301,26 @@ export default function HomePage() {
             <ul className="ds-links-list">
               <li className="ds-links-list__item ds-bl">
                 <ExternalLink
+                  href="https://x.com/dekonstrukcecz"
+                  className="ds-links-list__a"
+                >
+                  x.com/dekonstrukcecz
+                </ExternalLink>
+                <span className="ds-links-list__note">
+                  <span className="ds-nowrap">–&#160;think&#8209;tank</span>{" "}
+                  (nové texty)
+                </span>
+              </li>
+              <li className="ds-links-list__item ds-bl">
+                <ExternalLink
                   href="https://x.com/steidacz"
                   className="ds-links-list__a"
                 >
                   x.com/steidacz
                 </ExternalLink>
                 <span className="ds-links-list__note">
-                  —&#160;komentáře a diskuse
+                  <span className="ds-nowrap">–&#160;autor</span> (komentáře a
+                  diskuse)
                 </span>
               </li>
               <li className="ds-links-list__item ds-bl">
@@ -318,7 +331,8 @@ export default function HomePage() {
                   github.com/steida/dekonstrukcestatu
                 </ExternalLink>
                 <span className="ds-links-list__note">
-                  —&#160;otevřené zdrojové texty
+                  <span className="ds-nowrap">–&#160;otevřené</span> zdrojové
+                  texty
                 </span>
               </li>
               <li className="ds-links-list__item ds-bl">
@@ -326,7 +340,7 @@ export default function HomePage() {
                   RSS kanál
                 </a>
                 <span className="ds-links-list__note">
-                  —&#160;odběr nových textů
+                  <span className="ds-nowrap">–&#160;odběr</span> nových textů
                 </span>
               </li>
             </ul>

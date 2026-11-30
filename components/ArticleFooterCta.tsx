@@ -48,12 +48,15 @@ export const ArticleFooterCta: FC = () => (
         </div>
         <div className="ds-footer-cta__bar">
           <a
-            href="mailto:daniel@steigerwald.cz"
+            href="mailto:info@dekonstrukcestatu.cz"
             className="ds-links-list__a ds-footer__link--mono ds-bl"
           >
-            daniel@steigerwald.cz
+            info@<wbr />dekonstrukcestatu.cz
           </a>
-          <Link href="/o-autorovi" className="ds-card__action-primary ds-bl">
+          <Link
+            href="/o-autorovi#press-kit"
+            className="ds-card__action-primary ds-bl"
+          >
             Press Kit&#160;<span aria-hidden="true">→</span>
           </Link>
         </div>

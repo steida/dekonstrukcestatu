@@ -177,10 +177,10 @@ export default function OAutoroviPage() {
             </ExternalLink>{" "}
             nebo napište na{" "}
             <a
-              href="mailto:daniel@steigerwald.cz"
+              href="mailto:info@dekonstrukcestatu.cz"
               className="ds-link ds-link--mono"
             >
-              daniel@steigerwald.cz
+              info@<wbr />dekonstrukcestatu.cz
             </a>
             .
           </p>
@@ -192,18 +192,18 @@ export default function OAutoroviPage() {
         <p className="ds-eyebrow">Press &amp; Speaker Kit</p>
         <h2 className="ds-h2">Pro novináře, podcasty a organizátory akcí</h2>
         <p className="ds-body">
-          Ozvěte se mi rovnou na{" "}
+          Ozvěte se mi na{" "}
           <a
-            href="mailto:daniel@steigerwald.cz"
+            href="mailto:info@dekonstrukcestatu.cz"
             className="ds-link ds-link--mono"
           >
-            daniel@steigerwald.cz
+            info@<wbr />dekonstrukcestatu.cz
           </a>{" "}
-          nebo přes{" "}
+          nebo na X (
           <ExternalLink href="https://x.com/steidacz" className="ds-link">
             @steidacz
           </ExternalLink>
-          . Přehled vybraných debat a přednášek najdete v sekci{" "}
+          ). Přehled vybraných debat a přednášek najdete v sekci{" "}
           <Link href="/media" className="ds-link">
             Média
           </Link>
@@ -304,20 +304,36 @@ export default function OAutoroviPage() {
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">E-mail: </span>
               <a
-                href="mailto:daniel@steigerwald.cz"
+                href="mailto:info@dekonstrukcestatu.cz"
                 className="ds-link ds-link--mono"
               >
-                daniel@steigerwald.cz
+                info@<wbr />dekonstrukcestatu.cz
               </a>
             </li>
             <li className="ds-body ds-body--ink">
-              <span className="ds-contacts__label">X (Twitter): </span>
-              <ExternalLink
-                href="https://x.com/steidacz"
-                className="ds-title-link"
-              >
-                x.com/steidacz
-              </ExternalLink>
+              <span className="ds-contacts__label">X: </span>
+              <span className="ds-nowrap--md">
+                <ExternalLink
+                  href="https://x.com/dekonstrukcecz"
+                  className="ds-links-list__a"
+                >
+                  @dekonstrukcecz
+                </ExternalLink>
+                <span className="ds-contacts__label">
+                  {" "}
+                  (think&#8209;tank)
+                </span>
+              </span>
+              <span className="ds-contacts__label"> · </span>
+              <span className="ds-nowrap">
+                <ExternalLink
+                  href="https://x.com/steidacz"
+                  className="ds-links-list__a"
+                >
+                  @steidacz
+                </ExternalLink>
+                <span className="ds-contacts__label">&#160;(autor)</span>
+              </span>
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">
@@ -343,14 +359,14 @@ export default function OAutoroviPage() {
               <span className="ds-contacts__label">Open-source projekt: </span>
               <ExternalLink
                 href="https://www.evolu.dev/"
-                className="ds-title-link"
+                className="ds-links-list__a"
               >
                 evolu.dev
               </ExternalLink>
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">Podpora výzkumu: </span>
-              <Link href="/podpora" className="ds-title-link ds-mono">
+              <Link href="/podpora" className="ds-links-list__a ds-mono">
                 {BANK_ACCOUNT}&#160;<span aria-hidden="true">→</span>
               </Link>
             </li>
