@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { FC } from "react";
-import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "./Cz";
 
 interface BottomNavLink {
   href: string;
@@ -20,10 +20,10 @@ export const BottomNav: FC<BottomNavProps> = ({
 }) => (
   <nav aria-label={ariaLabel} className="ds-bottom-nav no-print">
     <Link href={prev.href} className="ds-card__action-primary ds-bl">
-      <span aria-hidden="true">←</span> {czechNbsp(prev.label)}
+      <span aria-hidden="true">←</span> <Cz>{prev.label}</Cz>
     </Link>
     <Link href={next.href} className="ds-card__action-primary ds-bl">
-      {czechNbsp(next.label)} <span aria-hidden="true">→</span>
+      <Cz>{next.label}</Cz> <span aria-hidden="true">→</span>
     </Link>
   </nav>
 );

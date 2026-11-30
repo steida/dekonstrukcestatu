@@ -1,13 +1,27 @@
-import type { Element, Root } from "hast";
+import type { Element, Root, RootContent } from "hast";
 
 /**
  * Czech non-breaking spaces ("vlna"): keeps one-letter prepositions and
  * conjunctions with the next word, numbers with their units, thousands groups,
  * dates, legal abbreviations with their numbers, and stops a dash from
- * starting a line. Only ordinary spaces (U+0020) are replaced, one for one.
+ * starting a line. Only ordinary spaces (U+0020) are replaced, one for one,
+ * besides the dash itself: a Czech dash is the en dash (DASH).
+ *
+ * A word is never broken at its hyphen either (`hyphenWordParts`), which
+ * needs an element around the word rather than a character in the text.
  */
 
 const NBSP = " ";
+
+
+// A Czech punctuation dash is the en dash "–"; the English em dash with a
+// space or a line edge beside it becomes one. An em dash between two words
+// ("a—b") is left as written.
+const DASH: readonly [RegExp, string] = [/—(?=\s|$)|(?<=^|\s)—/g, "–"];
+
+export function czechDash(text: string): string {
+  return text.replace(DASH[0], DASH[1]);
+}
 
 const NUMBER_UNITS = [
   "%",
@@ -80,12 +94,50 @@ const RULES: ReadonlyArray<readonly [RegExp, string]> = [
 ];
 
 export function czechNbsp(text: string): string {
-  if (!text.includes(" ")) return text;
-  let out = text;
+  let out = czechDash(text);
+  if (!out.includes(" ")) return out;
   for (const [pattern, replacement] of RULES) {
     out = out.replace(pattern, replacement);
   }
   return out;
+}
+
+/**
+ * Czech repeats a hyphen at the start of the next line when a word breaks at
+ * it ("Saint-" / "-Exupéry"). Browsers cannot, so such a word must not break
+ * there: it goes in an element with white-space: nowrap (.ds-nowrap in
+ * design.css), which keeps the text itself intact for copying and search.
+ * Only plain words qualify: a token with "/", "." or ":" inside (a URL or a
+ * domain) is left alone, as are words longer than 28 characters. Words up to
+ * 18 characters stay whole at every width, longer ones from 24em up, as the
+ * inline code chips do.
+ */
+export type HyphenWordPart = string | { word: string; className: string };
+
+const HYPHEN_TOKEN =
+  /^([„‚"'(\[«]*)(\p{L}+(?:-\p{L}+)+)([“”‘’"'()\].,;:!?…»]*)$/u;
+
+export function hyphenWordParts(text: string): HyphenWordPart[] {
+  if (!text.includes("-")) return [text];
+  const parts: HyphenWordPart[] = [];
+  let plain = "";
+  for (const token of text.split(/(\s+)/)) {
+    const match = HYPHEN_TOKEN.exec(token);
+    const word = match?.[2];
+    if (!match || !word || word.length > 28) {
+      plain += token;
+      continue;
+    }
+    plain += match[1];
+    if (plain) parts.push(plain);
+    parts.push({
+      word,
+      className: word.length <= 18 ? "ds-nowrap" : "ds-nowrap--md",
+    });
+    plain = match[3];
+  }
+  if (plain) parts.push(plain);
+  return parts;
 }
 
 const SKIP_TAGS = new Set([
@@ -97,10 +149,11 @@ const SKIP_TAGS = new Set([
   "style",
   "svg",
   "math",
-  // Narrow table columns would grow or scroll if their numbers could not wrap
-  "td",
-  "th",
 ]);
+
+// Narrow table columns would grow or scroll if their numbers or hyphenated
+// words could not wrap, so cells get only the dash.
+const CELL_TAGS = new Set(["td", "th"]);
 
 function isSkipped(node: Element): boolean {
   if (SKIP_TAGS.has(node.tagName)) return true;
@@ -113,18 +166,59 @@ function isSkipped(node: Element): boolean {
 
 /**
  * Rehype plugin: applies `czechNbsp` to text nodes only, skipping code, math
- * (KaTeX and MathML), SVG, scripts and styles.
+ * (KaTeX and MathML), SVG, scripts and styles; table cells get only the dash.
  */
 export function rehypeCzechNbsp() {
   return (tree: Root) => {
-    const walk = (node: Root | Element) => {
+    const walk = (node: Root | Element, inCell: boolean) => {
       for (const child of node.children) {
         if (child.type === "text") {
-          child.value = czechNbsp(child.value);
+          child.value = inCell ? czechDash(child.value) : czechNbsp(child.value);
         } else if (child.type === "element" && !isSkipped(child)) {
-          walk(child);
+          walk(child, inCell || CELL_TAGS.has(child.tagName));
         }
       }
+    };
+    walk(tree, false);
+  };
+}
+
+/**
+ * Rehype plugin: wraps hyphenated words in .ds-nowrap (see `hyphenWordParts`).
+ * Runs after the English-quote pass, which needs whole text nodes, and skips
+ * English parts (the rule is Czech), table cells, code, math and SVG.
+ */
+export function rehypeHyphenNowrap() {
+  return (tree: Root) => {
+    const walk = (node: Root | Element) => {
+      const children: RootContent[] = [];
+      for (const child of node.children) {
+        if (child.type === "text") {
+          for (const part of hyphenWordParts(child.value)) {
+            children.push(
+              typeof part === "string"
+                ? { type: "text", value: part }
+                : {
+                    type: "element",
+                    tagName: "span",
+                    properties: { className: [part.className] },
+                    children: [{ type: "text", value: part.word }],
+                  },
+            );
+          }
+          continue;
+        }
+        if (
+          child.type === "element" &&
+          !isSkipped(child) &&
+          !CELL_TAGS.has(child.tagName) &&
+          !String(child.properties?.lang ?? "cs").startsWith("en")
+        ) {
+          walk(child);
+        }
+        children.push(child);
+      }
+      node.children = children as typeof node.children;
     };
     walk(tree);
   };

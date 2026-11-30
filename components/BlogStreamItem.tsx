@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { FC, ReactNode } from "react";
 import type { BlogFeedEntry } from "@/lib/blog-feed";
-import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "./Cz";
 
 interface BlogStreamItemProps {
   entry: BlogFeedEntry;
@@ -30,19 +30,19 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({
   return (
     <Tag className="ds-stream__item">
       <div className="ds-meta">
-        <time dateTime={entry.doc.isoDate}>{czechNbsp(entry.doc.date)}</time>
+        <time dateTime={entry.doc.isoDate}><Cz>{entry.doc.date}</Cz></time>
         <span aria-hidden="true">/</span>
-        <span className="ds-meta__accent">{czechNbsp(category)}</span>
+        <span className="ds-meta__accent"><Cz>{category}</Cz></span>
       </div>
       <Heading className={headingClass}>
         <Link href={entry.doc.url} className="ds-title-link">
-          {czechNbsp(entry.doc.title)}
+          <Cz>{entry.doc.title}</Cz>
         </Link>
       </Heading>
-      <p className="ds-body">{czechNbsp(description)}</p>
+      <p className="ds-body"><Cz>{description}</Cz></p>
       <div className="ds-stream__links">
         <Link href={entry.doc.url} className="ds-card__action-primary ds-bl">
-          {czechNbsp(entry.primaryLabel)} <span aria-hidden="true">→</span>
+          <Cz>{entry.primaryLabel}</Cz> <span aria-hidden="true">→</span>
         </Link>
         {links.map((link) => (
           <Link
@@ -50,7 +50,7 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({
             href={link.href}
             className="ds-card__action-secondary ds-bl"
           >
-            {czechNbsp(link.label)}
+            <Cz>{link.label}</Cz>
           </Link>
         ))}
       </div>

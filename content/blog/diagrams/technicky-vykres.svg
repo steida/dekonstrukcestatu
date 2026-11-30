@@ -463,6 +463,6 @@
     <rect x="969" y="553" width="602" height="62" fill="var(--surface, #efebe1)"/>
     <rect x="968" y="552" width="5" height="64" fill="var(--accent, #a81e1e)"/>
     <text x="988" y="590" class="f-sans" font-size="17" font-weight="600" fill="var(--ink-muted, #524d46)">Dokonalost: <tspan class="f-italic" font-weight="500" fill="var(--ink, #171614)">„…když už není co odebrat.“</tspan></text>
-    <text x="1552" y="590" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">— Saint-Exupéry</text>
+    <text x="1552" y="590" text-anchor="end" class="f-mono" font-size="15" font-weight="500" fill="var(--ink-muted, #524d46)">– Saint-Exupéry</text>
   </g>
 </svg>

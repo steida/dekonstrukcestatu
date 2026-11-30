@@ -388,7 +388,7 @@ V knižní typografii přitom na základní mřížce sedí hlavně běžný tex
 
 Stejně se přichytává i každý běžný textový blok. Chrome totiž na displejích s DPR 2 a 3 zaokrouhluje výšku ořezaného textu jinak než na obyčejném displeji a samotné `--bl-lock` by rozdíl nedorovnalo — na dlouhé stránce by mřížka ujela i o víc než pixel. Slůvko `unsafe` zase hlídá, aby titulek nesklouzl pod linku, ani když o zlomek pixelu přeteče.
 
-Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrome 129+, Edge) — v Safari (včetně iPhonu) a Firefoxu zatím nefunguje. Díky podmínce `@supports` se v nich pravidlo čistě přeskočí a zůstane záložní řádkování na mřížce (`2rlh` / `1rlh`). Jakmile `calc-size()` z návrhu CSS Box Sizing 4 přidají i Safari a Firefox, naskočí tam těsnější titulky a popisky automaticky samy.
+Funkci `calc-size()` dnes podporují Chrome (od verze 129), Edge i aktuální Safari včetně iPhonu – chybí jen ve Firefoxu. Díky podmínce `@supports` se v něm pravidlo čistě přeskočí a zůstane záložní řádkování na mřížce (`2rlh` / `1rlh`). Jakmile `calc-size()` z návrhu CSS Box Sizing 4 přidá i Firefox, naskočí tam těsnější titulky a popisky samy.
 
 ### 4. Okraje bez driftu, obrázky na mřížce a em breakpointy
 

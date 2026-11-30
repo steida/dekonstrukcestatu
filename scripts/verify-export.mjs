@@ -607,7 +607,8 @@ function stripSingleLineQuotes(text) {
 }
 
 function normalizeWhitespace(text) {
-  return normalizeSpaces(text).replace(/\s+/g, " ").trim();
+// Czech typography also turns the em dash into an en dash on the page.
+  return normalizeSpaces(text).replace(/—/g, "–").replace(/\s+/g, " ").trim();
 }
 
 function inlineNodesToPlainText(nodes) {

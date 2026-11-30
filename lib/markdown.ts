@@ -14,7 +14,11 @@ import remarkRehype from "remark-rehype";
 import { getSingletonHighlighter, type Highlighter } from "shiki";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
-import { czechNbsp, rehypeCzechNbsp } from "./czech-typography";
+import {
+  czechNbsp,
+  rehypeCzechNbsp,
+  rehypeHyphenNowrap,
+} from "./czech-typography";
 
 export interface TocItem {
   id: string;
@@ -1672,6 +1676,8 @@ export async function renderMarkdownFile(
     .use(rehypeExternalLinks())
     .use(rehypeShiki())
     .use(rehypeInlineCodeNowrap())
+    // After the English-quote pass, which needs whole text nodes
+    .use(rehypeHyphenNowrap)
     .use(rehypeStringify)
     .process(prepared);
 

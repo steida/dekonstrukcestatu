@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import type { TocItem } from "@/lib/markdown";
+import { Cz } from "./Cz";
 import { DisclosureChevron } from "./DisclosureChevron";
 
 interface TocGroup {
@@ -55,7 +56,7 @@ export const TableOfContents: FC<{
                     : "ds-toc__link ds-bl"
                 }
               >
-                {item.text}
+                <Cz>{item.text}</Cz>
               </a>
               {children.length > 0 && (
                 <ol className="ds-toc__sublist">
@@ -65,7 +66,7 @@ export const TableOfContents: FC<{
                         href={`#${sub.id}`}
                         className="ds-toc__link ds-toc__link--sub ds-bl"
                       >
-                        {sub.text}
+                        <Cz>{sub.text}</Cz>
                       </a>
                     </li>
                   ))}

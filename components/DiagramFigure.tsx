@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "./Cz";
 
 interface DiagramFigureProps {
   id: string;
@@ -42,11 +42,11 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
         </p>
       )}
       <figcaption className="ds-figure__caption ds-bl">
-        {czechNbsp(caption)}
+        <Cz>{caption}</Cz>
         {credit && (
           <>
             <br />
-            <span className="ds-figure__credit">{czechNbsp(credit)}</span>
+            <span className="ds-figure__credit"><Cz>{credit}</Cz></span>
           </>
         )}
       </figcaption>

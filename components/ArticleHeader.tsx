@@ -1,5 +1,5 @@
 import { Fragment, type FC, type ReactNode } from "react";
-import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "./Cz";
 
 interface ArticleHeaderProps {
   rubric: string;
@@ -22,7 +22,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
   datePrefix,
   readingMinutes,
 }) => {
-  const timeEl = <time dateTime={isoDate}>{czechNbsp(date)}</time>;
+  const timeEl = <time dateTime={isoDate}><Cz>{date}</Cz></time>;
   const dateEl = datePrefix ? (
     <span>
       {datePrefix} {timeEl}
@@ -50,7 +50,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
   return (
     <header className="ds-article-head">
       <div className="ds-meta">
-        <span className="ds-meta__accent">{czechNbsp(rubric)}</span>
+        <span className="ds-meta__accent"><Cz>{rubric}</Cz></span>
         {/* A real space keeps the rubric apart where the flex gap does not
             apply (no :has() support, reader modes, plain text); white space
             between flex items is not rendered. */}{" "}
@@ -70,7 +70,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
           ))}
         </span>
       </div>
-      <h1 className="ds-h1">{czechNbsp(title)}</h1>
+      <h1 className="ds-h1"><Cz>{title}</Cz></h1>
     </header>
   );
 };

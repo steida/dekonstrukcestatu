@@ -6,25 +6,54 @@ import {
   isValidElement,
   type ReactNode,
 } from "react";
-import { czechNbsp } from "@/lib/czech-typography";
+import { czechNbsp, hyphenWordParts } from "@/lib/czech-typography";
 
 // Text inside these elements is kept verbatim.
-const VERBATIM = new Set(["code", "pre", "kbd", "samp", "script", "style"]);
+const VERBATIM = new Set([
+  "code",
+  "pre",
+  "kbd",
+  "samp",
+  "script",
+  "style",
+  "svg",
+]);
 
 /**
- * Applies Czech non-breaking spaces (see czechNbsp) to every text node of
- * hand-written JSX, recursively. Adjacent string children are merged first so
+ * Czech non-breaking spaces and dashes, and hyphenated words kept whole in a
+ * .ds-nowrap span (see hyphenWordParts). English parts (lang="en") keep
+ * their hyphens breakable.
+ */
+const typeset = (text: string, english: boolean): ReactNode => {
+  const spaced = czechNbsp(text);
+  if (english) return spaced;
+  const parts = hyphenWordParts(spaced);
+  if (parts.length === 1 && typeof parts[0] === "string") return parts[0];
+  return parts.map((part, index) =>
+    typeof part === "string"
+      ? part
+      : createElement(
+          "span",
+          { key: index, className: part.className },
+          part.word,
+        ),
+  );
+};
+
+/**
+ * Applies Czech typography (see typeset) to every text node of hand-written
+ * JSX, recursively. Adjacent string children are merged first so
  * Prettier patterns like `a{" "}<Link>` (" a" + " ") stay in one string and
  * get the non-breaking space. Runs on the server, so it ships no JS.
  */
-const cz = (node: ReactNode): ReactNode => {
-  if (typeof node === "string") return czechNbsp(node);
+const cz = (node: ReactNode, english = false): ReactNode => {
+  if (typeof node === "string") return typeset(node, english);
   if (Array.isArray(node)) {
     const out: ReactNode[] = [];
     let pending = "";
     const flush = () => {
       if (pending) {
-        out.push(czechNbsp(pending));
+        out.push(typeset(pending, english));
         pending = "";
       }
     };
@@ -33,18 +62,21 @@ const cz = (node: ReactNode): ReactNode => {
         pending += child;
       } else {
         flush();
-        out.push(cz(child));
+        out.push(cz(child, english));
       }
     }
     flush();
     return out;
   }
   if (
-    isValidElement<{ children?: ReactNode }>(node) &&
+    isValidElement<{ children?: ReactNode; lang?: string }>(node) &&
     node.props.children !== undefined &&
     !(typeof node.type === "string" && VERBATIM.has(node.type))
   ) {
-    const next = cz(node.props.children);
+    const next = cz(
+      node.props.children,
+      english || String(node.props.lang ?? "").startsWith("en"),
+    );
     return Array.isArray(next)
       ? cloneElement(node, undefined, ...next)
       : cloneElement(node, undefined, next);

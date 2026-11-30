@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { ExternalLink } from "@/components/ExternalLink";
-import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "./Cz";
 import type { MediaEntry } from "@/lib/media";
 
 interface MediaStreamItemProps {
@@ -22,20 +22,20 @@ export const MediaStreamItem: FC<MediaStreamItemProps> = ({
   const content = (
     <>
       <div className="ds-meta">
-        <span className="ds-meta__accent">{czechNbsp(item.outlet)}</span>
+        <span className="ds-meta__accent"><Cz>{item.outlet}</Cz></span>
         <span aria-hidden="true">/</span>
-        <time dateTime={item.dateIso}>{czechNbsp(item.date)}</time>
+        <time dateTime={item.dateIso}><Cz>{item.date}</Cz></time>
       </div>
       <Heading className="ds-h3">
         <ExternalLink href={item.href} className="ds-title-link">
           <span lang={item.titleLang}>
-            {item.titleLang ? item.title : czechNbsp(item.title)}
+            {item.titleLang ? item.title : <Cz>{item.title}</Cz>}
           </span>
         </ExternalLink>
       </Heading>
       {(note || extras.length > 0) && (
         <p className="ds-body">
-          {note && czechNbsp(note)}
+          {note && <Cz>{note}</Cz>}
           {extras.length > 0 && (
             <>
               {note ? " " : ""}
@@ -43,7 +43,7 @@ export const MediaStreamItem: FC<MediaStreamItemProps> = ({
                 <span key={extra.href}>
                   {idx > 0 && " · "}
                   <ExternalLink href={extra.href} className="ds-link">
-                    {czechNbsp(extra.label)}
+                    <Cz>{extra.label}</Cz>
                   </ExternalLink>
                 </span>
               ))}

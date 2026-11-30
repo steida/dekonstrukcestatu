@@ -264,7 +264,15 @@
   }
 }
 
-/* Display headings take leading from their own size, as in print: 2rlh would
+/* Text keeps a whole-rlh leading, with every line on the grid, as long as
+   some whole number of rlh gives it a fair leading (about 1.1-1.5x its
+   size): body text, h2, h3. Only text that no multiple fits takes its own:
+   the H1, where 1rlh is less than its size and 2rlh about 1.5-1.9x, and
+   small text (metadata, captions), where 1rlh is over 2x. The h2 is closest
+   to the edge (1.11x on desktop); a larger type scale ratio would make it
+   the next one.
+
+   Display headings take leading from their own size, as in print: 2rlh would
    loosen a wrapped H1 to ~1.9x its size on phones. Only the block snaps up to
    whole rlh, so the text below returns to the grid. align-content: end keeps
    the last baseline on the box bottom and puts the remainder above the
@@ -275,7 +283,7 @@
    empty line above it. The 0.5px absorbs sub-pixel rounding; when it rounds
    down, the content overflows by that fraction, and only "unsafe" end keeps
    the last baseline on the box bottom instead of falling back to start.
-   Chromium only for now; other browsers keep the 2rlh leading above. */
+   Firefox has no calc-size yet and keeps the 2rlh leading above. */
 @media screen {
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
     .ds-h1,
@@ -442,8 +450,8 @@
    grid. A line that introduces a heading puts the remainder above instead,
    so it stays close to that heading ("unsafe", as on the H1, so a sub-pixel
    overflow cannot fall back to start). The 0.5px absorbs sub-pixel --bl-lock
-   rounding. Disclosure summaries keep their single centred line. Chromium
-   only for now. */
+   rounding. Disclosure summaries keep their single centred line. Firefox
+   has no calc-size yet and keeps 1rlh. */
 @media screen {
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
     .ds-meta:not(.ds-disclosure__summary *) {
@@ -2242,8 +2250,8 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
    body's 1rlh (~2.2x at 13.5px). The first baseline stays locked under the
    figure; the block snaps up to whole rlh with the remainder below, so the
    caption stays with its figure and the text after it returns to the grid.
-   The 0.5px absorbs sub-pixel --bl-lock rounding. Chromium only for now;
-   other browsers keep 1rlh. */
+   The 0.5px absorbs sub-pixel --bl-lock rounding. Firefox has no calc-size
+   yet and keeps 1rlh. */
 @media screen {
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
     .ds-figure__caption {
@@ -3334,6 +3342,19 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   .ds-prose code.ds-code-nowrap--md {
     white-space: nowrap;
     overflow-wrap: normal;
+  }
+}
+
+/* A hyphenated word is never broken at its hyphen: Czech would repeat the
+   hyphen on the next line, which browsers cannot do (hyphenWordParts in
+   lib/czech-typography.ts). Long words only from 24em up, as code chips. */
+.ds-nowrap {
+  white-space: nowrap;
+}
+
+@media (min-width: 24em) {
+  .ds-nowrap--md {
+    white-space: nowrap;
   }
 }
 

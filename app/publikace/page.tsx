@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
-import { czechNbsp } from "@/lib/czech-typography";
 import {
   DANOVA_REFORMA_DOC,
   DOPLNENI_DOC,
@@ -58,18 +57,18 @@ export default function PublikacePage() {
               <div className="ds-stream__item-head">
                 <h3 className="ds-h3">
                   <Link href={doc.url} className="ds-title-link">
-                    {czechNbsp(doc.title)}
+                    <Cz>{doc.title}</Cz>
                   </Link>
                 </h3>
                 <time
                   dateTime={doc.isoDate}
                   className="ds-eyebrow ds-eyebrow--muted"
                 >
-                  {czechNbsp(doc.date)}
+                  <Cz>{doc.date}</Cz>
                 </time>
               </div>
               <p className="ds-body">
-                {czechNbsp(doc.cardDescription ?? doc.description)}
+                <Cz>{doc.cardDescription ?? doc.description}</Cz>
               </p>
             </article>
           ))}

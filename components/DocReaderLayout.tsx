@@ -1,7 +1,7 @@
 import "katex/dist/katex.min.css";
 import Link from "next/link";
 import type { FC, ReactNode } from "react";
-import { czechNbsp } from "@/lib/czech-typography";
+import { Cz } from "./Cz";
 import type { DocMeta } from "@/lib/documents";
 import type { TocItem } from "@/lib/markdown";
 import { ArticleFooterCta } from "./ArticleFooterCta";
@@ -46,7 +46,7 @@ const SidebarDocList: FC<{
             }
           >
             {item.code && <span className="ds-sidebar__code">{item.code}</span>}
-            <span>{czechNbsp(item.shortTitle)}</span>
+            <span><Cz>{item.shortTitle}</Cz></span>
           </Link>
         </li>
       );
@@ -133,7 +133,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                         }
                         className="ds-sidebar__link"
                       >
-                        {czechNbsp(essayItem.shortTitle)}
+                        <Cz>{essayItem.shortTitle}</Cz>
                       </Link>
                     </li>
                   </ul>
@@ -182,9 +182,9 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
               <span className="ds-meta">
                 <span className="ds-meta__accent">
                   {currentDoc.code ? `${currentDoc.code} ` : ""}
-                  {czechNbsp(currentDoc.shortTitle)}
+                  <Cz>{currentDoc.shortTitle}</Cz>
                 </span>
-                <span className="sr-only"> — </span>
+                <span className="sr-only"> – </span>
                 <span aria-hidden="true">·</span>
                 <span>{sidebarTitle}</span>
               </span>
@@ -202,7 +202,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                     className="ds-sidebar__link ds-sidebar__link--coded"
                   >
                     <span className="ds-sidebar__code">Esej</span>
-                    <span>{czechNbsp(essayItem.shortTitle)}</span>
+                    <span><Cz>{essayItem.shortTitle}</Cz></span>
                   </Link>
                 </div>
               )}
@@ -260,8 +260,10 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                     <span aria-hidden="true">←</span> Předchozí
                   </div>
                   <div className="ds-prevnext__title ds-bl">
-                    {prev.code ? `${prev.code} — ` : ""}
-                    {prev.shortTitle}
+                    <Cz>
+                      {prev.code ? `${prev.code} — ` : ""}
+                      {prev.shortTitle}
+                    </Cz>
                   </div>
                 </Link>
               ) : (
@@ -278,8 +280,10 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                     Další <span aria-hidden="true">→</span>
                   </div>
                   <div className="ds-prevnext__title ds-bl">
-                    {next.code ? `${next.code} — ` : ""}
-                    {next.shortTitle}
+                    <Cz>
+                      {next.code ? `${next.code} — ` : ""}
+                      {next.shortTitle}
+                    </Cz>
                   </div>
                 </Link>
               )}

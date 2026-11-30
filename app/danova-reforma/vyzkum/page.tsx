@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
-import { czechNbsp } from "@/lib/czech-typography";
 import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 
@@ -46,10 +45,10 @@ export default function VyzkumIndexPage() {
             <article className="ds-numbered-item__body">
               <h2 className="ds-h2">
                 <Link href={study.url} className="ds-title-link">
-                  {czechNbsp(study.title)}
+                  <Cz>{study.title}</Cz>
                 </Link>
               </h2>
-              <p className="ds-body">{czechNbsp(study.description)}</p>
+              <p className="ds-body"><Cz>{study.description}</Cz></p>
               <div className="ds-stream__links">
                 <Link
                   href={study.url}
@@ -58,7 +57,7 @@ export default function VyzkumIndexPage() {
                   Číst studii <span aria-hidden="true">→</span>
                 </Link>
                 <time dateTime={study.isoDate} className="ds-meta">
-                  {czechNbsp(study.date)}
+                  <Cz>{study.date}</Cz>
                 </time>
               </div>
             </article>
