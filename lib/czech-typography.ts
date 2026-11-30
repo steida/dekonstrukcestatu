@@ -89,8 +89,9 @@ const RULES: ReadonlyArray<readonly [RegExp, string]> = [
   [new RegExp(`(?<=\\p{N}) (?=(?:${NUMBER_UNITS})(?![\\p{L}\\p{N}]))`, "gu"), NBSP],
   // b) A variable letter before a percent sign: "Y %".
   [/(?<=(?:^|[^\p{L}\p{N}])[A-Z]) (?=%)/gu, NBSP],
-  // f) A punctuation dash never starts a line: "text — text".
-  [/(?<=\S|^) (?=[—–](?:\s|$))/g, NBSP],
+  // f) A punctuation dash never starts a line: "text – text", including the
+  //    closing dash of an aside before a comma: "text –, text".
+  [/(?<=\S|^) (?=[—–](?:\s|[,.;:!?)“”]|$))/g, NBSP],
 ];
 
 export function czechNbsp(text: string): string {

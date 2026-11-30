@@ -706,7 +706,7 @@ if (fs.existsSync(llmsFullPath)) {
   if (/<br\s*\/?>/i.test(llmsFullNoCode)) {
     errors.push(`Raw <br> HTML tag leaked into out/llms-full.txt`);
   }
-  if (/^> \*\*Diagram — [^*\n]+:\*\*/m.test(llmsFullNoCode)) {
+  if (/^> \*\*Diagram [—–] [^*\n]+:\*\*/m.test(llmsFullNoCode)) {
     errors.push(
       `Diagram caption has colon collision (":**") in out/llms-full.txt`,
     );

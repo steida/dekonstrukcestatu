@@ -102,7 +102,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
           <div className="ds-sidebar__sticky">
             <div className="ds-sidebar__head">
               <span className="ds-eyebrow ds-eyebrow--muted">
-                {sidebarTitle}
+                <Cz>{sidebarTitle}</Cz>
               </span>
               {seriesIndexHref && (
                 <Link href={seriesIndexHref} className="ds-action-link ds-bl">
@@ -186,7 +186,9 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                 </span>
                 <span className="sr-only"> – </span>
                 <span aria-hidden="true">·</span>
-                <span>{sidebarTitle}</span>
+                <span>
+                  <Cz>{sidebarTitle}</Cz>
+                </span>
               </span>
               <DisclosureChevron />
             </summary>

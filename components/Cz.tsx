@@ -68,6 +68,15 @@ const cz = (node: ReactNode, english = false): ReactNode => {
     flush();
     return out;
   }
+  // A nested <Cz> typesets its own children, and a .ds-nowrap span is done;
+  // going into either would wrap the same word twice.
+  if (
+    isValidElement<{ className?: string }>(node) &&
+    (node.type === Cz ||
+      String(node.props.className ?? "").startsWith("ds-nowrap"))
+  ) {
+    return node;
+  }
   if (
     isValidElement<{ children?: ReactNode; lang?: string }>(node) &&
     node.props.children !== undefined &&
