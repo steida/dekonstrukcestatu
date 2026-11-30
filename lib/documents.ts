@@ -289,8 +289,8 @@ export const DOPLNENI_DOC: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T10:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
-  modifiedDate: "30. 11. 2026",
+  modifiedIsoDate: "2026-11-26",
+  modifiedDate: "26. 11. 2026",
   ogImage: "/images/og-doplneni.png",
   ogImageAlt:
     "Doplnění #1–#9 k Daním na dvě pohlednice — odpovědi na klíčové námitky",
@@ -438,8 +438,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     slug: "01-ramovani-a-alternativy",
     code: "01",
     shortTitle: "Rámování a alternativy",
-    title:
-      "Audit Chytřejších daní — Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ",
+    title: "Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ",
     seoTitle: "Audit Chytřejších daní · Kap. 1: Rámování",
     description:
       "Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.",
@@ -465,7 +464,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     slug: "02-zdaneni-prace",
     code: "02",
     shortTitle: "Zdanění práce",
-    title: "Audit Chytřejších daní — Kapitola 2: Zdanění práce",
+    title: "Kapitola 2: Zdanění práce",
     seoTitle: "Audit Chytřejších daní · Kap. 2: Práce",
     description:
       "Audit kap. 2 Chytřejších daní (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.",
@@ -490,7 +489,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     slug: "03-zdaneni-spotreby",
     code: "03",
     shortTitle: "Zdanění spotřeby",
-    title: "Audit Chytřejších daní — Kapitola 3: Zdanění spotřeby",
+    title: "Kapitola 3: Zdanění spotřeby",
     seoTitle: "Audit Chytřejších daní · Kap. 3: Spotřeba",
     description:
       "Audit kap. 3 Chytřejších daní (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.",
@@ -516,7 +515,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     slug: "04-zdaneni-majetku",
     code: "04",
     shortTitle: "Zdanění majetku",
-    title: "Audit Chytřejších daní — Kapitola 4: Zdanění majetku",
+    title: "Kapitola 4: Zdanění majetku",
     seoTitle: "Audit Chytřejších daní · Kap. 4: Majetek",
     description:
       "Audit kap. 4 Chytřejších daní (str. 136–182): daň z nemovitostí a cenové mapy pozemků, nelikvidita vlastníků, dědická daň, daň z bohatství a exit tax.",
@@ -542,7 +541,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     slug: "05-zdaneni-firem",
     code: "05",
     shortTitle: "Zdanění zisků firem",
-    title: "Audit Chytřejších daní — Kapitola 5: Zdanění zisků firem",
+    title: "Kapitola 5: Zdanění zisků firem",
     seoTitle: "Audit Chytřejších daní · Kap. 5: Firmy",
     description:
       "Audit kap. 5 Chytřejších daní (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a vybíráním vítězů.",
@@ -568,7 +567,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     code: "06",
     shortTitle: "Metodika a obskurantismus",
     title:
-      "Audit Chytřejších daní — Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
+      "Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
     seoTitle: "Audit Chytřejších daní · Kap. 6: Metodika",
     description:
       "Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.",

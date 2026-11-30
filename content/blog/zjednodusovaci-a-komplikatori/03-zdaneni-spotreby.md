@@ -64,7 +64,7 @@ Přehled všech nových vrstev, pásem, cenových regulací a úřadů, které K
 Obzvlášť výmluvné je odbytí nákladů pro výrobce u nové daně ze slazených nápojů na str. 115:
 > „...zkušenost ze Spojeného království však ukazuje, že náklady na zavedení daně byly na úrovni 2,4 % výnosu daně a náklady na výběr jsou na úrovni 0,61 % výnosu z daně. Administrativní náklady pro výrobce byly odhadnuty jako zanedbatelné a jednorázové (Komárek a Prokop, 2023b).“ (str. 115)
 
-Autoři (s odkazem na dřívější text Jakuba Komárka a Daniela Prokopa z roku 2023) mechanicky přenášejí úřední odhad z 69milionového britského trhu na 10,9milionové Česko a vydávají novou daňovou registraci a evidenci tisíců položek, sledování hranic obsahu cukru a sladidel, přeceňování i reformulaci receptur za „zanedbatelné a jednorázové“!
+Autoři mechanicky přenášejí úřední odhad z 69milionového britského trhu na 10,9milionové Česko a vydávají novou daňovou registraci a evidenci tisíců položek, sledování hranic obsahu cukru a sladidel, přeceňování i reformulaci receptur za „zanedbatelné a jednorázové“!
 
 ---
 
