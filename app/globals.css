@@ -18,6 +18,11 @@
   --accent: light-dark(#a81e1e, #ed7368);
   --accent-hover: light-dark(#871616, #f58b81);
   --accent-soft: light-dark(rgba(168, 30, 30, 0.08), rgba(237, 115, 104, 0.12));
+  --b-blue: light-dark(#1d63b8, #6aa9f0);
+  --b-blue-tint: light-dark(rgba(29, 99, 184, 0.14), rgba(106, 169, 240, 0.18));
+  --b-yellow: light-dark(#d9a11b, #e8bd4a);
+  --b-ochre: light-dark(#b57c08, #e8bd4a);
+  --b-ochre-ink: light-dark(#8a5d04, #f0ca5c);
   --scroll-shadow: light-dark(rgba(23, 22, 20, 0.14), rgba(0, 0, 0, 0.45));
   /* Heavy rules: full ink on paper, softened on the dark background */
   --rule-strong: light-dark(#171614, #aaa69e);

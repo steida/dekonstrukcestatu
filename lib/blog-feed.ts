@@ -49,7 +49,7 @@ export const BLOG_FEED: BlogFeedEntry[] = [
     ],
     home: {
       description:
-        "Jak čtyři konstanty v CSS, celočíselná typografická mřížka a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost a přirozené hranice porážejí složitost i direktivní přepisování reality — včetně interaktivní mřížky a kódu pod kapotou.",
+        "Jak čtyři konstanty v CSS, celočíselná typografická mřížka a typografické em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost a přirozené hranice porážejí složitost i direktivní přepisování reality – včetně interaktivní mřížky a kódu pod kapotou.",
       links: [
         { label: "Daně na dvě pohlednice", href: "/danova-reforma" },
         {
@@ -71,7 +71,7 @@ export const BLOG_FEED: BlogFeedEntry[] = [
     ],
     home: {
       description:
-        "Celý zákoník práce může klidně zůstat — jen ať je dobrovolný. Ověření zářijové studie PAQ Research o švarcsystému proti sněmovnímu tisku ST 300/0, Eurostatu, rozsudku NSS i datům OECD: fantom „určené pracovní doby“, 10násobná chyba u HDP a klec přes 41% daňového klínu s nejrigidnějším zákoníkem práce v OECD.",
+        "Celý zákoník práce může klidně zůstat – jen ať je dobrovolný. Ověření zářijové studie PAQ Research o švarcsystému proti sněmovnímu tisku ST 300/0, Eurostatu, rozsudku NSS i datům OECD: fantom „určené pracovní doby“, 10násobná chyba u HDP a klec přes 41% daňového klínu s nejrigidnějším zákoníkem práce v OECD.",
     },
   },
   {
@@ -112,7 +112,7 @@ export const BLOG_FEED: BlogFeedEntry[] = [
     home: {
       category: "Esej & audit",
       description:
-        "Proč studie PAQ Research, CVF a IDEA místo přestavby starého daňového systému od základů lepí přes třicet nových záplat, kde se kapitoly perou samy se sebou — a v čem mají autoři pravdu.",
+        "Proč studie PAQ Research, CVF a IDEA místo přestavby starého daňového systému od základů lepí přes třicet nových záplat, kde se kapitoly perou samy se sebou – a v čem mají autoři pravdu.",
       links: [
         {
           label: `Forenzní audit (00–${String(PITVA_PAQ_CHAPTERS.length).padStart(2, "0")})`,

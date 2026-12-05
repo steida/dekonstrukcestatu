@@ -3,6 +3,7 @@ import { Cz } from "./Cz";
 
 interface DiagramFigureProps {
   id: string;
+  anchorId?: string;
   svg: string;
   description: string;
   caption: string;
@@ -13,6 +14,7 @@ interface DiagramFigureProps {
 
 export const DiagramFigure: FC<DiagramFigureProps> = ({
   id,
+  anchorId,
   svg,
   description,
   caption,
@@ -24,6 +26,7 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
 
   return (
     <figure
+      id={anchorId}
       className={isHero ? "ds-figure ds-figure--hero" : "ds-figure"}
       aria-describedby={descId}
     >
@@ -41,15 +44,17 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
           Diagram posuňte do strany →
         </p>
       )}
-      <figcaption className="ds-figure__caption ds-bl">
-        <Cz>{caption}</Cz>
-        {credit && (
-          <>
-            <br />
-            <span className="ds-figure__credit"><Cz>{credit}</Cz></span>
-          </>
-        )}
-      </figcaption>
+      {isHero && (
+        <figcaption className="ds-figure__caption ds-bl">
+          <Cz>{caption}</Cz>
+          {credit && (
+            <>
+              <br />
+              <span className="ds-figure__credit"><Cz>{credit}</Cz></span>
+            </>
+          )}
+        </figcaption>
+      )}
     </figure>
   );
 };

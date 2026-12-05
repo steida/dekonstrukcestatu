@@ -174,7 +174,7 @@ Audit fulltextu všech 224 stran studie *Chytřejší daně* přináší šokuj�
 
 ---
 
-## 4. Férový účet: Kde má Kapitola 5 pravdu
+## 4. Kde má Kapitola 5 pravdu
 
 Pro věcnou a neprůstřelnou veřejnou debatu je mimořádně užitečné poctivě oddělit, v čem má Kapitola 5 **věcnou pravdu** – jde totiž o silnou munici **proti kritikům Hall–Rabushky**, kteří odmítají 100% okamžité odpisy jako „nerealistický extrém“ nebo „rozpočtovou sebevraždu“:
 
@@ -189,7 +189,7 @@ Pro věcnou a neprůstřelnou veřejnou debatu je mimořádně užitečné pocti
    * Správně ukazují, že vysoký poměr hrubých investic k HDP v Česku maskuje nízkou produktivitu kapitálu (zaostávání za Polskem, **G5.1.1.B, str. 185**).
    * Správně kritizují, že v ČR tvoří přímé dotace zhruba tři pětiny podpory VaV (**str. 186, G5.1.2.C str. 188**) a že u velkých firem veřejná podpora spíše vytlačuje soukromé peníze (*crowding out*, Bajgar & Srholec 2025; Appelt a kol. 2025, **str. 187**).
    * Správně pojmenovávají, že agresivní ex-post praxe českých finančních úřadů zničila důvěru firem v odpočty na VaV (**str. 187, 194**). Z pohledu jednoduchého systému však řešením neefektivních dotací a šikany u odpočtů na VaV není 150% super-odpočet, vratný bonus ani posuzování u TAČR, nýbrž zrušení veškerých speciálních dotačních i daňových škatulek na VaV výměnou za nižší rovnou daň a 100% okamžitý odpis všech podnikatelských nákladů bez úředního kádrování (příp. estonský princip pro malé a střední firmy, kde Estonsko dosahuje špičkové inovativnosti prakticky bez dotací na VaV, viz str. 188).
-4. **Férové empirické přiznání neúčinnosti globálních iniciativ BEPS a incidence DPPO na zaměstnance (str. 196, 154, 210–211):**
+4. **Otevřené empirické přiznání neúčinnosti globálních iniciativ BEPS a incidence DPPO na zaměstnance (str. 196, 154, 210–211):**
    * Poctivě přiznávají na vlastních mikrodatech, že BEPS nepřinesl Česku vyšší ziskovost ani konec přesunů zisků (**str. 196**), a v metodické příloze poctivě přiznávají literaturu dokládající, že až polovinu firemní daně nesou zaměstnanci na nižších mzdách (**str. 210–211**).
 
 ---

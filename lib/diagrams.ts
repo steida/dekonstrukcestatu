@@ -7,6 +7,7 @@ export interface DiagramSpec {
   file: string;
   caption: string;
   description: string;
+  anchorId?: string;
 }
 
 export type ArticleSegment<K extends string, E extends string = never> =
@@ -18,6 +19,7 @@ export type ArticleSegment<K extends string, E extends string = never> =
       svg: string;
       caption: string;
       description: string;
+      anchorId?: string;
     };
 
 export function readDiagramSvg(file: string): string {
@@ -63,6 +65,7 @@ export function splitArticleSegments<
         svg: readDiagramSvg(spec.file),
         caption: spec.caption,
         description: spec.description,
+        anchorId: spec.anchorId,
       });
     }
 

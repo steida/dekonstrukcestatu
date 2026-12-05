@@ -178,7 +178,7 @@ Tenhle zdánlivě „exaktní“ výpočet stojí na **čtyřech zásadních zje
 
 ---
 
-## 4. Férový účet: Kde mají autoři pravdu
+## 4. Kde mají autoři pravdu
 
 Aby byl audit 100 % poctivý, je nutné jasně oddělit to, co je v Kapitole 2 **ekonomicky správné a cenné**:
 

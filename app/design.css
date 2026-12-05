@@ -2165,14 +2165,382 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 .ds-figure {
   container-type: inline-size;
   margin: var(--v-1) 0 var(--v-2);
+  scroll-margin-top: var(--v-1);
 }
 
-/* Narrow screens: the 1600×640 diagram keeps a readable 60rem width and
-   scrolls sideways. A fade on the right edge says there is more; where
-   scroll-driven animations exist it slides away as the reader reaches the end. */
+.ds-diagram-controls {
+  padding-bottom: 0.45rem;
+}
+
+@media screen {
+  @supports (height: calc-size(auto, size)) {
+    .ds-diagram-controls {
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+  }
+}
+
+.ds-diagram-tabs-label {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ds-diagram-tabs {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0;
+}
+
+.ds-diagram-tab {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem 0.6rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.ds-diagram-tab:hover {
+  border-color: var(--ink);
+}
+
+.ds-diagram-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ds-diagram-tab--active {
+  border-color: #1d63b8;
+  background: var(--surface);
+}
+
+.dark .ds-diagram-tab--active {
+  border-color: #6aa9f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .ds-diagram-tab--active {
+    border-color: #6aa9f0;
+  }
+}
+
+.ds-diagram-tab__num {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+
+.ds-diagram-tab--active .ds-diagram-tab__num {
+  color: #1d63b8;
+}
+
+.dark .ds-diagram-tab--active .ds-diagram-tab__num {
+  color: #6aa9f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .ds-diagram-tab--active .ds-diagram-tab__num {
+    color: #6aa9f0;
+  }
+}
+
+.ds-diagram-tab__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.ds-diagram-tab__label {
+  font-size: var(--ds-step--1);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.ds-diagram-tab__meta {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+
+.ds-diagram-sliders {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.ds-diagram-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.5rem 0.65rem 0.55rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-elevated);
+}
+
+.ds-diagram-slider__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.5rem;
+}
+
+.ds-diagram-slider__label {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+
+.ds-diagram-slider__value {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1d63b8;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-diagram-slider__bounds {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  line-height: 1.2;
+  color: var(--ink-faint);
+}
+
+.ds-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.35rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  accent-color: #1d63b8;
+}
+
+.ds-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ds-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--border-strong);
+}
+
+.ds-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border-radius: 0;
+  border: 2px solid var(--ink);
+  background: #1d63b8;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.ds-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.ds-range::-moz-range-track {
+  height: 3px;
+  border: none;
+  border-radius: 0;
+  background: var(--border-strong);
+}
+
+.ds-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  border: 2px solid var(--ink);
+  background: #1d63b8;
+  box-sizing: border-box;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.ds-range::-moz-range-thumb:hover {
+  transform: scale(1.12);
+}
+
+.ds-diagram-presets {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ds-diagram-preset {
+  padding: 0.3rem 0.6rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.ds-diagram-preset:hover {
+  border-color: var(--ink);
+}
+
+.ds-diagram-preset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ds-diagram-preset--active {
+  border-color: #1d63b8;
+  background: var(--surface);
+  color: #1d63b8;
+}
+
+.dark .ds-diagram-slider__value,
+.dark .ds-diagram-preset--active {
+  color: #6aa9f0;
+}
+
+.dark .ds-diagram-preset--active {
+  border-color: #6aa9f0;
+}
+
+.dark .ds-range {
+  accent-color: #6aa9f0;
+}
+
+.dark .ds-range::-webkit-slider-thumb {
+  background: #6aa9f0;
+}
+
+.dark .ds-range::-moz-range-thumb {
+  background: #6aa9f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .ds-diagram-slider__value,
+  :root:not(.light) .ds-diagram-preset--active {
+    color: #6aa9f0;
+  }
+
+  :root:not(.light) .ds-diagram-preset--active {
+    border-color: #6aa9f0;
+  }
+
+  :root:not(.light) .ds-range {
+    accent-color: #6aa9f0;
+  }
+
+  :root:not(.light) .ds-range::-webkit-slider-thumb {
+    background: #6aa9f0;
+  }
+
+  :root:not(.light) .ds-range::-moz-range-thumb {
+    background: #6aa9f0;
+  }
+}
+
+@media (width < 40em) {
+  .ds-diagram-tabs-label {
+    margin-bottom: 0.25rem;
+  }
+
+  .ds-diagram-tabs {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .ds-diagram-tab {
+    min-width: 0;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .ds-diagram-tab__body {
+    flex: 1 1 auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.6rem;
+  }
+
+  .ds-diagram-tab__label {
+    font-size: var(--ds-step--2);
+    line-height: 1.25;
+  }
+
+  .ds-diagram-sliders {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .ds-diagram-slider {
+    padding: 0.42rem 0.5rem 0.45rem;
+    gap: 0.25rem;
+  }
+
+  .ds-diagram-preset {
+    flex: 1 1 auto;
+    padding: 0.32rem 0.28rem;
+    text-align: center;
+  }
+}
+
+@media print {
+  .ds-diagram-controls {
+    display: none;
+  }
+}
+
+/* Narrow containers (< 60rem, including tablets and zoomed desktop): the
+   1600×640 diagram keeps a readable 60rem × 24rem size (pure rem so browser
+   zoom enlarges SVG text) and scrolls sideways. A fade on the right edge says
+   there is more; where scroll-driven animations exist it slides away at end. */
 .ds-figure__frame {
-  /* Never taller than ~60% of the screen, even with a large default font */
-  --ds-figure-h: min(24rem, 60svh);
+  --ds-figure-h: 24rem;
   display: flex;
   align-items: center;
   width: 100%;
@@ -2267,28 +2635,32 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   }
 }
 
+@media screen {
+  @container (min-width: 60rem) {
+    .ds-figure__frame {
+      justify-content: center;
+      aspect-ratio: 5 / 2;
+      height: round(up, 40cqi, 1rlh);
+      overflow: hidden;
+      mask-image: none;
+      animation: none;
+    }
+
+    .ds-figure__frame > svg {
+      flex-shrink: 1;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 100%;
+    }
+
+    .ds-figure__hint {
+      display: none;
+    }
+  }
+}
+
 @media screen and (min-width: 40em) {
-  .ds-figure__frame {
-    justify-content: center;
-    aspect-ratio: 5 / 2;
-    height: round(up, 40cqi, 1rlh);
-    overflow: hidden;
-    mask-image: none;
-    animation: none;
-  }
-
-  .ds-figure__frame > svg {
-    flex-shrink: 1;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: 100%;
-  }
-
-  .ds-figure__hint {
-    display: none;
-  }
-
   .ds-figure__caption {
     text-align: end;
   }

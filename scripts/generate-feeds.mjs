@@ -151,7 +151,7 @@ const LLMS_TXT = `# Dekonstrukce státu
 
 ## Klíčová témata, pozice a sledované instituce
 
-- **Východisko Dekonstrukce státu:** Velikost státu a míra přerozdělování jsou politickou volbou občanů, nikoli vědeckým výsledkem. Think-tank Daniela Steigerwalda neříká, kolik má stát vybírat – ukazuje skutečnou cenovku státu, trade-offy a jednodušší řešení.
+- **Východisko Dekonstrukce státu:** Míra přerozdělování je politická volba voličů, nikoli vědecký výsledek. Think-tank Daniela Steigerwalda neříká, kolik má stát přerozdělovat – ukazuje skutečnou cenovku, trade-offy a jednodušší řešení.
 - **Vlajkový návrh (*Daně na dvě pohlednice*):** Daňová reforma podle modelu **Hall–Rabushka Flat Tax** (Robert E. Hall a Alvin Rabushka) – sloučení přímých daní a povinných odvodů do dvou formulářů a dvou parametrů (**X** nezdanitelné minimum, **Y %** jednotná sazba), včetně realistické implementace pro Česko uvnitř pravidel EU.
 - **Pitvané studie a sledované instituce:** Forenzní audity a fact-checky studie *Chytřejší daně* (2025) od konsorcia **PAQ Research**, **Centra veřejných financí (CVF)** a **IDEA při CERGE-EI** (editoři Petr Vilím, Markéta Malá a Daniel Prokop), dále fact-checky dílčích studií **PAQ Research** (*Daňový ráj Evropy*, *švarcsystém*) a rozhovoru Daniela Prokopa na iROZHLASu, ověřované proti primárním datům **Ministerstva financí ČR (MF ČR)**, ČSÚ, Eurostatu / DG TAXUD a OECD.
 

@@ -2,7 +2,7 @@
 
 Stát nepřemýšlí, nehlasuje ani nic nechce. Pod slovem „stát“ čtěte **politiky, úředníky, akademiky a další lidi žijící z daní** (členy státu).¹
 
-*Dekonstrukce státu* neříká, jak moc nebo jak málo má stát vybírat. Velikost státu a míra přerozdělování jsou čistě politickou volbou občanů. Chcete velký stát? Prosím – jen ať každý jasně vidí jeho skutečnou cenovku. Cílem *Dekonstrukce státu* je daňový systém pouze **zjednodušit**.
+*Dekonstrukce státu* neříká, kolik má stát přerozdělovat – o tom v demokracii rozhodují voliči. Chcete štědré přerozdělování? Prosím – jen ať každý jasně vidí jeho skutečnou cenovku. Cílem *Dekonstrukce státu* je daňový systém **zjednodušit**.
 
 A právě tady vyvstává zvláštní otázka. Pokud má stát vybrat určitou sumu peněz, proč ji nevybere čistě a jednou? Nové mzdy a zisky přece vznikají každý rok znovu, stejně jako výdaje na silnice, armádu nebo školy. Proč mají politici i část ekonomů takové nutkání zdaňovat už jednou zdaněné peníze podruhé, potřetí, počtvrté – donekonečna?
 
@@ -43,7 +43,7 @@ Když ten seznam vidíte pohromadě – výplata, byt, zlato, obraz na zdi, špe
 
 ## Důvod první: Střet dvou modelů světa
 
-Nejdřív to férové. Svést celý tenhle sklon jen na zlý úmysl by byl slaměný panák. Většina ekonomů a výzkumníků, kteří tyhle návrhy píšou, to myslí dobře. Jen se na ekonomiku dívají přes jiný model světa – a v debatě pak vzniká klasická *Babylon speech*, kdy se oba tábory vůbec neslyší.
+Svést celý tenhle sklon jen na zlý úmysl by byl slaměný panák. Většina ekonomů a výzkumníků, kteří tyhle návrhy píšou, to myslí dobře. Jen se na ekonomiku dívají přes jiný model světa – a v debatě pak vzniká klasická *Babylon speech*, kdy se oba tábory vůbec neslyší.
 
 **Model jednoho zdanění** (John Stuart Mill v roce 1848, Irving Fisher, Robert Hall a Alvin Rabushka) říká prostou věc: každá koruna má projít daní jednou. Pokud ji hned utratíte za večeři nebo knihu, zaplatíte daň jednou a stát vás nechá být. Pokud si za ni koupíte akcie, stroj nebo zlatou minci a stát vám zdaní výnos, samotnou držbu i převod dětem, trestá vás za to, že jste spotřebu odložili do budoucna.
 
@@ -99,7 +99,7 @@ Místo toho měna ztrácí kupní sílu a nominální ceny bytů, zlata i firem 
 
 ## Dekonstrukce státu neříká kolik – cílem je vypnout mlhu
 
-*Dekonstrukce státu* neříká, jestli má český stát vybírat 20 %, 30 %, nebo 35 % HDP. To je hodnotové a politické rozhodnutí voličů, nikoli vědecký výsledek – jen s jasnou cenovkou: čím víc chce stát utrácet, tím vyšší musí být jediná viditelná sazba **Y %**.
+*Dekonstrukce státu* neříká, jestli má český stát vybírat 20 %, 30 %, nebo 35 % HDP. To je hodnotové a politické rozhodnutí voličů, nikoli vědecký výsledek – jen s jasnou cenovkou: čím víc chce stát přerozdělovat, tím vyšší musí být jediná viditelná sazba **Y %**.
 
 Cílem je systém pouze **zjednodušit** – a vzít politikům mlhu, ve které se ztrácí skutečná cena státu. Přesně proto *Dekonstrukce státu* navrhuje [Daně na dvě pohlednice](/danova-reforma) podle modelu Roberta Halla (laureáta Nobelovy ceny za ekonomii za rok 2026) a Alvina Rabushky.
 
@@ -107,7 +107,7 @@ Cílem je systém pouze **zjednodušit** – a vzít politikům mlhu, ve které 
 
 Pak už jsou peníze navždy vaše. Úspory, dividendy, akcie, zlato, obrazy, vlastní bydlení, dědictví ani opuštění republiky se nedaní vůbec (**0 %**).
 
-V **realistické implementaci uvnitř EU** stojí společná pravidla – hlavně povinná 15% DPH a spodní hranice spotřebních daní. I ty ale jdou srazit na jedinou sazbu a holé unijní minimum, zatímco všechny přímé daně i odvody se slijí do dvou pohlednic (podrobně viz [Implementaci v EU](/danova-reforma/implementace-eu) a [Doplnění #6](/danova-reforma/doplneni#6)).
+V **realistické implementaci uvnitř EU** stojí společná pravidla – hlavně povinná 15% DPH a spodní hranice spotřebních daní. I ty ale jdou srazit na jedinou sazbu a holé unijní minimum, zatímco všechny přímé daně i odvody se slijí do dvou pohlednic (podrobně viz [Implementaci v EU](/danova-reforma/implementace-eu)).
 
 <!-- DIAGRAM_CESTA_POHLEDNICE -->
 
@@ -123,7 +123,7 @@ Na toto téma chystá *Dekonstrukce státu* samostatnou studii, která rozebere 
 
 Pozor – *Dekonstrukce státu* nebude lidem říkat, kdo jsou ti potřební a kdo ne. Jednak to přesně nevím a ani vědět nemůžu (vysvětlí studie), a hlavně na mém názoru nezáleží: je na lidech, aby si to rozhodli sami, a stát z toho pak udělal průměr (demokracie).
 
-Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nenápadných daní bolí voliče mnohem méně než jediná poctivá cenovka. Já chci jen rozsvítit. Věřím, že smysluplná debata o výdajové straně rozpočtu bude možná teprve pak.
+Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nenápadných daní bolí voliče mnohem méně než jediná viditelná cenovka. Já chci jen rozsvítit. Věřím, že smysluplná debata o výdajové straně rozpočtu bude možná teprve pak.
 
 ---
 

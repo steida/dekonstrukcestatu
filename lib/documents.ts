@@ -85,7 +85,7 @@ export const SITE_DESCRIPTION =
 
 export const DEFAULT_OG_IMAGE = "/images/og-default.png";
 export const DEFAULT_OG_ALT =
-  "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda";
+  "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda";
 
 const CHYTREJSI_DANE_PDF_URL =
   "https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf";
@@ -188,7 +188,7 @@ export const CITATION_PAQ_DANOVY_RAJ: SchemaCitation = {
 export const CITATION_EC_TAXATION_TRENDS: SchemaCitation = {
   "@type": "CreativeWork",
   name: "Data on Taxation Trends (DG TAXUD, Evropská komise)",
-  author: [{ "@type": "Organization", name: "Evropská komise — DG TAXUD" }],
+  author: [{ "@type": "Organization", name: "Evropská komise – DG TAXUD" }],
   datePublished: "2026",
   url: "https://taxation-customs.ec.europa.eu/taxation-1/economic-analysis-taxation/data-taxation-trends_en",
 };
@@ -230,7 +230,7 @@ export const CITATION_PAQ_OSVC: SchemaCitation = {
 };
 
 const OG_ALT_DANOVA_REFORMA =
-  "Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici (Hall–Rabushka)";
+  "Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici (Hall–Rabushka)";
 const OG_ALT_PITVA_PAQ =
   "Forenzní audit studie Chytřejší daně (PAQ Research, CVF a IDEA)";
 
@@ -265,7 +265,7 @@ export const DANOVA_REFORMA_DOC: DocMeta = {
   date: "24. 11. 2026",
   isoDate: "2026-11-24",
   publishedTime: "2026-11-24T14:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
+  modifiedIsoDate: "2026-12-05",
   ogImage: "/images/og-danova-reforma.png",
   ogImageAlt: OG_ALT_DANOVA_REFORMA,
   category: "Publikace",
@@ -289,11 +289,11 @@ export const DOPLNENI_DOC: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T10:00:00+01:00",
-  modifiedIsoDate: "2026-11-26",
-  modifiedDate: "26. 11. 2026",
+  modifiedIsoDate: "2026-12-05",
+  modifiedDate: "5. 12. 2026",
   ogImage: "/images/og-doplneni.png",
   ogImageAlt:
-    "Doplnění #1–#9 k Daním na dvě pohlednice — odpovědi na klíčové námitky",
+    "Doplnění #1–#9 k Daním na dvě pohlednice – odpovědi na klíčové námitky",
   category: "Publikace",
   llmsSection: "danova-reforma",
   sitemapHub: "publikace",
@@ -319,10 +319,10 @@ export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = {
   date: "29. 11. 2026",
   isoDate: "2026-11-29",
   publishedTime: "2026-11-29T09:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
+  modifiedIsoDate: "2026-12-05",
   ogImage: "/images/og-proc-stat-dani-uz-zdanene.png",
   ogImageAlt:
-    "Proč stát daní už zdaněné? — fiskální mlha, střet dvou modelů a Daně na dvě pohlednice",
+    "Proč stát daní už zdaněné? – fiskální mlha, střet dvou modelů a Daně na dvě pohlednice",
   category: "Esej",
   llmsSection: "blog-essays",
   sitemapHub: "blog",
@@ -347,7 +347,7 @@ export const DANE_TYPOGRAFIE_DOC: DocMeta = {
   modifiedIsoDate: "2026-11-29",
   ogImage: "/images/og-dane-typografie-a-maly-princ.png",
   ogImageAlt:
-    "Jak spolu souvisí daně, typografie a Malý princ? — jednoduchost v typografii, v daních i ve státě",
+    "Jak spolu souvisí daně, typografie a Malý princ? – jednoduchost v typografii, v daních i ve státě",
   category: "Design & stát",
   llmsSection: "blog-essays",
   sitemapHub: "blog",
@@ -362,13 +362,13 @@ export const SROVNANI_REFOREM_DOC: DocMeta = {
   title: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
   seoTitle: "Srovnání: dvě pohlednice vs. Chytřejší daně",
   description:
-    "Férové tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): tabulka v 8 oblastech, shody i zásadní rozdíly.",
+    "Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i zásadní rozdíly.",
   filePath: "content/blog/dekonstrukce-statu-vs-chytrejsi-dane.md",
   url: "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T23:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
+  modifiedIsoDate: "2026-12-05",
   ogImage: "/images/og-srovnani-reforem.png",
   ogImageAlt: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
   category: "Srovnání",
@@ -423,7 +423,7 @@ export const PITVA_PAQ_MAIN: DocMeta = {
   pages: "224 stran studie",
   ogImage: "/images/og-audit-chytrejsi-dane.png",
   ogImageAlt:
-    "Forenzní audit studie Chytřejší daně (224 stran) — šestikapitolová pitva návrhu PAQ Research, CVF a IDEA",
+    "Forenzní audit studie Chytřejší daně (224 stran) – šestikapitolová pitva návrhu PAQ Research, CVF a IDEA",
   category: "Forenzní audit",
   llmsSection: "pitva-paq",
   sitemapHub: "blog",
@@ -765,7 +765,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek",
     seoTitle: "Hall–Rabushka 04: Kritika a 15 námitek",
     description:
-      "Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy — 5 hlavních min a 15 nejtvrdších otázek.",
+      "Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy – 5 hlavních min a 15 nejtvrdších otázek.",
     filePath: "content/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty.md",
     url: "/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty",
     date: "24. 11. 2026",
@@ -838,12 +838,12 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     url: "/",
     title: "Úvod",
     absoluteTitle:
-      "Dekonstrukce státu — Nezávislý think-tank Daniela Steigerwalda",
+      "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda",
     description: SITE_DESCRIPTION,
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-05",
     sitemapPriority: 1.0,
     llmsSection: "main",
   },
@@ -875,11 +875,11 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
   {
     url: "/o-autorovi",
     title: "O autorovi & Press Kit",
-    seoTitle: "O autorovi & Press Kit — Daniel Steigerwald",
+    seoTitle: "O autorovi & Press Kit – Daniel Steigerwald",
     description:
-      "Daniel Steigerwald — zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.",
+      "Daniel Steigerwald – zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.",
     ogImage: "/images/og-o-autorovi.png",
-    ogImageAlt: "Daniel Steigerwald — O autorovi, Press & Speaker Kit",
+    ogImageAlt: "Daniel Steigerwald – O autorovi, Press & Speaker Kit",
     isoDate: "2026-11-24",
     modifiedIsoDate: "2026-11-30",
     sitemapPriority: 0.8,
@@ -888,7 +888,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
   {
     url: "/media",
     title: "Média, rozhovory a přednášky",
-    seoTitle: "Rozhovory a přednášky — Daniel Steigerwald",
+    seoTitle: "Rozhovory a přednášky – Daniel Steigerwald",
     description:
       "Vybrané debaty, rozhovory a konferenční přednášky Daniela Steigerwalda k dekonstrukci státu, daňové reformě, demonopolizaci a zdravým penězům.",
     ogImage: DEFAULT_OG_IMAGE,
@@ -906,7 +906,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
       "Podpořte nezávislý výzkum Dekonstrukce státu bez státních dotací, grantů a zakázek. Dobrovolný příspěvek bankovním převodem nebo přes QR Platbu.",
     ogImage: "/images/og-podpora.png",
     ogImageAlt:
-      "Podpořte Dekonstrukci státu — 0 Kč od státu, bankovní převod a QR Platba",
+      "Podpořte Dekonstrukci státu – 0 Kč od státu, bankovní převod a QR Platba",
     isoDate: "2026-11-24",
     modifiedIsoDate: "2026-11-30",
     sitemapPriority: 0.8,
@@ -920,7 +920,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
       "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.",
     type: "article",
     ogImage: DEFAULT_OG_IMAGE,
-    ogImageAlt: "Manifest dekonstrukce státu (návrh) — Daniel Steigerwald",
+    ogImageAlt: "Manifest dekonstrukce státu (návrh) – Daniel Steigerwald",
     isoDate: "2020-09-01",
     publishedTime: "2020-09-01T12:00:00+02:00",
     modifiedIsoDate: "2020-09-01",

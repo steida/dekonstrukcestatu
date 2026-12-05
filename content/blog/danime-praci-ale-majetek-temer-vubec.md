@@ -136,7 +136,7 @@ Přesně obráceně: [švarcsystém](/blog/fact-check-svarcsystem) i dohody nevz
 
 ---
 
-Desítka „menších“ daní neslouží chudým – slouží hlavně k tomu, aby běžný člověk neviděl skutečnou cenovku státu. Kompletní data a primární zdroje (včetně archivních odkazů v Internet Archive) najdete ve [Fact-checku studie Daňový ráj Evropy](/blog/fact-check-danovy-raj-evropy), jednoduchou alternativu na dvou pohlednicích v textu [Daňová reforma podle Dekonstrukce státu](/danova-reforma) – a má nabídka na férovou debatu v Českém rozhlase platí ([O autorovi](/o-autorovi), [info@dekonstrukcestatu.cz](mailto:info@dekonstrukcestatu.cz)).
+Desítka „menších“ daní neslouží chudým – slouží hlavně k tomu, aby běžný člověk neviděl skutečnou cenovku státu. Kompletní data a primární zdroje (včetně archivních odkazů v Internet Archive) najdete ve [Fact-checku studie Daňový ráj Evropy](/blog/fact-check-danovy-raj-evropy), jednoduchou alternativu na dvou pohlednicích v textu [Daňová reforma podle Dekonstrukce státu](/danova-reforma) – a má nabídka na otevřenou debatu v Českém rozhlase platí ([O autorovi](/o-autorovi), [info@dekonstrukcestatu.cz](mailto:info@dekonstrukcestatu.cz)).
 
 ---
 

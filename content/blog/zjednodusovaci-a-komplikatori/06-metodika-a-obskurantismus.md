@@ -27,7 +27,7 @@ Pět nejzávažnějších nálezů z pitvy Kapitoly 6:
    Při převodu individuálního průměru změny čistých příjmů (`+2,87 %`, ačkoli agregátní čisté příjmy z práce rostou díky o `17,9 mld. Kč` nižším daním a odvodům z práce jen o `+0,81 %`) do homogenní pracovní síly navíc model předpokládá, že každý nově příchozí brigádník či důchodce na zkrácený úvazek je stejně kvalifikovaný a odpracuje stejně hodin jako průměrný pracovník – každé 1 % nových lidí tak přidá ~0,57 % HDP!
 3. **„Nezávislá validace“ HDP v `6.2.3` (str. 217–218) je metodologicky neplatná.** Používá studie pro **rozpočtově neutrální** přesuny na reformu, která zvyšuje celkové daně o +73 mld. Kč – a přesto **všechny ostatní citované studie** (Acosta-Ormaechea & Yoo 2012: `+0,13 %` až `+0,33 %`; Akgün 2017: `+0,40 %`) leží **pod dolní hranicí** odhadu studie (`+0,44–0,71 %`). Jediným důvodem, proč odhad „spadá do intervalu“, je horní mez studie Arnolda a kol. (2011), o níž sami autoři o 15 řádků výš přiznávají metodologickou kritiku Baiardiho a kol. (2017; ve studii nepřesně citovaných jako „studie IFO“), podle nichž výsledky na rozšířeném vzorku nedrží.
 4. **Výpočet zrušení časových testů (`6.3`, str. 219–220) je hádáním z křišťálové koule s nekonzistentní dolní mezí a nulovou behaviorální reakcí.** U investičních bytů (`6.3.1`) vycházejí Varianta 1 a Varianta 2 ze stejného fondu i objemu prodejů, ale implikují zcela odlišnou průměrnou dobu držení běžného bytu: **15 let** (`6,7 %/rok` v nižší V1) vs. **48 let** (`2,1 %/rok` ve vyšší V2) – s reálnou obrátkou bytového fondu (řádově 2–3,5 % ročně) tak nesedí právě nižší Varianta 1, a interval `3,6–14,3 mld. Kč` není konzistentní rozpětí pro mechanický střed `9,0 mld. Kč`. Navíc extrapolují rok 2019 bez jakékoli korekce počtu transakcí, pracují s neudržitelnými předpoklady k inflaci/reálnému zhodnocení a nulový *lock-in effect* obhajují nesrovnatelnou 4% daní z převodu. U cenných papírů (`6.3.2`) nemají jediný český údaj o realizovaných ziscích z cenných papírů a podílů (z české statistiky berou jen HDP a celkový výběr z § 10 ZDP) a bez jakékoli behaviorální elasticity (ačkoli i studie Agersnap & Zidar 2021, kterou samo PAQ cituje v roce 2026 a jež pro federální USA nachází výnosově maximalizující sazbu 38–47 %, ukazuje ztrátu třetiny až poloviny mechanického výnosu při amerických sazbách a u otevřených států s mobilitou přes polovinu) odhadnou `0,5–1 % HDP`.
-5. **Férový účet:** Autoři si zaslouží respekt za to, že přílohu vůbec napsali, otevřeně publikovali validační tabulku `T6.1.8.A`, neskrývají absenci 0,1 % nejbohatších ani efekt šedé ekonomiky a propojili administrativní data Generálního finančního ředitelství (GFŘ) s modelem `TaxBen+`. Problémem není samotná snaha o mikrosimulaci, ale **propast mezi křehkostí podkladové metodiky v Kapitole 6 a sebevědomým politickým marketingem v Shrnutí a Kapitole 1.**
+5. **Co v metodice sedí:** Autoři si zaslouží respekt za to, že přílohu vůbec napsali, otevřeně publikovali validační tabulku `T6.1.8.A`, neskrývají absenci 0,1 % nejbohatších ani efekt šedé ekonomiky a propojili administrativní data Generálního finančního ředitelství (GFŘ) s modelem `TaxBen+`. Problémem není samotná snaha o mikrosimulaci, ale **propast mezi křehkostí podkladové metodiky v Kapitole 6 a sebevědomým politickým marketingem v Shrnutí a Kapitole 1.**
 
 ---
 
@@ -267,11 +267,11 @@ Z perspektivy rozlišení mezi **zjednodušovači** (pravidla natolik průhledn�
 
 ---
 
-## 5. Férový účet a klíčové doslovné citace
+## 5. Co v Kapitole 6 sedí a klíčové doslovné citace
 
-### 5.1 Férový účet: Co v Kapitole 6 udělali poctivě
+### 5.1 Co v Kapitole 6 sedí
 
-Aby byla kritika 100 % férová a neprůstřelná, je nutné jasně oddělit legitimní analytickou práci od metodologického obskurantismu:
+Aby byla kritika přesná a neprůstřelná, je nutné jasně oddělit legitimní analytickou práci od metodologického obskurantismu:
 
 1. **Samotná existence technické přílohy a zveřejnění validační tabulky `T6.1.8.A` (`str. 213`):** V českém prostředí většina politických i think-tankových reforem žádnou validační tabulku s odchylkami vůči realitě nezveřejňuje. Právě poctivost autorů v publikování `T6.1.8.A` (včetně odchylek −68 % a −70 %) umožňuje nezávislý audit.
 2. **Otevřené přiznání řady limitů v poznámkách a příloze:** Autoři neskrývají, že v EU-SILC i FSD chybí nejbohatší 0,1 % (`str. 8, 206, 211`), že část pracovního efektu může být jen přechod ze šedé ekonomiky (`str. 40, 217`), že studie Arnolda a kol. (2011) byla metodologicky zkritizována (Baiardi a kol., 2017, `str. 217`), že v roce 2024 nezohledňují dávkovou reformu 2025 (`str. 206`) ani že odhady časových testů jsou bez dat jen hrubým přiblížením (`str. 151, 156`).

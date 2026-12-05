@@ -49,7 +49,7 @@ export default async function DanovaReformaPage() {
         <div className="ds-article-banner">
           <Image
             src="/images/danova-reforma-header.webp"
-            alt="Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici"
+            alt="Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici"
             width={1600}
             height={640}
             loading="eager"

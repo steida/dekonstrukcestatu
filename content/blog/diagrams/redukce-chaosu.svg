@@ -1,60 +1,175 @@
 <svg class="svg-c" viewBox="0 0 1600 640" role="img" aria-label="Redukce složitosti na kostru: od 224 stran ke dvěma pohlednicím a čtyřem konstantám" xmlns="http://www.w3.org/2000/svg">
   <style>
     .svg-c {
-      --b-blue: #1d63b8;
-      --b-yellow: #d9a11b;
-      font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
-      color: var(--ink, #171614);
+      font-family: var(--font-sans);
+      color: var(--ink);
     }
     .svg-c text {
-      font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
-      fill: var(--ink, #171614);
+      font-family: var(--font-sans);
+      fill: var(--ink);
     }
-    .svg-c .c-mono {
-      font-family: var(--font-mono, "IBM Plex Mono", monospace);
+    .svg-c .c-eyebrow-muted {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      fill: var(--ink-muted);
     }
-    .svg-c .c-italic {
-      font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+    .svg-c .c-eyebrow-accent {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      fill: var(--accent);
+    }
+    .svg-c .c-p1-title {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .svg-c .c-p1-sub {
+      font-size: 20px;
+      fill: var(--ink-muted);
+    }
+    .svg-c .c-p2-title {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 700;
+    }
+    .svg-c .c-p2-sub {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      fill: var(--ink-muted);
+    }
+    .svg-c .c-p3-head {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--ink-faint);
+    }
+    .svg-c .c-p3-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .svg-c .c-p4-title {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .svg-c .c-p4-sub {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 500;
+      fill: var(--ink-muted);
+    }
+    .svg-c .c-p5-title {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .svg-c .c-p5-sub {
+      font-size: 20px;
+      fill: var(--ink-muted);
+    }
+    .svg-c .c-dort {
+      font-size: 25px;
       font-style: italic;
+      fill: var(--ink-muted);
     }
-    .svg-c .c-muted {
-      fill: var(--ink-muted, #524d46);
+    .svg-c .c-card-tag {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      fill: var(--ink-faint);
     }
-    .svg-c .c-faint {
-      fill: var(--ink-faint, #666057);
+    .svg-c .c-card-title {
+      font-size: 22px;
+      font-weight: 600;
     }
-    .svg-c .c-accent {
-      fill: var(--accent, #a81e1e);
+    .svg-c .c-card-hero {
+      font-family: var(--font-mono);
+      font-size: 48px;
+      font-weight: 700;
+    }
+    .svg-c .c-card-hero-accent {
+      font-family: var(--font-mono);
+      font-size: 48px;
+      font-weight: 700;
+      fill: var(--accent);
+    }
+    .svg-c .c-card-dot {
+      font-size: 30px;
+      font-weight: 400;
+      fill: var(--ink-faint);
+    }
+    .svg-c .c-card-pct {
+      font-size: 42px;
+      fill: var(--accent);
+    }
+    .svg-c .c-card-formula {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      fill: var(--ink-muted);
+    }
+    .svg-c .c-mod-head-blue {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--b-blue);
+    }
+    .svg-c .c-mod-head-accent {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--accent);
+    }
+    .svg-c .c-mod-range {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      fill: var(--ink-faint);
+    }
+    .svg-c .c-mod-key {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .svg-c .c-mod-unit {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .svg-c .c-mod-val {
+      font-size: 20px;
+      font-weight: 500;
+      fill: var(--ink-muted);
+    }
+    .svg-c .c-quote {
+      font-size: 27px;
+      font-style: italic;
+      fill: var(--accent);
+    }
+    .svg-c .c-author {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      fill: var(--ink-faint);
     }
     .svg-c .c-blue {
       fill: var(--b-blue);
     }
-    .svg-c .c-yellow {
-      fill: var(--b-yellow);
+    .svg-c .c-accent {
+      fill: var(--accent);
     }
     .svg-c .c-grid-lines {
-      stroke: var(--accent, #a81e1e);
-      stroke-opacity: 0.16;
+      stroke: var(--accent);
+      stroke-opacity: 0.18;
       stroke-width: 1;
-    }
-    /* Dark accents on screen only, print stays light */
-    @media screen {
-      .dark .svg-c {
-        --b-blue: #6aa9f0;
-        --b-yellow: #e8bd4a;
-      }
-      .dark .svg-c .c-grid-lines {
-        stroke-opacity: 0.21;
-      }
-    }
-    @media screen and (prefers-color-scheme: dark) {
-      :root:not(.light) .svg-c {
-        --b-blue: #6aa9f0;
-        --b-yellow: #e8bd4a;
-      }
-      :root:not(.light) .svg-c .c-grid-lines {
-        stroke-opacity: 0.21;
-      }
     }
   </style>
 
@@ -69,34 +184,32 @@
 
     <!-- Subtle tonal weight wash on left chaos side -->
     <linearGradient id="c-left-wash" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="var(--surface, #efebe1)" stop-opacity="0.92" />
-      <stop offset="68%" stop-color="var(--surface, #efebe1)" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="var(--bg, #f7f4ed)" stop-opacity="0" />
+      <stop offset="0%" stop-color="var(--surface)" stop-opacity="0.92" />
+      <stop offset="68%" stop-color="var(--surface)" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="var(--bg)" stop-opacity="0" />
     </linearGradient>
 
     <!-- Sculptural kerf band hugging the left of the red blade -->
     <linearGradient id="c-cut-kerf" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="var(--accent, #a81e1e)" stop-opacity="0" />
-      <stop offset="100%" stop-color="var(--accent, #a81e1e)" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.14" />
     </linearGradient>
 
     <!-- Architectural 45° hatching for buried patch plates -->
     <pattern id="c-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--border-strong)" stroke-width="1" />
     </pattern>
 
     <!-- Crisp orthogonal dependency arrow -->
     <marker id="c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1,1.5 L 8.5,5 L 1,8.5 Z" fill="var(--ink-faint, #666057)" />
+      <path d="M 1,1.5 L 8.5,5 L 1,8.5 Z" fill="var(--ink-faint)" />
     </marker>
   </defs>
 
   <!-- Base canvas -->
-  <rect x="0" y="0" width="1600" height="640" fill="var(--bg, #f7f4ed)" />
+  <rect x="0" y="0" width="1600" height="640" fill="var(--bg)" />
 
-  <!-- =================================================================== -->
-  <!-- ACT III BACKDROP: SERENE 1rlh (32px) BASELINE GRID ON RIGHT         -->
-  <!-- =================================================================== -->
+  <!-- ACT III BACKDROP: SERENE 1rlh (32px) BASELINE GRID ON RIGHT -->
   <g clip-path="url(#c-clip-right)">
     <g class="c-grid-lines">
       <line x1="660" y1="32" x2="1600" y2="32" />
@@ -121,20 +234,18 @@
     </g>
 
     <!-- Delicate vertical structural column guides -->
-    <g stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" stroke-dasharray="2 6">
+    <g stroke="var(--border)" stroke-width="1" stroke-dasharray="2 6">
       <line x1="832" y1="96" x2="832" y2="544" />
       <line x1="1536" y1="96" x2="1536" y2="544" />
     </g>
   </g>
 
-  <!-- =================================================================== -->
-  <!-- ACT I: LAYERED COMPLEXITY & EROSION CASCADE (LEFT OF CUT)           -->
-  <!-- =================================================================== -->
+  <!-- ACT I: LAYERED COMPLEXITY & EROSION CASCADE (LEFT OF CUT) -->
   <g clip-path="url(#c-clip-left)">
     <rect x="0" y="0" width="768" height="640" fill="url(#c-left-wash)" />
 
     <!-- Conflicting off-grid vertical breakpoint hairlines -->
-    <g stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" stroke-dasharray="4 5">
+    <g stroke="var(--border)" stroke-width="1" stroke-dasharray="4 5">
       <line x1="142" y1="88" x2="142" y2="598" />
       <line x1="259" y1="88" x2="259" y2="598" />
       <line x1="411" y1="88" x2="411" y2="598" />
@@ -142,7 +253,7 @@
     </g>
 
     <!-- Disharmonious off-grid horizontal ticks on far left margin -->
-    <g stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1">
+    <g stroke="var(--border-strong)" stroke-width="1">
       <line x1="0" y1="113" x2="26" y2="113" />
       <line x1="0" y1="139" x2="18" y2="139" />
       <line x1="0" y1="176" x2="32" y2="176" />
@@ -157,46 +268,45 @@
 
     <!-- Deep background buried plates (accumulated amendments / legacy overrides) -->
     <g>
-      <rect x="36" y="122" width="210" height="122" fill="url(#c-hatch)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" />
-      <rect x="294" y="106" width="186" height="86" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
-      <rect x="448" y="114" width="152" height="68" fill="url(#c-hatch)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" opacity="0.74" />
-      <rect x="198" y="218" width="256" height="64" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
-      <rect x="38" y="346" width="188" height="132" fill="url(#c-hatch)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" />
-      <rect x="312" y="348" width="176" height="92" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
-      <rect x="474" y="264" width="136" height="84" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.78" />
-      <rect x="226" y="462" width="212" height="64" fill="url(#c-hatch)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" opacity="0.82" />
-      <rect x="488" y="468" width="118" height="62" fill="var(--surface, #efebe1)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" opacity="0.60" />
+      <rect x="36" y="122" width="210" height="122" fill="url(#c-hatch)" stroke="var(--border)" stroke-width="1" />
+      <rect x="294" y="106" width="186" height="86" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+      <rect x="448" y="114" width="152" height="68" fill="url(#c-hatch)" stroke="var(--border)" stroke-width="1" opacity="0.74" />
+      <rect x="198" y="218" width="256" height="64" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+      <rect x="38" y="346" width="188" height="132" fill="url(#c-hatch)" stroke="var(--border)" stroke-width="1" />
+      <rect x="312" y="348" width="176" height="92" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+      <rect x="474" y="264" width="136" height="84" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" opacity="0.78" />
+      <rect x="226" y="462" width="212" height="64" fill="url(#c-hatch)" stroke="var(--border)" stroke-width="1" opacity="0.82" />
+      <rect x="488" y="468" width="118" height="62" fill="var(--surface)" stroke="var(--border)" stroke-width="1" opacity="0.60" />
     </g>
 
-    <!-- Erosion / shedding cascade approaching the diagonal red blade (x: 560 -> 770) -->
-    <!-- Near-blade blocks extend across x_cut and are cleanly sheared by clip-left -->
+    <!-- Erosion / shedding cascade approaching the diagonal red blade -->
     <g>
-      <rect x="594" y="138" width="76" height="54" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" opacity="0.74" />
-      <rect x="604" y="212" width="106" height="44" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" stroke-dasharray="5 3" opacity="0.62" />
-      <rect x="568" y="294" width="76" height="52" fill="url(#c-hatch)" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" opacity="0.58" />
-      <rect x="614" y="342" width="122" height="44" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.52" />
-      <rect x="588" y="408" width="92" height="48" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" stroke-dasharray="4 4" opacity="0.48" />
-      <rect x="546" y="498" width="84" height="42" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.46" />
+      <rect x="594" y="138" width="76" height="54" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.2" opacity="0.74" />
+      <rect x="604" y="212" width="106" height="44" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="5 3" opacity="0.62" />
+      <rect x="568" y="294" width="76" height="52" fill="url(#c-hatch)" stroke="var(--border)" stroke-width="1" opacity="0.58" />
+      <rect x="614" y="342" width="122" height="44" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1" opacity="0.52" />
+      <rect x="588" y="408" width="92" height="48" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 4" opacity="0.48" />
+      <rect x="546" y="498" width="84" height="42" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1" opacity="0.46" />
 
-      <!-- Near-blade sheared shards (literally sliced by the red diagonal blade) -->
-      <rect x="676" y="102" width="98" height="34" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.38" />
-      <rect x="688" y="168" width="86" height="28" fill="url(#c-hatch)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.38" />
-      <rect x="662" y="274" width="88" height="26" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" stroke-dasharray="3 3" opacity="0.34" />
-      <rect x="680" y="396" width="68" height="24" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.30" />
-      <rect x="636" y="476" width="84" height="22" fill="url(#c-hatch)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.30" />
-      <rect x="648" y="546" width="60" height="20" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" opacity="0.24" />
+      <!-- Near-blade sheared shards -->
+      <rect x="676" y="102" width="98" height="34" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" opacity="0.38" />
+      <rect x="688" y="168" width="86" height="28" fill="url(#c-hatch)" stroke="var(--border-strong)" stroke-width="1" opacity="0.38" />
+      <rect x="662" y="274" width="88" height="26" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" opacity="0.34" />
+      <rect x="680" y="396" width="68" height="24" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" opacity="0.30" />
+      <rect x="636" y="476" width="84" height="22" fill="url(#c-hatch)" stroke="var(--border-strong)" stroke-width="1" opacity="0.30" />
+      <rect x="648" y="546" width="60" height="20" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" opacity="0.24" />
 
       <!-- Detached micro-shavings drifting toward the chisel plane -->
-      <rect x="652" y="150" width="22" height="12" fill="var(--border-strong, rgba(23,22,20,0.28))" opacity="0.42" />
-      <rect x="640" y="252" width="16" height="10" fill="var(--border-strong, rgba(23,22,20,0.28))" opacity="0.38" />
-      <rect x="692" y="232" width="18" height="12" fill="var(--accent, #a81e1e)" opacity="0.22" />
-      <rect x="658" y="320" width="24" height="9" fill="var(--border-strong, rgba(23,22,20,0.28))" opacity="0.34" />
-      <rect x="618" y="458" width="16" height="10" fill="var(--border-strong, rgba(23,22,20,0.28))" opacity="0.36" />
-      <rect x="668" y="514" width="14" height="14" fill="var(--accent, #a81e1e)" opacity="0.20" />
+      <rect x="652" y="150" width="22" height="12" fill="var(--border-strong)" opacity="0.42" />
+      <rect x="640" y="252" width="16" height="10" fill="var(--border-strong)" opacity="0.38" />
+      <rect x="692" y="232" width="18" height="12" fill="var(--accent)" opacity="0.22" />
+      <rect x="658" y="320" width="24" height="9" fill="var(--border-strong)" opacity="0.34" />
+      <rect x="618" y="458" width="16" height="10" fill="var(--border-strong)" opacity="0.36" />
+      <rect x="668" y="514" width="14" height="14" fill="var(--accent)" opacity="0.20" />
     </g>
 
     <!-- Orthogonal patch/exception dependency arrows connecting left plates -->
-    <g fill="none" stroke="var(--ink-faint, #666057)" stroke-width="1.4" marker-end="url(#c-arr)">
+    <g fill="none" stroke="var(--ink-faint)" stroke-width="1.4" marker-end="url(#c-arr)">
       <path d="M 326,220 L 326,232 L 354,232" />
       <path d="M 488,242 L 488,298 L 444,298" />
       <path d="M 412,362 L 412,374" />
@@ -204,209 +314,193 @@
       <path d="M 358,434 L 384,434" />
     </g>
 
-    <!-- PLATE 2: 224 KB ruční CSS (layered slightly behind Plate 1) -->
+    <!-- PLATE 2: 224 KB ruční CSS -->
     <g>
-      <rect x="358" y="148" width="228" height="94" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.6" />
-      <rect x="364" y="154" width="216" height="82" fill="none" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" stroke-dasharray="5 3" />
-      <text x="396" y="196" class="c-mono" font-size="34" font-weight="700">224 KB</text>
-      <text x="396" y="225" class="c-mono c-muted" font-size="18" font-weight="500">ruční CSS</text>
+      <rect x="358" y="148" width="228" height="94" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+      <rect x="364" y="154" width="216" height="82" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="5 3" />
+      <text x="396" y="196" class="c-p2-title">224 KB</text>
+      <text x="396" y="226" class="c-p2-sub">ruční CSS</text>
     </g>
 
     <!-- PLATE 1: 224 stran (Hero front-most stack with 3 offset page-edges) -->
     <g>
-      <rect x="70" y="114" width="310" height="106" fill="var(--surface, #efebe1)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
-      <rect x="61" y="105" width="310" height="106" fill="var(--bg, #f7f4ed)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
-      <rect x="52" y="96" width="310" height="106" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="2" />
-      <rect x="52" y="96" width="6" height="106" fill="var(--ink, #171614)" />
-      <text x="76" y="146" font-size="38" font-weight="700" letter-spacing="-0.015em">224 stran</text>
-      <text x="76" y="180" class="c-muted" font-size="19" font-weight="400">výjimky · slevy · stropy</text>
-      <text x="344" y="124" class="c-mono c-faint" font-size="18" font-weight="600" text-anchor="end">+</text>
+      <rect x="70" y="114" width="310" height="106" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+      <rect x="61" y="105" width="310" height="106" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />
+      <rect x="52" y="96" width="310" height="106" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2" />
+      <rect x="52" y="96" width="6" height="106" fill="var(--ink)" />
+      <text x="76" y="146" class="c-p1-title">224 stran</text>
+      <text x="76" y="182" class="c-p1-sub">výjimky · slevy · stropy</text>
     </g>
 
-    <!-- PLATE 3: Stepped Thresholds & Hardcoded Pixel Breakpoints (640 / 768 / 1024px) -->
+    <!-- PLATE 3: Stepped Thresholds & Hardcoded Pixel Breakpoints (640 / 768 / 1024 px) -->
     <g>
-      <rect x="52" y="252" width="388" height="110" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="1.5" />
-      <text x="72" y="278" class="c-mono c-faint" font-size="17" font-weight="600" letter-spacing="0.06em">PRAHY A ZLOMY</text>
+      <rect x="52" y="252" width="388" height="110" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.5" />
+      <text x="72" y="280" class="c-p3-head">PRAHY A ZLOMY</text>
 
       <!-- Jagged stepped staircase path showing arbitrary cliffs -->
-      <polyline points="72,346 158,346 158,326 272,326 272,306 418,306" fill="none" stroke="var(--ink-muted, #524d46)" stroke-width="2.2" />
-      <rect x="154" y="342" width="8" height="8" fill="var(--ink, #171614)" />
-      <rect x="154" y="322" width="8" height="8" fill="var(--accent, #a81e1e)" />
-      <rect x="268" y="322" width="8" height="8" fill="var(--ink, #171614)" />
-      <rect x="268" y="302" width="8" height="8" fill="var(--accent, #a81e1e)" />
+      <polyline points="72,346 158,346 158,326 272,326 272,306 418,306" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" />
+      <rect x="154" y="342" width="8" height="8" fill="var(--ink)" />
+      <rect x="154" y="322" width="8" height="8" fill="var(--accent)" />
+      <rect x="268" y="322" width="8" height="8" fill="var(--ink)" />
+      <rect x="268" y="302" width="8" height="8" fill="var(--accent)" />
 
       <!-- Crisp breakpoint labels -->
-      <text x="74" y="334" class="c-mono" font-size="20" font-weight="700">640</text>
-      <text x="174" y="315" class="c-mono" font-size="20" font-weight="700">768</text>
-      <text x="288" y="295" class="c-mono" font-size="20" font-weight="700">1024px</text>
+      <text x="74" y="334" class="c-p3-val">640</text>
+      <text x="174" y="315" class="c-p3-val">768</text>
+      <text x="288" y="295" class="c-p3-val">1024 px</text>
     </g>
 
-    <!-- PLATE 4: Pásma & Výjimky (1,5 mil. · 2 mil. Kč) -->
+    <!-- PLATE 4: Daňová pásma (widened to w=306 aligned at x=52 for clean mono margin) -->
     <g>
-      <rect x="78" y="388" width="280" height="96" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="1.5" />
-      <rect x="78" y="388" width="280" height="4" fill="var(--border-strong, rgba(23,22,20,0.28))" />
-      <text x="98" y="429" font-size="24" font-weight="700">pásma · výjimky</text>
-      <text x="98" y="463" class="c-mono c-muted" font-size="18" font-weight="500">1,5 mil. · 2 mil. Kč</text>
+      <rect x="52" y="388" width="306" height="96" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.5" />
+      <rect x="52" y="388" width="306" height="4" fill="var(--border-strong)" />
+      <text x="74" y="429" class="c-p4-title">daňová pásma</text>
+      <text x="74" y="463" class="c-p4-sub">1,5 mil. · 2 mil. Kč</text>
     </g>
 
-    <!-- PLATE 5: + záplaty (dashed override box drifting toward cut) -->
+    <!-- PLATE 5: + záplaty (widened to w=212 for comfortable 20 px Sans padding) -->
     <g>
-      <rect x="386" y="376" width="186" height="86" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.6" stroke-dasharray="7 4" />
-      <text x="406" y="416" class="c-mono" font-size="22" font-weight="600">+ záplaty</text>
-      <text x="406" y="446" class="c-muted" font-size="18" font-weight="400">odpisy · paušály</text>
+      <rect x="386" y="376" width="212" height="88" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="7 4" />
+      <text x="406" y="416" class="c-p5-title">+ záplaty</text>
+      <text x="406" y="448" class="c-p5-sub">odpisy · paušály</text>
     </g>
 
-    <!-- Top left & pre-cut headers -->
-    <text x="52" y="64" class="c-mono c-muted" font-size="18" font-weight="600" letter-spacing="0.08em">01 · PŘIDÁVÁNÍ</text>
-    <text x="738" y="64" class="c-mono c-accent" font-size="18" font-weight="600" letter-spacing="0.08em" text-anchor="end">− ODEBÍRÁNÍ</text>
+    <!-- Top left header -->
+    <text x="52" y="64" class="c-eyebrow-muted">01 · PŘIDÁVÁNÍ</text>
 
     <!-- Bottom left caption mirroring Saint-Exupéry -->
-    <line x1="52" y1="544" x2="460" y2="544" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
-    <text x="52" y="576" font-size="22">
-      <tspan class="c-italic c-muted">„dort pejska a kočičky“</tspan>
-      <tspan class="c-mono c-faint" font-size="18" dx="12">· vrstva na vrstvě</tspan>
-    </text>
+    <line x1="52" y1="544" x2="460" y2="544" stroke="var(--border-strong)" stroke-width="1" />
+    <text x="52" y="576" class="c-dort">„dort pejska a kočičky“</text>
 
     <!-- Soft red sculptural kerf glow just left of the blade -->
     <polygon points="738,0 768,0 672,640 642,640" fill="url(#c-cut-kerf)" />
   </g>
 
-  <!-- =================================================================== -->
-  <!-- ACT II: THE SCULPTURAL RED CUT (FILTER OF SUBTRACTION)              -->
-  <!-- =================================================================== -->
+  <!-- ACT II: THE SCULPTURAL RED CUT (FILTER OF SUBTRACTION) -->
   <g>
-    <line x1="768" y1="0" x2="672" y2="640" stroke="var(--accent, #a81e1e)" stroke-width="4" />
+    <line x1="768" y1="0" x2="672" y2="640" stroke="var(--accent)" stroke-width="4" />
 
     <!-- Top & bottom architectural registration ticks -->
-    <line x1="756" y1="16" x2="778" y2="16" stroke="var(--accent, #a81e1e)" stroke-width="1.5" />
-    <line x1="662" y1="624" x2="684" y2="624" stroke="var(--accent, #a81e1e)" stroke-width="1.5" />
+    <line x1="756" y1="16" x2="778" y2="16" stroke="var(--accent)" stroke-width="1.5" />
+    <line x1="662" y1="624" x2="684" y2="624" stroke="var(--accent)" stroke-width="1.5" />
 
     <!-- Iconic subtraction node (−) centered exactly on the blade at (720, 320) -->
-    <circle cx="720" cy="320" r="24" fill="var(--bg, #f7f4ed)" stroke="var(--accent, #a81e1e)" stroke-width="3" />
-    <line x1="708" y1="320" x2="732" y2="320" stroke="var(--accent, #a81e1e)" stroke-width="3.5" />
+    <circle cx="720" cy="320" r="24" fill="var(--bg)" stroke="var(--accent)" stroke-width="3" />
+    <line x1="708" y1="320" x2="732" y2="320" stroke="var(--accent)" stroke-width="3.5" />
   </g>
 
-  <!-- =================================================================== -->
-  <!-- ACT III: PURE INDESTRUCTIBLE SKELETON ON 1rlh GRID (RIGHT)          -->
-  <!-- =================================================================== -->
+  <!-- ACT III: PURE INDESTRUCTIBLE SKELETON ON 1rlh GRID (RIGHT) -->
   <g>
-    <!-- Top right eyebrow & grid label – snapped to baseline y = 64 (2rlh) -->
-    <text x="832" y="64" class="c-mono c-accent" font-size="18" font-weight="600" letter-spacing="0.08em">02 · KOSTRA</text>
-    <text x="1536" y="64" class="c-mono c-faint" font-size="18" font-weight="500" text-anchor="end">mřížka 1rlh</text>
+    <!-- Top right eyebrow – snapped to baseline y = 64 (2rlh) -->
+    <text x="832" y="64" class="c-eyebrow-accent">02 · KOSTRA</text>
 
-    <!-- --------------------------------------------------------------- -->
-    <!-- ROW 1 (y = 128..320, height = 6rlh): 2 CLEAN POSTCARDS + STAR   -->
-    <!-- --------------------------------------------------------------- -->
+    <!-- ROW 1 (y = 128..320, height = 6rlh): 2 CLEAN POSTCARDS + STAR -->
 
     <!-- POSTCARD 1: Člověk (X, Y %) – x: 832..1072, y: 128..320 -->
     <g>
-      <rect x="832" y="128" width="240" height="192" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="1.8" />
+      <rect x="832" y="128" width="240" height="192" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
       <rect x="832" y="128" width="240" height="4" fill="var(--b-blue)" />
       <!-- Minimal geometric postcard stamp mark -->
-      <rect x="1032" y="144" width="24" height="28" fill="none" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
-      <line x1="1037" y1="158" x2="1051" y2="158" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
+      <rect x="1032" y="144" width="24" height="28" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
+      <line x1="1037" y1="158" x2="1051" y2="158" stroke="var(--border-strong)" stroke-width="1" />
       <circle cx="1044" cy="152" r="2" fill="var(--b-blue)" />
 
       <!-- Snapped strictly to 1rlh baselines: 160, 192, 256, 288 -->
-      <text x="852" y="160" class="c-mono c-faint" font-size="16" font-weight="600" letter-spacing="0.06em">POHLEDNICE 1</text>
-      <text x="852" y="192" font-size="21" font-weight="600">Člověk</text>
+      <text x="852" y="160" class="c-card-tag">POHLEDNICE 1</text>
+      <text x="852" y="192" class="c-card-title">Člověk</text>
 
-      <!-- Hero visible parameters X and Y % with tight Czech narrow space -->
-      <text x="852" y="256" class="c-mono" font-size="48" font-weight="700">
-        <tspan class="c-blue">X</tspan><tspan class="c-faint" font-size="30" font-weight="400" dx="12" dy="-4">·</tspan><tspan class="c-accent" dx="12" dy="4">Y</tspan><tspan class="c-accent" font-size="42" dx="8">%</tspan>
+      <!-- Hero visible parameters X and Y % -->
+      <text x="852" y="254" class="c-card-hero">
+        <tspan class="c-blue">X</tspan><tspan class="c-card-dot" dx="12" dy="-4">·</tspan><tspan class="c-accent" dx="12" dy="4">Y</tspan><tspan class="c-card-pct" dx="8">%</tspan>
       </text>
 
-      <line x1="852" y1="266" x2="1052" y2="266" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" />
-      <text x="852" y="288" class="c-mono c-muted" font-size="18" font-weight="500">příjem − X</text>
+      <line x1="852" y1="265" x2="1052" y2="265" stroke="var(--border)" stroke-width="1" />
+      <text x="852" y="291" class="c-card-formula">příjem − X</text>
     </g>
 
     <!-- POSTCARD 2: Podnikání (Y %) – x: 1096..1336, y: 128..320 -->
     <g>
-      <rect x="1096" y="128" width="240" height="192" fill="var(--surface-elevated, #fcfbf8)" stroke="var(--ink, #171614)" stroke-width="1.8" />
-      <rect x="1096" y="128" width="240" height="4" fill="var(--accent, #a81e1e)" />
+      <rect x="1096" y="128" width="240" height="192" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
+      <rect x="1096" y="128" width="240" height="4" fill="var(--accent)" />
       <!-- Minimal geometric postcard stamp mark -->
-      <rect x="1296" y="144" width="24" height="28" fill="none" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
-      <line x1="1301" y1="158" x2="1315" y2="158" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
-      <circle cx="1308" cy="152" r="2" fill="var(--accent, #a81e1e)" />
+      <rect x="1296" y="144" width="24" height="28" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
+      <line x1="1301" y1="158" x2="1315" y2="158" stroke="var(--border-strong)" stroke-width="1" />
+      <circle cx="1308" cy="152" r="2" fill="var(--accent)" />
 
       <!-- Snapped strictly to 1rlh baselines: 160, 192, 256, 288 -->
-      <text x="1116" y="160" class="c-mono c-faint" font-size="16" font-weight="600" letter-spacing="0.06em">POHLEDNICE 2</text>
-      <text x="1116" y="192" font-size="21" font-weight="600">Podnikání</text>
+      <text x="1116" y="160" class="c-card-tag">POHLEDNICE 2</text>
+      <text x="1116" y="192" class="c-card-title">Podnikání</text>
 
-      <!-- Hero single flat rate Y % with tight Czech narrow space -->
-      <text x="1116" y="256" class="c-mono c-accent" font-size="48" font-weight="700">Y<tspan font-size="42" dx="8">%</tspan></text>
+      <!-- Hero single flat rate Y % -->
+      <text x="1116" y="254" class="c-card-hero-accent">Y<tspan class="c-card-pct" dx="8">%</tspan></text>
 
-      <line x1="1116" y1="266" x2="1316" y2="266" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" />
-      <text x="1116" y="288" class="c-mono c-muted" font-size="18" font-weight="500">tržby − náklady</text>
+      <line x1="1116" y1="265" x2="1316" y2="265" stroke="var(--border)" stroke-width="1" />
+      <text x="1116" y="291" class="c-card-formula">tržby − náklady</text>
     </g>
 
-    <!-- GEOMETRIC STAR / DOT OF PERFECTION (Malý princ / Bauhaus) – centered at (1452, 224) = 7rlh, r = 64 = 2rlh -->
+    <!-- GEOMETRIC STAR / DOT OF PERFECTION (Malý princ / Bauhaus) -->
     <g>
-      <circle cx="1452" cy="224" r="64" fill="none" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" stroke-dasharray="3 5" />
-      <line x1="1376" y1="224" x2="1528" y2="224" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
-      <line x1="1452" y1="144" x2="1452" y2="304" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
+      <circle cx="1452" cy="224" r="64" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="3 5" />
+      <line x1="1376" y1="224" x2="1528" y2="224" stroke="var(--border-strong)" stroke-width="1" />
+      <line x1="1452" y1="144" x2="1452" y2="304" stroke="var(--border-strong)" stroke-width="1" />
       <!-- Precision ticks at exact 1rlh tangent intersections (y=160, y=288) -->
-      <line x1="1447" y1="160" x2="1457" y2="160" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
-      <line x1="1447" y1="288" x2="1457" y2="288" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1.2" />
+      <line x1="1447" y1="160" x2="1457" y2="160" stroke="var(--border-strong)" stroke-width="1.2" />
+      <line x1="1447" y1="288" x2="1457" y2="288" stroke="var(--border-strong)" stroke-width="1.2" />
 
       <!-- Subtle diagonal star rays -->
-      <line x1="1430" y1="202" x2="1474" y2="246" stroke="var(--ink-faint, #666057)" stroke-width="1" />
-      <line x1="1474" y1="202" x2="1430" y2="246" stroke="var(--ink-faint, #666057)" stroke-width="1" />
+      <line x1="1430" y1="202" x2="1474" y2="246" stroke="var(--ink-faint)" stroke-width="1" />
+      <line x1="1474" y1="202" x2="1430" y2="246" stroke="var(--ink-faint)" stroke-width="1" />
 
       <!-- Crisp 4-pointed Bauhaus geometric star in warm gold/yellow -->
       <path d="M 1452,184 L 1461,215 L 1492,224 L 1461,233 L 1452,264 L 1443,233 L 1412,224 L 1443,215 Z" fill="var(--b-yellow)" />
 
       <!-- Central perfection point (red dot) -->
-      <circle cx="1452" cy="224" r="5.5" fill="var(--accent, #a81e1e)" />
+      <circle cx="1452" cy="224" r="5.5" fill="var(--accent)" />
 
       <!-- Tiny orbital satellite dot (poetic nod to B-612) -->
       <circle cx="1497" cy="179" r="4" fill="var(--b-blue)" />
     </g>
 
-    <!-- --------------------------------------------------------------- -->
-    <!-- ROW 2 (y = 384..480, height = 3rlh): 4 CONSTANTS + 1 UNIT       -->
-    <!-- --------------------------------------------------------------- -->
+    <!-- ROW 2 (y = 384..480, height = 3rlh): 4 CONSTANTS + 1 UNIT -->
 
     <!-- MODULE A: 4 konstanty (base, ratio) – x: 832..1264, y: 384..480 -->
     <g>
       <line x1="832" y1="384" x2="1264" y2="384" stroke="var(--b-blue)" stroke-width="2.5" />
-      <line x1="832" y1="480" x2="1264" y2="480" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
+      <line x1="832" y1="480" x2="1264" y2="480" stroke="var(--border-strong)" stroke-width="1" />
 
       <!-- Snapped strictly to baselines y = 416 (13rlh) and y = 448 (14rlh) -->
-      <text x="832" y="416" class="c-mono c-blue" font-size="18" font-weight="600" letter-spacing="0.06em">4 KONSTANTY</text>
-      <text x="1264" y="416" class="c-mono c-faint" font-size="18" font-weight="400" text-anchor="end">320–1152px</text>
+      <text x="832" y="416" class="c-mod-head-blue">4 KONSTANTY</text>
+      <text x="1264" y="416" text-anchor="end" class="c-mod-range">320–1152 px</text>
 
-      <text x="832" y="448" class="c-mono" font-size="21" font-weight="700">base<tspan class="c-muted" font-size="20" font-weight="500" dx="10">18–20px</tspan></text>
-      <text x="1264" y="448" class="c-mono" font-size="21" font-weight="700" text-anchor="end">ratio<tspan class="c-muted" font-size="20" font-weight="500" dx="10">1.15–1.22</tspan></text>
+      <text x="832" y="448" class="c-mod-key">base<tspan class="c-mod-val" dx="10">18–20 px</tspan></text>
+      <text x="1264" y="448" text-anchor="end" class="c-mod-key">ratio<tspan class="c-mod-val" dx="10">1.15–1.22</tspan></text>
     </g>
 
     <!-- MODULE B: 1 jednotka (1rlh) – x: 1296..1536, y: 384..480 -->
     <g>
-      <line x1="1296" y1="384" x2="1536" y2="384" stroke="var(--accent, #a81e1e)" stroke-width="2.5" />
-      <line x1="1296" y1="480" x2="1536" y2="480" stroke="var(--border-strong, rgba(23,22,20,0.28))" stroke-width="1" />
+      <line x1="1296" y1="384" x2="1536" y2="384" stroke="var(--accent)" stroke-width="2.5" />
+      <line x1="1296" y1="480" x2="1536" y2="480" stroke="var(--border-strong)" stroke-width="1" />
 
       <!-- Snapped strictly to baselines y = 416 (13rlh) and y = 448 (14rlh) -->
-      <text x="1296" y="416" class="c-mono c-accent" font-size="18" font-weight="600" letter-spacing="0.06em">1 JEDNOTKA</text>
-      <text x="1296" y="448" class="c-mono" font-size="24" font-weight="700">1rlh<tspan class="c-muted" font-size="20" font-weight="500" dx="12">30–33px</tspan></text>
+      <text x="1296" y="416" class="c-mod-head-accent">1 JEDNOTKA</text>
+      <text x="1296" y="448" class="c-mod-unit">1rlh<tspan class="c-mod-val" dx="12">30–33 px</tspan></text>
 
-      <!-- Live geometric 1rlh caliper (literally spans y=416 to y=448 = exact 32px = 1rlh!) -->
-      <g stroke="var(--accent, #a81e1e)" stroke-width="1.6">
+      <!-- Live geometric 1rlh caliper (spans y=416 to y=448 = exact 32px = 1rlh) -->
+      <g stroke="var(--accent)" stroke-width="1.6">
         <line x1="1524" y1="416" x2="1524" y2="448" />
         <line x1="1518" y1="416" x2="1530" y2="416" />
         <line x1="1518" y1="448" x2="1530" y2="448" />
       </g>
     </g>
 
-    <!-- --------------------------------------------------------------- -->
-    <!-- ROW 3 (y = 576 = 18rlh): SAINT-EXUPÉRY MAXIM                    -->
-    <!-- --------------------------------------------------------------- -->
-    <circle cx="681.6" cy="576" r="4.5" fill="var(--accent, #a81e1e)" />
-    <line x1="686" y1="576" x2="812" y2="576" stroke="var(--accent, #a81e1e)" stroke-width="1.8" />
+    <!-- ROW 3 (y = 576 = 18rlh): SAINT-EXUPÉRY MAXIM -->
+    <circle cx="681.6" cy="576" r="4.5" fill="var(--accent)" />
+    <line x1="686" y1="576" x2="812" y2="576" stroke="var(--accent)" stroke-width="1.8" />
 
-    <text x="832" y="576" class="c-italic c-accent" font-size="27" font-weight="400">„…když už není co odebrat.“</text>
-    <text x="1536" y="576" class="c-mono c-faint" font-size="18" font-weight="500" text-anchor="end">Saint-Exupéry · 1939</text>
+    <text x="832" y="576" class="c-quote">„…když už není co odebrat.“</text>
+    <text x="1536" y="576" text-anchor="end" class="c-author">Saint-Exupéry · 1939</text>
   </g>
 
   <!-- Crisp editorial outer frame -->
-  <rect x="0.5" y="0.5" width="1599" height="639" fill="none" stroke="var(--border, rgba(23,22,20,0.13))" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="1599" height="639" fill="none" stroke="var(--border)" stroke-width="1" />
 </svg>

@@ -50,7 +50,7 @@ PAQ tím popírá vlastní zákaz z [*Chytřejších daní* (s. 68)](https://www
 | **Národní účty (`nama_10_pe`)** | **14,3 %** | **14,2 %** | 14,2 % | **10./27** *(na průměru EU; pod BE, NL, PL, SI)* |
 | *Kontext: solo OSVČ (15+)* | *13,3 %* | *9,3 %* | *12,4 %* | *3./27 (OSVČ se zam. jen 2,2 % vs. 4,4 %)* |
 
-V národních účtech je Česko přesně na průměru EU (férový kontext *solo* OSVČ v posledním řádku jen podtrhuje zbytečnost faulu s „22 %“). Recyklovaný **Graf 1** z r. **2022** má navíc u **nemovitostí** (NACE L) chybu **+16 p. b.**: kreslí EU-27 na **~42,7 %**, ačkoli Eurostat (`lfsa_esgan2 / lfsa_egan2`, 2022) vykazuje **25,5 %** (15–64), resp. **27,0 %** (15+) – puntík se podezřele kryje s ČR 15+ = 43,2 %.
+V národních účtech je Česko přesně na průměru EU (doplňující kontext *solo* OSVČ v posledním řádku jen podtrhuje zbytečnost faulu s „22 %“). Recyklovaný **Graf 1** z r. **2022** má navíc u **nemovitostí** (NACE L) chybu **+16 p. b.**: kreslí EU-27 na **~42,7 %**, ačkoli Eurostat (`lfsa_esgan2 / lfsa_egan2`, 2022) vykazuje **25,5 %** (15–64), resp. **27,0 %** (15+) – puntík se podezřele kryje s ČR 15+ = 43,2 %.
 
 ---
 
@@ -58,7 +58,7 @@ V národních účtech je Česko přesně na průměru EU (férový kontext *sol
 
 PAQ ve výpočtu (`6,0 % → 0,8 %`) míchá **tři nekompatibilní populace**. Dotazník (Příloha 1) vyloučil vedlejší OSVČ se souběhem se zaměstnáním a váží se na **hlavní OSVČ** (**~685 tis.** → `5,2 p. b.` = **35,6 tis.**, 95% CI **26–45 tis.**). V **Grafu 2** ale násobí **1,015 mil.** aktivních OSVČ z GFŘ (vč. vyloučených vedlejších) – nafouknutí o **+48 %** na 53 tis., navzdory vlastní pozn. 111 červnové studie 2025, že vzorek vedlejších je malý.
 
-Ani na 1,015 mil. ale nevychází **„50 až 80 tisíc“**. Z vlastních 95% CI v Grafu 2 (`6,0 % [4,49; 7,50]`, `0,8 % [0,21; 1,32]`, váhový efekt ~1,41 → efektivně ~**960 osob**) vychází pro rozdíl `5,2 p. b.`: párový 95% CI **38,5–67,0 tis.** (na hlavních **26,0–45,2 tis.**), extrém krajů max. **74,0 tis.** a horní mez **celého** současného stavu bez odečtu návrhu MPSV **76,1 tis.** K 80 tis. nelze dojít; poznámka `[[1]]` s 50 tis. jako spodní mezí u bodu **53 tis.** znamená asymetrii −3 / +27 tis. *(Férově: přes CI neútočím na relativních „70–90 %“; padá operacionalizace a „50 až 80 tisíc“.)*
+Ani na 1,015 mil. ale nevychází **„50 až 80 tisíc“**. Z vlastních 95% CI v Grafu 2 (`6,0 % [4,49; 7,50]`, `0,8 % [0,21; 1,32]`, váhový efekt ~1,41 → efektivně ~**960 osob**) vychází pro rozdíl `5,2 p. b.`: párový 95% CI **38,5–67,0 tis.** (na hlavních **26,0–45,2 tis.**), extrém krajů max. **74,0 tis.** a horní mez **celého** současného stavu bez odečtu návrhu MPSV **76,1 tis.** K 80 tis. nelze dojít; poznámka `[[1]]` s 50 tis. jako spodní mezí u bodu **53 tis.** znamená asymetrii −3 / +27 tis. *(Upřesnění: přes CI neútočím na relativních „70–90 %“; padá operacionalizace a „50 až 80 tisíc“.)*
 
 Sběr proběhl na komerčních **opt-in panelech** NMS a Median (`N = 1 361`, shrnutí píše „1 400“). V červnové studii 2025 (s. 85) PAQ přiznalo *boost* kanceláří – v Příloze 1 roku 2026 ho zamlčelo (odtud efektivně ~960). V celé ekonomice tak modelu MPSV (`0,8 %`) odpovídá ~**11 lidí** (~8 efektivně; Waldův CI je u 0,8 % nevhodný). Oborové predikce **Grafu 7** bez `n` a CI – **peněžnictví 1,1 %**, **doprava 1,1 %**, **administrativa 1,5 %** – proto i po 2× boostu kanceláří stojí na **~1 respondentovi**.
 
@@ -81,7 +81,7 @@ Právní část staví měkkou zahraniční judikaturu proti vymyšlenému doslo
 | **DE / AT / ES** ([§ 611a BGB](https://www.gesetze-im-internet.de/bgb/__611a.html) aj.) | DE nemá pracovní dobu kumulativně. | DE (*arbeitnehmerähnliche Person*), AT (*freier Dienstnehmer*) i ES (*TRADE*, ≥ 75 % od 1 klienta) znají **legální mezikategorie**, ne 10mil. pokutu. |
 | **Směrnice [(EU) 2024/2831](https://eur-lex.europa.eu/legal-content/CS/ALL/?uri=CELEX:32024L2831)** | Podpora většinové definice. | Seznam **2 z 5** byl **vyhozen**; **čl. 5 odst. 3** ve výchozím režimu **vylučuje daňové, trestní a pojistné řízení** *(ST 301/0 § 10 odst. 1 využil opt-in jen pro daňové)*. |
 
-Stejně PAQ zkresluje rozsudek NSS Rohlík.cz ([22 Ads 168/2025-51](https://vyhledavac.nssoud.cz/DokumentOriginal/Html/747652), potvrzeno `IV. ÚS 393/26`): **bod 34** trvá na **všech 4 kumulativních znacích** § 2 odst. 1 zákoníku práce, **bod 78** označuje ztotožnění finanční závislosti na 1 odběrateli se švarcsystémem za *„absurdní závěr“*, **bod 81** uvádí kolísající příjmy kurýrů až k 0 Kč a **bod 84** varuje před pevným vzorcem u obojetných činností. *(Férově: body 44 a 77–78 uznávají ekonomickou závislost jako indikátor jednoho dílčího znaku – nikdy jako náhradu řízení a pokynů.)*
+Stejně PAQ zkresluje rozsudek NSS Rohlík.cz ([22 Ads 168/2025-51](https://vyhledavac.nssoud.cz/DokumentOriginal/Html/747652), potvrzeno `IV. ÚS 393/26`): **bod 34** trvá na **všech 4 kumulativních znacích** § 2 odst. 1 zákoníku práce, **bod 78** označuje ztotožnění finanční závislosti na 1 odběrateli se švarcsystémem za *„absurdní závěr“*, **bod 81** uvádí kolísající příjmy kurýrů až k 0 Kč a **bod 84** varuje před pevným vzorcem u obojetných činností. *(Upřesnění: body 44 a 77–78 uznávají ekonomickou závislost jako indikátor jednoho dílčího znaku – nikdy jako náhradu řízení a pokynů.)*
 
 A vrchol ironie: PAQ jde v represi **dál než ČMKOS**. Odbory chtějí zachovat dnešní § 2 zákoníku práce, PAQ chce plošný test **„3 z 5“** dle Eurofoundu pod 10milionovou pokutou a 2letým zákazem činnosti (§ 140 ZoZ) – v němž seniorní IT architekt na ročním projektu pod NDA s měsíčním paušálem spadne do nelegální práce raz dva.
 
@@ -101,7 +101,7 @@ Přestřelený je i titulkový slogan o **„až pětkrát nižších daních“
 
 Proč lidé volí IČO, ukazují živá data OECD:
 - **Daňový klín (OECD *Taxing Wages 2026*, data 2025):** Bezdětný na průměrné mzdě odevzdá **41,2 %** ceny práce (#11/38 vs. 35,1 %; pro r. 2026 41,35 %; rodiny s dětmi 25–39 %), **mezní klín** je plošně **45,14 %** pro všech 8 typů domácností (3×–4× prům. mzdy **51,12 %**). Odvody zaměstnavatele (**33,8 %** hrubé mzdy) jsou **2.–3. nejvyšší v OECD** a pojistné tvoří **82,4 %** klínu.
-- **Zákoník práce (*OECD EPL v4*, 1. 1. 2025):** Česko je **#1 z 38 zemí OECD** v přísnosti propouštění stálých smluv (**3,03** celkově, **3,02** individuálně vs. OECD 2,21 / 2,16). *(Férově: doba určitá je na průměru OECD – 1,67 vs. 1,65 – a flexinovela 6/2025 uvolnila lhůty; taxativní § 52 zákoníku práce ale zůstal.)*
+- **Zákoník práce (*OECD EPL v4*, 1. 1. 2025):** Česko je **#1 z 38 zemí OECD** v přísnosti propouštění stálých smluv (**3,03** celkově, **3,02** individuálně vs. OECD 2,21 / 2,16). *(Upřesnění: doba určitá je na průměru OECD – 1,67 vs. 1,65 – a flexinovela 6/2025 uvolnila lhůty; taxativní § 52 zákoníku práce ale zůstal.)*
 
 V článku PAQ je přitom **0 výskytů** slov *propouštění*, *výpověď*, *odstupné* či *EPL*, ačkoli tuhle klec potvrzuje mainstream ([*OECD Economic Surveys: Czechia 2025*](https://doi.org/10.1787/7a70af5c-en), Milanez & Bratta 2019, Román et al. 2011). Místo ní servíruje paternalismus proti vlastním datům:
 
@@ -116,9 +116,9 @@ K tomu nese publikované HTML po revizi z 24. září 2026 stopy spěchu: chybí
 
 ---
 
-## Závěr: Férový účet a řešení bez daňové angelologie
+## Závěr: Kde realita drhne a řešení bez daňové angelologie
 
-Férově uznávám tři věci, kde v Česku realita opravdu drhne. Daňový klín zaměstnanců (41,2 % průměrný, 45,14 % mezní) křiví trh práce a plodí daňovou arbitráž. Fixní minimální zálohy trestají nejchudší OSVČ – jak ukazuje dokonce i vlastní Graf 8 PAQ, v 1. decilu odvádějí víc než zaměstnanci. A kombinace vysokých odvodů s #1 nejrigidnějším zákoníkem práce v OECD nutí lidi hledat flexibilitu obklikou.
+Uznávám tři věci, kde v Česku realita opravdu drhne. Daňový klín zaměstnanců (41,2 % průměrný, 45,14 % mezní) křiví trh práce a plodí daňovou arbitráž. Fixní minimální zálohy trestají nejchudší OSVČ – jak ukazuje dokonce i vlastní Graf 8 PAQ, v 1. decilu odvádějí víc než zaměstnanci. A kombinace vysokých odvodů s #1 nejrigidnějším zákoníkem práce v OECD nutí lidi hledat flexibilitu obklikou.
 
 Recept PAQ – plošný test „3 z 5“ pod 10milionovou pokutou, likvidace paušální daně a +25 mld. na daních OSVČ při nedotčeném zákoníku práce – léčí příznak bičem a trestá statisíce dospělých kvůli hrstce případů. Skutečné řešení je opačné: cíleně pomoci tomu zlomku lidí, kteří ochranu skutečně potřebují, a všem ostatním otevřít klec. Nechat zákoník práce na stole jako dobrovolnou nabídku pro každého, kdo jeho ochranu chce, a dospělým dovolit svobodnou dohodu podle občanského zákoníku.
 

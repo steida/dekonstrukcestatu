@@ -30,20 +30,25 @@ export default function HomePage() {
         }}
       />
 
-      {/* Editorial hero — 12-column typographic grid (8 cols copy + 3 cols portrait) */}
+      {/* Editorial hero – 12-column typographic grid (8 cols copy + 3 cols portrait) */}
       <section className="ds-grid ds-hero">
         <div className="ds-hero__copy">
           <p className="ds-eyebrow">Nezávislý think&#8209;tank</p>
           <h1 className="ds-h1-hero">Dekonstrukce státu</h1>
           <p className="ds-lead">
             Máme problém. Ten problém je složitost státu. Stát se stal tak
-            složitým, že je téměř nemožné jej řídit prostřednictvím volebního
-            procesu. Jeden hlas nemůže rozhodnout o prakticky nekonečném
-            množství otázek týkajících se státu.
+            složitým, že je pro občany téměř nemožné jej řídit prostřednictvím
+            voleb a prakticky nemožné se o něm i bavit.
+          </p>
+          <p className="ds-lead">
+            Jeden volební hlas nemůže rozhodnout o takřka nekonečném množství
+            otázek týkajících se státu a v labyrintu daní, výjimek, dotací a
+            všemožných agend dnes už nikdo neví, kolik stát skutečně stojí a co
+            dělá.
           </p>
           <p className="ds-lead ds-lead--muted">
-            Dekonstrukce státu je nezávislý think&#8209;tank pracující (nejen)
-            na tomto problému.
+            Cílem Dekonstrukce státu je stát zjednodušit tak, aby se o něm zase
+            dalo bavit – a skutečně o něm rozhodovat.
           </p>
           <p className="ds-body ds-hero__byline">
             {/* Phones only; the same file as the big portrait, so one download */}
@@ -72,7 +77,7 @@ export default function HomePage() {
             <span>
               Založil a píše{" "}
               <strong className="ds-body--ink">Daniel Steigerwald</strong>
-              {" — "}
+              {" – "}
               <Link href="/o-autorovi" className="ds-link">
                 O autorovi &amp; Press Kit&#160;
                 <span aria-hidden="true">→</span>
@@ -84,7 +89,7 @@ export default function HomePage() {
         <Link
           href="/o-autorovi"
           className="ds-hero__portrait-link"
-          aria-label="Daniel Steigerwald — O autorovi a Press Kit"
+          aria-label="Daniel Steigerwald – O autorovi a Press Kit"
         >
           <picture className="ds-picture">
             <source
@@ -93,7 +98,7 @@ export default function HomePage() {
             />
             <img
               src="/images/daniel-steigerwald.jpg"
-              alt="Daniel Steigerwald — zakladatel think-tanku Dekonstrukce státu"
+              alt="Daniel Steigerwald – zakladatel think-tanku Dekonstrukce státu"
               width={256}
               height={256}
               loading="eager"
@@ -104,7 +109,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* Publikace — flagship pillars of Dekonstrukce státu */}
+      {/* Publikace – flagship pillars of Dekonstrukce státu */}
       <section id="publikace" className="ds-section">
         <div className="ds-section__head ds-section__head--ruled">
           <div>
@@ -119,7 +124,7 @@ export default function HomePage() {
         </div>
 
         <div className="ds-stack-1">
-          {/* Flagship 1: Daňová reforma — side-by-side 6+6 grid columns on desktop */}
+          {/* Flagship 1: Daňová reforma – side-by-side 6+6 grid columns on desktop */}
           <article className="ds-card ds-card--flagship">
             <div className="ds-card__body">
               <div>
@@ -136,7 +141,7 @@ export default function HomePage() {
                 <p className="ds-body">
                   Dvě pohlednice, dva parametry (<strong>X</strong> a{" "}
                   <strong>Y %</strong>). Jak by vypadal nejméně škodlivý daňový
-                  systém odolný vůči bipolární poruše státu — od modelu Halla a
+                  systém odolný vůči bipolární poruše státu – od modelu Halla a
                   Rabushky až po ankap okénko.
                 </p>
               </div>
@@ -177,7 +182,7 @@ export default function HomePage() {
             >
               <Image
                 src="/images/danova-reforma-header.webp"
-                alt="Daňová reforma podle Dekonstrukce státu — Pošlete finančáku pohlednici"
+                alt="Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici"
                 width={1600}
                 height={640}
                 loading="eager"
@@ -211,7 +216,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Blog — editorial stream for essays, audits & commentaries */}
+      {/* Blog – editorial stream for essays, audits & commentaries */}
       <section id="blog" className="ds-section ds-section--ruled">
         <div className="ds-section__head">
           <div>
@@ -241,7 +246,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* Rozhovory a přednášky — Curated TOP 6 */}
+      {/* Rozhovory a přednášky – Curated TOP 6 */}
       <section className="ds-section ds-section--ruled">
         <div className="ds-section__head">
           <h2 className="ds-h2">Rozhovory a přednášky</h2>
@@ -257,7 +262,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* Kniha & odkazy — 12-column grid split (7 + 5 cols) */}
+      {/* Kniha & odkazy – 12-column grid split (7 + 5 cols) */}
       <section className="ds-section ds-section--ruled">
         <div className="ds-grid">
           <div className="ds-book-col">
@@ -266,7 +271,7 @@ export default function HomePage() {
               <h2 className="ds-h2">Kniha Dekonstrukce státu</h2>
               <p className="ds-body">
                 Rozpracovaný knižní projekt o složitosti státu a možnostech jeho
-                postupné dekonstrukce — jednotlivé kapitoly a výzkumné podklady
+                postupné dekonstrukce – jednotlivé kapitoly a výzkumné podklady
                 průběžně vycházejí otevřeně přímo tady na webu.
               </p>
               <p className="ds-body">
@@ -287,7 +292,7 @@ export default function HomePage() {
             >
               <Image
                 src="/kniha.webp"
-                alt="Obálka knihy Dekonstrukce státu — Daniel Steigerwald"
+                alt="Obálka knihy Dekonstrukce státu – Daniel Steigerwald"
                 width={400}
                 height={400}
                 className="ds-book-cover"
@@ -348,7 +353,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Podpora — compact CTA linking to dedicated /podpora page */}
+      {/* Podpora – compact CTA linking to dedicated /podpora page */}
       <section id="podpora" className="ds-section ds-section--strong">
         <div className="ds-cta-box">
           <div className="ds-cta-box__copy">
@@ -356,7 +361,7 @@ export default function HomePage() {
             <h2 className="ds-h2">Podpořte nezávislý výzkum</h2>
             <p className="ds-body">
               Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací,
-              veřejných grantů i&nbsp;zakázek). Pokud vám texty a analýzy dávají
+              grantů ani státních zakázek). Pokud vám texty a analýzy dávají
               smysl, můžete mou práci podpořit dobrovolným příspěvkem.
             </p>
           </div>

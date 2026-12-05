@@ -166,7 +166,7 @@ Při forenzní kontrole textu a PDF tabulek v Kapitole 1 byly odhaleny následuj
 
 ---
 
-## 4. Férový účet: Kde mají autoři pravdu
+## 4. Kde mají autoři pravdu
 
 Aby byla kritika studie PAQ Research, CVF a IDEA neprůstřelná a intelektuálně poctivá, je nutné v Kapitole 1 jasně ocenit body, kde mají autoři ekonomicky pravdu nebo projevují metodickou otevřenost:
 

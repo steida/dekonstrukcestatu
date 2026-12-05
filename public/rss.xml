@@ -6,7 +6,7 @@
     <description>Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.</description>
     <language>cs</language>
     <atom:link href="https://www.dekonstrukcestatu.cz/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0100</lastBuildDate>
     <image>
       <url>https://www.dekonstrukcestatu.cz/images/rss-icon-144.png</url>
       <title>Dekonstrukce státu</title>
@@ -48,7 +48,7 @@
       <pubDate>Wed, 25 Nov 2026 23:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Srovnání</category>
-      <description>Férové tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): tabulka v 8 oblastech, shody i zásadní rozdíly.</description>
+      <description>Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i zásadní rozdíly.</description>
     </item>
     <item>
       <title>„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)</title>
@@ -210,7 +210,7 @@
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Výzkum Hall–Rabushka</category>
-      <description>Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy — 5 hlavních min a 15 nejtvrdších otázek.</description>
+      <description>Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy – 5 hlavních min a 15 nejtvrdších otázek.</description>
     </item>
     <item>
       <title>Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH</title>

@@ -195,7 +195,7 @@ Pro dokument, který se zaštiťuje „odbornou shodou“ a „evidencí“, obs
 
 ---
 
-## 4. Férový účet: Kde mají autoři pravdu
+## 4. Kde mají autoři pravdu
 
 Aby byl audit 100 % poctivý, je nutné uznat, kde má Kapitola 3 racionální a datově podložené postřehy (přinejmenším **uvnitř** dnešního systému spotřebních daní a DPH):
 
