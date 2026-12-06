@@ -16,7 +16,7 @@ Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Proč stát daní už zdaněné?
 
-Stát nepřemýšlí, nehlasuje ani nic nechce. Pod slovem „stát“ čtěte **politiky, úředníky, akademiky a další lidi žijící z daní** (členy státu).¹
+Stát nepřemýšlí, nerozhoduje ani nic nechce. Kdykoli píšu, že stát něco dělá nebo chce, čtěte: **politici, úředníci, akademici, ale i firmy a další lidé žijící z daní** (tzv. členové státu¹).
 
 *Dekonstrukce státu* neříká, kolik má stát přerozdělovat – o tom v demokracii rozhodují voliči. Chcete štědré přerozdělování? Prosím – jen ať každý jasně vidí jeho skutečnou cenovku. Cílem *Dekonstrukce státu* je daňový systém **zjednodušit**.
 
@@ -145,7 +145,7 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 
 ## Poznámky pod čarou
 
-¹ Pojmem **členové státu** označuje *Dekonstrukce státu* lidi žijící z daní – politiky, úředníky i výzkumníky financované ze státních rozpočtů a grantů. Nejde o soud nad charaktery jednotlivců; většina z nich to myslí dobře. Jde o popis systému a odlišných incentiv: člověk na výdajové straně rozpočtu přirozeně vidí svět jinak než plátce daní.
+¹ Jako **členy státu** označuje *Dekonstrukce státu* politiky, úředníky a akademiky žijící z daní a grantů, ale i soukromé firmy a lidi závislé na dotacích, státních zakázkách či státem chráněných regulacích (*crony capitalism*). Nejde o soud nad charaktery jednotlivců; většina z nich to myslí dobře nebo se prostě chová racionálně v nastavených pravidlech. Jde o popis systému a odlišných incentiv: kdo stojí na výdajové či dotační straně rozpočtu, přirozeně vidí svět jinak než ti, kteří to platí.
 
 ² Aktuální příklad z listopadu 2026: sněmovní pozměňovací návrh SD 2306 (tisk 311/3) navrhuje znovu zavést pevný, nevalorizovaný roční strop osvobození 40 milionů Kč z *hrubého příjmu* (nad limitem se daní poměrný zisk) pro akcie a podíly v s. r. o. – a sloučit ho se stávajícím omezením pro kryptoaktiva, které zákon č. 360/2025 Sb. na rozdíl od akcií a podílů nezrušil.
 
