@@ -1,6 +1,7 @@
 import {
   DANE_TYPOGRAFIE_DOC,
   type DocMeta,
+  FILMOVE_POBIDKY_MUSK_PANEK_DOC,
   PITVA_PAQ_CHAPTERS,
   PITVA_PAQ_DANOVY_RAJ,
   PITVA_PAQ_ESSAY,
@@ -29,6 +30,14 @@ export interface BlogFeedEntry {
 }
 
 export const BLOG_FEED: BlogFeedEntry[] = [
+  {
+    doc: FILMOVE_POBIDKY_MUSK_PANEK_DOC,
+    primaryLabel: "Číst esej",
+    links: [
+      { label: "Manifest dekonstrukce státu", href: "/manifest" },
+      { label: "Daně na dvě pohlednice", href: "/danova-reforma" },
+    ],
+  },
   {
     doc: PROC_STAT_DANI_UZ_ZDANENE_DOC,
     primaryLabel: "Číst esej",

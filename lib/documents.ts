@@ -307,6 +307,51 @@ export const DOPLNENI_DOC: DocMeta = {
   },
 };
 
+export const CITATION_INLIST_MUSK: SchemaCitation = {
+  "@type": "Article",
+  name: "Ano, Elon Musk je masový vrah",
+  author: [
+    {
+      "@type": "Person",
+      name: "Martin Pánek",
+      url: "https://inlist.cz/",
+    },
+  ],
+  datePublished: "2026-12-01",
+  url: "https://inlist.cz/ano-elon-musk-je-masovy-vrah/",
+};
+
+export const FILMOVE_POBIDKY_MUSK_PANEK_DOC: DocMeta = {
+  slug: "filmove-pobidky-musk-a-panek",
+  shortTitle: "Filmové pobídky, Musk a Pánek",
+  title:
+    "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí",
+  seoTitle: "Filmové pobídky, Musk a Pánek: tři titulky, žádná pravda",
+  description:
+    "Přitom pravda není ani jedno. O filmových pobídkách, Elonu Muskovi, článku Inlistu a tom, proč současný stát neumí zjistit přání občanů.",
+  filePath: "content/blog/filmove-pobidky-musk-a-panek.md",
+  url: "/blog/filmove-pobidky-musk-a-panek",
+  date: "7. 12. 2026",
+  isoDate: "2026-12-07",
+  publishedTime: "2026-12-07T18:48:00+01:00",
+  modifiedIsoDate: "2026-12-07",
+  ogImage: "/images/og-filmove-pobidky-musk-a-panek.png",
+  ogImageAlt:
+    "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí – přitom pravda není ani jedno.",
+  category: "Esej",
+  llmsSection: "blog-essays",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [
+    { "@type": "Thing", name: "Filmové pobídky v České republice" },
+    { "@type": "Organization", name: "Státní fond audiovize", url: "https://sfa.gov.cz/" },
+    { "@type": "Organization", name: "USAID" },
+    { "@type": "Organization", name: "Institut liberálních studií", url: "https://inlist.cz/" },
+  ],
+  citation: [CITATION_INLIST_MUSK],
+};
+
 export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = {
   slug: "proc-stat-dani-uz-zdanene",
   shortTitle: "Proč stát daní už zdaněné?",
@@ -811,6 +856,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
 
 /** Single source of truth for all Markdown documents on the site. */
 export const ALL_DOCS: DocMeta[] = [
+  FILMOVE_POBIDKY_MUSK_PANEK_DOC,
   PROC_STAT_DANI_UZ_ZDANENE_DOC,
   DANE_TYPOGRAFIE_DOC,
   PITVA_PAQ_SVARCSYSTEM,
@@ -843,7 +889,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
-    modifiedIsoDate: "2026-12-05",
+    modifiedIsoDate: "2026-12-07",
     sitemapPriority: 1.0,
     llmsSection: "main",
   },
@@ -868,7 +914,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-25",
-    modifiedIsoDate: "2026-11-29",
+    modifiedIsoDate: "2026-12-07",
     sitemapPriority: 0.9,
     llmsSection: "main",
   },

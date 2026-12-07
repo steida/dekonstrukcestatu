@@ -137,7 +137,7 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 
 ⁴ Proč přirovnání dvojího zdanění k DPH (*Chytřejší daně*, str. 139) ekonomicky neobstojí? Jednorázová DPH nerozlišuje mezi spotřebou dnes a za dvacet let – ať vydělanou stovku utratíte hned, nebo ji necháte dvacet let zhodnocovat (při nulové dani z výnosu) a utratíte až v důchodu, stát si vždy vezme stejné procento. Roční daně z úroků, nemovitostí či bohatství se naproti tomu každý rok násobí, neindexovaná daň z prodeje ukrajuje i z inflace a dědická daň trestá předání úspor dětem.
 
-⁵ S inflací navíc souvisí dva tiché mechanismy: **Cantillonův efekt** (měnová a úvěrová expanze spojená s deficity zdražuje aktiva dřív než mzdy) a **studená progrese u nevalorizovaných prahů**. Hranice 10 milionů Kč u dědické daně v Modelu 1 vypadá na papíře jako „daň pro boháče“, v Praze ale kolem 10 milionů už dnes stojí běžný rodinný byt. Model 2 sice jednu nemovitost k bydlení osvobozuje, nevalorizovaný limit 5 milionů na dědice – stejně jako 40milionový strop u kryptoaktiv (a navrhovaný u akcií) – však inflace postupně stahuje stále níž.
+⁵ S inflací navíc souvisí dva tiché mechanismy: **Cantillonův efekt** (měnová a úvěrová expanze spojená s deficity zdražuje aktiva dřív než mzdy, a tím škodí chudým a naopak pomáhá bohatým – poznámka pro mě: napsat o tom samostatný článek) a **studená progrese u nevalorizovaných prahů**. Hranice 10 milionů Kč u dědické daně v Modelu 1 vypadá na papíře jako „daň pro boháče“, v Praze ale kolem 10 milionů už dnes stojí běžný rodinný byt. Model 2 sice jednu nemovitost k bydlení osvobozuje, nevalorizovaný limit 5 milionů na dědice – stejně jako 40milionový strop u kryptoaktiv (a navrhovaný u akcií) – však inflace postupně stahuje stále níž.
 
 ---
 

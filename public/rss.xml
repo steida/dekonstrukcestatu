@@ -6,7 +6,7 @@
     <description>Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.</description>
     <language>cs</language>
     <atom:link href="https://www.dekonstrukcestatu.cz/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 18:48:00 +0100</lastBuildDate>
     <image>
       <url>https://www.dekonstrukcestatu.cz/images/rss-icon-144.png</url>
       <title>Dekonstrukce státu</title>
@@ -14,6 +14,15 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí</title>
+      <link>https://www.dekonstrukcestatu.cz/blog/filmove-pobidky-musk-a-panek</link>
+      <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/filmove-pobidky-musk-a-panek</guid>
+      <pubDate>Mon, 07 Dec 2026 18:48:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Esej</category>
+      <description>Přitom pravda není ani jedno. O filmových pobídkách, Elonu Muskovi, článku Inlistu a tom, proč současný stát neumí zjistit přání občanů.</description>
+    </item>
     <item>
       <title>Proč stát daní už zdaněné?</title>
       <link>https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene</link>

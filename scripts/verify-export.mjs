@@ -79,6 +79,7 @@ const EXPECTED_FILES = [
   "images/og-svarcsystem.png",
   "images/og-dane-typografie-a-maly-princ.png",
   "images/og-proc-stat-dani-uz-zdanene.png",
+  "images/og-filmove-pobidky-musk-a-panek.png",
   "images/og-podpora.png",
   "images/logo.png",
   "images/rss-icon-144.png",

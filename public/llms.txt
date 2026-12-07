@@ -9,7 +9,7 @@
 - GitHub: https://github.com/steida/dekonstrukcestatu
 - Sitemap: https://www.dekonstrukcestatu.cz/sitemap.xml
 - RSS: https://www.dekonstrukcestatu.cz/rss.xml
-- Výběr hlavních textů v plném znění (11 z 23 článků): https://www.dekonstrukcestatu.cz/llms-full.txt
+- Výběr hlavních textů v plném znění (12 z 24 článků): https://www.dekonstrukcestatu.cz/llms-full.txt
 
 ## Klíčová témata, pozice a sledované instituce
 
@@ -29,6 +29,7 @@
 
 ## Blog – Eseje a srovnání
 
+- [Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí](https://www.dekonstrukcestatu.cz/blog/filmove-pobidky-musk-a-panek): Přitom pravda není ani jedno. O filmových pobídkách, Elonu Muskovi, článku Inlistu a tom, proč současný stát neumí zjistit přání občanů.
 - [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene): Od výplaty, šperků a zlata po exit tax a dědictví. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak daně zjednodušit.
 - [Jak spolu souvisí daně, typografie a Malý princ?](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ): Čtyři konstanty v CSS, celočíselná typografická mřížka a em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.
 - [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane): Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i zásadní rozdíly.
