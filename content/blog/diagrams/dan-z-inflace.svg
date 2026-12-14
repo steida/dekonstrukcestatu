@@ -139,7 +139,6 @@
       fill: var(--accent);
     }
     .svg-i .i-scenario-head {
-      font-family: var(--font-mono);
       font-size: 20px;
       font-weight: 700;
       fill: var(--ink);
@@ -149,7 +148,6 @@
       fill: var(--ink-muted);
     }
     .svg-i .i-scenario-accent {
-      font-family: var(--font-mono);
       font-size: 20px;
       font-weight: 700;
       fill: var(--accent);
@@ -245,7 +243,7 @@
     <!-- Card A: 15% of 1% real return = 0.15 p.b. -->
     <rect x="556" y="204" width="376" height="104" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
     <rect x="556" y="204" width="10" height="104" fill="var(--accent)" />
-    <text x="584" y="246" class="i-eq-expr">15 % × 1 % výnos</text>
+    <text x="584" y="246" class="i-eq-expr">15 % × 1 % výnosu</text>
     <text x="584" y="284" class="i-eq-res">= 0,15 p. b.</text>
 
     <!-- Card B: 15% of 2% inflation = 0.30 p.b. -->
@@ -270,7 +268,7 @@
     <text x="1068" y="102" class="i-col-num-red">KROK 3 · REÁLNÝ DOPAD</text>
     <text x="1068" y="138" class="i-col-title">Z 15 % je najednou 45 %</text>
 
-    <text x="1076" y="188" class="i-bar-head-blue">DETAIL: 1 % REÁLNÝ VÝNOS</text>
+    <text x="1076" y="188" class="i-bar-head-blue">DETAIL: 1% REÁLNÝ VÝNOS</text>
 
     <!-- Top 45 %: STATE TAKES 0.45 p.b. (y=204..344, h=140) -->
     <rect x="1076" y="204" width="240" height="140" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="3" class="i-tax-pulse" />
@@ -295,6 +293,6 @@
     <rect x="28" y="550" width="1544" height="54" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.5" />
     <rect x="28" y="550" width="8" height="54" fill="var(--accent)" />
     <text x="56" y="584" class="i-scenario-head">A při 3% inflaci?</text>
-    <text x="292" y="584" class="i-scenario-body">Reálný výnos = 0 %, <tspan class="i-scenario-accent">reálně končíš −0,45 %.</tspan></text>
+    <text x="236" y="584" class="i-scenario-body">Reálný výnos = 0 %, <tspan class="i-scenario-accent">reálně končíš −0,45 %.</tspan></text>
   </g>
 </svg>

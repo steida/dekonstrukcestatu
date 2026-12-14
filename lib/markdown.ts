@@ -1294,8 +1294,8 @@ function rehypeWrapCompoundListText() {
  * Prevent short inline <code> chips from breaking across lines into two
  * half-chips (e.g. `12 col`, `light-dark()`, `1rlh - 1cap`, `var(--v-1)`)
  * without putting U+00A0 inside copyable CSS tokens. Chips <= 18 chars stay
- * unbroken at all widths (320px+); chips 19-28 chars stay unbroken from 24em+.
- * Skips <pre> blocks and table cells.
+ * unbroken at all widths (320px+); 19-28 chars from 24em+; 29-46 chars
+ * (inline formulas) from 40em+. Skips <pre> blocks and table cells.
  */
 function rehypeInlineCodeNowrap() {
   const SKIP_PARENTS = new Set(["pre", "td", "th"]);
@@ -1311,7 +1311,9 @@ function rehypeInlineCodeNowrap() {
               ? "ds-code-nowrap"
               : len <= 28
                 ? "ds-code-nowrap--md"
-                : null;
+                : len <= 46
+                  ? "ds-code-nowrap--lg"
+                  : null;
           if (cls) {
             const existing = child.properties?.className;
             const list = Array.isArray(existing)

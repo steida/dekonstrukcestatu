@@ -6,7 +6,7 @@
     <description>Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.</description>
     <language>cs</language>
     <atom:link href="https://www.dekonstrukcestatu.cz/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 07 Dec 2026 18:48:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0100</lastBuildDate>
     <image>
       <url>https://www.dekonstrukcestatu.cz/images/rss-icon-144.png</url>
       <title>Dekonstrukce státu</title>
@@ -14,6 +14,15 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>Milionářská daň chudým nepomáhá. Co tedy?</title>
+      <link>https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy</link>
+      <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0100</pubDate>
+      <dc:creator>Daniel Steigerwald</dc:creator>
+      <category>Esej</category>
+      <description>Daňová pásma pro bohaté a nejbohatší, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“</description>
+    </item>
     <item>
       <title>Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí</title>
       <link>https://www.dekonstrukcestatu.cz/blog/filmove-pobidky-musk-a-panek</link>
@@ -156,7 +165,7 @@
       <pubDate>Wed, 25 Nov 2026 11:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Publikace</category>
-      <description>Jak převést dvě pohlednice (Hall–Rabushka) do praxe v EU: jednotná 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely a pojistky.</description>
+      <description>Kalkulačka dvou pohlednic v0.1 pro Česko 2026 (7 čísel, 14 domácností) a plán implementace v EU: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.</description>
     </item>
     <item>
       <title>Doplnění k článku „Daňová reforma podle Dekonstrukce státu“</title>
@@ -165,7 +174,7 @@
       <pubDate>Wed, 25 Nov 2026 10:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Publikace</category>
-      <description>Odpovědi na námitky z diskuse: přenos ztrát, OSVČ, dvě pohlednice, dividendy, 15% DPH v EU, pojišťovny, 0 % z kapitálových výnosů a rodiny s dětmi.</description>
+      <description>Odpovědi na námitky z diskuse: ztráty, OSVČ, dvě pohlednice, dividendy, jednotná DPH v EU, pojišťovny, 0 % z kapitálových výnosů, děti i progresivní křivka.</description>
     </item>
     <item>
       <title>Daňová reforma podle Dekonstrukce státu</title>
@@ -183,7 +192,7 @@
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Výzkum Hall–Rabushka</category>
-      <description>Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a 15% DPH v obchodě.</description>
+      <description>Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a jednotná DPH v obchodě.</description>
     </item>
     <item>
       <title>Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty</title>
@@ -201,7 +210,7 @@
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Výzkum Hall–Rabushka</category>
-      <description>Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a compliance nákladech.</description>
+      <description>Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a administrativních nákladech.</description>
     </item>
     <item>
       <title>Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely</title>
@@ -210,7 +219,7 @@
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Výzkum Hall–Rabushka</category>
-      <description>Makroekonomický propočet sazeb (X, Y %) pro 3bilionový český stát, 15% DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.</description>
+      <description>Makroekonomický propočet sazeb (X, Y %) pro český rozpočet 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.</description>
     </item>
     <item>
       <title>Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek</title>
@@ -228,7 +237,7 @@
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Výzkum Hall–Rabushka</category>
-      <description>Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jen 15% DPH s hotovostním režimem.</description>
+      <description>Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.</description>
     </item>
     <item>
       <title>Manifest dekonstrukce státu (návrh)</title>

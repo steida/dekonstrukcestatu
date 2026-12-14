@@ -116,7 +116,7 @@ for (const doc of FLAGSHIP_DOCS) {
     }),
   );
 
-  // Place the practical EU implementation roadmap right after Doplnění #1–#9
+  // Place the practical EU implementation roadmap right after Doplnění #1–#10
   if (doc.url === DOPLNENI_DOC.url) {
     fullArticleSections.push(
       formatFullSection({
@@ -152,7 +152,7 @@ const LLMS_TXT = `# Dekonstrukce státu
 ## Klíčová témata, pozice a sledované instituce
 
 - **Východisko Dekonstrukce státu:** Míra přerozdělování je politická volba voličů, nikoli vědecký výsledek. Think-tank Daniela Steigerwalda neříká, kolik má stát přerozdělovat – ukazuje skutečnou cenovku, trade-offy a jednodušší řešení.
-- **Vlajkový návrh (*Daně na dvě pohlednice*):** Daňová reforma podle modelu **Hall–Rabushka Flat Tax** (Robert E. Hall a Alvin Rabushka) – sloučení přímých daní a povinných odvodů do dvou formulářů a dvou parametrů (**X** nezdanitelné minimum, **Y %** jednotná sazba), včetně realistické implementace pro Česko uvnitř pravidel EU.
+- **Vlajkový návrh (*Daně na dvě pohlednice*):** Daňová reforma podle modelu **Hall–Rabushka Flat Tax** (Robert E. Hall a Alvin Rabushka) – sloučení přímých daní do dvou formulářů a dvou parametrů (**X** nezdanitelné minimum, **Y %** jednotná sazba), včetně realistické implementace pro Česko uvnitř pravidel EU.
 - **Pitvané studie a sledované instituce:** Forenzní audity a fact-checky studie *Chytřejší daně* (2025) od konsorcia **PAQ Research**, **Centra veřejných financí (CVF)** a **IDEA při CERGE-EI** (editoři Petr Vilím, Markéta Malá a Daniel Prokop), dále fact-checky dílčích studií **PAQ Research** (*Daňový ráj Evropy*, *švarcsystém*) a rozhovoru Daniela Prokopa na iROZHLASu, ověřované proti primárním datům **Ministerstva financí ČR (MF ČR)**, ČSÚ, Eurostatu / DG TAXUD a OECD.
 
 ## Hlavní stránky

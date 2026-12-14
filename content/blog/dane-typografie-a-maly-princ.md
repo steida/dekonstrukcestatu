@@ -52,7 +52,7 @@ Stejně fungují **Daně na dvě pohlednice**. Mají dva viditelné parametry �
 
 Každý arbitrární skok v zákoně totiž funguje stejně ničivě jako ruční skok v layoutu. Vezměme si magické konstanty typu **1,5 milionu Kč** u pásem paušální daně OSVČ nebo **2 miliony Kč** pro povinnou registraci k DPH. Jakmile stát nakreslí umělý práh, lidé začnou ohýbat práci kolem vymyšleného čísla – v prosinci odmítají zakázky, dělí firmy napůl nebo brzdí růst. Plynulá škála žádné takové skoky nemá.
 
-Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (*whitespace*, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS z necelých deseti kilobajtů klidně na **224 kilobajtů** (stejně jako mají *Chytřejší daně* 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
+Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (*whitespace*, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS zhruba z jedenácti kilobajtů klidně na **224 kilobajtů** (stejně jako mají *Chytřejší daně* 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
 
 <!-- DIAGRAM_SCHODY -->
 
@@ -80,7 +80,7 @@ Vraťte se očima k linkám mřížky, které přes tuhle stránku možná poř�
 
 ## Pod kapotou pro webdesignery
 
-A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře *Vzhůru dolů*. Celý web Dekonstrukce státu běží na vlastním stylopisu `design.css` (plus `globals.css` s resetem, barvami a tiskem), bez Tailwindu a bez CSS frameworku. Vlastní CSS včetně resetu má zhruba 9 KB brotli (s pravidly `@font-face` necelých 11 KB) a stojí na pěti stavebních kamenech.
+A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře *Vzhůru dolů*. Celý web Dekonstrukce státu běží na vlastním stylopisu `design.css` (plus `globals.css` s resetem, barvami a tiskem), bez Tailwindu a bez CSS frameworku. Vlastní CSS včetně resetu má zhruba 11 KB brotli (s pravidly `@font-face` přes 12 KB) a stojí na pěti stavebních kamenech.
 
 ### 1. Čtyři konstanty a živá geometrická škála
 
@@ -221,7 +221,7 @@ Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrom
 
 I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i linky v hlavičce a tabulkách proto kreslím přes `box-shadow` (**0 px** výšky). Kde zůstal skutečný `border` (mezi položkami seznamů, nad nadpisy článku a u bloků kódu), odečítám jeho pixel z odsazení přes `calc(var(--v-1) - 1px)`.
 
-A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držím v pixelech (`clamp(16px, 3vi, 24px)`) a rozvržení přepínají výhradně typografické breakpointy `40em`, `48em` a `64em`:
+A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držím v pixelech (`clamp(16px, 3vi, 24px)`), rozvržení přepínají typografické breakpointy `40em`, `48em` a `64em` a vodorovné rámečky diagramů vlastní kontejnerový dotaz `@container (min-width: 60rem)`:
 
 ```css
 :root {

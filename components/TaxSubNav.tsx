@@ -6,12 +6,17 @@ import { type FC, useEffect, useRef } from "react";
 
 export type TaxSectionKey = "clanek" | "doplneni" | "vyzkum" | "implementace";
 
-const TABS: { key: TaxSectionKey; href: string; label: string }[] = [
+const TABS: {
+  key: TaxSectionKey;
+  href: string;
+  label: string;
+  badge?: string;
+}[] = [
   { key: "clanek", href: "/danova-reforma", label: "Daňová reforma" },
   {
     key: "doplneni",
     href: "/danova-reforma/doplneni",
-    label: "Doplnění #1–#9",
+    label: "Doplnění #1–#10",
   },
   {
     key: "vyzkum",
@@ -22,6 +27,7 @@ const TABS: { key: TaxSectionKey; href: string; label: string }[] = [
     key: "implementace",
     href: "/danova-reforma/implementace-eu",
     label: "Implementace v EU",
+    badge: "v0.1",
   },
 ];
 
@@ -62,6 +68,9 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
                 className="ds-subnav__link"
               >
                 {tab.label}
+                {tab.badge && (
+                  <span className="ds-version-tag">{tab.badge}</span>
+                )}
               </Link>
             </li>
           );

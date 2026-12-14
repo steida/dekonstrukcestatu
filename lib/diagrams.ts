@@ -1,14 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { DiagramSpec } from "./diagram-specs";
+
+export type { DiagramSpec };
 
 const DIAGRAMS_DIR = path.join(process.cwd(), "content/blog/diagrams");
-
-export interface DiagramSpec {
-  file: string;
-  caption: string;
-  description: string;
-  anchorId?: string;
-}
 
 export type ArticleSegment<K extends string, E extends string = never> =
   | { type: "html"; html: string }

@@ -19,6 +19,7 @@
     "verify": "node scripts/verify-export.mjs"
   },
   "dependencies": {
+    "@evolu/common": "^8.30.0",
     "hast-util-to-string": "^3.0.1",
     "katex": "^0.16.21",
     "next": "^16.4.6",

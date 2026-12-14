@@ -1,0 +1,294 @@
+<svg class="svg-p5" viewBox="0 0 1600 640" role="img" aria-label="Pokuta za kolísavý příjem – rozbitá vs. rovná váha. Oba lidé vydělají za 5 let shodně 3,5 milionu korun (manažer 5× 700 tis., truhlář 4× 300 tis. + 2 300 tis. v 5. roce). U nerovné daně (příklad: hladká křivka k 50 %) se váha převáží: manažer zaplatí 655,7 tis. Kč (18,7 %), truhlář 849,3 tis. Kč (24,3 %, z toho 719,3 tis. jen v 5. roce) – pokuta +193,6 tis. Kč (+29,5 %). Na dvou pohlednicích (X = 200 tis., Y = 30 %) je váha v rovnováze: oba odvedou 750 tis. Kč (21,4 % z příjmu), rozdíl 0 Kč." xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .svg-p5 {
+      font-family: var(--font-sans);
+      color: var(--ink);
+    }
+    .svg-p5 text {
+      font-family: var(--font-sans);
+      fill: var(--ink);
+    }
+    .svg-p5 .p5-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--accent);
+    }
+    .svg-p5 .p5-tag {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      fill: var(--ink-muted);
+    }
+    .svg-p5 .p5-head-blue {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      fill: var(--b-blue);
+    }
+    .svg-p5 .p5-head-red {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      fill: var(--accent);
+    }
+    .svg-p5 .p5-state-blue {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      fill: var(--b-blue);
+    }
+    .svg-p5 .p5-state-red {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      fill: var(--accent);
+    }
+    .svg-p5 .p5-wt-num-inv {
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 700;
+      fill: var(--bg);
+    }
+    .svg-p5 .p5-wt-unit-inv {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      fill: var(--bg);
+    }
+    .svg-p5 .p5-wt-num-yel {
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 700;
+      fill: var(--b-on-yellow);
+    }
+    .svg-p5 .p5-wt-unit-yel {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      fill: var(--b-on-yellow);
+    }
+    .svg-p5 .p5-wt-plus {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      fill: var(--bg);
+    }
+    .svg-p5 .p5-seal {
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 700;
+      fill: var(--bg);
+    }
+    .svg-p5 .p5-cap-name {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      fill: var(--ink);
+    }
+    .svg-p5 .p5-cap-prof {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 500;
+      fill: var(--ink-muted);
+    }
+    .svg-p5 .p5-cap-blue {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      fill: var(--b-blue);
+    }
+    .svg-p5 .p5-cap-ink {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      fill: var(--ink);
+    }
+    .svg-p5 .p5-cap-red {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      fill: var(--accent);
+    }
+    .svg-p5 .p5-callout-head {
+      font-size: 19px;
+      font-weight: 700;
+      fill: var(--accent);
+    }
+    .svg-p5 .p5-callout-val {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+    .svg-p5 .p5-badge {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      fill: var(--bg);
+    }
+  </style>
+
+  <!-- Top & bottom Swiss rules -->
+  <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" stroke-width="1.5" />
+  <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="44" class="p5-eyebrow">POKUTA ZA KOLÍSAVÝ PŘÍJEM – ROZBITÁ VS. ROVNÁ VÁHA</text>
+  <text x="1572" y="44" text-anchor="end" class="p5-tag">OBA VYDĚLAJÍ 3,5 MIL. KČ ZA 5 LET</text>
+
+  <!-- LEFT CARD: ROZBITA VAHA / HLADKA PROGRESE -->
+  <rect x="28" y="82" width="756" height="522" rx="3" fill="var(--surface-elevated)" stroke="var(--border)" stroke-width="1.5" />
+  <rect x="28" y="82" width="756" height="5" fill="var(--accent)" />
+
+  <text x="56" y="116" class="p5-head-red">ROZBITÁ VÁHA · NEROVNÁ DAŇ</text>
+  <line x1="56" y1="132" x2="756" y2="132" stroke="var(--border)" stroke-width="1" />
+
+  <!-- Horizontal 0 deg reference line -->
+  <line x1="160" y1="236" x2="664" y2="236" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="7 6" />
+
+  <!-- Tilted gauge above fulcrum (cx=406, cy=236) -->
+  <text x="406" y="170" text-anchor="middle" class="p5-state-red">PŘEVÁŽENO</text>
+  <path d="M 384 208 A 34 34 0 0 1 428 208" fill="none" stroke="var(--border-strong)" stroke-width="2.5" />
+  <path d="M 406 236 L 406 202 A 34 34 0 0 1 412.6 202.7 Z" fill="var(--accent-soft)" />
+  <line x1="406" y1="194" x2="406" y2="205" stroke="var(--border-strong)" stroke-width="2" />
+  <line x1="406" y1="236" x2="414" y2="195.8" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" />
+  <circle cx="414" cy="195.8" r="3.5" fill="var(--accent)" />
+
+  <!-- Callout above depressed right hanger (628, 280) -->
+  <rect x="490" y="144" width="266" height="68" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+  <text x="623" y="172" text-anchor="middle" class="p5-callout-head">Závaží navíc za výkyv</text>
+  <text x="623" y="198" text-anchor="middle" class="p5-callout-val">Rok 5: daň 719,3 tis.</text>
+  <line x1="628" y1="212" x2="628" y2="262" stroke="var(--accent)" stroke-width="2.5" />
+  <polygon points="628,271 621,258 635,258" fill="var(--accent)" />
+
+  <!-- Center column & plinth -->
+  <rect x="400" y="236" width="12" height="248" fill="var(--ink)" />
+  <circle cx="406" cy="360" r="21" fill="var(--accent)" stroke="var(--surface-elevated)" stroke-width="3" />
+  <text x="406" y="369" text-anchor="middle" class="p5-seal">≠</text>
+  <rect x="362" y="484" width="88" height="9" rx="1" fill="var(--ink-muted)" />
+  <rect x="338" y="493" width="136" height="13" rx="2" fill="var(--ink)" />
+
+  <!-- Suspension rods (left raised pan at y=336, right depressed pan at y=424) -->
+  <line x1="184" y1="192" x2="72" y2="336" stroke="var(--ink-muted)" stroke-width="2" />
+  <line x1="184" y1="192" x2="296" y2="336" stroke="var(--ink-muted)" stroke-width="2" />
+  <line x1="628" y1="280" x2="516" y2="424" stroke="var(--accent)" stroke-width="2" />
+  <line x1="628" y1="280" x2="740" y2="424" stroke="var(--accent)" stroke-width="2" />
+
+  <!-- Tilted beam (+11.2 deg clockwise around 406,236) -->
+  <rect x="176" y="231" width="460" height="10" rx="2" fill="var(--ink)" transform="rotate(11.2 406 236)" />
+  <circle cx="184" cy="192" r="6" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="3" />
+  <circle cx="628" cy="280" r="6" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="3" />
+  <circle cx="406" cy="236" r="12" fill="var(--accent)" stroke="var(--ink)" stroke-width="3" />
+  <circle cx="406" cy="236" r="3.5" fill="var(--surface-elevated)" />
+
+  <!-- Left raised weight: Manazer (655,7 tis.) -->
+  <rect x="170" y="256" width="28" height="8" rx="3" fill="var(--b-blue)" />
+  <rect x="131" y="264" width="106" height="72" rx="3" fill="var(--b-blue)" />
+  <text x="184" y="295" text-anchor="middle" class="p5-wt-num-inv">655,7</text>
+  <text x="184" y="324" text-anchor="middle" class="p5-wt-unit-inv">tis. Kč</text>
+
+  <!-- Left raised pan -->
+  <rect x="68" y="336" width="232" height="7" rx="2" fill="var(--ink)" />
+  <path d="M 78 343 Q 184 360 290 343 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" />
+
+  <!-- Left raised caption -->
+  <text x="184" y="390" text-anchor="middle" class="p5-cap-name">Manažer · stabilní</text>
+  <text x="184" y="416" text-anchor="middle" class="p5-cap-prof">5 × 700 tis. Kč</text>
+  <text x="184" y="442" text-anchor="middle" class="p5-cap-blue">18,7 % z příjmu</text>
+
+  <!-- Right depressed weight assembly: Truhlar (849,3 tis. = base + extra penalty weight) -->
+  <rect x="615" y="321" width="26" height="7" rx="3" fill="var(--accent)" />
+  <rect x="594" y="328" width="68" height="22" rx="2" fill="var(--accent)" stroke="var(--surface-elevated)" stroke-width="1.5" />
+  <text x="628" y="345" text-anchor="middle" class="p5-wt-plus">+</text>
+  <rect x="575" y="352" width="106" height="72" rx="3" fill="var(--accent)" />
+  <text x="628" y="383" text-anchor="middle" class="p5-wt-num-inv">849,3</text>
+  <text x="628" y="412" text-anchor="middle" class="p5-wt-unit-inv">tis. Kč</text>
+
+  <!-- Right depressed pan -->
+  <rect x="512" y="424" width="232" height="7" rx="2" fill="var(--accent)" />
+  <path d="M 522 431 Q 628 448 734 431 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+
+  <!-- Right depressed caption -->
+  <text x="628" y="470" text-anchor="middle" class="p5-cap-name">Truhlář · kolísavý</text>
+  <text x="628" y="495" text-anchor="middle" class="p5-cap-prof">4 × 300 + 2 300 tis.</text>
+  <text x="628" y="520" text-anchor="middle" class="p5-cap-red">24,3 % z příjmu</text>
+
+  <!-- Bottom penalty banner -->
+  <rect x="166" y="540" width="480" height="50" rx="4" fill="var(--accent)" />
+  <text x="406" y="572" text-anchor="middle" class="p5-badge">+193,6 tis. Kč (+29,5 %) pokuta</text>
+
+  <!-- RIGHT CARD: ROVNA VAHA / DVE POHLEDNICE -->
+  <rect x="816" y="82" width="756" height="522" rx="3" fill="var(--surface-elevated)" stroke="var(--border)" stroke-width="1.5" />
+  <rect x="816" y="82" width="756" height="5" fill="var(--b-blue)" />
+
+  <text x="844" y="116" class="p5-head-blue">ROVNÁ VÁHA · DVĚ POHLEDNICE</text>
+  <line x1="844" y1="132" x2="1544" y2="132" stroke="var(--border)" stroke-width="1" />
+
+  <!-- Level gauge above fulcrum (cx=1194, cy=236) -->
+  <text x="1194" y="170" text-anchor="middle" class="p5-state-blue">ROVNOVÁHA · 0°</text>
+  <path d="M 1172 208 A 34 34 0 0 1 1216 208" fill="none" stroke="var(--border-strong)" stroke-width="2.5" />
+  <line x1="1194" y1="194" x2="1194" y2="205" stroke="var(--b-blue)" stroke-width="2.5" />
+  <line x1="1194" y1="236" x2="1194" y2="195" stroke="var(--b-blue)" stroke-width="3.5" stroke-linecap="round" />
+  <circle cx="1194" cy="195" r="3.5" fill="var(--b-blue)" />
+
+  <!-- Center column & plinth -->
+  <rect x="1188" y="236" width="12" height="248" fill="var(--ink)" />
+  <circle cx="1194" cy="360" r="21" fill="var(--b-blue)" stroke="var(--surface-elevated)" stroke-width="3" />
+  <text x="1194" y="369" text-anchor="middle" class="p5-seal">=</text>
+  <rect x="1150" y="484" width="88" height="9" rx="1" fill="var(--ink-muted)" />
+  <rect x="1126" y="493" width="136" height="13" rx="2" fill="var(--ink)" />
+
+  <!-- Suspension rods (pans at y=380, attachment span dx=112) -->
+  <line x1="968" y1="236" x2="856" y2="380" stroke="var(--ink-muted)" stroke-width="2" />
+  <line x1="968" y1="236" x2="1080" y2="380" stroke="var(--ink-muted)" stroke-width="2" />
+  <line x1="1420" y1="236" x2="1308" y2="380" stroke="var(--ink-muted)" stroke-width="2" />
+  <line x1="1420" y1="236" x2="1532" y2="380" stroke="var(--ink-muted)" stroke-width="2" />
+
+  <!-- Horizontal beam (0 deg) -->
+  <rect x="964" y="231" width="460" height="10" rx="2" fill="var(--ink)" />
+  <circle cx="968" cy="236" r="6" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="3" />
+  <circle cx="1420" cy="236" r="6" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="3" />
+  <circle cx="1194" cy="236" r="12" fill="var(--b-blue)" stroke="var(--ink)" stroke-width="3" />
+  <circle cx="1194" cy="236" r="3.5" fill="var(--surface-elevated)" />
+
+  <!-- Left weight: Manazer (750 tis.) -->
+  <rect x="954" y="300" width="28" height="8" rx="3" fill="var(--b-blue)" />
+  <rect x="915" y="308" width="106" height="72" rx="3" fill="var(--b-blue)" />
+  <text x="968" y="339" text-anchor="middle" class="p5-wt-num-inv">750</text>
+  <text x="968" y="368" text-anchor="middle" class="p5-wt-unit-inv">tis. Kč</text>
+
+  <!-- Left pan -->
+  <rect x="852" y="380" width="232" height="7" rx="2" fill="var(--ink)" />
+  <path d="M 862 387 Q 968 404 1074 387 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" />
+
+  <!-- Left caption -->
+  <text x="968" y="432" text-anchor="middle" class="p5-cap-name">Manažer · stabilní</text>
+  <text x="968" y="458" text-anchor="middle" class="p5-cap-prof">5 × 700 tis. Kč</text>
+  <text x="968" y="484" text-anchor="middle" class="p5-cap-blue">21,4 % z příjmu</text>
+
+  <!-- Right weight: Truhlar (750 tis.) -->
+  <rect x="1406" y="300" width="28" height="8" rx="3" fill="var(--b-yellow)" />
+  <rect x="1367" y="308" width="106" height="72" rx="3" fill="var(--b-yellow)" />
+  <text x="1420" y="339" text-anchor="middle" class="p5-wt-num-yel">750</text>
+  <text x="1420" y="368" text-anchor="middle" class="p5-wt-unit-yel">tis. Kč</text>
+
+  <!-- Right pan -->
+  <rect x="1304" y="380" width="232" height="7" rx="2" fill="var(--ink)" />
+  <path d="M 1314 387 Q 1420 404 1526 387 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" />
+
+  <!-- Right caption -->
+  <text x="1420" y="432" text-anchor="middle" class="p5-cap-name">Truhlář · kolísavý</text>
+  <text x="1420" y="458" text-anchor="middle" class="p5-cap-prof">4 × 300 + 2 300 tis.</text>
+  <text x="1420" y="484" text-anchor="middle" class="p5-cap-ink">21,4 % z příjmu</text>
+
+  <!-- Bottom result banner -->
+  <rect x="1034" y="540" width="320" height="50" rx="4" fill="var(--b-blue)" />
+  <text x="1194" y="572" text-anchor="middle" class="p5-badge">= 0 Kč rozdíl</text>
+</svg>

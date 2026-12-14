@@ -1176,28 +1176,83 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
     calc(100% - 0.75rem) 2px no-repeat;
 }
 
+.ds-version-tag {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  margin-inline-start: 0.45em;
+  letter-spacing: 0.02em;
+}
+
 /* --------------------------------------------------------------------------
    4. HOMEPAGE & SHARED EDITORIAL PATTERNS
    -------------------------------------------------------------------------- */
 .ds-hero {
+  row-gap: 0;
   padding-block-end: var(--v-2);
   box-shadow: var(--rule-under-strong);
 }
 
-.ds-hero__copy {
+.ds-hero__eyebrow,
+.ds-hero__statement,
+.ds-hero__byline {
   grid-column: 1 / -1;
 }
 
-.ds-hero__copy > .ds-lead,
-.ds-hero__copy > .ds-body {
+.ds-hero__statement {
+  max-width: var(--ds-measure);
+}
+
+.ds-hero__statement > .ds-lead,
+.ds-hero__byline {
   margin-block-start: var(--v-1);
 }
 
-/* Phones: a small avatar beside "Založil a píše"; the big portrait from 48em */
+/* Invisible disclosure trigger on the word "Dekonstrukce" inside H1 */
+.ds-hero__def-trigger {
+  all: unset;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .ds-hero__def-trigger:hover {
+    text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+}
+
+.ds-hero__def-trigger[aria-expanded="true"] {
+  text-decoration-color: var(--accent);
+}
+
+.ds-hero__def-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ds-hero__def-list > li {
+  text-wrap: pretty;
+}
+
+.ds-hero__def-list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Phones & tablets: a small avatar beside "Založil a píše"; the big portrait from 64em */
 .ds-hero__portrait-link {
   display: none;
-  container-type: inline-size;
-  align-self: start;
+  position: relative;
+  align-self: stretch;
 }
 
 .ds-hero__byline {
@@ -1222,7 +1277,6 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   object-fit: cover;
   object-position: 50% 25%;
   background: #141312;
-  border: 1px solid var(--border);
 }
 
 /* A flex container is not trimmed, so the trim moves to the text beside the
@@ -1238,7 +1292,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
     padding-block-start: var(--bl-lock);
   }
 
-  @media (min-width: 48em) {
+  @media (min-width: 64em) {
     .ds-hero__byline {
       text-box: trim-both cap alphabetic;
       padding-block-start: var(--bl-lock);
@@ -1251,13 +1305,18 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   }
 }
 
+.ds-hero__portrait-link > .ds-picture {
+  position: absolute;
+  inset: 0;
+}
+
 .ds-hero__portrait {
   display: block;
   width: 100%;
-  height: round(nearest, 100cqi, 1rlh);
+  height: 100%;
   object-fit: cover;
+  object-position: 50% 25%;
   background: #141312;
-  border: 1px solid var(--border);
   transition: opacity 150ms ease;
 }
 
@@ -1265,17 +1324,49 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   opacity: 0.95;
 }
 
-@media (min-width: 48em) {
-  .ds-hero__copy {
+@media (min-width: 64em) {
+  .ds-hero__eyebrow,
+  .ds-hero__statement,
+  .ds-hero__byline {
     grid-column: 1 / span 8;
   }
 
-  /* One row lower: the top edge meets the heading, and on wide screens the
-     bottom edge meets the last baseline of the lead paragraphs */
+  .ds-hero__statement {
+    max-width: none;
+  }
+
+  /* Stretch portrait to the statement block: top edge meets the H1 cap-height
+     (matching .ds-h1-hero font metrics), bottom edge meets the last lead baseline.
+     Capped to 13rem (~208px) and aligned to the right edge so the portrait keeps
+     a vertical proportion on wide desktops without jumping horizontally when the
+     definition list expands. */
   .ds-hero__portrait-link {
     display: block;
     grid-column: 10 / span 3;
-    margin-block-start: var(--v-2);
+    justify-self: end;
+    width: 100%;
+    max-width: 13rem;
+    font-size: var(--ds-step-5);
+    font-weight: 700;
+    margin-block-start: calc((2rlh - 1cap) / 2);
+  }
+
+  /* Keep the portrait locked to its closed-state height when the H1 definition
+     list expands, so it stays aligned to the H1 cap-top without stretching or
+     zooming in on the face. */
+  .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
+    align-self: start;
+    height: calc(7rlh + 0.5cap);
+  }
+
+  @supports (text-box-trim: trim-both) {
+    .ds-hero__portrait-link {
+      margin-block-start: calc(2rlh - 1cap);
+    }
+
+    .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
+      height: calc(6rlh + 1cap);
+    }
   }
 
   .ds-hero__byline {
@@ -2169,10 +2260,26 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-diagram-controls {
-  padding-bottom: 0.45rem;
+  padding-bottom: 0.35rem;
 }
 
 @media screen {
+  @supports not (height: calc-size(auto, size)) {
+    .ds-diagram-controls:has(.ds-diagram-sliders) {
+      min-height: 4rlh;
+    }
+
+    .ds-diagram-controls:has(.ds-diagram-tabs) {
+      min-height: 3rlh;
+    }
+
+    @media (width < 40em) {
+      .ds-diagram-controls:has(.ds-diagram-sliders, .ds-diagram-tabs) {
+        min-height: 7rlh;
+      }
+    }
+  }
+
   @supports (height: calc-size(auto, size)) {
     .ds-diagram-controls {
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
@@ -2185,6 +2292,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   font-family: var(--font-mono);
   font-size: var(--ds-step--2);
   font-weight: 700;
+  line-height: 1.25;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -2198,12 +2306,15 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   margin-bottom: 0;
 }
 
+.ds-diagram-tabs--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .ds-diagram-tab {
-  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  padding: 0.5rem 0.65rem 0.6rem;
+  padding: 0.4rem 0.6rem 0.45rem;
   border: 1.5px solid var(--border-strong);
   background: var(--surface-elevated);
   color: var(--ink);
@@ -2213,7 +2324,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.ds-diagram-tab:hover {
+.ds-diagram-tab:not(.ds-diagram-tab--active):hover {
   border-color: var(--ink);
 }
 
@@ -2223,41 +2334,21 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-diagram-tab--active {
-  border-color: #1d63b8;
+  border-color: var(--b-blue);
   background: var(--surface);
-}
-
-.dark .ds-diagram-tab--active {
-  border-color: #6aa9f0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) .ds-diagram-tab--active {
-    border-color: #6aa9f0;
-  }
 }
 
 .ds-diagram-tab__num {
   font-family: var(--font-mono);
   font-size: var(--ds-step--2);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--ink-faint);
   flex-shrink: 0;
 }
 
 .ds-diagram-tab--active .ds-diagram-tab__num {
-  color: #1d63b8;
-}
-
-.dark .ds-diagram-tab--active .ds-diagram-tab__num {
-  color: #6aa9f0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) .ds-diagram-tab--active .ds-diagram-tab__num {
-    color: #6aa9f0;
-  }
+  color: var(--b-blue);
 }
 
 .ds-diagram-tab__body {
@@ -2268,13 +2359,15 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-diagram-tab__label {
-  font-size: var(--ds-step--1);
+  font-size: var(--ds-step--2);
   font-weight: 700;
   line-height: 1.25;
   color: var(--ink);
 }
 
 .ds-diagram-tab__meta {
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-mono);
   font-size: var(--ds-step--2);
   line-height: 1.25;
@@ -2322,7 +2415,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   font-size: var(--ds-step--2);
   font-weight: 700;
   line-height: 1.25;
-  color: #1d63b8;
+  color: var(--b-blue);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -2347,7 +2440,6 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   padding: 0;
   background: transparent;
   cursor: pointer;
-  accent-color: #1d63b8;
 }
 
 .ds-range:focus-visible {
@@ -2368,7 +2460,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   margin-top: -6.5px;
   border-radius: 0;
   border: 2px solid var(--ink);
-  background: #1d63b8;
+  background: var(--b-blue);
   transition: transform 120ms ease, background-color 120ms ease;
 }
 
@@ -2388,7 +2480,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   height: 16px;
   border-radius: 0;
   border: 2px solid var(--ink);
-  background: #1d63b8;
+  background: var(--b-blue);
   box-sizing: border-box;
   transition: transform 120ms ease, background-color 120ms ease;
 }
@@ -2421,7 +2513,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
     color 160ms ease;
 }
 
-.ds-diagram-preset:hover {
+.ds-diagram-preset:not(.ds-diagram-preset--active):hover {
   border-color: var(--ink);
 }
 
@@ -2431,53 +2523,9 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-diagram-preset--active {
-  border-color: #1d63b8;
+  border-color: var(--b-blue);
   background: var(--surface);
-  color: #1d63b8;
-}
-
-.dark .ds-diagram-slider__value,
-.dark .ds-diagram-preset--active {
-  color: #6aa9f0;
-}
-
-.dark .ds-diagram-preset--active {
-  border-color: #6aa9f0;
-}
-
-.dark .ds-range {
-  accent-color: #6aa9f0;
-}
-
-.dark .ds-range::-webkit-slider-thumb {
-  background: #6aa9f0;
-}
-
-.dark .ds-range::-moz-range-thumb {
-  background: #6aa9f0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) .ds-diagram-slider__value,
-  :root:not(.light) .ds-diagram-preset--active {
-    color: #6aa9f0;
-  }
-
-  :root:not(.light) .ds-diagram-preset--active {
-    border-color: #6aa9f0;
-  }
-
-  :root:not(.light) .ds-range {
-    accent-color: #6aa9f0;
-  }
-
-  :root:not(.light) .ds-range::-webkit-slider-thumb {
-    background: #6aa9f0;
-  }
-
-  :root:not(.light) .ds-range::-moz-range-thumb {
-    background: #6aa9f0;
-  }
+  color: var(--b-blue);
 }
 
 @media (width < 40em) {
@@ -2485,30 +2533,25 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
     margin-bottom: 0.25rem;
   }
 
-  .ds-diagram-tabs {
+  .ds-diagram-tabs,
+  .ds-diagram-tabs--2 {
     grid-template-columns: 1fr;
     gap: 0.35rem;
   }
 
   .ds-diagram-tab {
     min-width: 0;
-    align-items: baseline;
-    gap: 0.5rem;
-    padding: 0.45rem 0.6rem;
+    padding: 0.4rem 0.6rem;
   }
 
   .ds-diagram-tab__body {
     flex: 1 1 auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.15rem 0.6rem;
   }
 
-  .ds-diagram-tab__label {
-    font-size: var(--ds-step--2);
-    line-height: 1.25;
+  .ds-diagram-tab__meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.1em 0.75em;
   }
 
   .ds-diagram-sliders {
@@ -3425,8 +3468,18 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   color: var(--accent);
 }
 
+@keyframes ds-fn-ref-flash {
+  0%,
+  35% {
+    background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
 .ds-prose .ds-fn-ref:target {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  animation: ds-fn-ref-flash 1.6s ease-out forwards;
 }
 
 @media (forced-colors: active) {
@@ -3718,6 +3771,13 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 
 @media (min-width: 24em) {
   .ds-prose code.ds-code-nowrap--md {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
+
+@media (min-width: 40em) {
+  .ds-prose code.ds-code-nowrap--lg {
     white-space: nowrap;
     overflow-wrap: normal;
   }
@@ -4168,6 +4228,121 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
     border: 0;
     color: ButtonText;
   }
+}
+
+/* Product-spec Bauhaus highlight grid (/danova-reforma/implementace-eu) */
+.ds-spec-block {
+  margin-block-start: var(--v-1);
+}
+
+.ds-spec-lead {
+  max-width: var(--ds-measure);
+  font-size: var(--ds-step-0);
+  line-height: var(--ds-rlh);
+  color: var(--ink);
+  margin-block-end: var(--v-1);
+}
+
+.ds-spec-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--border-strong);
+  border: 1.5px solid var(--rule-strong);
+}
+
+@media (min-width: 38em) {
+  .ds-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60em) {
+  .ds-spec-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ds-spec-cell {
+  background: var(--surface-elevated);
+  padding: 0.85rem 1rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ds-spec-cell__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ds-spec-cell__stat {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step-2);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--b-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-spec-cell__code {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-spec-cell__title {
+  margin: 0.15rem 0 0;
+  font-size: var(--ds-step--1);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.ds-spec-cell__body {
+  margin: 0;
+  font-size: var(--ds-step--2);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.ds-spec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.25rem;
+  margin-block-start: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  line-height: 1.4;
+}
+
+@media screen {
+  @supports (height: calc-size(auto, size)) {
+    .ds-spec-block {
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+  }
+}
+
+.ds-numbered-item {
+  scroll-margin-top: var(--v-2);
+}
+
+.ds-section-anchor {
+  scroll-margin-top: var(--v-2);
+}
+
+/* .ds-group-head has height 1.5rlh + 0.5rlh bottom margin; keep a following
+   full-width .ds-figure at 0.5rlh top margin so 1.5 + 0.5 = 2rlh on the grid. */
+.ds-narrow:has(> .ds-group-head:only-child) + .ds-figure {
+  margin-block-start: 0.5rlh;
 }
 
 /* Hide JS-only interactive controls when scripting is disabled */

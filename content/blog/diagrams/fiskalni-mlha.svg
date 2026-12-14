@@ -10,14 +10,14 @@
     }
     .svg-m .m-eyebrow-red {
       font-family: var(--font-mono);
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 600;
       letter-spacing: 0.04em;
       fill: var(--accent);
     }
     .svg-m .m-eyebrow-blue {
       font-family: var(--font-mono);
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 600;
       letter-spacing: 0.04em;
       fill: var(--b-blue);
@@ -78,18 +78,16 @@
     }
     .svg-m .m-dial-sym {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       fill: var(--surface-elevated);
     }
     .svg-m .m-knob-head-blue {
-      font-family: var(--font-mono);
       font-size: 20px;
       font-weight: 700;
       fill: var(--b-blue);
     }
     .svg-m .m-knob-head-red {
-      font-family: var(--font-mono);
       font-size: 20px;
       font-weight: 700;
       fill: var(--accent);
@@ -135,11 +133,11 @@
     .svg-m .m-drift-a { animation: mDriftA 5.8s ease-in-out infinite; }
     .svg-m .m-drift-b { animation: mDriftB 6.6s ease-in-out infinite; }
     .svg-m .m-dial-x {
-      transform-origin: 848px 453px;
+      transform-origin: 834px 453px;
       animation: mDialX 5.6s ease-in-out infinite;
     }
     .svg-m .m-dial-y {
-      transform-origin: 1224px 453px;
+      transform-origin: 1210px 453px;
       animation: mDialY 5.6s ease-in-out infinite;
     }
     .svg-m .m-beam { animation: mBeamPulse 4.6s ease-in-out infinite; }
@@ -201,7 +199,7 @@
     <g class="m-drift-a" opacity="0.96">
       <rect x="46" y="164" width="474" height="34" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.3" stroke-opacity="0.72" />
       <rect x="46" y="164" width="474" height="34" fill="url(#m-hatch-red)" />
-      <text x="62" y="187" class="m-slice-label">Odvody zaměstnavatele (33,8 %)</text>
+      <text x="62" y="187" class="m-slice-label">Skryté odvody zaměstnavatele (33,8 %)</text>
     </g>
 
     <g class="m-drift-b" opacity="0.94">
@@ -261,7 +259,7 @@
     <!-- Bottom summary -->
     <line x1="36" y1="562" x2="720" y2="562" stroke="var(--border)" stroke-width="1.2" />
     <text x="36" y="596" class="m-effect-red">EFEKT:</text>
-    <text x="116" y="596" class="m-effect">Rozdělit účet na desítky daní bolí méně – mlha chrání výdaje.</text>
+    <text x="116" y="596" class="m-effect">Rozdělit účet na patnáct daní bolí méně – mlha chrání výdaje.</text>
   </g>
 
   <!-- RIGHT PANEL: TURNING ON THE LIGHT (TWO POSTCARDS & TWO KNOBS) -->
@@ -297,31 +295,31 @@
     <!-- Knob 1: X -->
     <g>
       <rect x="772" y="366" width="356" height="174" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2" />
-      <circle cx="848" cy="453" r="48" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.2" />
-      <circle cx="848" cy="453" r="38" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
+      <circle cx="834" cy="453" r="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.2" />
+      <circle cx="834" cy="453" r="35" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
       <g class="m-dial-x">
-        <line x1="848" y1="453" x2="848" y2="411" stroke="var(--b-blue)" stroke-width="4" stroke-linecap="round" />
+        <line x1="834" y1="453" x2="834" y2="415" stroke="var(--b-blue)" stroke-width="4" stroke-linecap="round" />
       </g>
-      <circle cx="848" cy="453" r="22" fill="var(--b-blue)" />
-      <text x="848" y="460" text-anchor="middle" class="m-dial-sym">X</text>
+      <circle cx="834" cy="453" r="23" fill="var(--b-blue)" />
+      <text x="834" y="460" text-anchor="middle" class="m-dial-sym">X</text>
 
-      <text x="914" y="444" class="m-knob-head-blue">Minimum X</text>
-      <text x="914" y="476" class="m-card-note">nezdanitelný základ</text>
+      <text x="894" y="444" class="m-knob-head-blue">Nezdanitelné minimum</text>
+      <text x="894" y="476" class="m-card-note">0 % do hranice X</text>
     </g>
 
     <!-- Knob 2: Y % -->
     <g>
       <rect x="1148" y="366" width="424" height="174" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
-      <circle cx="1224" cy="453" r="48" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.2" />
-      <circle cx="1224" cy="453" r="38" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
+      <circle cx="1210" cy="453" r="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.2" />
+      <circle cx="1210" cy="453" r="35" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
       <g class="m-dial-y">
-        <line x1="1224" y1="453" x2="1224" y2="411" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />
+        <line x1="1210" y1="453" x2="1210" y2="415" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />
       </g>
-      <circle cx="1224" cy="453" r="22" fill="var(--accent)" />
-      <text x="1224" y="460" text-anchor="middle" class="m-dial-sym">Y%</text>
+      <circle cx="1210" cy="453" r="23" fill="var(--accent)" />
+      <text x="1210" y="460" text-anchor="middle" class="m-dial-sym">Y %</text>
 
-      <text x="1290" y="444" class="m-knob-head-red">Jednotná sazba Y %</text>
-      <text x="1290" y="476" class="m-card-note">celá cenovka na 1 řádku</text>
+      <text x="1270" y="444" class="m-knob-head-red">Jednotná sazba Y %</text>
+      <text x="1270" y="476" class="m-card-note">celá cenovka na 1 řádku</text>
     </g>
 
     <!-- Bottom summary -->

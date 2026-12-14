@@ -71,6 +71,7 @@ export interface StaticSitePageMeta {
   isoDate: string;
   publishedTime?: string;
   modifiedIsoDate: string;
+  modifiedDate?: string;
   sitemapPriority: number;
   sitemapHub?: SitemapHub;
   llmsSection: LlmsSection;
@@ -265,7 +266,7 @@ export const DANOVA_REFORMA_DOC: DocMeta = {
   date: "24. 11. 2026",
   isoDate: "2026-11-24",
   publishedTime: "2026-11-24T14:00:00+01:00",
-  modifiedIsoDate: "2026-12-05",
+  modifiedIsoDate: "2026-12-10",
   ogImage: "/images/og-danova-reforma.png",
   ogImageAlt: OG_ALT_DANOVA_REFORMA,
   category: "Publikace",
@@ -279,21 +280,21 @@ export const DANOVA_REFORMA_DOC: DocMeta = {
 
 export const DOPLNENI_DOC: DocMeta = {
   slug: "doplneni",
-  shortTitle: "Doplnění #1–#9",
+  shortTitle: "Doplnění #1–#10",
   title: "Doplnění k článku „Daňová reforma podle Dekonstrukce státu“",
-  seoTitle: "Doplnění #1–#9 k Daňové reformě",
+  seoTitle: "Doplnění #1–#10 k Daňové reformě",
   description:
-    "Odpovědi na námitky z diskuse: přenos ztrát, OSVČ, dvě pohlednice, dividendy, 15% DPH v EU, pojišťovny, 0 % z kapitálových výnosů a rodiny s dětmi.",
+    "Odpovědi na námitky z diskuse: ztráty, OSVČ, dvě pohlednice, dividendy, jednotná DPH v EU, pojišťovny, 0 % z kapitálových výnosů, děti i progresivní křivka.",
   filePath: "content/danova-reforma/doplneni.md",
   url: "/danova-reforma/doplneni",
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T10:00:00+01:00",
-  modifiedIsoDate: "2026-12-05",
-  modifiedDate: "5. 12. 2026",
+  modifiedIsoDate: "2026-12-10",
+  modifiedDate: "10. 12. 2026",
   ogImage: "/images/og-doplneni.png",
   ogImageAlt:
-    "Doplnění #1–#9 k Daním na dvě pohlednice – odpovědi na klíčové námitky",
+    "Doplnění k Daním na dvě pohlednice – odpovědi na klíčové námitky",
   category: "Publikace",
   llmsSection: "danova-reforma",
   sitemapHub: "publikace",
@@ -305,6 +306,31 @@ export const DOPLNENI_DOC: DocMeta = {
     name: DANOVA_REFORMA_DOC.title,
     url: DANOVA_REFORMA_DOC.url,
   },
+};
+
+export const DANOVA_PASMA_DOC: DocMeta = {
+  slug: "milionarska-dan-chudym-nepomaha-co-tedy",
+  shortTitle: "Milionářská daň chudým nepomáhá. Co tedy?",
+  title: "Milionářská daň chudým nepomáhá. Co tedy?",
+  seoTitle: "Milionářská daň chudým nepomáhá. Co tedy?",
+  description:
+    "Daňová pásma pro bohaté a nejbohatší, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“",
+  filePath: "content/blog/milionarska-dan-chudym-nepomaha-co-tedy.md",
+  url: "/blog/milionarska-dan-chudym-nepomaha-co-tedy",
+  date: "14. 12. 2026",
+  isoDate: "2026-12-14",
+  publishedTime: "2026-12-14T08:00:00+01:00",
+  modifiedIsoDate: "2026-12-14",
+  ogImage: "/images/og-milionarska-dan-chudym-nepomaha-co-tedy.png",
+  ogImageAlt:
+    "Milionářská daň chudým nepomáhá. Co tedy? – dvě pohlednice vs. dnešní Česko, tenká špička rozpočtu, bumerang a pomoc přímo dole",
+  category: "Esej",
+  llmsSection: "blog-essays",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [ENTITY_HALL_RABUSHKA],
+  citation: [CITATION_HALL_RABUSHKA],
 };
 
 export const CITATION_INLIST_MUSK: SchemaCitation = {
@@ -740,7 +766,8 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-10",
+    modifiedDate: "10. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -759,14 +786,15 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Hall–Rabushka Flat Tax a příbuzné daňové reformy v reálném světě: historie, data a empirické lekce",
     seoTitle: "Hall–Rabushka 02: Praxe ve světě a historie",
     description:
-      "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a compliance nákladech.",
+      "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a administrativních nákladech.",
     filePath:
       "content/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.md",
     url: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-10",
+    modifiedDate: "10. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -785,13 +813,14 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely",
     seoTitle: "Hall–Rabushka 03: Česko, EU a makropropočty",
     description:
-      "Makroekonomický propočet sazeb (X, Y %) pro 3bilionový český stát, 15% DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
+      "Makroekonomický propočet sazeb (X, Y %) pro český rozpočet 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
     filePath: "content/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla.md",
     url: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-14",
+    modifiedDate: "14. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -816,7 +845,8 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-10",
+    modifiedDate: "10. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -835,13 +865,14 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
     seoTitle: "Hall–Rabushka 05: DPH, obchod a 5 hacků",
     description:
-      "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jen 15% DPH s hotovostním režimem.",
+      "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
     filePath: "content/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky.md",
     url: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-10",
+    modifiedDate: "10. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -856,6 +887,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
 
 /** Single source of truth for all Markdown documents on the site. */
 export const ALL_DOCS: DocMeta[] = [
+  DANOVA_PASMA_DOC,
   FILMOVE_POBIDKY_MUSK_PANEK_DOC,
   PROC_STAT_DANI_UZ_ZDANENE_DOC,
   DANE_TYPOGRAFIE_DOC,
@@ -889,7 +921,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
-    modifiedIsoDate: "2026-12-07",
+    modifiedIsoDate: "2026-12-14",
     sitemapPriority: 1.0,
     llmsSection: "main",
   },
@@ -901,7 +933,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-12-14",
     sitemapPriority: 0.9,
     llmsSection: "main",
   },
@@ -914,7 +946,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-25",
-    modifiedIsoDate: "2026-12-07",
+    modifiedIsoDate: "2026-12-14",
     sitemapPriority: 0.9,
     llmsSection: "main",
   },
@@ -981,14 +1013,15 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: "Daňová reforma: Realistická implementace pro Česko v rámci EU",
     seoTitle: "Daňová reforma: Implementace pro Česko v EU",
     description:
-      "Jak převést dvě pohlednice (Hall–Rabushka) do praxe v EU: jednotná 15% DPH s hotovostním režimem, minima spotřebních daní, právní mantinely a pojistky.",
+      "Kalkulačka dvou pohlednic v0.1 pro Česko 2026 (7 čísel, 14 domácností) a plán implementace v EU: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.",
     type: "article",
     ogImage: "/images/og-implementace-eu.png",
     ogImageAlt: "Daňová reforma: Realistická implementace pro Česko v rámci EU",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T11:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-14",
+    modifiedDate: "14. 12. 2026",
     sitemapPriority: 0.85,
     sitemapHub: "publikace",
     llmsSection: "danova-reforma",
@@ -1000,12 +1033,13 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: `Hloubkový výzkum Hall–Rabushka Flat Tax (studie ${VYZKUM_RANGE})`,
     seoTitle: `Výzkum Hall–Rabushka Flat Tax (${VYZKUM_RANGE})`,
     description:
-      "Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a 15% DPH v obchodě.",
+      "Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a jednotná DPH v obchodě.",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-26",
+    modifiedIsoDate: "2026-12-10",
+    modifiedDate: "10. 12. 2026",
     sitemapPriority: 0.85,
     sitemapHub: "publikace",
     llmsSection: "danova-reforma",

@@ -32,7 +32,7 @@ export default async function DoplneniPage() {
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Daňová reforma", path: "/danova-reforma" },
-          { name: "Doplnění #1–#9", path: "/danova-reforma/doplneni" },
+          { name: "Doplnění #1–#10", path: "/danova-reforma/doplneni" },
         ]}
       />
 
@@ -40,7 +40,7 @@ export default async function DoplneniPage() {
 
       <article className="ds-narrow">
         <ArticleHeader
-          rubric="Doplnění #1–#9"
+          rubric="Doplnění #1–#10"
           title={DOPLNENI_DOC.title}
           datePrefix="Aktualizováno"
           date={DOPLNENI_DOC.modifiedDate ?? DOPLNENI_DOC.date}
@@ -48,7 +48,7 @@ export default async function DoplneniPage() {
           readingMinutes={readingMinutes}
         />
 
-        {/* Quick-jump index #1..#9 */}
+        {/* Quick-jump index #1..#10 */}
         {supplements.length > 0 && (
           <nav
             aria-label="Rychlý přehled doplnění"

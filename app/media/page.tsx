@@ -4,7 +4,7 @@ import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { MediaStreamItem } from "@/components/MediaStreamItem";
 import { getStaticPageMeta } from "@/lib/documents";
-import { CURATED_MEDIA } from "@/lib/media";
+import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildStaticPageMetadata(
@@ -32,16 +32,59 @@ export default function MediaPage() {
         </p>
       </header>
 
-      <ol className="ds-stream">
-        {CURATED_MEDIA.map((item, index) => (
-          <MediaStreamItem
-            key={item.href}
-            item={item}
-            variant="numbered"
-            index={index}
-          />
-        ))}
-      </ol>
+      {UPCOMING_TALKS.length > 0 && (
+        <section id="nadchazejici" className="ds-section--compact">
+          <div className="ds-group-head">
+            <h2 className="ds-eyebrow">Nadcházející přednášky</h2>
+            <span className="ds-eyebrow ds-eyebrow--muted">
+              {UPCOMING_TALKS.length} v&nbsp;přípravě
+            </span>
+          </div>
+
+          <div className="ds-stream ds-stream--no-top">
+            {UPCOMING_TALKS.map((talk) => (
+              <article key={talk.id} id={talk.id} className="ds-stream__item">
+                <div className="ds-meta">
+                  <span className="ds-meta__accent">
+                    <Cz>{talk.label}</Cz>
+                  </span>
+                  <span aria-hidden="true">/</span>
+                  <span>
+                    <Cz>{talk.whenWhere}</Cz>
+                  </span>
+                </div>
+                <h3 className="ds-h3">
+                  <Cz>{talk.title}</Cz>
+                </h3>
+                <p className="ds-body">
+                  <Cz>{talk.annotation}</Cz>
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section>
+        <div className="ds-group-head">
+          <h2 className="ds-eyebrow">Záznamy a&nbsp;rozhovory</h2>
+          <span className="ds-eyebrow ds-eyebrow--muted">
+            {CURATED_MEDIA.length} záznamů
+          </span>
+        </div>
+
+        <ol className="ds-stream ds-stream--no-top">
+          {CURATED_MEDIA.map((item, index) => (
+            <MediaStreamItem
+              key={item.href}
+              item={item}
+              variant="numbered"
+              index={index}
+              headingAs="h3"
+            />
+          ))}
+        </ol>
+      </section>
 
       <section className="ds-section">
         <aside

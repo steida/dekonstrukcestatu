@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BlogStreamItem } from "@/components/BlogStreamItem";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
+import { HeroHeading } from "@/components/HeroHeading";
 import {
   AUTHOR_PERSON_LD,
   JsonLd,
@@ -30,59 +31,34 @@ export default function HomePage() {
         }}
       />
 
-      {/* Editorial hero – 12-column typographic grid (8 cols copy + 3 cols portrait) */}
+      {/* Editorial hero – 12-column typographic grid (8 cols statement + 3 cols portrait) */}
       <section className="ds-grid ds-hero">
-        <div className="ds-hero__copy">
-          <p className="ds-eyebrow">Nezávislý think&#8209;tank</p>
-          <h1 className="ds-h1-hero">Dekonstrukce státu</h1>
+        <p className="ds-eyebrow ds-hero__eyebrow">
+          Nezávislý think&#8209;tank
+        </p>
+
+        <div className="ds-hero__statement">
+          <HeroHeading>
+            <li className="ds-small">
+              <strong>V běžné řeči:</strong> Rozebrat složitý celek na části,
+              aby bylo vidět, jak funguje.
+            </li>
+            <li className="ds-small">
+              <strong>Ve filozofii:</strong> Odhalit skryté předpoklady a
+              rozpory v tom, co se tváří jako samozřejmost.
+            </li>
+            <li className="ds-small">
+              <strong>V architektuře:</strong> Narušit zažitý řád a tvary, na
+              které si všichni zvykli jen ze setrvačnosti.
+            </li>
+          </HeroHeading>
           <p className="ds-lead">
             Máme problém. Ten problém je složitost státu. Stát se stal tak
-            složitým, že je pro občany téměř nemožné jej řídit prostřednictvím
-            voleb a prakticky nemožné se o něm i bavit.
+            složitým, že je téměř nemožné jej chápat, diskutovat, řídit. Když
+            jeden hlas rozhoduje o všem, nerozhoduje skoro o ničem.
           </p>
           <p className="ds-lead">
-            Jeden volební hlas nemůže rozhodnout o takřka nekonečném množství
-            otázek týkajících se státu a v labyrintu daní, výjimek, dotací a
-            všemožných agend dnes už nikdo neví, kolik stát skutečně stojí a co
-            dělá.
-          </p>
-          <p className="ds-lead ds-lead--muted">
-            Cílem Dekonstrukce státu je stát zjednodušit tak, aby se o něm zase
-            dalo bavit – a skutečně o něm rozhodovat.
-          </p>
-          <p className="ds-body ds-hero__byline">
-            {/* Phones only; the same file as the big portrait, so one download */}
-            <Link
-              href="/o-autorovi"
-              className="ds-hero__avatar-link"
-              aria-hidden="true"
-              tabIndex={-1}
-            >
-              <picture className="ds-picture">
-                <source
-                  srcSet="/images/daniel-steigerwald.webp"
-                  type="image/webp"
-                />
-                <img
-                  src="/images/daniel-steigerwald.jpg"
-                  alt=""
-                  width={256}
-                  height={256}
-                  loading="eager"
-                  fetchPriority="high"
-                  className="ds-hero__avatar"
-                />
-              </picture>
-            </Link>
-            <span>
-              Založil a píše{" "}
-              <strong className="ds-body--ink">Daniel Steigerwald</strong>
-              {" – "}
-              <Link href="/o-autorovi" className="ds-link">
-                O autorovi &amp; Press Kit&#160;
-                <span aria-hidden="true">→</span>
-              </Link>
-            </span>
+            Cílem Dekonstrukce státu je stát&nbsp;zjednodušit.
           </p>
         </div>
 
@@ -93,20 +69,62 @@ export default function HomePage() {
         >
           <picture className="ds-picture">
             <source
-              srcSet="/images/daniel-steigerwald.webp"
+              media="(max-width: 63.99em)"
+              srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            />
+            <source
+              srcSet="/images/daniel-steigerwald-hero.webp"
               type="image/webp"
             />
             <img
-              src="/images/daniel-steigerwald.jpg"
+              src="/images/daniel-steigerwald-hero.jpg"
               alt="Daniel Steigerwald – zakladatel think-tanku Dekonstrukce státu"
-              width={256}
-              height={256}
+              width={820}
+              height={820}
               loading="eager"
               fetchPriority="high"
               className="ds-hero__portrait"
             />
           </picture>
         </Link>
+
+        <p className="ds-body ds-hero__byline">
+          <Link
+            href="/o-autorovi"
+            className="ds-hero__avatar-link"
+            aria-hidden="true"
+            tabIndex={-1}
+          >
+            <picture className="ds-picture">
+              <source
+                media="(min-width: 64em)"
+                srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              />
+              <source
+                srcSet="/images/daniel-steigerwald-avatar.webp"
+                type="image/webp"
+              />
+              <img
+                src="/images/daniel-steigerwald.jpg"
+                alt=""
+                width={200}
+                height={200}
+                loading="eager"
+                fetchPriority="high"
+                className="ds-hero__avatar"
+              />
+            </picture>
+          </Link>
+          <span>
+            Založil a píše{" "}
+            <strong className="ds-body--ink">Daniel Steigerwald</strong>
+            {" – "}
+            <Link href="/o-autorovi" className="ds-link">
+              O autorovi &amp; Press Kit&#160;
+              <span aria-hidden="true">→</span>
+            </Link>
+          </span>
+        </p>
       </section>
 
       {/* Publikace – flagship pillars of Dekonstrukce státu */}
@@ -157,7 +175,7 @@ export default function HomePage() {
                   href="/danova-reforma/doplneni"
                   className="ds-card__action-secondary ds-bl"
                 >
-                  Doplnění #1–#9
+                  Doplnění #1–#10
                 </Link>
                 <Link
                   href="/danova-reforma/vyzkum"
@@ -171,6 +189,7 @@ export default function HomePage() {
                   className="ds-card__action-secondary ds-bl"
                 >
                   Implementace v EU
+                  <span className="ds-version-tag">v0.1</span>
                 </Link>
               </div>
             </div>

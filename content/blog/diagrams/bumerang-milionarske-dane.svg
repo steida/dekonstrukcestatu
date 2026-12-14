@@ -1,0 +1,173 @@
+<svg class="svg-p4" viewBox="0 0 1600 640" role="img" aria-label="Bumerang milionářské daně: tři kanály druhého řádu – přelití do mezd, Hayekův zamčený žebřík a fiskální iluze vedoucí k inflaci – vracejí účet z daní nahoře zpět na běžné pracující lidi." xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .svg-p4 {
+      font-family: var(--font-sans);
+      color: var(--ink);
+    }
+    .svg-p4 text {
+      font-family: var(--font-sans);
+      fill: var(--ink);
+    }
+    .svg-p4 .p4-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--accent);
+    }
+    .svg-p4 .p4-tag {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      fill: var(--ink-muted);
+    }
+    .svg-p4 .p4-box-head {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      fill: var(--accent);
+    }
+    .svg-p4 .p4-box-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      fill: var(--ink);
+    }
+    .svg-p4 .p4-box-sub {
+      font-size: 20px;
+      fill: var(--ink-muted);
+    }
+    .svg-p4 .p4-box-sub-ink {
+      font-size: 20px;
+      fill: var(--ink);
+    }
+    .svg-p4 .p4-ch-title {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      fill: var(--ink);
+    }
+    .svg-p4 .p4-ch-body {
+      font-size: 20px;
+      fill: var(--ink-muted);
+    }
+
+    @keyframes p4DashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    .svg-p4 .p4-flow {
+      stroke-dasharray: 10 10;
+      animation: p4DashFlow 1.5s linear infinite;
+    }
+
+    @media print, (prefers-reduced-motion: reduce) {
+      .svg-p4 .p4-flow {
+        animation: none;
+      }
+      .svg-p4 .p4-anim-dot {
+        display: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <pattern id="p4-hatch-red" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--accent)" stroke-opacity="0.2" stroke-width="1.5" />
+    </pattern>
+    <marker id="p4-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1,1.5 L 8.5,5 L 1,8.5 Z" fill="var(--accent)" />
+    </marker>
+    <path id="p4-motion-1" d="M 356,160 L 1554,160 L 1554,592 L 192,592 L 192,558" />
+    <path id="p4-motion-2" d="M 356,192 L 414,192 L 414,322 L 1554,322 L 1554,592 L 192,592 L 192,558" />
+    <path id="p4-motion-3" d="M 356,224 L 394,224 L 394,484 L 1554,484 L 1554,592 L 192,592 L 192,558" />
+  </defs>
+
+  <!-- Subtle background tonal zone strictly behind the 3 transmission channels -->
+  <rect x="434" y="64" width="1138" height="506" fill="var(--surface)" fill-opacity="0.45" />
+
+  <!-- Top & bottom Swiss rules -->
+  <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" stroke-width="1.5" />
+  <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="44" class="p4-eyebrow">BUMERANG MILIONÁŘSKÉ DANĚ – JAK SE DAŇ NAHOŘE VRACÍ DOLŮ</text>
+  <text x="1572" y="44" text-anchor="end" class="p4-tag">EFEKTY DRUHÉHO ŘÁDU</text>
+
+  <!-- BOOMERANG RAIL NETWORK -->
+  <g fill="none">
+    <path d="M 356,160 L 452,160 M 1512,160 L 1554,160 L 1554,592 L 192,592 L 192,560" stroke="var(--accent)" stroke-width="3.5" stroke-opacity="0.28" />
+    <path d="M 356,192 L 414,192 L 414,322 L 452,322 M 1512,322 L 1554,322" stroke="var(--accent)" stroke-width="3.5" stroke-opacity="0.28" />
+    <path d="M 356,224 L 394,224 L 394,484 L 452,484 M 1512,484 L 1554,484" stroke="var(--accent)" stroke-width="3.5" stroke-opacity="0.28" />
+
+    <path d="M 356,160 L 452,160 M 1512,160 L 1554,160 L 1554,592 L 192,592 L 192,560" stroke="var(--accent)" stroke-width="3.2" class="p4-flow" marker-end="url(#p4-arr-red)" />
+    <path d="M 356,192 L 414,192 L 414,322 L 452,322 M 1512,322 L 1554,322" stroke="var(--accent)" stroke-width="3.2" class="p4-flow" />
+    <path d="M 356,224 L 394,224 L 394,484 L 452,484 M 1512,484 L 1554,484" stroke="var(--accent)" stroke-width="3.2" class="p4-flow" />
+
+    <polygon points="452,160 442,154 442,166" fill="var(--accent)" />
+    <polygon points="452,322 442,316 442,328" fill="var(--accent)" />
+    <polygon points="452,484 442,478 442,490" fill="var(--accent)" />
+  </g>
+
+  <!-- Animated boomerang pulses -->
+  <g class="p4-anim-dot">
+    <circle r="7.5" fill="var(--accent)" stroke="var(--surface-elevated)" stroke-width="2">
+      <animateMotion dur="6.2s" repeatCount="indefinite"><mpath href="#p4-motion-1" /></animateMotion>
+    </circle>
+    <circle r="7.5" fill="var(--accent)" stroke="var(--surface-elevated)" stroke-width="2">
+      <animateMotion dur="6.2s" begin="-2.1s" repeatCount="indefinite"><mpath href="#p4-motion-2" /></animateMotion>
+    </circle>
+    <circle r="7.5" fill="var(--accent)" stroke="var(--surface-elevated)" stroke-width="2" opacity="0.85">
+      <animateMotion dur="6.2s" begin="-4.2s" repeatCount="indefinite"><mpath href="#p4-motion-3" /></animateMotion>
+    </circle>
+  </g>
+
+  <!-- LEFT COLUMN (x=28..356, W=328, center x=192) -->
+  <g>
+    <rect x="28" y="92" width="328" height="176" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.4" />
+    <rect x="28" y="92" width="328" height="10" fill="var(--accent)" />
+    <text x="48" y="136" class="p4-box-head">CÍL NA PAPÍŘE</text>
+    <text x="48" y="176" class="p4-box-title">Milionářská daň</text>
+    <text x="48" y="210" class="p4-box-title">a daně z kapitálu</text>
+    <text x="48" y="246" class="p4-box-sub">„Zaplatí to špička a firmy.“</text>
+  </g>
+
+  <g>
+    <rect x="28" y="380" width="328" height="176" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.4" />
+    <rect x="28" y="380" width="328" height="176" fill="url(#p4-hatch-red)" />
+    <rect x="28" y="380" width="328" height="10" fill="var(--accent)" />
+    <text x="48" y="424" class="p4-box-head">SKUTEČNÝ DOPAD</text>
+    <text x="48" y="464" class="p4-box-title">Běžný a chudší</text>
+    <text x="48" y="498" class="p4-box-title">pracující člověk</text>
+    <text x="48" y="534" class="p4-box-sub-ink">Nižší mzdy · bariéry · inflace</text>
+  </g>
+
+  <!-- 3 TRANSMISSION CHANNELS (x=452..1512, W=1060, H=136) -->
+  <!-- Channel 1: Incidence onto wages -->
+  <g>
+    <rect x="452" y="92" width="1060" height="136" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2" />
+    <rect x="452" y="92" width="10" height="136" fill="var(--accent)" />
+    <text x="482" y="132" class="p4-box-head">KANÁL 01 · PŘELITÍ DO MEZD BĚŽNÝCH LIDÍ</text>
+    <text x="482" y="170" class="p4-ch-title">Při vysokých sazbách kapitál utíká – účet zčásti nesou mzdy doma</text>
+    <text x="482" y="206" class="p4-ch-body">Méně investic na pracovníka brzdí růst produktivity i reálných výdělků.</text>
+  </g>
+
+  <!-- Channel 2: Hayek's Locked Ladder -->
+  <g>
+    <rect x="452" y="254" width="1060" height="136" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2" />
+    <rect x="452" y="254" width="10" height="136" fill="var(--accent)" />
+    <text x="482" y="294" class="p4-box-head">KANÁL 02 · ZAMČENÝ ŽEBŘÍK (HAYEK)</text>
+    <text x="482" y="332" class="p4-ch-title">Strmá daň z příjmu chrání staré bohatství před vyzyvateli</text>
+    <text x="482" y="368" class="p4-ch-body">Starý kapitál si najme poradce – vysoké sazby dusí nováčky bez dědictví a zesilují odliv talentů.</text>
+  </g>
+
+  <!-- Channel 3: Fiscal Illusion -> Deficits -> Inflation (Cantillon) -->
+  <g>
+    <rect x="452" y="416" width="1060" height="136" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2" />
+    <rect x="452" y="416" width="10" height="136" fill="var(--accent)" />
+    <text x="482" y="456" class="p4-box-head">KANÁL 03 · FISKÁLNÍ ILUZE → SCHODKY → INFLACE (CANTILLON)</text>
+    <text x="482" y="494" class="p4-ch-title">Slib „zaplatí to bohatí“ kryje schodky – inflace zasáhne chudé</text>
+    <text x="482" y="530" class="p4-ch-body">Dluh a nové peníze nafukují ceny aktiv bohatým a ukrajují z výplat.</text>
+  </g>
+</svg>

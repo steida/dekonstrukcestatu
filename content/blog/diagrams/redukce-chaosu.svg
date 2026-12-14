@@ -10,14 +10,14 @@
     }
     .svg-c .c-eyebrow-muted {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 23px;
       font-weight: 600;
       letter-spacing: 0.06em;
       fill: var(--ink-muted);
     }
     .svg-c .c-eyebrow-accent {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 23px;
       font-weight: 600;
       letter-spacing: 0.06em;
       fill: var(--accent);
@@ -66,7 +66,7 @@
     }
     .svg-c .c-p5-title {
       font-family: var(--font-mono);
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 600;
     }
     .svg-c .c-p5-sub {
@@ -86,8 +86,8 @@
       fill: var(--ink-faint);
     }
     .svg-c .c-card-title {
-      font-size: 22px;
-      font-weight: 600;
+      font-size: 23px;
+      font-weight: 700;
     }
     .svg-c .c-card-hero {
       font-family: var(--font-mono);
@@ -139,13 +139,8 @@
       font-size: 21px;
       font-weight: 700;
     }
-    .svg-c .c-mod-unit {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 700;
-    }
     .svg-c .c-mod-val {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 500;
       fill: var(--ink-muted);
     }
@@ -415,7 +410,7 @@
       </text>
 
       <line x1="852" y1="265" x2="1052" y2="265" stroke="var(--border)" stroke-width="1" />
-      <text x="852" y="291" class="c-card-formula">příjem − X</text>
+      <text x="852" y="291" class="c-card-formula">mzda − X</text>
     </g>
 
     <!-- POSTCARD 2: Podnikání (Y %) – x: 1096..1336, y: 128..320 -->
@@ -483,7 +478,7 @@
 
       <!-- Snapped strictly to baselines y = 416 (13rlh) and y = 448 (14rlh) -->
       <text x="1296" y="416" class="c-mod-head-accent">1 JEDNOTKA</text>
-      <text x="1296" y="448" class="c-mod-unit">1rlh<tspan class="c-mod-val" dx="12">30–33 px</tspan></text>
+      <text x="1296" y="448" class="c-mod-key">1rlh<tspan class="c-mod-val" dx="10">30–33 px</tspan></text>
 
       <!-- Live geometric 1rlh caliper (spans y=416 to y=448 = exact 32px = 1rlh) -->
       <g stroke="var(--accent)" stroke-width="1.6">

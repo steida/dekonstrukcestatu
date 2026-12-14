@@ -41,7 +41,7 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
       </p>
       {!isHero && (
         <p className="ds-figure__hint ds-bl" aria-hidden="true">
-          Diagram posuňte do strany →
+          Diagram posuňte do strany{"\u00A0"}→
         </p>
       )}
       {isHero && (

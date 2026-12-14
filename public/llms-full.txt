@@ -1,10 +1,408 @@
-# Dekonstrukce státu – Výběr hlavních textů v plném znění (12 z 24 článků)
+# Dekonstrukce státu – Výběr hlavních textů v plném znění (13 z 25 článků)
 
 - Zdroj: https://www.dekonstrukcestatu.cz
-- Kompletní rozcestník všech 31 stránek webu (včetně 6 kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a 5 výzkumných studií Hall–Rabushka Flat Tax): https://www.dekonstrukcestatu.cz/llms.txt
+- Kompletní rozcestník všech 32 stránek webu (včetně 6 kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a 5 výzkumných studií Hall–Rabushka Flat Tax): https://www.dekonstrukcestatu.cz/llms.txt
 - X (Dekonstrukce státu): https://x.com/dekonstrukcecz
 - Autor: Daniel Steigerwald (https://www.dekonstrukcestatu.cz/o-autorovi · https://x.com/steidacz)
 - Kontakt: info@dekonstrukcestatu.cz
+
+
+---
+
+URL: https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy
+Datum: 2026-12-14
+Aktualizováno: 2026-12-14
+Autor: Daniel Steigerwald (Dekonstrukce státu)
+
+# Milionářská daň chudým nepomáhá. Co tedy?
+
+*„Ať platí bohatí!“* Zní to lidsky a tak jasně, že se nad tím málokdo pozastaví. Jenže tahle zkratka sama o sobě neříká, jak na to, a v praxi chudým nepomáhá a navíc jim ubližuje.
+
+*Dekonstrukce státu* neříká, kolik má stát přerozdělovat – o tom mají v demokracii rozhodovat voliči. Přináší ale nástroje, kterými lze chudým pomoci **přímo a jednoduše**, jen úplně jinak než přes daňová pásma a milionářskou daň.
+
+Tím hlavním nástrojem jsou [Daně na dvě pohlednice](https://www.dekonstrukcestatu.cz/danova-reforma), rovná daň pro lidi i firmy. Stačí jí dvě čísla: nezdanitelné minimum **X**, do kterého stát ročně nechce ani korunu, a jediná sazba **Y %** ze zbytku.
+
+Nejdřív na jednoduchém grafu ukážu, proč progrese (vyšší procento daně pro bohatší) nepotřebuje daňová pásma, a srovnám to s dnešním Českem. Pak přijdou čísla o milionářské dani, bumerang směrem dolů i to, proč každé další pásmo vrací zpátky celý daňový zákoník – a na konci to nejdůležitější: **jak chudým opravdu pomoci.**
+
+---
+
+## Rovná daň s nezdanitelným minimem už progresivní je
+
+Největší mýtus kolem rovné daně je, že chudý platí stejné procento příjmu jako bohatý. To platí jen tehdy, když je **nezdanitelné minimum X** nula. Jakmile je **X** větší než nula, roste skutečné procento daně z příjmu automaticky.
+
+Pro snadné počty z hlavy si vezměte třeba **X = 200 tisíc korun ročně** a **Y = 50 %**. Do 200 tisíc příjmu se neplatí daň žádná, tedy **0 %**. Při 400 tisících se odečte nezdanitelné minimum **X** (200 tisíc) a ze zbytku se odvede 50 %, což je celkově **25 %**. Při 800 tisících **37,5 %** a při dvou milionech **45 %**.
+
+Pohrajte si se dvěma knoflíky níže: modrá křivka ukazuje, **kolik procent z příjmu stát lidem sebere**. Čím výš leží, tím víc stát bere. Stejné procento pro všechny (vodorovná čára) vznikne jedině při **X = 0**:
+
+> **Diagram – Interaktivní hřiště: jak samotné nezdanitelné minimum X a jediná sazba Y % vytvoří plynulou progresivní křivku.** Interaktivní graf efektivní daňové sazby v závislosti na ročním příjmu (0 až 2 000 000 Kč/rok, posunuté logaritmické měřítko) podle vzorce Y × (1 − X / roční příjem) bez daňových pásem. Dvě táhla umožňují měnit nezdanitelné minimum X (0 až 400 tis. Kč/rok, výchozí 200 tis. Kč/rok) a jedinou sazbu Y nad X (10 až 60 %, výchozí 50 %) spolu se třemi rychlými předvolbami (X = 0 Kč/rok a Y = 30 % jako rovná vodorovná čára pro všechny, příklad z textu X = 200 tis. Kč/rok a Y = 50 %, a vysoké X = 350 tis. Kč/rok s Y = 50 %). Při výchozím nastavení X = 200 tis. Kč/rok a Y = 50 % platí roční příjem 200 tis. Kč efektivní sazbu 0 % (0 Kč), 400 tis. Kč sazbu 25,0 % (100 tis. Kč), 800 tis. Kč sazbu 37,5 % (300 tis. Kč) a 2 mil. Kč sazbu 45,0 % (900 tis. Kč); křivka s příjmem plynule stoupá k hranici Y bez jediného skoku.
+
+Jak ale vypadá dnešní Česko? V Česku neplatí všichni stejné daně: zaměstnanci platí jinak, firmy jinak a OSVČ (živnostníci) ještě jinak (a k tomu stát na každého nabaluje výjimky a slevy).
+
+Pojďme si porovnat, kolik ze svého příjmu odvedou **bezdětný zaměstnanec** a **majitel firmy** (s. r. o. i a. s. daní stejně). DPH a spotřební daně (z benzínu, alkoholu či cigaret) přitom dáme stranou, protože se platí až při útratě, ne z příjmu.
+
+Zaměstnanci stát hned od první vydělané koruny strhává povinné odvody („sociální a zdravotní pojistné“): **11,6 %** z jeho hrubé mzdy a dalších **33,8 %** skrytě *nad* ni – tu větší část posílá státu rovnou firma z peněz, které zaměstnanec vydělal, takže ji většina lidí na výplatní pásce ani neřeší. Součet hrubé mzdy a těchto firemních odvodů je **celková cena práce** (dříve „superhrubá mzda“ – v roce 2021 se zrušila jen jako základ daně, samotné odvody firmy zůstaly). Jen odvody z ní seberou třetinu (**33,9 %**) od první koruny, a až nad ně se přičítá daň z příjmu.
+
+Na konkrétních bezdětných zaměstnancích pro rok 2026 to vypadá takhle:
+
+| | Hrubá | Cena práce | Čistá | Stát bere |
+|---|---:|---:|---:|---:|
+| **Skladník (min. mzda)** | 22 400 Kč | 29 971 Kč | 19 011 Kč | **36,6 %** (10 960 Kč) |
+| **Průměrná mzda** | 48 967 Kč | 65 518 Kč | 38 512 Kč | **41,2 %** (27 006 Kč) |
+| **Vrchol (strop soc. odvodů)** | 195 868 Kč | 262 071 Kč | 142 420 Kč | **45,7 %** (119 651 Kč) |
+| **Ředitel (1 mil. hrubého)** | 1 000 000 Kč | 1 138 575 Kč | 725 415 Kč | **36,3 %** (413 160 Kč) |
+
+Když tato čísla podle celkové ceny práce vyneseme do grafu, vyskočí hned dva paradoxy:
+
+1. **Ředitel platí v procentech méně než skladník:** Zdanění bezdětného zaměstnance roste od skladníka (**36,6 %**) přes průměrnou mzdu (**41,2 %**) k vrcholu u stropu sociálních odvodů (**45,7 %**, nad 195 868 Kč hrubého už sociální odvody nerostou) – a pak padá: ředitel s milionem hrubého měsíčně spadne na **36,3 %**, tedy níž než skladník.
+2. **Majitel firmy platí ještě méně:** Kdo si z firmy vyplatí dividendu (zisk na svůj účet), zaplatí ze zisku rovných **32,85 %** (21% daň firmy a 15 % z dividendy) – tedy **níž než skladník na minimální mzdě** (kdo žije jen z dividend, připočte si ještě minimální zdravotní odvod 3 024 Kč měsíčně, takže pod skladníka klesne zhruba od milionu zisku ročně).¹
+
+> **Diagram – Dnešní Česko (přímé daně a povinné odvody bez DPH): bezdětný zaměstnanec s hrbem 45,7 % a pádem na 36,3 % vs. majitel firmy na 32,85 %.** Statický graf efektivního zdanění v dnešním Česku v roce 2026 bez DPH (přímé daně a povinné odvody zaměstnance i zaměstnavatele). Červená křivka ukazuje zákonný mzdový klín bezdětného zaměstnance (v procentech celkové ceny práce, posunuté logaritmické měřítko až do milionu hrubého = 1 138 575 Kč ceny práce; pod minimální mzdou lineární model bez minimálního vyměřovacího základu zdravotního odvodu a bez DPP): 33,9 % od první koruny, 36,6 % na minimální mzdě (22 400 Kč hrubého, skladník), 41,2 % na průměrné mzdě (48 967 Kč hrubého), vrchol 45,7 % u stropu sociálních odvodů (195 868 Kč hrubého) a pád na 36,3 % u milionu hrubého – tedy níž než u minimální mzdy. Okrová vodorovná přímka na 32,85 % ukazuje zdanění majitele firmy při výplatě zisku jako dividendy (21% firemní daň + 15% srážková daň ze zbylých 79 %), tedy níž než jakýkoli bod na křivce zaměstnance; OSVČ tvoří třetí oddělený svět.
+
+Teď přicházejí **Daně na dvě pohlednice**. Fungují podle té nejprostší logiky z prvního grafu: do částky **X** ročně jste „chudý“ a neplatíte nic, a z každé koruny nad ní jste „boháč“ a odvedete **Y %**.
+
+Ty dva knoflíky **X** a **Y**, se kterými jste si před chvílí hráli nahoře, sjednocují zdanění zaměstnanců, OSVČ i firem na jedinou křivku a jedinou sazbu **Y %**: jedna pohlednice pro příjem člověka, druhá pro zisk podnikání a firem.
+
+Když se tahle modrá křivka položí přes dnešní Česko tak, aby z práce a zisků firem vybrala stejně jako stát dnes, mizí 33,9% daň od první koruny i pád ředitele za stropem odvodů. Čím výš voliči posunou nezdanitelné **X** pro lidi dole (skladníkovi může klesnout zdanění až na polovinu), tím výš vyskočí **Y** pro ostatní i firmy – přepněte si mezi žádnou pomocí, nastavením jako dnes a velkou pomocí:
+
+> **Diagram – Dvě pohlednice vs. dnešní Česko: tři polohy knoflíků X a Y % pro stejný výběr dnešních přímých daní a povinných odvodů proti mzdovému klínu zaměstnance i majiteli firmy (32,85 %; DPH, spotřební a majetkové daně zůstávají v obou systémech beze změny).** Interaktivní graf efektivního zdanění v procentech ceny práce (posunuté logaritmické měřítko) v roce 2026 pro stejný daňový výběr jako dnes bez DPH (DPH, spotřební a majetkové daně zůstávají v obou systémech beze změny). Červená křivka ukazuje čistý dnešní zákonný mzdový klín bezdětného zaměstnance bez DPH (daň z příjmu a povinné odvody zaměstnance i zaměstnavatele; pod minimální mzdou lineární model bez minimálního vyměřovacího základu zdravotního odvodu a bez DPP): začíná na 33,9 % od první koruny, na minimální mzdě (22 400 Kč hrubého, cena práce 29 971 Kč) činí 36,6 %, na průměrné (48 967 Kč hrubého, cena práce 65 518 Kč) 41,2 %, vrcholí na 45,7 % u stropu sociálních odvodů (195 868 Kč hrubého, cena práce 262 071 Kč) a při milionu hrubého (cena práce 1 138 575 Kč) klesá na 36,3 % – tedy níž než u minimální mzdy. Okrová vodorovná čára na 32,85 % ukazuje dnešní efektivní zdanění majitele firmy při výplatě zisku (21% daň z příjmu právnických osob + 15% srážková daň ze zbylých 79 %), tedy pod celou křivkou zaměstnance. Modrá křivka Daní na dvě pohlednice na téže bez-DPH bázi při stejném výběru jako dnes nese dnešní přímé daně a povinné odvody včetně firemní daně (daň z příjmu fyzických a právnických osob, sociální a zdravotní odvody celkem 1 920 mld. Kč hotovostně na očištěné základně 4 554 mld. Kč, Scénář 2C) a umožňuje kliknutím přepínat tři polohy pomoci lidem dole (minimum X v Kč/rok z roční ceny práce; na Pohlednici 2 platí firma tutéž sazbu Y): 01 Žádná (X = 0 Kč/rok, Y = 42,2 %: rovná vodorovná čára pro všechny i majitele firmy), 02 Jako dnes (X = 75 tis. Kč/rok, Y = 46,2 %: 0 % do 75 tis. Kč/rok, minimální mzda 36,6 %, průměr 41,8 %, strop sociálních odvodů 45,1 %, milion 45,9 %, majitel firmy 46,2 % – kopíruje střed dnešní křivky a napravuje oba extrémy) a 03 Velká (X = 250 tis. Kč/rok, Y = 59,2 %: 0 % do 250 tis. Kč/rok, minimální mzda 18,0 %, průměr 40,4 %, strop sociálních odvodů 54,5 %, milion 58,1 %, majitel firmy 59,2 %; nejde o návrh sazby, ale o účet za stejný výběr dnešních přímých daní a odvodů).
+
+**Podnikatel s vlastní firmou u těch 42–59 % nejspíš vyprskne kafe na monitor**, a i nepodnikatelé hned na grafu vidí proč: ze dnešních **32,85 %** by mu daň ze zisku skočila vysoko nad čtyřicet procent. Tolik ale vyjde jediná viditelná sazba **Y**, když se do ní sloučí dnešní přímé daně i povinné odvody z práce a firem při stejném výběru jako dnes.²
+
+Jak sazbu **Y** srazit dolů, aby podnikatelé neutíkali do ciziny, ale naopak do Česka přicházeli, ukážu až na konci. Nepodnikatelů je totiž mnohem víc, takže mají přednost, a ty teď nejspíš zajímá jiná otázka: **jak to, že nad minimem X je u vás „bohatý“ úplně každý?**
+
+---
+
+## „Počkat – bohatý přece není každý nad minimem!“
+
+Námitka pokračuje: *„Právě proto existují daňová pásma a milionářské daně, aby ti bohatší platili ještě víc a ti nejbohatší úplně nejvíc.“*
+
+Jenže bohatých je v Česku málo. A na tuhle jednoduchou aritmetiku narazí každá milionářská daň hned u prvního výpočtu: na špičce příjmové pyramidy není dost peněz ani na to, aby citelně snížily zdanění práce nebo utáhly sociální stát, a když se sazby nahoře přeženou, obrátí se proti lidem dole.
+
+Podle Českého statistického úřadu (ČSÚ) bralo v roce 2025 nejvýše 100 tisíc korun hrubého měsíčně **94,1 %** zaměstnanců. Více než 200 tisíc korun bralo podle ČSÚ jen **0,8 %**.³
+
+Tomu odpovídá i výnos českého „milionářského“ **23% pásma** daně z příjmu. Za rok 2023 v něm podalo přiznání **62 070 poplatníků** a celý dnešní příplatek 23% pásma dělá podle mého odhadu z dat Finanční správy a Ministerstva financí (MF ČR) zhruba **15 miliard korun ročně**.⁴
+
+Státu přitom v roce 2025 přistálo na účtech **2 711 miliard Kč** (v evropské metodice, která započítává daně podle období a ne až při připsání na účet, dosahuje výběr zhruba tří bilionů). Patnáct miliard tak dělá **0,55 %**: kdyby stát žil z příplatku 23% pásma, rozsvítil by o silvestrovské půlnoci a **v noci na třetího ledna by musel zhasnout**. Zbylých 363 dní táhne především široká základna: deset měsíců nesou masové plošné daně (povinné odvody z mezd, DPH, základní 15% daň z příjmu a spotřební daně, dohromady **83 %** výběru) a poslední dva měsíce firemní a ostatní daně.
+
+> **Diagram – Tenká špička rozpočtu: kdyby stát žil z příplatku 23% „milionářského“ pásma (~15 mld. Kč = 0,55 %), zhasl by v noci na 3. ledna – zbylých 363 dní platí široká základna.** Dvoupruhové proporcionální srovnání v měřítku 1 : 1 bez zkreslení. Horní pruh (výběr daní a odvodů – roční časomíra 1. ledna až 31. prosince, 1 rok = 2 711 mld. Kč hotovostního výběru MF ČR 2025, v metodice Eurostatu ~3 bil. Kč) staví hned na levý start 1.–2. ledna tenký červený plátek příplatku 23% „milionářského“ pásma (~15 mld. Kč = 0,55 %, zhruba 2 dny provozu státu, bez dividend a osvobozených akcií). Ze zbylých 363 dní (3. 1. – 31. 12.) táhnou 10 měsíců až do 1. listopadu (~83 %) masové plošné odvody z práce a nepřímé daně ze spotřeby – sociální a zdravotní odvody 1 173 mld. (43,3 %), základní 15% daň z příjmu 275 mld. (10,1 %) a nepřímé daně placené všemi spotřebiteli, tedy DPH 623 mld. (23,0 %) a spotřební daně 175 mld. (6,5 %) – a zbylé 2 měsíce firemní a ostatní daně 450 mld. (16,6 %). Spodní pruh stejné šířky (hrubé mzdy zaměstnanců v ČR dle ČSÚ 2025, medián 44 337 Kč/měs., P90 82 422 Kč, P95 106 118 Kč) řadí špičku svisle pod 0,55 % výběru: jen ~0,8–0,9 % zaměstnanců má nad 200 tis. Kč hrubého měsíčně, 5,1 % bere 100–200 tis. Kč měsíčně a 94,1 % má pod 100 tis. Kč hrubého měsíčně (do 23% pásma od ~147 tis. Kč spadá z 5,25 mil. pracujících jen ~1–3 %, v r. 2023 podalo přiznání 62 070 poplatníků a při nižším prahu od roku 2024 odhadem přes 90 tis.).
+
+A co dnešní 23% pásmo zvednout rovnou na **40 %**? I kdyby nikdo neodešel do zahraničí (řídit dnes firmu nebo pracovat z ciziny nikdy nebylo snazší) nebo se nezačal daním jinak vyhýbat, přidalo by to zhruba **32 miliard** – něco přes procento všech daní, tedy zhruba čtyři dny daňového výběru.⁴
+
+Ani samotný majetek miliardářů tuhle aritmetiku nezmění. Celá stovka nejbohatších Čechů má podle žebříčku Forbesu pro rok 2026 dohromady **3,8 bilionu korun** – z velké části ne v hotovosti, ale v továrnách, firmách a nemovitostech rozesetých po Evropě. Celkové roční výdaje českého veřejného sektoru (státu, obcí a zdravotního systému) přitom v roce 2025 dosáhly **3,71 bilionu korun**. I čistě teoretické **100% zabavení veškerého majetku celé stovky nejbohatších** (za papírovou cenu, kterou při nuceném rozprodeji nikdo nezaplatí) by tak utáhlo provoz veřejného sektoru sotva na **jeden rok** – a za rok už není komu podruhé brát. Sáhnout na velké majetky proto v praxi znamená zvýšit firemní a kapitálové daně (daně z výnosů akcií, podílů či nemovitostí), k čemuž se dostanu hned v další kapitole (daním z majetku a dědictví se podrobně věnuji v samostatném textu [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene)).
+
+*„Ale ve Skandinávii přece sociální stát funguje!“* Jenže dnešní Švédsko a Dánsko dávno nejsou tím socialistickým vzorem z minulého století (o Švédsku to za minutu shrnuje [Johan Norberg](https://www.youtube.com/watch?v=zhE_68GMJIk)): zrušily daň z bohatství; Švédsko navíc zrušilo i dědickou daň, zavedlo školní poukázky a firmám dnes drží o chlup nižší daň než Česko (20,6 % proti 21 %). A to, co přes tamní stát dál teče, táhnou úplně všichni: rozpočet drží **25% DPH** (v Dánsku i na potraviny) a vysoké zdanění běžných mezd (ve Švédsku začíná horní sazba už na **1,25násobku průměrné mzdy**).⁵
+
+---
+
+## Bumerang: tři kanály, kterými daň nahoře dopadá dolů
+
+*„Dobře, moc peněz to nepřinese,“* namítne čtenář. *„Ale miliardáři i tak budou mít dost, tak proč jim tu přirážku nedat aspoň jako gesto?“* Dnešní malá přirážka v 23% pásmu takovým gestem je: vybere zhruba 0,55 % a ekonomiku sama nezboří. Bumerang přichází ve chvíli, kdy má daň nahoře opravdu něco zaplatit a sazby vyrostou vysoko. Pak lidé a firmy reagují, a daň nahoře se přes tři dobře popsané kanály vrací zpátky na běžné a chudší lidi.
+
+> **Diagram – Bumerang milionářské daně: tři ekonomické kanály, kterými se trest na špičce a na kapitálu vrací na běžné a chudší lidi.** Schéma zpětné bumerangové smyčky od politického cíle nahoře (milionářská daň a vyšší daně z kapitálu se slibem, že účet zaplatí jen špička a firmy) přes tři ekonomické kanály zpět dolů na běžného a chudšího pracujícího člověka. Kanál 1 (přelití do mezd – při vysokých sazbách kapitál utíká, účet zčásti nesou mzdy doma): u firemních a kapitálových daní utíká mobilní kapitál, méně investic na pracovníka brzdí růst produktivity i reálných výdělků. Kanál 2 (zamčený žebřík, Hayek 1960, kap. 20): starý kapitál a zavedené firmy si najmou daňové poradce a optimalizují základ daně (Feldstein 1995, 1999), zatímco vysoké sazby dusí nové vyzyvatele bez dědictví a odrazují či vyhánějí špičkové mobilní talenty (Kleven a kol. 2020). Kanál 3 (fiskální iluze, Puviani 1903, Buchanan 1967): slib, že účet zaplatí bohatí, zvyšuje toleranci ke schodkům a inflaci, která přes Cantillonův efekt (1755) nafukuje ceny aktiv bohatým a bere kupní sílu i přirozené zlevňování lidem žijícím z výplaty.
+
+### 1. Přelití do mezd běžných lidí
+
+Skutečně bohatí většinou žijí z vlastních firem a kapitálu; mzda je u nich vedlejší. Jakmile proto politici chtějí „zdanit bohaté“ víc než symbolickou přirážkou z předchozí kapitoly, sahají v praxi po vyšších firemních a kapitálových daních.
+
+Firmy jsou ale jen právní fikcí – každou daň nakonec zaplatí konkrétní lidé. V malé otevřené zemi uprostřed jednotného trhu EU přitom platí: čím víc stát ukrojí z výnosu, tím spíš nová výrobní linka vyroste místo na Moravě třeba v Polsku. Když utíká kapitál, který se dá snadno přesunout, klesají investice na pracovníka a zpomaluje se růst mezd doma (empirické studie ukazují, že třetinu až polovinu firemní daně nakonec nesou právě mzdy zaměstnanců).⁶
+
+### 2. Zamčený žebřík a ochrana starých peněz
+
+Nositel Nobelovy ceny **Friedrich August Hayek** popsal v roce 1960 v *Ústavě svobody* paradox, který zastánci strmých pásem dodnes přehlížejí. Vysoké mezní sazby z příjmu (daň z každé další vydělané koruny) nebolí nejvíc dědice holdingu s činžáky ani zaběhlé korporace. Ti svůj kapitál už mají a na složitý zákoník si najmou nejlepší daňové právníky.
+
+Empirický výzkum ukazuje, že lidé na špičce reagují na vysoké sazby hlavně legální optimalizací (využíváním zákonných kliček a odpočtů) a přesuny příjmů, a zahraniční talenty či vynálezci si navíc citlivě vybírají, ve které zemi budou žít. Strmá progrese tak nejvíc dusí **pětatřicetiletou zakladatelku bez dědictví**, která si chce kapitál a novou firmu teprve vybudovat z vlastního úspěchu. Místo aby staré peníze oslabila, zamyká za nimi žebřík.⁶
+
+### 3. Fiskální iluze, schodky a inflace
+
+Politický slib *„zaplatí to bohatí“* funguje jako **fiskální iluze**. Když voliči (a politici) věří, že nové výdaje uhradí hrstka milionářů, přestávají hlídat účet za stát a snáz projdou další sliby i rozpočtové schodky. Jenže tenká špička to neutáhne. Účet se nakonec stejně rozlije na všechny buď přes vyšší daně, nebo přes státní dluh. A zadlužení, které bankovní systém pod pravidly centrální banky proměňuje v nové peníze v oběhu, pak tlačí nahoru inflaci – nebo, když ji centrální banka brzdí, úrokové sazby a splátky hypoték.
+
+Inflace přitom působí přesně opačně než hesla o pomoci slabším. V ekonomice bez inflačních peněz by běžné věci dlouhodobě zlevňovaly, tak jako elektronika, solární panely nebo mobilní data. Inflace lidem tohle přirozené zlevňování potichu bere: nové peníze a úvěry zvedají ceny bytů a akcií v rukou majetných, zatímco rodinám, které žijí z výplaty a drží úspory na účtu, každý rok ukrajují z kupní síly (tzv. **Cantillonův efekt**).⁷
+
+### Další typy bumerangů
+
+Těchto bumerangů⁸ je ve skutečnosti mnohem víc. Namátkou:
+
+- **Promítnutí do cen a nájmů:** Vyšší daně firem a majitelů se postupně promítají do cenovek zboží, služeb i nájmů tam, kde to nebrzdí konkurence; kde brzdí, dopadnou přes nižší investice na mzdy (viz první kanál). Tak či onak je nakonec nesou zaměstnanci, spotřebitelé a nájemníci.
+- **Úbytek rizikových investic a inovací:** Nové věci (léky, technologie, energie) ze začátku financují a kupují majetní, než se rozběhnou a zlevní pro všechny. Méně soukromého kapitálu nahoře znamená méně zlevňování dole za deset let.
+- **Méně odpracovaných hodin špičkových specialistů:** Když chirurgovi, anestezioložce nebo inženýrovi z další směny zmizí přes polovinu, raději si vezme volno.
+- **Odliv mozků do daňového práva a lobbingu:** Čím vyšší sazby a víc kliček, tím víc chytrých lidí místo tvorby hodnot staví daňová schémata a lobbuje za výjimky.
+- **Daň z luxusu, kterou odnesou dělníci (americká jachtová daň):** V roce 1990 zavedly USA 10% federální daň z části ceny nových lodí nad 100 tisíc dolarů (vedle soukromých letadel, šperků a kožichů). Bohatí si zkrátka koupili jachtu z druhé ruky, nákup odložili nebo ji registrovali mimo USA – a místo milionářů to v amerických loděnicích odnesly tisíce svářečů, tesařů a montérů, kteří (v souběhu s recesí) přišli o práci. Podle analýzy republikánské části ekonomického výboru Kongresu (JEC) klesl výběr daní z mezd a vzrostly výdaje na podpory víc, než kolik jachtová daň za rok 1991 vynesla – a Kongres s prezidentem Clintonem ji už v roce 1993 potichu zrušil.
+
+---
+
+## Proč cokoli jiného než rovná daň vrátí celý daňový zákoník
+
+Zbývá poslední, zdánlivě elegantní nápad: *„Dobře, nebudeme trestat bohaté ani vyhánět firmy, co ale přidat k vašim dvěma pohlednicím pár mírných daňových pásem, nebo sazbu Y % prohnout hladkým vzorečkem bez jediného skoku (kde každá další vydělaná koruna má o chloupek vyšší sazbu než ta předchozí)?“* I taková opatrná progrese ale škodí. Délka vzorečku na papíře je vedlejší – potíž je v jediné matematické vlastnosti, kterou každé pásmo i každé ohnutí mezní sazby zničí.
+
+**Představte si rozbitou váhu na trhu, na které kilo jablek váží (a proto stojí) víc než čtyři čtvrtkila zvážená zvlášť.**
+
+**Co by dělali lidé? Kupovali by jablka po jednom.** A tím by zdržovali frontu, hromadili účtenky – zkuste takhle nakoupit deset kilo… a máte český daňový zákoník.
+
+Přesně takhle se chová každé daňové pásmo i každá rostoucí mezní sazba, byť dokonale hladká – i pro koruny nad minimem **X**:
+
+`daň(🍎 + 🍎) > daň(🍎) + daň(🍎)`
+
+Rovná daň **Y %** má naproti tomu jediný zlom – nezdanitelné minimum **X**. Nad **X** už váha měří rovně: daň z každé další koruny nezávisí na tom, kolik jste už vydělali jinde nebo v jiném roce (matematici tomu říkají *aditivita*):
+
+`daň(🍏 + 🍏) = daň(🍏) + daň(🍏)`
+
+*(Samo **X** jde rozdělením příjmu mezi víc lidí nebo let využít víckrát, úspora má ale pevný strop – nanejvýš **Y × X** za každého dalšího člověka či rok.)*
+
+Jakmile ale sazbu nad **X** jakkoli ohnete – ať několika daňovými pásmy, nebo hladkou křivkou, jejíž sklon se mění s každou další korunou –, máte zpátky nerovnou daň a všechny její neduhy:
+
+### Pokuta za kolísavý příjem
+
+Vezměte dva lidi, kteří za pět let vydělají 3,5 milionu korun. Korporátní manažer bere stabilně 700 tisíc ročně; truhlář (nebo vývojářka či spisovatel) má čtyři roky příjem 300 tisíc a až pátý rok 2,3 milionu z hotového projektu.
+
+Jako příklad poslouží hladká nerovná daň (pásma se chovají stejně), kde sazba každé další koruny roste plynule od 0 % přes 25 % u půl milionu až k 50 % nahoře:
+
+`50 % × příjem / (příjem + 500 tis.)`
+
+Truhlář v ní první čtyři roky platí méně (celkem 130 tisíc), jenže v pátém roce ho rostoucí sazba sejme naplno: za jediný úspěšný rok mu stát vezme **719,3 tisíce** – tedy víc, než manažer zaplatil za celých pět let dohromady (**655,7 tisíce**). Celkem tak odvede **849,3 tisíce**, o **193,6 tisíce korun (+29,5 %)** víc – pokutu za to, že si dovolil jeden rok vydělat víc, přestože za pět let vydělal stejně jako korporátní manažer. Už v roce 1939 na to upozornil pozdější nositel Nobelovy ceny **William Vickrey**.⁹
+
+S rovnou daní na dvou pohlednicích (`X = 200 tis., Y = 30 %`, nastavenou tak, aby stát z obou lidí dohromady vybral za pět let prakticky totéž – 1,5 milionu) zaplatí truhlář první čtyři roky jen drobné (po 30 tisících) a v pátém roce odvede 630 tisíc – dohromady přesně **750 tisíc korun**, na korunu stejně jako manažer (`5 × 150 tis.`). Stát z truhláře v pátém roce uměle neudělal milionáře a nepotrestal ho za to.
+
+> **Diagram – Pokuta za kolísavý příjem – rozbitá vs. rovná váha: při stejném pětiletém příjmu 3,5 mil. Kč zaplatí kolísavý příjem u nerovné daně o +193,6 tis. Kč (+29,5 %) víc, zatímco na dvou pohlednicích oba odvedou shodně 750 tis. Kč (rozdíl 0 Kč).** Srovnání dvou vah pro dva lidi se stejným pětiletým příjmem 3,5 mil. Kč (korporátní manažer se stabilním příjmem 5 × 700 tis. Kč vs. truhlář, vývojářka nebo spisovatel s 4 × 300 tis. Kč a 2 300 tis. Kč v pátém roce). Levá karta (Rozbitá váha · Nerovná daň, příklad hladké křivky rostoucí k 50 %) ukazuje rameno silně převážené doprava: manažer odvede 655,7 tis. Kč (18,7 % z příjmu), zatímco kolísavý příjem 849,3 tis. Kč (24,3 % z příjmu, z toho 719,3 tis. Kč v jediném pátém roce), tedy pokutu +193,6 tis. Kč (+29,5 %) za úplně stejný pětiletý příjem (William Vickrey, 1939). Pravá karta (Rovná váha · Dvě pohlednice, X = 200 tis., Y = 30 %) ukazuje dokonale vodorovné rameno váhy v rovnováze 0°: oba odvedou shodně 750 tis. Kč (21,4 % z pětiletého příjmu), rozdíl činí přesně 0 Kč.
+
+### Rozsekávání příjmů a daňová akrobacie
+
+Kdykoli dvě menší hromádky vyjdou levněji než jedna velká, vyplatí se příjmy dělit mezi firmy, roky i pracující příbuzné v nižším pásmu. Pokud by se prohnula i firemní daň, vyjde na téže hladké křivce zisk 2 miliony v jedné firmě na **597,6 tisíce**, ale rozsekaný do čtyř firem po půl milionu jen na **306,9 tisíce** – úspora skoro poloviny daně (**−48,7 %**). Na druhé, firemní pohlednici (bez minima **X**) ušetříte rozsekáním na deset firem přesně **0 Kč**. A pokud prohnete jen osobní daň a firemní necháte rovnou na horní sazbě, vrací se přelévání zisku rodinných firem do nižších mzdových pásem i spory o obvyklou odměnu.¹⁰
+
+### Konec jednoduchého výběru a návrat zákoníku
+
+S rovnou daní **Y %** je výběr prostý: firma zdaní zisk rovnou u sebe (u zdroje, bez minima **X**) dřív, než peníze vyplatí majitelům, a tím je hotovo – nemusí zjišťovat, kolik si který z tisíců akcionářů vydělal jinde. A nezdanitelné minimum **X** uplatní člověk na své první pohlednici u hlavního zaměstnavatele (stejně jako dnes slevu na poplatníka; majitel firmy si proto jednoduše vyplatí mzdu aspoň do výše **X**). Z každého dalšího přivýdělku nad **X** se pak prostě strhne stejných **Y %** bez daňového přiznání.¹¹
+
+Jakmile ale zavedete pásma či rostoucí sazbu, jednoduchá konečná srážka u zdroje přestává fungovat – firma ani druhý zaměstnavatel neznají ostatní příjmy člověka, takže netuší, do jakého pásma spadne. Hned se vrací daňové přiznání, oddělená firemní daň i daň z dividend a stovky stránek pravidel a výjimek.¹² Navíc každá nová vláda po volbách přepisuje pásma té předchozí ([**bipolární porucha státu**](https://www.dekonstrukcestatu.cz/danova-reforma#2-odolnost-vůči-bipolární-poruše-státu)).
+
+---
+
+## Co tedy s tím
+
+Čtyři kapitoly padal jeden návrh za druhým – a všechny jsme shodili ze stolu, ne proto, že bychom nechtěli chudým pomoci, ale proto, že bylo nutné stůl uklidit (vysvětlit, proč takové daně škodí). Teď je konečně čas odpovědět na obě otázky, které jsme nechali otevřené: **jak nejlépe pomoci chudým a jak u toho nevyhánět podnikatele.**
+
+Čím složitější zákoník, tím víc kliček pro ty, kdo si zaplatí poradce – a i kdyby stát přitvrdil, na špičce stejně není dost peněz a vysoká daň se vrátí jako bumerang. Místo práce pak lidé pálí čas a peníze na mikrooptimalizace a hádky o výjimky – moderní verzi sporu, [kolik andělů se vejde na špičku jehly](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem).
+
+**Daňový systém není jemný sociální nástroj, ale hrubý.** A na tu hrubou práci stačí [Daně na dvě pohlednice](https://www.dekonstrukcestatu.cz/danova-reforma): nezdanitelné minimum **X** (s navýšením za každé dítě) a jediná sazba **Y %**.
+
+A tam, kde to nestačí (rodiny v nouzi, zdravotní postižení, dočasná krize), tam patří **přímá adresná pomoc** – dávky konkrétním lidem, kteří je skutečně potřebují (včetně majetkového testu i na ovládané firmy, aby si majitel s. r. o. s nízkou mzdou pod **X** nechodil pro podporu), ne další slevy a výjimky nalepené do daňového zákoníku.¹³
+
+### Jak stlačit Y dolů?
+
+Zbývá slib z první kapitoly pro podnikatele, který u modré křivky s **42–59 %** vyprskl kafe na monitor. [Ten třetí graf](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#graf-progrese) jen natvrdo přepočítal dnešní daně a odvody na jednu sazbu. Tolik by ale firmy v reálu neplatily – část zisků, investic i špičkových lidí, kteří se můžou snadno přesunout, by odešla za hranice dávno před padesáti procenty a výběr by se propadl.
+
+Žádný stát nemůže mít najednou tři věci:
+
+1. **dnešní zdravotnictví a průběžné důchody placené procentem ze mzdy** (průběžné znamená, že dnešní pracující rovnou platí dnešní důchodce; v Česku jde o víc než polovinu všech přímých daní a povinných odvodů),
+2. **jednu sazbu Y % pro práci i zisk firem**, takže se nevyplatí přelévat příjmy přes vlastní firmu,
+3. **zdanění firem srovnatelné se sousedy**, takže zisky a investice neodcházejí.
+
+Všechny státy EU i většina světa proto obětovaly druhý bod (společnou sazbu pro práci i firmy): firmám drží daň kolem dvaceti procent, zatímco z průměrné výplaty (včetně odvodů zaměstnavatele) berou v EU v průměru kolem 42 % a v Belgii, Německu či Francii kolem poloviny – protože peníze a nové továrny se snadno přesunou za hranice, zatímco člověk s rodinou a hypotékou jen tak neodejde. Právě ta mezera ale vyrábí přelévání příjmů přes firmy i nekonečné záplaty (třeba Švédsko kvůli ní už přes třicet let přepisuje pravidla 3:12 – limit, kolik si majitel vlastní firmy smí vyplatit jako levnější dividendu místo mzdy).¹⁴
+
+Pár výjimek mimo EU ale ukazuje, že to jde i jinak – každá z nich se aspoň zčásti vzdala prvního bodu. Nemají sice dvě pohlednice, ale jsou jim blízko:¹⁵
+
+- **Švýcarsko:** zdravotnictví platí lidé mimo výplatní pásku pevným tarifem a podstatnou část důchodů si spoří na vlastních účtech; průměrná mzda tam podle OECD odvádí jen kolem **23 %**.
+- **Nový Zéland:** nezná evropské mzdové odvody, průměrnou mzdu daní kolem **21 %** a firmy **28 %** (bez dvojího zdanění dividend).
+- **Singapur:** povinné příspěvky ze mzdy neposílá do průběžného kotle, ale na vlastní účet každého člověka; dividendy nedaní vůbec a firmy platí rovných **17 %**.
+
+Zjednodušit daně, odstranit nespravedlnost (mít stejné **Y** pro zaměstnance, OSVČ i firmy) a zároveň stlačit **Y** tak nízko, aby Česko zůstalo konkurenceschopné a firmy sem naopak přicházely, lze jediným způsobem: **přesunout platby za zdravotnictví i důchody mimo jednotnou sazbu Y – pryč ze zisku firem přímo na jednotlivce.** Tím se cena péče oddělí na samostatnou pevnou platbu (za nepracující a lidi v nouzi ji hradí rozpočet) a **průběžné důchody dostanou vlastní viditelný řádek, aby bylo jasně vidět, co kolik stojí**.
+
+Dnešní povinné odvody (zdravotní a sociální) totiž nejsou žádným „pojistným“, ale skrytou daní z příjmu:
+
+- **Milionář v nemocnici:** Bohatý nemocný nestojí nemocnici víc než skladník. Kdyby u stánku prodávali skladníkovi kopeček zmrzliny za padesát korun a řediteli ten samý kopeček za dva tisíce čistě podle výplatní pásky, ťukal by si každý na čelo. Přesně tak ale funguje dnešní 13,5% zdravotní odvod bez stropu: za stejnou nemocnici odvede skladník na minimální mzdě zhruba **3 tisíce** měsíčně, zatímco ředitel s milionem **135 tisíc** – za stejný pokoj i stejnou péči, jen podle výše příjmu. Nejde o privatizaci zdravotnictví – i ve Švýcarsku je základní pojištění ze zákona neziskové. Jde jen o to, oddělit zdravotnictví od výše příjmu na samostatnou, viditelnou měsíční platbu – místo dnešního stavu, kdy náklady na péči skrytě táhnou hlavně zaměstnanci procentem z příjmů a z daní se plošně dotuje šest milionů lidí. Stát pak adresně doplácí jen těm, kdo na platbu nemají (lidem bez příjmu, invalidním důchodcům nebo rodinám v nouzi). Rozsah péče, veřejné financování i míra pomoci chudým můžou zůstat stejné, být vyšší nebo nižší podle volby voličů – a bohatší dál přispívají násobně víc přes daň **Y** bez stropu, jen se přerozdělování přestěhuje z plateb za zdravotnictví tam, kam patří: do minima **X**, sazby **Y** a **adresné pomoci**.
+- **Starobní důchod není pojistná událost:** Že člověk zestárne, není náhodná nehoda jako vyhořelý dům nebo nemoc. Dnešní důchodový odvod navíc nikam nespoří – je to průběžné letadlo (Ponziho schéma), kde odvody z výplat dnešních pracujících rovnou platí dnešní důchodce. Kdybych takový „ponzijní“ systém provozoval já, zavřeli by mě – ve státě se tomu říká „sociální pojištění“ (téměř devět desetin jeho sazby jde totiž na důchody; nemocenskou, mateřskou, nezaměstnanost i invalidní důchody v našem modelu kryje běžný rozpočet). Podle *Dekonstrukce státu* přitom tenhle průtokový systém nejvíc škodí chudším lidem: bohatí si majetek na stáří vybudují tak jako tak, zatímco zaměstnancům stát bere pětinu ceny práce a peníze se hned spotřebují, místo aby se celý pracovní život zhodnocovaly na jejich vlastních účtech. Nízká jednotná daň **Y** ale funguje jen tehdy, když si lidé na stáří našetří sami – jenže dnes našetřeno nemají, protože celý život platili generaci před sebou. Na rozdíl od zdravotnictví proto **důchody přes noc přepnout nelze**; dají se ale oddělit od daně **Y** jako samostatná, viditelná **důchodová daň**, která nezatěžuje firmy. Co s důchodovou daní, jestli se inspirovat Švýcarskem, Novým Zélandem, nebo jinou zemí, teď řešit nebudeme.
+
+Podrobně se důchodům i zdravotnictví bude *Dekonstrukce státu* věnovat v samostatných publikacích, ale raději ještě zopakuji, proč důchody nelze změnit hned: zdravotnictví se platí z roku na rok – ať už jako jasný měsíční poplatek za skutečnou cenu péče, nebo roční pojištění –, důchod je ale 40leté „spoření“ (ve skutečnosti dluh). Zdravotnictví si z minulých let netahá žádný závazek, takže další rok lze změnit způsob placení. Důchody na „každý ať si spoří sám“ takto přepnout nelze – dnešní šedesátníci a důchodci na svých účtech nic nemají, protože celý život jejich odvody držely letadlo (Ponziho schéma) ve vzduchu. Zdravotnictví může mít stejnou měsíční cenu na dospělého – léčit bohatého nestojí víc než léčit chudého a těm bez příjmu ji stát adresně dorovná z daně **Y** –, ale důchody přes noc přestat vyplácet nelze (a rozpočítat je z hlavy na pracující by vyšlo skoro na 12 tisíc měsíčně).
+
+Tak, a teď konečně můžeme řešit konkrétní čísla.
+
+### Pětadvacet oko bere
+
+Když jsem přemýšlel, jak *Daně na dvě pohlednice* ukázat na konkrétních číslech, která by zhruba odpovídala dnešnímu výběru daní, lámal jsem si hlavu tím, kde začít. *Dekonstrukce státu* nemá lidem říkat, jak moc či málo má stát chudým pomáhat – jen navrhuje nejjednodušší a nejspravedlivější možnou daň, kterou si voliči (skrze politiky) nastaví podle vlastních preferencí od levice po pravici pomocí **X** a **Y**. Nějaká konkrétní čísla ale pro představu potřebujeme – a potřebujeme jich **víc než jen dvě**.
+
+V původním návrhu dvou pohlednic jsem záměrně – pro jednoduchost, a také proto, abych ukázal skutečnou daň státu – započítal DPH i spotřební daně do jediné sazby **Y**. Jenže v Evropské unii ani jedno bohužel zrušit nelze, takže potřebujeme **třetí číslo** – jednotnou DPH. Snížené sazby do ní nepatří: plošně zvýhodňují i bohaté a místo adresné pomoci jen otevírají dveře lobbistům – když chce stát pomoct lidem bez peněz, má jim pomoct napřímo, ne přes pokřivenou DPH.
+
+A děti. Děti jsou taky lidi, takže by měly mít své vlastní X. Pro rodiče je péče o ně reálný náklad, tedy odpočitatelná položka – **čtvrté číslo**.
+
+Pak je tu pevná měsíční platba za zdravotnictví nezávislá na příjmu – **páté číslo**. A ještě kolik z téhle částky za děti, protože jejich zdravotnictví stojí jen zlomek toho, co u dospělých – **šesté číslo**.
+
+A nakonec důchody. Místo slibování dluhů stačí jediná viditelná **důchodová daň** nad X pracujícího – kolik procent se vybere, přesně tolik se rovným dílem rozdělí mezi důchodce (podobně jako na Novém Zélandu) – **sedmé číslo**.
+
+Sedm čísel – naprosté minimum pro daně, zdravotnictví a důchody v dnešní EU. Každé má svůj smysl, žádné nelze odebrat – [autor Malého prince](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ#pejsek-a-kočička-proti-saint-exupérymu) by měl radost.
+
+Sedmička je, zdá se, něčím zvláštní číslo.
+
+- Sedm dní v týdnu,
+- Sedm tučných a sedm hubených let (starozákonní rozpočtový cyklus),
+- 7 statečných a Agent 007,
+- 777 (jackpot),
+- Sedm tónů stupnice,
+- Sedm barev duhy,
+- Sedm moří a kontinentů.
+
+**Zhruba tolik věcí udrží lidský mozek najednou v krátkodobé paměti**.¹⁶
+
+Dobře, sedm čísel, ale jaká výchozí vybrat, aby to plus mínus (stejně se s tím pak bude hýbat) pasovalo na současný státní rozpočet? 🤔
+
+_Začneme jedním **Y** pro firmy, lidi i OSVČ, aby lidi platili míň a pro firmy to bylo furt ok. Tak třeba **25 %**.\
+DPH, když dáme takhle nízké **Y**, tak DPH musí nahoru. Lidi milují Skandinávii, budou mít nižší daně, ok, dostanou **25 %**.\
+Nezdanitelné **X**? Netuším. Tak třeba **250 tisíc** na člověka.\
+Kolik tak může stát jedno dítě ročně? Dítě je taky člověk – **250 tisíc**.\
+Dál. Měsíčně za zdravotnictví… hmm, 2 500 mi přijde málo a 10 tisíc moc, takže **5 000 Kč**.\
+Co děti? Ve Švýcarsku mají zhruba čtvrtinu, ok, **0,25**.\
+Tak teď už jen tu důchodovou daň. No, když už jedem samý pětadvacítky… **25 %**._
+
+Tak schválně. Co z tohohle vypadne. To bude dlouhej večer… 🧐😳
+
+**Vyšlo to!**
+
+Podle plánu pro rok 2026 vyberou stát a zdravotní pojišťovny na daních a povinných odvodech zhruba **2 865 miliard korun**. Nám vyšlo:
+
+| | Dnes (plán 2026) | Naše pětadvacítky |
+|---|---:|---:|
+| **Daně do rozpočtu** (Y 25 %, 25% DPH, spotřební a poplatky) | 1 854 mld. | **1 765–1 882 mld.** |
+| **Zdravotnictví** (přímo od pracujících a za děti; celkem 548 vs. 557 mld.) | 390 mld. | **326 mld.** |
+| **Starobní důchody** (důch. daň 25 % nad X = 652 mld. + 144 mld. zdravotnictví; důchod 27 667 Kč) | 621 mld. | **795 mld.** |
+| **Celkem (konsolidovaně)** | **2 865 mld.** | **2 886–3 004 mld.** |
+
+**Nejdřív jsme definovali nejmenší možný počet čísel, kterými voliči nastavují míru přerozdělování, a pak jsme tam jen tak z voleje naházeli samé pětadvacítky – a úplnou náhodou trefili dnešní výběr daní v jednotkách procent (navíc s vykompenzovanou 25% DPH pro důchodce).** Jen místo více než tří set stran českých předpisů a výkladů (a dalších padesáti stran zákonů o povinných odvodech) stačí běžnému člověku i firmě **dvě pohlednice** a státu **pár stránek zákona**.¹²
+
+**Důchodová daň (25 % nad X)** běží až nad **X** proto, aby rovná sazba od první koruny (~18 %) nesrazila dolů lidi s nízkým příjmem – dohromady s daní **Y** tak dělá rovných **50 %** z každé koruny práce nad **X**.¹⁷ Kolik procent si voliči odhlasují, přesně tolik se bez jediného dluhu rozdělí mezi 2,4 milionu seniorů (při 25 % vyjde **27 667 Kč měsíčně** – důchodci si sami zaplatí **5 000 Kč** za zdravotnictví a **22 667 Kč** jim zbude na život proti dnešním 21 803 Kč, takže po 25% DPH je průměrný důchodce prakticky na nule).
+
+A tím máme odpověď na obě otázky z úvodu kapitoly – **jak nejlépe pomoci chudým a jak nevyhánět podnikatele:**
+
+- **Chudým a rodinám** zůstane víc peněz přímo dole díky nezdanitelnému minimu **X** (třeba při 250 tisících na pracujícího i na každé dítě neplatí dvoupříjmová čtyřčlenná rodina na dani **Y** ani korunu až do milionu ceny práce ročně) – a lidem v nouzi pomáhá přímá adresná dávka.
+- **Podnikatelé a firmy** platí od prvního dne rovných **25 %** ze zisku (místo dnešních 21 %), ale s okamžitým 100% odpisem investic. Důchodová daň firmy samotné nezatěžuje – týká se až výplaty do osobní kapsy českého majitele (jinak by přes firmy utíkaly mzdy), a pokud průběžný systém skončí, klesá i ta na konečných **25 %** místo dnešních **32,85 %**.¹⁷
+
+Celkový výběr se ve statickém srovnání nezměnil – jen místo zamotaného klubka všechno řídí **sedm jasných čísel**. S každým z nich (nižší DPH, jiné **X**, jiné důchody) i s dopady na čtrnáct typických profesí si může každý pohrát v [interaktivní kalkulačce pro bipolárního politika](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#kalkulacka) uvnitř [implementace pro Česko v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu).
+
+### Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.
+
+Pokud jste se podívali na kalkulačku, nemohli jste si nevšimnout dopadu na OSVČ a jednočlenná s. r. o. To není chyba, to je záměr. *Daně na dvě pohlednice* stojí na jednoduchém principu: **každá vydělaná koruna se daní jednou a jednotně.**
+
+OSVČ bez nákladů mají nižší daně kvůli paušálům – z historických důvodů¹⁸ a dnes hlavně proto, že tím politici uplácí konkrétní skupinu voličů. To ale funguje jen proto, že zaměstnanci, kteří to platí, o tom nevědí – a to nebude trvat věčně. Levice už si na živnostníky brousí zuby: za švarcsystém už dnes hrozí až desetimilionová pokuta a přibývají návrhy na další kontroly a osekávání paušálů.
+
+OSVČ mají nižší daně také proto, že být živnostníkem je částečný opt-out z důchodového systému. *Dekonstrukce státu* není proti opt-outu z důchodového systému ani proti nižším daním. Pouze nechce zvýhodňovat jednu skupinu obyvatel proti zbytku, protože to není spravedlivé a vytváří víc problémů, než řeší.
+
+Živnostník i zaměstnanec využívají stát úplně stejně – a představa, že zaměstnanec stojí rozpočet víc, v číslech neplatí.¹⁹ Pro stát tak není důvod danit je jinak. Skoro každá veřejná debata o OSVČ se přitom stočí k argumentům, které jsou pro rozpočet státu irelevantní. Zaměstnanec ve startupu neriskuje o nic méně než živnostník, který to právě rozjel. Živnostníci musí shánět zakázky úplně stejně jako firmy. A tak dále… Rozdíly mezi oběma způsoby práce si stát usmyslel zcela arbitrárně (čti: vycucal z prstu).
+
+Zákoník práce je relikt 19. století, který se zaměstnancům vrací jako bumerang (viz [Fact-check švarcsystému](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem)). Čím obtížnější propouštění, tím obtížnější nabírání. Kdo říká, že ne, ten lže. Zákoník práce navíc skutečně potřebným, jak ukázala Saša Uhlová v *Hrdinech kapitalistické práce*, nepomáhá. Naprostá většina lidí ho nepotřebuje – a je absurdní, aby stát dospělým lidem nutil pomoc, kterou nejenže nepotřebují, ale často ani nechtějí. Stačí ho udělat dobrovolný: stát vydá jednu přehlednou, konfigurovatelnou vzorovou smlouvu, kde si člověk zaškrtá, co chce, a nazdar (v rámci EU lze hned osekat celou českou nadstavbu na unijní minimum a zrušit pokuty za švarcsystém).
+
+Daně OSVČ v kalkulačce stouply ze dvou důvodů: náklady ponzijního letadla spravedlivě rozprostřené na všechny a zrušené paušály pro lidi, kteří nemají náklady (kdo skutečné náklady má, odečte je ze 100 % – a bez důchodové daně si proti dnešku dokonce polepší). Daně pro jednočlenná s. r. o. stouply také kvůli důchodům.²⁰
+
+Samotné drobné podnikání a rozjezd nových firem přitom dvě pohlednice naopak zjednodušují a zlevňují: instalatér i překladatel s dvaceti klienty podnikají dál přes Pohlednici 2 bez policejního honu na švarcsystém, mizí povinné minimální zálohy (až do zisku **X** je daň 0 Kč), každou korunu vloženou do strojů, nářadí či zásob si podnikatel odečte hned ze 100 % (případnou ztrátu si startup přenese dál úročeně, viz [Doplnění #1](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#1)), zisk ponechaný ve firmě na růst se daní jen **25 %** a po doběhu důchodové daně je při prodeji vybudované firmy daň **0 %**. Odpadá i dnešní důvod uměle dělit podnikání pod dvoumilionový strop paušální daně.
+
+Perlička. Kamarád – středolevý liberál, volič Pirátů a STAN –, se kterým jsem *Daně na dvě pohlednice* konzultoval, mi v každé druhé větě připomínal, že je třeba zdanit bohaté a zavést daňová pásma, protože, cituji: *„je to lepší pro fungování společnosti“*. Moji argumentaci, že se nic nevybere a že to sejme truhláře nebo spisovatelku proti korporátnímu manažerovi se stabilním platem, uznal. Když jsem se ho zeptal, jestli je OSVČ, přiznal, že je OSVČ a ještě má s. r. o., protože – další citace – *„…ale pak jsem šel na pivo s kamarádem, co je daňař, a ten se mi úplně vysmál, jak jsem blbej“*.
+
+Kamarád, který chce spravedlivě zdanit bohaté, neví, že chce doslova zdanit sám sebe. Vy, pokud jste dávali při čtení pozor, už víte proč.
+
+OSVČ je v této zemi velké pokrytectví. Spousta lidí v České televizi jede na IČO. Asistenti poslanců jedou na IČO. OSVČ je každý, kdo si to dovede zařídit – a kdo chodí na pivo s daňaři, má k tomu i jednočlennou s. r. o. Tenhle systém není udržitelný a řešení odborů, PAQ Research a podobných je klasické policejní komplikátorství (milionové pokuty, další pásma a víc kontrol). Nic z toho chudým nepomáhá, a už vůbec nic nezjednodušuje.
+
+### Proč dvě pohlednice ruší paušály OSVČ
+
+Zrušení paušálů je velký zásah – ale nevrací šanony s účtenkami ani šikanu finančáku.
+
+**1. Proč nelze zachovat žádnou formu paušálu OSVČ**
+
+- **Oborové paušály (dnešních 40/60/80 % nebo pět kategorií podle oborových kódů NACE z *Chytřejších daní*):** okamžitě vracejí lobbing, hádky o zařazení profesí i švarcsystém.
+- **Malý pevný paušál „na klid“ (třeba 50–100 tisíc ročně jen pro OSVČ):** řemeslníkům nepomůže (ti mají reálné náklady 200–500 tisíc, takže stejně musí dokládat skutečné), ale kontraktorům bez nákladů hned vyrobí daňovou výhodu tisíc až čtyři tisíce měsíčně proti zaměstnancům – tedy okamžitý návrat švarcsystému.
+- **Plošný paušál pro všechny (OSVČ i zaměstnance):** to je matematicky jen vyšší nezdanitelné **X**. A přesně to už dvě pohlednice mají – vysoké **X** pokrývá drobné smíšené životní i pracovní výdaje všem stejně, bez jediné účtenky.
+
+**2. Proč Pohlednice 2 nevrací policejní komplikátorství, ale většinu ho ruší**
+
+Každá daň ze zisku má jedinou hranici, kterou stát hlídá: aby si podnikatel neodečítal soukromý nákup v Lidlu nebo rodinnou dovolenou jako firemní náklad. Proti dnešku ale na Pohlednici 2 všechno ostatní mizí:
+
+- **Konec honu na švarcsystém:** nulová daňová výhoda OSVČ znamená konec inspekcí, kdo má kolik klientů, čí používá laptop a jestli má firemní e-mail.
+- **Konec účetní džungle:** mizí šest odpisových skupin (3–50 let), časové rozlišení, daňové rezervy, dvoumilionový strop na auta mimo sanitky a pohřební vozy i spory o tiché víno a daňově uznatelné dárky.
+- **Nulová administrativa pro služby bez velkých vstupů:** kdo má malé náklady (programátor, konzultant, grafik, redaktor), prostě uplatní 0 Kč nákladů, daní příjmy nad **X** a nemá jedinou účtenku ke kontrole.²¹
+- **Čisté firemní vstupy pro řemeslníky a firmy:** kdo skutečné náklady má (materiál, nářadí, stroje, subdodávky, nájem dílny), odečte je ze 100 % hned v roce platby – a krátký jasný seznam vyloučené osobní spotřeby (potraviny, bydlení, běžné oblečení, dovolená) zavírá šedou zónu, kde dnes finanční úřad při necelých třinácti stech kontrolách daňových přiznání fyzických osob ročně funguje spíš jako „kolo štěstí“ a lidé jen doufají, že si zrovna je nevylosuje. Navíc u každé skutečné tuzemské faktury mezi firmami platí v modelu Halla a Rabushky jednoduchá rovnováha: co si řemeslník odečte na nákupu dřeva, přesně o tolik naroste daňový základ pily. Na výběru daně u reálných firemních vstupů se tak neztratí ani koruna – jediné riziko je schovávání soukromé spotřeby do firmy.
+
+**3. A co stánkař na festivalu, účtenky a EET?**
+
+Paušály dávaly smysl v roce 1993 jako záplata na papírové šanony a složité účetnictví – ne na dvou pohlednicích v roce 2026:
+
+- **Prodej na festivalu za hotovost:** stánkař si tak jako tak musí někam napsat, kolik utržil a kolik ho stály suroviny, jinak neví, na čem je, a zbankrotuje. Na Pohlednici 2 bez odpisových skupin a účetních kouzel prostě opíše ta dvě čísla (příjmy minus skutečné nákupy) a je hotovo.
+- **Kdo nechce papír a tužku:** dnes stejně jede přes bankovní účet nebo fakturační aplikaci, která mu součet příjmů a čistých firemních výdajů vyjede na jedno kliknutí.
+- **Kontroly hotovosti a EET:** paušály zatajování hotovosti nikdy neřešily (kdo nepřiznal hotovost, nepřiznal ji ani s 60% paušálem). Uhlídat každou korunu v hotovosti u statisíců lidí stát stejně neumí bez totální dystopie zákazu anonymní hotovosti (např. přes digitální euro / CBDC) – a to je úplně jiné téma než daňová reforma.
+
+### Filozofické okénko pro ankapy
+
+Naivní ankap by poskytl daňový a důchodový opt-out všem. Co by se stalo? Většina by vystoupila a stát, aby udržel výběr daní, by daně musel zvednout – důchody totiž nelze vypnout ze dne na den, takže bychom byli tam, kde předtím. Ponzijní důchody lze jedině – pokud se většina občanů rozhodne, že je to pro ně lepší – nechat doběhnout, a ten doběh by trval desítky let.
+
+Někdo se mě nedávno zeptal, jak si představuju „spravedlivý stát“. Moje odpověď zní: **jako spravedlivého dozorce ve vězení, který mlátí (daní) všechny vězně stejně.**
+
+Rovné bití není ctnost – smyslem je rozbít bachařovu strategii *rozděl a panuj*. Dokud si bachař kupuje klid tím, že nejhlasitějším a nejschopnějším vězňům (stovkám tisíc OSVČ a majitelům s. r. o.) dá **VIP celu s polovičním přídělem ran**, pálí tahle skupina energii jen na obranu své VIP cely – zatímco zaměstnanci dál platí skryté 33,8% odvody a nadávají na OSVČ místo na bachaře.
+
+Jakmile ale nastavíme všem stejná, průhledná pravidla na dvou pohlednicích (konec skrytých odvodů, dobrovolný či osekaný zákoník práce, 0 % na úspory a viditelný důchodový řádek, který po zastavení nových nároků klesá k nule), nevylepšujeme věznici – poprvé spojíme všechny vězně (občany) před jednou cenovkou a otevřeme dveře ven pro všechny, ne jen okénko pro IČO.
+
+---
+
+## Závěr
+
+Chcete dnešní složitost, nespravedlnost, přelévání zisků přes firmy, stovky výjimek a každé čtyři roky přepisovaný chaos? Nechte to tak, jak to je. Chcete dvě pohlednice? Pak je potřeba převést zdravotnictví na pevnou měsíční platbu a průběžné důchody oddělit od daně **Y** – a konkrétní výši sedmi čísel si už voliči nastaví sami.
+
+A ještě jedna poznámka speciálně pro levici (viz [srovnání s *Chytřejšími daněmi*](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane)): **nezaměňujte sociální spravedlnost se složitostí a plýtváním.**
+
+Současný přebujelý zákoník plný pásem, slev a výjimek nepomáhá nejvíce těm, kteří to nejvíce potřebují, ale nejvíce pomáhá těm, kteří to potřebují nejméně – lidem a firmám s daňovými poradci. Složitost je byznys svého druhu: ve státě živí komplikátory, mimo stát dekomplikátory.
+
+**Trestat bohaté není totéž jako pomáhat chudým.**
+
+---
+
+## Poznámky pod čarou
+
+¹ Zákonné parametry 2026 pro bezdětného zaměstnance (zákony viz Zdroje): cena práce = hrubá mzda + odvody firmy (24,8 % sociální do stropu, 9 % zdravotní bez stropu); zaměstnanec platí 7,1 % sociální a 4,5 % zdravotní. Měsíční hranice a částky: minimální mzda **22 400 Kč** (~360 tis. Kč ceny práce ročně), průměrná **48 967 Kč**, práh 23% daně **146 901 Kč**, roční strop sociálních odvodů v přepočtu **195 868 Kč** (nad ním už nevzniká nárok na vyšší důchod) a sleva na poplatníka 2 570 Kč. V korunách zaplatí ředitel státu **37,7×** víc než skladník (413 160 proti 10 960 Kč/měs.). **Majitel firmy** (s. r. o. či a. s.) platí z ponechaného zisku 21 % a při výplatě dividendy **32,85 %** (`0,21 + 0,15 × 0,79`); bez zaměstnání či OSVČ doplácí minimální zdravotní odvod 3 024 Kč/měs. (§ 3b zák. č. 592/1992 Sb.), takže pod skladníka klesne od ~976 tis. Kč zisku před zdaněním ročně. Rodinám zátěž snižuje daňové zvýhodnění na děti (u dvou dětí na průměrné mzdě asi o 4,8 procentního bodu); zkrácené úvazky pod minimální mzdou mívají jiný režim kvůli minimálnímu základu zdravotního odvodu nebo dohodě o provedení práce.
+
+² Modrá křivka (v modelu DS scénář 2C) nahrazuje jen dnešní přímé daně a povinné odvody – podle hotovostního plánu 2026 celkem **1 920 mld. Kč** (daň z příjmů fyzických osob 320, právnických osob 355, sociální odvody 855 a zdravotní odvody 390 mld.; DPH, spotřební a majetkové daně zůstávají v obou systémech bokem). Na konzervativní základně **4 554 mld. Kč** a při 5,253 mil. pracujících z toho vyjde **Y = 42,2 %** bez minima, **46,2 %** při X = 75 tisíc a **59,2 %** při X = 250 tisíc Kč (v akruální metodice při 2 055 mld. Kč jde o 45,1–63,4 %, na širší přesné základně Halla a Rabushky naopak o 38,2–51,7 %). Kdyby **Y** nahrazovala i DPH a všechny ostatní daně (2 865 mld. hotovostně, ~3 bil. akruálně), ležela by na **53–70 %** (akruálně **56–74 %**). Podrobně viz [makroekonomické propočty](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla).
+
+³ ČSÚ ([*Struktura mezd zaměstnanců 2025*](https://csu.gov.cz/produkty/struktura-mezd-zamestnancu-2025) a [tisková zpráva ČSÚ z 4. 6. 2026](https://csu.gov.cz/produkty/mzdy-na-zacatku-roku-vyrazne-vzrostly), šetření ISPV za zaměstnance s úvazkem alespoň 30 hodin týdně): polovina zaměstnanců (medián) brala pod **44 337 Kč** hrubého, 90 % pod **82 422 Kč** a 95 % pod **106 118 Kč** (průměr v tomto šetření bez drobných úvazků je **52 202 Kč**). Nejvyšší tabulkové pásmo je „100 001 Kč a více“ (5,89 %, tedy 94,1 % nejvýše 100 tis. Kč) a více než 200 tisíc Kč hrubého bralo podle ČSÚ přímo **0,8 %** zaměstnanců. Statistika pokrývá jen zaměstnance – celkem v Česku podle ČSÚ (Výběrové šetření pracovních sil 2025) pracuje asi **5,25 mil.** lidí (~4,42 mil. zaměstnanců a ~836 tis. podnikatelů, převážně OSVČ).
+
+⁴ Výběr podle sazeb stát nevykazuje, vycházím proto z dat GFŘ z daňových přiznání ([Informace 106/2024/043](https://financnisprava.gov.cz/assets/cs/prilohy/fs-generalni-financni-reditelstvi/Informace_106_2024_043.docx) a [statistika DPFO 2011–2025](https://financnisprava.gov.cz/assets/cs/prilohy/d-danova-statistika/DAP_DPFO_2011%E2%80%932025_202611.xlsx) z 8. 12. 2026): samotný příplatek 8 bodů nad základní 15% sazbu (8/23 z daně ve vyšším pásmu, resp. rozdíl daně podle § 16 a 15 % ze zaokrouhleného základu) dělal za roky 2021–2023 **9,6; 9,5 a 9,3 mld. Kč** (bez dividend, osvobozených akcií a zaměstnanců bez přiznání). Po snížení prahu na 36násobek průměrné mzdy od roku 2024 vyskočil v přiznáních na **13,05 mld. Kč (2024)** a **13,92 mld. Kč (2025)**. Se zaměstnanci bez přiznání a růstem mezd do roku 2026 odhaduji výnos příplatku na **14–16 mld. Kč** – v textu i grafu počítám s **15 mld. Kč** (**0,55 %** z 2 711 mld. výběru 2025, resp. ~0,5 % ze ~3 bil. podle Eurostatu). Na každý procentní bod tak připadá asi 1,88 mld., takže skok o dalších 17 bodů na 40 % přidá bez reakce poplatníků zhruba **32 mld. Kč** (1,2 %).
+
+⁵ Skandinávie není žádný ráj rovné daně – Dánsko i Švédsko mají vysoké horní sazby u mezd (kolem 52 % ve Švédsku a od roku 2026 až 60,5 % v Dánsku) i zdanění kapitálu a Norsko si ponechalo daň z bohatství. Henrik Kleven (*Journal of Economic Perspectives*, 2014) ale jejich vysoký výběr vysvětluje hlavně širokou základnou s minimem výjimek, automatickým hlášením příjmů třetími stranami a dotováním služeb usnadňujících práci (třeba školek). Hlavní tíhu tam proto nesou běžní pracující: švédská 20% státní daň z příjmu platila v roce 2025 (do 66 let) od 643 100 švédských korun (SEK) ročně (1,25násobek průměrné mzdy 42 900 SEK měsíčně podle švédského statistického úřadu SCB); pro rok 2026 zvedl daňový úřad *Skatteverket* práh na 660 400 SEK, takže poměr zůstává prakticky stejný.
+
+⁶ Přelití firemní daně do mezd: teoreticky pro otevřenou ekonomiku Harberger (2008); empiricky nesou mzdy ~51 % břemene místní firemní daně v Německu (Fuest, Peichl a Siegloch, 2018) a ~30–35 % u státních firemních daní v USA (Suárez Serrato a Zidar, 2016). Reakce na špičce: vysokou citlivost zdanitelného příjmu popsal Feldstein (1995, 1999); přehled literatury (Saez, Slemrod a Giertz, 2012) jeho původní odhady výrazně snížil, potvrdil ale, že nahoře jde hlavně o legální optimalizaci a přesuny příjmů. Vliv daní na stěhování špičkových, hlavně zahraničních talentů a vynálezců – tím silnější, čím menší je stát či region – shrnují Kleven, Landais, Muñoz a Stantcheva (2020). Plné citace viz Zdroje.
+
+⁷ Fiskální iluze: Amilcare Puviani (1903) a James M. Buchanan (*Public Finance in Democratic Process*, 1967). Cantillonův efekt: Richard Cantillon (1755).
+
+⁸ Kdyby někomu vrtalo hlavou, proč bumerang, a ne třeba šlápnutí na hrábě: bumerang se hází nahoru (mírně nebo hodně, to je fuk) a vrátí se. Trefnějším příměrem by sice byly zahradní hrábě, na které se šlápne a udeří šlapajícího do obličeje, ale tam ten příměr končí – vysoce postaveného ani toho, kdo žije na vysoké noze (nohou), hrábě do obličeje neudeří… ledaže by byly extra dlouhé…
+
+⁹ William Vickrey (*Journal of Political Economy*, 1939) jako lék navrhl víceleté průměrování příjmů – další vrstvu výpočtů, kterou rovná sazba nad **X** nepotřebuje. Pro kontrolu výpočtu: z ročního příjmu `p` vyjde na hladké křivce (integrál mezní sazby `50 % × p / (p + 500 tis.)`) daň `0,5 × (p − 500 tis. × ln(1 + p / 500 tis.))`. Oba modelové systémy jsou nastavené na srovnatelný pětiletý výběr z obou lidí dohromady (1 505 tis. na hladké křivce vs. 1 500 tis. Kč na dvou pohlednicích). Na dvou pohlednicích je rozdíl přesně 0 Kč vždy, když je příjem v každém roce aspoň **X**; jen pokud někdo v některém roce spadne pod **X**, přijde o nevyčerpanou část minima. Krajní případ (čtyři roky bez příjmu a pátý rok 3,5 mil. Kč): na dvou pohlednicích 990 místo 750 tis. Kč (+240 tis. = 4 × 60 tis.), na hladké křivce 1 230 místo 656 tis. Kč (+574 tis. Kč). Podrobněji k hladké křivce viz [Doplnění #10](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#10).
+
+¹⁰ Každá koruna zisku přesunutá do nižších mzdových pásem majitele či pracujících příbuzných tu snižuje daň, takže finanční úřad musí odhadovat tržní hodnotu jejich práce – kde končí přiměřená mzda a začíná skryté rozdělení zisku (v Česku kombinace § 24 odst. 1 a obvyklých cen mezi spojenými osobami podle § 23 odst. 7 zák. č. 586/1992 Sb., v USA test *reasonable compensation*). Na dvou pohlednicích naopak platí nad **X** pro mzdu i zisk stejných **Y %**, takže jakmile majitel či pracující příbuzný své **X** vyčerpá, přelévání do mezd ušetří **0 Kč** a spory o výši odměny odpadají. Zůstává jen hlídání fiktivní mzdy u příbuzného bez vlastního příjmu nad **X** – a i tam má úspora pevný strop **Y × X** za osobu.
+
+¹¹ Jak v praxi funguje srážka ze mzdy nad **X**: u hlavního zaměstnavatele podepíše člověk jediné prohlášení (jako dnešní „růžový formulář“) a firma mu každý měsíc z částky nad dvanáctinu **X** rovnou srazí **Y %**; z případného přivýdělku jinde se strhne stejných **Y %** u zdroje a drtivá většina zaměstnanců nepodává žádné daňové přiznání. Kdo u hlavního zaměstnavatele na celé roční **X** nedosáhne (třeba při dvou zkrácených úvazcích nebo práci jen část roku), podá po konci roku Pohlednici 1 a přeplatek dostane zpět. Bylo by samozřejmě hezké, kdyby si každý nechal poslat na účet celou mzdu a daň státu posílal sám – i Milton Friedman později litoval (*Two Lucky People*, 1998), že v roce 1943 pomohl v USA zavést srážku ze mzdy (kdyby lidé posílali peníze z vlastní kapsy, politici by si dnešní sazby nikdy nedovolili; a občané by navíc mohli kdykoli stávkovat a státu nic neposlat). Daňová stávka už by ale byla agorismus (v Česku známý i jako anarchoagorismus); *Dekonstrukce státu* jen ukazuje jednodušší systém pro praxi, na kterou jsou lidé zvyklí. Fiskální iluzi přitom rozbije už samotný konec skrytých „odvodů zaměstnavatele“: na pásce každý uvidí celou cenu své práce a na jednom řádku přesné **Y %**, které mu stát vzal.
+
+¹² Úplné znění *Daně z příjmů 2026* (Sagit, ÚZ č. 1667, formát B5) má 336 stran: zákon č. 586/1992 Sb., zákon o rezervách a související předpisy i výkladové pokyny MF a GFŘ (jen Pokyn GFŘ D-59 má 46 stran A4). V husté A4 sazbě *Daňových zákonů 2026* (Sagit, 400 stran čistě zákonů) zabírá daň z příjmů s rezervami ~140 stran a mimo knihu leží dalších ~47 stran zákonů č. 589/1992 a 592/1992 Sb. o sociálním a zdravotním odvodu. Pro srovnání: návrh rovné daně Armey–Shelby podle Halla a Rabushky (H.R. 2060 / S. 1050, 1995) vtěsnal jádro daně ze mzdy i z podnikání na ~4 strany běžné A4 (celá daňová část ~7 stran; procesní pravidla zákoníku ale ponechal). V EU zůstanou i u dvou pohlednic přeshraniční pravidla pro velké skupiny – smlouvy o zamezení dvojího zdanění, převodní ceny, protizneužívací směrnice ATAD a dorovnávací daně (zák. č. 416/2023 Sb., mimo uvedených 336 stran ÚZ).
+
+¹³ V [zák. č. 586/1992 Sb.](https://e-sbirka.gov.cz/sb/1992/586) (stav 2026) je sociální i průmyslová politika nalepená na daně přes desítky výjimek. U občanů třeba sleva na manžela 24 840 Kč (§ 35bb – jen s dítětem do 3 let a příjmem do 68 tis. Kč, kam se mateřská počítá a rodičovský příspěvek ne, a nesezdaný pár má smůlu), dva stropy úroků z hypotéky 150 vs. 300 tis. Kč (od r. 2026 i družstevní byty, § 15 odst. 3–5) nebo 3 000 Kč za odběr krve (§ 15 odst. 1). U firem 2mil. strop na odpisy aut mimo sanitky, pohřební vozy a taxíky (§ 30e–30g), 5% daň pro základní investiční fondy (§ 21 odst. 2) proti běžným 21 % či až 10leté prázdniny z investičních pobídek (§ 35a–35b, [zák. č. 72/2000 Sb.](https://e-sbirka.gov.cz/sb/2000/72)). A každá vláda je přepisuje: balíček [č. 349/2023 Sb.](https://e-sbirka.gov.cz/sb/2023/349) od r. 2024 zrušil školkovné, slevu na studenta i tiché víno jako daňově uznatelný reklamní dárek a zastropoval odpočet DPH u aut – zákon [č. 180/2026 Sb.](https://e-sbirka.gov.cz/sb/2026/180) ale od r. 2027 všechny tři zase vrací a strop DPH ruší, zatímco 2mil. limit v dani z příjmu zůstává.
+
+¹⁴ Švédská pravidla **3:12** vznikla při daňové reformě roku **1991** (původně § 3 odst. 12 zákona o státní dani z příjmu, dnes kapitola 57 zákona [*Inkomstskattelag (1999:1229)*](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/) pro *fåmansföretag* – firmy, kde nejvýše čtyři vlastníci drží přes 50 % hlasů). Určují roční strop (*gränsbelopp*, formulář K10 u daňového úřadu *Skatteverket*), do kterého smí aktivní majitel vyplatit dividendu s 20% daní; část nad limit se daní jako příjem ze zaměstnání až přes 50 % (do horního stropu zhruba 7,5 mil. SEK v roce 2026, nad nímž platí 30% daň z kapitálu). Pravidla se za 35 let opakovaně přepisovala – naposledy rozsáhlou novelou SFS 2025:1361 účinnou od 1. ledna 2026.
+
+¹⁵ **Švýcarsko:** průběžný důchod *AHV* bere 8,7 % bez stropu (s invalidním a náhradou výdělku 10,6 %); OECD klín ~23 % nezahrnuje pevný zdravotní tarif ani 2. pilíř – včetně těchto povinných nedaňových plateb dosahuje celková povinná zátěž průměrné mzdy podle OECD **40,2 %** proti českým **41,2 %**, tedy téměř stejně, jen odděleně a z velké části na vlastní účet. **Nový Zéland:** ze mzdy jde jen úrazový odvod ACC (1,75 % zaměstnanec, ~0,7 % firma); zdravotnictví i plošný důchod od 65 let (*NZ Super*) jdou z rozpočtu (z poloviny daň z příjmu 10,5–39 %, ze čtvrtiny 15% GST i na potraviny) a na stáří slouží *KiwiSaver* (automatický zápis, lze vystoupit; od dubna 2026 po 3,5 % zaměstnanec i firma). Kvůli mezeře mezi 28 % u firem a 30–39 % u práce zvedl stát od dubna 2024 daň svěřenských fondů z 33 na 39 % – ostrov ~2 000 km od Austrálie si 28 % dovolí snáz než Česko vedle Polska (19 %) a Maďarska (9 %). **Singapur:** povinné příspěvky jdou na vlastní účty *CPF* včetně zdravotního *MediSave* (polovinu zdravotnictví dál platí stát z daní). **Hongkong:** 16,5% daň firem a 0 % z dividend, vlastní účty (*MPF*) ale jen na důchod.
+
+¹⁶ George A. Miller, „The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information“, *Psychological Review* 63(2), 1956, s. 81–97 (klasický odhad rozsahu krátkodobé paměti 7 ± 2 položky; novější studie pracovní paměti, např. Nelson Cowan, *Behavioral and Brain Sciences* 24(1), 2001, s. 87–114, uvádějí bez shlukování a opakování spíš kolem 4 položek).
+
+¹⁷ Výpočet důchodové daně: roční základna mezd a zisků OSVČ nad osobní **X** pracujících (bez dětského **X**: 4 484,6 − 1 302,7 = 3 181,9 mld. Kč) × 25 % = **795,5 mld. Kč** ÷ (2,396 mil. důchodců × 12) = **27 667 Kč/měs.** (22 667 Kč čistě na život + 5 000 Kč zdravotnictví). Po dobu důchodové daně ji při výplatě zisku vlastní firmy do osobní spotřeby českého rezidenta (ovládající fyzické osoby) doplňuje vyrovnávací srážka `d* = t / (1 − Y)` – při 25 % je to přesná třetina (**33,3 %** z vyplacené částky), celkem tedy `25 % + 33,3 % × 75 % = 50 %` nad **X**, stejně jako u mzdy (`25 % + 25 %`), aby se nevyplatilo přelévat mzdy do firmy. Zisk ponechaný ve firmě zůstává na 25 %, drobných akcionářů ani mateřských firem v EU se srážka netýká a se zánikem důchodové daně klesne na 0 %.
+
+¹⁸ Výdajové paušály přešly do dnešního zákona o daních z příjmů č. 586/1992 Sb. (§ 7 odst. 7) v roce 1993 jako záplata na složitou daňovou evidenci a účetnictví – drobní živnostníci nestíhali evidovat účtenky a finanční úřady statisíce přiznání kontrolovat. Pro běžné živnosti původně činily jen 25 %; teprve v letech 2006 a 2009 vyskočily na 60 až 80 % podle oborů a od roku 2021 k nim přibyla paušální daň (od r. 2023 ve třech pásmech do 2 mil. Kč). Místo zjednodušení zákona tak přibyly další speciální režimy (viz [Zjednodušovači a komplikátoři](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori)).
+
+¹⁹ **V daném roce (mimo důchody)** nestojí zaměstnanec stát proti OSVČ nic navíc: dovolenou, 14 dní nemoci a odstupné hradí firma z ceny práce (0 Kč ze státu), na povinném nemocenském odvodu stát v roce 2025 vybral 63,40 mld. proti 49,34 mld. vyplacených dávek (+14,06 mld. přebytek, Státní závěrečný účet ČR 2025, Část C) a rodičovskou i podporu v nezaměstnanosti mají i OSVČ. **Do budoucna na důchodech** bere průměrný zaměstnanec vyšší částku než minimální OSVČ (23 196 vs. 15 808 Kč), ale odvede téměř trojnásobek (13 711 vs. 4 799 Kč/měs. po novele č. 90/2026 Sb.): v čisté bilanci tak za 43 let odvodů a 20 let důchodu ve stálých cenách 2026 dostane jen **0,79 Kč** za odvedenou korunu proti **1,53 Kč** u minimálního OSVČ (1,95× méně; zaměstnanci nesou ~93 % důchodových odvodů).
+
+²⁰ Model v0.1 (výchozí pětadvacítky, reálný měsíční dopad po 25% DPH proti r. 2026): bez průběžné důchodové daně si OSVČ se skutečnými náklady (zisk 75 tis. Kč/měs.) polepší o +5 697 Kč/měs., u paušálních OSVČ dělá 58–65 % nárazu právě důchodová daň. Ta běží až nad **X = 250 tis. Kč** (25 %), nikoli rovných 17,7 % od první koruny, aby zůstali v plusu skladník (+428 vs. −2 604 Kč), poloviční úvazek (+1 386 vs. −1 462 Kč) i samoživitel (−146 vs. −1 954 Kč; na účet +1 444 Kč) – a drobný OSVČ do zisku ~40 tis. Kč/měs. tak platí méně než dnešní důchodové minimum 4 799 Kč (celková minimální záloha 5 005 Kč). Kalkulačka je statický výpočet; ekonomickou oponenturu ke sjednocení OSVČ a zaměstnanců (elasticita, kapitál dílny, zákoník práce, ručení, práh DPH) shrnuje [okruh 08 v implementaci v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#okruh-08).
+
+²¹ Přesně na stejném principu funguje chválený estonský „bezúčetní podnikatelský účet“ (*Ettevõtluskonto*, estonský daňový úřad EMTA): obejde se bez daňových kontrol právě proto, že neodečítá žádné náklady (daní hrubý obrat). Jakmile by systém pustil odečítání výdajů z bankovní karty, banka nepozná pracovní notebook od rodinného nákupu.
+
+---
+
+## Zdroje
+
+- **Český statistický úřad, MF ČR, ČSSZ, MZ ČR a e-Sbírka (2026):** [*Struktura mezd zaměstnanců 2025*](https://csu.gov.cz/produkty/struktura-mezd-zamestnancu-2025) (ISPV), *Výběrové šetření pracovních sil (VŠPS) 2025* a demografická projekce ČSÚ (130139-23); zákonné parametry 2026 podle [Nařízení vlády č. 365/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/365), [Sdělení MPSV č. 356/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/356) a zákonů [č. 586/1992 Sb.](https://e-sbirka.gov.cz/sb/1992/586), [č. 589/1992 Sb.](https://e-sbirka.gov.cz/sb/1992/589), [č. 592/1992 Sb.](https://e-sbirka.gov.cz/sb/1992/592), [č. 155/1995 Sb.](https://e-sbirka.gov.cz/sb/1995/155) a [č. 417/2024 Sb.](https://e-sbirka.gov.cz/sb/2024/417).
+- **Ministerstvo financí ČR, Finanční správa / GFŘ a Eurostat (2020–2026):** [Státní závěrečný účet ČR 2025](https://mf.gov.cz/cs/rozpoctova-politika/statni-rozpocet/plneni-statniho-rozpoctu/2025/vladni-navrh-statniho-zaverecneho-uctu-ceske-repub-63848) a [Statistika vládního sektoru (GFS)](https://mf.gov.cz/cs/rozpoctova-politika/makroekonomika/statistika-vladniho-sektoru) (výběr daní a odvodů 2025: 2 711 mld. Kč – součet celostátního daňového inkasa Finanční a Celní správy, ~1 538 mld. Kč, a sociálních a zdravotních odvodů, ~1 173 mld. Kč podle GFS; čistě podle tabulek GFS 2 707,5 mld. Kč), [údaje GFŘ z daňových přiznání k „solidárnímu“ zvýšení daně (2013–2020) a k dani vypočtené 23% sazbou (2021–2022)](https://financnisprava.gov.cz/assets/cs/prilohy/fs-generalni-financni-reditelstvi/Informace_106_2024_043.docx), [statistika daňových přiznání k DPFO 2011–2025 (GFŘ, 8. 12. 2026)](https://financnisprava.gov.cz/assets/cs/prilohy/d-danova-statistika/DAP_DPFO_2011%E2%80%932025_202611.xlsx), počet poplatníků s 23% sazbou za rok 2023 (62 070 přiznání; GFŘ pro [Finance.cz](https://www.finance.cz/552692-vyssi-sazba-dane-23-procent/), 25. 2. 2025), *Výroční zpráva Finanční správy ČR 2025* (Tabulka 31: 1 269 ukončených kontrol daně z příjmů fyzických osob z přiznání a 404 ze závislé činnosti; celkem všech daní 8 654), [zák. č. 609/2020 Sb.](https://e-sbirka.gov.cz/sb/2020/609) a [č. 349/2023 Sb.](https://e-sbirka.gov.cz/sb/2023/349) včetně [důvodové zprávy k vládnímu návrhu (sněmovní tisk 488)](https://www.psp.cz/sqw/historie.sqw?o=9&t=488) a [Eurostat ESA 2010 (`gov_10a_taxag`)](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en) a [`gov_10a_main`](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=en) (celkové výdaje sektoru vládních institucí S.13 v roce 2025: 3 712 mld. Kč); *Forbes Česko* (*100 nejbohatších Čechů 2026*: souhrnný majetek 3,8 bilionu Kč).
+- **Rovná daň a progrese:** Robert E. Hall & Alvin Rabushka (*The Flat Tax*, 1985/2007), William Vickrey (*Journal of Political Economy*, 1939), Friedrich A. Hayek (*The Constitution of Liberty*, 1960, kap. 20).
+- **Skandinávie, dopad na mzdy, optimalizace, fiskální iluze a inflace:** Henrik J. Kleven (*Journal of Economic Perspectives*, 2014), Arnold C. Harberger (*National Tax Journal*, 2008), Clemens Fuest, Andreas Peichl & Sebastian Siegloch (*American Economic Review*, 2018), Juan Carlos Suárez Serrato & Owen Zidar (*American Economic Review*, 2016), Martin Feldstein (*Journal of Political Economy*, 1995; *Review of Economics and Statistics*, 1999), Emmanuel Saez, Joel Slemrod & Seth Giertz (*Journal of Economic Literature*, 2012), Henrik J. Kleven, Camille Landais, Mathilde Muñoz & Stefanie Stantcheva (*Journal of Economic Perspectives*, 2020), Amilcare Puviani (*Teoria della illusione finanziaria*, 1903), James M. Buchanan (*Public Finance in Democratic Process*, 1967), Richard Cantillon (*Essai sur la nature du commerce en général*, 1755); k americké jachtové dani: *Omnibus Budget Reconciliation Act* (1990 a 1993), Joint Economic Committee (1991) a U.S. GAO (*Tax Policy and Administration: Luxury Excise Tax Issues and Estimated Effects*, GAO/GGD-92-9, 1992).
+- **Duální zdanění práce a kapitálu, mezinárodní srovnání:** Švédská pravidla 3:12 ([*Inkomstskattelag (1999:1229)*, kap. 57](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/), novela SFS 2025:1361), OECD (*Taxing Wages 2026* – daňový klín průměrné mzdy bez povinných nedaňových plateb: Švýcarsko 23,0 %, Nový Zéland 20,8 %, průměr 22 států EU v OECD 41,7 %), Skatteverket (*Skiktgränser, brytpunkter 2020–2026*), SCB (*Lönestrukturstatistik 2025*), Skatteministeriet (Dánsko), Skatteetaten (Norsko), BSV (*Sozialversicherungen der Schweiz 2026*), Inland Revenue NZ (IRD), NZ Treasury, ACC, IRAS Singapore, CPF Board, IRD Hong Kong a MPFA.
+- **Trh práce a OSVČ:** MF ČR (*Státní závěrečný účet ČR 2025, Část C* – bilance nemocenských odvodů), novela [zák. č. 90/2026 Sb.](https://e-sbirka.gov.cz/sb/2026/90) (minimální základ OSVČ 35 % průměrné mzdy), zákon o zaměstnanosti [č. 435/2004 Sb.](https://e-sbirka.gov.cz/sb/2004/435) (§ 140 – pokuta za švarcsystém až 10 mil. Kč), zákoník práce [č. 262/2006 Sb.](https://e-sbirka.gov.cz/sb/2006/262), Saša Uhlová (*Hrdinové kapitalistické práce*, A2larm 2017).
+- **Navazující texty Dekonstrukce státu:** [Daně na dvě pohlednice](https://www.dekonstrukcestatu.cz/danova-reforma), [Implementace pro Česko v EU (v0.1 + kalkulačka)](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu), [Fact-check švarcsystému](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem), [Zjednodušovači a komplikátoři](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori), [Doplnění #1](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#1) a [#10](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#10), [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene), [Makroekonomické propočty (studie 03)](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla) a [Kritika a protiargumenty (studie 04)](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty).
 
 
 ---
@@ -194,7 +592,7 @@ Kdo ale peníze neutratí a **odloží si je na horší časy nebo na stáří**
 
 Člověk, který všechno hned utratí, zaplatí u pokladny jednou. Člověk, který šetří, investuje nebo buduje rodinnou firmu, platí státu na každém dalším rozcestí – a na konci při útratě stejně zaplatí i tu DPH.
 
-> **Diagram – Jedna vydělaná koruna: jedna brána při útratě hned vs. překážková dráha při spoření a investování.** Schéma rozvětvení jedné vydělané koruny po první mýtné bráně (−41 % u zaměstnance, −32,85 % u firmy a dividendy). Horní modrá větev (utratíš hned) projde jedinou bránou DPH (12 nebo 21 %) a končí jako spotřebovaná – nic jsi nenaspořil, takže nevznikla žádná investice. Dolní karmínová větev (odložíš, spoříš, buduješ) prochází dnešními bránami (úroky s reálným 45% zdaněním při inflaci, každoroční daň z bytu či domu, prodej akcií, kryptoaktiv či podílů bez splnění časového testu – strop dnes platí u kryptoaktiv, pro akcie a podíly ho navrhuje vrátit SD 2306), navrhovanými či diskutovanými bránami studie PAQ (obrazy, šperky a zlato, exit tax při odchodu ze země, dědická a darovací daň 23–40 %) – a na konci při útratě stejně zaplatí i DPH.
+> **Diagram – Jedna vydělaná koruna: jedna brána při útratě hned vs. překážková dráha při spoření a investování.** Schéma rozvětvení jedné vydělané koruny (vydělaná hodnota) po první bráně (−41 % zaměstnanec, −32,85 % firma + dividenda) v dnešním Česku a v návrzích PAQ. Horní modrá větev A (Utratíš hned – jedna brána u pokladny) projde bránou DPH (12 % / 21 % a spotřební daně) a končí jako Spotřebováno (= žádná investice). Dolní karmínová větev B (Odložíš, spoříš, buduješ – opakované mýtné brány v čase) prochází třemi branami platnými už dnes (Úroky: 15% srážková daň, 45 % reálně; Byt / dům: každý rok podle výměry a koeficientů; Akcie / podíl: prodej a časový test, i z inflace), třemi čárkovanými branami návrhů a diskuse PAQ (Zlato, obrazy, šperky, mince; Exit tax: odchod ze země; Smrt: dědictví a dary 23–40 %) – a na konci ještě rámečkem + DPH.
 
 ---
 
@@ -227,7 +625,7 @@ Tady se skrývá klasická *fixed-pie fallacy* (omyl fixního koláče). V běž
 
 > „Sociální demokraté rádi rozdávají koláče, které sami neupekli a upéci ani nemohli, protože snědli těsto, které ještě nestačilo ani vykynout.“
 
-> **Diagram – Omyl fixního koláče vs. odložená spotřeba: bez kynutí se jen přetahuješ o pořád stejný koláč.** Srovnání dvou pohledů na bohatství. Vlevo svět fixního koláče: stejný průměr se dokola překrajuje – co jednomu přidáš, druhému vezmeš, zdanění úspor ubírá na investice a koláč neroste. Vpravo svět odložené spotřeby: z dnešního koláče se odloží část (těsto) na investice do strojů, softwaru a firem, koláč v čase vykyne za 5 a 15 let do výrazně většího průměru, takže i menší procentuální podíl většího koláče je ve výsledku větší kus než velký díl malého koláče.
+> **Diagram – Omyl fixního koláče vs. odložená spotřeba: bez kynutí se jen přetahuješ o pořád stejný koláč.** Srovnání dvou pohledů na bohatství. Vlevo omyl fixního koláče (Krájení bez kynutí): pořád stejná velikost se dokola překrajuje – větší dílek ze stejného koláče, zdanění úspor nechává méně na těsto a výsledek zní: co jednomu přidáš, druhému vezmeš. Vpravo odložená spotřeba = investice (Těsto necháš vykynout): z dnešního koláče se odloží díl na investice za 5 let (stroje, software, firmy) a za 15 let koláč vykyne oproti původní velikosti tak, že i menší podíl znamená víc – výsledek: vyšší produktivita a mzdy, víc pro celou společnost.
 
 ---
 
@@ -265,7 +663,7 @@ Dvojí zdanění a **inflace** spoluvytvářená státními schodky a centráln�
 
 Místo toho měna ztrácí kupní sílu a nominální ceny bytů, zlata i firem letí vzhůru. Stát pak z tohoto čistě papírového růstu vybere daň, i když člověk nezbohatl ani o haléř. Dokonce i *Chytřejší daně* na straně 154 spočítaly (tentokrát bez chyby – viz [pitvu celé studie](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori)), že při tříprocentním úroku a dvouprocentní inflaci dělá patnáctiprocentní srážková daň ve skutečnosti **45 % z reálného výnosu** – a přesto v téže kapitole navrhují rušit časový test bez závazné inflační indexace.⁵
 
-> **Diagram – Inflace jako tichý spolupachatel: při 3% úroku a 2% inflaci dělá 15% daň ve skutečnosti 45 % z reálného výnosu.** Tříkrokové schéma zdanění inflace na příkladu ze studie Chytřejší daně (str. 154). Krok 1: nominální úrok 3 % tvoří 2 % čisté inflace a pouze 1 % reálného výnosu. Krok 2: stát vybere 15% srážkovou daň z celých 3 %, tedy 0,15 procentního bodu z reálného výnosu a 0,30 procentního bodu z inflace, celkem 0,45 procentního bodu. Krok 3: v přiblížení na skutečný jednoprocentní reálný výnos bere stát 45 % (trojnásobek papírové sazby) a střadateli zbude 55 % (+0,55 % reálně); při 3% inflaci a nulovém reálném výnosu končí člověk po zdanění v reálné ztrátě −0,45 %.
+> **Diagram – Inflace jako tichý spolupachatel: při 3% úroku a 2% inflaci dělá 15% daň ve skutečnosti 45 % z reálného výnosu.** Tříkrokové schéma zdanění inflace na příkladu ze studie Chytřejší daně (str. 154). Krok 1 (Výpis z banky – úrok 3 %, inflace 2 %): nominální úrok +3,00 % tvoří 2,00 % čisté inflace (jen papírový růst) a +1,00 % reálného výnosu (skutečný zisk). Krok 2 (Výměr státu – 15 % bere z celých 3 %): 15 % × 1 % výnosu = 0,15 p. b. a 15 % × 2 % inflace = 0,30 p. b., celkem −0,45 p. b. Krok 3 (Reálný dopad – z 15 % je najednou 45 %, detail 1% reálného výnosu): 45 % bere stát (3× vyšší zdanění než papírová sazba) a 55 % zbyde tobě (+0,55 % reálně). Spodní pás: při 3% inflaci je reálný výnos 0 % a reálně končíš −0,45 %.
 
 ---
 
@@ -281,13 +679,13 @@ Pak už jsou peníze navždy vaše. Úspory, dividendy, akcie, zlato, obrazy, vl
 
 V **realistické implementaci uvnitř EU** stojí společná pravidla – hlavně povinná 15% DPH a spodní hranice spotřebních daní. I ty ale jdou srazit na jedinou sazbu a holé unijní minimum, zatímco všechny přímé daně i odvody se slijí do dvou pohlednic (podrobně viz [Implementaci v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu)).
 
-> **Diagram – Stejná koruna v Daních na dvě pohlednice: jediná brána u zdroje (Y %) a pak už nulová daň na úspory, investice, majetek i dědictví.** Zrcadlový protějšek prvního schématu v modelu Daně na dvě pohlednice (Hall–Rabushka). Jedna vydělaná koruna projde jedinou bránou u zdroje se stejnou sazbou Y % – buď na pohlednici Člověk (mzda nad nezdanitelným minimem X), nebo na pohlednici Podnikání (čistý zisk firmy se 100% okamžitým odpisem investic a 0% daní z dividendy). Horní větev (utratíš hned) má v čistém modelu u pokladny 0 % (uvnitř EU povinnou jednotnou 15% DPH) a končí jako spotřebovaná bez investice. Dolní větev (odložíš, spoříš, buduješ) má všech šest mýtných bran (úroky, vlastní byt, akcie a podíly, zlato a obrazy, exit tax, smrt) otevřených na 0 %, takže peníze zůstávají navždy tvoje a koláč může růst.
+> **Diagram – Stejná koruna v Daních na dvě pohlednice: jediná brána u zdroje (Y %) a pak už nulová daň na úspory, investice, majetek i dědictví.** Zrcadlový protějšek prvního schématu pro Daně na dvě pohlednice (čistý model). Jedna vydělaná koruna (vydělaná hodnota) projde jedinou bránou u zdroje se sazbou −Y %: buď mzda nad X (Člověk), nebo zisk firmy (Podnikání, dividenda 0 %). Horní větev A (Utratíš hned – už zdaněno u zdroje, žádné další přímé daně) má otevřenou bránu u pokladny na 0 % (s poznámkou EU minimum: 15% DPH a spotřební daně) a končí jako Spotřebováno (= žádná investice). Dolní větev B (Odložíš, spoříš, buduješ – volná dráha bez trestů) má všech šest bran na úspory a majetek zrušených na 0 % (Úroky, Byt / dům, Akcie / podíl, Zlato a obrazy, Exit tax, Smrt) a končí jako Navždy tvoje (= koláč může růst).
 
 Nepotřebujete státní cenové mapy pozemků, odhadce pojišťoven na šperky, pětileté hlídání darů ani daňovou zeď na hranicích. A pravice i levice můžou po volbách klidně otočit dvěma viditelnými knoflíky (**X** a **Y %**) podle přání voličů – bez přepisování celého daňového zákoníku.
 
 Politici přitom rádi argumentují takto: státní rozpočet má schodek téměř 400 miliard korun, takže se peníze někde vybrat prostě musí. A za výdaji prý stojí politická poptávka, protože lidé volí tak, jak volí. Jenže lidé volí tak, jak volí, především proto, že přes fiskální mlhu vůbec nevidí, kolik jim stát doopravdy bere.
 
-> **Diagram – Fiskální mlha vs. rozsvícená cenovka: stejný rozpočet, ale konečně na jednom řádku.** Srovnání dnešní fiskální mlhy (včetně návrhů PAQ) a čistého modelu Daní na dvě pohlednice. Vlevo dnešní stav a návrhy PAQ: na první pohled vidí člověk hlavní sazbu daně z příjmu 15 nebo 23 %, zatímco dalších sedm dnešních vrstev (skryté odvody zaměstnavatele 33,8 %, odvody zaměstnance 11,6 %, DPH a spotřební daně, firemní daň a dividenda, daň z úroků ze spoření 15 %, každoroční daň z bytu a pozemku, inflace jako skrytá daň ze schodků a ČNB) i tři čárkované vrstvy navrhované či otevírané studií PAQ (stropy na akcie, zlato či obrazy; exit tax při opuštění republiky; daň z dědictví a darů 23–40 %) mizí v mlze a skutečná cenovka zůstává skrytá jako otazník. Vpravo čistý model: dvě pohlednice (Člověk a Podnikání) a dva viditelné knoflíky X (nezdanitelné minimum) a Y % (jednotná sazba na jednom řádku), přičemž úspory, vlastní bydlení, investice, odchod ze země ani dědictví se nedaní (0 %).
+> **Diagram – Fiskální mlha vs. rozsvícená cenovka: stejný rozpočet, ale konečně na jednom řádku.** Srovnání fiskální mlhy (dnes + PAQ) a rozsvícené cenovky v čistém modelu Daní na dvě pohlednice. Vlevo (Účet rozsekaný na plátky): nahoře je vidět daň z příjmu (15 / 23 %), pod ní mizí v mlze sedm dalších dnešních vrstev (skryté odvody zaměstnavatele 33,8 %, odvody zaměstnance 11,6 %, DPH 12 / 21 % + spotřební daně, firemní daň 21 % + dividenda 15 %, daň z úroků ze spoření 15 %, každoroční daň z bytu a pozemku, inflace jako skrytá daň ze schodků a ČNB) a tři čárkované vrstvy PAQ (stropy na akcie, zlato, obrazy; exit tax při opuštění republiky; daň z dědictví a darů 23–40 %); vpravo stojí rámeček ? % skutečná cenovka a efekt: rozdělit účet na patnáct daní bolí méně – mlha chrání výdaje. Vpravo (Jediná viditelná cenovka): pohlednice Člověk ((Mzda − X) × Y %, úspory, majetek i dědictví 0 %), pohlednice Podnikání ((Tržby − náklady − mzdy) × Y %, 100% okamžitý odpis investic, vyplacený zisk majiteli 0 %), dva otočné knoflíky X (nezdanitelné minimum, 0 % do hranice X) a Y % (jednotná sazba Y %, celá cenovka na 1 řádku) a efekt: když každý vidí cenu státu, konečně začne debata o plýtvání.
 
 Kdyby tuhle skutečnou cenovku viděli na jednom řádku, začali by se ptát, jestli stát nemůže peníze, kterých stejně nikdy nebude dost, vynakládat lépe. To znamená jediné – přestat plýtvat. A pro začátek stačí jedno pravidlo: aby stát nedával peníze lidem, kteří je nepotřebují.
 
@@ -309,7 +707,7 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 
 ⁴ Proč přirovnání dvojího zdanění k DPH (*Chytřejší daně*, str. 139) ekonomicky neobstojí? Jednorázová DPH nerozlišuje mezi spotřebou dnes a za dvacet let – ať vydělanou stovku utratíte hned, nebo ji necháte dvacet let zhodnocovat (při nulové dani z výnosu) a utratíte až v důchodu, stát si vždy vezme stejné procento. Roční daně z úroků, nemovitostí či bohatství se naproti tomu každý rok násobí, neindexovaná daň z prodeje ukrajuje i z inflace a dědická daň trestá předání úspor dětem.
 
-⁵ S inflací navíc souvisí dva tiché mechanismy: **Cantillonův efekt** (měnová a úvěrová expanze spojená s deficity zdražuje aktiva dřív než mzdy, a tím škodí chudým a naopak pomáhá bohatým – poznámka pro mě: napsat o tom samostatný článek) a **studená progrese u nevalorizovaných prahů**. Hranice 10 milionů Kč u dědické daně v Modelu 1 vypadá na papíře jako „daň pro boháče“, v Praze ale kolem 10 milionů už dnes stojí běžný rodinný byt. Model 2 sice jednu nemovitost k bydlení osvobozuje, nevalorizovaný limit 5 milionů na dědice – stejně jako 40milionový strop u kryptoaktiv (a navrhovaný u akcií) – však inflace postupně stahuje stále níž.
+⁵ S inflací navíc souvisí dva tiché mechanismy: **Cantillonův efekt** (měnová a úvěrová expanze spojená s deficity zdražuje aktiva dřív než mzdy, a tím škodí chudým a naopak pomáhá bohatým) a **studená progrese u nevalorizovaných prahů**. Hranice 10 milionů Kč u dědické daně v Modelu 1 vypadá na papíře jako „daň pro boháče“, v Praze ale kolem 10 milionů už dnes stojí běžný rodinný byt. Model 2 sice jednu nemovitost k bydlení osvobozuje, nevalorizovaný limit 5 milionů na dědice – stejně jako 40milionový strop u kryptoaktiv (a navrhovaný u akcií) – však inflace postupně stahuje stále níž.
 
 ---
 
@@ -383,9 +781,9 @@ Stejně fungují **Daně na dvě pohlednice**. Mají dva viditelné parametry �
 
 Každý arbitrární skok v zákoně totiž funguje stejně ničivě jako ruční skok v layoutu. Vezměme si magické konstanty typu **1,5 milionu Kč** u pásem paušální daně OSVČ nebo **2 miliony Kč** pro povinnou registraci k DPH. Jakmile stát nakreslí umělý práh, lidé začnou ohýbat práci kolem vymyšleného čísla – v prosinci odmítají zakázky, dělí firmy napůl nebo brzdí růst. Plynulá škála žádné takové skoky nemá.
 
-Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (*whitespace*, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS z necelých deseti kilobajtů klidně na **224 kilobajtů** (stejně jako mají *Chytřejší daně* 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
+Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (*whitespace*, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS zhruba z jedenácti kilobajtů klidně na **224 kilobajtů** (stejně jako mají *Chytřejší daně* 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
 
-> **Diagram – Schody arbitrárních prahů oproti jediné plynulé funkci.** Vlevo schody složitosti: zlomy 640, 768 a 1024 px a daňové prahy 1,5 a 2 mil. Kč, kde každý skok znamená tření; 224 stran, 224 KB, pásma, stropy a výjimky. Vpravo jedna plynulá křivka základ × poměrⁿ od 320 do 1152 px bez jediného skoku a Daně na dvě pohlednice s minimem X a sazbou Y %; čtyři konstanty, čistý řád, zhruba 9 KB brotli.
+> **Diagram – Schody arbitrárních prahů oproti jediné plynulé funkci.** Vlevo schody složitosti: oddělené CSS zlomy 640, 768 a 1024 px a daňové prahy 1,5 a 2 mil. Kč, kde každý skok znamená tření; 224 stran výjimek a 224 KB CSS (brotli). Vpravo jedna plynulá křivka základ × poměrⁿ od 320 do 1152 px se čtyřmi konstantami pro plynulý růst bez skoků a Daně na dvě pohlednice s minimem X a sazbou Y %; 2 pohlednice, zhruba 11 KB CSS (brotli).
 
 ---
 
@@ -405,13 +803,13 @@ A co lidé ve slabém postavení, kteří si práci ani smlouvu moc vybírat nem
 
 Vraťte se očima k linkám mřížky, které přes tuhle stránku možná pořád svítí. Pár parametrů udrží v řádu web a dvě pohlednice celé daně.
 
-> **Diagram – Redukce na kostru: dvě pohlednice a čtyři konstanty.** Vlevo přidávání: 224 stran výjimek, slev a stropů, 224 KB ručního CSS, zlomy 640, 768 a 1024 px, pásma 1,5 a 2 mil. Kč a záplaty jako odpisy a paušály, vrstva na vrstvě. Vpravo kostra: pohlednice Člověk (příjem − X, sazba Y %) a pohlednice Podnikání (tržby − náklady, sazba Y %), čtyři konstanty (základní písmo 18–20 px a poměr škály 1,15–1,22 mezi šířkou 320 a 1152 px) a jedna jednotka 1rlh (30–33 px).
+> **Diagram – Redukce na kostru: dvě pohlednice a čtyři konstanty.** Vlevo přidávání: 224 stran výjimek, slev a stropů, 224 KB ručního CSS, zlomy 640, 768 a 1024 px, pásma 1,5 a 2 mil. Kč a záplaty jako odpisy a paušály, vrstva na vrstvě. Vpravo kostra: pohlednice Člověk (mzda − X, sazba Y %) a pohlednice Podnikání (tržby − náklady, sazba Y %), čtyři konstanty (základní písmo 18–20 px a poměr škály 1,15–1,22 mezi šířkou 320 a 1152 px), jedna jednotka 1rlh (30–33 px) a citát Saint-Exupéryho „…když už není co odebrat.“
 
 ---
 
 ## Pod kapotou pro webdesignery
 
-A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře *Vzhůru dolů*. Celý web Dekonstrukce státu běží na vlastním stylopisu `design.css` (plus `globals.css` s resetem, barvami a tiskem), bez Tailwindu a bez CSS frameworku. Vlastní CSS včetně resetu má zhruba 9 KB brotli (s pravidly `@font-face` necelých 11 KB) a stojí na pěti stavebních kamenech.
+A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře *Vzhůru dolů*. Celý web Dekonstrukce státu běží na vlastním stylopisu `design.css` (plus `globals.css` s resetem, barvami a tiskem), bez Tailwindu a bez CSS frameworku. Vlastní CSS včetně resetu má zhruba 11 KB brotli (s pravidly `@font-face` přes 12 KB) a stojí na pěti stavebních kamenech.
 
 ### 1. Čtyři konstanty a živá geometrická škála
 
@@ -552,7 +950,7 @@ Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrom
 
 I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i linky v hlavičce a tabulkách proto kreslím přes `box-shadow` (**0 px** výšky). Kde zůstal skutečný `border` (mezi položkami seznamů, nad nadpisy článku a u bloků kódu), odečítám jeho pixel z odsazení přes `calc(var(--v-1) - 1px)`.
 
-A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držím v pixelech (`clamp(16px, 3vi, 24px)`) a rozvržení přepínají výhradně typografické breakpointy `40em`, `48em` a `64em`:
+A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držím v pixelech (`clamp(16px, 3vi, 24px)`), rozvržení přepínají typografické breakpointy `40em`, `48em` a `64em` a vodorovné rámečky diagramů vlastní kontejnerový dotaz `@container (min-width: 60rem)`:
 
 ```css
 :root {
@@ -612,7 +1010,7 @@ Bez JavaScriptu ale web není: Next.js a React v prohlížeči obsluhují naviga
 
 Za tímhle webem stojí čtveřice inspirací: **mezinárodní švýcarský typografický styl** Josefa Müller-Brockmanna, fluidní typografie **Utopia**, přístup *Intrinsic Web Design* **Jen Simmons** z týmu WebKitu (včetně `text-wrap: balance` a `pretty`) a tip **Namana Goela** na spojení jednotky `lh` s `text-box-trim`. Celý zdrojový kód webu je otevřený na [GitHubu](https://github.com/steida/dekonstrukcestatu) – můžete si ho prohlédnout, rozebrat nebo klidně převzít. Dobrý web i dobrý zákon totiž mají jednu věc společnou: má jít otevřít jejich zdroják a pochopit ho za jedno odpoledne.
 
-> **Diagram – Technický list: architektura webu vedle architektury daní.** Řez A–A, web: plynulý rozsah 320–1152 px, zlomy 40em, 48em a 64em, mřížka 1rlh (30–33 px), šířka řádku 56ch a škála základ × poměrⁿ (stupeň 0 = 20 px, stupeň 2 = 30 px, stupeň 5 = 54 px). Řez B–B, daně: pohlednice Člověk (mzda − X) × Y % bez účetnictví, pohlednice Podnikání (tržby − náklady − mzdy) × Y %, žádná daňová pásma a dobrovolná volba místo jednoho mustru. Měřítko: 2 parametry, 4 konstanty, 1 jednotka.
+> **Diagram – Technický list: architektura webu vedle architektury daní.** Řez A–A, web: plynulý rozsah 320–1152 px, zlomy 40em, 48em a 64em, mřížka 1rlh (30–33 px), šířka řádku 56ch a škála základ × poměrⁿ (stupeň 0 = 20 px, stupeň 2 = 30 px, stupeň 5 = 54 px). Řez B–B, daně: pohlednice Člověk (mzda − X) × Y % bez účetnictví a 0 % z úspor, pohlednice Podnikání (tržby − náklady − mzdy) × Y %, žádná daňová pásma a dobrovolná volba místo jednoho mustru. Popisové pole výkresu: Řezy A–A typografie webu a B–B daně státu; 4 konstanty, 2 pohlednice, 1 jednotka 1rlh.
 
 
 ---
@@ -626,7 +1024,7 @@ Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 Tohle je tak strašně zbytečné. Místo toho, aby lidé normálně pracovali – každý tak, jak mu vyhovuje –, stát řeší, kolik andělů se vejde na špičku jehly. Čtyři znaky závislé práce, nebo šest? Kumulativně, nebo tři z pěti? V pracovní době, nebo v určené pracovní době? Tahle „daňová angelologie“ existuje jen proto, že stát zamkl zaměstnance do klece – a pak se diví, že z ní utíkají.
 
-Přitom řešení je banální: celý zákoník práce může klidně zůstat, jen ať je **dobrovolný**. Kdo chce maximální ochranu, taxativní výpovědní důvody a jistotu, podepíše pracovní smlouvu. Kdo chce svobodu a flexibilitu, domluví se podle občanského zákoníku. A aby tuhle volbu nekřivily daně, stačí sjednotit daňová pravidla – třeba na [dvou pohlednicích](https://www.dekonstrukcestatu.cz/danova-reforma) – místo policejních zákazů.
+Přitom řešení je banální: celý zákoník práce může klidně zůstat, jen ať je **dobrovolný**. Kdo chce maximální ochranu, taxativní výpovědní důvody a jistotu, podepíše pracovní smlouvu. Kdo chce svobodu a flexibilitu, domluví se podle občanského zákoníku. A aby tuhle volbu nekřivily daně, stačí sjednotit daňová pravidla – třeba na [dvou pohlednicích](https://www.dekonstrukcestatu.cz/danova-reforma) – místo policejních zákazů. *(V rámci EU lze okamžitě osekat celou českou nadstavbu na unijní minimum a zrušit pokuty za švarcsystém.)*
 
 Vtip dnešní reality je, že přesně takový výběr si lidé navzdory státu částečně vynutili sami. V zemi s přes 41% daňovým klínem zaměstnanců (**45,1 %** mezně) a **#1 nejrigidnějším zákoníkem práce pro stálé smlouvy v OECD** je tolik lidí na volné noze z jasného důvodu: protože chtějí.
 
@@ -829,7 +1227,7 @@ Dekonstrukce státu staví na opačném principu: neříká voličům, kolik má
 
 ## Poznámky pod čarou
 
-¹ **Přesná pásma sazby Y %:** Při dnešním výběru daní a povinných odvodů (~2,87 bil. Kč hotovostně, ~3 bil. Kč akruálně) a nezdanitelném minimu **X** = 0–250 tis. Kč vychází **Y ≈ 44–62 %** hotovostně (47–66 % akruálně) v EU-hybridu s 15% DPH a **51–66 %** v čistém teritoriálním modelu (konzervativně na domácí spotřebě 56–74 %); při zeštíhlení výběru k 1,5 bil. Kč pak **20–27 %** (resp. 28–37 %). V rámci EU zůstává vedle dvou pohlednic vynucená 15% DPH, unijní minima spotřebních daní a pravidlo pro finanční služby – podrobně v [makroekonomické studii](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla).
+¹ **Přesná pásma sazby Y %:** Při dnešním výběru daní a povinných odvodů (~2,87 bil. Kč hotovostně, ~3 bil. Kč akruálně) a nezdanitelném minimu **X** = 0–250 tis. Kč vychází při sloučení samotných přímých daní a odvodů (DPH, spotřební a ostatní daně beze změny, Scénář 2C) **Y ≈ 42–59 %**, v EU-hybridu s 15% DPH **44–62 %** hotovostně (47–66 % akruálně) a v čistém teritoriálním modelu bez DPH **51–66 %** (konzervativně na domácí spotřebě 56–74 %). Nižší cílová sazba (vedle 15% DPH zhruba **25–31 %** při **X** = 150 tis. Kč, případně méně při dalším zeštíhlení výdajů) předpokládá vyvedení zdravotnictví a průběžných důchodů mimo mzdové odvody – zdravotní pojistku a spoření na stáří si lidé platí ze svého čistého příjmu (s adresnou pomocí dole). V rámci EU zůstává vedle dvou pohlednic vynucená 15% DPH, unijní minima spotřebních daní a pravidlo pro finanční služby – podrobně v [makroekonomické studii](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla).
 
 ² **Fiskálně neutrální varianta PAQ:** Vedle hlavní varianty (+73 mld. Kč) studie uvádí i fiskálně neutrální variantu se snížením odvodů zaměstnanců o −43 mld. Kč a navýšením u OSVČ o +5 mld. Kč.
 
@@ -1161,7 +1559,7 @@ Hlavní syntézu – se všemi tabulkami, výpočty, katalogem chyb a 15 klíčo
 
 URL: https://www.dekonstrukcestatu.cz/danova-reforma
 Datum: 2026-11-24
-Aktualizováno: 2026-12-05
+Aktualizováno: 2026-12-10
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Daňová reforma podle Dekonstrukce státu
@@ -1242,7 +1640,7 @@ Podívejme se, co všechno tím vyřešíme:
 - **Žádné dvojí zdanění ani trestání investic:** Koupíte svářečku nebo kamion → odečtete hned 100 %. Naspoříte si na stáří do akcií, ETF, Bitcoinu nebo postavíte rodinnou firmu → stát už na to nikdy znovu nesáhne.
 
 ### „Počkat – a nebude státu chybět hromada peněz?“
-Státu bude vždy chybět hromada peněz – i kdyby vybíral dvakrát tolik. Tohle je ale čistý daňový model, myšlenkový experiment, jak o daních přemýšlet od nuly. Dva knoflíky (**X** a **Y %**) dokážou vybrat cokoli, jen už nikomu nedovolí schovat účet za „15% daň z příjmu“: dnešní tříbilionový stát by v čistém modelu bez DPH musel na jediném čísle přiznat sazbu **Y** kolem šedesáti procent nad minimem **X** (zahrnuje totiž i firemní a spotřební daně; přes polovinu si ostatně z průměrné mzdy skrytě bere už dnes přes odvody a DPH). Jak tenhle princip přenést do reálného Česka uprostřed EU, rozebírám samostatně v konkrétní implementaci.
+Státu bude vždy chybět hromada peněz – i kdyby vybíral dvakrát tolik. Tohle je ale čistý daňový model, myšlenkový experiment, jak o daních přemýšlet od nuly. Dva knoflíky (**X** a **Y %**) dokážou vybrat cokoli, jen už nikomu nedovolí schovat účet za „15% daň z příjmu“: dnešní tříbilionový stát by v čistém modelu bez DPH musel na jediném čísle přiznat sazbu **Y** kolem šedesáti procent nad minimem **X** (zahrnuje totiž i firemní a spotřební daně; přes polovinu si ostatně z průměrné mzdy skrytě bere už dnes přes odvody a DPH). Jak tenhle princip přenést do reálného Česka uprostřed EU, rozebírám samostatně [v konkrétní implementaci pro Česko v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu).
 
 Stát v praxi hlídá jen dvě věci: aby si podnikatel na Pohlednici 2 neodečítal soukromou dovolenou v Japonsku nebo rodinný nákup v supermarketu – a u nadnárodních korporací umělé přesuny zisků k zahraniční matce (což ostatně nejlíp řeší nízká sazba **Y %**, při které se drahé daňové akrobacie nevyplatí).
 
@@ -1264,7 +1662,7 @@ Jak by se tedy v ideálním ankapu platilo za služby, které dnes lidé plus m�
 
 Jako za **Spotify** – dobrovolným předplatným za konkrétní službu (v daňové teorii je tomu u státu technicky nejblíž **poll tax**, tedy paušální daň z hlavy, jen s tím zásadním rozdílem, že Spotify můžete odhlásit). Spotify taky nekontroluje, jestli je zákazník Bill Gates nebo vaše máma. Platíte za službu (případně za vyšší tarif). Výhoda je naprostá: **není co kontrolovat**. Žádné náklady, žádné účtenky, žádný finanční úřad. Jen jestli jste zaplatili.
 
-Namítnete: dnešní 3bilionový výběr daní a odvodů přece nejde rozpočítat rovným dílem na hlavu – hrubým dělením to vychází kolem **340 tisíc Kč ročně na každého dospělého** (zhruba **570 tisíc Kč na pracujícího**). Jenže téměř **1,8 bilionu** z toho stát lidem zase jen s obří režií posílá zpátky (důchody ~730 mld., zdravotnictví ~550 mld., školství ~290 mld., ostatní dávky ~200 mld.).
+Namítnete: dnešní 3bilionový výběr daní a odvodů přece nejde rozpočítat rovným dílem na hlavu – hrubým dělením to vychází kolem **340 tisíc Kč ročně na každého dospělého** (zhruba **570 tisíc Kč na pracujícího**). Jenže téměř **1,8 bilionu** z toho stát lidem zase jen s obří režií posílá zpátky (důchody ~740 mld., zdravotnictví ~550 mld., školství ~290 mld., ostatní dávky ~200 mld.).
 
 Kdybychom tenhle drahý přerozdělovací kolotoč vypnuli a každý si stáří, doktora i školu platil ze svých peněz napřímo, na samotné jádro státu – armádu, policii a soudy (bez obsluhy starých dluhů a silnic) – jde dnes jen zlomek, zhruba **3 tisíce Kč měsíčně na dospělého**. A to už „Spotify za stát“ najednou dává trochu smysl, ne?
 
@@ -1298,7 +1696,7 @@ Všechno ostatní – dnešní český slepenec, ale i 224stránkové návrhy na
 
 URL: https://www.dekonstrukcestatu.cz/danova-reforma/doplneni
 Datum: 2026-11-25
-Aktualizováno: 2026-12-05
+Aktualizováno: 2026-12-10
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Doplnění k článku „Daňová reforma podle Dekonstrukce státu“
@@ -1327,6 +1725,8 @@ K čemu je tedy „mzda sám sobě“? Jen aby podnikateli nepropadlo jeho lidsk
 
 A všechno nad **X** už je úplně fuk: ať si to podnikatel vyplatí jako odměnu přes Pohlednici 1, nebo jako zisk přes Pohlednici 2, vždycky zaplatí na korunu úplně stejnou daň **Y %**. Jediná práce pro daňové poradce tak bude jedna věta: „Nezapomeňte si z podnikání napsat vlastní odměnu X na Pohlednici 1.“ 😄
 
+Dokud ale běží přechodová důchodová daň nad **X** (v [kalkulačce v0.1](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#kalkulacka) 25 %), doplňuje ji u zisku vyplaceného ovládajícímu majiteli vlastní firmy vyrovnávací srážka (v0.1 33,3 % z vyplacené částky), aby odměna i výplata zisku nad **X** vyšly pořád na korunu stejně (25 % + 25 % = 50 %) – drobných akcionářů veřejně obchodovaných firem se netýká, zisk ponechaný ve firmě ji neplatí a v cílovém stavu bez důchodové daně klesne na 0 %.
+
 ---
 
 ## Doplnění #3 – Proč jsou vlastně pohlednice dvě, když tvrdím, že firma je právní fikce a existují jen lidé?
@@ -1336,7 +1736,7 @@ Ekonomicky jde pořád o **jednu** jedinou daň. Zkuste si představit, co by se
 1. **Zaměstnanec (zhruba 84 % pracujících):** Kdyby každý podával jednu univerzální pohlednici s kolonkou „náklady“, stát by měl záminku kontrolovat soukromé bankovní výpisy úplně každému. Díky tomu, že náklady patří na Pohlednici 2, zaměstnanec řeší jen 3 řádky (`mzda − X`, zbytek `× Y %`) a finančák mu nemá proč lézt do soukromí.
 2. **Akcionáři velké nebo zahraniční firmy (třeba Škoda Auto):** Představte si firmu se zahraničním vlastníkem nebo stovkami akcionářů, která navíc nechá část zisku na firemním účtu. Bez Pohlednice 2 by si každý akcionář musel doma rozpočítávat svůj podíl na tržbách, fakturách a svářečkách – nebo by zisk z Česka odešel do zahraničí úplně nezdaněný.
 
-A jak to, že to není „zdanění firmy“ jako dnes? Dnešní systém bere firmu jako samostatného poplatníka navíc: stát nejdřív zdaní zisk firmy (21 %) a pak ty samé peníze zdaní podruhé u majitele při výplatě dividendy (15 %). V modelu dvou pohlednic žádná druhá daň neexistuje. Firma na Pohlednici 2 funguje jen jako výběrčí u zdroje – podobně jako když dnes účetní odešle finančáku daň z příjmu z vaší výplaty. Za majitele tak jednou provždy odvede tu samou sazbu **Y %**, a když jim pak zisk vyplatí, přijdou jim už zdaněné peníze (**0 %**) – na svou Pohlednici 1 je vůbec nepíší.
+A jak to, že to není „zdanění firmy“ jako dnes? Dnešní systém bere firmu jako samostatného poplatníka navíc: stát nejdřív zdaní zisk firmy (21 %) a pak ty samé peníze zdaní podruhé u majitele při výplatě dividendy (15 %). V modelu dvou pohlednic žádná druhá daň neexistuje. Firma na Pohlednici 2 funguje jen jako výběrčí u zdroje – podobně jako když dnes účetní odešle finančáku daň z příjmu z vaší výplaty. Za majitele tak jednou provždy odvede tu samou sazbu **Y %**, a když jim pak zisk vyplatí, přijdou jim už zdaněné peníze (**0 %**) – na svou Pohlednici 1 je vůbec nepíší. Jedinou dočasnou výjimkou je vyrovnávací srážka u zisků vyplácených ovládajícím majitelům vlastních firem, dokud běží přechodová důchodová daň (viz [#2](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#2)).
 
 ---
 
@@ -1344,34 +1744,34 @@ A jak to, že to není „zdanění firmy“ jako dnes? Dnešní systém bere fi
 
 Záleží, odkud ty dividendy jdou – a v obou případech to sedí:
 
-1. **Česká firma (třeba ČEZ nebo rodinná s. r. o.):** Čistý peněžní tok firmy už jednou prošel plnou sazbou **Y %** na Pohlednici 2, a to od první koruny bez odpočtu minima **X** (to má každý člověk na své Pohlednici 1, ne firma). Díky 100% okamžitému odpisu investic stát nedaní normální výnos nově vloženého kapitálu (efektivně 0 %, stejně jako úspory ze zdaněné mzdy), ale plnou sazbou **Y %** daní každou korunu nadnormálního zisku (ekonomické renty). Výplata dividendy už jen přesouvá zdaněné peníze k majiteli – nejde o žádnou „díru“, každá koruna spotřeby se zdaní právě jednou.
+1. **Česká firma (třeba ČEZ nebo rodinná s. r. o.):** Čistý peněžní tok firmy už jednou prošel plnou sazbou **Y %** na Pohlednici 2, a to od první koruny bez odpočtu minima **X** (to má každý člověk na své Pohlednici 1, ne firma). Díky 100% okamžitému odpisu investic stát nedaní normální výnos nově vloženého kapitálu (efektivně 0 %, stejně jako úspory ze zdaněné mzdy), ale plnou sazbou **Y %** daní každou korunu nadnormálního zisku (ekonomické renty). Výplata dividendy už jen přesouvá zdaněné peníze k majiteli – nejde o žádnou „díru“, každá koruna spotřeby se zdaní právě jednou. Dokud běží přechodová důchodová daň, zaplatí ovládající majitel rodinné s. r. o. při výplatě navíc vyrovnávací srážku (v0.1 33,3 %), aby se mu nevyplatilo schovávat mzdu do dividend (viz [#2](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#2)); drobných akcionářů ČEZ se to netýká a v cílovém stavu bez důchodové daně srážka zmizí.
 2. **Zahraniční firma (třeba Apple v USA):** Tady český stát z Pohlednice 2 skutečně nic nedostane – a je to záměr. Model funguje na teritoriálním principu: každá země daní hodnotu tam, kde vzniká. Česko nechá Apple zdanit v USA a na oplátku si v Česku na Pohlednici 2 vybere plných **Y %** ze zisků firem v zahraničním vlastnictví tady (třeba koncernu Volkswagen za Škodovku), aniž by muselo honit akcionáře po celém světě.
 
-A není člověk žijící v Česku z akcií Applu „zadarmo“? Zisky Applu už prošly daní v USA; v čistém teritoriálním modelu sice jeho útrata ze zahraničních příjmů neplatí přímou českou daň ze spotřeby (u dovezeného zboží zdaní Pohlednice 2 jen českou obchodní marži, u místních služeb přidanou hodnotu českých firem a zaměstnanců), je to ale vědomá cena teritoriality – a v unijním hybridu ji navíc napřímo zachytí 15% DPH (viz [Doplnění #6](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#6)). Kdežto když na zahraniční akcie napaříte další daň navíc, bohatý člověk si přestěhuje daňovou rezidenci do Švýcarska nebo Dubaje a Česko z něj neuvidí ani tu útratu.
+A není člověk žijící v Česku z akcií Applu „zadarmo“? Zisky Applu už prošly daní v USA; v čistém teritoriálním modelu sice jeho útrata ze zahraničních příjmů neplatí přímou českou daň ze spotřeby (u dovezeného zboží zdaní Pohlednice 2 jen českou obchodní marži, u místních služeb přidanou hodnotu českých firem a zaměstnanců), je to ale vědomá cena teritoriality – a v unijním hybridu ji navíc napřímo zachytí jednotná DPH (v EU nejméně 15 %, viz [Doplnění #6](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#6)). Kdežto když na zahraniční akcie napaříte další daň navíc, bohatý člověk si přestěhuje daňovou rezidenci do Švýcarska nebo Dubaje a Česko z něj neuvidí ani tu útratu.
 
 ---
 
 ## Doplnění #5 – Proč si firma nemůže odečíst vyplacené dividendy jako náklad (stejně jako mzdy), aby si na ně akcionář uplatnil své X na Pohlednici 1?
 
-Zní to lákavě, ale okamžitě by se tím rozbily dvě klíčové věci – a přitom to v praxi skoro nikdo nepotřebuje:
+Zní to lákavě, ale rozbily by se tím dvě klíčové věci – a přitom to v praxi skoro nikdo nepotřebuje:
 
-1. **Zahraniční vlastníci by platili nulu:** Škoda Auto by poslala celý zisk jako dividendu do koncernu Volkswagen (formálně svému jedinému akcionáři, lucemburské *Volkswagen Finance Luxemburg S.A.*), odečetla by si ji na Pohlednici 2 jako náklad a v Česku zaplatila 0 Kč. A zahraniční vlastník žádnou českou Pohlednici 1 nemá. Česko by ze zisků zahraničních firem (automobilky, obchodní řetězce, výrobní firmy) nevybralo ani korunu. *(Banky a pojišťovny fungují na úrokovém rozpětí a pojistném, takže v modelu Hall–Rabushka vyžadují zvláštní pravidlo pro finanční služby – viz [Mechanika a okrajové případy](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady).)*
+1. **Zahraniční vlastníci by platili nulu:** Škoda Auto by poslala celý zisk jako dividendu do koncernu Volkswagen (formálně svému jedinému akcionáři, lucemburské *Volkswagen Finance Luxemburg S.A.*), odečetla by si ji na Pohlednici 2 jako náklad a v Česku zaplatila 0 Kč. A zahraniční vlastník žádnou českou Pohlednici 1 nemá. Česko by ze zisků zahraničních firem (automobilky, obchodní řetězce, výrobní firmy) nevybralo ani korunu. *(Banky a pojišťovny vydělávají na úrokovém rozpětí a na marži z pojištění, takže v modelu Hall–Rabushka vyžadují zvláštní pravidlo pro finanční služby – viz [Mechanika a okrajové případy](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady).)*
 2. **Konec jednoduchosti a soukromí:** Každý zaměstnanec, který si na stáří koupí pár akcií, by najednou musel všechny dividendy hlásit na Pohlednici 1 – a finančák by získal záminku kontrolovat soukromé investiční účty milionům lidí.
 3. **Skoro nikomu to nechybí:** Naprostá většina zaměstnanců (zhruba 84 % pracujících) si své **X** vyčerpá ze mzdy, OSVČ a majitelé vlastních firem ze své odměny. Část nebo celé **X** propadne jen tomu, kdo nemá dostatečný příjem z práce ani vlastního podnikání (například zkrácené úvazky nebo rentiéři bez práce), a žije z dividend cizích českých firem či z úroků. To je malá cena za systém bez děr a bez šmírování soukromých účtů.
 
 ---
 
-## Doplnění #6 – Zrušit DPH úplně, nebo ji v Evropě „vykuchat“ na 15 %?
+## Doplnění #6 – Zrušit DPH úplně, nebo ji v Evropě „vykuchat“ na jedinou sazbu?
 
-V čistém modelu DPH mizí úplně. Nejde ale jen o bruselský zákaz – druhou brzdou je dnešní tříbilionový stát. Čisté dvě pohlednice bez DPH jsou ideálem mimo EU a se štíhlejším státem; dokud je Česko v EU, nezbývá než z povinné DPH vykuchat všechno nad unijní minimum.
+V čistém modelu DPH mizí úplně. Nejde ale jen o bruselský zákaz – druhou brzdou je dnešní tříbilionový výběr, ve kterém zdravotnictví a průběžné důchody táhne procento ze mzdy. Čisté dvě pohlednice bez DPH jsou ideálem mimo EU; dokud je Česko v EU, zbývá z povinné DPH vykuchat snížené sazby a výjimky a nechat jedinou jednotnou sazbu. Unijní minimum je 15 %, živá ukázka [kalkulačky v0.1](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#kalkulacka) vychází při dnešním rozpočtu z 25 %.
 
 DPH je destinační daň (daní zboží v zemi zákazníka – dovoz se zdaní, vývoz ne). Dvě pohlednice jsou teritoriální daní (zdaňují práci a zisk v místě výroby). Teoreticky rozdíl časem vyrovná plovoucí kurz koruny, v dnešním tříbilionovém státě ale úplné zrušení DPH naráží na tři praktické překážky:
 
 1. **Odliv zisků při vysokém Y %:** Bez DPH vyskočí sazba **Y %** v dnešním tříbilionovém státě vysoko nad sousední země (přes 50 % podle výše **X**), což vytváří obří tlak přesouvat licence a zisky k zahraničním matkám.
-2. **Útrata ze zahraničních příjmů (politická optika):** V čistém teritoriálním modelu neplatí přímou českou daň ze spotřeby člověk žijící v Česku čistě ze zahraničních investic a nakupující z ciziny – což by v politické debatě hned sloužilo jako snadný útok. Unijně vynucená 15% DPH tuhle námitku jako vedlejší efekt z velké části zavírá.
+2. **Útrata ze zahraničních příjmů (politická optika):** V čistém teritoriálním modelu neplatí přímou českou daň ze spotřeby člověk žijící v Česku čistě ze zahraničních investic a nakupující z ciziny – což by v politické debatě hned sloužilo jako snadný útok. Unijně vynucená DPH tuhle námitku jako vedlejší efekt z velké části zavírá.
 3. **Strnulé ceny a euro:** Mzdy, nájmy i eurové vývozní zakázky se nepřepíšou přes noc – náhlý přesun stovek miliard z DPH na firmy a mzdy by vývozce bolel (a v eurozóně kurz nepruží vůbec).
 
-Konkrétní plán, jak DPH uvnitř EU „vykuchat“ na jedinou 15% sazbu, přidat dobrovolný hotovostní režim a stáhnout spotřební daně na unijní minimum, držím v [Implementaci pro Česko v rámci EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu) a detailně v podkladové studii [DPH, obchod a pět „hacků“](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky) (včetně právních paragrafů a lekce z Japonska).
+Konkrétní plán, jak DPH uvnitř EU „vykuchat“ na jedinou sazbu bez snížených sazeb (unijní minimum 15 %, ukázka v0.1 počítá s 25 %), přidat dobrovolný hotovostní režim a stáhnout spotřební daně na unijní minimum, držím v [Implementaci pro Česko v rámci EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu) a detailně v podkladové studii [DPH, obchod a pět „hacků“](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky) (včetně právních paragrafů a lekce z Japonska).
 
 ---
 
@@ -1391,12 +1791,12 @@ A pokud tržní pojišťovna vyhodnotí, že se jí něco z toho nevyplatí hlí
 
 ### 2) „Jak stát na Pohlednici 2 pohlídá, aby si podnikatel neodečítal soukromou dovolenou v Japonsku, rodinný nákup – a aby nadnárodní firmy nepřesouvaly zisky k matce?“
 
-Upřímně: stejně jako dnes – žádný zázračný nový špiclovací aparát na to neexistuje. Zásadní rozdíl je v tom, kolik věcí stát hlídá: zhruba 84 % pracujících (zaměstnanci na Pohlednici 1) neřeší náklady vůbec, a místo dnešních deseti daní, odpisových tabulek, časových testů a švarcsystému hlídá finančák u obou pohlednic jen tyhle dvě hranice (plus případnou zjednodušenou 15% DPH uvnitř EU z [Implementace v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu)).
+Upřímně: stejně jako dnes – žádný zázračný nový špiclovací aparát na to neexistuje. Rozdíl je v tom, kolik věcí stát hlídá: zhruba 84 % pracujících (zaměstnanci na Pohlednici 1) neřeší náklady vůbec, a místo dnešních deseti daní, odpisových tabulek, časových testů a švarcsystému hlídá finančák u obou pohlednic jen tyhle dvě hranice (plus jednotnou DPH bez snížených sazeb uvnitř EU z [Implementace v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu)).
 
-- **Japonsko a supermarket:** Stejnou motivaci mají majitelé firem už dnes – vytáhnout peníze ze s. r. o. jako mzdu a koupit věc s 21% DPH znamená dát státu přes 50 %, takže auta a „služebky“ řeší finančák každý den. Na Pohlednici 2 zůstává namátková kontrola s důkazním břemenem („ukažte, jak ta letenka souvisí s podnikáním“) a pravidlo, že z odměňování zaměstnanců smí firma odečíst jen **peněžní mzdy**, ne soukromé výdaje ani nepeněžní benefity (firemní byt, auto pro soukromé ježdění, stravenky). Kdyby si je odečíst mohla, platily by firmy lidi místo peněz benefity za 0 %; takhle se automaticky zdaní sazbou **Y %** rovnou u zdroje, zaměstnanec nic nevykazuje a celý dnešní stravenkový cirkus zmizí. U obchodů mezi firmami (B2B) navíc funguje zrcadlový efekt: co si firma A odečte v nákladech, musí firma B přiznat v tržbách. Na samotné Pohlednici 2 také neexistují hotovostní vratky, takže u ní na rozdíl od DPH nevznikají karusely – a u vykuchané 15% DPH z [Implementace v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu) jim aspoň ubyde víc než čtvrtina „zisku“.
+- **Japonsko a supermarket:** Stejnou motivaci mají majitelé firem už dnes – vytáhnout peníze ze s. r. o. jako mzdu a koupit věc s 21% DPH znamená dát státu přes 50 %, takže auta a „služebky“ řeší finančák každý den. Na Pohlednici 2 zůstává namátková kontrola s důkazním břemenem („ukažte, jak ta letenka souvisí s podnikáním“) a pravidlo, že z odměňování zaměstnanců smí firma odečíst jen **peněžní mzdy**, ne soukromé výdaje ani nepeněžní benefity (firemní byt, auto pro soukromé ježdění, stravenky). Kdyby si je odečíst mohla, platily by firmy lidi místo peněz benefity za 0 %; takhle se automaticky zdaní sazbou **Y %** rovnou u zdroje, zaměstnanec nic nevykazuje a celý dnešní stravenkový cirkus zmizí. U obchodů mezi firmami (B2B) navíc funguje zrcadlový efekt: co si firma A odečte v nákladech, musí firma B přiznat v tržbách. Na samotné Pohlednici 2 také neexistují hotovostní vratky, takže u ní na rozdíl od DPH nevznikají karusely. U jednotné DPH z [Implementace v EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu) aspoň zmizí arbitráž mezi sníženou a základní sazbou – a kdyby se DPH stáhla až na unijních 15 %, ubyde karuselům víc než čtvrtina „zisku“ (při 25 % jejich marže neklesne).
 - **Přesuny zisků k zahraniční matce:** Samotná Pohlednice 2 faktury za licence a „poradenství“ z Irska nevymaže – tam zůstávají pravidla převodních cen (*transfer pricing* – povinné tržní ceny mezi pobočkou a matkou) stejně jako dnes. Jeden obří trik ale zmizí automaticky: na Pohlednici 2 se neodečítají úroky z půjček (výměnou za 100% okamžitý odpis investice i na úvěr a 0 % z úroků u věřitele). Tím samo padá daňové zvýhodnění dluhu, složitá pravidla nízké kapitalizace (limity, kolik úroků si zadlužená firma smí odečíst) i vysávání zisku přes vnitroskupinové půjčky (ekonomicky obdobný pronájem či leasing strojů od matky ale dál spadá pod převodní ceny služeb).
 
-A motivace podvádět (cpát rohlíky do nákladů i přesouvat licence ven) přímo závisí na výši sazby **Y %**: jediná skutečná brzda není víc úředníků, nýbrž nízké **Y %** – tedy štíhlejší stát.
+A motivace podvádět (cpát rohlíky do nákladů i přesouvat licence ven) přímo závisí na výši sazby **Y %**: jediná skutečná brzda není víc úředníků, nýbrž nízké **Y %** – a to přinese hlavně vyvedení zdravotnictví a průběžných důchodů z procenta mzdy (vyzkoušejte si v [kalkulačce v0.1](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#kalkulacka)).
 
 Pokud bychom nechtěli hlídat vůbec nic a chtěli zrušit celý finančák, pak už zbývá jen **poll tax** (pevná daň z hlavy – povinné „předplatné státu“ nezávislé na příjmu), anebo dobrovolné předplatné bez státního monopolu (ankap).
 
@@ -1420,51 +1820,113 @@ Přesně tak – **0 %** (v článku to mám výslovně u Pohlednice 1: prodej a
 
 Dobrá zpráva: v originální pohlednici Halla a Rabushky ze Stanfordu to přesně takhle už je. K nezdanitelnému minimu **X** na dospělého se na Pohlednici 1 jednoduše přičte pevná částka za každé vyživované dítě – stačí jediný řádek navíc (`počet dětí × částka`). Žádná nová byrokracie, žádné schovávání účtenek ze školky ani složité podmínky.
 
+V živé ukázce [kalkulačky v0.1](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#kalkulacka) má dítě stejné **X** jako dospělý (250 tis. Kč ročně), za zdravotnictví se za něj platí čtvrtina dospělé částky a přechodová důchodová daň běží na samostatném řádku – dvoupříjmová čtyřčlenná rodina tak na dani **Y** neplatí ani korunu až do milionu ceny práce ročně.
+
 Zároveň ale tahle otázka přesně trefuje jednu z nejhorších deformací dnešního státu – průběžný důchodový systém (státní „letadlo“, kde dnešní pracující přímo platí dnešní důchodce):
 
 Před jeho zavedením fungovala přirozená rovnováha. Rodiče investovali do dětí obrovský čas i peníze a na stáří se mohli opřít o rodinu; kdo děti neměl, ten si z ušetřených peněz musel na stáří naspořit sám.
 
-Státní průběžný důchod tuhle rovnováhu rozbil: naprostou většinu nákladů na výchovu dětí (miliony korun, větší bydlení, roky ušlého příjmu i nižší kariérní výdělky po návratu z rodičovské) nechal na rodičích (dobu péče o dítě do 4 let stát sice v důchodu započítává jako vyloučenou dobu a přidal výchovné 500 Kč měsíčně za dítě; od roku 2027 navíc u nových důchodů nabízí za péči o první dvě děti do 3 let alternativní výpočet z průměrné mzdy, při kterém se výchovné za ně nevyplácí – i to je ale jen zlomek skutečných nákladů), zatímco finanční výnos z těch dětí znárodnil pro všechny. Až děti vyrostou a začnou pracovat, budou ze svých odvodů platit důchod úplně všem – a lidem bez kariérní přestávky a zkrácených úvazků kvůli dětem dokonce často vyšší, protože celý život odváděli víc. (Bezdětní za to samozřejmě nemůžou, tuhle chybnou motivaci vyrobil stát.)
+Státní průběžný důchod tuhle rovnováhu rozbil: naprostou většinu nákladů na výchovu dětí (miliony korun, větší bydlení, roky ušlého příjmu i nižší kariérní výdělky po návratu z rodičovské) nechal na rodičích (vyloučená doba za péči o malé dítě a výchovné 500 Kč měsíčně jsou jen zlomek skutečných nákladů), zatímco finanční výnos z těch dětí znárodnil pro všechny. Až děti vyrostou a začnou pracovat, budou ze svých odvodů platit důchod úplně všem – a lidem bez kariérní přestávky a zkrácených úvazků kvůli dětem dokonce často vyšší, protože celý život odváděli víc. (Bezdětní za to samozřejmě nemůžou, tuhle chybnou motivaci vyrobil stát.)
 
 Stát tak z dětí udělal ekonomickou přítěž – a pak se diví, že klesá porodnost a důchodový systém praská ve švech, takže na vlastní chybu lepí další složité dávky a slevy.
 
 Dokud tohle průběžné letadlo běží, vyšší nezdanitelné minimum **X** za každé dítě na Pohlednici 1 dává jasný ekonomický smysl. Dlouhodobě je ale ještě čistší samotné důchodové letadlo postupně vypnout a nechat lidem jejich vlastní peníze: na Pohlednici 1 mají veškeré úspory, akcie, prodej bytů i dědictví **0% daň navždy**, takže si každý může na stáří našetřit sám – bez závislosti na politicích i bez přetahování o cizí děti. Vypínání samozřejmě nejde ze dne na den – dnešním důchodcům zůstávají nabyté nároky, takže přechod nese postupný přechodový náklad –, ale čím dřív mladší ročníky přejdou na vlastní úspory bez daně, tím menší dluh po dnešním systému zůstane.
+
+---
+
+## Doplnění #10 – Proč bohatým nenapálit vyšší sazbu nebo milionářskou daň?
+
+Dvě pohlednice s nezdanitelným minimem **X** už progresivní jsou: do **X** neplatí nikdo ani korunu a **Y %** běží až ze zbytku, takže efektivní sazba nad **X** tvoří hladkou rostoucí hyperbolu `Y × (1 − X / příjem)`. Milionářská daň nahoře velké peníze nevybere (dnešní 23% pásmo dělá asi **0,55 %** všech daní a odvodů) a přes mzdy, investice a inflaci se vrací dolů. Celou debatu s českými daty, diagramy a příklady (včetně trestu za kolísavé příjmy) rozebírám v eseji [Milionářská daň chudým nepomáhá. Co tedy?](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy); jak vysoko **Y %** vyjde podle toho, jestli má nést i zdravotnictví a průběžné důchody, ukazuje [kalkulačka v0.1](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#kalkulacka) a [studie 03](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla).
+
+### Pod kapotou: proč nestačí nahradit schody plynulou křivkou?
+
+Častá technická námitka zní: *„Zrušme daňová pásma, ale místo rovné sazby dejme do zákona jediný hladký vzorec, kde mezní sazba s příjmem plynule roste.“* Na papíře je to jediný řádek, v praxi ale každá rostoucí mezní sazba zničí **aditivitu**.
+
+Nad minimem **X** (a na Pohlednici 2 od první koruny) platí pro jakékoli dva další příjmy `a` a `b` rovnice `Y × (a + b) = Y × a + Y × b` – daň z další koruny nezávisí na tom, kolik jste vydělali jinde. Jakmile mezní sazbu jakkoli ohnete, stane se z rovnice nerovnost `f(a + b) > f(a) + f(b)` a s ní se vrací celý daňový zákoník:
+
+1. **Konec výběru u zdroje (Pohlednice 2):** Firma nemůže za majitele odvést daň ze zisku u zdroje, protože nezná místo na křivce každého akcionáře ani zahraniční matky typu Volkswagenu u Škody Auto (viz [#3](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#3) a [#5](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#5)). U nerozděleného zisku to nevyřeší ani „digitální finančák“ sečtením příjmů po roce – musíte buď rozpočítávat zisk akcionářům domů, nebo zavést samostatnou firemní daň. Na Pohlednici 1 navíc každému s více zaměstnavateli přibude přiznání.
+2. **Rozsekávání příjmů a Bradfordův X-Tax:** Při `f(a + b) > f(a) + f(b)` se vyplatí dělit příjmy mezi firmy, roky i pracující příbuzné. U dvou pohlednic rozsekání zisku mezi deset firem neušetří ani korunu. Převod příjmu na nepracujícího příbuzného má pevný strop jediného **X** (`Y × X`) a fiktivní mzdu člověku, který pro firmu nepracuje, hlídá finanční úřad jako každý jiný fiktivní náklad, bez sporů o „obvyklou odměnu“. Nepomůže ani **Bradfordův X-Tax** (prohnutá Pohlednice 1, rovná Pohlednice 2 na horní sazbě): v rodinných s. r. o. vrací přelévání zisku do nižších mzdových pásem (viz [#2](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#2) a [Mechanika a okrajové případy](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady)).
+3. **Indexace X a neutralita úspor:** U neindexované prohnuté křivky inflace tiše posouvá lidi do vyšších mezních sazeb. U dvou pohlednic stačí každý rok automaticky indexovat jediné minimum **X**, mezní sazba **Y %** nad ním se nepohne – a díky 0 % na úspory a 100% odpisu investic stát nedaní čistě inflační „zisky“. Proměnlivá mezní sazba také rozbíjí rovnost mezi zdaněním na vstupu a až při budoucím výběru úspor (viz [#8](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#8)), takže vrací daňové časování a zvláštní penzijní obálky.
+4. **Politická ekonomie:** Jakmile lze ohýbat horní konec křivky jen pro menšinu bez dopadu na mediánového voliče, vrací se po volbách přepisování zákoníku. Jediná sazba **Y %** nad **X** naopak plní **princip obecnosti Jamese Buchanana** (viz [Kritika a protiargumenty](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty)): každé zvýšení dopadne na všechny stejně a ukáže skutečnou cenovku přerozdělování.
+
+Nejde o spor „progrese vs. žádná progrese“, ale o volbu mezi hladkou efektivní progresí přes minimum **X** a prohnutou mezní sazbou – která s jediným vzorcem vrátí zadními vrátky zpátky celý daňový zákoník.
 
 
 ---
 
 URL: https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu
 Datum: 2026-11-25
-Aktualizováno: 2026-11-30
+Aktualizováno: 2026-12-14
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Daňová reforma: Realistická implementace pro Česko v rámci EU
 
-Hlavní text [Daňová reforma podle Dekonstrukce státu](https://www.dekonstrukcestatu.cz/danova-reforma) nechávám záměrně čistý – ukazuje první principy a návod, jak o daních přemýšlet bez nánosu politických kompromisů. Tady naopak rozpracovávám druhou, praktickou vrstvu: jak stejný princip převést do realistického návrhu pro dnešní Česko uvnitř pravidel Evropské unie, tak aby obstál před právníky, ministry financí i politiky a v rámci mezinárodních smluv. Unijní daňovou harmonizaci (povinnou DPH, spotřební daně, ATAD či Pilíř 2) přitom beru jen jako zvenčí vnucený právní mantinel, nikoli jako obhajobu DPH – cílem je vše povinné ořezat na nejnižší legální minimum.
+*Dekonstrukce státu* neříká, kolik má stát přerozdělovat – výše daní a míra přerozdělování jsou v demokracii politickou volbou. Nabízí ale nejjednodušší možný daňový systém použitelný pro pravici i levici i v mantinelech EU.
 
-## Orientační sazba Y % v EU-hybridu (vedle 15% DPH a spotřebních daní)
+- **7 čísel – Místo více než 300 stran předpisů:** Celý výběr i míru přerozdělování nastaví voliči sedmi viditelnými parametry – bez skrytých odvodů a výjimek ([Pětadvacet oko bere](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#pětadvacet-oko-bere)).
+- **← | → – Pro pravici i pro levici:** Od nočního hlídače po štědré přerozdělování: po volbách stačí posunout **X** a **Y %**, ne přepisovat celý zákoník ([bipolární porucha](https://www.dekonstrukcestatu.cz/danova-reforma#2-odolnost-vůči-bipolární-poruše-státu)).
+- **1× – Jednou a jednotně:** Každá vydělaná koruna prochází daní jen jednou – stejná pravidla pro zaměstnance, OSVČ i firmy, konec [švarcsystému](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem) a paušálové loterie.
+- **100 % – Okamžitý odpis investic:** Stroje, nářadí, zásoby i vybavení hned v roce nákupu – mizí šest odpisových skupin (3–50 let), ztráty se přenášejí úročeně ([Doplnění #1](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#1)).
+- **0 % – Na odloženou spotřebu:** Úspory, úroky, akcie, bitcoin, vlastní bydlení, dědictví i prodej firmy (po doběhu důchodů) bez dvojího zdanění a daně z inflace ([Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene)).
+- **2 listy – Celé daně na dvě pohlednice:** Tři řádky pro člověka (**Pohlednice 1**) a příjmy minus skutečné výdaje pro podnikání (**Pohlednice 2** – [princip reformy](https://www.dekonstrukcestatu.cz/danova-reforma)).
 
-Při dnešním výběru daní a povinných odvodů (~3 bil. Kč, hotovostně 2 865 mld. Kč) vychází **Y ≈ 44–62 %** podle výše nezdanitelného minima **X = 0–250 tis. Kč** (konkrétně **53,4 %** při **X = 150 tis. Kč**, resp. **47–66 %** na jednotné 3bilionové akruální bázi; detailní makropropočet viz [studii Česko, EU a makročísla](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)). Dlouhodobě udržitelná sazba **20–27 %** vyžaduje postupné zeštíhlení výběru daní a povinných odvodů směrem k 1,5 bil. Kč (v dlouhodobém ustáleném stavu po doběhu dnešních důchodových závazků) – dvě pohlednice tuto skutečnou cenovku státu jen přestanou schovávat.
+## 8 klíčových okruhů implementace v EU
 
-## 6 konkrétních okruhů, které rozpracovávám
+### 01 – Jednotná DPH bez snížených sazeb + hotovostní režim
+Jediná sazba bez snížených a nulových výjimek – v živé ukázce **v0.1** výchozích **25 %**, při nižším rozpočtu či vyšším **Y** lze jít až na unijní minimum **15 %** (zůstanou jen povinná unijní osvobození včetně investičního zlata, vývoz a strop malých podniků až 85 000 EUR). Práh registrace malých podniků (v Česku 2 mil. Kč) u služeb domácnostem dál zvýhodňuje neplátce proti větším firmám – směrnice EU 2020/285 však 85 000 EUR jen dovoluje jako strop, nevnucuje ho (Švédsko má ~260 tis. Kč, Dánsko ~165 tis. Kč, Španělsko 0 EUR), a rozdíl zároveň snižuje nižší jednotná DPH (až k 15 %). K tomu v Česku dosud nevyužitý dobrovolný hotovostní režim do obratu 2 mil. EUR (~50 mil. Kč), aby menší firmy neposílaly DPH státu z nezaplacených faktur (viz [studii o DPH, obchodu a pěti „hackech“](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky)).
 
-### 01 – Jednotná „vykuchaná“ 15% DPH + hotovostní režim
-Minimum povolené směrnicí EU (jediná sazba bez snížených a nulových sazeb – zůstanou jen povinná unijní osvobození, zejména bez nároku na odpočet dle čl. 132, 135 a 136 a s nárokem na odpočet u vývozu, dodání do jiného členského státu a mezinárodní dopravy dle čl. 146, 138 a 148, dále např. osvobození dovozu a diplomatická osvobození dle čl. 143 a 151; osvobození malých podniků podle čl. 284 zůstává se stropem až 85 000 EUR) a zavedení v ČR dosud nevyužitého dobrovolného hotovostního režimu (čl. 66 písm. b) směrnice) s odkladem odpočtu podle čl. 167a do obratu 2 mil. EUR (~50 mil. Kč; od 1. 1. 2025 bez konzultace s Výborem pro DPH podle směrnice 2020/285; viz [Doplnění #6](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#6) a [studii o DPH, obchodu a pěti „hackech“](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky)).
+### 02 – Spotřební daně na dnešní úrovni nebo k unijnímu minimu
+Pohonné hmoty, energie, tabák, pivo a lihoviny lze držet na dnešním výběru (~180 mld. Kč), nebo je postupně stáhnout na povinná minima EU (~130 mld. Kč; oba režimy lze přepínat v kalkulačce výše). Kde to unijní pravidla dovolují, platí **0 %** – u tichého vína, u neharmonizovaných slazených nápojů a u elektřiny, plynu či pevných paliv pro domácnosti; žádné nové „daně z hříchu“ (viz [makroekonomickou studii Česko, EU a makročísla](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
 
-### 02 – Spotřební daně na unijní minimum (a 0 % tam, kde to EU dovoluje)
-Stažení pohonných hmot, paliv a elektřiny mimo osvobozenou spotřebu domácností, tabáku, piva a lihovin na povinné unijní minimum; nulová sazba u vína (minimum EU 0 EUR/hl), u neharmonizovaných slazených nápojů a u elektřiny, zemního plynu, uhlí a pevných paliv pro domácnosti (čl. 15 odst. 1 písm. h) směrnice 2003/96/ES; u malých nezávislých pivovarů dovoluje čl. 4 směrnice 92/83/EHS sazbu až o 50 % pod standardní národní sazbou i pod minimem); žádné nové „daně z hříchu“ (viz [makroekonomickou studii Česko, EU a makročísla](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
+### 03 – Přímé daně na dvě pohlednice a třetí cesta pro odvody
+Sloučení daně z příjmů fyzických i právnických osob do dvou pohlednic (**X** a **Y %**), konec daně z nemovitostí (silniční daň už Česko v r. 2022 omezilo na kamiony nad 12 t podle unijní směrnice Eurovignette) a nové rozpočtové určení daní pro obce (RUD). Místo staré volby „vše do vysokého Y (42–59 %), nebo hned všechno ven“ volí **v0.1** třetí cestu: pevnou platbu za zdravotnictví mimo mzdu a samostatnou důchodovou daň nad **X**, díky čemuž **Y** klesá ke **25 %** už v přechodu. Právně návrh ošetřuje tři mantinely: soulad Pohlednice 2 s unijním zákazem druhé DPH, koordinaci sociálního zabezpečení podle nařízení č. 883/2004 (formuláře A1/S1 a pendleři) přímo pro důchodovou daň i zdravotní paušál a ústavní rámec čl. 30 a 31 Listiny (viz [studii o makročíslech a právních mantinelech v ČR a EU](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
 
-### 03 – Sloučení přímých daní a odvodů do dvou pohlednic
-Sloučení daní z příjmů fyzických osob (DPFO), daní z příjmů právnických osob (DPPO) a sociálních i zdravotních odvodů do jednoho srozumitelného systému (**X** a **Y %**) při úplném zrušení majetkových daní. Návrh řeší tři klíčové právní mantinely: (1) soulad s rozsudkem Soudního dvora EU (SDEU) *Banca Popolare di Cremona* (C-475/03) k čl. 401 směrnice o DPH; (2) sladění s nařízením (ES) č. 883/2004 a judikaturou SDEU (C-34/98, C-169/98, C-623/13 *de Ruyter*): osoby s formulářem A1 kryté systémem sociálního zabezpečení v jiném členském státě nesmějí platit účelovou odvodovou složku dvakrát – zákon pro ně buď vyčlení sníženou sazbu **Y** bez odvodové části, nebo u neúčelové obecné daně **Y** vyřeší souběh zápočtem cizích povinných odvodů; (3) ústavní mantinel nálezu **Pl. ÚS 8/07** (a čl. 31 Listiny): sloučením povinných odvodů do nezastropované sazby **Y** zaniká dnešní strop vyměřovacího základu – návrh proto musí buď zachovat zásluhovou vazbu důchodu na celkový příjem vykázaný na Pohlednici 1 (bez drastických redukčních hranic), nebo provést postupný přechod k rovnému základnímu důchodu s dlouhým přechodným obdobím pro dosavadní nároky. Součástí je i přenastavení obecního rozpočtového určení daní (RUD) po zrušení daně z nemovitostí (viz [studii o makročíslech a právních mantinelech v ČR a EU](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
+### 04 – Přechodová pravidla pro firmy, úvěry a finanční sektor
+Plynulý doběh starých daňových odpisů, dřívějších ztrát, zásob a pohledávek při přechodu na 100% okamžitý odpis investic, přechodové řešení stávajících firemních úvěrů a zvláštní pravidlo pro zdanění úrokového rozpětí bank a finančního sektoru (viz [studii Mechanika a okrajové případy](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady) a [studii Česko, EU a makročísla](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
 
-### 04 – Přechodová pravidla pro firmy, úvěry, finanční sektor a důchody
-Plynulý doběh starých odpisů a daňových ztrát, přechodové řešení stávajících úvěrů, zdanění úrokového rozpětí bank a finančního sektoru a přechodné období pro důchodové nároky získané podle dosavadních povinných odvodů (viz [studii Mechanika a okrajové případy](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady) a [studii Česko, EU a makročísla](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
-
-### 05 – Soulad s evropským právem a mezinárodními smlouvami
-Smlouvy o zamezení dvojího zdanění (SZDZ), směrnice o mateřských a dceřiných společnostech (PSD), směrnice ATAD, globální minimální daň (Pilíř 2) a zápočet daně v USA (IRC § 901, tj. 26 U.S.C. § 901; viz [studii o právních mantinelech v ČR a EU](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
+### 05 – Evropské právo, mezinárodní smlouvy a přechodová srážka
+Sladění Pohlednice 2 se smlouvami o zamezení dvojího zdanění (SZDZ), směrnicí o mateřských a dceřiných společnostech (PSD), směrnicí ATAD, globální minimální daní (Pilíř 2) a americkým zápočtem daně (IRC § 901). Přechodová vyrovnávací srážka (ve **v0.1** **33,3 %** z vyplácených zisků při 25% důchodové dani) musí cílit výhradně na ovládající fyzické osoby – nikoli na mateřské korporace v EU pod ochranou PSD – a doplňují ji protizneužívací pravidla (GAAR) proti vloženým holdingům, pojistka proti obejití prodejem či likvidací podílu a mantinely stropů ve smlouvách o zamezení dvojího zdanění (často 5–15 %) u nerezidentů. Stejná pojistka po dobu důchodové daně kryje i zaměstnanecké akciové opce (ESOP), které jsou v cílovém stavu při jednotné 25% sazbě na P1 i P2 daňově neutrální; otevřeným technickým bodem přechodu zůstávají větší nepeněžní benefity (např. firemní bydlení) a přeshraniční srážka u rezidenta pojištěného v jiném státě EU (rozsudek SDEU de Ruyter, C-623/13) – obojí s koncem důchodové daně mizí. Přeshraniční koordinace sociálního zabezpečení (nařízení č. 883/2004, formulář A1) je ve **v0.1** čistší než při sloučení všeho do jedné sazby, protože zdravotnictví i důchodová daň stojí na samostatných řádcích mimo daň **Y** (viz [studii o právních mantinelech v ČR a EU](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla)).
 
 ### 06 – Obrana reformy proti politikům a lobbistům
-Poučení z toho, jak politici po roce 2004 rozložili rovnou daň na Slovensku a jak lobbistické koalice v USA opakovaně zablokovaly čistou Flat Tax (viz [studii Praxe ve světě a historie](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie)) – včetně ústavních pojistek a protijedů z dílny Dekonstrukce státu (**asignační daně** a **financování politických stran přímo voliči**).
+Poučení z toho, jak politici po roce 2004 rozložili rovnou daň na Slovensku a jak lobbistické koalice v USA opakovaně zablokovaly čistou Flat Tax (viz [studii Praxe ve světě a historie](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie)) – včetně toho, jak systém ochránit jednotnou sazbou bez výjimek a chystanými **asignačními daněmi**.
+
+### 07 – Zdravotnictví mimo mzdu, důchodová daň nad X a přechod v0.1
+Živá architektura **v0.1** v kalkulačce výše odděluje oba velké průtokové systémy od daně **Y**: zdravotnictví přechází na pevnou měsíční platbu nezávislou na příjmu (výchozích **5 000 Kč** za dospělého a čtvrtina za dítě; bez plošného doplatku pro pracující – stát hradí nepracující a adresnou záchrannou síť v hmotné nouzi dle Pl. ÚS 1/08; v rozpočtu přitom leží ~17 mld. Kč konzervativní rezervy z nevyčerpané části dětského **X**) a průběžné starobní důchody nese samostatná viditelná **důchodová daň** nad **X** pracujícího (výchozích **25 %** vybere 795 mld. Kč → důchod 27 667 Kč/měs., tedy 22 667 Kč čistě na život). Mezeru mezi mzdou a firmou při výplatě zisku dorovnává přechodová vyrovnávací srážka (33,3 %), zatímco ponechaný zisk ve firmě nese vědomě nižších **25 %** jako podporu investic a úspor (dodatečný výnos samotné vyrovnávací srážky makromodel zvlášť nezapočítává – jde o konzervativní rezervu). Rovný důchod vypočtený z důchodové daně je v kalkulačce statická rozpočtová ukázka – v reálném přechodu už přiznané vyšší důchody dobíhají podle ústavní ochrany, nové nároky mohou obsahovat podmínku pobytu při respektování pravidel koordinace a sčítání dob podle nařízení č. 883/2004 a v cílovém stavu klesá důchodová daň i srážka na **0 %** (podrobně viz esej [Milionářská daň chudým nepomáhá. Co tedy?](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#pětadvacet-oko-bere)).
+
+### 08 – Sjednocení OSVČ a zaměstnanců: ekonomická oponentura
+Kalkulačka je **statický výpočet** – nepočítá vyšší citlivost OSVČ na daňovou sazbu (Heim, 2010), tedy přesun služeb na dálku do ciziny, šedou ekonomiku ani promítnutí do cen řemesel; právě to je praktický důvod, proč nelze dlouhodobě držet ~48% zdanění práce a proč má smysl nechat průběžné důchody doběhnout k nule. Námitku smíšeného kapitálového příjmu (třeba vybavení dílny automechanika za miliony) řeší okamžitý 100% odpis na Pohlednici 2 – normální výnos nového kapitálu se daní **0 %** a případnou ztrátu si začínající firma přenáší úročeně ([Doplnění #1](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#1)). Podle **teorie druhého nejlepšího řešení** (Lipsey & Lancaster, 1956) může sjednocení daní bez uvolnění zákoníku práce ekonomice spíš uškodit – proto patří oba kroky k sobě. Rozdílné ručení (OSVČ celým majetkem vs. s. r. o.) není důvod pro daňovou slevu: jednočlennou s. r. o. lze v Česku založit se základním kapitálem od 1 Kč a může si ji za pár tisíc zřídit každý. Časovou arbitráž u firemních sazeb omezuje jednotných **25 %** od prvního dne, rodinnou arbitráž nad **X** stejná sazba na P1 i P2 (pro jednopříjmové rodiny lze zavést společné rodinné **X**), a adresné dávky mimo zákoník vyžadují majetkový test včetně ovládaných firem a plynulé ubývání bez skokové pasti chudoby.
+
+## Shrnutí celého webu na jednom místě
+
+Pro čtenáře, kteří chtějí rychlou mapu všech argumentů a odkazů napříč *Dekonstrukcí státu* na jedné stránce – osekanou na kost.
+
+## 1. Co je špatně na dnešním českém systému
+
+- **Skryté odvody a obrácená progrese:** Od první koruny mzdy zmizí 33,9 % ceny práce. Bezdětný skladník odvede 36,6 %, průměrná mzda 41,2 %, u stropu sociálních odvodů 45,7 % – a ředitel s milionem padá na 36,3 %, majitel firmy z dividendy na 32,85 % ([graf dnešního Česka](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#graf-dnesni-cesko)).
+- **Tři světy a klec zákoníku práce:** Zaměstnanci, OSVČ i firmy jedou podle jiných pravidel, Česko má nejrigidnější propouštění stálých smluv v OECD a stát pak vede policejní hon na [švarcsystém](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem).
+- **Fiskální mlha, dvojí zdanění a inflace:** Cenovka státu mizí ve stovkách stran předpisů ([fiskální mlha](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene#důvod-druhý-fiskální-mlha-a-volební-kalendář)). Kdo spoří, platí znovu z úroků, bytu i inflačního růstu cen ([cesta koruny](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene#cesta-jedné-vydělané-koruny)).
+- **Bipolární porucha státu:** Každá vláda přepisuje zákoník po minulé ([bipolární porucha](https://www.dekonstrukcestatu.cz/danova-reforma#2-odolnost-vůči-bipolární-poruše-státu)), průběžný důchod trestá rodiče ([Doplnění #9](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#9)) a jeden hlas za čtyři roky neřídí stovky agend ani plošné dotace ([Manifest](https://www.dekonstrukcestatu.cz/manifest), [filmové pobídky](https://www.dekonstrukcestatu.cz/blog/filmove-pobidky-musk-a-panek#co-s-tím)).
+
+## 2. Proč selhávají *Chytřejší daně* i milionářská daň
+
+- **Přes 30 záplat navíc:** Studie PAQ Research, CVF a IDEA zvedá celkové daně (~80 mld.), vrací EET, rozevírá DPH i oborové paušály a obsahuje 12 ověřených chyb ([srovnání za tři minuty](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane), [audit](https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori/audit)).
+- **Majetek, dědictví a „daňový ráj“:** Česko není daňový ráj pro kapitál (s firemní daní jsme na mediánu EU, schodek táhnou výdaje – [fact-check Daňový ráj Evropy](https://www.dekonstrukcestatu.cz/blog/fact-check-danovy-raj-evropy), [fact-check iROZHLASu](https://www.dekonstrukcestatu.cz/blog/danime-praci-ale-majetek-temer-vubec)). Nové majetkové a dědické daně cílí i na rodinné firmy a šperky ([od šperků až po smrt](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene#od-šperků-a-zlata-až-po-opuštění-republiky-a-smrt)).
+- **Milionářská daň a pásma:** Příplatek 23% pásma dělá ~15 mld. Kč (0,55 % výběru – dva dny z roku; [graf tenké špičky](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#graf-tenka-spicka)). Vysoká daň nahoře dopadá dolů přes mzdy, investice a inflaci ([bumerang](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#graf-bumerang)) a každé pásmo trestá kolísavé příjmy a vrací celý zákoník ([graf pokuty](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#graf-kolisavy-prijem), [Doplnění #10](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#10)).
+
+## 3. Řešení: dvě pohlednice a adresná pomoc
+
+- **Pohlednice 1 a 2 (Hall–Rabushka):** Jediné nezdanitelné minimum **X** (včetně vlastního X na dítě) a jednotná sazba **Y %** už plynulou progresi vytvářejí ([graf progrese](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#graf-hriste-progrese)). Každá koruna se daní jednou – 0 % na úspory, dividendy, akcie i dědictví ([Doplnění #2](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#2), [#8](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#8), [daně a Malý princ](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ#pejsek-a-kočička-proti-saint-exupérymu)).
+- **Adresná pomoc mimo zákoník:** Lidem v nouzi, kde minimum **X** nestačí, patří přímá adresná dávka s majetkovým testem – ne desítky slev ani snížená DPH dotující nákupy i milionářům. K tomu dobrovolný (v EU osekaný) zákoník práce a konec „daní z hříchu“ ([Doplnění #7](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni#7)).
+
+## 4. Realita v EU a tři oddělené vrstvy
+
+Kdyby jediné **Y** neslo i zdravotnictví a průběžné důchody, vyskočilo by při dnešním výběru na 42–59 % ([srovnání s dneškem](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#graf-progrese), [jak stlačit Y dolů](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#jak-stlačit-y-dolů)). Model **v0.1** proto dělí balík do tří viditelných vrstev:
+
+1. **Ostatní stát:** dvě pohlednice (X, Y %), v EU jednotná DPH (15–25 %, hotovostně do 2 mil. eur – [studie o DPH](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky)) a spotřební daně.
+2. **Zdravotnictví mimo mzdu:** pevná měsíční platba nezávislá na příjmu (děti čtvrtinu; za nepracující a lidi v nouzi platí rozpočet plnou cenu) – bez nutnosti privatizace.
+3. **Starobní důchody zvlášť:** samostatná **důchodová daň nad X** (u vlastních firem s přechodovou srážkou při výplatě zisku; ponechaný zisk platí jen Y a nové investice 0 %). S doběhem průběžného systému klesá k nule.
+
+Výchozí ukázka **Pětadvacet oko bere** (Y 25 %, DPH 25 %, X 250 tis. na pracujícího i dítě, zdravotnictví 5 000 Kč/měs. a čtvrtina za dítě, důchodová daň 25 % nad X → důchod 27 667 Kč/měs.) vybere ve statickém srovnání 2 886–3 004 mld. Kč proti dnešním 2 865 mld. Kč – a každou položku si může každý přenastavit v [kalkulačce v0.1 výše](https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu#kalkulacka) (podrobně v eseji [Pětadvacet oko bere](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#pětadvacet-oko-bere) a [Proč kalkulačka zvedla daně OSVČ](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#proč-kalkulačka-zvedla-daně-osvč-a-jednočlenným-s-r-o)).
 
 
 ---
@@ -1537,7 +1999,7 @@ Skutečná slabost studie *Chytřejší daně* vynikne až ve chvíli, kdy polo�
 
 ### Rozpor #2 (Kapitola 1 & 2 vs. Kapitola 3 & 6): Pravá ruka bere práci o `17,9 mld. Kč` méně, levá na spotřebě a majetku o `113 mld. Kč` víc – a model HDP to „nevidí“
 * **Kapitola 1 (`str. 18`)** trefně tepe absurdní kolotoč, kdy dolní pětina pracujících odvede `69 mld. Kč` a dostane zpět `5 mld. Kč` v dávkách. Celé mediální sdělení se dá shrnout jako přesun zdanění z práce a pomoc chudým.
-* **Tvrdá čísla uvnitř studie ale vyprávějí opačný příběh:**
+* **Čísla uvnitř studie ale ukazují opačný příběh:**
   * Celkové zdanění práce v `G1.5.1.A` (`str. 38`) klesne jen z `18,3 %` na **`18,2 %` HDP** (`−0,1 p. b.`; podle fiskálních čísel o `17,9 mld. Kč ≈ −0,22 p. b.`), protože snížení daní zaměstnancům (`−41,8 mld.`) z více než poloviny smaže nárůst daní OSVČ (`+23,9 mld.`, `str. 91–92`).
   * Téměř **70 % nízkopříjmových OSVČ** si z reformy nepolepší ani o 100 Kč měsíčně (alespoň o tolik si polepší jen `30,3 %`, `str. 41` pozn. 2) a v jejich vlastním grafu `G2.4.2.C` (`str. 91`) odvádí nejchudší 1. decil OSVČ i po reformě vyšší procentní sazbu (**~35 %**) než nejbohatší 10. decil OSVČ (**~30 %** – byť v absolutních korunách horní decil samozřejmě platí násobky!).
   * **Kapitola 3** vzápětí na tytéž nízkopříjmové a důchodce uvalí **`+68 mld. Kč`** na DPH a spotřebních daních (`+6 225` až `+9 035 Kč/rok` pro dolní polovinu domácností, `+2 493 Kč/rok` pro mediánovou domácnost důchodců a pečujících, `str. 123`), zdraží knihy o `21 p. b.`, sport, kulturu a lokální hospody o `9 p. b.` a spotřební daň na LPG zvýší víc než trojnásobně. Spolu s daní z nemovitostí tak mediánové domácnosti důchodců a pečujících vyskočí daně **před kompenzacemi** o **`+4 371 Kč/rok`** (`G1.5.2.B`, `str. 42, 46`) – takže vlastní inflační šok `+1,4 %` automaticky spouští zákonnou valorizaci důchodů (`−7,4 mld. Kč` dle § 67 zák. č. 155/1995 Sb.) a pro další kompenzaci zranitelných vyžaduje novelu zbrusu nové „superdávky“ (`str. 46`).

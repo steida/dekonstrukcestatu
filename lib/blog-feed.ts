@@ -1,5 +1,6 @@
 import {
   DANE_TYPOGRAFIE_DOC,
+  DANOVA_PASMA_DOC,
   type DocMeta,
   FILMOVE_POBIDKY_MUSK_PANEK_DOC,
   PITVA_PAQ_CHAPTERS,
@@ -30,6 +31,14 @@ export interface BlogFeedEntry {
 }
 
 export const BLOG_FEED: BlogFeedEntry[] = [
+  {
+    doc: DANOVA_PASMA_DOC,
+    primaryLabel: "Číst esej",
+    links: [
+      { label: "Daně na dvě pohlednice", href: "/danova-reforma" },
+      { label: "Doplnění #10 (progrese)", href: "/danova-reforma/doplneni#10" },
+    ],
+  },
   {
     doc: FILMOVE_POBIDKY_MUSK_PANEK_DOC,
     primaryLabel: "Číst esej",

@@ -62,9 +62,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                       ? "Celkové mzdy a odměny za rok"
                       : "Mzdy a odměny za rok"}
                   </span>
-                  <span className="ds-postcard__row-op">
-                    {isDetailed ? "Kč" : "+"}
-                  </span>
+                  <span className="ds-postcard__row-op">+</span>
                 </li>
                 <li className="ds-postcard__row">
                   <span>
@@ -140,7 +138,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                   <li className="ds-postcard__row">
                     <span>
                       <span className="ds-postcard__row-num">2.</span>
-                      Nákupy od jiných firem
+                      Nákupy od dodavatelů
                     </span>
                     <span className="ds-postcard__row-op ds-postcard__row-op--ink">
                       −

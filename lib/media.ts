@@ -1,3 +1,22 @@
+export interface UpcomingTalk {
+  id: string;
+  label: string;
+  whenWhere: string;
+  title: string;
+  annotation: string;
+}
+
+export const UPCOMING_TALKS: UpcomingTalk[] = [
+  {
+    id: "dekonstrukce-statu",
+    label: "Přednáška",
+    whenWhere: "Čas a místo upřesníme",
+    title: "Dekonstrukce státu",
+    annotation:
+      "Dekonstrukce státu je návod na to, jak udělat český stát nejjednodušší, nejspravedlivější a nejdemokratičtější, jak jen to lze (ale ne víc). Když už stát nemůžeme zrušit, tak ať alespoň co nejméně škodí. Současný stát je nesmírně složitý a nespravedlivý, a demokracie se tomu neofeudalismu říká jen proto, že ústavní právníci a politologové skutečnou demokracii ještě neviděli. Teorie, proč je současný stát bližší feudalismu než demokracii, bude jen trochu na začátku. Zbytek bude ryze praktický návod.",
+  },
+];
+
 export interface MediaEntry {
   outlet: string;
   date: string;

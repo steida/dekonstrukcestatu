@@ -32,7 +32,15 @@ export default function VyzkumIndexPage() {
           Pět odborných studií, které jdou za rámec úvodního článku: přesná
           mechanika a okrajové případy, zkušenosti ze světa, makroekonomické
           propočty pro Českou republiku v rámci EU, nejsilnější verze kritiky a
-          analýza DPH v mezinárodním obchodě.
+          analýza DPH v mezinárodním obchodě. Živý model pro Česko 2026 se
+          všemi sedmi čísly a dopady na domácnosti najdete v{" "}
+          <Link
+            href="/danova-reforma/implementace-eu#kalkulacka"
+            className="ds-link"
+          >
+            interaktivní kalkulačce v0.1
+          </Link>
+          .
         </p>
       </header>
 
@@ -56,8 +64,15 @@ export default function VyzkumIndexPage() {
                 >
                   Číst studii <span aria-hidden="true">→</span>
                 </Link>
-                <time dateTime={study.isoDate} className="ds-meta">
-                  <Cz>{study.date}</Cz>
+                <time
+                  dateTime={study.modifiedIsoDate ?? study.isoDate}
+                  className="ds-meta"
+                >
+                  <Cz>
+                    {study.modifiedDate
+                      ? `Aktualizováno ${study.modifiedDate}`
+                      : study.date}
+                  </Cz>
                 </time>
               </div>
             </article>

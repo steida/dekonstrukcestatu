@@ -143,12 +143,12 @@ export default function PublikacePage() {
                   <span aria-hidden="true">→</span>
                 </Link>
               </h3>
-              <span className="ds-eyebrow">Rozpracovaný návrh</span>
+              <span className="ds-eyebrow">Verze 0.1 · 14. 12. 2026</span>
             </div>
             <p className="ds-body">
-              Konkrétní právní a rozpočtová roadmapa: jednotná 15% DPH (s
-              dobrovolným hotovostním režimem do 50 mil. Kč), spotřební daně na
-              unijním minimu, přechodová pravidla a pojistky proti lobbistům.
+              Sedm parametrů v mantinelech EU, interaktivní kalkulačka pro 14
+              domácností i vlastní profil, srovnání daňových toků a osm
+              klíčových okruhů přechodu.
             </p>
           </li>
 

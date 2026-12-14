@@ -150,7 +150,7 @@ Sekce 1.6 nese ambiciózní název *Alternativní reformy a limitace návrhu*. �
    - Na str. 40 píší, že *„další pozitivní efekt, který výpočet nezahrnuje, by mohl být ekonomický růst v důsledku vyšších veřejných investic do vzdělávání a infrastruktury, které by reforma mohla financovat“* a v pozn. 1 dokonce dodávají, že *„efekt na spotřebu by mohl být celkově dokonce pozitivní, pokud by stát dodatečné příjmy promítnul ve vyšších výdajích“*.
    - Zcela však vynechávají zrcadlový efekt: **alternativní náklady 73 mld. Kč sebraných soukromému sektoru** a neefektivitu veřejných výdajů (kterou sami na str. 10 pozn. 4 u školství a vědy a na str. 22 u 83 mld. dotací připouštějí!).
 
-### 3.2 Tvrdé datové, početní a redakční chyby přímo uvnitř Kapitoly 1
+### 3.2 Datové, početní a redakční chyby přímo uvnitř Kapitoly 1
 
 Při forenzní kontrole textu a PDF tabulek v Kapitole 1 byly odhaleny následující prokazatelné chyby:
 

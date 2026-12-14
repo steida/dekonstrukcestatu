@@ -2,7 +2,7 @@
 
 Tohle je tak strašně zbytečné. Místo toho, aby lidé normálně pracovali – každý tak, jak mu vyhovuje –, stát řeší, kolik andělů se vejde na špičku jehly. Čtyři znaky závislé práce, nebo šest? Kumulativně, nebo tři z pěti? V pracovní době, nebo v určené pracovní době? Tahle „daňová angelologie“ existuje jen proto, že stát zamkl zaměstnance do klece – a pak se diví, že z ní utíkají.
 
-Přitom řešení je banální: celý zákoník práce může klidně zůstat, jen ať je **dobrovolný**. Kdo chce maximální ochranu, taxativní výpovědní důvody a jistotu, podepíše pracovní smlouvu. Kdo chce svobodu a flexibilitu, domluví se podle občanského zákoníku. A aby tuhle volbu nekřivily daně, stačí sjednotit daňová pravidla – třeba na [dvou pohlednicích](/danova-reforma) – místo policejních zákazů.
+Přitom řešení je banální: celý zákoník práce může klidně zůstat, jen ať je **dobrovolný**. Kdo chce maximální ochranu, taxativní výpovědní důvody a jistotu, podepíše pracovní smlouvu. Kdo chce svobodu a flexibilitu, domluví se podle občanského zákoníku. A aby tuhle volbu nekřivily daně, stačí sjednotit daňová pravidla – třeba na [dvou pohlednicích](/danova-reforma) – místo policejních zákazů. *(V rámci EU lze okamžitě osekat celou českou nadstavbu na unijní minimum a zrušit pokuty za švarcsystém.)*
 
 Vtip dnešní reality je, že přesně takový výběr si lidé navzdory státu částečně vynutili sami. V zemi s přes 41% daňovým klínem zaměstnanců (**45,1 %** mezně) a **#1 nejrigidnějším zákoníkem práce pro stálé smlouvy v OECD** je tolik lidí na volné noze z jasného důvodu: protože chtějí.
 

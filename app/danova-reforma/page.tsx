@@ -8,9 +8,23 @@ import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { TwoPostcards } from "@/components/TwoPostcards";
-import { DANOVA_REFORMA_DOC, VYZKUM_HR_STUDIES } from "@/lib/documents";
+import {
+  DANE_TYPOGRAFIE_DOC,
+  DANOVA_PASMA_DOC,
+  DANOVA_REFORMA_DOC,
+  PROC_STAT_DANI_UZ_ZDANENE_DOC,
+  SROVNANI_REFOREM_DOC,
+  VYZKUM_HR_STUDIES,
+} from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
+
+const RELATED_BLOG_DOCS = [
+  DANOVA_PASMA_DOC,
+  PROC_STAT_DANI_UZ_ZDANENE_DOC,
+  SROVNANI_REFOREM_DOC,
+  DANE_TYPOGRAFIE_DOC,
+] as const;
 
 export const metadata: Metadata = buildDocMetadata(DANOVA_REFORMA_DOC);
 
@@ -88,10 +102,10 @@ export default async function DanovaReformaPage() {
         >
           <p className="ds-body">
             <strong>A jak tohle provést v praxi uvnitř EU?</strong> Tento článek
-            drží čisté první principy; praktický plán pro Česko (jednotná 15%
-            DPH s dobrovolným hotovostním režimem do 50 mil. Kč, minimální
-            spotřební daně, přechodová pravidla a pojistky proti lobbistům)
-            najdete v rozpracovaném návrhu{" "}
+            drží čisté první principy; živou kalkulačku v0.1 pro Česko 2026
+            (sedm čísel včetně jednotné DPH od 15 %, zdravotnictví mimo mzdu a
+            důchodové daně) i praktický plán s právními mantinely a pojistkami
+            proti lobbistům najdete v návrhu{" "}
             <Link href="/danova-reforma/implementace-eu" className="ds-link">
               Realistická implementace pro Česko v rámci EU{" "}
               <span aria-hidden="true">→</span>
@@ -107,7 +121,7 @@ export default async function DanovaReformaPage() {
           <p className="ds-eyebrow">Pokračujte hlouběji</p>
           <div className="ds-tile-grid ds-tile-grid--2">
             <Link href="/danova-reforma/doplneni" className="ds-tile">
-              <div className="ds-eyebrow">Doplnění #1–#9</div>
+              <div className="ds-eyebrow">Doplnění #1–#10</div>
               <div className="ds-tile__title ds-bl">
                 Odpovědi na námitky z diskuse <span aria-hidden="true">→</span>
               </div>
@@ -123,6 +137,24 @@ export default async function DanovaReformaPage() {
                 <span aria-hidden="true">→</span>
               </div>
             </Link>
+          </div>
+        </nav>
+
+        {/* Related blog essays */}
+        <nav
+          aria-label="Související na blogu"
+          className="ds-continuation no-print"
+        >
+          <p className="ds-eyebrow">Související na blogu</p>
+          <div className="ds-tile-grid ds-tile-grid--2">
+            {RELATED_BLOG_DOCS.map((doc) => (
+              <Link key={doc.url} href={doc.url} className="ds-tile">
+                <div className="ds-eyebrow">{doc.category}</div>
+                <div className="ds-tile__title ds-bl">
+                  {doc.shortTitle} <span aria-hidden="true">→</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </nav>
 

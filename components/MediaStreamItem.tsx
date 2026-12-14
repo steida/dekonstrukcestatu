@@ -7,15 +7,17 @@ interface MediaStreamItemProps {
   item: MediaEntry;
   variant: "home" | "numbered";
   index?: number;
+  headingAs?: "h2" | "h3";
 }
 
 export const MediaStreamItem: FC<MediaStreamItemProps> = ({
   item,
   variant,
   index,
+  headingAs,
 }) => {
   const isHome = variant === "home";
-  const Heading = isHome ? "h3" : "h2";
+  const Heading = headingAs ?? (isHome ? "h3" : "h2");
   const note = isHome ? (item.homeNote ?? item.note) : item.note;
   const extras = item.extras ?? [];
 

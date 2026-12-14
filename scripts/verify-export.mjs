@@ -78,6 +78,7 @@ const EXPECTED_FILES = [
   "images/og-danovy-raj-evropy.png",
   "images/og-svarcsystem.png",
   "images/og-dane-typografie-a-maly-princ.png",
+  "images/og-milionarska-dan-chudym-nepomaha-co-tedy.png",
   "images/og-proc-stat-dani-uz-zdanene.png",
   "images/og-filmove-pobidky-musk-a-panek.png",
   "images/og-podpora.png",
@@ -87,6 +88,9 @@ const EXPECTED_FILES = [
   "images/daniel-steigerwald.jpg",
   "images/daniel-steigerwald.webp",
   "images/daniel-steigerwald-180.webp",
+  "images/daniel-steigerwald-hero.jpg",
+  "images/daniel-steigerwald-hero.webp",
+  "images/daniel-steigerwald-avatar.webp",
   "images/daniel-steigerwald-press.jpg",
   "images/daniel-triptych-1.webp",
   "images/daniel-triptych-2.webp",
@@ -113,6 +117,8 @@ const FORBIDDEN_INTERNAL_TOKENS = [
   // Broken curly-quote URL encoding
   "%E2%80%9C",
   "%E2%80%9D",
+  // Author's private reminders accidentally left in prose
+  "poznámka pro mě",
 ];
 
 // Public .txt files that may be named in the export; any other *.txt or any
@@ -610,11 +616,11 @@ if (fs.existsSync(pitvaPath)) {
   }
 }
 
-// 6. Verify Doplnění #1–#9 anchors in doplneni.html
+// 6. Verify Doplnění #1–#10 anchors in doplneni.html
 const doplneniPath = path.join(OUT_DIR, "danova-reforma/doplneni.html");
 if (fs.existsSync(doplneniPath)) {
   const doplneni = htmlContents.get(doplneniPath);
-  for (let n = 1; n <= 9; n++) {
+  for (let n = 1; n <= 10; n++) {
     if (!doplneni.includes(`id="${n}"`) || !doplneni.includes(`href="#${n}"`)) {
       errors.push(
         `Missing Doplnění #${n} anchor/link in out/danova-reforma/doplneni.html`,
@@ -764,6 +770,7 @@ function htmlToPlainText(html) {
     html
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      .replace(/<!--[\s\S]*?-->/g, "")
       .replace(/<\/?(?:strong|em|a|span|code|b|i)\b[^>]*>/gi, "")
       .replace(/<[^>]+>/g, " ")
       .replace(/&amp;/g, "&")
@@ -918,15 +925,11 @@ if (fs.existsSync(llmsFullPath)) {
     const llmsPlain = markdownToPlainText(implementaceEuLlmsBlock);
     const paritySegments = [
       ["title", normalizeWhitespace(implementaceEuMeta.title)],
-      ["intro", inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.intro)],
-      [
-        "rateCalloutTitle",
-        normalizeWhitespace(IMPLEMENTACE_EU_CONTENT.rateCalloutTitle),
-      ],
-      [
-        "rateCalloutBody",
-        inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.rateCalloutBody),
-      ],
+      ["lead", inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.lead)],
+      ...IMPLEMENTACE_EU_CONTENT.specHighlights.flatMap((spec) => [
+        [`spec ${spec.code} title`, normalizeWhitespace(spec.title)],
+        [`spec ${spec.code} body`, inlineNodesToPlainText(spec.body)],
+      ]),
       [
         "roadmapHeading",
         normalizeWhitespace(getImplementaceEuRoadmapHeading()),
@@ -935,6 +938,23 @@ if (fs.existsSync(llmsFullPath)) {
         [`roadmap ${item.code} title`, normalizeWhitespace(item.title)],
         [`roadmap ${item.code} body`, inlineNodesToPlainText(item.body)],
       ]),
+      [
+        "summaryHeading",
+        normalizeWhitespace(IMPLEMENTACE_EU_CONTENT.summaryHeading),
+      ],
+      [
+        "summaryIntro",
+        inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.summaryIntro),
+      ],
+      ...IMPLEMENTACE_EU_CONTENT.summaryBlocks.flatMap((block, idx) => {
+        if (block.type === "p" || block.type === "h2") {
+          return [[`summary[${idx}] (${block.type})`, inlineNodesToPlainText(block.nodes)]];
+        }
+        return block.items.map((item, itemIdx) => [
+          `summary[${idx}].${block.type}[${itemIdx}]`,
+          inlineNodesToPlainText(item),
+        ]);
+      }),
     ];
 
     for (const [label, expectedText] of paritySegments) {
@@ -1256,6 +1276,11 @@ const DIAGRAM_PAGE_EXPECTATIONS = [
     rel: "blog/proc-stat-dani-uz-zdanene.html",
     minFigures: 5,
     desc: "5 diagrams",
+  },
+  {
+    rel: "blog/milionarska-dan-chudym-nepomaha-co-tedy.html",
+    minFigures: 6,
+    desc: "4 SVG + 2 interactive diagrams",
   },
 ];
 for (const { rel, minFigures, desc } of DIAGRAM_PAGE_EXPECTATIONS) {

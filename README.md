@@ -33,17 +33,23 @@ content/
     ├── danime-praci-ale-majetek-temer-vubec.md     → /blog/danime-praci-ale-majetek-temer-vubec
     ├── fact-check-danovy-raj-evropy.md             → /blog/fact-check-danovy-raj-evropy
     ├── fact-check-svarcsystem.md                   → /blog/fact-check-svarcsystem
+    ├── milionarska-dan-chudym-nepomaha-co-tedy.md  → /blog/milionarska-dan-chudym-nepomaha-co-tedy
+    ├── filmove-pobidky-musk-a-panek.md             → /blog/filmove-pobidky-musk-a-panek
     ├── proc-stat-dani-uz-zdanene.md                → /blog/proc-stat-dani-uz-zdanene
     ├── diagrams/                                   → SVG ilustrace a diagramy k blogovým esejím
+    │   ├── bumerang-milionarske-dane.svg
     │   ├── cesta-koruny.svg
     │   ├── cesta-koruny-pohlednice.svg
     │   ├── dan-z-inflace.svg
+    │   ├── dnesni-cesko-prace-a-firmy.svg
     │   ├── fiskalni-mlha.svg
     │   ├── fixni-kolac.svg
     │   ├── matylda-hlavicka.svg
+    │   ├── pokuta-za-kolisavy-prijem.svg
     │   ├── redukce-chaosu.svg
     │   ├── schody-vs-krivka.svg
-    │   └── technicky-vykres.svg
+    │   ├── technicky-vykres.svg
+    │   └── tenka-spicka-rozpoctu.svg
     └── zjednodusovaci-a-komplikatori/              → /blog/zjednodusovaci-a-komplikatori
         ├── index.md                                → /blog/zjednodusovaci-a-komplikatori
         ├── audit.md                                → /blog/zjednodusovaci-a-komplikatori/audit

@@ -1,0 +1,820 @@
+/* ==========================================================================
+   DEKONSTRUKCE STÁTU — INTERAKTIVNÍ KALKULAČKA DVOU POHLEDNIC
+   Strict 1rlh typographic baseline grid + 0px-height inset rules (design.css)
+   ========================================================================== */
+
+.ds-calc {
+  --calc-pos: light-dark(#146c37, #68d391);
+  --calc-pos-bg: light-dark(
+    rgba(20, 108, 55, 0.08),
+    rgba(104, 211, 145, 0.13)
+  );
+  --calc-neg: var(--accent);
+  --calc-neg-bg: var(--accent-soft);
+
+  margin-block: var(--v-2);
+  padding-block: var(--v-1);
+  box-shadow: var(--rule-top-strong), var(--rule-under-strong);
+  scroll-margin-top: var(--v-2);
+}
+
+/* Snap every major vertical block inside .ds-calc to exact integer 1rlh
+   so every heading, paragraph, table, and section below .ds-calc stays locked
+   onto the document's 1rlh typographic grid with 0px drift. */
+@media screen {
+  @supports (height: calc-size(auto, size)) {
+    .ds-calc,
+    .ds-calc__head,
+    .ds-calc__deck,
+    .ds-calc__kpis,
+    .ds-calc__block-head,
+    .ds-calc__table-wrap,
+    .ds-calc__me,
+    .ds-calc__details {
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+
+    .ds-calc__table-wrap {
+      overflow-y: hidden;
+    }
+  }
+}
+
+.ds-calc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: var(--ds-gutter);
+  row-gap: var(--v-1);
+  margin-block-end: var(--v-1);
+}
+
+.ds-calc__intro {
+  color: var(--ink-muted);
+  max-width: var(--ds-measure);
+  margin-block-start: var(--v-1);
+}
+
+.ds-calc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Control deck (7 numbers + toggles) — 0px inset box-shadow frame, 0.5rlh vertical rhythm */
+.ds-calc__deck {
+  padding-block: 0.5rlh;
+  padding-inline: 1rem;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--surface);
+  margin-block-end: var(--v-1);
+}
+
+.ds-calc__section-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: var(--v-1);
+  line-height: var(--v-1);
+  margin-block-end: 0.5rlh;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ds-calc__sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  row-gap: 0.5rlh;
+}
+
+.ds-calc__slider {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 3rlh;
+  padding-block: 0.25rlh;
+  padding-inline: 0.75rem;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--surface-elevated);
+}
+
+.ds-calc__slider--wide {
+  grid-column: 1 / -1;
+}
+
+.ds-calc__slider--muted {
+  opacity: 0.72;
+}
+
+.ds-calc__slider-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  line-height: var(--v-1);
+}
+
+.ds-calc__slider-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: var(--v-1);
+  color: var(--ink);
+}
+
+.ds-calc__slider-num {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__slider-val {
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--1);
+  font-weight: 700;
+  line-height: var(--v-1);
+  color: var(--b-blue);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__slider .ds-range {
+  height: 0.75rlh;
+}
+
+.ds-calc__slider-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 0.5rem;
+  line-height: 0.75rlh;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Decision toggles */
+.ds-calc__toggles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.5rlh;
+  margin-block-start: 0.5rlh;
+  padding-block-start: 0.5rlh;
+  box-shadow: var(--rule-top-med);
+}
+
+.ds-calc__toggle-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rlh;
+  padding-block: 0.25rlh 0.5rlh;
+  padding-inline: 0.75rem;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--surface-elevated);
+  min-width: 0;
+}
+
+.ds-calc__toggle-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: var(--v-1);
+  color: var(--ink-muted);
+}
+
+.ds-calc__toggle-meta {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ds-calc__toggle-group .ds-calc__seg {
+  margin-top: auto;
+}
+
+.ds-calc__seg-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--v-1);
+  padding-block: 0;
+  padding-inline: 0.6rem;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: var(--v-1);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition:
+    box-shadow 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.ds-calc__seg-btn:not(.ds-calc__seg-btn--active):hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.ds-calc__seg-btn--active {
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.ds-calc__seg-btn--blue.ds-calc__seg-btn--active {
+  box-shadow: inset 0 0 0 1px var(--b-blue);
+  background: var(--b-blue);
+  color: light-dark(#ffffff, #141312);
+}
+
+/* KPI summary cards — exact 3rlh / 4rlh height, 0px inset rules */
+.ds-calc__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  row-gap: 0.5rlh;
+  margin-block-end: var(--v-1);
+}
+
+.ds-calc__kpi {
+  padding-block: 0.25rlh 0.5rlh;
+  padding-inline: 0.75rem;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--surface-elevated);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ds-calc__kpi--pos {
+  box-shadow:
+    inset 0 3px 0 var(--calc-pos),
+    inset 0 0 0 1px var(--border-strong);
+}
+
+.ds-calc__kpi--neg {
+  box-shadow:
+    inset 0 3px 0 var(--calc-neg),
+    inset 0 0 0 1px var(--border-strong);
+}
+
+.ds-calc__kpi--blue {
+  box-shadow:
+    inset 0 3px 0 var(--b-blue),
+    inset 0 0 0 1px var(--border-strong);
+}
+
+.ds-calc__kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: var(--v-1);
+  color: var(--ink-muted);
+}
+
+.ds-calc__kpi-val {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.45vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: var(--v-1);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__kpi-sub {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 0.75rlh;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reusable value tones */
+.ds-calc__pos {
+  color: var(--calc-pos);
+}
+
+.ds-calc__neg {
+  color: var(--calc-neg);
+}
+
+.ds-calc__blue {
+  color: var(--b-blue);
+}
+
+.ds-calc__muted {
+  color: var(--ink-muted);
+}
+
+/* Data blocks & tables — matching .ds-prose .table-wrap 1rlh baseline discipline */
+.ds-calc__block {
+  margin-block-end: var(--v-2);
+}
+
+.ds-calc__block:last-child {
+  margin-block-end: 0;
+}
+
+.ds-calc__block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: var(--ds-gutter);
+  row-gap: 0.5rlh;
+  margin-block-end: var(--v-1);
+}
+
+.ds-calc__table-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-inline: 1px solid var(--border-strong);
+  padding-block: 1px;
+  box-shadow: var(--rule-top-med), var(--rule-bottom-med);
+  background-color: var(--surface-elevated);
+  background-image:
+    linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
+    linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
+    linear-gradient(to right, var(--scroll-shadow), transparent),
+    linear-gradient(to left, var(--scroll-shadow), transparent);
+  background-position:
+    left center,
+    right center,
+    left center,
+    right center;
+  background-repeat: no-repeat;
+  background-size:
+    20px 100%,
+    20px 100%,
+    14px calc(100% - 2px),
+    14px calc(100% - 2px);
+  background-attachment: local, local, scroll, scroll;
+}
+
+@media (forced-colors: active) {
+  .ds-calc__table-wrap {
+    background-image: none;
+  }
+}
+
+.ds-calc__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-step--2);
+  line-height: var(--v-1);
+}
+
+.ds-calc__table thead {
+  background: var(--surface);
+  box-shadow: inset 0 -2px 0 var(--rule-strong);
+}
+
+.ds-calc__table th {
+  padding: 0 0.65rem;
+  height: var(--v-1);
+  line-height: var(--v-1);
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ds-calc__table th.num,
+.ds-calc__table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ds-calc__table tbody tr {
+  box-shadow: var(--rule-bottom);
+}
+
+.ds-calc__table tbody tr:last-child {
+  box-shadow: none;
+}
+
+.ds-calc__table td {
+  padding: 0.25rlh 0.65rem;
+  border: 0;
+  vertical-align: middle;
+}
+
+.ds-calc__table tr.ds-calc__row-total {
+  box-shadow: var(--rule-top-strong);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.ds-calc__table tr.ds-calc__row-total td {
+  padding-block: 0;
+  height: var(--v-1);
+  line-height: var(--v-1);
+}
+
+.ds-calc__row-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 0.85rlh;
+}
+
+.ds-calc__row-btn:hover {
+  color: var(--b-blue);
+}
+
+.ds-calc__row-note {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 0.75rlh;
+  color: var(--ink-faint);
+}
+
+.ds-calc__row-expand-icon {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--b-blue);
+  width: 0.9rem;
+  flex-shrink: 0;
+}
+
+.ds-calc__table tr.ds-calc__row-detail {
+  background: var(--surface);
+  box-shadow: var(--rule-bottom-med);
+}
+
+.ds-calc__row-detail td {
+  padding: 0.5rlh 0.85rem 0.5rlh 1.8rem;
+}
+
+.ds-calc__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rlh;
+  max-width: min(78vw, 44rem);
+  white-space: normal;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 0.85rlh;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__diff-pill {
+  display: inline-block;
+  padding: 0 0.42rem;
+  line-height: 0.85rlh;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__diff-pill--pos {
+  background: var(--calc-pos-bg);
+  color: var(--calc-pos);
+}
+
+.ds-calc__diff-pill--neg {
+  background: var(--calc-neg-bg);
+  color: var(--calc-neg);
+}
+
+.ds-calc__diff-pill--neutral {
+  background: var(--b-blue-tint);
+  color: var(--b-blue);
+}
+
+/* Personal calculator ("Kolik to bude stát mě") — 0px inset frame + blue top accent */
+.ds-calc__me {
+  padding-block: 0.5rlh var(--v-1);
+  padding-inline: 1.25rem;
+  border: 0;
+  box-shadow:
+    inset 0 4px 0 var(--b-blue),
+    inset 0 0 0 1px var(--ink);
+  background: var(--surface-elevated);
+  margin-block-end: var(--v-2);
+}
+
+.ds-calc__me-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  row-gap: 0.5rlh;
+  margin-block-start: 0.5rlh;
+}
+
+.ds-calc__me-note {
+  margin-block: 0.5rlh 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: var(--v-1);
+  color: var(--ink-muted);
+}
+
+.ds-calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.ds-calc__field-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: var(--v-1);
+  color: var(--ink-muted);
+}
+
+.ds-calc__input {
+  width: 100%;
+  height: var(--v-1);
+  padding: 0 0.55rem;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--1);
+  font-weight: 600;
+  line-height: var(--v-1);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__input:focus-visible {
+  outline: 2px solid var(--b-blue);
+  outline-offset: 1px;
+}
+
+.ds-calc__me-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  row-gap: 0.5rlh;
+  margin-block-start: var(--v-1);
+  padding-block-start: 0.5rlh;
+  box-shadow: var(--rule-top-med);
+}
+
+.ds-calc__me-card {
+  padding-block: 0.25rlh 0.5rlh;
+  padding-inline: 0.65rem;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-calc__me-card--highlight-pos {
+  box-shadow: inset 0 0 0 1px var(--calc-pos);
+  background: var(--calc-pos-bg);
+}
+
+.ds-calc__me-card--highlight-neg {
+  box-shadow: inset 0 0 0 1px var(--calc-neg);
+  background: var(--calc-neg-bg);
+}
+
+/* Disclosures ("Jak se to počítá", breakdown, source code) — exact 1rlh summary bar */
+.ds-calc__details {
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--surface-elevated);
+  margin-block-start: var(--v-1);
+}
+
+.ds-calc__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--v-1);
+  padding: 0 0.85rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  font-weight: 700;
+  line-height: var(--v-1);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  user-select: none;
+}
+
+.ds-calc__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ds-calc__summary:hover {
+  background: var(--surface);
+}
+
+.ds-calc__details[open] > .ds-calc__summary {
+  box-shadow: var(--rule-bottom);
+  background: var(--surface);
+}
+
+.ds-calc__details[open] > .ds-calc__summary .ds-calc__chev {
+  transform: rotate(180deg);
+}
+
+.ds-calc__chev {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: transform 150ms ease;
+}
+
+.ds-calc__details-body {
+  padding: 0.5rlh 1rem;
+}
+
+.ds-calc__breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ds-gutter);
+  row-gap: var(--v-1);
+}
+
+.ds-calc__kv-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-calc__kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--v-1);
+  box-shadow: var(--rule-bottom);
+  font-size: 0.84rem;
+  line-height: var(--v-1);
+}
+
+.ds-calc__kv:last-child {
+  box-shadow: none;
+}
+
+.ds-calc__kv-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__formula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rlh;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  line-height: var(--v-1);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__formula-item {
+  padding: 0.25rlh 0.75rem;
+  box-shadow: inset 3px 0 0 var(--b-blue);
+  background: var(--surface);
+}
+
+.ds-calc__formula-title {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ds-calc__formula-expr {
+  display: block;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Shiki verbatim source code viewer inside <details> — integer 14rlh viewport */
+.ds-calc__code-scroll {
+  max-height: 14rlh;
+  overflow: auto;
+  background: light-dark(var(--surface-elevated), var(--surface));
+  padding: 1px;
+}
+
+.ds-calc__code-scroll pre {
+  margin: 0;
+  padding: 0.5rlh 1rem;
+  background: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: var(--v-1);
+  tab-size: 2;
+}
+
+.ds-calc__code-scroll code {
+  display: block;
+  min-width: max-content;
+  font-family: inherit;
+}
+
+/* Responsive */
+@media (max-width: 48em) {
+  .ds-calc__kpis,
+  .ds-calc__me-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-calc__me-inputs,
+  .ds-calc__breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 38em) {
+  .ds-calc__sliders,
+  .ds-calc__toggles {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-calc__deck,
+  .ds-calc__me {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media print {
+  .ds-calc__deck,
+  .ds-calc__me {
+    break-inside: avoid;
+  }
+
+  .ds-calc__code-scroll {
+    max-height: none;
+  }
+}

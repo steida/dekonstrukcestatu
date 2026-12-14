@@ -1,0 +1,254 @@
+<svg class="svg-p3" viewBox="0 0 1600 640" role="img" aria-label="Tenká špička rozpočtu: příplatek 23% pásma daně z příjmu vynese jen asi 2 dny výběru daní a odvodů (0,55 %), protože 94,1 % zaměstnanců bere pod 100 tisíc korun hrubého měsíčně a jen ~0,8–0,9 % nad 200 tisíc." xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .svg-p3 {
+      font-family: var(--font-sans);
+      color: var(--ink);
+    }
+    .svg-p3 text {
+      font-family: var(--font-sans);
+      fill: var(--ink);
+    }
+    .svg-p3 .p3-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--accent);
+    }
+    .svg-p3 .p3-tag {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      fill: var(--ink-muted);
+    }
+    .svg-p3 .p3-sec {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      fill: var(--ink);
+    }
+    .svg-p3 .p3-month {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--ink-muted);
+    }
+    .svg-p3 .p3-seg-title {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .svg-p3 .p3-seg-val {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .svg-p3 .p3-seg-light {
+      fill: var(--surface-elevated);
+    }
+    .svg-p3 .p3-seg-dark {
+      fill: var(--ink);
+    }
+    .svg-p3 .p3-callout-head {
+      font-family: var(--font-mono);
+      font-size: 29px;
+      font-weight: 700;
+      fill: var(--accent);
+    }
+    .svg-p3 .p3-callout-body {
+      font-size: 21px;
+      fill: var(--ink);
+    }
+    .svg-p3 .p3-callout-strong {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .svg-p3 .p3-ext-title {
+      font-size: 20px;
+      font-weight: 700;
+      fill: var(--ink);
+    }
+    .svg-p3 .p3-ext-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      fill: var(--ink-muted);
+    }
+    .svg-p3 .p3-wage-top {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      fill: var(--accent);
+    }
+    .svg-p3 .p3-wage-main {
+      font-size: 22px;
+      font-weight: 700;
+      fill: var(--b-blue);
+    }
+    .svg-p3 .p3-wage-sub {
+      font-size: 20px;
+      font-weight: 600;
+      fill: var(--ink-muted);
+    }
+
+    /* ONE single Bauhaus animation: calm magnifying rays expanding the 8.5px crimson sliver into its callout */
+    @keyframes p3RayFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .svg-p3 .p3-ray {
+      stroke-dasharray: 7 7;
+      animation: p3RayFlow 1.6s linear infinite;
+    }
+
+    @media print, (prefers-reduced-motion: reduce) {
+      .svg-p3 .p3-ray {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Structural Swiss rules -->
+  <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" stroke-width="1.5" />
+  <line x1="28" y1="406" x2="1572" y2="406" stroke="var(--border)" stroke-width="1.4" />
+  <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="44" class="p3-eyebrow">TENKÁ ŠPIČKA – VÝBĚR DANÍ A ODVODŮ</text>
+  <text x="1572" y="44" text-anchor="end" class="p3-tag">MF ČR 2025 · ČSÚ 2025</text>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 01: MONEY – 365-DAY PROPORTIONAL YEAR BAR + MAGNIFIER CONE       -->
+  <!-- ===================================================================== -->
+  <text x="28" y="102" class="p3-sec">KDYBY STÁT ŽIL Z DANÍ POSTUPNĚ · 1 ROK = 2 711 MLD. KČ</text>
+
+  <!-- 12-Month Calendar Axis cleanly ABOVE the bar (y=136..151) -->
+  <g>
+    <text x="93.6" y="136" text-anchor="middle" class="p3-month">LED</text>
+    <text x="218.4" y="136" text-anchor="middle" class="p3-month">ÚNO</text>
+    <text x="343.2" y="136" text-anchor="middle" class="p3-month">BŘE</text>
+    <text x="472.2" y="136" text-anchor="middle" class="p3-month">DUB</text>
+    <text x="601.2" y="136" text-anchor="middle" class="p3-month">KVĚ</text>
+    <text x="730.2" y="136" text-anchor="middle" class="p3-month">ČVN</text>
+    <text x="859.2" y="136" text-anchor="middle" class="p3-month">ČVC</text>
+    <text x="990.4" y="136" text-anchor="middle" class="p3-month">SRP</text>
+    <text x="1119.4" y="136" text-anchor="middle" class="p3-month">ZÁŘ</text>
+    <text x="1248.4" y="136" text-anchor="middle" class="p3-month">ŘÍJ</text>
+    <text x="1377.4" y="136" text-anchor="middle" class="p3-month">LIS</text>
+    <text x="1506.4" y="136" text-anchor="middle" class="p3-month">PRO</text>
+
+    <!-- Exact 365-day calendar month dividers (31,28,31,30,31,30,31,31,30,31,30,31) -->
+    <line x1="28.0" y1="141" x2="28.0" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="159.1" y1="141" x2="159.1" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="277.6" y1="141" x2="277.6" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="408.7" y1="141" x2="408.7" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="535.6" y1="141" x2="535.6" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="666.8" y1="141" x2="666.8" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="793.7" y1="141" x2="793.7" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="924.8" y1="141" x2="924.8" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="1055.9" y1="141" x2="1055.9" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="1182.9" y1="141" x2="1182.9" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="1314.0" y1="141" x2="1314.0" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="1440.9" y1="141" x2="1440.9" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+    <line x1="1572.0" y1="141" x2="1572.0" y2="147" stroke="var(--border-strong)" stroke-width="1.2" />
+
+    <!-- Static 3-color calendar reference bar -->
+    <rect x="28.0" y="147" width="8.5" height="4" fill="var(--accent)" />
+    <rect x="36.5" y="147" width="1279.5" height="4" fill="var(--b-blue)" />
+    <rect x="1316.0" y="147" width="256.0" height="4" fill="var(--ink-muted)" />
+  </g>
+
+  <!-- Proportional 1:1 revenue strip (x=28..1572, W=1544.0 exact sum, H=82) -->
+  <g>
+    <!-- 23% bracket sliver on left start (8.5px = 0.55% of 2711.3 mld = ~2.02 days, v noci na 3. ledna) -->
+    <rect x="28.0" y="156" width="8.5" height="82" fill="var(--accent)" />
+
+    <!-- Soc. + zdrav. odvody: 1 173 mld. (43.3%) = 668.2px (x=36.5..704.7) -->
+    <rect x="36.5" y="156" width="668.2" height="82" fill="var(--surface-elevated)" />
+    <rect x="36.5" y="156" width="668.2" height="82" fill="var(--b-blue)" fill-opacity="0.88" stroke="var(--ink)" stroke-width="1.5" />
+    <text x="370.6" y="190" text-anchor="middle" class="p3-seg-title p3-seg-light">SOC. A ZDRAV. ODVODY</text>
+    <text x="370.6" y="218" text-anchor="middle" class="p3-seg-val p3-seg-light">1 173 mld. (43,3 %)</text>
+
+    <!-- DPH: 623 mld. (23.0%) = 354.8px (x=704.7..1059.5) -->
+    <rect x="704.7" y="156" width="354.8" height="82" fill="var(--surface-elevated)" />
+    <rect x="704.7" y="156" width="354.8" height="82" fill="var(--b-blue)" fill-opacity="0.46" stroke="var(--ink)" stroke-width="1.5" />
+    <text x="882.1" y="190" text-anchor="middle" class="p3-seg-title p3-seg-dark">DPH</text>
+    <text x="882.1" y="218" text-anchor="middle" class="p3-seg-val p3-seg-dark">623 mld. (23,0 %)</text>
+
+    <!-- 15% daň z příjmu: 275 mld. (10.1%) = 156.7px (x=1059.5..1216.2) -> labeled cleanly below -->
+    <rect x="1059.5" y="156" width="156.7" height="82" fill="var(--surface-elevated)" />
+    <rect x="1059.5" y="156" width="156.7" height="82" fill="var(--b-yellow)" fill-opacity="0.85" stroke="var(--ink)" stroke-width="1.5" />
+
+    <!-- Spotřební daně: 175 mld. (6.5%) = 99.8px (x=1216.2..1316.0) -> labeled cleanly below -->
+    <rect x="1216.2" y="156" width="99.8" height="82" fill="var(--surface-elevated)" />
+    <rect x="1216.2" y="156" width="99.8" height="82" fill="var(--b-yellow)" fill-opacity="0.34" stroke="var(--ink)" stroke-width="1.5" />
+
+    <!-- Firemní + ostatní: 450 mld. (16.6%) = 256.0px (x=1316.0..1572.0) -->
+    <rect x="1316.0" y="156" width="256.0" height="82" fill="var(--surface-elevated)" />
+    <rect x="1316.0" y="156" width="256.0" height="82" fill="var(--ink-muted)" fill-opacity="0.26" stroke="var(--ink)" stroke-width="1.5" />
+    <text x="1444.0" y="190" text-anchor="middle" class="p3-seg-title p3-seg-dark">FIREMNÍ + OSTATNÍ</text>
+    <text x="1444.0" y="218" text-anchor="middle" class="p3-seg-val p3-seg-dark">450 mld. (16,6 %)</text>
+
+    <!-- Clean 1.8px light seam separating crimson sliver from the blue block -->
+    <line x1="36.5" y1="155" x2="36.5" y2="239" stroke="var(--surface-elevated)" stroke-width="1.8" />
+    <!-- Outer frame on the 99.45% section so crimson left sliver stays 100% pure & uncrushed -->
+    <rect x="37.3" y="156" width="1534.7" height="82" fill="none" stroke="var(--ink)" stroke-width="1.8" />
+  </g>
+
+  <!-- ONE SINGLE ANIMATION: Corner-to-corner magnifying breakout cone from the 8.5px crimson sliver (y=238..278) -->
+  <g>
+    <polygon points="28.0,238 36.5,238 688.0,278 28.0,278" fill="var(--accent)" fill-opacity="0.07" />
+    <line x1="28.0" y1="238" x2="28.0" y2="278" stroke="var(--accent)" stroke-width="2" class="p3-ray" />
+    <line x1="36.5" y1="238" x2="688.0" y2="278" stroke="var(--accent)" stroke-width="2" class="p3-ray" />
+  </g>
+
+  <!-- Callout row: Left magnified crimson box (x=28..688, W=660) -->
+  <g>
+    <rect x="28" y="278" width="660" height="108" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
+    <text x="50" y="324" class="p3-callout-head">~2 dny z roku (0,55 %)</text>
+    <text x="50" y="362" class="p3-callout-body">Příplatek 23% pásma (<tspan class="p3-callout-strong">~15 mld. Kč</tspan>) dojde v noci na 3. ledna.</text>
+  </g>
+
+  <!-- Clean external leader callouts for the two narrow yellow segments (15% daň z příjmu & Spotřební daně) -->
+  <g>
+    <!-- 15% daň z příjmu (segment center x=1137.9) -->
+    <circle cx="1137.9" cy="238" r="3.5" fill="var(--ink)" />
+    <path d="M 1137.9,238 L 1137.9,331 L 1114,331" fill="none" stroke="var(--ink-muted)" stroke-width="1.6" />
+    <text x="1102" y="324" text-anchor="end" class="p3-ext-title">15% daň z příjmu</text>
+    <text x="1102" y="354" text-anchor="end" class="p3-ext-val">275 mld. (10,1 %)</text>
+
+    <!-- Spotřební daně (segment center x=1266.1) -->
+    <circle cx="1266.1" cy="238" r="3.5" fill="var(--ink)" />
+    <path d="M 1266.1,238 L 1266.1,331 L 1289,331" fill="none" stroke="var(--ink-muted)" stroke-width="1.6" />
+    <text x="1301" y="324" text-anchor="start" class="p3-ext-title">Spotřební daně</text>
+    <text x="1301" y="354" text-anchor="start" class="p3-ext-val">175 mld. (6,5 %)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 02: PEOPLE – WHY ONLY ~2 DAYS? (y=406..622, FULL-WIDTH 1:1)      -->
+  <!-- ===================================================================== -->
+  <text x="28" y="446" class="p3-sec">PROČ JEN ~2 DNY? HRUBÉ MZDY V ČR · MEDIÁN 44 337 KČ/MĚS.</text>
+
+  <!-- Top label strictly above bar so zero collision with 5,1% label below -->
+  <text x="28" y="488" class="p3-wage-top">↓ ~0,8–0,9 % NAD 200 TIS. KČ MĚSÍČNĚ</text>
+
+  <!-- Full-width 1:1 wage bar (x=28..1572, W=1544.0, H=58, peak-on-left vertically aligned under 0.4%!) -->
+  <g>
+    <!-- ~0.8% over 200k: 12.4px (x=28.0..40.4) -->
+    <rect x="28.0" y="502" width="12.4" height="58" fill="var(--accent)" />
+    <!-- 5.1% 100-200k: 78.7px (x=40.4..119.1) -->
+    <rect x="40.4" y="502" width="78.7" height="58" fill="var(--b-yellow)" fill-opacity="0.88" stroke="var(--ink)" stroke-width="1.4" />
+    <!-- 94.1% under 100k: 1452.9px (x=119.1..1572.0) -->
+    <rect x="119.1" y="502" width="1452.9" height="58" fill="var(--b-blue-tint)" stroke="var(--b-blue)" stroke-width="1.6" />
+    <!-- Clean light seam separating crimson 0.8% sliver -->
+    <line x1="40.4" y1="501" x2="40.4" y2="561" stroke="var(--surface-elevated)" stroke-width="1.6" />
+
+    <text x="845.5" y="539" text-anchor="middle" class="p3-wage-main">94,1 % zaměstnanců má pod 100 tis. Kč hrubého měsíčně</text>
+
+    <!-- Bottom callout for 5.1% yellow segment (center x=79.8) -->
+    <path d="M 79.8,561 L 79.8,592 L 98,592" fill="none" stroke="var(--ink-muted)" stroke-width="1.6" />
+    <text x="108" y="599" class="p3-wage-sub">5,1 % bere 100–200 tis. Kč měsíčně</text>
+  </g>
+</svg>
