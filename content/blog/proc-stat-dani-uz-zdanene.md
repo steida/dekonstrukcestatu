@@ -77,7 +77,7 @@ Politický horizont končí u příštích voleb za čtyři roky. Nová majetkov
 
 Skutečná cena dorazí teprve za pět až patnáct let: mělčí kapitálový trh, méně domácích zakladatelů a pomalejší růst mezd. To už ale v ministerských křeslech sedí jiná vláda.
 
-Učebnicový příklad leží hned za hranicemi. **Slovensko** v roce 2004 zavedlo jednoduchý systém 19/19/19, zrušilo daň z dividend i dědictví a během pár let rostlo nejrychleji v regionu. Pak ale politici při každém deficitu přilepovali nová pásma a daně – až z „Tatranského tygra“ zbyl jeden z nejkomplikovanějších daňových slepenců včetně daně z finančních transakcí (podrobně ve [studii o Slovensku](/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie#1-slovensko-20042026-od-reformy-191919-k-rozpadu-systému)).
+Učebnicový příklad leží hned za hranicemi. **Slovensko** v roce 2004 zavedlo jednoduchý systém 19/19/19, zrušilo daň z dividend i dědictví a během pár let rostlo nejrychleji v regionu. Pak ale politici při každém deficitu přilepovali nová pásma a daně – až z „Tatranského tygra“ zbyl jeden z nejkomplikovanějších daňových slepenců včetně daně z finančních transakcí (podrobně ve [studii o Slovensku](/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie#1-slovensko-2004-2026-od-reformy-19-19-19-k-rozpadu-systemu)).
 
 Francouzský stát v roce 2025 vybral nejvyšší daně v celé EU (**46 % HDP**), a přesto při veřejných výdajích přes **57 % HDP** skončil se schodkem **5,1 % HDP** (Eurostat). Bez brzdy na výdajích nové daně rozpočet samy nezachrání.
 

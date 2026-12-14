@@ -50,7 +50,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
         {
           type: "link",
           text: "Pětadvacet oko bere",
-          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#pětadvacet-oko-bere",
+          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#petadvacet-oko-bere",
         },
         ").",
       ],
@@ -68,7 +68,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
         {
           type: "link",
           text: "bipolární porucha",
-          href: "/danova-reforma#2-odolnost-vůči-bipolární-poruše-státu",
+          href: "/danova-reforma#2-odolnost-vuci-bipolarni-poruse-statu",
         },
         ").",
       ],
@@ -278,7 +278,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
         {
           type: "link",
           text: "Milionářská daň chudým nepomáhá. Co tedy?",
-          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#pětadvacet-oko-bere",
+          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#petadvacet-oko-bere",
         },
         ").",
       ],
@@ -350,13 +350,13 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
           {
             type: "link",
             text: "fiskální mlha",
-            href: "/blog/proc-stat-dani-uz-zdanene#důvod-druhý-fiskální-mlha-a-volební-kalendář",
+            href: "/blog/proc-stat-dani-uz-zdanene#duvod-druhy-fiskalni-mlha-a-volebni-kalendar",
           },
           "). Kdo spoří, platí znovu z úroků, bytu i inflačního růstu cen (",
           {
             type: "link",
             text: "cesta koruny",
-            href: "/blog/proc-stat-dani-uz-zdanene#cesta-jedné-vydělané-koruny",
+            href: "/blog/proc-stat-dani-uz-zdanene#cesta-jedne-vydelane-koruny",
           },
           ").",
         ],
@@ -366,7 +366,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
           {
             type: "link",
             text: "bipolární porucha",
-            href: "/danova-reforma#2-odolnost-vůči-bipolární-poruše-státu",
+            href: "/danova-reforma#2-odolnost-vuci-bipolarni-poruse-statu",
           },
           "), průběžný důchod trestá rodiče (",
           {
@@ -380,7 +380,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
           {
             type: "link",
             text: "filmové pobídky",
-            href: "/blog/filmove-pobidky-musk-a-panek#co-s-tím",
+            href: "/blog/filmove-pobidky-musk-a-panek#co-s-tim",
           },
           ").",
         ],
@@ -432,7 +432,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
           {
             type: "link",
             text: "od šperků až po smrt",
-            href: "/blog/proc-stat-dani-uz-zdanene#od-šperků-a-zlata-až-po-opuštění-republiky-a-smrt",
+            href: "/blog/proc-stat-dani-uz-zdanene#od-sperku-a-zlata-az-po-opusteni-republiky-a-smrt",
           },
           ").",
         ],
@@ -502,7 +502,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
           {
             type: "link",
             text: "daně a Malý princ",
-            href: "/blog/dane-typografie-a-maly-princ#pejsek-a-kočička-proti-saint-exupérymu",
+            href: "/blog/dane-typografie-a-maly-princ#pejsek-a-kocicka-proti-saint-exuperymu",
           },
           ").",
         ],
@@ -540,7 +540,7 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
         {
           type: "link",
           text: "jak stlačit Y dolů",
-          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#jak-stlačit-y-dolů",
+          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#jak-stlacit-y-dolu",
         },
         "). Model ",
         { type: "strong", text: "v0.1", mono: true },
@@ -587,13 +587,13 @@ export const IMPLEMENTACE_EU_CONTENT: ImplementaceEuContent = {
         {
           type: "link",
           text: "Pětadvacet oko bere",
-          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#pětadvacet-oko-bere",
+          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#petadvacet-oko-bere",
         },
         " a ",
         {
           type: "link",
           text: "Proč kalkulačka zvedla daně OSVČ",
-          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#proč-kalkulačka-zvedla-daně-osvč-a-jednočlenným-s-r-o",
+          href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#proc-kalkulacka-zvedla-dane-osvc-a-jednoclennym-s-r-o",
         },
         ").",
       ],

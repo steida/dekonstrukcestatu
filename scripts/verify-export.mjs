@@ -170,22 +170,80 @@ function walkFiles(dir, extensions) {
   return results;
 }
 
-function resolveInternalFile(href) {
-  const clean = href.split("#")[0].split("?")[0];
-  if (clean === "" || clean === "/") {
-    const idx = path.join(OUT_DIR, "index.html");
-    return fs.existsSync(idx) ? idx : null;
+function isExistingFile(filePath) {
+  try {
+    return fs.statSync(filePath).isFile();
+  } catch {
+    return false;
   }
-  const rel = clean.replace(/^\/+/, "");
+}
+
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#(?:39|x27);/gi, "'");
+}
+
+function resolveInternalFile(href) {
+  let pathname;
+  try {
+    const parsed = new URL(href, `${SITE_URL}/`);
+    if (parsed.origin !== SITE_URL) return null;
+    pathname = decodeURIComponent(parsed.pathname);
+  } catch {
+    return null;
+  }
+  if (pathname === "" || pathname === "/") {
+    const idx = path.join(OUT_DIR, "index.html");
+    return isExistingFile(idx) ? idx : null;
+  }
+  const rel = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+  const outPrefix = OUT_DIR.endsWith(path.sep)
+    ? OUT_DIR
+    : `${OUT_DIR}${path.sep}`;
   const candidates = [
-    path.join(OUT_DIR, rel),
-    path.join(OUT_DIR, `${rel}.html`),
-    path.join(OUT_DIR, rel, "index.html"),
+    path.resolve(OUT_DIR, rel),
+    path.resolve(OUT_DIR, `${rel}.html`),
+    path.resolve(OUT_DIR, rel, "index.html"),
   ];
   for (const c of candidates) {
-    if (fs.existsSync(c)) return c;
+    if (!c.startsWith(outPrefix)) continue;
+    if (isExistingFile(c)) return c;
   }
   return null;
+}
+
+function verifyFragment(rawFrag, targetIds, contextLabel, targetFileLabel) {
+  if (rawFrag.includes("=")) {
+    // Query-style state fragment (e.g. calculator preset #y=30&dph=19) — not a DOM id.
+    if (/[^a-zA-Z0-9_=&.-]/.test(rawFrag)) {
+      errors.push(
+        `Invalid state fragment in ${contextLabel} (must match [A-Za-z0-9_=&.-])`,
+      );
+    }
+    return;
+  }
+  if (/[^a-zA-Z0-9_-]/.test(rawFrag) || rawFrag.includes("--")) {
+    errors.push(
+      `Invalid fragment in ${contextLabel} (must match [A-Za-z0-9_-] without '--')`,
+    );
+  }
+  let frag;
+  try {
+    frag = decodeURIComponent(rawFrag);
+  } catch {
+    errors.push(`Malformed percent-encoded fragment in ${contextLabel}`);
+    return;
+  }
+  if (!targetIds || !targetIds.has(frag)) {
+    const missingDetail = targetFileLabel
+      ? ` (missing id="${frag}" in ${targetFileLabel})`
+      : "";
+    errors.push(`Broken fragment in ${contextLabel}${missingDetail}`);
+  }
 }
 
 /**
@@ -242,6 +300,7 @@ const jsFiles = fs.existsSync(nextStaticDir)
   : [];
 let checkedLinkCount = 0;
 let checkedFragmentCount = 0;
+let checkedLlmsFullFragmentCount = 0;
 let checkedJsonLdCount = 0;
 let checkedOrgLdCount = 0;
 let checkedPersonLdCount = 0;
@@ -250,13 +309,45 @@ let checkedPersonLdCount = 0;
 const htmlContents = new Map();
 const htmlIds = new Map();
 for (const filePath of htmlFiles) {
+  const rel = path.relative(OUT_DIR, filePath);
   const content = readText(filePath);
   htmlContents.set(filePath, content);
   const ids = new Set();
-  const idRe = /\bid="([^"]+)"/g;
-  let m;
-  while ((m = idRe.exec(content)) !== null) {
-    ids.add(m[1]);
+  const duplicateIds = new Set();
+  // Strip script/style bodies (keeping opening tags such as <script id="_R_">)
+  // and HTML comments so prose, code text, and RSC payloads are never parsed as tags.
+  const tagsSource = content
+    .replace(
+      /(<(script|style)\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/\2>/gi,
+      "$1",
+    )
+    .replace(/<!--[\s\S]*?-->/g, "");
+  const tagRe = /<[a-zA-Z][a-zA-Z0-9:-]*\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+  const attrRe =
+    /\s+([a-zA-Z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+)))?/g;
+  let tagMatch;
+  while ((tagMatch = tagRe.exec(tagsSource)) !== null) {
+    const attrs = tagMatch[1].replace(/\/$/, "");
+    attrRe.lastIndex = 0;
+    let attrMatch;
+    while ((attrMatch = attrRe.exec(attrs)) !== null) {
+      if (attrMatch[1].toLowerCase() !== "id") continue;
+      const id = attrMatch[2] ?? attrMatch[3] ?? attrMatch[4] ?? "";
+      if (!id) continue;
+      if (ids.has(id)) {
+        if (!duplicateIds.has(id)) {
+          duplicateIds.add(id);
+          errors.push(`Duplicate id="${id}" in out/${rel}`);
+        }
+      } else {
+        ids.add(id);
+        if (/[^a-zA-Z0-9_-]/.test(id) || id.includes("--")) {
+          errors.push(
+            `Invalid id="${id}" in out/${rel} (must match [A-Za-z0-9_-] without '--')`,
+          );
+        }
+      }
+    }
   }
   htmlIds.set(filePath, ids);
 }
@@ -321,15 +412,18 @@ for (const filePath of htmlFiles) {
   const hrefRegex = /\bhref="((?:\/|#)[^"]*)"/g;
   let match;
   while ((match = hrefRegex.exec(content)) !== null) {
-    const href = match[1];
+    const href = decodeHtmlEntities(match[1]);
     if (href.startsWith("//") || href === "#") continue;
 
     if (href.startsWith("#")) {
-      const frag = decodeURIComponent(href.slice(1));
+      const rawFrag = href.slice(1);
       checkedFragmentCount++;
-      if (!htmlIds.get(filePath).has(frag)) {
-        errors.push(`Broken same-page fragment in out/${rel}: href="${href}"`);
-      }
+      verifyFragment(
+        rawFrag,
+        htmlIds.get(filePath),
+        `out/${rel}: href="${href}"`,
+        null,
+      );
       continue;
     }
 
@@ -342,15 +436,15 @@ for (const filePath of htmlFiles) {
 
     const hashIdx = href.indexOf("#");
     if (hashIdx !== -1 && resolved.endsWith(".html")) {
-      const frag = decodeURIComponent(href.slice(hashIdx + 1));
-      if (frag) {
+      const rawFrag = href.slice(hashIdx + 1);
+      if (rawFrag) {
         checkedFragmentCount++;
-        const targetIds = htmlIds.get(resolved);
-        if (targetIds && !targetIds.has(frag)) {
-          errors.push(
-            `Broken internal fragment in out/${rel}: href="${href}" (missing id="${frag}" in out/${path.relative(OUT_DIR, resolved)})`,
-          );
-        }
+        verifyFragment(
+          rawFrag,
+          htmlIds.get(resolved),
+          `out/${rel}: href="${href}"`,
+          `out/${path.relative(OUT_DIR, resolved)}`,
+        );
       }
     }
   }
@@ -948,7 +1042,12 @@ if (fs.existsSync(llmsFullPath)) {
       ],
       ...IMPLEMENTACE_EU_CONTENT.summaryBlocks.flatMap((block, idx) => {
         if (block.type === "p" || block.type === "h2") {
-          return [[`summary[${idx}] (${block.type})`, inlineNodesToPlainText(block.nodes)]];
+          return [
+            [
+              `summary[${idx}] (${block.type})`,
+              inlineNodesToPlainText(block.nodes),
+            ],
+          ];
         }
         return block.items.map((item, itemIdx) => [
           `summary[${idx}].${block.type}[${itemIdx}]`,
@@ -999,10 +1098,14 @@ if (fs.existsSync(llmsFullPath)) {
       }
       const hashIdx = relHref.indexOf("#");
       if (hashIdx !== -1 && resolved.endsWith(".html")) {
-        const frag = decodeURIComponent(relHref.slice(hashIdx + 1));
-        if (frag && !htmlIds.get(resolved)?.has(frag)) {
-          errors.push(
-            `Broken internal fragment "${href}" in out/llms-full.txt (missing id="${frag}" in out/${path.relative(OUT_DIR, resolved)})`,
+        const rawFrag = relHref.slice(hashIdx + 1);
+        if (rawFrag) {
+          checkedLlmsFullFragmentCount++;
+          verifyFragment(
+            rawFrag,
+            htmlIds.get(resolved),
+            `out/llms-full.txt: "${href}"`,
+            `out/${path.relative(OUT_DIR, resolved)}`,
           );
         }
       }
@@ -1315,5 +1418,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
+  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} HTML + ${checkedLlmsFullFragmentCount} llms-full fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
 );

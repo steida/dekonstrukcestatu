@@ -1,14 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import {
-  type FC,
-  Fragment,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type FC, Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { replaceUrlHash } from "@/lib/history";
 import {
   DEFAULT_PETADVACITKY_CONFIG,
   DEMOGRAPHY_2026,
@@ -86,11 +80,7 @@ const Chevron: FC = () => (
     className="ds-calc__chev"
     aria-hidden="true"
   >
-    <path
-      d="m5 7.5 5 5 5-5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+    <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -153,23 +143,20 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
   useEffect(() => {
     if (!hasHydratedHashRef.current) return;
-    const nextHash = formatConfigToHash(config);
-    const currentHash = window.location.hash;
-    if (nextHash) {
-      if (currentHash !== nextHash) {
-        window.history.replaceState(
-          null,
-          "",
-          `${window.location.pathname}${window.location.search}${nextHash}`,
-        );
+    const timer = window.setTimeout(() => {
+      const nextHash = formatConfigToHash(config);
+      const currentHash = window.location.hash;
+      if (nextHash) {
+        if (currentHash !== nextHash) {
+          replaceUrlHash(nextHash);
+        }
+      } else if (currentHash.includes("=")) {
+        replaceUrlHash("#kalkulacka");
       }
-    } else if (currentHash.includes("=")) {
-      window.history.replaceState(
-        null,
-        "",
-        `${window.location.pathname}${window.location.search}#kalkulacka`,
-      );
-    }
+    }, 250);
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [config]);
 
   const handleCopyShareUrl = async () => {
@@ -358,9 +345,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           <p className="ds-body ds-calc__intro">
             <span className="ds-calc__slider-num">2)</span> Pak si sedmi čísly
             nastavte vlastní <em>Daně na dvě pohlednice</em> (pravice či levice,
-            rodiny či důchodci, nižší DPH, nebo důchodová daň stažená až na 0 %).
-            Pro začátek zkuste posunout důchodovou daň – hned uvidíte dopad na
-            výši důchodu i svou výplatu. Dole v sekci{" "}
+            rodiny či důchodci, nižší DPH, nebo důchodová daň stažená až na 0
+            %). Pro začátek zkuste posunout důchodovou daň – hned uvidíte dopad
+            na výši důchodu i svou výplatu. Dole v sekci{" "}
             <a href="#overeni-vypoctu" className="ds-link">
               Nevěřím ti, chci si to přepočítat
             </a>{" "}
@@ -449,14 +436,14 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               autoComplete="off"
               value={Math.round(config.vatRate * 100)}
               onChange={(e) => {
-                const parsed = VatRate.fromUnknown(Number(e.target.value) / 100);
+                const parsed = VatRate.fromUnknown(
+                  Number(e.target.value) / 100,
+                );
                 if (parsed.ok) updateConfig({ vatRate: parsed.value });
               }}
             />
             <div className="ds-calc__slider-sub">
-              <span>
-                výnos {fmtMld(macro.vatRevenueMld)} (dnes 660 mld.)
-              </span>
+              <span>výnos {fmtMld(macro.vatRevenueMld)} (dnes 660 mld.)</span>
             </div>
           </div>
 
@@ -482,7 +469,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               autoComplete="off"
               value={config.xWorkerYearly}
               onChange={(e) => {
-                const parsed = XWorkerYearly.fromUnknown(Number(e.target.value));
+                const parsed = XWorkerYearly.fromUnknown(
+                  Number(e.target.value),
+                );
                 if (parsed.ok) updateConfig({ xWorkerYearly: parsed.value });
               }}
             />
@@ -523,7 +512,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             <div className="ds-calc__slider-sub">
               <span>
                 jen pro daň Y · 4členná rodina{" "}
-                {fmtInt((2 * config.xWorkerYearly + 2 * config.xChildYearly) / 1000)}
+                {fmtInt(
+                  (2 * config.xWorkerYearly + 2 * config.xChildYearly) / 1000,
+                )}
                 {NBSP}tis. / rok
               </span>
             </div>
@@ -607,7 +598,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             <div className="ds-calc__slider-head">
               <label htmlFor="calc-pen" className="ds-calc__slider-title">
                 <span className="ds-calc__slider-num">07</span>
-                <span>Důchodová daň (nad X pracujícího · 0 % = cílový stav)</span>
+                <span>
+                  Důchodová daň (nad X pracujícího · 0 % = cílový stav)
+                </span>
               </label>
               <span className="ds-calc__slider-val">
                 {Math.round(config.pensionTaxRate * 100)}
@@ -653,7 +646,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {NBSP}mld.
           </span>
           <span className="ds-calc__kpi-sub">
-            dnes 2 865 mld. ({fmtSignedMld(macro.totalConsolidatedMidMld - macro.todayConsolidatedMld)} střed)
+            dnes 2 865 mld. (
+            {fmtSignedMld(
+              macro.totalConsolidatedMidMld - macro.todayConsolidatedMld,
+            )}{" "}
+            střed)
           </span>
         </div>
 
@@ -665,7 +662,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {fmtSignedMld(macro.row1BalanceMidMld)}
           </span>
           <span className="ds-calc__kpi-sub">
-            příjmy {fmtInt(macro.row1RevenueConsMld)}–{fmtInt(macro.row1RevenueHrMld)} vs. potřeba {fmtInt(macro.row1NeedTotalMld)}
+            příjmy {fmtInt(macro.row1RevenueConsMld)}–
+            {fmtInt(macro.row1RevenueHrMld)} vs. potřeba{" "}
+            {fmtInt(macro.row1NeedTotalMld)}
           </span>
         </div>
 
@@ -677,7 +676,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {fmtMld(macro.healthcare.totalSystemFundingMld)}
           </span>
           <span className="ds-calc__kpi-sub">
-            dnes 548 mld. ({fmtSignedMld(macro.healthcare.systemBalanceVsTodayMld)})
+            dnes 548 mld. (
+            {fmtSignedMld(macro.healthcare.systemBalanceVsTodayMld)})
             {isSteadyState ? " · důchodci z úspor" : ""}
           </span>
         </div>
@@ -704,7 +704,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               Dopad na konkrétní domácnosti (klikněte pro rozpis)
             </h3>
           </div>
-          <div className="ds-calc__seg" role="group" aria-label="Zobrazení rozdílu">
+          <div
+            className="ds-calc__seg"
+            role="group"
+            aria-label="Zobrazení rozdílu"
+          >
             <button
               type="button"
               className={`ds-calc__seg-btn${!showRealAfterVat ? " ds-calc__seg-btn--active" : ""}`}
@@ -834,7 +838,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
         </div>
 
-        <div className="ds-calc__seg" role="group" aria-label="Typ vašeho příjmu">
+        <div
+          className="ds-calc__seg"
+          role="group"
+          aria-label="Typ vašeho příjmu"
+        >
           {ROLE_OPTIONS.map((r) => (
             <button
               key={r.kind}
@@ -995,7 +1003,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             !(custom.kind === "sro_owner" && custom.sroRetainInFirm) && (
               <div className="ds-calc__field">
                 <span className="ds-calc__field-label">Vyživované děti</span>
-                <div className="ds-calc__seg" role="group" aria-label="Počet dětí">
+                <div
+                  className="ds-calc__seg"
+                  role="group"
+                  aria-label="Počet dětí"
+                >
                   {[0, 1, 2, 3, 4].map((n) => (
                     <button
                       key={n}
@@ -1012,12 +1024,14 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             )}
         </div>
 
-        {custom.kind === "osvc_pausal" && custom.monthlyAmount * 12 > 2_000_000 && (
-          <p className="ds-calc__me-note">
-            Roční tržby ({fmtKc(custom.monthlyAmount * 12)}) přesahují limit 2 mil. Kč pro
-            paušální daň – dnešní základna je proto spočítána s 60% výdajovým paušálem.
-          </p>
-        )}
+        {custom.kind === "osvc_pausal" &&
+          custom.monthlyAmount * 12 > 2_000_000 && (
+            <p className="ds-calc__me-note">
+              Roční tržby ({fmtKc(custom.monthlyAmount * 12)}) přesahují limit 2
+              mil. Kč pro paušální daň – dnešní základna je proto spočítána s
+              60% výdajovým paušálem.
+            </p>
+          )}
 
         {/* Výsledné dlaždice osobního výpočtu */}
         <div className="ds-calc__me-results">
@@ -1115,7 +1129,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             <p className="ds-eyebrow">Rozpočet · srovnání s rokem 2026</p>
             <h3 className="ds-h3">Tři řádky veřejných financí</h3>
           </div>
-          <div className="ds-calc__seg" role="group" aria-label="Spotřební daně">
+          <div
+            className="ds-calc__seg"
+            role="group"
+            aria-label="Spotřební daně"
+          >
             <button
               type="button"
               className={`ds-calc__seg-btn${config.exciseMode === "current" ? " ds-calc__seg-btn--active" : ""}`}
@@ -1151,9 +1169,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   <strong>Daně do rozpočtu</strong>
                   <span className="ds-calc__row-note">
                     Y {Math.round(config.yRate * 100)} %, DPH{" "}
-                    {effectiveVatDisplay}, spotřební{" "}
-                    {fmtInt(macro.exciseMld)} a poplatky{" "}
-                    {fmtInt(macro.otherFeesMld)} mld.
+                    {effectiveVatDisplay}, spotřební {fmtInt(macro.exciseMld)} a
+                    poplatky {fmtInt(macro.otherFeesMld)} mld.
                   </span>
                 </td>
                 <td className="num">{fmtMld(macro.todayRow1Mld)}</td>
@@ -1184,8 +1201,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 <td>
                   <strong>Zdravotnictví (přímo)</strong>
                   <span className="ds-calc__row-note">
-                    pracující ({fmtMld(macro.healthcare.activeAdultsMld)}) + děti
-                    ({fmtMld(macro.healthcare.childrenDirectMld)});{" "}
+                    pracující ({fmtMld(macro.healthcare.activeAdultsMld)}) +
+                    děti ({fmtMld(macro.healthcare.childrenDirectMld)});{" "}
                     {isSteadyState
                       ? `důchodci z vlastních úspor / sítě (${fmtMld(macro.healthcare.oldAgePensionersFromRow3Mld)})`
                       : `důchodci z důchodů (${fmtMld(macro.healthcare.oldAgePensionersFromRow3Mld)})`}{" "}
@@ -1195,11 +1212,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </td>
                 <td className="num">{fmtMld(macro.todayRow2Mld)}</td>
                 <td className="num">
-                  <strong>{fmtMld(macro.healthcare.directHouseholdRow2Mld)}</strong>
+                  <strong>
+                    {fmtMld(macro.healthcare.directHouseholdRow2Mld)}
+                  </strong>
                 </td>
                 <td className="num">
-                  celkem {fmtMld(macro.healthcare.totalSystemFundingMld)} vs. 548
-                  mld.
+                  celkem {fmtMld(macro.healthcare.totalSystemFundingMld)} vs.
+                  548 mld.
                 </td>
               </tr>
               <tr>
@@ -1403,15 +1422,14 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   {fmtMld(macro.xDeductedMacroMld, 1)}) ×{" "}
                   {Math.round(config.yRate * 100)} % ={" "}
                   <strong>{fmtMld(macro.yRevenueConsMld, 1)}</strong> (na přesné
-                  základně Hall–Rabushka +{fmtInt(MACRO_2026.exactHrBaseAddonMld)} mld. pak{" "}
+                  základně Hall–Rabushka +
+                  {fmtInt(MACRO_2026.exactHrBaseAddonMld)} mld. pak{" "}
                   <strong>{fmtMld(macro.yRevenueHrMld, 1)}</strong>).
                 </span>
               </div>
 
               <div className="ds-calc__formula-item">
-                <span className="ds-calc__formula-title">
-                  2. Výnos DPH
-                </span>
+                <span className="ds-calc__formula-title">2. Výnos DPH</span>
                 <span className="ds-calc__formula-expr">
                   {`${fmtInt(MACRO_2026.vatTaxableBaseNetMld)} mld. × ${Math.round(config.vatRate * 100)} % = ${fmtMld(macro.vatRevenueMld, 1)}.`}
                 </span>
@@ -1419,11 +1437,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
               <div className="ds-calc__formula-item">
                 <span className="ds-calc__formula-title">
-                  3. Zdravotnictví (10,804 mil. obyvatel v českém zdravotnictví, nulový dvojí zápočet)
+                  3. Zdravotnictví (10,804 mil. obyvatel v českém zdravotnictví,
+                  nulový dvojí zápočet)
                 </span>
                 <span className="ds-calc__formula-expr">
-                  Pracující ({fmtInt(HEALTH_DISJOINT_GROUPS_2026.activeAdultsNonOldAge)}{" "}
-                  × {fmtKc(config.healthAdultMonthly)} × 12 ={" "}
+                  Pracující (
+                  {fmtInt(HEALTH_DISJOINT_GROUPS_2026.activeAdultsNonOldAge)} ×{" "}
+                  {fmtKc(config.healthAdultMonthly)} × 12 ={" "}
                   {fmtMld(macro.healthcare.activeAdultsMld, 1)}) + děti (
                   {fmtInt(HEALTH_DISJOINT_GROUPS_2026.children0To17)} ×{" "}
                   {fmtKc(macro.healthcare.childMonthlyCzk)} × 12 ={" "}
@@ -1445,7 +1465,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
               <div className="ds-calc__formula-item">
                 <span className="ds-calc__formula-title">
-                  4. Důchodová daň a vyrovnávací srážka na dividendy vlastních firem
+                  4. Důchodová daň a vyrovnávací srážka na dividendy vlastních
+                  firem
                 </span>
                 <span className="ds-calc__formula-expr">
                   {isSteadyState

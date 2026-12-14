@@ -156,7 +156,7 @@ Kdykoli dvě menší hromádky vyjdou levněji než jedna velká, vyplatí se p�
 
 S rovnou daní **Y %** je výběr prostý: firma zdaní zisk rovnou u sebe (u zdroje, bez minima **X**) dřív, než peníze vyplatí majitelům, a tím je hotovo – nemusí zjišťovat, kolik si který z tisíců akcionářů vydělal jinde. A nezdanitelné minimum **X** uplatní člověk na své první pohlednici u hlavního zaměstnavatele (stejně jako dnes slevu na poplatníka; majitel firmy si proto jednoduše vyplatí mzdu aspoň do výše **X**). Z každého dalšího přivýdělku nad **X** se pak prostě strhne stejných **Y %** bez daňového přiznání.¹¹
 
-Jakmile ale zavedete pásma či rostoucí sazbu, jednoduchá konečná srážka u zdroje přestává fungovat – firma ani druhý zaměstnavatel neznají ostatní příjmy člověka, takže netuší, do jakého pásma spadne. Hned se vrací daňové přiznání, oddělená firemní daň i daň z dividend a stovky stránek pravidel a výjimek.¹² Navíc každá nová vláda po volbách přepisuje pásma té předchozí ([**bipolární porucha státu**](/danova-reforma#2-odolnost-vůči-bipolární-poruše-státu)).
+Jakmile ale zavedete pásma či rostoucí sazbu, jednoduchá konečná srážka u zdroje přestává fungovat – firma ani druhý zaměstnavatel neznají ostatní příjmy člověka, takže netuší, do jakého pásma spadne. Hned se vrací daňové přiznání, oddělená firemní daň i daň z dividend a stovky stránek pravidel a výjimek.¹² Navíc každá nová vláda po volbách přepisuje pásma té předchozí ([**bipolární porucha státu**](/danova-reforma#2-odolnost-vuci-bipolarni-poruse-statu)).
 
 ---
 
@@ -211,7 +211,7 @@ Pak je tu pevná měsíční platba za zdravotnictví nezávislá na příjmu �
 
 A nakonec důchody. Místo slibování dluhů stačí jediná viditelná **důchodová daň** nad X pracujícího – kolik procent se vybere, přesně tolik se rovným dílem rozdělí mezi důchodce (podobně jako na Novém Zélandu) – **sedmé číslo**.
 
-Sedm čísel – naprosté minimum pro daně, zdravotnictví a důchody v dnešní EU. Každé má svůj smysl, žádné nelze odebrat – [autor Malého prince](/blog/dane-typografie-a-maly-princ#pejsek-a-kočička-proti-saint-exupérymu) by měl radost.
+Sedm čísel – naprosté minimum pro daně, zdravotnictví a důchody v dnešní EU. Každé má svůj smysl, žádné nelze odebrat – [autor Malého prince](/blog/dane-typografie-a-maly-princ#pejsek-a-kocicka-proti-saint-exuperymu) by měl radost.
 
 Sedmička je, zdá se, něčím zvláštní číslo.
 

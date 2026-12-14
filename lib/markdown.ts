@@ -5,7 +5,6 @@ import { toString as hastToString } from "hast-util-to-string";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
-import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -19,6 +18,7 @@ import {
   rehypeCzechNbsp,
   rehypeHyphenNowrap,
 } from "./czech-typography";
+import { slugifyHeading } from "./slug";
 
 export interface TocItem {
   id: string;
@@ -109,6 +109,31 @@ function linkifyHandles(markdown: string): string {
       )
       .join(""),
   );
+}
+
+function rehypeAsciiSlug() {
+  return () => (tree: Root) => {
+    const used = new Set<string>();
+    visit(tree, "element", (node: Element) => {
+      if (typeof node.properties?.id === "string" && node.properties.id) {
+        used.add(node.properties.id);
+      }
+    });
+
+    visit(tree, "element", (node: Element) => {
+      if (!/^h[1-6]$/.test(node.tagName)) return;
+      if (typeof node.properties?.id === "string" && node.properties.id) return;
+      const base = slugifyHeading(hastToString(node).trim()) || "sekce";
+      let candidate = base;
+      let suffix = 1;
+      while (used.has(candidate)) {
+        candidate = `${base}-${suffix}`;
+        suffix++;
+      }
+      used.add(candidate);
+      node.properties = { ...node.properties, id: candidate };
+    });
+  };
 }
 
 function rehypeCustomHeadingIds(
@@ -1655,11 +1680,11 @@ export async function renderMarkdownFile(
     .use(rehypeRaw)
     .use(rehypeMarkSpacedLists())
     .use(rehypeWrapCompoundListText())
+    // Before KaTeX (so math inside headings isn't triplicated in slugs) and before rehypeCzechNbsp.
+    .use(rehypeAsciiSlug())
+    .use(rehypeCustomHeadingIds(options.customHeadingId))
     .use(rehypeKatex, { strict: false, trust: false })
     .use(rehypeFixKatexCzechDiacritics())
-    .use(rehypeSlug)
-    .use(rehypeCustomHeadingIds(options.customHeadingId))
-    // After heading ids are final, so the slugs never see U+00A0.
     .use(rehypeCzechNbsp)
     .use(rehypeLinkFootnotes())
     .use(rehypeCollectToc(toc))
