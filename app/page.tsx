@@ -61,22 +61,37 @@ export default function HomePage() {
           className="ds-hero__portrait-link"
           aria-label="Daniel Steigerwald – O autorovi a Press Kit"
         >
-          <picture className="ds-picture">
-            <source
-              media="(max-width: 63.99em)"
-              srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            />
-            <source srcSet="/images/daniel-steigerwald-hero.webp" type="image/webp" />
-            <img
-              src="/images/daniel-steigerwald-hero.jpg"
-              alt="Daniel Steigerwald – zakladatel think-tanku Dekonstrukce státu"
-              width={820}
-              height={820}
-              loading="eager"
-              fetchPriority="high"
-              className="ds-hero__portrait"
-            />
-          </picture>
+          <span className="ds-hero__portrait-frame">
+            <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--light">
+              <source
+                media="(max-width: 63.99em)"
+                srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              />
+              <img
+                src="/images/daniel-steigerwald-hero-light.webp"
+                alt="Daniel Steigerwald – zakladatel think-tanku Dekonstrukce státu"
+                width={832}
+                height={520}
+                loading="lazy"
+                className="ds-hero__portrait"
+              />
+            </picture>
+            <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--dark">
+              <source
+                media="(max-width: 63.99em)"
+                srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              />
+              <img
+                src="/images/daniel-steigerwald-hero-dark.webp"
+                alt=""
+                aria-hidden="true"
+                width={832}
+                height={520}
+                loading="lazy"
+                className="ds-hero__portrait"
+              />
+            </picture>
+          </span>
         </Link>
 
         <p className="ds-body ds-hero__byline">
@@ -86,19 +101,31 @@ export default function HomePage() {
             aria-hidden="true"
             tabIndex={-1}
           >
-            <picture className="ds-picture">
+            <picture className="ds-picture ds-hero__avatar-picture ds-hero__avatar-picture--light">
               <source
                 media="(min-width: 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               />
-              <source srcSet="/images/daniel-steigerwald-avatar.webp" type="image/webp" />
               <img
-                src="/images/daniel-steigerwald.jpg"
+                src="/images/daniel-steigerwald-avatar-light.webp"
                 alt=""
-                width={200}
-                height={200}
-                loading="eager"
-                fetchPriority="high"
+                width={320}
+                height={160}
+                loading="lazy"
+                className="ds-hero__avatar"
+              />
+            </picture>
+            <picture className="ds-picture ds-hero__avatar-picture ds-hero__avatar-picture--dark">
+              <source
+                media="(min-width: 64em)"
+                srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              />
+              <img
+                src="/images/daniel-steigerwald-avatar-dark.webp"
+                alt=""
+                width={320}
+                height={160}
+                loading="lazy"
                 className="ds-hero__avatar"
               />
             </picture>

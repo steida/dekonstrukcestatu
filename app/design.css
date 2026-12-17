@@ -1342,15 +1342,24 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 .ds-hero__avatar-link {
   flex: none;
   display: block;
+  width: var(--v-2);
+  height: var(--v-2);
+  overflow: hidden;
+}
+
+.ds-hero__avatar-picture {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .ds-hero__avatar {
   display: block;
-  width: var(--v-2);
-  height: var(--v-2);
-  object-fit: cover;
-  object-position: 50% 25%;
-  background: #141312;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  translate: 0% 0;
+  translate: random(--ds-hero-pose, -50%, 0%, 50%) 0;
 }
 
 /* A flex container is not trimmed, so the trim moves to the text beside the
@@ -1379,23 +1388,66 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   }
 }
 
-.ds-hero__portrait-link > .ds-picture {
+.ds-hero__portrait-frame {
   position: absolute;
   inset: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ds-hero__portrait-picture {
+  width: min(100cqw, calc(100cqh * 4 / 5));
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.ds-hero__portrait-picture--dark,
+.ds-hero__avatar-picture--dark {
+  display: none;
+}
+
+.dark :is(.ds-hero__portrait-picture--light, .ds-hero__avatar-picture--light) {
+  display: none;
+}
+
+.dark :is(.ds-hero__portrait-picture--dark, .ds-hero__avatar-picture--dark) {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) :is(.ds-hero__portrait-picture--light, .ds-hero__avatar-picture--light) {
+    display: none;
+  }
+
+  :root:not(.light) :is(.ds-hero__portrait-picture--dark, .ds-hero__avatar-picture--dark) {
+    display: block;
+  }
+}
+
+@media print {
+  :is(.ds-hero__portrait-picture--light, .ds-hero__avatar-picture--light) {
+    display: block !important;
+  }
+
+  :is(.ds-hero__portrait-picture--dark, .ds-hero__avatar-picture--dark) {
+    display: none !important;
+  }
 }
 
 .ds-hero__portrait {
   display: block;
-  width: 100%;
+  width: 200%;
+  max-width: none;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 25%;
-  background: #141312;
+  translate: 0% 0;
+  translate: random(--ds-hero-pose, -50%, 0%, 50%) 0;
   transition: opacity 150ms ease;
 }
 
 .ds-hero__portrait-link:hover .ds-hero__portrait {
-  opacity: 0.95;
+  opacity: 0.88;
 }
 
 @media (min-width: 64em) {
@@ -4840,6 +4892,10 @@ span.ds-section-anchor {
 
   body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-link, .ds-payment__qr-frame) {
     z-index: 20;
+  }
+
+  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-link, .ds-hero__avatar-link) {
+    background-color: var(--ds-grid-mask-bg);
   }
 
   body:has([data-grid-overlay-root]) .ds-card--flagship::after {
