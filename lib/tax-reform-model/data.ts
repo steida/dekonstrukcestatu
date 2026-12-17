@@ -1,10 +1,10 @@
 /**
- * Ověřená makroekonomická, demografická a zákonná data České republiky pro rok 2026.
+ * Vstupní data (ČSÚ, MF ČR, ČSSZ) a modelové předpoklady České republiky pro rok 2026.
  *
  * Zdroje:
- * - MF ČR: Státní rozpočet 2026 v kostce, Fiskální výhled 2026, hotovostní GFS
+ * - MF ČR: Státní rozpočet 2026 v kostce, Makroekonomická predikce (srpen/listopad 2026; rozdíl agregátů pod 0,3 %), hotovostní GFS
  * - ČSÚ: Národní účty, Struktura mezd zaměstnanců 2025 (ISPV), VŠPS 2025
- * - ČSSZ: Statistika důchodů (civilní ČSSZ + odhad silových resortů)
+ * - ČSSZ: Statistika důchodů (civilní ČSSZ k 31. 12. 2025 / VI/2026 + ~50 tis. silové resorty)
  * - MZ ČR / VZP: Hospodaření sedmi zdravotních pojišťoven 2026
  * - e-Sbírka: zák. č. 586/1992 Sb., 589/1992 Sb., 592/1992 Sb., NV č. 365/2025 Sb.
  */
@@ -42,43 +42,46 @@ export const DEMOGRAPHY_2026 = {
   populationTotal: persons(10_903_655),
   /** Přeshraniční pendleři pracující v DE/AT (v systému jiného státu dle nařízení EU 883/2004). */
   crossBorderPendlers: persons(100_000),
-  /** Tuzemská populace v českém veřejném zdravotnictví (10 903 655 − 100 000). */
+  /** Tuzemská populace v českém veřejném zdravotnictví (ČSÚ 10 903 655 − 100 000 pendlerů; oproti evidenci MZ/VZP ~10,844 mil. k jinému datu kohorty by +40 tis. pojištěnců přidalo +2,4 mld. Kč zdravotnictví). */
   domesticInsuredPop: persons(10_803_655),
-  /** Děti 0–17 let (ČSÚ). */
+  /** Děti 0–17 let – modelový odhad z dat ČSÚ (10 903 655 obyvatel k 30. 6. 2026 − 8 887 000 dospělých dle věkové struktury k 31. 12. 2025; ČSÚ k 31. 12. 2025 přímo vykazuje 2 029 164 dětí 0–17). */
   children0To17: persons(2_016_655),
-  /** Vyživované / nezaopatřené děti pro daňové minimum X (vč. studentů 18–26 v domácnosti). */
+  /** Vyživované / nezaopatřené děti pro daňové minimum X (~1,81 mil. nezletilých + ~0,24 mil. vyživovaných studentů 18–26 let s uplatněným daňovým zvýhodněním; za zletilé studenty hradí ZP stát v `nonWorkingStudents`, v osobní kalkulačce se proto pole „Vyživované děti“ vztahuje na děti do 18 let). */
   dependentChildrenForTaxX: persons(2_050_000),
-  /** Starobní důchodci celkem (ČSSZ ~2,346 mil. + ~50 tis. silové resorty). */
+  /** Tuzemští starobní důchodci celkem (civilní ČSSZ ~2,346 mil. tuzemských příjemců + ~50 tis. silové resorty; 115 631 důchodů vyplácených 111 116 příjemcům s bydlištěm v zahraničí vykazuje ČSSZ samostatně mimo tuzemský úhrn a mimo tento tuzemský model). */
   oldAgePensionersTotal: persons(2_396_000),
-  /** Příjemci všech důchodů celkem (starobní + invalidní + pozůstalostní sólo). */
-  pensionersTotal: persons(2_830_000),
+  /** Tuzemští příjemci všech důchodů celkem (2 829 884 ≈ 2 830 000 tuzemských příjemců civilní ČSSZ k 31. 12. 2025 + ~50 000 starobních důchodců silových resortů; 115 631 důchodů / 111 116 příjemců s bydlištěm v zahraničí vede ČSSZ samostatně mimo tuzemský úhrn a mimo tento model). */
+  pensionersTotal: persons(2_880_000),
   /** Nepracující studenti 18–26 let. */
   nonWorkingStudents: persons(470_000),
   /** Ostatní nepracující dospělí (rodičovská ~221 tis., nezaměstnaní ~240 tis., ostatní OBZP ~93 tis. – dnes si část platí minimální odvod sama, zde konzervativně zahrnuti pod stát). */
   otherNonWorkingAdults: persons(554_000),
-  /** Pracující celkem podle VŠPS ČSÚ (4,417 mil. zaměstnanců + 836 tis. OSVČ). */
+  /** Pracující celkem podle VŠPS ČSÚ 2025 (přesný součet 5,253 mil.: 4,425 mil. zaměstnanců + 0,828 mil. podnikatelů vč. pomáhajících členů; níže použito ČSSZ-zarovnané dělení 4,417 + 0,836 mil. – posun 8 tis. osob s ~0 mld. makro dopadem). */
   workersVsps: persons(5_253_000),
   employeesVsps: persons(4_417_000),
   osvcVsps: persons(836_000),
-  /** Osoby, za které dnes stát platí zdravotní odvod (MZ ČR / VZP 2026). */
+  /** Osoby, za které dnes stát platí zdravotní odvod (MZ ČR / VZP 2026; celkový výdaj 160,6 mld. bereme přímo z MF ČR VRP VIII/2026, nikoli násobkem 6,03 mil. × 2 188 × 12). */
   stateInsuredZp: persons(6_030_000),
 } as const;
 
-/** Disjunktní rozpad 10,804 mil. obyvatel v českém zdravotnictví (součet = přesně 10 803 655, nulový dvojí zápočet). */
+/**
+ * Rozpad 10,804 mil. pojištěnců v českém zdravotnictví s dopočtem aktivních dospělých do celku (součet = přesně 10 803 655).
+ * Pozn.: civilní ČSSZ `2 829 884` jsou výhradně tuzemští příjemci (111 116 příjemců / 115 631 důchodů v zahraničí vykazuje ČSSZ samostatně mimo tuzemský úhrn), takže tuzemská populace pojištěnců se se zahraničními důchodci nepřekrývá.
+ */
 export const HEALTH_DISJOINT_GROUPS_2026 = {
   children0To17: DEMOGRAPHY_2026.children0To17, // 2 016 655
   oldAgePensioners: DEMOGRAPHY_2026.oldAgePensionersTotal, // 2 396 000
-  /** Invalidní a sólo pozůstalostní důchodci (2 830 000 − 2 396 000 = 434 000). */
+  /** Invalidní a sólo pozůstalostní důchodci – civilní odhad ČSSZ (2 880 000 − 2 396 000 = 484 000; odečtením stejných ~50 tis. starobních důchodců silových resortů nezahrnuje zvlášť ~2,3 tis. jejich invalidních dávek [~0,14 mld. posun mezi Řádkem 1 a přímým Řádkem 2 bez vlivu na celkový výběr zdravotnictví] ani jejich samostatné pozůstalostní dávky bez vyloučení souběhů; naopak zahrnuje 41,6 tis. sirotčích důchodů s překryvem s nezletilými/studenty, což konzervativně nadhodnocuje `stateAdultsNonOldAge` a potřebu Řádku 1 nejvýše o ~2,5 mld. Kč při invariantním financování zdravotnictví 557,5 mld. Kč). */
   disabilityAndSurvivorPensioners: persons(
     DEMOGRAPHY_2026.pensionersTotal - DEMOGRAPHY_2026.oldAgePensionersTotal,
   ),
-  /** Dospělí placení státem mimo starobní důchodce: studenti (470 tis.) + ostatní nepracující (554 tis.) + invalidní/pozůstalostní (434 tis.) = 1 458 000. */
+  /** Dospělí placení státem mimo starobní důchodce: studenti (470 tis.) + ostatní nepracující (554 tis.) + invalidní/pozůstalostní (484 tis.) = 1 508 000. */
   stateAdultsNonOldAge: persons(
     DEMOGRAPHY_2026.nonWorkingStudents +
       DEMOGRAPHY_2026.otherNonWorkingAdults +
       (DEMOGRAPHY_2026.pensionersTotal - DEMOGRAPHY_2026.oldAgePensionersTotal),
   ),
-  /** Aktivní pracující dospělí mimo starobní důchodce (10 803 655 − děti − starobní − státní dospělí = 4 933 000). */
+  /** Aktivní pracující dospělí mimo starobní důchodce (10 803 655 − děti − starobní − státní dospělí = 4 883 000). */
   activeAdultsNonOldAge: persons(
     DEMOGRAPHY_2026.domesticInsuredPop -
       DEMOGRAPHY_2026.children0To17 -
@@ -90,57 +93,139 @@ export const HEALTH_DISJOINT_GROUPS_2026 = {
   ),
 } as const;
 
+const CONSUMPTION_HOUSEHOLDS_MLD = 4_268.0;
+const CONSUMPTION_GOVERNMENT_MLD = 1_816.0;
+const IMPUTED_RENT_GVA_MLD = 740.0;
+const EFFECTIVE_VAT_RATE_TODAY = 0.1875;
+
+/** Hotovostní příjmy z daní a povinných odvodů 2026 (složený zdroj, mld. Kč): 6 hlavních toků = 2 790,8 mld. přímo z MF ČR VIII/2026 (2026-08-21_VRP-Tabulka-II-Prijmy.xlsx, PID MFCRGXUJPV) + `otherTaxesMld` 82,0 mld. (složený odhad S.13 níže). */
+const REVENUES_CASH_2026 = {
+  vatMld: mld(665.5),
+  citMld: mld(361.1),
+  pitMld: mld(322.9),
+  exciseMld: mld(176.5),
+  /** Ostatní daně a poplatky celkem v konsolidovaném S.13 (složený modelový odhad 82,0 mld.): MF VRP II SR 30,9 + MF D11 obce a kraje 48,1 (DNV 24,0 + místní/správní/ostatní poplatky 16,9 + hazard 5,3 + znečišťování 1,9) + zbývající zaokrouhlený odhad ~3,0 = 82,0 mld. (ruší se 30,0 mld.: DNV ~24 + drobné ~6; zůstává 52,0 mld. – výše ponechané položky se v saldu oboustranně ruší, rozhoduje jen rušených 30,0 mld.). */
+  otherTaxesMld: mld(82.0),
+  socialCsszMld: mld(871.1),
+  healthPayersMld: mld(393.7),
+} as const;
+
+const round2 = (n: number): number => Math.round(n * 100) / 100;
+
+const TOTAL_CASH_GFS_MLD = round2(
+  REVENUES_CASH_2026.vatMld +
+    REVENUES_CASH_2026.citMld +
+    REVENUES_CASH_2026.pitMld +
+    REVENUES_CASH_2026.exciseMld +
+    REVENUES_CASH_2026.otherTaxesMld +
+    REVENUES_CASH_2026.socialCsszMld +
+    REVENUES_CASH_2026.healthPayersMld,
+);
+const TODAY_ROW2_HEALTH_DIRECT_MLD = REVENUES_CASH_2026.healthPayersMld;
+/** Zaokrouhlený modelový rozpad z celkových důchodových výdajů ~740 mld. Kč (schválený rozpočet MF 2026 FIN 1-12 OSS § 4111 má 622,85 mld. vč. 0,42 mld. poštovného a výplat do zahraničí, samotné dávky 622,43 mld., a § 4112–4117 invalidní/pozůstalostní 116,72 mld.; nový důchod v Řádku 3 model rozděluje výhradně 2,396 mil. tuzemským příjemcům, zatímco již přiznané zahraniční nároky spadají do přechodového doběhu dle nařízení 883/2004). */
+const TODAY_ROW3_OLD_AGE_PENSIONS_MLD = 621.0;
+const TODAY_ROW1_BUDGET_MLD = round2(
+  TOTAL_CASH_GFS_MLD -
+    TODAY_ROW2_HEALTH_DIRECT_MLD -
+    TODAY_ROW3_OLD_AGE_PENSIONS_MLD,
+);
+const SICKNESS_AND_SPZ_MLD = 81.2;
+const DISABILITY_AND_SURVIVOR_PENSIONS_MLD = 119.0;
+/** Platba státu za státní pojištěnce ZP 2026 přímo z hotovostní predikce MF ČR VRP VIII/2026 (160,58 mld. Kč; nenásobí se z 6,03 mil. × 2 188 × 12). */
+const ZP_STATE_TRANSFER_TODAY_MLD = 160.6;
+const ZP_PUBLIC_FUNDED_TODAY_MLD = round2(
+  TODAY_ROW2_HEALTH_DIRECT_MLD + ZP_STATE_TRANSFER_TODAY_MLD,
+);
+const CORE_STATE_SPENDING_MLD = round2(
+  TODAY_ROW1_BUDGET_MLD -
+    SICKNESS_AND_SPZ_MLD -
+    DISABILITY_AND_SURVIVOR_PENSIONS_MLD -
+    ZP_STATE_TRANSFER_TODAY_MLD,
+);
+
 export const MACRO_2026 = {
-  /** Spotřeba domácností a NISD (C, mld. Kč). */
-  consumptionHouseholdsMld: mld(4_268.0),
-  /** Spotřeba vládních institucí (G, mld. Kč). */
-  consumptionGovernmentMld: mld(1_816.0),
-  /** Konzervativní odpočet nepeněžního imputovaného nájemného vlastníků (mld. Kč). */
-  imputedRentConservativeMld: mld(690.0),
-  /** Konzervativní hrubá základna před odečtem DPH a spotřebních daní (C + G − imput. nájem = 5 394 mld.). */
-  conservativeBasePreIndirectMld: mld(4_268.0 + 1_816.0 - 690.0),
-  /** Přesné vymezení základny Hall–Rabushka (+360 mld. nová vlastnická obydlí + 110 mld. čisté vládní investice). */
+  /** Spotřeba domácností a NISD (C, mld. Kč; Makroekonomická predikce MF ČR VIII/2026, tab. 3.1.3). */
+  consumptionHouseholdsMld: mld(CONSUMPTION_HOUSEHOLDS_MLD),
+  /** Spotřeba vládních institucí (G, mld. Kč; Makroekonomická predikce MF ČR VIII/2026, tab. 3.1.3). */
+  consumptionGovernmentMld: mld(CONSUMPTION_GOVERNMENT_MLD),
+  /** Odpočet nepeněžního imputovaného nájemného vlastníků – hrubá přidaná hodnota (GVA, B1G) Eurostat L68A 2025 (699,0 mld.) × růst spotřeby MF 2026 (1,054) ≈ 740 mld. Kč (hrubé CP042 vč. reálných oprav ~825 mld.). */
+  imputedRentConservativeMld: mld(IMPUTED_RENT_GVA_MLD),
+  /** Hrubá domácí základna před odečtem DPH a spotřebních daní (C + G − imput. nájem GVA = 5 344 mld.; po odečtu celých hotovostních nepřímých daní vč. investiční složky dává záměrně konzervativní dolní hranu 4 502 mld.). */
+  conservativeBasePreIndirectMld: mld(
+    CONSUMPTION_HOUSEHOLDS_MLD +
+      CONSUMPTION_GOVERNMENT_MLD -
+      IMPUTED_RENT_GVA_MLD,
+  ),
+  /** Rozšířená domácí základna Hall–Rabushka (horní domácí hrana 4 972 mld.: +360 mld. nová vlastnická obydlí + 110 mld. čisté vládní investice; bez čistého exportu NX ≈ +436 mld.; zobrazovaný „střed“ +235 mld. je výslovně aritmetický střed dolní a horní hrany). */
   exactHrBaseAddonMld: mld(470.0),
 
-  /** Hotovostní příjmy z daní a povinných odvodů 2026 (GFS, mld. Kč). */
-  revenuesCash: {
-    vatMld: mld(660.0),
-    citMld: mld(355.0),
-    pitMld: mld(320.0),
-    exciseMld: mld(180.0),
-    otherTaxesMld: mld(105.0),
-    socialCsszMld: mld(855.0),
-    healthPayersMld: mld(390.0),
-  },
-  /** Celkový hotovostní výběr daní a povinných odvodů 2026 (mld. Kč). */
-  totalCashGfsMld: mld(2_865.0),
-  /** Dnešní řádek 1: daně a odvody do obecného rozpočtu mimo starobní důchody a ZP od plátců (2 865 − 390 − 621 = 1 854 mld.). */
-  todayRow1BudgetMld: mld(1_854.0),
-  /** Dnešní řádek 2: zdravotní odvody přímo od aktivních plátců (bez 158,3 mld. od státu). */
-  todayRow2HealthDirectMld: mld(390.0),
-  /** Dnešní řádek 3: výdaje na starobní důchody 2026 (ČSSZ + silové resorty). */
-  todayRow3OldAgePensionsMld: mld(621.0),
+  /** Hotovostní příjmy z daní a povinných odvodů 2026 (složený zdroj: 6 toků 2 790,8 mld. z MF ČR VRP II VIII/2026 + 82,0 mld. ostatní S.13, mld. Kč). */
+  revenuesCash: REVENUES_CASH_2026,
+  /** Celkový hotovostní výběr daní a povinných odvodů 2026 (modelový součet 7 položek = 2 872,8 mld. Kč). */
+  totalCashGfsMld: mld(TOTAL_CASH_GFS_MLD),
+  /** Dnešní řádek 1: daně do obecného rozpočtu mimo starobní důchody a ZP od plátců (2 872,8 − 393,7 − 621,0 = 1 858,1 mld.). */
+  todayRow1BudgetMld: mld(TODAY_ROW1_BUDGET_MLD),
+  /** Dnešní řádek 2: zdravotní odvody přímo od aktivních plátců (bez 160,6 mld. od státu). */
+  todayRow2HealthDirectMld: mld(TODAY_ROW2_HEALTH_DIRECT_MLD),
+  /** Dnešní řádek 3: modelové výdaje na starobní důchody 2026 (ČSSZ + silové resorty = 621,0 mld.; schválený rozpočet FIN 1-12 OSS § 4111 má 622,85 mld.). */
+  todayRow3OldAgePensionsMld: mld(TODAY_ROW3_OLD_AGE_PENSIONS_MLD),
 
-  /** Výdajové bloky kryté dnešním řádkem 1 (součet přesně 1 854,0 mld. Kč). */
-  coreStateSpendingMld: mld(1_495.5),
-  sicknessAndSpzMld: mld(81.2),
-  disabilityAndSurvivorPensionsMld: mld(119.0),
-  zpStateTransferTodayMld: mld(158.3),
-  /** Celkové veřejné financování 7 ZP dnes (390,0 aktivní plátci + 158,3 stát = 548,3 mld.). */
-  zpPublicFundedTodayMld: mld(548.3),
+  /** Výdajové bloky kryté dnešním řádkem 1 (odvozený součet přesně 1 858,1 mld. Kč). */
+  coreStateSpendingMld: mld(CORE_STATE_SPENDING_MLD),
+  sicknessAndSpzMld: mld(SICKNESS_AND_SPZ_MLD),
+  disabilityAndSurvivorPensionsMld: mld(DISABILITY_AND_SURVIVOR_PENSIONS_MLD),
+  zpStateTransferTodayMld: mld(ZP_STATE_TRANSFER_TODAY_MLD),
+  /** Celkové veřejné financování 7 ZP dnes (393,7 aktivní plátci + 160,6 stát = 554,3 mld.). */
+  zpPublicFundedTodayMld: mld(ZP_PUBLIC_FUNDED_TODAY_MLD),
   /** Dnešní měsíční platba státu za 1 osobu hrazenou státem ve zdravotnictví (Kč/měs.). */
   zpStatePaymentTodayMonthlyCzk: czkM(2_188),
 
-  /** Základna DPH bez daně (660 / 0,1875 = 3 520 mld. Kč). */
-  vatTaxableBaseNetMld: mld(3_520.0),
+  /** Empirický modelový předpoklad vážené efektivní sazby dnešní DPH (18,75 %, poblíž agregátních odhadů MF ČR ~18,8 %; veřejné sešity FS neuvádějí rozpad základů podle sazeb DPH; citlivost ±0,25 p. b. ≈ ∓12 mld. Kč na saldu, bod zvratu středu 18,991 %). */
+  effectiveVatRateToday: rate(EFFECTIVE_VAT_RATE_TODAY),
+  /** Základna DPH bez daně (665,5 / 0,1875 = 3 549,3 mld. Kč; zahrnuje domácnosti, osvobozené sektory, veřejný sektor S.13 i zdravotnictví 7 ZP). */
+  vatTaxableBaseNetMld: mld(
+    REVENUES_CASH_2026.vatMld / EFFECTIVE_VAT_RATE_TODAY,
+  ),
 
-  /** Spotřební daně: dnešní 2026 vs. unijní minimum EU. */
-  exciseCurrentMld: mld(180.0),
+  /**
+   * Kalibrovaný odhad neodečitatelných hrubých nákupů veřejného sektoru S.13 mimo 7 ZP (bez S.1314) v 12% DPH (kupní ceny 2026, mld. Kč).
+   * Odvozeno z Eurostat 2024 (`gov_10a_main`, `gov_10a_exp` COFOG, `naio_10_cp16` CPA, `hlth_sha11_hchf` rozpočtové HF11; škálováno 2024→2026).
+   * Nepřekrývá se se 109,4 mld. zdravotnické mezispotřeby v S.13: zdravotnické vstupy veřejných nemocnic hrazené z úhrad ZP (`HF12_13`)
+   * jsou modelovány výhradně v `healthcarePurchases*` (142/90), zatímco `row1PublicPurchases*` (42/453) pokrývá jen rozpočtové S.13 (ministerstva, obce, SFDI) mimo péči hrazenou pojišťovnami (`HF11` + nezdravotnické COFOG).
+   */
+  row1PublicPurchases12Mld: mld(42.0),
+  /**
+   * Kalibrovaný odhad neodečitatelných hrubých nákupů veřejného sektoru S.13 mimo 7 ZP (bez S.1314) v 21% DPH (kupní ceny 2026, mld. Kč).
+   * 378 mld. rozpočtový S.13 mimo péči hrazenou ZP (`HF12_13`) + 75 mld. dotačně financované investice a údržba ŘSD s. p. / SFDI (Výroční zpráva ŘSD 2025:
+   * na kapitálové dotace SFDI ani na fakturaci údržby SFDI nemá konsolidovaný S.13 nárok na odpočet DPH). Přísně disjunktní vůči `healthcarePurchases*` (142/90).
+   */
+  row1PublicPurchases21Mld: mld(453.0),
+  /**
+   * Kalibrovaný odhad neodečitatelných hrubých nákupů zdravotnictví (7 ZP, S.1314 / HF12_13) v 12% DPH (kupní ceny 2026, mld. Kč).
+   * Odvozeno z Eurostat 2024: `hlth_sha11_hchf` HC5 × HF12_13 (61,7 mld. v roce 2024 škálováno nominálním růstem výdajů zdravotnictví 2024→2026 ~+6,6 % → 65,8 mld.)
+   * + `naio_10_cp16` Q86 (nemocniční léky, ZP, strava/voda/teplo hrazené z úhrad ZP ~75,7 mld.). Disjunktní vůči `row1PublicPurchases*` (42/453).
+   */
+  healthcarePurchases12Mld: mld(142.0),
+  /**
+   * Kalibrovaný odhad neodečitatelných hrubých nákupů zdravotnictví (7 ZP, S.1314 / HF12_13) v 21% DPH (kupní ceny 2026, mld. Kč).
+   * Ostatní zdanitelné vstupy Q86 hrazené z úhrad ZP (~61,9 mld.) + investice z úhrad/odpisů ZP a režie S.1314 (~28,5 mld.); celkem 232 mld. hrubě (201,2 mld. bez DPH, vážená sazba 15,33 %). Disjunktní vůči `row1PublicPurchases*`.
+   */
+  healthcarePurchases21Mld: mld(90.0),
+
+  /** Spotřební daně: dnešní 2026 (MF ČR VIII/2026: 176,5 mld.) vs. unijní minimum EU (130,0 mld.). */
+  exciseCurrentMld: REVENUES_CASH_2026.exciseMld,
   exciseEuMinMld: mld(130.0),
-  /** Ostatní poplatky a daně ponechané po zrušení daně z nemovitostí (~24 mld.) a drobných národních daní (zůstávají např. cla, hazard a unijní silniční daň nad 12 t ~1,2 mld.). */
-  otherFeesKeptMld: mld(75.0),
+  /**
+   * Empirický odhad podílu poklesu spotřebních daní dopadajícího na konečné (DPH neodečitatelné) odběratele.
+   * Pravidlo, že spotřební daň vstupuje do základu DPH, plyne z § 36 odst. 1 a odst. 3 písm. a) ZDPH;
+   * hodnota 0,75 není zákonná konstanta, ale empirický odhad z dat ČAPPO, MF ČR a Eurostat naio_10_cp16 2024
+   * (tabák 99 % B2C, alkohol 98 % B2C, benzín ~75 % B2C; komerční nafta je převážně odečitatelná B2B).
+   */
+  exciseNonDeductibleShare: share(0.75),
+  /** Ostatní poplatky a daně ponechané ze složeného bloku 82,0 mld. S.13 (MF VRP II SR 30,9 + MF D11 obce a kraje 48,1 + zbývající zaokrouhlený odhad ~3,0) po zrušení 30,0 mld. (DNV ~24 + drobné ~6): zůstávají cla, hazard, unijní silniční daň nad 12 t a správní poplatky (52,0 mld.; v saldu se výše ponechané položky oboustranně ruší, rozhoduje jen rušených 30,0 mld.). */
+  otherFeesKeptMld: mld(52.0),
 
-  /** Široká domácí základna mezd a reálných zisků OSVČ pro důchodovou daň (D.1 4 029 − 80 + OSVČ 535,6 = 4 484,6 mld.). */
+  /** Široká domácí základna mezd a reálných zisků OSVČ pro důchodovou daň: D.1 = 4 029 mld. (primární predikce MF ČR VIII/2026) − 80 mld. (modelová úprava mimo-systémových/přeshraničních složek D.1) + 535,6 mld. (modelový odhad reálných zisků OSVČ) = 4 484,6 mld. (přechodová srážková daň 33,3 % z dividend s. r. o. zde není započtena jako konzervativní rezerva). */
   pensionTaxBaseBroadMld: mld(4_484.6),
   /** Ostatní sociální dávky indexované na zdražení spotřebního koše DPH (příspěvek na péči, nouze apod.). */
   otherIndexedSocialBenefitsMld: mld(80.0),
@@ -150,6 +235,9 @@ export const MACRO_2026 = {
 
 export const LAW_2026 = {
   minWageMonthly: czkM(22_400),
+  /** Rozhodný příjem pro zaměstnání malého rozsahu (§ 6 a § 7 zák. č. 187/2006 Sb., § 3 odst. 1 písm. b) zák. č. 589/1992 Sb., 2026 = 4 500 Kč/měs.; pod limitem se neodvádí SP zaměstnance ani zaměstnavatele). */
+  smallScopeThresholdMonthly: czkM(4_500),
+  /** Zákonná průměrná mzda pro rok 2026 dle NV č. 365/2025 Sb. (skutečná ČSÚ Q1–Q3 2026: 50 383 Kč). */
   avgWageMonthly: czkM(48_967),
   medianWage2025Monthly: czkM(44_337),
   wageGrowth2025To2026: mult(1.052),
@@ -195,16 +283,25 @@ export const LAW_2026 = {
   },
   osvcSpBaseShare: share(0.55),
   osvcSpRate: rate(0.292),
+  /** Minimální měsíční záloha SP pro hlavní činnost OSVČ platí od 1. 7. 2026 (do 30. 6. 2026 byla 5 720 Kč). */
   osvcMinSpMonthly: czkM(5_005),
   osvcZpBaseShare: share(0.5),
   osvcZpRate: rate(0.135),
   osvcMinZpMonthly: czkM(3_306),
+  /** Roční limit osvobození pravidelně vyplácených důchodů od DPFO dle § 4 odst. 1 písm. g) ZDP (36× minimální mzda = 806 400 Kč/rok, tj. 67 200 Kč/měs.). */
+  pensionExemptYearly: czkY(36 * 22_400),
+  /** Průměrný sólo starobní důchod dle ČSSZ k VI/2026 (21 803 Kč; srovnání se zářím 2026: 21 814 Kč → při 27 894 Kč / −69 Kč po DPH vychází červnová kotva mírně konzervativněji). */
   pensionAvgOldAgeMonthly: czkM(21_803),
   /** Referenční vlastní spoření na stáří v cílovém stavu (10 % hrubé mzdy do stropu SP). */
   privatePensionSavingRate: rate(0.1),
 } as const;
 
-/** Empirické kvantily hrubé měsíční mzdy zaměstnanců dle ČSÚ ISPV 2025 (P5–P95 oficiální, kraje kalibrovány na D.1). */
+/**
+ * Empirické kvantily hrubé měsíční mzdy zaměstnanců dle ČSÚ ISPV 2025 (P5–P95 oficiální pro úvazky ≥ 30 h/týden; kraje pod P10 a distribuce OSVČ jsou modelové interpolace).
+ * Pozn.: celkový součet mřížky zaměstnanců + OSVČ činí 4 511,87 mld. (+0,6 %, tj. +27,3 mld. v horním chvostu nad X = 250 tis. oproti 4 484,6 mld.),
+ * ale mřížka slouží k odhadu nedočerpaného minima X pracujících v dolním chvostu (< 250 tis.; celkem 10,6 mld. = 0,8 % z X pracujících) a diagnostického odhadu čerpání dětského X (`nonRefundableChildXBufferMld`, mimo rozpočtové saldo), nikoli pro výnos Řádku 3
+ * (ten vychází přímo z modelové základny `pensionTaxBaseBroadMld = 4 484,6 mld.`, takže rozdíl v horním chvostu má 0,00 mld. makro dopad).
+ */
 export const WAGE_QUANTILES_2025 = {
   p: [
     0.0, 0.03, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 1.0,
@@ -229,7 +326,12 @@ export const OSVC_PROFIT_QUANTILES_2026 = {
   },
 };
 
-/** Profily spotřebního koše domácností (podíl výdajů v 12% DPH, 21% DPH a osvobozených položkách + sklon ke spotřebě). */
+/**
+ * Profily spotřebního koše domácností:
+ * - podíl výdajů v 12% DPH, 21% DPH a osvobozených položkách + sklon ke spotřebě,
+ * - `exciseEuMinPreVatCutShare`: před-DPH snížení výdajů koše při stažení spotřebních daní na minimum EU (−46,5 mld. Kč: 176,5 → 130,0 mld.;
+ *   přepočteno poměrem 46,5/50 z kalibrace na ČSÚ SRÚ 2025 + Eurostat `nama_10_cp18` / `hbs_str_t223`).
+ */
 export const VAT_BASKET_PROFILES: Record<
   BasketProfileKey,
   {
@@ -237,6 +339,7 @@ export const VAT_BASKET_PROFILES: Record<
     share21: ShareRatio;
     shareExempt: ShareRatio;
     consumeRatio: ShareRatio;
+    exciseEuMinPreVatCutShare: ShareRatio;
   }
 > = {
   pensioner: {
@@ -244,34 +347,39 @@ export const VAT_BASKET_PROFILES: Record<
     share21: share(0.43),
     shareExempt: share(0.22),
     consumeRatio: share(0.96),
+    exciseEuMinPreVatCutShare: share(0.007),
   },
   low_income: {
     share12: share(0.32),
     share21: share(0.44),
     shareExempt: share(0.24),
     consumeRatio: share(0.98),
+    exciseEuMinPreVatCutShare: share(0.0088),
   },
   middle: {
     share12: share(0.27),
     share21: share(0.52),
     shareExempt: share(0.21),
     consumeRatio: share(0.88),
+    exciseEuMinPreVatCutShare: share(0.0102),
   },
   upper_middle: {
     share12: share(0.2),
     share21: share(0.62),
     shareExempt: share(0.18),
     consumeRatio: share(0.72),
+    exciseEuMinPreVatCutShare: share(0.0093),
   },
   top_earner: {
     share12: share(0.12),
     share21: share(0.73),
     shareExempt: share(0.15),
     consumeRatio: share(0.4),
+    exciseEuMinPreVatCutShare: share(0.0037),
   },
 };
 
-/** Kanonický panel 14 typických českých případů (od minimální mzdy přes rodiny a OSVČ po ředitele, s. r. o. a důchodce). */
+/** Kanonický panel 15 typických českých případů (od minimální mzdy přes rodiny a OSVČ po ředitele, s. r. o. a důchodce). */
 export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "min_wage",
@@ -285,7 +393,8 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "part_time_12k",
     label: "Poloviční úvazek",
-    shortNote: "12 000 Kč hrubého, bez dětí (dnes doplatek zdravotního do minima)",
+    shortNote:
+      "12 000 Kč hrubého, bez dětí (dnes doplatek zdravotního do minima)",
     group: "employee",
     grossMonthlyList: [12_000],
     children: 0,
@@ -301,6 +410,15 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     basketProfile: "low_income",
   },
   {
+    id: "family_1kid",
+    label: "Rodina s 1 dítětem",
+    shortNote: "55 000 + 40 000 Kč hrubého, 1 dítě",
+    group: "employee",
+    grossMonthlyList: [55_000, 40_000],
+    children: 1,
+    basketProfile: "middle",
+  },
+  {
     id: "family_2kids",
     label: "Rodina se 2 dětmi",
     shortNote: "55 000 + 40 000 Kč hrubého, 2 děti",
@@ -312,7 +430,8 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "pensioner_avg",
     label: "Starobní důchodce",
-    shortNote: "dnes průměr 21 803 Kč → nově důchod minus zdravotnictví",
+    shortNote:
+      "dnes průměr 21 803 Kč → nově stejný důchod pro všechny minus zdravotnictví",
     group: "pensioner",
     monthlyPension: LAW_2026.pensionAvgOldAgeMonthly,
     children: 0,
@@ -334,7 +453,7 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "avg_emp",
     label: "Průměrná mzda",
-    shortNote: "48 967 Kč hrubého, bez dětí",
+    shortNote: "48 967 Kč hrubého (zákonná 2026 · NV 365/2025), bez dětí",
     group: "employee",
     grossMonthlyList: [LAW_2026.avgWageMonthly],
     children: 0,
@@ -343,33 +462,34 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "osvc_pausal1",
     label: "OSVČ · paušální daň (1. pásmo)",
-    shortNote: "tržby 900 tis./rok, reálné náklady 20 % (zisk 60 tis./m)",
+    shortNote: "tržby 900 tis./rok, reálné náklady 20 % (zisk 60 tis./měs.)",
     group: "osvc_pausal",
     annualRevenueOrProfit: 900_000,
     realExpenseRatio: 0.2,
     pausalBand: 1,
+    pausalActivityRate: 0.6,
     children: 0,
     basketProfile: "upper_middle",
   },
   {
     id: "osvc_60pct",
     label: "OSVČ · 60% výdajový paušál",
-    shortNote: "tržby 1,2 mil./rok, reálné náklady 25 % (zisk 75 tis./m)",
+    shortNote: "tržby 1,2 mil./rok, reálné náklady 25 % (zisk 75 tis./měs.)",
     group: "osvc_expenses",
     annualRevenueOrProfit: 1_200_000,
     realExpenseRatio: 0.25,
-    statutoryExpenseRate: 0.6,
+    expenseRegime: { kind: "lump_sum", rate: 0.6 },
     children: 0,
     basketProfile: "upper_middle",
   },
   {
     id: "osvc_actual",
     label: "OSVČ · skutečné náklady",
-    shortNote: "tržby 1,2 mil./rok, reálné náklady 25 % (zisk 75 tis./m)",
+    shortNote: "tržby 1,2 mil./rok, reálné náklady 25 % (zisk 75 tis./měs.)",
     group: "osvc_expenses",
     annualRevenueOrProfit: 1_200_000,
     realExpenseRatio: 0.25,
-    statutoryExpenseRate: 0.25,
+    expenseRegime: { kind: "actual" },
     children: 0,
     basketProfile: "upper_middle",
   },
@@ -403,7 +523,7 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "sro_owner_1_5m",
     label: "Majitel s. r. o. · výplata zisku",
-    shortNote: "zisk 1,5 mil./rok (125 tis./m), mzda X + dividenda",
+    shortNote: "zisk 1,5 mil./rok (125 tis./měs.), mzda X + dividenda",
     group: "sro_owner",
     annualRevenueOrProfit: 1_500_000,
     sroRetainInFirm: false,

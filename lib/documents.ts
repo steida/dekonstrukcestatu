@@ -50,6 +50,7 @@ export interface DocMeta {
   sitemapHub: SitemapHub;
   isFlagship?: boolean;
   sitemapPriority: number;
+  readonly rssGuid?: string;
   about?: SchemaEntityRef[];
   citation?: SchemaCitation[];
   isPartOf?: {
@@ -76,6 +77,7 @@ export interface StaticSitePageMeta {
   sitemapHub?: SitemapHub;
   llmsSection: LlmsSection;
   includeInRss?: boolean;
+  readonly rssGuid?: string;
   category?: string;
 }
 
@@ -290,8 +292,8 @@ export const DOPLNENI_DOC: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T10:00:00+01:00",
-  modifiedIsoDate: "2026-12-10",
-  modifiedDate: "10. 12. 2026",
+  modifiedIsoDate: "2026-12-17",
+  modifiedDate: "17. 12. 2026",
   ogImage: "/images/og-doplneni.png",
   ogImageAlt:
     "Doplnění k Daním na dvě pohlednice – odpovědi na klíčové námitky",
@@ -320,7 +322,7 @@ export const DANOVA_PASMA_DOC: DocMeta = {
   date: "14. 12. 2026",
   isoDate: "2026-12-14",
   publishedTime: "2026-12-14T08:00:00+01:00",
-  modifiedIsoDate: "2026-12-14",
+  modifiedIsoDate: "2026-12-17",
   ogImage: "/images/og-milionarska-dan-chudym-nepomaha-co-tedy.png",
   ogImageAlt:
     "Milionářská daň chudým nepomáhá. Co tedy? – dvě pohlednice vs. dnešní Česko, tenká špička rozpočtu, bumerang a pomoc přímo dole",
@@ -371,9 +373,17 @@ export const FILMOVE_POBIDKY_MUSK_PANEK_DOC: DocMeta = {
   sitemapPriority: 0.95,
   about: [
     { "@type": "Thing", name: "Filmové pobídky v České republice" },
-    { "@type": "Organization", name: "Státní fond audiovize", url: "https://sfa.gov.cz/" },
+    {
+      "@type": "Organization",
+      name: "Státní fond audiovize",
+      url: "https://sfa.gov.cz/",
+    },
     { "@type": "Organization", name: "USAID" },
-    { "@type": "Organization", name: "Institut liberálních studií", url: "https://inlist.cz/" },
+    {
+      "@type": "Organization",
+      name: "Institut liberálních studií",
+      url: "https://inlist.cz/",
+    },
   ],
   citation: [CITATION_INLIST_MUSK],
 };
@@ -415,7 +425,8 @@ export const DANE_TYPOGRAFIE_DOC: DocMeta = {
   date: "28. 11. 2026",
   isoDate: "2026-11-28",
   publishedTime: "2026-11-28T09:00:00+01:00",
-  modifiedIsoDate: "2026-11-29",
+  modifiedIsoDate: "2026-12-17",
+  modifiedDate: "17. 12. 2026",
   ogImage: "/images/og-dane-typografie-a-maly-princ.png",
   ogImageAlt:
     "Jak spolu souvisí daně, typografie a Malý princ? – jednoduchost v typografii, v daních i ve státě",
@@ -439,7 +450,7 @@ export const SROVNANI_REFOREM_DOC: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T23:00:00+01:00",
-  modifiedIsoDate: "2026-12-05",
+  modifiedIsoDate: "2026-12-17",
   ogImage: "/images/og-srovnani-reforem.png",
   ogImageAlt: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
   category: "Srovnání",
@@ -464,7 +475,7 @@ export const PITVA_PAQ_ESSAY: DocMeta = {
   date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T14:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
+  modifiedIsoDate: "2026-12-17",
   ogImage: "/images/og-pitva-paq.png",
   ogImageAlt: OG_ALT_PITVA_PAQ,
   category: "Esej & forenzní audit",
@@ -813,14 +824,14 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely",
     seoTitle: "Hall–Rabushka 03: Česko, EU a makropropočty",
     description:
-      "Makroekonomický propočet sazeb (X, Y %) pro český rozpočet 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
+      "Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
     filePath: "content/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla.md",
     url: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-14",
-    modifiedDate: "14. 12. 2026",
+    modifiedIsoDate: "2026-12-17",
+    modifiedDate: "17. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -845,8 +856,8 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-10",
-    modifiedDate: "10. 12. 2026",
+    modifiedIsoDate: "2026-12-17",
+    modifiedDate: "17. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -871,8 +882,8 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-10",
-    modifiedDate: "10. 12. 2026",
+    modifiedIsoDate: "2026-12-17",
+    modifiedDate: "17. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -933,7 +944,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
-    modifiedIsoDate: "2026-12-14",
+    modifiedIsoDate: "2026-12-17",
     sitemapPriority: 0.9,
     llmsSection: "main",
   },
@@ -1009,23 +1020,24 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     category: "Publikace",
   },
   {
-    url: "/danova-reforma/implementace-eu",
-    title: "Daňová reforma: Realistická implementace pro Česko v rámci EU",
-    seoTitle: "Daňová reforma: Implementace pro Česko v EU",
+    url: "/danova-reforma/implementace",
+    title: "Daňová reforma: Implementace pro Česko",
+    seoTitle: "Daňová reforma: Implementace pro Česko",
     description:
-      "Kalkulačka dvou pohlednic v0.1 pro Česko 2026 (7 čísel, 14 domácností) a plán implementace v EU: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.",
+      "Interaktivní kalkulačka dvou pohlednic pro Česko 2026 (7 čísel, 15 domácností) a plán implementace: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.",
     type: "article",
-    ogImage: "/images/og-implementace-eu.png",
-    ogImageAlt: "Daňová reforma: Realistická implementace pro Česko v rámci EU",
+    ogImage: "/images/og-implementace.png",
+    ogImageAlt: "Daňová reforma: Implementace pro Česko",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T11:00:00+01:00",
-    modifiedIsoDate: "2026-12-14",
-    modifiedDate: "14. 12. 2026",
+    modifiedIsoDate: "2026-12-17",
+    modifiedDate: "17. 12. 2026",
     sitemapPriority: 0.85,
     sitemapHub: "publikace",
     llmsSection: "danova-reforma",
     includeInRss: true,
+    rssGuid: "https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu",
     category: "Publikace",
   },
   {
@@ -1038,8 +1050,8 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-10",
-    modifiedDate: "10. 12. 2026",
+    modifiedIsoDate: "2026-12-17",
+    modifiedDate: "17. 12. 2026",
     sitemapPriority: 0.85,
     sitemapHub: "publikace",
     llmsSection: "danova-reforma",

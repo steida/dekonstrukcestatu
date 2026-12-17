@@ -91,7 +91,7 @@ export type HealthChildWeight = typeof HealthChildWeight.Output;
 export const PensionTaxRate = brand("PensionTaxRate", between(0, 0.35)(Ratio));
 export type PensionTaxRate = typeof PensionTaxRate.Output;
 
-/** Spotřební daně ponechané na úrovni 2026 (180 mld.) vs. stažené na minimum EU (130 mld.). */
+/** Spotřební daně ponechané na úrovni 2026 (176,5 mld.) vs. stažené na minimum EU (130 mld.). */
 export const ExciseMode = union("current", "eu_min");
 export type ExciseMode = typeof ExciseMode.Output;
 
@@ -112,6 +112,14 @@ export const HouseholdGroup = union(
   "pensioner",
 );
 export type HouseholdGroup = typeof HouseholdGroup.Output;
+
+/** Zákonná sazba výdajového paušálu OSVČ dle § 7 odst. 7 / § 2a odst. 5 ZDP (40 % / 60 % / 80 %). */
+export type OsvcLumpSumRate = 0.4 | 0.6 | 0.8;
+
+/** Explicitní daňový režim výdajů OSVČ (nahrazuje porovnání desetinných čísel). */
+export type OsvcTaxExpenseRegime =
+  | { readonly kind: "actual" }
+  | { readonly kind: "lump_sum"; readonly rate: OsvcLumpSumRate };
 
 /** Sedm čísel daňového systému + klíčové přepínače metodiky a přechodu. */
 export const SevenNumberConfig = object({
@@ -156,22 +164,38 @@ export interface HealthcareSystemResult {
   childMonthlyCzk: number;
   activeAdultsMld: number;
   childrenDirectMld: number;
+  /** Přímé platby domácností v Řádku 2 (zahrnuje i `oldAgePensionersDirectRow2Mld` jako horní odhad – v cílovém stavu celé zdravotnictví důchodců, při nízké důchodové dani doplatek). */
   directHouseholdRow2Mld: number;
+  /** Zdravotnictví starobních důchodců hrazené z jejich důchodů v Řádku 3 (v cílovém stavu 0). */
   oldAgePensionersFromRow3Mld: number;
+  /** Zdravotnictví starobních důchodců placené přímo v Řádku 2 z vlastních úspor: v cílovém stavu (0 % důchodové daně) celé (nemajetné kryje záchranná síť 50 mld. v Řádku 1), při kladné důchodové dani jen doplatek tam, kde státní důchod nepokryje pevnou platbu (při výchozím nastavení zhruba t < 4,5 %; síť 50 mld. se zde do Řádku 1 nepřičítá), jinak 0 (horní odhad). */
+  oldAgePensionersDirectRow2Mld: number;
   stateNonOldAgeFromRow1Mld: number;
   totalSystemFundingMld: number;
   todaySystemFundingMld: number;
   systemBalanceVsTodayMld: number;
+  /** Změna neodečitatelné DPH na nákupy 7 ZP (léky/pomůcky z 12 % a vstupy/investice z 21 % na jednotnou `vatRate`). */
+  vatPurchasesDeltaMld: number;
+  /** Dnešní veřejný výběr 7 ZP (554,3 mld.) upravený o změnu DPH na nákupy zdravotnictví (`573,8 mld.` při 25% DPH). */
+  todaySystemFundingVatAdjustedMld: number;
+  /** Reálná bilance financování zdravotnictví proti DPH-upravené základně (`totalSystemFundingMld − todaySystemFundingVatAdjustedMld`). */
+  systemBalanceVsTodayVatAdjustedMld: number;
 }
 
 export interface MacroBudgetResult {
   // Řádek 1: Daně do rozpočtu
+  /** Předdaňová základna bez DPH a spotřebních daní v roce 2026 (5 344 − 665,5 − 176,5 = 4 502 mld. Kč), invariantní vůči `vatRate` a `exciseMode`. */
+  preIndirectFactorBaseConsMld: number;
   hrBaseBeforeXConsMld: number;
   hrBaseBeforeXHrMld: number;
   xDeductedMacroMld: number;
   nonRefundableChildXBufferMld: number;
   yRevenueConsMld: number;
   yRevenueHrMld: number;
+  /** Změna čistého základu DPH vlivem poklesu spotřebních daní dle § 36 odst. 1 a odst. 3 písm. a) ZDPH (`0` při `current`, `−34,9 mld.` při `eu_min`). */
+  vatExciseDeltaMld: number;
+  /** Efektivní čistý základ DPH po zohlednění spotřebních daní (`3 549,3` při `current`, `3 514,5 mld.` při `eu_min`). */
+  vatBaseEffectiveMld: number;
   vatRevenueMld: number;
   exciseMld: number;
   otherFeesMld: number;
@@ -185,11 +209,17 @@ export interface MacroBudgetResult {
   row1DisabilitySurvivorMld: number;
   row1StateZpNonOldAgeMld: number;
   row1VatDisabilitySocialValorizationMld: number;
+  /** Změna neodečitatelné DPH na nákupy veřejného sektoru S.13 mimo 7 ZP (stát + obce vč. ŘSD/SFDI; `+19,9 mld.` při 25% DPH, `−21,3 mld.` při 15% DPH). */
+  row1VatPublicPurchasesMld: number;
   row1SteadySeniorSafetyNetMld: number;
   row1NeedTotalMld: number;
   row1BalanceConsMld: number;
   row1BalanceHrMld: number;
   row1BalanceMidMld: number;
+  /** Společné reálné saldo Řádku 1 + Řádku 2 po započtení DPH veřejných nákupů i zdravotnictví (ruší kruhový tok DPH 7 ZP → stát). */
+  combinedRow1Row2RealBalanceConsMld: number;
+  combinedRow1Row2RealBalanceMidMld: number;
+  combinedRow1Row2RealBalanceHrMld: number;
 
   // Řádek 2: Zdravotnictví
   healthcare: HealthcareSystemResult;
@@ -201,6 +231,8 @@ export interface MacroBudgetResult {
   sroNeutralWithholdingRate: number;
   pensionMonthlyGross: number;
   pensionerNetLivingMonthly: number;
+  /** Měsíční nedoplatek na pevnou platbu zdravotnictví u důchodce (`0` při `pensionMonthlyGross >= healthAdult`, `healthAdult − pensionMonthlyGross` při `0 < pensionMonthlyGross < healthAdult`, `healthAdult` v cílovém stavu 0 %). */
+  pensionerHealthShortfallMonthly: number;
 
   // Celkem konsolidovaně (řádek 1 + 2 + 3)
   totalConsolidatedConsMld: number;
@@ -224,8 +256,11 @@ export interface HouseholdProfile {
   grossMonthlyList?: readonly number[];
   annualRevenueOrProfit?: number;
   realExpenseRatio?: number;
-  statutoryExpenseRate?: number;
+  /** Explicitní daňový režim výdajů pro `osvc_expenses` (skutečné výdaje vs. paušál 40/60/80 % se stropem 2 mil.). */
+  expenseRegime?: OsvcTaxExpenseRegime;
   pausalBand?: 1 | 2 | 3;
+  /** Převažující druh činnosti OSVČ v paušální dani dle § 2a odst. 5 ZDP (40 / 60 / 80 %). */
+  pausalActivityRate?: OsvcLumpSumRate;
   monthlyPension?: number;
   sroRetainInFirm?: boolean;
   children: number;
@@ -247,15 +282,32 @@ export interface HouseholdImpactResult {
   newHealthAdultMonthly: number;
   newHealthChildMonthly: number;
   newHealthTotalMonthly: number;
-  newNetNominalMonthly: number;
+  /** U důchodce je `null`, když `isNonComparableSteadyStatePensioner === true` (nelze vyčíslit bez znalosti úspor). */
+  newNetNominalMonthly: number | null;
+  /** Cenový šok spotřebního koše z DPH v % (kladný = zdražení). */
   vatShockPct: number;
-  vatHitMonthly: number;
-  diffNominalMonthly: number;
-  diffRealMonthly: number;
+  /** Měsíční dopad samotné DPH v Kč (kladný = výdaj navíc; u nesrovnatelného důchodce `null`). */
+  vatHitMonthly: number | null;
+  /** Cenový dopad snížení spotřebních daní na minimum EU v % (`0` při `current`, záporný při `eu_min`). */
+  exciseShockPct: number;
+  /** Měsíční úspora domácnosti ze snížení spotřebních daní v Kč (kladná = úspora, `0` při `current`; u nesrovnatelného důchodce `null`). */
+  exciseSavingMonthly: number | null;
+  /** Celkový cenový šok nepřímých daní v % (`vatShockPct + exciseShockPct`). */
+  indirectTaxShockPct: number;
+  /** Čistý měsíční dopad nepřímých daní (DPH minus úspora ze spotřebních daní; kladný = výdaj navíc; u nesrovnatelného důchodce `null`). */
+  indirectTaxHitMonthly: number | null;
+  /** U důchodce je `null`, když `isNonComparableSteadyStatePensioner === true`. */
+  diffNominalMonthly: number | null;
+  /** Reálný rozdíl po započtení DPH i spotřebních daní (`diffNominalMonthly − indirectTaxHitMonthly`; u nesrovnatelného důchodce `null`). */
+  diffRealMonthly: number | null;
   privateSavingMonthly: number;
-  diffRealAfterSavingMonthly: number;
-  newEffectiveDirectPct: number;
+  /** U důchodce je `null`, když `isNonComparableSteadyStatePensioner === true`. */
+  diffRealAfterSavingMonthly: number | null;
+  /** U důchodce je `null`, když `isNonComparableSteadyStatePensioner === true`. */
+  newEffectiveDirectPct: number | null;
   localMarginalRatePct: number;
+  /** `true` pro starobního důchodce, u něhož nelze srovnání s dneškem vyčíslit: v cílovém stavu bez průběžných důchodů (`pensionTaxRate === 0`), nebo když státní důchod nepokryje pevnou platbu za zdravotnictví (`healthAdultMonthly - pensionMonthlyGross > 0,5 Kč`). */
+  isNonComparableSteadyStatePensioner: boolean;
   formulaSteps: readonly string[];
 }
 
@@ -263,12 +315,16 @@ export interface CustomProfileInput {
   kind: HouseholdGroup;
   /** Měsíční hrubá mzda (zaměstnanec), měsíční tržby (OSVČ), měsíční zisk (s. r. o.) nebo měsíční důchod. */
   monthlyAmount: number;
-  /** Volitelná hrubá měsíční mzda 2. živitele (jen u zaměstnance; 0 = jeden příjem). */
+  /** Volitelná hrubá měsíční mzda 2. živitele (jen u zaměstnance; 0 = 1 dospělý v domácnosti, > 0 = 2 pracující dospělí). */
   secondEarnerGrossMonthly: number;
   /** Reálné náklady OSVČ v % z tržeb (0..0,8). */
   realExpenseRatio: number;
-  /** Zákonný výdajový paušál OSVČ (0,4 / 0,6 / 0,8) nebo null pro skutečné výdaje. */
-  statutoryExpenseRate: number | null;
+  /**
+   * Zákonný výdajový paušál OSVČ (`0.4 | 0.6 | 0.8`) nebo `null` pro skutečné výdaje.
+   * - Pro `osvc_expenses`: `null` = skutečné výdaje (bez 2mil. stropu); číslo = paušál se stropem 2 mil. Kč (§ 7 odst. 7 ZDP), i kdyby se shodovalo s `realExpenseRatio`.
+   * - Pro `osvc_pausal`: určuje převažující druh činnosti pro pásmo dle § 2a odst. 5 ZDP (`null` → výchozích 60 %).
+   */
+  statutoryExpenseRate: OsvcLumpSumRate | null;
   /** U s. r. o.: true = zisk zůstává ve firmě (reinvestice), false = výplata (mzda X + dividenda). */
   sroRetainInFirm: boolean;
   children: number;

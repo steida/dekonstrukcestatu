@@ -215,7 +215,7 @@ V knižní typografii přitom na základní mřížce sedí hlavně běžný tex
 
 Stejně se přichytává i každý běžný textový blok. Chrome totiž na displejích s DPR 2 a 3 zaokrouhluje výšku ořezaného textu jinak než na obyčejném displeji a samotné `--bl-lock` by rozdíl nedorovnalo – na dlouhé stránce by mřížka ujela i o víc než pixel. Slůvko `unsafe` zase hlídá, aby titulek nesklouzl pod linku, ani když o zlomek pixelu přeteče.
 
-Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrome 129+, Edge) – stabilní Safari (včetně iPhonu) ani Firefox ji zatím nemají. Díky podmínce `@supports` se v nich pravidlo čistě přeskočí a zůstane záložní řádkování na mřížce (`2rlh` / `1rlh`). Jakmile `calc-size()` z návrhu CSS Box Sizing 4 přidají i Safari a Firefox, naskočí tam těsnější titulky a popisky samy.
+Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrome 129+, Edge) – stabilní Safari (včetně iPhonu) ani Firefox ji zatím nemají. Dlouhé titulky `H1` proto v nich dostávají stejné těsné řádkování `1.15`, aby se na mobilu nerozpadaly; jakmile `calc-size()` z návrhu CSS Box Sizing 4 přidají i Safari a Firefox, naskočí tam automaticky i přesné dorovnání celého bloku zpět na mřížku.
 
 ### 4. Okraje bez driftu, obrázky na mřížce a em breakpointy
 
@@ -253,9 +253,11 @@ A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1ca
 }
 ```
 
+Knižní typografie ale nezná tlačítka ani interaktivní grafy – a právě u nich se mřížka nejčastěji zvrhne v dogma. Proto web rozlišuje čtyři druhy prvků: **otevřený text** sedí účařím přímo na linkách `1rlh`; **orámované textové karty** drží totéž účaří uvnitř a jejich rámečky přes `box-shadow` nezaberou ani pixel; **uzavřené ovládací prvky** (tlačítka, vstupy, přepínače) zamykají na mřížku svoje vnější hrany (`1rlh` nebo `2rlh`) a popisek uvnitř opticky vycentrují; a **vložené desky** (SVG diagramy, fotky či – v prohlížečích s `calc-size()` – dlouhé větné tabulky s těsnějším řádkováním `1.45`) si uvnitř žijí vlastní geometrií pro čitelnost dat, zatímco jejich vnější rám se zaokrouhlí na celé násobky `1rlh`, aby první řádek textu pod nimi seděl zase přesně na lince.
+
 ### 5. Kód na řádcích 1rlh, light-dark() bez JS a živá mřížka
 
-Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna v prohlížeči. Zvýraznění probíhá jednou při buildu statického webu přes **Shiki** (stejný přístup používám v [Evolu](https://www.evolu.dev/)) s **0 B klientského JS**. I kód sedí na stejných řádcích `1rlh` jako text, takže ho v mřížce zkontrolujete stejně: každý blok zná z buildu svůj počet řádků (`--lines`) a drží pevnou výšku, aby ji případný vodorovný posuvník nenafoukl. A díky funkci `light-dark()` (kterou build pro starší prohlížeče automaticky přeloží přes Lightning CSS) funguje tmavý režim celého webu – včetně kódu i SVG diagramů – i bez JavaScriptu:
+Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna v prohlížeči. Zvýraznění probíhá jednou při buildu statického webu přes **Shiki** (stejný přístup používám v [Evolu](https://www.evolu.dev/)) s **0 B klientského JS**. I kód sedí na stejných řádcích `1rlh` jako text, takže ho v mřížce zkontrolujete stejně: každý blok zná z buildu svůj počet řádků (`--lines`) a drží pevnou výšku, aby ji případný vodorovný posuvník nenafoukl. A díky nativní funkci `light-dark()` (Baseline 2024: Chrome 123+, Safari 17.5+, Firefox 120+) funguje tmavý režim celého webu – včetně kódu i SVG diagramů – i bez JavaScriptu:
 
 ```css
 :root {
@@ -277,7 +279,7 @@ Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna 
 }
 ```
 
-Bez JavaScriptu ale web není: Next.js a React v prohlížeči obsluhují navigaci, ruční přepínač motivu a samotnou mřížku `GridOverlay` (kromě `Shift + G` a `Esc` ji přepnete také kliknutím na tečku `·` v patičce nebo `Shift + klikem` na logo vlevo nahoře; dvanáct sloupců zapíná tlačítko `12 col` v liště vpravo dole).
+Bez JavaScriptu ale web není: Next.js a React v prohlížeči obsluhují navigaci, ruční přepínač motivu a samotnou mřížku `GridOverlay` (kromě `Shift + G` a `Esc` ji přepnete také kliknutím na tečku `·` v patičce nebo `Shift + klikem` na logo vlevo nahoře; sloupce zapíná tlačítko `4 col` / `12 col` v liště vpravo dole).
 
 Za tímhle webem stojí čtveřice inspirací: **mezinárodní švýcarský typografický styl** Josefa Müller-Brockmanna, fluidní typografie **Utopia**, přístup *Intrinsic Web Design* **Jen Simmons** z týmu WebKitu (včetně `text-wrap: balance` a `pretty`) a tip **Namana Goela** na spojení jednotky `lh` s `text-box-trim`. Celý zdrojový kód webu je otevřený na [GitHubu](https://github.com/steida/dekonstrukcestatu) – můžete si ho prohlédnout, rozebrat nebo klidně převzít. Dobrý web i dobrý zákon totiž mají jednu věc společnou: má jít otevřít jejich zdroják a pochopit ho za jedno odpoledne.
 

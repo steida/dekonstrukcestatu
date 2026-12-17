@@ -192,9 +192,9 @@ const KATEX_ACUTE_COMPOSE: Record<string, string> = {
 };
 
 const KATEX_ACCENT_COMPOSE: Record<string, Record<string, string>> = {
-  "ˊ": KATEX_ACUTE_COMPOSE,
+  ˊ: KATEX_ACUTE_COMPOSE,
   "´": KATEX_ACUTE_COMPOSE,
-  "ˇ": {
+  ˇ: {
     c: "č",
     d: "ď",
     e: "ě",
@@ -234,7 +234,8 @@ function hasClass(node: Element, cls: string): boolean {
 function isPlainMordSpan(node: ElementContent): node is Element {
   if (node.type !== "element" || node.tagName !== "span") return false;
   const cls = node.properties?.className;
-  if (!Array.isArray(cls) || cls.length !== 1 || cls[0] !== "mord") return false;
+  if (!Array.isArray(cls) || cls.length !== 1 || cls[0] !== "mord")
+    return false;
   const keys = Object.keys(node.properties || {}).filter(
     (k) => k !== "className" && node.properties?.[k] !== undefined,
   );
@@ -453,8 +454,9 @@ function rehypeWrapTables() {
           parent.properties.className.includes("table-wrap")
         )
       ) {
-        // Add scope="col" to all column headers inside <thead>
+        // Add scope="col" to all column headers inside <thead> and detect long-prose tables
         const headerTexts: string[] = [];
+        const bodyCellLens: number[] = [];
         visit(node, "element", (cell: Element) => {
           if (cell.tagName === "thead") {
             visit(cell, "element", (th: Element) => {
@@ -468,8 +470,23 @@ function rehypeWrapTables() {
                 }
               }
             });
+          } else if (cell.tagName === "tbody") {
+            visit(cell, "element", (td: Element) => {
+              if (td.tagName === "td") {
+                bodyCellLens.push(hastToString(td).trim().length);
+              }
+            });
           }
         });
+
+        const maxCellLen =
+          bodyCellLens.length > 0 ? Math.max(...bodyCellLens) : 0;
+        const avgCellLen =
+          bodyCellLens.length > 0
+            ? bodyCellLens.reduce((sum, len) => sum + len, 0) /
+              bodyCellLens.length
+            : 0;
+        const isProseTable = maxCellLen >= 220 && avgCellLen >= 75;
 
         const contextName =
           currentHeading ||
@@ -481,6 +498,7 @@ function rehypeWrapTables() {
           tagName: "div",
           properties: {
             className: ["table-wrap"],
+            ...(isProseTable ? { dataProse: "true" } : {}),
             tabIndex: 0,
             role: "region",
             ariaLabel: makeUniqueRegionLabel(baseLabel, usedLabels),
@@ -488,6 +506,125 @@ function rehypeWrapTables() {
           children: [node],
         };
         parent.children[index] = wrapper;
+      }
+    });
+  };
+}
+
+/**
+ * Binds the trailing word (keeping hyphenated compounds whole so
+ * `rehypeHyphenNowrap` still wraps them in `.ds-nowrap`) of a heading
+ * together with its appended `.heading-anchor` inside
+ * `<span class="ds-heading-tail">` so touch devices never orphan `#` onto a
+ * line of its own and desktop `position: absolute` anchors never wrap onto
+ * x = 0 after formatted endings (e.g. trailing `<em>...</em>`).
+ * Tails > 12 chars get `.ds-heading-tail--md` (nowrap from 24em up) so
+ * narrow 320px viewports at enlarged root font sizes never overflow.
+ */
+function splitHeadingTailText(
+  value: string,
+): { before: string; tail: string } | null {
+  const match = /^([\s\S]*[\s\u00A0–])?([^\s\u00A0–]+)$/.exec(value);
+  if (!match?.[2]) return null;
+  return { before: match[1] ?? "", tail: match[2] };
+}
+
+function makeHeadingTailSpan(
+  tailNode: Element | { type: "text"; value: string },
+  anchor: Element,
+  tailLen: number,
+): Element {
+  return {
+    type: "element",
+    tagName: "span",
+    properties: {
+      className:
+        tailLen <= 12
+          ? ["ds-heading-tail"]
+          : ["ds-heading-tail", "ds-heading-tail--md"],
+    },
+    children: [tailNode, anchor],
+  };
+}
+
+const SPLITTABLE_HEADING_INLINE = new Set(["em", "strong", "span"]);
+
+function rehypeBindHeadingAnchorTail() {
+  return () => (tree: Root) => {
+    visit(tree, "element", (node: Element) => {
+      if (!/^h[2-6]$/.test(node.tagName)) return;
+      const children = node.children;
+      if (children.length < 2) return;
+      const last = children[children.length - 1];
+      if (
+        last?.type !== "element" ||
+        last.tagName !== "a" ||
+        !Array.isArray(last.properties?.className) ||
+        !last.properties.className.includes("heading-anchor")
+      ) {
+        return;
+      }
+      const prev = children[children.length - 2];
+      if (prev?.type === "text") {
+        const split = splitHeadingTailText(prev.value);
+        if (!split) return;
+        const tailSpan = makeHeadingTailSpan(
+          { type: "text", value: split.tail },
+          last,
+          split.tail.length,
+        );
+        if (split.before) {
+          prev.value = split.before;
+          children[children.length - 1] = tailSpan;
+        } else {
+          children.splice(children.length - 2, 2, tailSpan);
+        }
+      } else if (prev?.type === "element") {
+        if (
+          SPLITTABLE_HEADING_INLINE.has(prev.tagName) &&
+          prev.children.length > 0
+        ) {
+          const innerLast = prev.children[prev.children.length - 1];
+          if (innerLast?.type === "text") {
+            const split = splitHeadingTailText(innerLast.value);
+            if (split) {
+              if (split.before || prev.children.length > 1) {
+                if (split.before) {
+                  innerLast.value = split.before;
+                } else {
+                  prev.children.pop();
+                }
+                const tailInline: Element = {
+                  type: "element",
+                  tagName: prev.tagName,
+                  properties: prev.properties ? { ...prev.properties } : {},
+                  children: [{ type: "text", value: split.tail }],
+                };
+                children[children.length - 1] = makeHeadingTailSpan(
+                  tailInline,
+                  last,
+                  split.tail.length,
+                );
+                return;
+              }
+              children.splice(
+                children.length - 2,
+                2,
+                makeHeadingTailSpan(prev, last, split.tail.length),
+              );
+              return;
+            }
+          }
+        }
+
+        const prevText = hastToString(prev).trim();
+        if (prevText.length > 0 && prevText.length <= 18) {
+          children.splice(
+            children.length - 2,
+            2,
+            makeHeadingTailSpan(prev, last, prevText.length),
+          );
+        }
       }
     });
   };
@@ -830,15 +967,7 @@ function rehypeEnglishLanguageParts() {
 const SHIKI_LIGHT_THEME = "github-light-high-contrast";
 const SHIKI_DARK_THEME = "vesper";
 
-const SHIKI_LANGS = [
-  "css",
-  "tsx",
-  "ts",
-  "html",
-  "js",
-  "json",
-  "bash",
-] as const;
+const SHIKI_LANGS = ["css", "tsx", "ts", "html", "js", "json", "bash"] as const;
 
 type SupportedShikiLang = (typeof SHIKI_LANGS)[number];
 
@@ -1066,9 +1195,7 @@ function rehypeShiki() {
         tagName: "div",
         properties: {
           className: ["ds-code"],
-          ...(target.rawLang
-            ? { dataLang: shikiLang ?? target.rawLang }
-            : {}),
+          ...(target.rawLang ? { dataLang: shikiLang ?? target.rawLang } : {}),
         },
         children: wrapperChildren,
       };
@@ -1320,19 +1447,29 @@ function rehypeWrapCompoundListText() {
  * half-chips (e.g. `12 col`, `light-dark()`, `1rlh - 1cap`, `var(--v-1)`)
  * without putting U+00A0 inside copyable CSS tokens. Chips <= 18 chars stay
  * unbroken at all widths (320px+); 19-28 chars from 24em+; 29-46 chars
- * (inline formulas) from 40em+. Skips <pre> blocks and table cells.
+ * (inline formulas) from 40em+. Inside table cells (`td`/`th`), only short
+ * numeric values with units (e.g. `+1,4 %`, `13 310 Kč`, `−7,4 mld. Kč`,
+ * `str. 46`) receive `.ds-code-nowrap` so units never orphan without widening
+ * prose code chips.
  */
+const TABLE_SHORT_NUMERIC_CODE_RE =
+  /^(?:[+\-−≈~<>≤≥]?\s*\d[\d\s.,/–-]*\s*(?:%|‰|Kč(?:\/[a-záčďéěíňóřšťúůýž]+)?|EUR|USD|€|mld\.|mil\.|tis\.|bil\.|p\.\s*b\.)(?:\s*(?:Kč|EUR|USD|€)(?:\/[a-záčďéěíňóřšťúůýž]+)?)?|str\.\s*\d+(?:[–-]\d+)?)$/iu;
+
 function rehypeInlineCodeNowrap() {
-  const SKIP_PARENTS = new Set(["pre", "td", "th"]);
+  const CELL_PARENTS = new Set(["td", "th"]);
   return () => (tree: Root) => {
-    const walk = (node: Root | Element) => {
+    const walk = (node: Root | Element, inCell: boolean) => {
       for (const child of node.children) {
         if (child.type !== "element") continue;
-        if (SKIP_PARENTS.has(child.tagName)) continue;
+        if (child.tagName === "pre") continue;
         if (child.tagName === "code") {
-          const len = hastToString(child).length;
-          const cls =
-            len > 0 && len <= 18
+          const text = hastToString(child).trim();
+          const len = text.length;
+          const cls = inCell
+            ? len > 0 && len <= 18 && TABLE_SHORT_NUMERIC_CODE_RE.test(text)
+              ? "ds-code-nowrap"
+              : null
+            : len > 0 && len <= 18
               ? "ds-code-nowrap"
               : len <= 28
                 ? "ds-code-nowrap--md"
@@ -1351,10 +1488,10 @@ function rehypeInlineCodeNowrap() {
           }
           continue;
         }
-        walk(child);
+        walk(child, inCell || CELL_PARENTS.has(child.tagName));
       }
     };
-    walk(tree);
+    walk(tree, false);
   };
 }
 
@@ -1370,8 +1507,7 @@ function rehypeExternalLinks() {
             rel: ["noopener", "noreferrer"],
           };
           const alreadyHasHint = node.children.some(
-            (child) =>
-              child.type === "element" && hasClass(child, "sr-only"),
+            (child) => child.type === "element" && hasClass(child, "sr-only"),
           );
           if (!alreadyHasHint) {
             node.children.push({
@@ -1606,7 +1742,8 @@ function rehypeLinkFootnotes() {
           count === 1
             ? `Zpět k textu (poznámka ${num})`
             : `Zpět k textu (poznámka ${num}, výskyt ${k})`;
-        const glyph = count === 1 ? "↩\uFE0E" : `↩\uFE0E${encodeSuperscript(k)}`;
+        const glyph =
+          count === 1 ? "↩\uFE0E" : `↩\uFE0E${encodeSuperscript(k)}`;
 
         noteEl.children.push({ type: "text", value: "\u00A0" });
         noteEl.children.push({
@@ -1699,6 +1836,7 @@ export async function renderMarkdownFile(
       },
       content: { type: "text", value: "#" },
     })
+    .use(rehypeBindHeadingAnchorTail())
     .use(rehypeEnglishLanguageParts())
     .use(rehypeExternalLinks())
     .use(rehypeShiki())

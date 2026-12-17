@@ -185,11 +185,10 @@ export default function HomePage() {
                   {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
                 </Link>
                 <Link
-                  href="/danova-reforma/implementace-eu"
+                  href="/danova-reforma/implementace"
                   className="ds-card__action-secondary ds-bl"
                 >
-                  Implementace v EU
-                  <span className="ds-version-tag">v0.1</span>
+                  Implementace
                 </Link>
               </div>
             </div>

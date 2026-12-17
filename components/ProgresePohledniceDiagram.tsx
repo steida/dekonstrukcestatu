@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { LAW_2026 } from "@/lib/tax-reform-model/data";
 import { Cz } from "./Cz";
 
 interface ProgresePohledniceDiagramProps {
@@ -87,7 +88,7 @@ function sy(pct: number): number {
 }
 
 // 2026 Czech statutory payroll wedge (childless employee; monthly eq. of 48x annual SP cap = 4x monthly avg)
-const AVG_2026 = 48_967;
+const AVG_2026 = LAW_2026.avgWageMonthly;
 const THRESH_23 = 3 * AVG_2026; // 146,901
 const CAP_SP = 4 * AVG_2026; // 195,868
 const SLEVA_M = 2_570;
@@ -116,9 +117,9 @@ function buildCzPath(): string {
     0,
     17_133.33,
     22_400,
-    48_967,
-    146_901,
-    195_868,
+    AVG_2026,
+    THRESH_23,
+    CAP_SP,
     500_000,
     1_000_000,
   ]);
@@ -144,7 +145,10 @@ function hrPct(lc: number, xYear: number, yRate: number): number {
   return yRate * (1 - xMonth / lc);
 }
 
-function buildHrPath(xYear: number, yRate: number): {
+function buildHrPath(
+  xYear: number,
+  yRate: number,
+): {
   line: string;
   area: string;
 } {
@@ -197,7 +201,12 @@ function easeInOutCubic(t: number): number {
 }
 
 const LANDMARKS = [
-  { lc: 29_971.2, tick: "30 tis.", sub: "min. mzda", anchor: "middle" as const },
+  {
+    lc: 29_971.2,
+    tick: "30 tis.",
+    sub: "min. mzda",
+    anchor: "middle" as const,
+  },
   { lc: 65_517.8, tick: "65,5 tis.", sub: "průměr", anchor: "middle" as const },
   { lc: 196_553.5, tick: "197 tis.", sub: "práh 23 %", anchor: "end" as const },
   {
@@ -419,7 +428,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
   const y1M = sy(hr1M);
 
   const cz0Pct = (45.4 / 133.8) * 100;
-  const czAvg = czWedgeFromGross(48_967);
+  const czAvg = czWedgeFromGross(AVG_2026);
   const czCap = czWedgeFromGross(CAP_SP);
   const cz1M = czWedgeFromGross(1_000_000);
 
@@ -764,12 +773,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                     stroke={pct === 0 ? "var(--ink)" : "var(--border)"}
                     strokeWidth={pct === 0 ? 2 : 1}
                   />
-                  <text
-                    x="104"
-                    y={y + 7}
-                    textAnchor="end"
-                    className="p1-tick"
-                  >
+                  <text x="104" y={y + 7} textAnchor="end" className="p1-tick">
                     {pct} %
                   </text>
                 </g>
@@ -838,12 +842,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             >
               STÁT BERE Z PŘÍJMU (%)
             </text>
-            <text
-              x="587"
-              y="606"
-              textAnchor="middle"
-              className="p1-axis-label"
-            >
+            <text x="587" y="606" textAnchor="middle" className="p1-axis-label">
               MĚSÍČNÍ CENA PRÁCE / ZISK (KČ)
             </text>
           </g>
@@ -1214,8 +1213,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
       <p className="sr-only" aria-live="polite">
         {active.shortNum} {active.tabLabel} ({active.ariaMeta}): Min. mzda{" "}
         {fmtPct(activeMin)}, Průměrná mzda {fmtPct(activeAvg)}, 1 mil. hrubého{" "}
-        {fmtPct(active1M)}, Majitel firmy {fmtPct(active.yRate)} (dnes 32,85
-        %).
+        {fmtPct(active1M)}, Majitel firmy {fmtPct(active.yRate)} (dnes 32,85 %).
       </p>
       <p id={descId} hidden>
         {description}

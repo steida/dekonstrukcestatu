@@ -15,7 +15,7 @@ import {
   STATIC_SITE_PAGES,
   VYZKUM_HR_STUDIES,
 } from "../lib/documents.ts";
-import { renderImplementaceEuMarkdown } from "../lib/implementace-eu-content.ts";
+import { renderImplementaceMarkdown } from "../lib/implementace-content.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, "..");
@@ -71,15 +71,15 @@ function prepareForLlmsFull(raw, docUrl) {
   ).trim();
 }
 
-const implementaceEuPage = STATIC_SITE_PAGES.find(
-  (page) => page.url === "/danova-reforma/implementace-eu",
+const implementacePage = STATIC_SITE_PAGES.find(
+  (page) => page.url === "/danova-reforma/implementace",
 );
 const vyzkumIndexPage = STATIC_SITE_PAGES.find(
   (page) => page.url === "/danova-reforma/vyzkum",
 );
-if (!implementaceEuPage || !vyzkumIndexPage) {
+if (!implementacePage || !vyzkumIndexPage) {
   console.error(
-    "ERROR: Required static pages (/danova-reforma/implementace-eu, /danova-reforma/vyzkum) missing from STATIC_SITE_PAGES.",
+    "ERROR: Required static pages (/danova-reforma/implementace, /danova-reforma/vyzkum) missing from STATIC_SITE_PAGES.",
   );
   process.exit(1);
 }
@@ -120,10 +120,10 @@ for (const doc of FLAGSHIP_DOCS) {
   if (doc.url === DOPLNENI_DOC.url) {
     fullArticleSections.push(
       formatFullSection({
-        url: absUrl(implementaceEuPage.url),
-        isoDate: implementaceEuPage.isoDate,
-        modifiedIsoDate: implementaceEuPage.modifiedIsoDate,
-        body: renderImplementaceEuMarkdown(implementaceEuPage.title, SITE_URL),
+        url: absUrl(implementacePage.url),
+        isoDate: implementacePage.isoDate,
+        modifiedIsoDate: implementacePage.modifiedIsoDate,
+        body: renderImplementaceMarkdown(implementacePage.title, SITE_URL),
       }),
     );
   }
@@ -179,7 +179,7 @@ ${formatBullet(DANOVA_REFORMA_DOC.title, DANOVA_REFORMA_DOC.url, DANOVA_REFORMA_
 ${formatBullet(DOPLNENI_DOC.title, DOPLNENI_DOC.url, DOPLNENI_DOC.description)}
 ${formatBullet(vyzkumIndexPage.title, vyzkumIndexPage.url, vyzkumIndexPage.description)}
 ${VYZKUM_HR_STUDIES.map((study) => formatBullet(`${study.code} – ${study.title}`, study.url, study.description, "  ")).join("\n")}
-${formatBullet(implementaceEuPage.title, implementaceEuPage.url, implementaceEuPage.description)}
+${formatBullet(implementacePage.title, implementacePage.url, implementacePage.description)}
 `;
 
 fs.writeFileSync(path.join(WEB_ROOT, "public/llms.txt"), LLMS_TXT, "utf8");
@@ -282,6 +282,7 @@ function toRssItem(entry, fallbackCategory) {
   return {
     title: entry.title,
     url: absUrl(entry.url),
+    rssGuid: entry.rssGuid,
     pubDate: isoToRfc822(pubIso),
     timestamp: pubTimestamp,
     latestIso,
@@ -332,7 +333,7 @@ ${rssItems
     (item) => `    <item>
       <title>${escapeXml(item.title)}</title>
       <link>${item.url}</link>
-      <guid isPermaLink="true">${item.url}</guid>
+      <guid isPermaLink="true">${item.rssGuid ?? item.url}</guid>
       <pubDate>${item.pubDate}</pubDate>
       <dc:creator>${escapeXml("Daniel Steigerwald")}</dc:creator>
       <category>${escapeXml(item.category)}</category>

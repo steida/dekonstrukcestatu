@@ -5,8 +5,12 @@
    to <html> to override it. */
 :root {
   color-scheme: light dark;
-  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans:
+    var(--font-ibm-plex-sans), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
   --bg: light-dark(#f7f4ed, #141312);
   --surface: light-dark(#efebe1, #1d1b19);
   --surface-elevated: light-dark(#fcfbf8, #24211e);
@@ -14,10 +18,15 @@
   --ink-muted: light-dark(#524d46, #a8a095);
   --ink-faint: light-dark(#666057, #a0988d);
   --border: light-dark(rgba(23, 22, 20, 0.13), rgba(244, 239, 230, 0.13));
-  --border-strong: light-dark(rgba(23, 22, 20, 0.28), rgba(244, 239, 230, 0.28));
+  --border-strong: light-dark(
+    rgba(23, 22, 20, 0.28),
+    rgba(244, 239, 230, 0.28)
+  );
   --accent: light-dark(#a81e1e, #ed7368);
   --accent-hover: light-dark(#871616, #f58b81);
   --accent-soft: light-dark(rgba(168, 30, 30, 0.08), rgba(237, 115, 104, 0.12));
+  --pos: light-dark(#146c37, #68d391);
+  --pos-soft: light-dark(rgba(20, 108, 55, 0.08), rgba(104, 211, 145, 0.13));
   --b-blue: light-dark(#1d63b8, #6aa9f0);
   --b-blue-tint: light-dark(rgba(29, 99, 184, 0.08), rgba(106, 169, 240, 0.16));
   --b-yellow: light-dark(#d9a11b, #e8bd4a);
@@ -422,7 +431,9 @@ details > summary:focus-visible {
 
   /* Postcard-only print mode triggered by PrintPostcardsButton */
   body[data-print-postcards="true"] main > div > :not(article),
-  body[data-print-postcards="true"] article > :not(.postcards-print) {
+  body[data-print-postcards="true"]
+    article
+    :not(.postcards-print):not(.postcards-print *):not(:has(.postcards-print)) {
     display: none !important;
   }
 

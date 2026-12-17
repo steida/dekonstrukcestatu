@@ -97,18 +97,17 @@ export default async function DanovaReformaPage() {
         )}
 
         <aside
-          aria-label="Implementace v rámci EU"
+          aria-label="Implementace pro Česko"
           className="ds-callout no-print"
         >
           <p className="ds-body">
-            <strong>A jak tohle provést v praxi uvnitř EU?</strong> Tento článek
-            drží čisté první principy; živou kalkulačku v0.1 pro Česko 2026
-            (sedm čísel včetně jednotné DPH od 15 %, zdravotnictví mimo mzdu a
-            důchodové daně) i praktický plán s právními mantinely a pojistkami
-            proti lobbistům najdete v návrhu{" "}
-            <Link href="/danova-reforma/implementace-eu" className="ds-link">
-              Realistická implementace pro Česko v rámci EU{" "}
-              <span aria-hidden="true">→</span>
+            <strong>A jak tohle provést v praxi v Česku (uvnitř EU)?</strong>{" "}
+            Tento článek drží čisté první principy; živé pohlednice, kalkulačku
+            sedmi čísel pro rok 2026 (jednotná DPH od 15 %, zdravotnictví mimo
+            mzdu, důchodová daň) i zbývající právní a technické body najdete v
+            návrhu{" "}
+            <Link href="/danova-reforma/implementace" className="ds-link">
+              Implementace pro Česko <span aria-hidden="true">→</span>
             </Link>
           </p>
         </aside>

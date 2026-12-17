@@ -7,10 +7,7 @@ import {
   SITE_URL,
   STATIC_SITE_PAGES,
 } from "../lib/documents.ts";
-import {
-  IMPLEMENTACE_EU_CONTENT,
-  getImplementaceEuRoadmapHeading,
-} from "../lib/implementace-eu-content.ts";
+import { IMPLEMENTACE_CONTENT } from "../lib/implementace-content.ts";
 import { paymentQrSvg } from "../lib/payment.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -71,7 +68,7 @@ const EXPECTED_FILES = [
   "images/og-audit-chytrejsi-dane.png",
   "images/og-danova-reforma.png",
   "images/og-doplneni.png",
-  "images/og-implementace-eu.png",
+  "images/og-implementace.png",
   "images/og-o-autorovi.png",
   "images/og-srovnani-reforem.png",
   "images/og-irozhlas-prokop.png",
@@ -968,7 +965,7 @@ if (fs.existsSync(llmsFullPath)) {
   }
 
   const extraFullStaticPages = STATIC_SITE_PAGES.filter(
-    (page) => page.url === "/danova-reforma/implementace-eu",
+    (page) => page.url === "/danova-reforma/implementace",
   );
   const expectedFullArticles =
     FLAGSHIP_DOCS.length + extraFullStaticPages.length;
@@ -978,7 +975,7 @@ if (fs.existsSync(llmsFullPath)) {
       `Expected ${expectedFullArticles} articles in out/llms-full.txt, found ${sectionBlocks.length}`,
     );
   }
-  let implementaceEuLlmsBlock = null;
+  let implementaceLlmsBlock = null;
   for (const block of sectionBlocks) {
     const firstNl = block.indexOf("\n");
     const url = block.slice(0, firstNl).trim();
@@ -992,8 +989,8 @@ if (fs.existsSync(llmsFullPath)) {
         `Missing Datum/Aktualizováno/Autor header in out/llms-full.txt section for ${url}`,
       );
     }
-    if (url === `${SITE_URL}/danova-reforma/implementace-eu`) {
-      implementaceEuLlmsBlock = block;
+    if (url === `${SITE_URL}/danova-reforma/implementace`) {
+      implementaceLlmsBlock = block;
       if (/pojistn/i.test(stripSingleLineQuotes(stripMarkdownCode(block)))) {
         errors.push(
           `Newspeak token "pojistn*" found outside quotes in out/llms-full.txt section for ${url}`,
@@ -1002,75 +999,75 @@ if (fs.existsSync(llmsFullPath)) {
     }
   }
 
-  // Zero-drift parity check: /danova-reforma/implementace-eu HTML vs llms-full.txt vs IMPLEMENTACE_EU_CONTENT
-  const implementaceEuHtmlPath = path.join(
+  // Zero-drift parity check: /danova-reforma/implementace HTML vs llms-full.txt vs IMPLEMENTACE_CONTENT
+  const implementaceHtmlPath = path.join(
     OUT_DIR,
-    "danova-reforma/implementace-eu.html",
+    "danova-reforma/implementace.html",
   );
-  const implementaceEuMeta = STATIC_SITE_PAGES.find(
-    (page) => page.url === "/danova-reforma/implementace-eu",
+  const implementaceMeta = STATIC_SITE_PAGES.find(
+    (page) => page.url === "/danova-reforma/implementace",
   );
-  if (!implementaceEuLlmsBlock) {
+  if (!implementaceLlmsBlock) {
     errors.push(
-      `Missing /danova-reforma/implementace-eu section in out/llms-full.txt`,
+      `Missing /danova-reforma/implementace section in out/llms-full.txt`,
     );
-  } else if (fs.existsSync(implementaceEuHtmlPath) && implementaceEuMeta) {
-    const htmlPlain = htmlToPlainText(htmlContents.get(implementaceEuHtmlPath));
-    const llmsPlain = markdownToPlainText(implementaceEuLlmsBlock);
+  } else if (fs.existsSync(implementaceHtmlPath) && implementaceMeta) {
+    const htmlPlain = htmlToPlainText(htmlContents.get(implementaceHtmlPath));
+    const llmsPlain = markdownToPlainText(implementaceLlmsBlock);
     const paritySegments = [
-      ["title", normalizeWhitespace(implementaceEuMeta.title)],
-      ["lead", inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.lead)],
-      ...IMPLEMENTACE_EU_CONTENT.specHighlights.flatMap((spec) => [
-        [`spec ${spec.code} title`, normalizeWhitespace(spec.title)],
-        [`spec ${spec.code} body`, inlineNodesToPlainText(spec.body)],
-      ]),
-      [
-        "roadmapHeading",
-        normalizeWhitespace(getImplementaceEuRoadmapHeading()),
-      ],
-      ...IMPLEMENTACE_EU_CONTENT.roadmapItems.flatMap((item) => [
-        [`roadmap ${item.code} title`, normalizeWhitespace(item.title)],
-        [`roadmap ${item.code} body`, inlineNodesToPlainText(item.body)],
-      ]),
-      [
-        "summaryHeading",
-        normalizeWhitespace(IMPLEMENTACE_EU_CONTENT.summaryHeading),
-      ],
-      [
-        "summaryIntro",
-        inlineNodesToPlainText(IMPLEMENTACE_EU_CONTENT.summaryIntro),
-      ],
-      ...IMPLEMENTACE_EU_CONTENT.summaryBlocks.flatMap((block, idx) => {
+      ["title", normalizeWhitespace(implementaceMeta.title)],
+      ["lead", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.lead)],
+      ...IMPLEMENTACE_CONTENT.leadBlocks.flatMap((block, idx) => {
         if (block.type === "p" || block.type === "h2") {
           return [
             [
-              `summary[${idx}] (${block.type})`,
+              `leadBlocks[${idx}] (${block.type})`,
               inlineNodesToPlainText(block.nodes),
             ],
           ];
         }
         return block.items.map((item, itemIdx) => [
-          `summary[${idx}].${block.type}[${itemIdx}]`,
+          `leadBlocks[${idx}].${block.type}[${itemIdx}]`,
           inlineNodesToPlainText(item),
         ]);
       }),
+      [
+        "postcardsBridge",
+        inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsBridge),
+      ],
+      [
+        "politicalRealityHeading",
+        normalizeWhitespace(IMPLEMENTACE_CONTENT.politicalRealityHeading),
+      ],
+      ...IMPLEMENTACE_CONTENT.politicalRealityParagraphs.map((para, idx) => [
+        `politicalRealityParagraphs[${idx}]`,
+        inlineNodesToPlainText(para),
+      ]),
+      [
+        "roadmapHeading",
+        normalizeWhitespace(IMPLEMENTACE_CONTENT.roadmapHeading),
+      ],
+      ...IMPLEMENTACE_CONTENT.roadmapItems.flatMap((item) => [
+        [`roadmap ${item.code} title`, normalizeWhitespace(item.title)],
+        [`roadmap ${item.code} body`, inlineNodesToPlainText(item.body)],
+      ]),
     ];
 
     for (const [label, expectedText] of paritySegments) {
       if (!htmlPlain.includes(expectedText)) {
         errors.push(
-          `Parity drift: out/danova-reforma/implementace-eu.html missing ${label} from IMPLEMENTACE_EU_CONTENT`,
+          `Parity drift: out/danova-reforma/implementace.html missing ${label} from IMPLEMENTACE_CONTENT`,
         );
       }
       if (!llmsPlain.includes(expectedText)) {
         errors.push(
-          `Parity drift: out/llms-full.txt (/danova-reforma/implementace-eu) missing ${label} from IMPLEMENTACE_EU_CONTENT`,
+          `Parity drift: out/llms-full.txt (/danova-reforma/implementace) missing ${label} from IMPLEMENTACE_CONTENT`,
         );
       }
     }
-    for (const item of IMPLEMENTACE_EU_CONTENT.roadmapItems) {
+    for (const item of IMPLEMENTACE_CONTENT.roadmapItems) {
       const mdHeading = `### ${item.code} – ${item.title}`;
-      if (!implementaceEuLlmsBlock.includes(mdHeading)) {
+      if (!implementaceLlmsBlock.includes(mdHeading)) {
         errors.push(
           `Parity drift: out/llms-full.txt missing heading "${mdHeading}"`,
         );
@@ -1317,7 +1314,11 @@ if (fs.existsSync(headersPath)) {
 const redirectsPath = path.join(OUT_DIR, "_redirects");
 if (fs.existsSync(redirectsPath)) {
   const redirectsTxt = readText(redirectsPath);
-  for (const rule of ["/feed.xml /rss.xml 301", "/feed /rss.xml 301"]) {
+  for (const rule of [
+    "/feed.xml /rss.xml 301",
+    "/feed /rss.xml 301",
+    "/danova-reforma/implementace-eu /danova-reforma/implementace 301",
+  ]) {
     if (!redirectsTxt.includes(rule)) {
       errors.push(`Missing "${rule}" rule in out/_redirects`);
     }

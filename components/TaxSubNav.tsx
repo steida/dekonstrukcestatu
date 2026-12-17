@@ -25,9 +25,8 @@ const TABS: {
   },
   {
     key: "implementace",
-    href: "/danova-reforma/implementace-eu",
-    label: "Implementace v EU",
-    badge: "v0.1",
+    href: "/danova-reforma/implementace",
+    label: "Implementace",
   },
 ];
 

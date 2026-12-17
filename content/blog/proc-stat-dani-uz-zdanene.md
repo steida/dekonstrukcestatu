@@ -107,7 +107,7 @@ Cílem je systém pouze **zjednodušit** – a vzít politikům mlhu, ve které 
 
 Pak už jsou peníze navždy vaše. Úspory, dividendy, akcie, zlato, obrazy, vlastní bydlení, dědictví ani opuštění republiky se nedaní vůbec (**0 %**).
 
-V **realistické implementaci uvnitř EU** stojí společná pravidla – hlavně povinná 15% DPH a spodní hranice spotřebních daní. I ty ale jdou srazit na jedinou sazbu a holé unijní minimum, zatímco všechny přímé daně i odvody se slijí do dvou pohlednic (podrobně viz [Implementaci v EU](/danova-reforma/implementace-eu)).
+V **realistické implementaci uvnitř EU** stojí společná pravidla – hlavně povinná 15% DPH a spodní hranice spotřebních daní. I ty ale jdou srazit na jedinou sazbu a holé unijní minimum, zatímco všechny přímé daně i odvody se slijí do dvou pohlednic (podrobně viz [Implementaci pro Česko](/danova-reforma/implementace)).
 
 <!-- DIAGRAM_CESTA_POHLEDNICE -->
 

@@ -9,6 +9,7 @@ import {
   VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
+import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
 
 export const metadata: Metadata = buildStaticPageMetadata(
   getStaticPageMeta("/publikace"),
@@ -16,6 +17,9 @@ export const metadata: Metadata = buildStaticPageMetadata(
 
 export default function PublikacePage() {
   const leadTaxDocs = [DANOVA_REFORMA_DOC, DOPLNENI_DOC];
+  const implementaceMeta = getStaticPageMeta("/danova-reforma/implementace");
+  const implementaceDate =
+    implementaceMeta.modifiedDate ?? implementaceMeta.date;
 
   const page = (
     <div className="ds-page">
@@ -136,19 +140,27 @@ export default function PublikacePage() {
             <div className="ds-stream__item-head">
               <h3 className="ds-h3">
                 <Link
-                  href="/danova-reforma/implementace-eu"
+                  href="/danova-reforma/implementace"
                   className="ds-title-link"
                 >
-                  Daňová reforma: Implementace pro Česko v rámci EU&#160;
+                  Daňová reforma: Implementace pro Česko&#160;
                   <span aria-hidden="true">→</span>
                 </Link>
               </h3>
-              <span className="ds-eyebrow">Verze 0.1 · 14. 12. 2026</span>
+              <time
+                dateTime={
+                  implementaceMeta.modifiedIsoDate ?? implementaceMeta.isoDate
+                }
+                className="ds-eyebrow"
+              >
+                {`Aktualizováno ${implementaceDate}`}
+              </time>
             </div>
             <p className="ds-body">
-              Sedm parametrů v mantinelech EU, interaktivní kalkulačka pro 14
-              domácností i vlastní profil, srovnání daňových toků a osm
-              klíčových okruhů přechodu.
+              Sedm čísel v mantinelech EU, interaktivní kalkulačka pro{" "}
+              {CANONICAL_HOUSEHOLDS.length} domácností i vlastní profil,
+              srovnání daňových toků a otevřené právní a technické body
+              přechodu.
             </p>
           </li>
 

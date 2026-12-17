@@ -216,8 +216,8 @@
   <path d="M 522 431 Q 628 448 734 431 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
 
   <!-- Right depressed caption -->
-  <text x="628" y="470" text-anchor="middle" class="p5-cap-name">Truhlář · kolísavý</text>
-  <text x="628" y="495" text-anchor="middle" class="p5-cap-prof">4 × 300 + 2 300 tis.</text>
+  <text x="628" y="468" text-anchor="middle" class="p5-cap-name">Truhlář · kolísavý</text>
+  <text x="628" y="494" text-anchor="middle" class="p5-cap-prof">4 × 300 + 2 300 tis.</text>
   <text x="628" y="520" text-anchor="middle" class="p5-cap-red">24,3 % z příjmu</text>
 
   <!-- Bottom penalty banner -->

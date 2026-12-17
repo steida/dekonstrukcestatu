@@ -33,14 +33,29 @@ interface ModeTab {
   ariaMeta: string;
 }
 
+const TRANSITION_MACRO_PREVIEW = evaluateMacroBudget(
+  DEFAULT_PETADVACITKY_CONFIG,
+);
+const STEADY_MACRO_PREVIEW = evaluateMacroBudget({
+  ...DEFAULT_PETADVACITKY_CONFIG,
+  pensionTaxRate: PensionTaxRate.orThrow(0),
+});
+const SAVED_MLD_PREVIEW = Math.round(
+  Math.max(
+    0,
+    TRANSITION_MACRO_PREVIEW.oldAgePensionsTotalMld -
+      TRANSITION_MACRO_PREVIEW.healthcare.oldAgePensionersFromRow3Mld,
+  ),
+);
+
 const MODE_TABS: readonly ModeTab[] = [
   {
     key: "transition",
     shortNum: "01",
-    tabLabel: "Přechod (v0.1)",
+    tabLabel: "Přechod",
     tabMetaA: "Y\u00A025\u00A0% · DPH\u00A025\u00A0%",
     tabMetaB: "Důch. daň\u00A025\u00A0%",
-    ariaMeta: "Přechod s důchodovou daní 25 % nad X, celkem přibližně 2 945 mld. Kč",
+    ariaMeta: `Přechod s důchodovou daní 25 % nad X, celkem ${Math.round(TRANSITION_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${Math.round(TRANSITION_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč`,
   },
   {
     key: "steady",
@@ -48,11 +63,11 @@ const MODE_TABS: readonly ModeTab[] = [
     tabLabel: "Cílový stav",
     tabMetaA: "Y\u00A025\u00A0% · DPH\u00A025\u00A0%",
     tabMetaB: "Důch. daň\u00A00\u00A0%",
-    ariaMeta: "Cílový stav bez důchodové daně, minus 652 mld. Kč v rukou lidí",
+    ariaMeta: `Cílový stav bez důchodové daně, horní odhad ${Math.round(STEADY_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${Math.round(STEADY_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč, minus ${SAVED_MLD_PREVIEW} mld. Kč v rukou lidí`,
   },
 ];
 
-// Shared vertical scale across both panels (2 945 mld. Kč ≈ 377 px of bars)
+// Shared vertical scale across both panels (~2 965 mld. Kč ≈ 380 px of bars)
 const PX_PER_MLD = 0.128;
 const TOP_Y = 136;
 
@@ -140,16 +155,17 @@ function buildLeftToday() {
   const rev = MACRO_2026.revenuesCash;
   const generalTotal =
     rev.vatMld + rev.citMld + rev.pitMld + rev.exciseMld + rev.otherTaxesMld;
-  const zpState = MACRO_2026.zpStateTransferTodayMld; // 158.3
+  const zpState = MACRO_2026.zpStateTransferTodayMld; // 160.6
   const zpShare = zpState / generalTotal;
 
   const oldAge = MACRO_2026.todayRow3OldAgePensionsMld; // 621.0
-  const socialToState = rev.socialCsszMld - oldAge; // 234.0
+  const socialToState = rev.socialCsszMld - oldAge; // 250.1
   const stateDest =
     MACRO_2026.coreStateSpendingMld +
     MACRO_2026.sicknessAndSpzMld +
-    MACRO_2026.disabilityAndSurvivorPensionsMld; // 1 695.7
-  const healthDest = MACRO_2026.zpPublicFundedTodayMld; // 548.3
+    MACRO_2026.disabilityAndSurvivorPensionsMld; // 1 697.5
+  const stateFromGeneralTaxes = generalTotal - zpState; // 1 447.4
+  const healthDest = MACRO_2026.zpPublicFundedTodayMld; // 554.3
 
   const sources = stackNodes(
     [
@@ -198,14 +214,14 @@ function buildLeftToday() {
       {
         id: "state",
         label: "Ostatní stát",
-        sub: "1\u00A0462 daně + 234 soc.",
+        sub: `${fmtMld(stateFromGeneralTaxes)} daně + ${fmtMld(socialToState)} soc.`,
         value: stateDest,
         barClass: "dt-bar-muted",
       },
       {
         id: "health",
         label: "Zdravotnictví",
-        sub: "390 odv. + 158 stát",
+        sub: `${fmtMld(rev.healthPayersMld)} odv. + ${fmtMld(zpState)} stát`,
         value: healthDest,
         barClass: "dt-bar-ochre",
       },
@@ -266,7 +282,7 @@ function buildLeftToday() {
   // Zdravotní odvody -> Zdravotnictví
   pushLink("zp-health", "zp", "health", rev.healthPayersMld, "dt-rib-ochre");
 
-  // Sociální odvody: top 234 mld. crosses UP across healthcare into Ostatní stát; bottom 621 -> Starobní důchody
+  // Sociální odvody: top 250.1 mld. crosses UP across healthcare into Ostatní stát; bottom 621 -> Starobní důchody
   pushLink("sp-state", "sp", "state", socialToState, "dt-rib-cross-up");
   pushLink("sp-pensions", "sp", "pensions", oldAge, "dt-rib-red");
 
@@ -275,32 +291,31 @@ function buildLeftToday() {
     dests,
     links,
     totalMld: MACRO_2026.totalCashGfsMld,
+    socialToStateMld: socialToState,
+    zpStateMld: zpState,
   };
 }
 
 function buildRightReform(mode: FlowMode) {
-  const transitionMacro = evaluateMacroBudget(DEFAULT_PETADVACITKY_CONFIG);
-  const macro =
-    mode === "transition"
-      ? transitionMacro
-      : evaluateMacroBudget({
-          ...DEFAULT_PETADVACITKY_CONFIG,
-          pensionTaxRate: PensionTaxRate.orThrow(0),
-        });
+  const transitionMacro = TRANSITION_MACRO_PREVIEW;
+  const macro = mode === "transition" ? transitionMacro : STEADY_MACRO_PREVIEW;
 
   const yMid = (macro.yRevenueConsMld + macro.yRevenueHrMld) / 2;
   const vatMld = macro.vatRevenueMld;
   const exciseAndFees = macro.exciseMld + macro.otherFeesMld;
   const row1Total = yMid + vatMld + exciseAndFees;
-  const stateZp = macro.healthcare.stateNonOldAgeFromRow1Mld; // 87.5
-  const stateCore = row1Total - stateZp; // 1 736.0
-  const zpShareOfRow1 = stateZp / row1Total;
+  const stateZp = macro.healthcare.stateNonOldAgeFromRow1Mld;
+  const stateCore = row1Total - stateZp;
 
-  const directZpWorkers = macro.healthcare.directHouseholdRow2Mld; // 326.2
-  const seniorsZp = macro.healthcare.oldAgePensionersFromRow3Mld; // 143.8
-  const healthTotal = macro.healthcare.totalSystemFundingMld; // 557.5
-  const pensionsGross = macro.oldAgePensionsTotalMld; // 718.8 or 0
-  const pensionsNetLiving = Math.max(0, pensionsGross - seniorsZp); // 575.0 or 0
+  // Engine už v cílovém stavu (0 % důchodové daně) zahrnuje `oldAgePensionersDirectRow2Mld`
+  // přímo do `directHouseholdRow2Mld` a nastavuje `oldAgePensionersFromRow3Mld = 0` — nepřičítat podruhé!
+  const directZpTotal = macro.healthcare.directHouseholdRow2Mld;
+  const seniorsZpFromRow3 = macro.healthcare.oldAgePensionersFromRow3Mld;
+  const seniorsZpDirect = macro.healthcare.oldAgePensionersDirectRow2Mld;
+  const workersAndChildrenZp = Math.max(0, directZpTotal - seniorsZpDirect);
+  const healthTotal = macro.healthcare.totalSystemFundingMld;
+  const pensionsGross = macro.oldAgePensionsTotalMld;
+  const pensionsNetLiving = Math.max(0, pensionsGross - seniorsZpFromRow3);
 
   const isTransition = mode === "transition";
 
@@ -334,9 +349,11 @@ function buildRightReform(mode: FlowMode) {
     },
     {
       id: "zp",
-      label: "Pevná platba ZP",
-      sub: isTransition ? undefined : "326 prac. + 144 sen.",
-      value: isTransition ? directZpWorkers : directZpWorkers + seniorsZp,
+      label: "Platba za zdrav.",
+      sub: isTransition
+        ? undefined
+        : `${fmtMld(workersAndChildrenZp)} prac. + ${fmtMld(seniorsZpDirect)} sen.`,
+      value: directZpTotal,
       barClass: "dt-bar-yellow",
       gapBefore: 18,
     },
@@ -373,7 +390,9 @@ function buildRightReform(mode: FlowMode) {
     {
       id: "health",
       label: "Zdravotnictví",
-      sub: isTransition ? "326 + 87 stát + 144 sen." : "470 lidé + 87 stát",
+      sub: isTransition
+        ? `${fmtMld(directZpTotal)} + ${fmtMld(stateZp)} stát + ${fmtMld(seniorsZpFromRow3)} sen.`
+        : `${fmtMld(directZpTotal)} lidé + ${fmtMld(stateZp)} stát`,
       value: healthTotal,
       barClass: "dt-bar-yellow",
       gapBefore: 27,
@@ -384,7 +403,7 @@ function buildRightReform(mode: FlowMode) {
     destSpecs.push({
       id: "pensions",
       label: "Starobní důchody",
-      sub: "na život (+ 144 ZP)",
+      sub: `na život (+ ${fmtMld(seniorsZpFromRow3)} zdrav.)`,
       value: pensionsNetLiving,
       barClass: "dt-bar-ochre",
       gapBefore: 27,
@@ -425,8 +444,8 @@ function buildRightReform(mode: FlowMode) {
     });
   };
 
-  // Layer 1 -> Ostatní stát + clean 87.5 mld. transfer for non-working adults to Zdravotnictví
-  // Draw state ribbons from Y and VAT cleanly, and take the 87.5 mld. off the bottom of Layer 1
+  // Layer 1 -> Ostatní stát + clean state transfer for non-working adults to Zdravotnictví
+  // Draw state ribbons from Y and VAT cleanly, and take the state ZP transfer off the bottom of Layer 1
   // (excise + bottom slice of VAT) so zero Layer 1 ribbons cross each other!
   const row1Flows: Array<[string, number]> = [
     ["y", yMid],
@@ -445,24 +464,17 @@ function buildRightReform(mode: FlowMode) {
       pushLink(`${sid}-health`, sid, "health", toHealth, "dt-rib-blue-accent");
     }
   }
-  void zpShareOfRow1;
 
   // Layer 2 -> Zdravotnictví (dead straight, zero crossings)
-  pushLink(
-    "zp-health",
-    "zp",
-    "health",
-    isTransition ? directZpWorkers : directZpWorkers + seniorsZp,
-    "dt-rib-yellow",
-  );
+  pushLink("zp-health", "zp", "health", directZpTotal, "dt-rib-yellow");
 
-  // Layer 3 -> top 143.8 mld. to Zdravotnictví (seniors' own healthcare), bottom 575 mld. to Starobní důchody
+  // Layer 3 -> top 143.8 mld. to Zdravotnictví (seniors' own healthcare), bottom to Starobní důchody
   if (isTransition) {
     pushLink(
       "pension-health",
       "pension-tax",
       "health",
-      seniorsZp,
+      seniorsZpFromRow3,
       "dt-rib-ochre-soft",
     );
     pushLink(
@@ -474,22 +486,17 @@ function buildRightReform(mode: FlowMode) {
     );
   }
 
-  const savedMld = Math.round(
-    Math.max(
-      0,
-      transitionMacro.oldAgePensionsTotalMld -
-        transitionMacro.healthcare.oldAgePensionersFromRow3Mld,
-    ),
-  );
-
   return {
     sources,
     dests,
     links,
     totalMld: stateCore + healthTotal + pensionsNetLiving,
+    stateCoreMld: stateCore,
+    healthTotalMld: healthTotal,
+    directZpMld: directZpTotal,
     consMld: macro.totalConsolidatedConsMld,
     hrMld: macro.totalConsolidatedHrMld,
-    savedMld,
+    savedMld: SAVED_MLD_PREVIEW,
   };
 }
 
@@ -529,11 +536,7 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
   );
 
   return (
-    <figure
-      id={anchorId}
-      className="ds-figure"
-      aria-describedby={descId}
-    >
+    <figure id={anchorId} className="ds-figure" aria-describedby={descId}>
       <div className="ds-diagram-controls ds-narrow">
         <p id={`${id}-tabs-label`} className="ds-diagram-tabs-label">
           <Cz>{"Fáze reformy (v mld.\u00A0Kč)"}</Cz>
@@ -595,7 +598,7 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
           className="svg-dt"
           viewBox="0 0 1600 640"
           role="img"
-          aria-label="Srovnání daňových toků v Česku 2026: dnešní roztříštěný systém se skrytým křížením oproti třem odděleným vrstvám v návrhu Dvě pohlednice v0.1"
+          aria-label="Srovnání daňových toků v Česku 2026: dnešní roztříštěný systém se skrytým křížením oproti třem odděleným vrstvám v návrhu Dvě pohlednice"
           xmlns="http://www.w3.org/2000/svg"
         >
           <style>{`
@@ -923,10 +926,10 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
           {/* Left footnote */}
           <text x="28" y="606" className="dt-foot">
             <tspan className="dt-foot-accent">Křížení:</tspan>
-            {" 234 mld. ze soc. odvodů do státu ↔ 158 mld. z daní do zdravotnictví"}
+            {` ${fmtMld(leftData.socialToStateMld)} mld. ze soc. odvodů do státu ↔ ${fmtMld(leftData.zpStateMld)} mld. z daní do zdravotnictví`}
           </text>
 
-          {/* RIGHT PANEL: DVĚ POHLEDNICE v0.1 */}
+          {/* RIGHT PANEL: DVĚ POHLEDNICE */}
           <text x="828" y="94" className="dt-panel-title-blue">
             {mode === "transition"
               ? "Dvě pohlednice · přechod"
@@ -1045,7 +1048,8 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
                 DŮCHODOVÁ DAŇ 0 % · −{rightData.savedMld} MLD. KČ
               </text>
               <text x="848" y="549" className="dt-zero-sub">
-                Zůstává lidem na vlastní úspory · 50 mld. záchranná síť v rozpočtu
+                Zůstává lidem na vlastní úspory · 50 mld. záchranná síť v
+                rozpočtu
               </text>
             </g>
           )}
@@ -1054,13 +1058,13 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
           <text x="828" y="606" className="dt-foot">
             {mode === "transition" ? (
               <>
-                <tspan className="dt-foot-blue">Nulové křížení:</tspan>
-                {` střed ${fmtMld(rightData.consMld)}–${fmtMld(rightData.hrMld)} mld. · každý účel má svůj řádek`}
+                <tspan className="dt-foot-blue">Bez skrytého křížení:</tspan>
+                {` ${fmtMld(rightData.consMld)}–${fmtMld(rightData.hrMld)} mld. · zdravotnictví nepracujících platí stát viditelně`}
               </>
             ) : (
               <>
-                <tspan className="dt-foot-blue">Stejné měřítko:</tspan>
-                {" práce i firmy platí jen jednotných 25 % nad X"}
+                <tspan className="dt-foot-blue">Bez důchodové daně:</tspan>
+                {` práce nad X i zisky firem jen 25 % · ${fmtMld(rightData.consMld)}–${fmtMld(rightData.hrMld)} mld. (horní odhad)`}
               </>
             )}
           </text>
@@ -1073,8 +1077,8 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
 
       <div className="sr-only" aria-live="polite">
         {mode === "transition"
-          ? `Aktivní režim: Přechod v0.1. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát 1 736 miliard, Zdravotnictví 557 miliard, Starobní důchody na život ${rightData.savedMld} miliard.`
-          : `Aktivní režim: Cílový stav bez důchodové daně. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun: Ostatní stát 1 736 miliard včetně 50 miliard záchranné sítě, Zdravotnictví 557 miliard, důchodová daň 0 procent (minus ${rightData.savedMld} miliard v rukou lidí).`}
+          ? `Aktivní režim: Přechod. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard, Starobní důchody na život ${rightData.savedMld} miliard.`
+          : `Aktivní režim: Cílový stav bez důchodové daně. Horní odhad celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard včetně 50 miliard záchranné sítě, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard (z toho ${fmtMld(rightData.directZpMld)} miliard přímá platba domácností jako horní odhad), důchodová daň 0 procent (minus ${rightData.savedMld} miliard v rukou lidí).`}
       </div>
 
       <p id={descId} className="sr-only">

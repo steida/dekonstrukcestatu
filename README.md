@@ -61,7 +61,7 @@ content/
         └── 06-metodika-a-obskurantismus.md
 ```
 
-Přehledové a speciální stránky (úvod, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/podpora`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace-eu`) jsou přímo v [`app/`](app).
+Přehledové a speciální stránky (úvod, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/podpora`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace`) jsou přímo v [`app/`](app).
 
 ## Lokální vývoj a ověření
 
@@ -77,6 +77,7 @@ pnpm verify      # kontrola vyexportovaného webu v out/
 
 - `pnpm build` před samotným exportem do `out/` automaticky spustí `prebuild` ([`scripts/generate-feeds.mjs`](scripts/generate-feeds.mjs)), který vygeneruje [`public/llms.txt`](public/llms.txt), [`public/llms-full.txt`](public/llms-full.txt) a [`public/rss.xml`](public/rss.xml) (samostatně lze spustit přes `pnpm generate-feeds`).
 - `pnpm verify` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)) ověří vyexportovaný adresář `out/`: přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML i textových souborů. Kromě toho projde zdrojové soubory webu (`content/`, `app/`, `components/`, `lib/`), jestli neobsahují lokální cesty nebo interní poznámky.
+- Cílové prohlížeče (`browserslist` v [`package.json`](package.json)): Chrome/Edge 125+, Firefox 121+, Safari a iOS 17.5+. CSS spoléhá na nativní `light-dark()` a `:has()` bez náhrad, takže ve starších prohlížečích (např. iOS 16) se rozpadne barevná paleta.
 
 ## Nasazení
 

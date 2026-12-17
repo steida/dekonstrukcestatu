@@ -152,6 +152,14 @@ export const GridOverlay: FC = () => {
       }
 
       if (e.key === "Escape") {
+        if (
+          e.defaultPrevented ||
+          document.querySelector(
+            "dialog:modal, [role='dialog'][aria-modal='true']",
+          )
+        ) {
+          return;
+        }
         updateState((prev) =>
           prev.enabled ? { ...prev, enabled: false } : prev,
         );
@@ -214,41 +222,73 @@ export const GridOverlay: FC = () => {
           position: "absolute",
           inset: 0,
           pointerEvents: "none",
-          zIndex: 9998,
+          zIndex: 10,
           overflow: "hidden",
           ...baselineBg,
         }}
-      >
-        {state.columns && (
+      />
+
+      {state.columns && (
+        <div
+          aria-hidden="true"
+          data-grid-overlay-columns="true"
+          className="no-print"
+          style={{
+            position: "absolute",
+            inset: 0,
+            pointerEvents: "none",
+            zIndex: 9998,
+            overflow: "hidden",
+          }}
+        >
           <div
             style={{
+              position: "relative",
               width: "100%",
               maxWidth: "var(--ds-container)",
               height: "100%",
               marginInline: "auto",
               paddingInline: "var(--ds-pad-x)",
-              borderLeft:
-                "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
-              borderRight:
-                "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
               boxSizing: "border-box",
             }}
           >
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                left: 0,
+                width: 0,
+                borderLeft:
+                  "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                right: 0,
+                width: 0,
+                borderRight:
+                  "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
+              }}
+            />
             <div
               className="ds-grid"
               style={{
                 height: "100%",
                 rowGap: 0,
-                borderLeft:
-                  "1px solid color-mix(in srgb, var(--ink) 24%, transparent)",
-                borderRight:
-                  "1px solid color-mix(in srgb, var(--ink) 24%, transparent)",
+                boxShadow:
+                  "inset 1px 0 0 color-mix(in srgb, var(--ink) 24%, transparent), inset -1px 0 0 color-mix(in srgb, var(--ink) 24%, transparent)",
               }}
             >
               {Array.from({ length: 12 }).map((_, i) => (
                 <div
                   key={i}
-                  className={i >= 4 ? "ds-grid-overlay__col--desktop" : undefined}
+                  className={
+                    i >= 4 ? "ds-grid-overlay__col--desktop" : undefined
+                  }
                   style={{
                     height: "100%",
                     background:
@@ -258,8 +298,8 @@ export const GridOverlay: FC = () => {
               ))}
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div
         role="region"
@@ -335,9 +375,10 @@ export const GridOverlay: FC = () => {
             cursor: "pointer",
             fontWeight: 500,
           }}
-          title="Zapnout/vypnout 12 sloupců"
+          title="Zapnout/vypnout sloupcovou mřížku"
         >
-          12 col
+          <span className="ds-grid-overlay__label--mobile">4 col</span>
+          <span className="ds-grid-overlay__label--desktop">12 col</span>
         </button>
         <span
           aria-hidden="true"

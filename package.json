@@ -4,11 +4,11 @@
   "type": "module",
   "packageManager": "pnpm@11.27.1",
   "browserslist": [
-    "chrome 111",
-    "edge 111",
-    "firefox 111",
-    "safari 16.4",
-    "ios_saf 16.4"
+    "chrome 125",
+    "edge 125",
+    "firefox 121",
+    "safari 17.5",
+    "ios_saf 17.5"
   ],
   "scripts": {
     "dev": "next dev",

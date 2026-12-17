@@ -3,19 +3,53 @@
    Strict 1rlh typographic baseline grid + 0px-height inset rules (design.css)
    ========================================================================== */
 
+.ds-live-postcards-wrap,
 .ds-calc {
-  --calc-pos: light-dark(#146c37, #68d391);
-  --calc-pos-bg: light-dark(
-    rgba(20, 108, 55, 0.08),
-    rgba(104, 211, 145, 0.13)
-  );
+  --calc-pos: var(--pos);
+  --calc-pos-bg: var(--pos-soft);
+}
+
+.ds-calc {
   --calc-neg: var(--accent);
   --calc-neg-bg: var(--accent-soft);
 
-  margin-block: var(--v-2);
-  padding-block: var(--v-1);
-  box-shadow: var(--rule-top-strong), var(--rule-under-strong);
+  margin-block: var(--v-2) 0;
+  padding-block: 0;
+  box-shadow: none;
   scroll-margin-top: var(--v-2);
+}
+
+/* Unified top-level H2 section headers on /danova-reforma/implementace
+   (#pohlednice, #kalkulacka, #srovnani-toku, #co-zbyva-doresit) */
+.ds-section.ds-impl-section {
+  margin-block: var(--v-2) 0;
+  padding-block: 0;
+}
+
+.ds-impl-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: 0;
+  padding-block-start: var(--v-1);
+  margin-block-end: var(--v-1);
+  box-shadow: var(--rule-top);
+}
+
+.ds-impl-section-head > .ds-h2 {
+  min-width: 0;
+}
+
+.ds-impl-section .ds-stream--no-top > :first-child {
+  padding-block-start: 0;
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-impl-section-head {
+    align-items: flex-start;
+  }
 }
 
 /* Snap every major vertical block inside .ds-calc to exact integer 1rlh
@@ -23,14 +57,17 @@
    onto the document's 1rlh typographic grid with 0px drift. */
 @media screen {
   @supports (height: calc-size(auto, size)) {
+    .ds-impl-section-head,
+    .ds-postcards--live,
     .ds-calc,
-    .ds-calc__head,
     .ds-calc__deck,
     .ds-calc__kpis,
     .ds-calc__block-head,
+    .ds-calc__table-seg,
     .ds-calc__table-wrap,
     .ds-calc__me,
-    .ds-calc__details {
+    .ds-calc__details,
+    .ds-calc__audit-copy {
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
     }
 
@@ -40,32 +77,423 @@
   }
 }
 
-.ds-calc__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  column-gap: var(--ds-gutter);
-  row-gap: var(--v-1);
-  margin-block-end: var(--v-1);
-}
-
 .ds-calc__intro {
   color: var(--ink-muted);
   max-width: var(--ds-measure);
+  margin-block: var(--v-1);
+}
+
+.ds-calc__reality-p {
+  color: var(--ink);
+  max-width: var(--ds-measure);
+}
+
+.ds-calc__reality-p + .ds-calc__reality-p {
   margin-block-start: var(--v-1);
 }
 
-.ds-calc__actions {
+.ds-calc__deck-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: flex-end;
+  column-gap: 0.5rem;
+  row-gap: var(--v-1);
+  margin-block-start: 0.5rlh;
+  padding-block-start: 0.5rlh;
+  box-shadow: var(--rule-top);
 }
 
-/* Control deck (7 numbers + toggles) — 0px inset box-shadow frame, 0.5rlh vertical rhythm */
+/* Interactive live postcards (/danova-reforma/implementace) */
+.ds-live-postcards-wrap {
+  --pc-pad-x: clamp(12px, 2vi, 16px);
+  margin-block-start: var(--v-2);
+}
+
+.ds-postcards.ds-postcards--live {
+  margin-block: 0 var(--v-1);
+  padding-block: 0;
+  box-shadow: none;
+}
+
+.ds-pc-grid {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--v-1);
+}
+
+.ds-pc-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (min-width: 60em) {
+  .ds-pc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-pc-col {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 0;
+  }
+}
+
+.ds-postcards--live .ds-postcard {
+  --pc-col: 7.6rem;
+  container-type: inline-size;
+  padding-inline: var(--pc-pad-x);
+}
+
+.ds-pc-rows {
+  font-size: var(--ds-step--1);
+  color: var(--ink);
+}
+
+.ds-pc-row {
+  display: grid;
+  grid-template-columns: 1.2rem minmax(0, 1fr) 0.75rem minmax(
+      var(--pc-col),
+      max-content
+    );
+  align-items: start;
+  column-gap: 0.25rem;
+  line-height: var(--v-1);
+}
+
+.ds-pc-row--gap-top {
+  margin-block-start: var(--v-1);
+}
+
+.ds-pc-row__num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  line-height: var(--v-1);
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-pc-row__label {
+  display: block;
+  min-width: 0;
+  padding-inline-end: 0.375rem;
+  line-height: var(--v-1);
+}
+
+.ds-pc-row__label--total {
+  font-weight: 700;
+}
+
+.ds-pc-row__label--muted {
+  color: var(--ink-muted);
+}
+
+.ds-pc-row__sign {
+  display: block;
+  align-self: end;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--1);
+  font-weight: 400;
+  line-height: var(--v-1);
+  color: var(--ink-muted);
+}
+
+.ds-pc-row__val {
+  display: block;
+  align-self: end;
+  width: 100%;
+  padding-inline: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--1);
+  font-weight: 600;
+  line-height: var(--v-1);
+  text-align: right;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-pc-row__val--muted {
+  color: var(--ink-muted);
+}
+
+.ds-pc-row__val--total {
+  font-size: var(--ds-step-0);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ds-pc-row--inactive .ds-pc-row__label,
+.ds-pc-row--inactive .ds-pc-row__sign,
+.ds-pc-row--inactive .ds-pc-row__val {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.ds-pc-row__val--accent {
+  color: var(--accent);
+}
+
+.ds-pc-row__val--pos {
+  color: var(--calc-pos);
+}
+
+/* Accounting double underline beneath final totals (0px layout height) */
+.ds-pc-row__val--double {
+  position: relative;
+}
+
+.ds-pc-row__val--double::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 2px);
+  height: 4px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  pointer-events: none;
+}
+
+/* Fillable paper-form input: no fill or box, only a crisp 1px baseline rule
+   shifted 2px below the alphabetic baseline (--ink-muted idle, --ink hover,
+   2px --accent focus) with full 1rlh hit area. */
+.ds-pc-input {
+  display: block;
+  align-self: end;
+  width: var(--pc-col);
+  min-width: 0;
+  height: var(--v-1);
+  margin-block: 0;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow:
+    0 2px 0 var(--surface-elevated),
+    0 3px 0 var(--ink-muted);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--1);
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-pc-input:hover {
+  box-shadow:
+    0 2px 0 var(--surface-elevated),
+    0 3px 0 var(--ink);
+}
+
+.ds-pc-input:focus,
+.ds-pc-input:focus-visible {
+  box-shadow:
+    0 2px 0 var(--surface-elevated),
+    0 4px 0 var(--accent);
+  outline: 2px solid transparent;
+}
+
+/* Fixed-width borderless children stepper seated on the exact same baseline rule */
+.ds-pc-stepper {
+  display: grid;
+  align-self: end;
+  grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+  align-items: start;
+  width: var(--pc-col);
+  height: var(--v-1);
+  margin-block: 0;
+  box-shadow:
+    0 2px 0 var(--surface-elevated),
+    0 3px 0 var(--ink-muted);
+}
+
+.ds-pc-stepper:hover {
+  box-shadow:
+    0 2px 0 var(--surface-elevated),
+    0 3px 0 var(--ink);
+}
+
+.ds-pc-stepper:has(:focus-visible) {
+  box-shadow:
+    0 2px 0 var(--surface-elevated),
+    0 4px 0 var(--accent);
+}
+
+.ds-pc-step-btn {
+  display: block;
+  width: 100%;
+  height: var(--v-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--ds-step-0);
+  font-weight: 600;
+  line-height: var(--v-1);
+  text-align: center;
+  cursor: pointer;
+}
+
+.ds-pc-step-btn:not(:disabled, [aria-disabled="true"]):hover {
+  color: var(--ink);
+}
+
+.ds-pc-step-btn:focus-visible {
+  color: var(--accent);
+  outline: 2px solid transparent;
+}
+
+.ds-pc-step-btn:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.ds-pc-step-val {
+  display: block;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--1);
+  font-weight: 700;
+  line-height: var(--v-1);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-pc-step-val--zero {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+/* Narrow postcard container (mobile phones): let the eyebrow span full card
+   width above the title + stamp so "POHLEDNICE 02 · FIRMY A OSVČ" stays on a
+   single line, and trim --pc-col slightly so row labels keep clean air before
+   the sign column while preserving exact 1rlh vertical rhythm. */
+@container (max-width: 24rem) {
+  .ds-postcard__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 0.5rem;
+    row-gap: 0;
+  }
+
+  .ds-postcard__top > :first-child {
+    display: contents;
+  }
+
+  .ds-postcard__top .ds-eyebrow {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .ds-postcard__top .ds-h3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ds-postcard__stamp {
+    grid-column: 2;
+    grid-row: 2;
+    margin-block: 0.25rlh -0.75rlh;
+  }
+
+  .ds-pc-rows {
+    --pc-col: 7.125rem;
+  }
+
+  .ds-pc-row__label {
+    padding-inline-end: 0.25rem;
+  }
+
+  .ds-pc-row__val,
+  .ds-pc-input {
+    padding-inline: 0.2rem;
+  }
+
+  .ds-pc-row__val--total {
+    font-size: var(--ds-step--1);
+  }
+}
+
+/* Very narrow postcard container (e.g. enlarged 24px root font at 320-414px):
+   stack label on row 1 and sign + value on row 2 so Czech labels never break
+   mid-word while every line remains locked to integer 1rlh. 320px @ 16px
+   (16.5rem content width) stays on 1 row. */
+@container (max-width: 16rem) {
+  .ds-postcard__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-postcard__stamp {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    margin-block: 0.5rlh 0;
+  }
+
+  .ds-pc-row {
+    grid-template-columns: 1.2rem 0.75rem minmax(0, 1fr);
+  }
+
+  .ds-pc-row__num {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ds-pc-row__label {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    padding-inline-end: 0;
+  }
+
+  .ds-pc-row__sign {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .ds-pc-row__val,
+  .ds-pc-input,
+  .ds-pc-stepper {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .ds-pc-input,
+  .ds-pc-stepper {
+    width: 100%;
+  }
+}
+
+/* Under-postcard footnotes: compact 1.4 leading under @supports (text-box-trim)
+   and (calc-size), matching .ds-figure__caption / .ds-meta in design.css while
+   snapping the block back to integer 1rlh. */
+.ds-pc-footnote {
+  align-self: start;
+  margin: 0;
+  padding: 0 var(--pc-pad-x);
+  font-size: var(--ds-step--1);
+  line-height: var(--v-1);
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.ds-postcards-after {
+  margin-block: var(--v-1);
+}
+
+.ds-postcards-punchline {
+  max-width: var(--ds-measure);
+  margin-block-end: var(--v-1);
+}
+
+/* Control deck (7 numbers) — 0px inset box-shadow frame, strict 1rlh vertical rhythm */
 .ds-calc__deck {
-  padding-block: 0.5rlh;
+  padding-block: 0 var(--v-1);
   padding-inline: 1rem;
   border: 0;
   box-shadow: inset 0 0 0 1px var(--border-strong);
@@ -73,64 +501,86 @@
   margin-block-end: var(--v-1);
 }
 
-.ds-calc__section-label {
+.ds-calc__groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-calc__group + .ds-calc__group {
+  margin-block-start: 0.5rlh;
+  padding-block-start: 0.5rlh;
+  box-shadow: var(--rule-top);
+}
+
+.ds-calc__group-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0 1rem;
+  gap: 0 0.75rem;
   min-height: var(--v-1);
   line-height: var(--v-1);
-  margin-block-end: 0.5rlh;
+  margin-block-end: var(--v-1);
+}
+
+.ds-calc__group-title {
+  display: block;
   font-family: var(--font-mono);
   font-size: var(--ds-step--2);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ds-calc__group-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  line-height: var(--v-1);
   color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-calc__group-meta strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .ds-calc__sliders {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 0.75rem;
-  row-gap: 0.5rlh;
+  row-gap: var(--v-1);
+}
+
+.ds-calc__sliders--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .ds-calc__slider {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   min-width: 0;
-  min-height: 3rlh;
-  padding-block: 0.25rlh;
+  padding-block: 0 var(--v-1);
   padding-inline: 0.75rem;
   border: 0;
   box-shadow: inset 0 0 0 1px var(--border-strong);
   background: var(--surface-elevated);
 }
 
-.ds-calc__slider--wide {
-  grid-column: 1 / -1;
-}
-
-.ds-calc__slider--muted {
-  opacity: 0.72;
-}
-
 .ds-calc__slider-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0 0.5rem;
   line-height: var(--v-1);
 }
 
 .ds-calc__slider-title {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
+  display: block;
   font-family: var(--font-mono);
   font-size: var(--ds-step--2);
   font-weight: 700;
@@ -140,11 +590,13 @@
 }
 
 .ds-calc__slider-num {
+  margin-inline-end: 0.4rem;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
 .ds-calc__slider-val {
+  display: block;
   font-family: var(--font-mono);
   font-size: var(--ds-step--1);
   font-weight: 700;
@@ -155,76 +607,37 @@
 }
 
 .ds-calc__slider .ds-range {
-  height: 0.75rlh;
+  height: var(--v-1);
+}
+
+.ds-calc__slider .ds-range:focus-visible {
+  outline-offset: -3px;
 }
 
 .ds-calc__slider-sub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0 0.5rem;
-  line-height: 0.75rlh;
+  display: block;
+  min-height: var(--v-1);
+  line-height: var(--v-1);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--ink-faint);
   font-variant-numeric: tabular-nums;
 }
 
-/* Decision toggles */
-.ds-calc__toggles {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: 0.75rem;
-  row-gap: 0.5rlh;
-  margin-block-start: 0.5rlh;
-  padding-block-start: 0.5rlh;
-  box-shadow: var(--rule-top-med);
-}
-
-.ds-calc__toggle-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rlh;
-  padding-block: 0.25rlh 0.5rlh;
-  padding-inline: 0.75rem;
-  border: 0;
-  box-shadow: inset 0 0 0 1px var(--border);
-  background: var(--surface-elevated);
-  min-width: 0;
-}
-
-.ds-calc__toggle-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 0.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--ds-step--2);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  line-height: var(--v-1);
-  color: var(--ink-muted);
-}
-
-.ds-calc__toggle-meta {
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
+/* Segmented controls */
 .ds-calc__seg {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  column-gap: 0.35rem;
+  row-gap: 0;
 }
 
-.ds-calc__toggle-group .ds-calc__seg {
-  margin-top: auto;
+.ds-calc__table-seg {
+  margin-block: var(--v-1);
+}
+
+.ds-calc__table-seg .ds-calc__seg-btn {
+  flex: 0 1 auto;
 }
 
 .ds-calc__seg-btn {
@@ -268,17 +681,17 @@
   color: light-dark(#ffffff, #141312);
 }
 
-/* KPI summary cards — exact 3rlh / 4rlh height, 0px inset rules */
+/* KPI summary cards — strict 1rlh vertical rhythm, 0px inset rules */
 .ds-calc__kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: 0.75rem;
-  row-gap: 0.5rlh;
+  row-gap: var(--v-1);
   margin-block-end: var(--v-1);
 }
 
 .ds-calc__kpi {
-  padding-block: 0.25rlh 0.5rlh;
+  padding-block: 0 var(--v-1);
   padding-inline: 0.75rem;
   border: 0;
   box-shadow: inset 0 0 0 1px var(--border-strong);
@@ -329,7 +742,7 @@
 .ds-calc__kpi-sub {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  line-height: 0.75rlh;
+  line-height: var(--v-1);
   color: var(--ink-faint);
   font-variant-numeric: tabular-nums;
 }
@@ -366,8 +779,12 @@
   align-items: flex-end;
   justify-content: space-between;
   column-gap: var(--ds-gutter);
-  row-gap: 0.5rlh;
+  row-gap: var(--v-1);
   margin-block-end: var(--v-1);
+}
+
+.ds-calc__block-head > .ds-h3 {
+  min-width: 0;
 }
 
 .ds-calc__table-wrap {
@@ -376,8 +793,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   border-inline: 1px solid var(--border-strong);
-  padding-block: 1px;
-  box-shadow: var(--rule-top-med), var(--rule-bottom-med);
+  padding-block: 0;
   background-color: var(--surface-elevated);
   background-image:
     linear-gradient(to right, var(--surface-elevated), var(--surface-elevated)),
@@ -413,7 +829,6 @@
 
 .ds-calc__table thead {
   background: var(--surface);
-  box-shadow: inset 0 -2px 0 var(--rule-strong);
 }
 
 .ds-calc__table th {
@@ -421,6 +836,9 @@
   height: var(--v-1);
   line-height: var(--v-1);
   border: 0;
+  background-image:
+    linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px),
+    linear-gradient(to top, var(--rule-strong) 2px, transparent 2px);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
@@ -439,22 +857,22 @@
   white-space: nowrap;
 }
 
-.ds-calc__table tbody tr {
-  box-shadow: var(--rule-bottom);
-}
-
-.ds-calc__table tbody tr:last-child {
-  box-shadow: none;
-}
-
 .ds-calc__table td {
-  padding: 0.25rlh 0.65rem;
+  padding: 0 0.65rem;
   border: 0;
+  background-image: linear-gradient(to top, var(--border) 1px, transparent 1px);
   vertical-align: middle;
 }
 
+.ds-calc__table tbody tr:last-child td {
+  background-image: linear-gradient(
+    to top,
+    var(--border-strong) 1px,
+    transparent 1px
+  );
+}
+
 .ds-calc__table tr.ds-calc__row-total {
-  box-shadow: var(--rule-top-strong);
   background: var(--surface);
   font-weight: 700;
 }
@@ -463,10 +881,21 @@
   padding-block: 0;
   height: var(--v-1);
   line-height: var(--v-1);
+  background-image: linear-gradient(
+    to bottom,
+    var(--rule-strong) 2px,
+    transparent 2px
+  );
+}
+
+.ds-calc__table tbody tr.ds-calc__row-total:last-child td {
+  background-image:
+    linear-gradient(to bottom, var(--rule-strong) 2px, transparent 2px),
+    linear-gradient(to top, var(--border-strong) 1px, transparent 1px);
 }
 
 .ds-calc__row-btn {
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
   gap: 0.4rem;
   padding: 0;
@@ -476,7 +905,7 @@
   cursor: pointer;
   color: var(--ink);
   font-weight: 600;
-  line-height: 0.85rlh;
+  line-height: var(--v-1);
 }
 
 .ds-calc__row-btn:hover {
@@ -487,7 +916,7 @@
   display: block;
   font-size: 0.78rem;
   font-weight: 400;
-  line-height: 0.75rlh;
+  line-height: var(--v-1);
   color: var(--ink-faint);
 }
 
@@ -502,30 +931,34 @@
 
 .ds-calc__table tr.ds-calc__row-detail {
   background: var(--surface);
-  box-shadow: var(--rule-bottom-med);
 }
 
-.ds-calc__row-detail td {
-  padding: 0.5rlh 0.85rem 0.5rlh 1.8rem;
+.ds-calc__table tr.ds-calc__row-detail td {
+  padding: var(--v-1) 0.85rem var(--v-1) 1.8rem;
+  background-image: linear-gradient(
+    to top,
+    var(--border-strong) 1px,
+    transparent 1px
+  );
 }
 
 .ds-calc__steps {
   display: flex;
   flex-direction: column;
-  gap: 0.25rlh;
+  gap: 0;
   max-width: min(78vw, 44rem);
   white-space: normal;
   font-family: var(--font-mono);
   font-size: 0.79rem;
-  line-height: 0.85rlh;
+  line-height: var(--v-1);
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .ds-calc__diff-pill {
   display: inline-block;
-  padding: 0 0.42rem;
-  line-height: 0.85rlh;
+  padding: 0.1rem 0.42rem;
+  line-height: 1.5;
   font-family: var(--font-mono);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -546,9 +979,46 @@
   color: var(--b-blue);
 }
 
+/* Slider guide above the calculator deck (matches .ds-prose ul) */
+.ds-calc__guide {
+  max-width: var(--ds-measure);
+  margin-block: var(--v-1);
+}
+
+.ds-calc__guide-p {
+  color: var(--ink-muted);
+}
+
+.ds-calc__guide-p strong,
+.ds-calc__guide-list strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.ds-calc__guide-list {
+  max-width: var(--ds-measure);
+  margin-block: var(--v-1) 0;
+  padding-inline-start: 1.5rem;
+  list-style-type: square;
+  color: var(--ink-muted);
+}
+
+.ds-calc__guide-list--table {
+  margin-block: var(--v-1);
+}
+
+.ds-calc__guide-list > li {
+  margin-block: 0;
+  text-wrap: pretty;
+}
+
+.ds-calc__guide-list > li::marker {
+  color: var(--accent);
+}
+
 /* Personal calculator ("Kolik to bude stát mě") — 0px inset frame + blue top accent */
 .ds-calc__me {
-  padding-block: 0.5rlh var(--v-1);
+  padding-block: 0 var(--v-1);
   padding-inline: 1.25rem;
   border: 0;
   box-shadow:
@@ -561,13 +1031,14 @@
 .ds-calc__me-inputs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
   column-gap: 0.75rem;
-  row-gap: 0.5rlh;
-  margin-block-start: 0.5rlh;
+  row-gap: var(--v-1);
+  margin-block-start: var(--v-1);
 }
 
 .ds-calc__me-note {
-  margin-block: 0.5rlh 0;
+  margin-block: var(--v-1) 0;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: var(--v-1);
@@ -615,20 +1086,99 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: 0.75rem;
-  row-gap: 0.5rlh;
-  margin-block-start: var(--v-1);
+  row-gap: var(--v-1);
+  margin-block-start: 0.5rlh;
   padding-block-start: 0.5rlh;
   box-shadow: var(--rule-top-med);
 }
 
 .ds-calc__me-card {
-  padding-block: 0.25rlh 0.5rlh;
+  padding-block: 0 var(--v-1);
   padding-inline: 0.65rem;
   border: 0;
   box-shadow: inset 0 0 0 1px var(--border);
   background: var(--surface);
   display: flex;
   flex-direction: column;
+}
+
+/* Lock calculator text baselines directly onto the 1rlh grid (matching .ds-bl in design.css).
+   .ds-calc__field-label stays optically centered inside its 1rlh row so an adjacent
+   input focus outline never crosses its glyphs. */
+@supports (text-box-trim: trim-both) {
+  .ds-pc-row__num,
+  .ds-pc-row__label,
+  .ds-pc-row__sign,
+  .ds-pc-row__val,
+  .ds-pc-step-btn,
+  .ds-pc-step-val,
+  .ds-pc-footnote,
+  .ds-calc__group-title,
+  .ds-calc__group-meta,
+  .ds-calc__slider-title,
+  .ds-calc__slider-val,
+  .ds-calc__slider-sub,
+  .ds-calc__kpi-label,
+  .ds-calc__kpi-val,
+  .ds-calc__kpi-sub,
+  .ds-calc__me-note,
+  .ds-calc__guide-list > li {
+    text-box: trim-both cap alphabetic;
+    padding-block-start: var(--bl-lock);
+  }
+
+  /* Move baseline lock from ul.ds-body onto each <li>, matching .ds-prose ul/li */
+  .ds-body.ds-calc__guide-list {
+    text-box: normal;
+    padding-block-start: 0;
+  }
+
+  /* Push replaced <input> numeric baseline down to exact 1rlh so digits share
+     the exact alphabetic baseline with the row label and computed amounts. */
+  .ds-pc-input {
+    padding-block: calc(1rlh - 0.75em) 0;
+  }
+}
+
+@supports not (text-box-trim: trim-both) {
+  .ds-calc__deck,
+  .ds-calc__slider,
+  .ds-calc__kpi,
+  .ds-calc__me,
+  .ds-calc__me-card {
+    padding-block: 0.5rlh;
+  }
+}
+
+@media screen {
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    .ds-pc-row__num,
+    .ds-pc-row__label,
+    .ds-pc-row__sign,
+    .ds-pc-row__val,
+    .ds-pc-step-val,
+    .ds-pc-footnote,
+    .ds-calc__group-title,
+    .ds-calc__group-meta,
+    .ds-calc__slider-title,
+    .ds-calc__slider-val,
+    .ds-calc__slider-sub,
+    .ds-calc__kpi-label,
+    .ds-calc__kpi-val,
+    .ds-calc__kpi-sub,
+    .ds-calc__me-note,
+    .ds-calc__guide-list > li {
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+
+    .ds-body.ds-calc__guide-list {
+      height: auto;
+    }
+
+    .ds-pc-footnote {
+      line-height: 1.4;
+    }
+  }
 }
 
 .ds-calc__me-card--highlight-pos {
@@ -641,7 +1191,7 @@
   background: var(--calc-neg-bg);
 }
 
-/* Disclosures ("Jak se to počítá", breakdown, source code) — exact 1rlh summary bar */
+/* Disclosures (breakdown, formulas, source code) — exact 1rlh summary bar */
 .ds-calc__details {
   border: 0;
   box-shadow: inset 0 0 0 1px var(--border-strong);
@@ -710,9 +1260,11 @@
 
 .ds-calc__kv {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  column-gap: 0.75rem;
+  row-gap: 0;
   min-height: var(--v-1);
   box-shadow: var(--rule-bottom);
   font-size: 0.84rem;
@@ -723,7 +1275,12 @@
   box-shadow: none;
 }
 
+.ds-calc__kv > span:first-child {
+  min-width: 0;
+}
+
 .ds-calc__kv-val {
+  margin-inline-start: auto;
   font-family: var(--font-mono);
   font-weight: 600;
   white-space: nowrap;
@@ -783,6 +1340,18 @@
   font-family: inherit;
 }
 
+.ds-calc__audit-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--v-1);
+  margin-block-start: var(--v-1);
+}
+
+.ds-calc__audit-copy-text {
+  max-width: var(--ds-measure);
+}
+
 /* Responsive */
 @media (max-width: 48em) {
   .ds-calc__kpis,
@@ -790,25 +1359,170 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .ds-calc__sliders--3,
   .ds-calc__me-inputs,
   .ds-calc__breakdown-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 38em) {
-  .ds-calc__sliders,
-  .ds-calc__toggles {
-    grid-template-columns: 1fr;
+  .ds-calc__sliders {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ds-calc__deck,
   .ds-calc__me {
-    padding-inline: 0.75rem;
+    padding-inline: 12px;
+  }
+}
+
+/* Switch 2-column numeric result cards to 1 column on narrow phones or enlarged
+   root font (e.g. 375px / 24px = 15.6em) so "Kč" and "mld." never break mid-unit. */
+@media (max-width: 22em) {
+  .ds-calc__kpis,
+  .ds-calc__me-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print, (forced-colors: active) {
+  .ds-postcards.ds-postcards--live {
+    border-block: 0;
+  }
+
+  .ds-impl-section-head,
+  .ds-calc__deck-footer,
+  .ds-calc__group + .ds-calc__group {
+    box-shadow: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .ds-calc__table-wrap {
+    box-shadow: none;
+    border-block: 1px solid var(--border-strong);
+  }
+
+  .ds-calc__table :is(th, td) {
+    background-image: none !important;
+  }
+
+  .ds-calc__table thead {
+    border-bottom: 2px solid var(--rule-strong);
+  }
+
+  .ds-calc__table tbody tr:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ds-calc__table tbody tr.ds-calc__row-total {
+    border-top: 2px solid var(--rule-strong);
+  }
+
+  .ds-calc__deck,
+  .ds-calc__slider,
+  .ds-calc__kpi,
+  .ds-calc__me,
+  .ds-calc__me-card,
+  .ds-calc__details,
+  .ds-calc__seg-btn {
+    box-shadow: none;
+    border: 1px solid var(--border-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-pc-input {
+    padding-block: 0 3px;
+    border-bottom: 2px solid CanvasText;
+  }
+
+  @supports (text-box-trim: trim-both) {
+    .ds-pc-input {
+      padding-block: calc(1rlh - 0.75em - 5px) 3px;
+    }
+  }
+
+  .ds-pc-stepper {
+    position: relative;
+    border-bottom: 0;
+  }
+
+  .ds-pc-stepper::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 1px);
+    border-top: 2px solid CanvasText;
+    pointer-events: none;
+  }
+
+  .ds-pc-stepper:has(:focus-visible)::after {
+    border-top-color: Highlight;
+  }
+
+  .ds-pc-input:focus-visible,
+  .ds-pc-step-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 0;
+  }
+
+  .ds-pc-step-btn:is(:disabled, [aria-disabled="true"]) {
+    opacity: 1;
+    color: GrayText;
+  }
+
+  .ds-pc-row__val--double::after {
+    border-top-color: CanvasText;
+    border-bottom-color: CanvasText;
+  }
+
+  .ds-calc__seg-btn--active {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .ds-calc__seg-btn--active:focus-visible {
+    outline-offset: 2px;
   }
 }
 
 @media print {
+  .ds-pc-input {
+    padding-block: calc(1rlh - 0.75em - 3px) 3px;
+    border-bottom: 1px solid var(--ink);
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .ds-pc-stepper {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    box-shadow: none;
+    border-bottom: 0;
+  }
+
+  .ds-pc-stepper::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 2px);
+    border-top: 1px solid var(--ink);
+    pointer-events: none;
+  }
+
+  .ds-pc-step-btn {
+    display: none;
+  }
+
+  .ds-pc-step-val {
+    text-align: right;
+    padding-inline: 0.35rem;
+  }
+
   .ds-calc__deck,
   .ds-calc__me {
     break-inside: avoid;
@@ -816,5 +1530,125 @@
 
   .ds-calc__code-scroll {
     max-height: none;
+  }
+}
+
+/* Universal typographic grid visualization for calculator controls & plates */
+@media screen and (forced-colors: none) {
+  body:has([data-grid-overlay-root])
+    :where(.ds-calc__seg-btn, .ds-calc__summary, .ds-pc-stepper) {
+    position: relative;
+    z-index: 20;
+  }
+
+  body:has([data-grid-overlay-root])
+    :where(.ds-calc__seg-btn, .ds-calc__summary, .ds-pc-stepper)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    border: 1px dashed var(--ds-grid-frame-side);
+    border-block-color: var(--ds-grid-frame);
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  body:has([data-grid-overlay-root])
+    :where(.ds-calc__seg-btn, .ds-calc__summary, .ds-pc-stepper)::after {
+    border-bottom-color: transparent;
+  }
+
+  body:has([data-grid-overlay-root])
+    :where(.ds-calc__seg-btn, .ds-calc__summary, .ds-pc-stepper)::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2;
+    border-top: 1px dashed var(--ds-grid-frame);
+  }
+
+  body:has([data-grid-overlay-root]) .ds-calc__seg-btn--active {
+    --ds-grid-frame: color-mix(in srgb, var(--b-blue) 70%, var(--bg));
+    --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 45%, var(--bg));
+    --ds-grid-tick: color-mix(in srgb, var(--b-blue) 62%, var(--bg));
+  }
+
+  /* Local 1lh rhythm — postcard footnotes (line-height: 1.4 under @supports
+     (text-box-trim) and (calc-size), matching .ds-figure__caption in design.css). */
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    body:has([data-grid-overlay-root]) .ds-pc-footnote {
+      position: relative;
+      z-index: 20;
+      background-color: color-mix(
+        in srgb,
+        var(--ds-grid-mask-bg) 88%,
+        transparent
+      );
+    }
+
+    body:has([data-grid-overlay-root]) .ds-pc-footnote::before {
+      content: "";
+      position: absolute;
+      inset: var(--bl-lock) 0 0 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
+      background-size: 100% 1lh;
+      background-position: left 1cap;
+    }
+
+    body:has([data-grid-overlay-root]) .ds-pc-footnote::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 -1px 0;
+      pointer-events: none;
+      z-index: 2;
+      border: 1px dashed var(--ds-grid-frame-side);
+      border-block-color: var(--ds-grid-frame);
+    }
+  }
+
+  /* Replaced <input>/<select> controls: inset outline + side center ticks */
+  body:has([data-grid-overlay-root]) :where(.ds-calc__input, .ds-pc-input) {
+    position: relative;
+    z-index: 20;
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  body:has([data-grid-overlay-root])
+    :where(.ds-calc__input, .ds-pc-input):not(:focus-visible) {
+    outline: 1px dashed var(--ds-grid-frame);
+    outline-offset: -1px;
+  }
+
+  /* Calculator tables: outer dashed boundary while keeping 1rlh rows on gray grid */
+  body:has([data-grid-overlay-root]) .ds-calc__table-wrap:not(:focus-visible) {
+    outline: 1px dashed var(--ds-grid-frame);
+    outline-offset: -1px;
   }
 }

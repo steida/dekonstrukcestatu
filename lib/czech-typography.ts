@@ -11,8 +11,7 @@ import type { Element, Root, RootContent } from "hast";
  * needs an element around the word rather than a character in the text.
  */
 
-const NBSP = " ";
-
+export const NBSP = "\u00A0";
 
 // A Czech punctuation dash is the en dash "–"; the English em dash with a
 // space or a line edge beside it becomes one. An em dash between two words
@@ -68,8 +67,11 @@ const RULES: ReadonlyArray<readonly [RegExp, string]> = [
   ],
   // e) A law number with "Sb.": "586/1992 Sb."
   [/(?<=\p{N}) (?=Sb\.)/gu, NBSP],
-  // b) An abbreviated amount and its currency: "5 mld. Kč".
-  [/(?<=(?<!\p{L})(?:tis|mil|mld|bil)\.) (?=(?:Kč|EUR|USD|€)(?!\p{L}))/gu, NBSP],
+  // b) A magnitude word or abbreviation and its currency: "5 mld. Kč", "10 miliard Kč".
+  [
+    /(?<=(?<!\p{L})(?:(?:tis|mil|mld|bil)\.|tisíc\p{L}*|milion\p{L}*|miliard\p{L}*|bilion\p{L}*)) (?=(?:Kč|EUR|USD|€)(?!\p{L}))/gu,
+    NBSP,
+  ],
   // e) "písm. a"
   [/(?<=(?:^|[^\p{L}\p{N}])písm\.) (?=\p{Ll}(?!\p{L}))/gu, NBSP],
   // d) A day and a month name: "4. července".
@@ -79,14 +81,20 @@ const RULES: ReadonlyArray<readonly [RegExp, string]> = [
   ],
   // d) Dates: "24. 11." and "24. 11. 2026".
   [/(?<=(?<![\p{N}.,])\p{N}{1,2}\.) (?=\p{N}{1,2}\.)/gu, NBSP],
-  [/(?<=(?<![\p{N}.,])\p{N}{1,2}\.[  ]\p{N}{1,2}\.) (?=\p{N}{4}(?!\p{N}))/gu, NBSP],
+  [
+    /(?<=(?<![\p{N}.,])\p{N}{1,2}\.[  ]\p{N}{1,2}\.) (?=\p{N}{4}(?!\p{N}))/gu,
+    NBSP,
+  ],
   // c) Thousands groups: "4 371", "1 234 567" (never glue 4+ digit years or decimals).
   [
     /(?<=(?:^|[^\p{N}.,])\p{N}{1,3}(?:[\u00A0 ]\p{N}{3})*) (?=\p{N}{3}(?!\p{N}))/gu,
     NBSP,
   ],
   // b) Number and unit: "15 %", "4 371 Kč", "3 p. b.".
-  [new RegExp(`(?<=\\p{N}) (?=(?:${NUMBER_UNITS})(?![\\p{L}\\p{N}]))`, "gu"), NBSP],
+  [
+    new RegExp(`(?<=\\p{N}) (?=(?:${NUMBER_UNITS})(?![\\p{L}\\p{N}]))`, "gu"),
+    NBSP,
+  ],
   // b) A variable letter before a percent sign: "Y %".
   [/(?<=(?:^|[^\p{L}\p{N}])[A-Z]) (?=%)/gu, NBSP],
   // f) A punctuation dash never starts a line: "text – text", including the
@@ -110,8 +118,8 @@ export function czechNbsp(text: string): string {
  * design.css), which keeps the text itself intact for copying and search.
  * Only plain words qualify: a token with "/", "." or ":" inside (a URL or a
  * domain) is left alone, as are words longer than 28 characters. Words up to
- * 18 characters stay whole at every width, longer ones from 24em up, as the
- * inline code chips do.
+ * 18 characters stay whole from 18em up (all 320px+ phones at 16px, breaking
+ * only on enlarged root fonts), longer ones from 24em up, as code chips do.
  */
 export type HyphenWordPart = string | { word: string; className: string };
 
@@ -152,8 +160,73 @@ const SKIP_TAGS = new Set([
   "math",
 ]);
 
-// Narrow table columns would grow or scroll if their numbers or hyphenated
-// words could not wrap, so cells get only the dash.
+// Table cells keep narrow columns wrappable (no one-letter prepositions or
+// hyphenated-word nowrap), while short numeric expressions stay glued so
+// "19,7 %" or "5 mld. Kč" never splits its unit onto the next line.
+const TABLE_NUMBER_UNITS = [
+  "%",
+  "‰",
+  "Kč",
+  "€",
+  "px",
+  "rem",
+  "KB",
+  "kB",
+  "MB",
+  "GB",
+  "B",
+  "min",
+  "mil\\.",
+  "mld\\.",
+  "bil\\.",
+  "tis\\.",
+  "EUR",
+  "USD",
+  "let",
+  "krát",
+  "×",
+  "p\\.[ \\u00A0]b\\.",
+].join("|");
+
+const TABLE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/(?<!\p{L})p\. b\.(?!\p{L})/gu, `p.${NBSP}b.`],
+  [
+    /(?<=(?:^|[^\p{L}\p{N}])(?:§{1,2}|č\.|čl\.|s\.|str\.|odst\.|písm\.|obr\.|tab\.)) (?=\p{N})/gu,
+    NBSP,
+  ],
+  [/(?<=\p{N}) (?=Sb\.)/gu, NBSP],
+  [
+    /(?<=(?<!\p{L})(?:tis|mil|mld|bil)\.) (?=(?:Kč|EUR|USD|€)(?!\p{L}))/gu,
+    NBSP,
+  ],
+  [/(?<=(?<![\p{N}.,])\p{N}{1,2}\.) (?=\p{N}{1,2}\.)/gu, NBSP],
+  [
+    /(?<=(?<![\p{N}.,])\p{N}{1,2}\.[ \u00A0]\p{N}{1,2}\.) (?=\p{N}{4}(?!\p{N}))/gu,
+    NBSP,
+  ],
+  [
+    /(?<=(?:^|[^\p{N}.,])\p{N}{1,3}(?:[\u00A0 ]\p{N}{3})*) (?=\p{N}{3}(?!\p{N}))/gu,
+    NBSP,
+  ],
+  [
+    new RegExp(
+      `(?<=\\p{N}) (?=(?:${TABLE_NUMBER_UNITS})(?![\\p{L}\\p{N}]))`,
+      "gu",
+    ),
+    NBSP,
+  ],
+  [/(?<=(?:^|[^\p{L}\p{N}])[A-Z]) (?=%)/gu, NBSP],
+];
+
+export function czechTableNbsp(text: string): string {
+  let out = czechDash(text);
+  if (!out.includes(" ")) return out;
+  for (const [pattern, replacement] of TABLE_RULES) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
 const CELL_TAGS = new Set(["td", "th"]);
 
 function isSkipped(node: Element): boolean {
@@ -167,14 +240,17 @@ function isSkipped(node: Element): boolean {
 
 /**
  * Rehype plugin: applies `czechNbsp` to text nodes only, skipping code, math
- * (KaTeX and MathML), SVG, scripts and styles; table cells get only the dash.
+ * (KaTeX and MathML), SVG, scripts and styles; table cells get `czechTableNbsp`
+ * (dashes plus short numeric bindings without one-letter prepositions).
  */
 export function rehypeCzechNbsp() {
   return (tree: Root) => {
     const walk = (node: Root | Element, inCell: boolean) => {
       for (const child of node.children) {
         if (child.type === "text") {
-          child.value = inCell ? czechDash(child.value) : czechNbsp(child.value);
+          child.value = inCell
+            ? czechTableNbsp(child.value)
+            : czechNbsp(child.value);
         } else if (child.type === "element" && !isSkipped(child)) {
           walk(child, inCell || CELL_TAGS.has(child.tagName));
         }

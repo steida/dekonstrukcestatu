@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { getSingletonHighlighter } from "shiki";
 
+export const MODEL_DATE = "17. 12. 2026";
+
 const SHIKI_LIGHT_THEME = "github-light-high-contrast";
 const SHIKI_DARK_THEME = "vesper";
 
@@ -17,6 +19,7 @@ export interface HighlightedModelSource {
   engineLineCount: number;
   dataHtml: string;
   dataLineCount: number;
+  modelDate: string;
 }
 
 /**
@@ -49,5 +52,6 @@ export async function loadHighlightedModelSources(): Promise<HighlightedModelSou
     engineLineCount: engineCode.trimEnd().split("\n").length,
     dataHtml: highlight(dataCode),
     dataLineCount: dataCode.trimEnd().split("\n").length,
+    modelDate: MODEL_DATE,
   };
 }

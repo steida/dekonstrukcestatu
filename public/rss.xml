@@ -6,7 +6,7 @@
     <description>Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.</description>
     <language>cs</language>
     <atom:link href="https://www.dekonstrukcestatu.cz/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0100</lastBuildDate>
     <image>
       <url>https://www.dekonstrukcestatu.cz/images/rss-icon-144.png</url>
       <title>Dekonstrukce státu</title>
@@ -159,13 +159,13 @@
       <description>Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.</description>
     </item>
     <item>
-      <title>Daňová reforma: Realistická implementace pro Česko v rámci EU</title>
-      <link>https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu</link>
+      <title>Daňová reforma: Implementace pro Česko</title>
+      <link>https://www.dekonstrukcestatu.cz/danova-reforma/implementace</link>
       <guid isPermaLink="true">https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu</guid>
       <pubDate>Wed, 25 Nov 2026 11:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Publikace</category>
-      <description>Kalkulačka dvou pohlednic v0.1 pro Česko 2026 (7 čísel, 14 domácností) a plán implementace v EU: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.</description>
+      <description>Interaktivní kalkulačka dvou pohlednic pro Česko 2026 (7 čísel, 15 domácností) a plán implementace: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.</description>
     </item>
     <item>
       <title>Doplnění k článku „Daňová reforma podle Dekonstrukce státu“</title>
@@ -219,7 +219,7 @@
       <pubDate>Tue, 24 Nov 2026 12:00:00 +0100</pubDate>
       <dc:creator>Daniel Steigerwald</dc:creator>
       <category>Výzkum Hall–Rabushka</category>
-      <description>Makroekonomický propočet sazeb (X, Y %) pro český rozpočet 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.</description>
+      <description>Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.</description>
     </item>
     <item>
       <title>Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek</title>
