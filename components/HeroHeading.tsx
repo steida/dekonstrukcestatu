@@ -33,9 +33,9 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
         list.getBoundingClientRect().height +
         parseFloat(listStyle.marginTop) +
         parseFloat(listStyle.marginBottom);
-      const portraitMarginTop = parseFloat(getComputedStyle(portrait).marginTop);
-      const closedHeight =
-        statement.getBoundingClientRect().height - listOuterHeight - portraitMarginTop;
+      const byline = hero.querySelector<HTMLElement>(".ds-hero__byline");
+      const spanBottom = (byline ?? statement).getBoundingClientRect().bottom;
+      const closedHeight = spanBottom - portrait.getBoundingClientRect().top - listOuterHeight;
       if (closedHeight > 0) {
         hero.style.setProperty("--ds-portrait-locked-h", `${closedHeight}px`);
       }
@@ -45,6 +45,8 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(syncPortraitHeight);
     observer.observe(statement);
+    const byline = hero.querySelector<HTMLElement>(".ds-hero__byline");
+    if (byline) observer.observe(byline);
     return () => observer.disconnect();
   }, [open]);
 

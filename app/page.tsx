@@ -29,7 +29,7 @@ export default function HomePage() {
         }}
       />
 
-      {/* Editorial hero – 12-column typographic grid (8 cols statement + 3 cols portrait) */}
+      {/* Editorial hero – 12-column typographic grid (8 cols copy + 4 cols portrait) */}
       <section className="ds-grid ds-hero">
         <p className="ds-eyebrow ds-hero__eyebrow">Nezávislý think&#8209;tank</p>
 
@@ -69,9 +69,10 @@ export default function HomePage() {
               />
               <img
                 src="/images/daniel-steigerwald-hero-light.webp"
+                srcSet="/images/daniel-steigerwald-hero-light-1x.webp 1x, /images/daniel-steigerwald-hero-light-125x.webp 1.25x, /images/daniel-steigerwald-hero-light-15x.webp 1.5x, /images/daniel-steigerwald-hero-light.webp 2x"
                 alt="Daniel Steigerwald – zakladatel think-tanku Dekonstrukce státu"
-                width={832}
-                height={520}
+                width={544}
+                height={340}
                 loading="lazy"
                 className="ds-hero__portrait"
               />
@@ -83,10 +84,11 @@ export default function HomePage() {
               />
               <img
                 src="/images/daniel-steigerwald-hero-dark.webp"
+                srcSet="/images/daniel-steigerwald-hero-dark-1x.webp 1x, /images/daniel-steigerwald-hero-dark-125x.webp 1.25x, /images/daniel-steigerwald-hero-dark-15x.webp 1.5x, /images/daniel-steigerwald-hero-dark.webp 2x"
                 alt=""
                 aria-hidden="true"
-                width={832}
-                height={520}
+                width={544}
+                height={340}
                 loading="lazy"
                 className="ds-hero__portrait"
               />

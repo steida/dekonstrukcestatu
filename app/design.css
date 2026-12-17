@@ -1394,7 +1394,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   inset: 0;
   container-type: size;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-end;
 }
 
@@ -1458,45 +1458,51 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
     grid-column: 1 / span 8;
   }
 
+  .ds-hero__eyebrow {
+    grid-row: 1;
+  }
+
   .ds-hero__statement {
+    grid-row: 2;
     max-width: none;
   }
 
-  /* Stretch portrait to the statement block: top edge meets the H1 cap-height
-     (matching .ds-h1-hero font metrics), bottom edge meets the last lead baseline.
-     Capped to 13rem (~208px) and aligned to the right edge so the portrait keeps
-     a vertical proportion on wide desktops without jumping horizontally when the
-     definition list expands. */
+  /* Anchor the frameless portrait to the full 3-row hero block: top edge meets
+     the .ds-eyebrow cap-height, bottom edge meets the .ds-hero__byline baseline.
+     Capped at 17rem (~272px) and right-aligned so the engraving holds column 12
+     without crowding column 8 when text wraps taller at 1024px. */
   .ds-hero__portrait-link {
     display: block;
-    grid-column: 10 / span 3;
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 3;
     justify-self: end;
     width: 100%;
-    max-width: 13rem;
-    font-size: var(--ds-step-5);
-    font-weight: 700;
-    margin-block-start: calc((2rlh - 1cap) / 2);
+    max-width: 17rem;
+    font-family: var(--font-mono);
+    font-size: var(--ds-step--2);
+    font-weight: 600;
+    margin-block-start: calc((1rlh - 1cap) / 2);
   }
 
   /* Keep the portrait locked to its closed-state height when the H1 definition
-     list expands, so it stays aligned to the H1 cap-top without stretching or
-     zooming in on the face. */
+     list expands, so it stays aligned to the eyebrow cap-top without growing. */
   .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
     align-self: start;
-    height: var(--ds-portrait-locked-h, calc(7rlh + 0.5cap));
+    height: var(--ds-portrait-locked-h, calc(10.5rlh + 0.5cap));
   }
 
   @supports (text-box-trim: trim-both) {
     .ds-hero__portrait-link {
-      margin-block-start: calc(2rlh - 1cap);
+      margin-block-start: var(--bl-lock);
     }
 
     .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
-      height: var(--ds-portrait-locked-h, calc(6rlh + 1cap));
+      height: var(--ds-portrait-locked-h, calc(10rlh + 1cap));
     }
   }
 
   .ds-hero__byline {
+    grid-row: 3;
     display: block;
   }
 
