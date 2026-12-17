@@ -11,10 +11,15 @@ import { BLOG_FEED } from "@/lib/blog-feed";
 import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { FEATURED_MEDIA } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
+import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
 
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/"));
 
 export default function HomePage() {
+  const implementaceMeta = getStaticPageMeta("/danova-reforma/implementace");
+  const implementaceDate = implementaceMeta.modifiedDate ?? implementaceMeta.date;
+  const implementaceIsoDate = implementaceMeta.modifiedIsoDate ?? implementaceMeta.isoDate;
+
   const page = (
     <div className="ds-page">
       <JsonLd
@@ -154,12 +159,6 @@ export default function HomePage() {
                   Studie (01–
                   {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
                 </Link>
-                <Link
-                  href="/danova-reforma/implementace"
-                  className="ds-card__action-secondary ds-bl"
-                >
-                  Implementace
-                </Link>
               </div>
             </div>
 
@@ -177,6 +176,29 @@ export default function HomePage() {
                 className="ds-banner-img"
               />
             </Link>
+
+            <div className="ds-card__companion">
+              <div className="ds-card__companion-copy">
+                <div className="ds-meta">
+                  <span className="ds-meta__accent">Implementace pro Česko</span>
+                  <span aria-hidden="true">/</span>
+                  <time dateTime={implementaceIsoDate}>
+                    <Cz>{implementaceDate}</Cz>
+                  </time>
+                </div>
+                <p className="ds-body">
+                  <Cz>
+                    Jak čistý model přenést do reálného Česka uprostřed EU: sedm čísel a kalkulačka
+                    na datech MF&#160;ČR a ČSÚ, která spočítá dopad na rozpočet,{" "}
+                    {CANONICAL_HOUSEHOLDS.length}
+                    &#160;domácností i váš příjem.
+                  </Cz>
+                </p>
+              </div>
+              <Link href="/danova-reforma/implementace" className="ds-card__action-primary ds-bl">
+                Číst implementaci&#160;<span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </article>
 
           {/* Flagship 2: Manifest (understated draft status) */}
@@ -217,7 +239,7 @@ export default function HomePage() {
             <Link href="/blog" className="ds-action-link ds-bl">
               Vše na blogu <span aria-hidden="true">→</span>
             </Link>
-            {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed served from public/ */}
+            {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed in public/, not a Next.js route */}
             <a href="/rss.xml" className="ds-action-link ds-action-link--muted ds-bl">
               RSS
             </a>
@@ -317,7 +339,7 @@ export default function HomePage() {
                 </span>
               </li>
               <li className="ds-links-list__item ds-bl">
-                {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed served from public/ */}
+                {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed in public/, not a Next.js route */}
                 <a href="/rss.xml" className="ds-links-list__a">
                   RSS kanál
                 </a>

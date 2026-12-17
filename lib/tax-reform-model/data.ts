@@ -368,26 +368,9 @@ export const VAT_BASKET_PROFILES: Record<
   },
 };
 
-/** Kanonický panel 15 typických českých případů (od minimální mzdy přes rodiny a OSVČ po ředitele, s. r. o. a důchodce). */
+/** Kanonický panel 15 typických českých případů ve třech skupinách: rodiny s dětmi a důchodci, zaměstnanci bez dětí, podnikatelé bez dětí. */
 export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
-  {
-    id: "min_wage",
-    label: "Skladník · minimální mzda",
-    shortNote: "22 400 Kč hrubého, bez dětí",
-    group: "employee",
-    grossMonthlyList: [22_400],
-    children: 0,
-    basketProfile: "low_income",
-  },
-  {
-    id: "part_time_12k",
-    label: "Poloviční úvazek",
-    shortNote: "12 000 Kč hrubého, bez dětí (dnes doplatek zdravotního do minima)",
-    group: "employee",
-    grossMonthlyList: [12_000],
-    children: 0,
-    basketProfile: "low_income",
-  },
+  // 1) Rodiny s dětmi a důchodci
   {
     id: "single_parent_2kids",
     label: "Samoživitelka / Samoživitel",
@@ -396,15 +379,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     grossMonthlyList: [35_000],
     children: 2,
     basketProfile: "low_income",
-  },
-  {
-    id: "family_1kid",
-    label: "Rodina s 1 dítětem",
-    shortNote: "55 000 + 40 000 Kč hrubého, 1 dítě",
-    group: "employee",
-    grossMonthlyList: [55_000, 40_000],
-    children: 1,
-    basketProfile: "middle",
   },
   {
     id: "family_2kids",
@@ -416,6 +390,15 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     basketProfile: "middle",
   },
   {
+    id: "family_1kid",
+    label: "Rodina s 1 dítětem",
+    shortNote: "55 000 + 40 000 Kč hrubého, 1 dítě",
+    group: "employee",
+    grossMonthlyList: [55_000, 40_000],
+    children: 1,
+    basketProfile: "middle",
+  },
+  {
     id: "pensioner_avg",
     label: "Starobní důchodce",
     shortNote: "dnes průměr 21 803 Kč → nově stejný důchod pro všechny minus zdravotnictví",
@@ -423,6 +406,25 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     monthlyPension: LAW_2026.pensionAvgOldAgeMonthly,
     children: 0,
     basketProfile: "pensioner",
+  },
+  // 2) Zaměstnanci bez dětí
+  {
+    id: "part_time_12k",
+    label: "Poloviční úvazek",
+    shortNote: "12 000 Kč hrubého, bez dětí (dnes doplatek zdravotního do minima)",
+    group: "employee",
+    grossMonthlyList: [12_000],
+    children: 0,
+    basketProfile: "low_income",
+  },
+  {
+    id: "min_wage",
+    label: "Skladník · minimální mzda",
+    shortNote: "22 400 Kč hrubého, bez dětí",
+    group: "employee",
+    grossMonthlyList: [22_400],
+    children: 0,
+    basketProfile: "low_income",
   },
   {
     id: "median_emp",
@@ -436,12 +438,40 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "avg_emp",
     label: "Průměrná mzda",
-    shortNote: "48 967 Kč hrubého (zákonná 2026 · NV 365/2025), bez dětí",
+    shortNote: "48 967 Kč hrubého, bez dětí",
     group: "employee",
     grossMonthlyList: [LAW_2026.avgWageMonthly],
     children: 0,
     basketProfile: "middle",
   },
+  {
+    id: "programmer",
+    label: "Programátor / specialista",
+    shortNote: "120 000 Kč hrubého, bez dětí",
+    group: "employee",
+    grossMonthlyList: [120_000],
+    children: 0,
+    basketProfile: "upper_middle",
+  },
+  {
+    id: "sp_cap_emp",
+    label: "Strop sociálních odvodů",
+    shortNote: "195 868 Kč hrubého, bez dětí (dnešní špička 45,7 %)",
+    group: "employee",
+    grossMonthlyList: [LAW_2026.spCapMonthly],
+    children: 0,
+    basketProfile: "upper_middle",
+  },
+  {
+    id: "director_1m",
+    label: "Ředitel · milion měsíčně",
+    shortNote: "1 000 000 Kč hrubého, bez dětí",
+    group: "employee",
+    grossMonthlyList: [1_000_000],
+    children: 0,
+    basketProfile: "top_earner",
+  },
+  // 3) Podnikatelé bez dětí
   {
     id: "osvc_pausal1",
     label: "OSVČ · paušální daň (1. pásmo)",
@@ -475,33 +505,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     expenseRegime: { kind: "actual" },
     children: 0,
     basketProfile: "upper_middle",
-  },
-  {
-    id: "programmer",
-    label: "Programátor / specialista",
-    shortNote: "120 000 Kč hrubého, bez dětí",
-    group: "employee",
-    grossMonthlyList: [120_000],
-    children: 0,
-    basketProfile: "upper_middle",
-  },
-  {
-    id: "sp_cap_emp",
-    label: "Strop sociálních odvodů",
-    shortNote: "195 868 Kč hrubého, bez dětí (dnešní špička 45,7 %)",
-    group: "employee",
-    grossMonthlyList: [LAW_2026.spCapMonthly],
-    children: 0,
-    basketProfile: "upper_middle",
-  },
-  {
-    id: "director_1m",
-    label: "Ředitel · milion měsíčně",
-    shortNote: "1 000 000 Kč hrubého, bez dětí",
-    group: "employee",
-    grossMonthlyList: [1_000_000],
-    children: 0,
-    basketProfile: "top_earner",
   },
   {
     id: "sro_owner_1_5m",

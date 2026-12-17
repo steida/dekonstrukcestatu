@@ -17,6 +17,30 @@ export default function PublikacePage() {
   const leadTaxDocs = [DANOVA_REFORMA_DOC, DOPLNENI_DOC];
   const implementaceMeta = getStaticPageMeta("/danova-reforma/implementace");
   const implementaceDate = implementaceMeta.modifiedDate ?? implementaceMeta.date;
+  const implementaceIsoDate = implementaceMeta.modifiedIsoDate ?? implementaceMeta.isoDate;
+  const taxArticles = [
+    {
+      url: DANOVA_REFORMA_DOC.url,
+      title: DANOVA_REFORMA_DOC.title,
+      date: DANOVA_REFORMA_DOC.date,
+      isoDate: DANOVA_REFORMA_DOC.isoDate,
+      description: DANOVA_REFORMA_DOC.cardDescription ?? DANOVA_REFORMA_DOC.description,
+    },
+    {
+      url: implementaceMeta.url,
+      title: implementaceMeta.title,
+      date: implementaceDate,
+      isoDate: implementaceIsoDate,
+      description: `Sedm čísel v mantinelech EU, interaktivní kalkulačka pro ${CANONICAL_HOUSEHOLDS.length}\u00a0domácností i vlastní profil, srovnání daňových toků a otevřené právní a technické body přechodu.`,
+    },
+    {
+      url: DOPLNENI_DOC.url,
+      title: DOPLNENI_DOC.title,
+      date: DOPLNENI_DOC.date,
+      isoDate: DOPLNENI_DOC.isoDate,
+      description: DOPLNENI_DOC.cardDescription ?? DOPLNENI_DOC.description,
+    },
+  ];
 
   const page = (
     <div className="ds-page">
@@ -45,12 +69,12 @@ export default function PublikacePage() {
         <div className="ds-group-head">
           <h2 className="ds-eyebrow">01 · Daňová reforma podle Dekonstrukce státu</h2>
           <span className="ds-eyebrow ds-eyebrow--muted">
-            {leadTaxDocs.length + VYZKUM_HR_STUDIES.length} textů
+            {leadTaxDocs.length + 1 + VYZKUM_HR_STUDIES.length} textů
           </span>
         </div>
 
         <div className="ds-stream ds-stream--no-top">
-          {leadTaxDocs.map((doc) => (
+          {taxArticles.map((doc) => (
             <article key={doc.url} className="ds-stream__item">
               <div className="ds-stream__item-head">
                 <h3 className="ds-h3">
@@ -63,7 +87,7 @@ export default function PublikacePage() {
                 </time>
               </div>
               <p className="ds-body">
-                <Cz>{doc.cardDescription ?? doc.description}</Cz>
+                <Cz>{doc.description}</Cz>
               </p>
             </article>
           ))}
@@ -119,32 +143,10 @@ export default function PublikacePage() {
       <section id="pripravuji">
         <div className="ds-group-head">
           <h2 className="ds-eyebrow ds-eyebrow--ink-muted">Připravuji (rozpracované okruhy)</h2>
-          <span className="ds-eyebrow ds-eyebrow--muted">5 témat</span>
+          <span className="ds-eyebrow ds-eyebrow--muted">4 témata</span>
         </div>
 
         <ul className="ds-stream ds-stream--no-top">
-          <li className="ds-stream__item">
-            <div className="ds-stream__item-head">
-              <h3 className="ds-h3">
-                <Link href="/danova-reforma/implementace" className="ds-title-link">
-                  Daňová reforma: Implementace pro Česko&#160;
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </h3>
-              <time
-                dateTime={implementaceMeta.modifiedIsoDate ?? implementaceMeta.isoDate}
-                className="ds-eyebrow"
-              >
-                {`Aktualizováno ${implementaceDate}`}
-              </time>
-            </div>
-            <p className="ds-body">
-              Sedm čísel v mantinelech EU, interaktivní kalkulačka pro {CANONICAL_HOUSEHOLDS.length}{" "}
-              domácností i vlastní profil, srovnání daňových toků a otevřené právní a technické body
-              přechodu.
-            </p>
-          </li>
-
           <li className="ds-stream__item">
             <h3 className="ds-h3">Svobodné obce bez RUD a daně z nemovitostí</h3>
             <p className="ds-body">

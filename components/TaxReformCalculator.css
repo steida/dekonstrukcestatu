@@ -83,6 +83,12 @@
   margin-block: var(--v-1);
 }
 
+.ds-calc__table-note {
+  color: var(--ink-muted);
+  max-width: var(--ds-measure);
+  margin-block-start: var(--v-1);
+}
+
 .ds-calc__reality-p {
   color: var(--ink);
   max-width: var(--ds-measure);
@@ -811,9 +817,43 @@
   background-attachment: local, local, scroll, scroll;
 }
 
+@media screen {
+  @supports (animation-timeline: scroll()) {
+    .ds-calc__table-wrap {
+      background-image: none;
+      container-type: inline-size;
+    }
+
+    .ds-calc__table-wrap > table {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--ds-fade-l),
+        #000 calc(100% - var(--ds-fade-r)),
+        transparent
+      );
+      mask-size: 100cqw 100%;
+      mask-repeat: no-repeat;
+      animation: ds-scroll-fade-table linear both;
+      animation-timeline: scroll(nearest inline);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ds-calc__table-wrap > table {
+        animation-duration: auto !important;
+      }
+    }
+  }
+}
+
 @media (forced-colors: active) {
   .ds-calc__table-wrap {
     background-image: none;
+  }
+
+  .ds-calc__table-wrap > table {
+    mask-image: none;
+    animation: none;
   }
 }
 
@@ -854,6 +894,31 @@
   white-space: nowrap;
 }
 
+.ds-calc__table tbody th.ds-calc__group-heading {
+  height: var(--v-1);
+  line-height: var(--v-1);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px),
+    linear-gradient(to top, var(--border-strong) 1px, transparent 1px);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ds-calc__table thead + tbody th.ds-calc__group-heading {
+  background-image: linear-gradient(to top, var(--border-strong) 1px, transparent 1px);
+}
+
+.ds-calc__group-heading-text {
+  display: inline-block;
+  position: sticky;
+  left: 0.65rem;
+}
+
 .ds-calc__table td {
   padding: 0 0.65rem;
   border: 0;
@@ -861,8 +926,12 @@
   vertical-align: middle;
 }
 
-.ds-calc__table tbody tr:last-child td {
+.ds-calc__table tbody:last-child tr:last-child td {
   background-image: linear-gradient(to top, var(--border-strong) 1px, transparent 1px);
+}
+
+.ds-calc__table tbody:not(:last-child) tr:last-child td {
+  background-image: none;
 }
 
 .ds-calc__table tr.ds-calc__row-total {
@@ -1398,6 +1467,15 @@
 
   .ds-calc__table tbody tr:not(:last-child) {
     border-bottom: 1px solid var(--border);
+  }
+
+  .ds-calc__table tbody tr.ds-calc__group-row {
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .ds-calc__table thead + tbody tr.ds-calc__group-row {
+    border-top: 0;
   }
 
   .ds-calc__table tbody tr.ds-calc__row-total {

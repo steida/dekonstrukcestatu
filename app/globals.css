@@ -266,6 +266,99 @@ details > summary:focus-visible {
   background-attachment: local, local, scroll, scroll;
 }
 
+@property --ds-fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ds-fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes ds-scroll-fade-x {
+  0% {
+    --ds-fade-l: 0px;
+    --ds-fade-r: 1.5rem;
+  }
+  5%,
+  95% {
+    --ds-fade-l: 1.5rem;
+    --ds-fade-r: 1.5rem;
+  }
+  100% {
+    --ds-fade-l: 1.5rem;
+    --ds-fade-r: 0px;
+  }
+}
+
+@keyframes ds-scroll-fade-table {
+  0% {
+    mask-position: 0% 0;
+    --ds-fade-l: 0px;
+    --ds-fade-r: 1.5rem;
+  }
+  5% {
+    --ds-fade-l: 1.5rem;
+  }
+  95% {
+    --ds-fade-r: 1.5rem;
+  }
+  100% {
+    mask-position: 100% 0;
+    --ds-fade-l: 1.5rem;
+    --ds-fade-r: 0px;
+  }
+}
+
+@media screen {
+  @supports (animation-timeline: scroll()) {
+    .scroll-fade-x {
+      background-image: none;
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--ds-fade-l),
+        #000 calc(100% - var(--ds-fade-r)),
+        transparent
+      );
+      animation: ds-scroll-fade-x linear both;
+      animation-timeline: scroll(self inline);
+    }
+
+    .ds-prose .table-wrap {
+      background-image: none;
+      container-type: inline-size;
+    }
+
+    .ds-prose .table-wrap > table {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--ds-fade-l),
+        #000 calc(100% - var(--ds-fade-r)),
+        transparent
+      );
+      mask-size: 100cqw 100%;
+      mask-repeat: no-repeat;
+      animation: ds-scroll-fade-table linear both;
+      animation-timeline: scroll(nearest inline);
+    }
+
+    /* Scroll-driven fade masks are static position indicators, not timed motion.
+       Keep animation-duration: auto under reduced-motion so the global 0.01ms
+       override never risks collapsing scroll timelines across engines. */
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-fade-x,
+      .ds-prose .table-wrap > table {
+        animation-duration: auto !important;
+      }
+    }
+  }
+}
+
 /* Windows High Contrast / Forced Colors accessibility */
 @media (forced-colors: active) {
   :focus-visible {
@@ -277,6 +370,12 @@ details > summary:focus-visible {
   .ds-prose .table-wrap,
   .ds-prose .katex-display {
     background-image: none !important;
+  }
+
+  .scroll-fade-x,
+  .ds-prose .table-wrap > table {
+    mask-image: none !important;
+    animation: none !important;
   }
 
   button,

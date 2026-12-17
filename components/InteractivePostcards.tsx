@@ -42,7 +42,10 @@ export function fmtKc(n: number): string {
 }
 
 export function fmtPct(v: number, decimals = 1): string {
-  return `${v.toFixed(decimals).replace(".", ",")}${NBSP}%`;
+  return `${v
+    .toFixed(decimals)
+    .replace(/^-(?=0(\.0+)?$)/, "")
+    .replace(".", ",")}${NBSP}%`;
 }
 
 export function fmtCleanDec(v: number, decimals = 1): string {

@@ -20,7 +20,7 @@
 ## Hlavní stránky
 
 - [Úvod](https://www.dekonstrukcestatu.cz): Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.
-- [Publikace](https://www.dekonstrukcestatu.cz/publikace): Vlajkové publikace a výzkumné texty think-tanku Dekonstrukce státu: Daňová reforma na dvě pohlednice (včetně 5 podkladových studií) a Manifest.
+- [Publikace](https://www.dekonstrukcestatu.cz/publikace): Vlajkové publikace think-tanku Dekonstrukce státu: Daňová reforma na dvě pohlednice, implementace a kalkulačka pro Česko, 5 podkladových studií a Manifest.
 - [Blog](https://www.dekonstrukcestatu.cz/blog): Eseje, forenzní audity a fact-checky Dekonstrukce státu: daně, složitost státu a rozbory daňových studií PAQ Research, CVF a IDEA při CERGE-EI.
 - [O autorovi & Press Kit](https://www.dekonstrukcestatu.cz/o-autorovi): Daniel Steigerwald – zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.
 - [Média, rozhovory a přednášky](https://www.dekonstrukcestatu.cz/media): Vybrané debaty, rozhovory a konferenční přednášky Daniela Steigerwalda k dekonstrukci státu, daňové reformě, demonopolizaci a zdravým penězům.

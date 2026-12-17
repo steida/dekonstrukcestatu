@@ -5,7 +5,7 @@ export type InlineNode =
   | { type: "link"; text: string; href: string };
 
 export type IntroBlock =
-  | { type: "p"; nodes: InlineNode[] }
+  | { type: "p"; id?: string; nodes: InlineNode[] }
   | { type: "h2"; id: string; nodes: InlineNode[] }
   | { type: "ul"; items: InlineNode[][] }
   | { type: "ol"; items: InlineNode[][] };
@@ -88,6 +88,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     },
     {
       type: "p",
+      id: "sedm-cisel",
       nodes: [
         "Kolik stát vybere, od koho a komu peníze půjdou, řídí nejmenší možný počet čísel – ",
         {
@@ -215,7 +216,9 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Pamatujte, krom spotřebních daní z paliv, alkoholu a tabáku (EU nařizuje jejich minimum a dnes tvoří zhruba 6 % všeho, co stát vybere) tohle jsou jediné daně, které člověk platí – zbytek jsou drobnosti jako cla, daň z hazardu či silniční daň kamionů, necelá 2 %. Nic jiného už tam není – žádné skryté odvody zaměstnavatele, žádná daň z nemovitostí, z úroků, z akcií a jejich dividend, z Bitcoinu ani dědictví, žádná daňová pásma ani desítky slev a výjimek.",
+        "Pamatujte, krom spotřebních daní z paliv, alkoholu a tabáku (EU nařizuje jejich minimum a dnes tvoří zhruba 6 % všeho, co stát vybere) ",
+        { type: "strong", text: "tohle jsou jediné daně, které člověk platí" },
+        " – zbytek jsou drobnosti jako cla, daň z hazardu či silniční daň kamionů, necelá 2 %. Nic jiného už tam není – žádné skryté odvody zaměstnavatele, žádná daň z nemovitostí, z úroků, z akcií a jejich dividend, z Bitcoinu ani dědictví, žádná daňová pásma ani desítky slev a výjimek.",
       ],
     },
     {
@@ -242,7 +245,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
         ],
         [
           { type: "strong", text: "Firma:" },
-          " Ze zisku ponechaného ve firmě se důchodová daň neplatí. Majitel vlastní firmy si ale může místo mzdy vyplatit zisk, proto ji zaplatí při jeho výplatě – zase čtvrtku původního zisku: ze 100 Kč zisku jde 25 Kč na daň Y, ze zbylých 75 Kč se strhne třetina (33,3 %, tedy 25 Kč) na důchody a majiteli zbude 50 Kč, stejně jako ze mzdy nad minimum. Když důchodová daň klesne na 0 %, zmizí i srážka. Drobných akcionářů se netýká vůbec.",
+          " Ze zisku ponechaného ve firmě se důchodová daň neplatí. Majitel vlastní firmy si ale může místo mzdy vyplatit zisk, proto ji zaplatí při jeho výplatě – zase čtvrtku původního zisku: ze 100 Kč zisku jde 25 Kč na daň Y, ze zbylých 75 Kč se strhne třetina (33,3 %, tedy 25 Kč) na důchody a majiteli zbude 50 Kč, stejně jako ze mzdy nad minimum. Když důchodová daň klesne na 0 %, zmizí i srážka.",
         ],
       ],
     },
@@ -296,7 +299,12 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     [
       "Vize ",
       { type: "em", text: "Dekonstrukce státu" },
-      " je, že tato základní čísla státu by si občané měli mít možnost nastavit sami – a kdy je lepší příležitost, než když člověk vyplňuje daňové přiznání? Stačí je každý rok dopsat přímo na něj (kdo nic nevydělal, napíše do příjmu nulu) a stát u každého čísla jen vezme medián – prostřední hodnotu, se kterou pár extrémů nepohne (a kolik se tím vybere, tolik stát smí utratit). Kdo čísla nevyplní, prostě nehlasoval, a kdo je nastavovat nechce, deleguje je na politickou stranu, které věří. V tomhle každý nejlépe zastoupí sám sebe. Aby to fungovalo, tato volba musí být veřejná, ať každý vidí, co ostatní navrhují (name and shame).",
+      " je, že ",
+      { type: "link", text: "sedm základních čísel státu", href: "#sedm-cisel" },
+      " by si občané měli mít možnost nastavit sami – a kdy je lepší příležitost, než když člověk vyplňuje daňové přiznání? Stačí je každý rok dopsat přímo na něj (kdo nic nevydělal, napíše do příjmu nulu) a stát u každého čísla jen vezme medián – prostřední hodnotu, se kterou pár extrémů nepohne (a kolik se tím vybere, tolik stát smí utratit). Kdo čísla nevyplní, prostě nehlasoval, a kdo je nastavovat nechce, deleguje je na politickou stranu, které věří. V tomhle každý nejlépe zastoupí sám sebe. Aby to fungovalo, tato volba musí být veřejná, ať každý vidí, co ostatní navrhují (name and shame).",
+    ],
+    [
+      "Že se pak daně mohou měnit každý rok? Dnes se mění stejně, jen ne na sedmi číslech, ale přes každoroční novely zákonů. Tady aspoň voliči hned uvidí, když to přepískli, a příští rok to opraví – nemusí čtyři roky čekat a modlit se, ať příští volby dopadnou jinak.",
     ],
   ],
   roadmapHeading: "Co zbývá dořešit",

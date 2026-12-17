@@ -867,6 +867,7 @@
   .ds-footer-cta__card,
   .ds-cta-box,
   .ds-card__body,
+  .ds-card__companion,
   .ds-card--row
 ) {
   padding-block: 0 var(--v-1);
@@ -885,6 +886,7 @@
     .ds-footer-cta__card,
     .ds-cta-box,
     .ds-card__body,
+    .ds-card__companion,
     .ds-card--row
   ) {
     padding-block: 0.5rlh;
@@ -1577,13 +1579,21 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
   .ds-card--flagship > .ds-banner-link {
     grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
     box-shadow: inset 1px 0 0 var(--border);
+  }
+
+  .ds-card--flagship > .ds-card__companion {
+    grid-column: 1 / span 6;
+    margin-inline-end: calc(-1 * var(--ds-gutter));
+    padding-inline: var(--ds-card-pad) var(--ds-gutter);
   }
 
   .ds-card--flagship .ds-banner-img {
     width: 130%;
     max-width: none;
     height: auto;
+    flex-shrink: 0;
   }
 }
 
@@ -1630,6 +1640,24 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 .ds-card__action-secondary:hover {
   color: var(--accent);
+}
+
+/* Attached full-width companion tier inside a flagship card */
+.ds-card__companion {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding-inline: var(--ds-card-pad);
+  background: var(--surface);
+  box-shadow: var(--rule-top);
+}
+
+.ds-card__companion-copy {
+  width: 100%;
+  max-width: var(--ds-measure);
+  min-width: 0;
 }
 
 /* Understated Manifest row card */
@@ -4320,6 +4348,11 @@ article:has(.ds-prose--essay)
     }
   }
 
+  .ds-card__companion {
+    box-shadow: none;
+    border-top: 1px solid var(--border-strong);
+  }
+
   :is(.ds-header, .ds-subnav, .ds-section__head--ruled, .ds-stream, .ds-postcard__top) {
     box-shadow: none;
     border-bottom: 1px solid var(--border);
@@ -4533,6 +4566,7 @@ span.ds-section-anchor {
   body:has([data-grid-overlay-root])
     :is(
       .ds-callout:not(.ds-callout--elevated),
+      .ds-card__companion,
       .ds-quickjump,
       .ds-contacts,
       .ds-toc,

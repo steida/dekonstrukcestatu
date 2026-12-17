@@ -113,7 +113,11 @@ function renderIntroBlockJsx(block: IntroBlock): ReactNode {
     );
   }
   if (block.type === "p") {
-    return <p key={`p-${inlineNodesText(block.nodes)}`}>{renderInlineJsx(block.nodes, true)}</p>;
+    return (
+      <p key={block.id ?? `p-${inlineNodesText(block.nodes)}`} id={block.id}>
+        {renderInlineJsx(block.nodes, true)}
+      </p>
+    );
   }
   if (block.type === "ul") {
     return (

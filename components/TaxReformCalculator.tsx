@@ -98,6 +98,34 @@ const ROLE_OPTIONS: readonly { kind: HouseholdGroup; label: string }[] = [
   { kind: "pensioner", label: "Důchodce" },
 ];
 
+type HouseholdTableGroupKey =
+  | "families_pensioners"
+  | "employees_no_children"
+  | "entrepreneurs_no_children";
+
+const HOUSEHOLD_TABLE_GROUPS: readonly {
+  readonly key: HouseholdTableGroupKey;
+  readonly label: string;
+}[] = [
+  { key: "families_pensioners", label: "Rodiny s dětmi a důchodci" },
+  { key: "employees_no_children", label: "Zaměstnanci bez dětí" },
+  { key: "entrepreneurs_no_children", label: "Podnikatelé bez dětí" },
+];
+
+function getHouseholdTableGroup(h: HouseholdImpactResult): HouseholdTableGroupKey {
+  if (h.children > 0 || h.group === "pensioner") {
+    return "families_pensioners";
+  }
+  switch (h.group) {
+    case "employee":
+      return "employees_no_children";
+    case "osvc_pausal":
+    case "osvc_expenses":
+    case "sro_owner":
+      return "entrepreneurs_no_children";
+  }
+}
+
 function extractCode(el: HTMLElement | null): string {
   return (el?.querySelector("code")?.textContent ?? el?.textContent ?? "").trimEnd();
 }
@@ -202,6 +230,22 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
   const result = useMemo(() => runTaxReformCalculator(config), [config]);
   const { macro, households } = result;
+
+  const householdGroups = useMemo(() => {
+    const byGroup: Record<HouseholdTableGroupKey, HouseholdImpactResult[]> = {
+      families_pensioners: [],
+      employees_no_children: [],
+      entrepreneurs_no_children: [],
+    };
+    for (const h of households) {
+      byGroup[getHouseholdTableGroup(h)].push(h);
+    }
+    return HOUSEHOLD_TABLE_GROUPS.map((group) => ({
+      key: group.key,
+      label: group.label,
+      items: byGroup[group.key],
+    })).filter((group) => group.items.length > 0);
+  }, [households]);
 
   const customResult = useMemo(
     () =>
@@ -882,9 +926,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           <ul className="ds-body ds-calc__guide-list ds-calc__guide-list--table">
             <li>
-              <strong>DPH:</strong>{" "}
+              <strong>DPH</strong>{" "}
               {czechNbsp(
-                "u běžných mezd dělá rozdíl hlavně ona – výchozích 25 % místo dnešních 21 %, a to i na zboží, které má dnes 12 %.",
+                "dělá u běžných mezd největší rozdíl – výchozích 25 % místo dnešních 21 %, a to i na zboží, které má dnes 12 %.",
               )}
             </li>
             <li>
@@ -954,82 +998,99 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   </th>
                 </tr>
               </thead>
-              <tbody>
-                {households.map((h) => {
-                  const isOpen = expandedRows.has(h.id);
-                  const isNonComparable = h.isNonComparableSteadyStatePensioner;
-                  const diff = getDisplayDiff(h);
-                  const isPos = diff !== null && Math.round(diff) >= 0;
-                  return (
-                    <Fragment key={h.id}>
-                      <tr>
-                        <td>
-                          <button
-                            type="button"
-                            className="ds-calc__row-btn"
-                            aria-expanded={isOpen}
-                            onClick={() => toggleRow(h.id)}
-                          >
-                            <span className="ds-calc__row-expand-icon" aria-hidden="true">
-                              {isOpen ? "−" : "+"}
-                            </span>
-                            <span>
-                              {czechNbsp(h.label)}
-                              <span className="ds-calc__row-note">{czechNbsp(h.shortNote)}</span>
-                            </span>
-                          </button>
-                        </td>
-                        <td className="num">{fmtKc(h.todayNetMonthly)}</td>
-                        <td className="num">
-                          {isNonComparable || h.newNetNominalMonthly === null
-                            ? `z${NBSP}úspor`
-                            : fmtKc(h.newNetNominalMonthly)}
-                        </td>
-                        <td className="num">
-                          {isNonComparable || diff === null ? (
-                            <>
-                              <span className="ds-calc__diff-pill ds-calc__diff-pill--neutral">
-                                nelze vyčíslit
-                              </span>{" "}
-                              <span className="ds-calc__row-note">bez znalosti úspor</span>
-                            </>
-                          ) : (
-                            <span
-                              className={`ds-calc__diff-pill ${isPos ? "ds-calc__diff-pill--pos" : "ds-calc__diff-pill--neg"}`}
+              {householdGroups.map((group) => (
+                <tbody key={group.key}>
+                  <tr className="ds-calc__group-row">
+                    <th colSpan={6} scope="rowgroup" className="ds-calc__group-heading">
+                      <span className="ds-calc__group-heading-text">{czechNbsp(group.label)}</span>
+                    </th>
+                  </tr>
+                  {group.items.map((h) => {
+                    const isOpen = expandedRows.has(h.id);
+                    const isNonComparable = h.isNonComparableSteadyStatePensioner;
+                    const diff = getDisplayDiff(h);
+                    const isPos = diff !== null && Math.round(diff) >= 0;
+                    return (
+                      <Fragment key={h.id}>
+                        <tr>
+                          <td>
+                            <button
+                              type="button"
+                              className="ds-calc__row-btn"
+                              aria-expanded={isOpen}
+                              onClick={() => toggleRow(h.id)}
                             >
-                              {fmtSignedKc(diff)}
-                            </span>
-                          )}
-                        </td>
-                        <td className="num">
-                          {isNonComparable || h.newEffectiveDirectPct === null ? (
-                            "—"
-                          ) : (
-                            <>
-                              {fmtPct(h.todayEffectivePct)} →{" "}
-                              <strong>{fmtPct(h.newEffectiveDirectPct)}</strong>
-                            </>
-                          )}
-                        </td>
-                        <td className="num">{fmtPct(h.localMarginalRatePct)}</td>
-                      </tr>
-                      {isOpen && (
-                        <tr className="ds-calc__row-detail">
-                          <td colSpan={6}>
-                            <div className="ds-calc__steps">
-                              {h.formulaSteps.map((step) => (
-                                <div key={step}>{czechNbsp(step)}</div>
-                              ))}
-                            </div>
+                              <span className="ds-calc__row-expand-icon" aria-hidden="true">
+                                {isOpen ? "−" : "+"}
+                              </span>
+                              <span>
+                                {czechNbsp(h.label)}
+                                <span className="ds-calc__row-note">{czechNbsp(h.shortNote)}</span>
+                              </span>
+                            </button>
+                          </td>
+                          <td className="num">{fmtKc(h.todayNetMonthly)}</td>
+                          <td className="num">
+                            {isNonComparable || h.newNetNominalMonthly === null
+                              ? `z${NBSP}úspor`
+                              : fmtKc(h.newNetNominalMonthly)}
+                          </td>
+                          <td className="num">
+                            {isNonComparable || diff === null ? (
+                              <>
+                                <span className="ds-calc__diff-pill ds-calc__diff-pill--neutral">
+                                  nelze vyčíslit
+                                </span>{" "}
+                                <span className="ds-calc__row-note">bez znalosti úspor</span>
+                              </>
+                            ) : (
+                              <span
+                                className={`ds-calc__diff-pill ${isPos ? "ds-calc__diff-pill--pos" : "ds-calc__diff-pill--neg"}`}
+                              >
+                                {fmtSignedKc(diff)}
+                              </span>
+                            )}
+                          </td>
+                          <td className="num">
+                            {isNonComparable ||
+                            h.group === "pensioner" ||
+                            h.newEffectiveDirectPct === null ? (
+                              "—"
+                            ) : (
+                              <>
+                                {fmtPct(h.todayEffectivePct)} →{" "}
+                                <strong>{fmtPct(h.newEffectiveDirectPct)}</strong>
+                              </>
+                            )}
+                          </td>
+                          <td className="num">
+                            {h.group === "pensioner" ? "—" : fmtPct(h.localMarginalRatePct)}
                           </td>
                         </tr>
-                      )}
-                    </Fragment>
-                  );
-                })}
-              </tbody>
+                        {isOpen && (
+                          <tr className="ds-calc__row-detail">
+                            <td colSpan={6}>
+                              <div className="ds-calc__steps">
+                                {h.formulaSteps.map((step) => (
+                                  <div key={step}>{czechNbsp(step)}</div>
+                                ))}
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </tbody>
+              ))}
             </table>
           </div>
+
+          <p className="ds-body ds-calc__table-note">
+            {czechNbsp(
+              "Tabulka je seřazená podle principu, na kterém se (aspoň slovně) shodne naprostá většina: pokud už tu stát máme, má nejvíc pomáhat těm, kdo to nejvíc potřebují. Proto začíná rodinami s dětmi a důchodci. Dnešní stát naopak nejvíc pomáhá těm, kdo to potřebují nejméně, jak naznačuje sloupec „Státu dnes → nově“.",
+            )}
+          </p>
         </div>
 
         {/* Osobní kalkulačka: Jak to vyjde mně – hned pod 15 případy */}
