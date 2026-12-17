@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    ".next/**",
+    "out/**",
+    "public/**",
+    "content/**",
+    "deploy/**",
+    "README.md",
+    "AGENTS.md",
+    "next-env.d.ts",
+    "app/manifest/page.tsx"
+  ]
+}

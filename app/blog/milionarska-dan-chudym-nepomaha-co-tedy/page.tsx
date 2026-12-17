@@ -57,7 +57,7 @@ export default async function BlogDanovaPasmaPage() {
           <TableOfContents items={toc} />
         </div>
 
-        {segments.map((segment, index) => {
+        {segments.map((segment) => {
           if (segment.type === "extra") {
             if (segment.key === "DIAGRAM_HRISTE_PROGRESE") {
               return (
@@ -97,7 +97,7 @@ export default async function BlogDanovaPasmaPage() {
 
           return (
             <div
-              key={`prose-${index}`}
+              key={segment.key}
               className="ds-narrow ds-prose ds-prose--essay"
               dangerouslySetInnerHTML={{ __html: segment.html }}
             />

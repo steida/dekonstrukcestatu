@@ -13,11 +13,7 @@ import remarkRehype from "remark-rehype";
 import { getSingletonHighlighter, type Highlighter } from "shiki";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
-import {
-  czechNbsp,
-  rehypeCzechNbsp,
-  rehypeHyphenNowrap,
-} from "./czech-typography";
+import { czechNbsp, rehypeCzechNbsp, rehypeHyphenNowrap } from "./czech-typography";
 import { slugifyHeading } from "./slug";
 
 export interface TocItem {
@@ -57,15 +53,10 @@ function normalizeSelfLinks(markdown: string): string {
  * Transform non-code segments of markdown while leaving fenced code blocks
  * and inline code spans completely untouched.
  */
-function mapOutsideCode(
-  markdown: string,
-  fn: (segment: string) => string,
-): string {
+function mapOutsideCode(markdown: string, fn: (segment: string) => string): string {
   const codePattern = /(```[\s\S]*?```|`[^`\n]+`)/g;
   const parts = markdown.split(codePattern);
-  return parts
-    .map((part, index) => (index % 2 === 1 ? part : fn(part)))
-    .join("");
+  return parts.map((part, index) => (index % 2 === 1 ? part : fn(part))).join("");
 }
 
 /**
@@ -78,9 +69,7 @@ function escapeCurrencyDollars(markdown: string): string {
   const currencyDollarRegex =
     /(?<!\\)(?<!\$)\$(?=\d{1,3}(?: \d{3})*(?:[.,]\d+)?(?:[BMK]\b)?(?=$|[\s,.;:!?)*<])(?!\s*[\\/*+\-=<>^_]))/g;
 
-  return mapOutsideCode(markdown, (segment) =>
-    segment.replace(currencyDollarRegex, "\\$"),
-  );
+  return mapOutsideCode(markdown, (segment) => segment.replace(currencyDollarRegex, "\\$"));
 }
 
 const X_HANDLE_LABELS: Record<string, string> = {
@@ -99,13 +88,10 @@ function linkifyHandles(markdown: string): string {
       .map((part, idx) =>
         idx % 2 === 1
           ? part
-          : part.replace(
-              /(?<![\w/.])@([A-Za-z0-9_]{2,15})\b/g,
-              (_m, handle: string) => {
-                const label = X_HANDLE_LABELS[handle] ?? `@${handle}`;
-                return `[${label}](https://x.com/${handle})`;
-              },
-            ),
+          : part.replace(/(?<![\w/.])@([A-Za-z0-9_]{2,15})\b/g, (_m, handle: string) => {
+              const label = X_HANDLE_LABELS[handle] ?? `@${handle}`;
+              return `[${label}](https://x.com/${handle})`;
+            }),
       )
       .join(""),
   );
@@ -136,15 +122,12 @@ function rehypeAsciiSlug() {
   };
 }
 
-function rehypeCustomHeadingIds(
-  customHeadingId?: (text: string, defaultId: string) => string,
-) {
+function rehypeCustomHeadingIds(customHeadingId?: (text: string, defaultId: string) => string) {
   return () => (tree: Root) => {
     if (!customHeadingId) return;
     visit(tree, "element", (node: Element) => {
       if (node.tagName === "h2" || node.tagName === "h3") {
-        const currentId =
-          typeof node.properties?.id === "string" ? node.properties.id : "";
+        const currentId = typeof node.properties?.id === "string" ? node.properties.id : "";
         const text = hastToString(node).trim();
         const nextId = customHeadingId(text, currentId);
         if (nextId && nextId !== currentId) {
@@ -159,8 +142,7 @@ function rehypeCollectToc(toc: TocItem[]) {
   return () => (tree: Root) => {
     visit(tree, "element", (node: Element) => {
       if (node.tagName === "h2" || node.tagName === "h3") {
-        const id =
-          typeof node.properties?.id === "string" ? node.properties.id : "";
+        const id = typeof node.properties?.id === "string" ? node.properties.id : "";
         const text = czechNbsp(hastToString(node).trim());
         if (id && text) {
           toc.push({
@@ -234,8 +216,7 @@ function hasClass(node: Element, cls: string): boolean {
 function isPlainMordSpan(node: ElementContent): node is Element {
   if (node.type !== "element" || node.tagName !== "span") return false;
   const cls = node.properties?.className;
-  if (!Array.isArray(cls) || cls.length !== 1 || cls[0] !== "mord")
-    return false;
+  if (!Array.isArray(cls) || cls.length !== 1 || cls[0] !== "mord") return false;
   const keys = Object.keys(node.properties || {}).filter(
     (k) => k !== "className" && node.properties?.[k] !== undefined,
   );
@@ -245,9 +226,7 @@ function isPlainMordSpan(node: ElementContent): node is Element {
 
 function isPlainMtext(node: ElementContent): node is Element {
   if (node.type !== "element" || node.tagName !== "mtext") return false;
-  const keys = Object.keys(node.properties || {}).filter(
-    (k) => node.properties?.[k] !== undefined,
-  );
+  const keys = Object.keys(node.properties || {}).filter((k) => node.properties?.[k] !== undefined);
   if (keys.length > 0) return false;
   return node.children.every((ch) => ch.type === "text");
 }
@@ -335,11 +314,7 @@ function rehypeFixKatexCzechDiacritics() {
       }
 
       // 2. Visual KaTeX HTML: inside <span class="mord text">, recompose <span class="mord accent">
-      if (
-        node.tagName === "span" &&
-        hasClass(node, "mord") &&
-        hasClass(node, "text")
-      ) {
+      if (node.tagName === "span" && hasClass(node, "mord") && hasClass(node, "text")) {
         let changedHtml = false;
         for (let i = 0; i < node.children.length; i++) {
           const child = node.children[i];
@@ -347,7 +322,7 @@ function rehypeFixKatexCzechDiacritics() {
             child.type === "element" &&
             child.tagName === "span" &&
             hasClass(child, "mord") &&
-            hasClass(child, "accent")
+            (hasClass(child, "accent") || hasClass(child, "katex-accent"))
           ) {
             const composed = extractComposedFromKatexHtmlAccent(child);
             if (composed) {
@@ -383,10 +358,7 @@ function rehypeFixKatexCzechDiacritics() {
   };
 }
 
-function makeUniqueRegionLabel(
-  base: string,
-  used: Map<string, number>,
-): string {
+function makeUniqueRegionLabel(base: string, used: Map<string, number>): string {
   const count = (used.get(base) ?? 0) + 1;
   used.set(base, count);
   return count === 1 ? base : `${base} (${count})`;
@@ -479,18 +451,15 @@ function rehypeWrapTables() {
           }
         });
 
-        const maxCellLen =
-          bodyCellLens.length > 0 ? Math.max(...bodyCellLens) : 0;
+        const maxCellLen = bodyCellLens.length > 0 ? Math.max(...bodyCellLens) : 0;
         const avgCellLen =
           bodyCellLens.length > 0
-            ? bodyCellLens.reduce((sum, len) => sum + len, 0) /
-              bodyCellLens.length
+            ? bodyCellLens.reduce((sum, len) => sum + len, 0) / bodyCellLens.length
             : 0;
         const isProseTable = maxCellLen >= 220 && avgCellLen >= 75;
 
         const contextName =
-          currentHeading ||
-          (headerTexts.length > 0 ? headerTexts.join(" / ") : "");
+          currentHeading || (headerTexts.length > 0 ? headerTexts.join(" / ") : "");
         const baseLabel = contextName ? `Tabulka: ${contextName}` : "Tabulka";
 
         const wrapper: Element = {
@@ -521,9 +490,7 @@ function rehypeWrapTables() {
  * Tails > 12 chars get `.ds-heading-tail--md` (nowrap from 24em up) so
  * narrow 320px viewports at enlarged root font sizes never overflow.
  */
-function splitHeadingTailText(
-  value: string,
-): { before: string; tail: string } | null {
+function splitHeadingTailText(value: string): { before: string; tail: string } | null {
   const match = /^([\s\S]*[\s\u00A0–])?([^\s\u00A0–]+)$/.exec(value);
   if (!match?.[2]) return null;
   return { before: match[1] ?? "", tail: match[2] };
@@ -538,10 +505,7 @@ function makeHeadingTailSpan(
     type: "element",
     tagName: "span",
     properties: {
-      className:
-        tailLen <= 12
-          ? ["ds-heading-tail"]
-          : ["ds-heading-tail", "ds-heading-tail--md"],
+      className: tailLen <= 12 ? ["ds-heading-tail"] : ["ds-heading-tail", "ds-heading-tail--md"],
     },
     children: [tailNode, anchor],
   };
@@ -580,10 +544,7 @@ function rehypeBindHeadingAnchorTail() {
           children.splice(children.length - 2, 2, tailSpan);
         }
       } else if (prev?.type === "element") {
-        if (
-          SPLITTABLE_HEADING_INLINE.has(prev.tagName) &&
-          prev.children.length > 0
-        ) {
+        if (SPLITTABLE_HEADING_INLINE.has(prev.tagName) && prev.children.length > 0) {
           const innerLast = prev.children[prev.children.length - 1];
           if (innerLast?.type === "text") {
             const split = splitHeadingTailText(innerLast.value);
@@ -619,11 +580,7 @@ function rehypeBindHeadingAnchorTail() {
 
         const prevText = hastToString(prev).trim();
         if (prevText.length > 0 && prevText.length <= 18) {
-          children.splice(
-            children.length - 2,
-            2,
-            makeHeadingTailSpan(prev, last, prevText.length),
-          );
+          children.splice(children.length - 2, 2, makeHeadingTailSpan(prev, last, prevText.length));
         }
       }
     });
@@ -835,11 +792,7 @@ const ENGLISH_STRONG_WORDS = new Set([
   "other",
 ]);
 
-function isClearlyEnglish(
-  text: string,
-  minWords = 5,
-  minStrongMatches = 2,
-): boolean {
+function isClearlyEnglish(text: string, minWords = 5, minStrongMatches = 2): boolean {
   const cleaned = text.trim();
   if (!cleaned || CZECH_DIACRITIC_RE.test(cleaned)) return false;
 
@@ -870,18 +823,12 @@ function rehypeEnglishLanguageParts() {
   return () => (tree: Root) => {
     const walk = (node: Root | Element) => {
       if (node.type === "element") {
-        if (
-          node.tagName === "code" ||
-          node.tagName === "pre" ||
-          hasClass(node, "katex")
-        ) {
+        if (node.tagName === "code" || node.tagName === "pre" || hasClass(node, "katex")) {
           return;
         }
 
         const existingLang =
-          typeof node.properties?.lang === "string"
-            ? node.properties.lang.toLowerCase()
-            : "";
+          typeof node.properties?.lang === "string" ? node.properties.lang.toLowerCase() : "";
         if (existingLang.startsWith("en")) {
           return;
         }
@@ -1065,15 +1012,12 @@ function rehypeShiki() {
       }
 
       const codeNode = node.children.find(
-        (child): child is Element =>
-          child.type === "element" && child.tagName === "code",
+        (child): child is Element => child.type === "element" && child.tagName === "code",
       );
       if (!codeNode) return;
 
       const rawLang = extractCodeLanguage(codeNode);
-      const codeText = hastToString(codeNode)
-        .replace(/\r\n/g, "\n")
-        .replace(/\n$/, "");
+      const codeText = hastToString(codeNode).replace(/\r\n/g, "\n").replace(/\n$/, "");
 
       targets.push({
         codeNode,
@@ -1086,9 +1030,7 @@ function rehypeShiki() {
 
     if (targets.length === 0) return;
 
-    const needsHighlighter = targets.some(
-      (t) => t.rawLang in SHIKI_LANG_ALIASES,
-    );
+    const needsHighlighter = targets.some((t) => t.rawLang in SHIKI_LANG_ALIASES);
     const highlighter = needsHighlighter ? await getShikiHighlighter() : null;
     const usedLabels = new Map<string, number>();
 
@@ -1100,9 +1042,7 @@ function rehypeShiki() {
           ? target.rawLang.toUpperCase()
           : "");
 
-      const baseAriaLabel = displayLabel
-        ? `Ukázka kódu (${displayLabel})`
-        : "Ukázka kódu";
+      const baseAriaLabel = displayLabel ? `Ukázka kódu (${displayLabel})` : "Ukázka kódu";
       const ariaLabel = makeUniqueRegionLabel(baseAriaLabel, usedLabels);
 
       let preElement: Element;
@@ -1120,8 +1060,7 @@ function rehypeShiki() {
 
         // Shiki's codeToHast always returns a root with a single <pre>.
         const shikiPre = shikiRoot.children.find(
-          (child): child is Element =>
-            child.type === "element" && child.tagName === "pre",
+          (child): child is Element => child.type === "element" && child.tagName === "pre",
         );
         if (!shikiPre) {
           throw new Error(`Shiki returned no <pre> for ${target.rawLang}`);
@@ -1262,10 +1201,7 @@ function isListBlockChild(node: ElementContent): boolean {
 }
 
 function isIgnorableInPhrasing(node: ElementContent): boolean {
-  return (
-    node.type === "comment" ||
-    (node.type === "text" && node.value.trim().length === 0)
-  );
+  return node.type === "comment" || (node.type === "text" && node.value.trim().length === 0);
 }
 
 /** About one line of body text at the reading measure (56ch ≈ 70 chars). */
@@ -1276,8 +1212,7 @@ const isListElement = (node: ElementContent): node is Element =>
 
 const listItems = (list: Element): Element[] =>
   list.children.filter(
-    (child): child is Element =>
-      child.type === "element" && child.tagName === "li",
+    (child): child is Element => child.type === "element" && child.tagName === "li",
   );
 
 /** A bare URL as link text (references), which says nothing about prose length. */
@@ -1291,11 +1226,7 @@ function listItemOwnTextLength(item: Element): number {
   let text = "";
   const walk = (node: ElementContent) => {
     if (node.type === "text") text += node.value;
-    else if (
-      node.type === "element" &&
-      node.tagName !== "ul" &&
-      node.tagName !== "ol"
-    ) {
+    else if (node.type === "element" && node.tagName !== "ul" && node.tagName !== "ol") {
       if (node.tagName === "a" && URL_TEXT.test(hastToString(node).trim())) {
         return;
       }
@@ -1311,14 +1242,11 @@ function listReadsAsParagraphs(list: Element): boolean {
   const items = listItems(list);
   if (items.length === 0) return false;
   const loose = items.some((item) =>
-    item.children.some(
-      (child) => child.type === "element" && child.tagName === "p",
-    ),
+    item.children.some((child) => child.type === "element" && child.tagName === "p"),
   );
   if (loose) return true;
   const averageChars =
-    items.reduce((sum, item) => sum + listItemOwnTextLength(item), 0) /
-    items.length;
+    items.reduce((sum, item) => sum + listItemOwnTextLength(item), 0) / items.length;
   return averageChars > SPACED_LIST_MIN_AVG_CHARS;
 }
 
@@ -1352,9 +1280,7 @@ function rehypeMarkSpacedLists() {
       const isSublist = parent?.type === "element" && parent.tagName === "li";
       if (!isSublist && listReadsAsParagraphs(node)) markSpacedList(node);
 
-      const sublists = listItems(node).flatMap((item) =>
-        item.children.filter(isListElement),
-      );
+      const sublists = listItems(node).flatMap((item) => item.children.filter(isListElement));
       if (sublists.some(listReadsAsParagraphs)) {
         sublists.forEach(markSpacedList);
       }
@@ -1379,9 +1305,7 @@ function rehypeWrapCompoundListText() {
       let phrasing: ElementContent[] = [];
 
       const flushPhrasing = () => {
-        const hasContent = phrasing.some(
-          (child) => !isIgnorableInPhrasing(child),
-        );
+        const hasContent = phrasing.some((child) => !isIgnorableInPhrasing(child));
         if (!hasContent) {
           for (const child of phrasing) {
             if (child.type === "comment") nextChildren.push(child);
@@ -1397,10 +1321,7 @@ function rehypeWrapCompoundListText() {
           const head = phrasing.shift()!;
           if (head.type === "comment") leadingComments.push(head);
         }
-        while (
-          phrasing.length > 0 &&
-          isIgnorableInPhrasing(phrasing[phrasing.length - 1])
-        ) {
+        while (phrasing.length > 0 && isIgnorableInPhrasing(phrasing[phrasing.length - 1])) {
           const tail = phrasing.pop()!;
           if (tail.type === "comment") trailingComments.unshift(tail);
         }
@@ -1607,8 +1528,7 @@ function rehypeLinkFootnotes() {
       (child) =>
         child.type === "element" &&
         child.tagName === "h2" &&
-        hastToString(child).replace(/\s+/g, " ").trim() ===
-          "Poznámky pod čarou",
+        hastToString(child).replace(/\s+/g, " ").trim() === "Poznámky pod čarou",
     );
     if (headingIndex === -1) return;
 
@@ -1672,10 +1592,7 @@ function rehypeLinkFootnotes() {
           if (!definedNotes.has(num)) continue;
 
           const before = child.value.slice(0, match.index);
-          if (
-            (token === "²" || token === "³") &&
-            UNIT_BEFORE_SQUARE_CUBE_RE.test(before)
-          ) {
+          if ((token === "²" || token === "³") && UNIT_BEFORE_SQUARE_CUBE_RE.test(before)) {
             continue;
           }
 
@@ -1742,8 +1659,7 @@ function rehypeLinkFootnotes() {
           count === 1
             ? `Zpět k textu (poznámka ${num})`
             : `Zpět k textu (poznámka ${num}, výskyt ${k})`;
-        const glyph =
-          count === 1 ? "↩\uFE0E" : `↩\uFE0E${encodeSuperscript(k)}`;
+        const glyph = count === 1 ? "↩\uFE0E" : `↩\uFE0E${encodeSuperscript(k)}`;
 
         noteEl.children.push({ type: "text", value: "\u00A0" });
         noteEl.children.push({
@@ -1802,10 +1718,7 @@ export async function renderMarkdownFile(
   relativeFilePath: string,
   options: RenderOptions = {},
 ): Promise<RenderedMarkdown> {
-  const { prepared, wordCount, readingMinutes } = prepareMarkdown(
-    relativeFilePath,
-    options,
-  );
+  const { prepared, wordCount, readingMinutes } = prepareMarkdown(relativeFilePath, options);
 
   const toc: TocItem[] = [];
 

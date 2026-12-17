@@ -11,16 +11,13 @@ import { buildDocMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildDocMetadata(DOPLNENI_DOC);
 
 export default async function DoplneniPage() {
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
-    DOPLNENI_DOC.filePath,
-    {
-      linkifyXHandles: true,
-      customHeadingId: (text, defaultId) => {
-        const match = text.match(/^Doplnění\s+#(\d+)/i);
-        return match ? match[1] : defaultId;
-      },
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(DOPLNENI_DOC.filePath, {
+    linkifyXHandles: true,
+    customHeadingId: (text, defaultId) => {
+      const match = text.match(/^Doplnění\s+#(\d+)/i);
+      return match ? match[1] : defaultId;
     },
-  );
+  });
 
   const supplements = toc.filter((item) => item.level === 2);
 
@@ -50,13 +47,8 @@ export default async function DoplneniPage() {
 
         {/* Quick-jump index #1..#10 */}
         {supplements.length > 0 && (
-          <nav
-            aria-label="Rychlý přehled doplnění"
-            className="ds-quickjump no-print"
-          >
-            <p className="ds-eyebrow">
-              Rychlý obsah (#1 až #{supplements.length})
-            </p>
+          <nav aria-label="Rychlý přehled doplnění" className="ds-quickjump no-print">
+            <p className="ds-eyebrow">Rychlý obsah (#1 až #{supplements.length})</p>
             <ol className="ds-quickjump__list">
               {supplements.map((item) => (
                 <li key={item.id}>

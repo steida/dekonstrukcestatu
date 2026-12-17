@@ -56,8 +56,7 @@ export const CURATED_MEDIA: MediaEntry[] = [
     title: "Daniel Steigerwald – Dekonstrukce státu",
     href: "https://www.youtube.com/watch?v=3HoOah2oke0",
     note: "Konferenční přednáška o složitosti státu a o tom, jak jej postupně dekonstruovat.",
-    homeNote:
-      "Přednáška o složitosti státu a o tom, jak jej postupně zjednodušovat.",
+    homeNote: "Přednáška o složitosti státu a o tom, jak jej postupně zjednodušovat.",
     featured: true,
   },
   {
@@ -117,6 +116,4 @@ export const CURATED_MEDIA: MediaEntry[] = [
   },
 ];
 
-export const FEATURED_MEDIA: MediaEntry[] = CURATED_MEDIA.filter(
-  (item) => item.featured,
-);
+export const FEATURED_MEDIA: MediaEntry[] = CURATED_MEDIA.filter((item) => item.featured);

@@ -8,9 +8,7 @@ import { FILMOVE_POBIDKY_MUSK_PANEK_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildDocMetadata(
-  FILMOVE_POBIDKY_MUSK_PANEK_DOC,
-);
+export const metadata: Metadata = buildDocMetadata(FILMOVE_POBIDKY_MUSK_PANEK_DOC);
 
 export default async function BlogFilmovePobidkyMuskPanekPage() {
   const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
@@ -44,10 +42,7 @@ export default async function BlogFilmovePobidkyMuskPanekPage() {
 
         <TableOfContents items={toc} />
 
-        <div
-          className="ds-prose ds-prose--essay"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
+        <div className="ds-prose ds-prose--essay" dangerouslySetInnerHTML={{ __html: html }} />
 
         <BottomNav
           prev={{ href: "/blog", label: "Zpět na blog" }}

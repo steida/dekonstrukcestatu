@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { DocReaderLayout } from "@/components/DocReaderLayout";
 import { ArticleJsonLd } from "@/components/JsonLd";
-import {
-  getPrevNext,
-  PITVA_PAQ_ALL,
-  PITVA_PAQ_SVARCSYSTEM,
-} from "@/lib/documents";
+import { getPrevNext, PITVA_PAQ_ALL, PITVA_PAQ_SVARCSYSTEM } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 

@@ -45,28 +45,33 @@ const ROADMAP_LEGACY_ANCHORS: Readonly<Record<string, readonly string[]>> = {
 
 export const metadata: Metadata = buildStaticPageMetadata(PAGE_META);
 
-function renderInlineJsx(
-  nodes: readonly InlineNode[],
-  inProse = false,
-): ReactNode[] {
-  return nodes.map((node, idx) => {
+function inlineNodesText(nodes: readonly InlineNode[]): string {
+  return nodes.map((n) => (typeof n === "string" ? n : n.text)).join("");
+}
+
+function renderInlineJsx(nodes: readonly InlineNode[], inProse = false): ReactNode[] {
+  let offset = 0;
+  return nodes.map((node) => {
+    const pos = offset;
     if (typeof node === "string") {
-      return <Fragment key={idx}>{node}</Fragment>;
+      offset += node.length;
+      return <Fragment key={`text-${pos}`}>{node}</Fragment>;
     }
+    offset += node.text.length;
     if (node.type === "strong") {
       return (
-        <strong key={idx} className={node.mono ? "ds-mono" : undefined}>
+        <strong key={`strong-${pos}`} className={node.mono ? "ds-mono" : undefined}>
           {node.text}
         </strong>
       );
     }
     if (node.type === "em") {
-      return <em key={idx}>{node.text}</em>;
+      return <em key={`em-${pos}`}>{node.text}</em>;
     }
     if (node.href.startsWith("#")) {
       return (
         <a
-          key={idx}
+          key={`a-${pos}-${node.href}`}
           href={node.href}
           className={inProse ? undefined : "ds-link"}
         >
@@ -77,7 +82,7 @@ function renderInlineJsx(
     if (node.href.startsWith("http://") || node.href.startsWith("https://")) {
       return (
         <a
-          key={idx}
+          key={`ext-${pos}-${node.href}`}
           href={node.href}
           target="_blank"
           rel="noopener noreferrer"
@@ -89,7 +94,7 @@ function renderInlineJsx(
     }
     return (
       <Link
-        key={idx}
+        key={`link-${pos}-${node.href}`}
         href={node.href}
         className={inProse ? undefined : "ds-link"}
       >
@@ -99,30 +104,30 @@ function renderInlineJsx(
   });
 }
 
-function renderIntroBlockJsx(block: IntroBlock, idx: number): ReactNode {
+function renderIntroBlockJsx(block: IntroBlock): ReactNode {
   if (block.type === "h2") {
     return (
-      <h2 key={idx} id={block.id}>
+      <h2 key={block.id} id={block.id}>
         {renderInlineJsx(block.nodes, true)}
       </h2>
     );
   }
   if (block.type === "p") {
-    return <p key={idx}>{renderInlineJsx(block.nodes, true)}</p>;
+    return <p key={`p-${inlineNodesText(block.nodes)}`}>{renderInlineJsx(block.nodes, true)}</p>;
   }
   if (block.type === "ul") {
     return (
-      <ul key={idx}>
-        {block.items.map((item, itemIdx) => (
-          <li key={itemIdx}>{renderInlineJsx(item, true)}</li>
+      <ul key={`ul-${inlineNodesText(block.items[0] ?? [])}`}>
+        {block.items.map((item) => (
+          <li key={inlineNodesText(item)}>{renderInlineJsx(item, true)}</li>
         ))}
       </ul>
     );
   }
   return (
-    <ol key={idx}>
-      {block.items.map((item, itemIdx) => (
-        <li key={itemIdx}>{renderInlineJsx(item, true)}</li>
+    <ol key={`ol-${inlineNodesText(block.items[0] ?? [])}`}>
+      {block.items.map((item) => (
+        <li key={inlineNodesText(item)}>{renderInlineJsx(item, true)}</li>
       ))}
     </ol>
   );
@@ -180,10 +185,7 @@ export default async function ImplementacePage() {
             readingMinutes={getImplementaceReadingMinutes()}
           />
 
-          <nav
-            aria-label="Rychlá navigace po stránce"
-            className="ds-spec-actions no-print"
-          >
+          <nav aria-label="Rychlá navigace po stránce" className="ds-spec-actions no-print">
             <a href="#pohlednice" className="ds-link ds-bl">
               Pohlednice ↓
             </a>
@@ -200,9 +202,7 @@ export default async function ImplementacePage() {
 
           <p className="ds-spec-lead ds-bl">{renderInlineJsx(lead)}</p>
 
-          <div className="ds-prose">
-            {leadBlocks.map((block, idx) => renderIntroBlockJsx(block, idx))}
-          </div>
+          <div className="ds-prose">{leadBlocks.map((block) => renderIntroBlockJsx(block))}</div>
 
           <TaxReformCalculator
             modelSources={modelSources}
@@ -210,8 +210,8 @@ export default async function ImplementacePage() {
             politicalRealityHeading={politicalRealityHeading}
             politicalRealityNote={
               <Cz>
-                {politicalRealityParagraphs.map((para, idx) => (
-                  <p key={idx} className="ds-body ds-calc__reality-p">
+                {politicalRealityParagraphs.map((para) => (
+                  <p key={inlineNodesText(para)} className="ds-body ds-calc__reality-p">
                     {renderInlineJsx(para)}
                   </p>
                 ))}
@@ -220,18 +220,13 @@ export default async function ImplementacePage() {
           />
         </div>
 
-        <section
-          id="srovnani-toku"
-          className="ds-section ds-impl-section ds-section-anchor"
-        >
+        <section id="srovnani-toku" className="ds-section ds-impl-section ds-section-anchor">
           <div className="ds-narrow">
             <div className="ds-impl-section-head">
               <h2 className="ds-h2">Kam tečou daně</h2>
               <span className="ds-meta">{TODAY_TOTAL_MLD_LABEL}</span>
             </div>
-            <p className="ds-body">
-              Diagram ukazuje výchozí pětadvacítky – táhla výše ho nemění.
-            </p>
+            <p className="ds-body">Diagram ukazuje výchozí pětadvacítky – táhla výše ho nemění.</p>
           </div>
 
           <DanoveTokyDiagram
@@ -241,10 +236,7 @@ export default async function ImplementacePage() {
         </section>
 
         <div className="ds-narrow">
-          <section
-            id="co-zbyva-doresit"
-            className="ds-section ds-impl-section ds-section-anchor"
-          >
+          <section id="co-zbyva-doresit" className="ds-section ds-impl-section ds-section-anchor">
             <div className="ds-impl-section-head">
               <h2 className="ds-h2">{roadmapHeading}</h2>
               <span className="ds-meta">{roadmapRange}</span>
@@ -253,9 +245,7 @@ export default async function ImplementacePage() {
             <ol className="ds-stream ds-stream--no-top">
               {roadmapItems.map((item) => (
                 <li key={item.code} id={item.id} className="ds-numbered-item">
-                  <span className="ds-numbered-item__num ds-bl">
-                    {item.code}
-                  </span>
+                  <span className="ds-numbered-item__num ds-bl">{item.code}</span>
                   <div className="ds-numbered-item__body">
                     {ROADMAP_LEGACY_ANCHORS[item.id]?.map((legacyId) => (
                       <span
@@ -274,25 +264,20 @@ export default async function ImplementacePage() {
           </section>
 
           {/* Cross-navigation back to existing materials */}
-          <nav
-            aria-label="Pokračujte hlouběji"
-            className="ds-continuation no-print"
-          >
+          <nav aria-label="Pokračujte hlouběji" className="ds-continuation no-print">
             <p className="ds-eyebrow ds-eyebrow--muted">Pokračujte hlouběji</p>
             <div className="ds-tile-grid ds-tile-grid--2">
               <Link href="/danova-reforma" className="ds-tile">
                 <div className="ds-eyebrow">První principy</div>
                 <div className="ds-tile__title ds-bl">
-                  <span aria-hidden="true">←</span> Daňová reforma (dvě
-                  pohlednice)
+                  <span aria-hidden="true">←</span> Daňová reforma (dvě pohlednice)
                 </div>
               </Link>
 
               <Link href="/danova-reforma/doplneni" className="ds-tile">
                 <div className="ds-eyebrow">Doplnění #1–#10</div>
                 <div className="ds-tile__title ds-bl">
-                  Zpřesnění a odpovědi z diskuse{" "}
-                  <span aria-hidden="true">→</span>
+                  Zpřesnění a odpovědi z diskuse <span aria-hidden="true">→</span>
                 </div>
               </Link>
 
@@ -303,36 +288,24 @@ export default async function ImplementacePage() {
                 </div>
               </Link>
 
-              <Link
-                href="/blog/milionarska-dan-chudym-nepomaha-co-tedy"
-                className="ds-tile"
-              >
+              <Link href="/blog/milionarska-dan-chudym-nepomaha-co-tedy" className="ds-tile">
                 <div className="ds-eyebrow">Esej · Pětadvacítky</div>
                 <div className="ds-tile__title ds-bl">
-                  Milionářská daň chudým nepomáhá. Co tedy?{" "}
-                  <span aria-hidden="true">→</span>
+                  Milionářská daň chudým nepomáhá. Co tedy? <span aria-hidden="true">→</span>
                 </div>
               </Link>
 
-              <Link
-                href="/blog/dane-typografie-a-maly-princ"
-                className="ds-tile"
-              >
+              <Link href="/blog/dane-typografie-a-maly-princ" className="ds-tile">
                 <div className="ds-eyebrow">Esej · Design &amp; stát</div>
                 <div className="ds-tile__title ds-bl">
-                  Daně, typografie a Malý princ{" "}
-                  <span aria-hidden="true">→</span>
+                  Daně, typografie a Malý princ <span aria-hidden="true">→</span>
                 </div>
               </Link>
 
-              <Link
-                href="/blog/dekonstrukce-statu-vs-chytrejsi-dane"
-                className="ds-tile"
-              >
+              <Link href="/blog/dekonstrukce-statu-vs-chytrejsi-dane" className="ds-tile">
                 <div className="ds-eyebrow">Srovnání</div>
                 <div className="ds-tile__title ds-bl">
-                  Dekonstrukce státu vs. Chytřejší daně{" "}
-                  <span aria-hidden="true">→</span>
+                  Dekonstrukce státu vs. Chytřejší daně <span aria-hidden="true">→</span>
                 </div>
               </Link>
             </div>

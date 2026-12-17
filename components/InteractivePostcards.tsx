@@ -5,16 +5,13 @@ import {
   type FC,
   type KeyboardEvent,
   type ReactNode,
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { NBSP, czechNbsp } from "@/lib/czech-typography";
-import type {
-  MacroBudgetResult,
-  SevenNumberConfig,
-} from "@/lib/tax-reform-model/types";
+import type { MacroBudgetResult, SevenNumberConfig } from "@/lib/tax-reform-model/types";
 
 interface InteractivePostcardsProps {
   config: SevenNumberConfig;
@@ -108,14 +105,16 @@ const MoneyInput: FC<MoneyInputProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingCaretDigitsRef = useRef<number | null>(null);
+  const lastAppliedTickRef = useRef(0);
   const [isEmpty, setIsEmpty] = useState(false);
   const [editDraft, setEditDraft] = useState<string | null>(null);
   const [caretTick, setCaretTick] = useState(0);
 
-  const displayValue =
-    editDraft !== null ? editDraft : isEmpty ? "" : fmtInt(value);
+  const displayValue = editDraft !== null ? editDraft : isEmpty ? "" : fmtInt(value);
 
   useLayoutEffect(() => {
+    if (caretTick === lastAppliedTickRef.current) return;
+    lastAppliedTickRef.current = caretTick;
     const targetDigits = pendingCaretDigitsRef.current;
     if (targetDigits === null) return;
     pendingCaretDigitsRef.current = null;
@@ -140,9 +139,7 @@ const MoneyInput: FC<MoneyInputProps> = ({
     const clamped = Math.min(max, Math.max(0, parsed));
     const normalizedLen = String(clamped).length;
     const leadingZeros =
-      parsed === 0
-        ? Math.max(0, digits.length - 1)
-        : (digits.match(/^0+/)?.[0].length ?? 0);
+      parsed === 0 ? Math.max(0, digits.length - 1) : (digits.match(/^0+/)?.[0].length ?? 0);
     pendingCaretDigitsRef.current = Math.max(
       0,
       Math.min(normalizedLen, digitsBeforeCaret - leadingZeros),
@@ -155,12 +152,12 @@ const MoneyInput: FC<MoneyInputProps> = ({
     if (readOnly) return;
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
-      const delta =
-        (e.shiftKey ? step * 2 : step) * (e.key === "ArrowUp" ? 1 : -1);
+      const delta = (e.shiftKey ? step * 2 : step) * (e.key === "ArrowUp" ? 1 : -1);
       const next = Math.min(max, Math.max(0, value + delta));
       setEditDraft(null);
       setIsEmpty(false);
       pendingCaretDigitsRef.current = String(next).length;
+      setCaretTick((t) => t + 1);
       onChange(next);
       return;
     }
@@ -176,27 +173,17 @@ const MoneyInput: FC<MoneyInputProps> = ({
 
     if (e.key === "Backspace" && start > 0 && el.value[start - 1] === NBSP) {
       e.preventDefault();
-      const digitsBefore = el.value
-        .slice(0, start)
-        .replace(/[^\d]/g, "").length;
+      const digitsBefore = el.value.slice(0, start).replace(/[^\d]/g, "").length;
       if (digitsBefore <= 0) return;
       const allDigits = el.value.replace(/[^\d]/g, "");
-      const nextDigits =
-        allDigits.slice(0, digitsBefore - 1) + allDigits.slice(digitsBefore);
+      const nextDigits = allDigits.slice(0, digitsBefore - 1) + allDigits.slice(digitsBefore);
       applyDigits(nextDigits, digitsBefore - 1);
-    } else if (
-      e.key === "Delete" &&
-      start < el.value.length &&
-      el.value[start] === NBSP
-    ) {
+    } else if (e.key === "Delete" && start < el.value.length && el.value[start] === NBSP) {
       e.preventDefault();
-      const digitsBefore = el.value
-        .slice(0, start)
-        .replace(/[^\d]/g, "").length;
+      const digitsBefore = el.value.slice(0, start).replace(/[^\d]/g, "").length;
       const allDigits = el.value.replace(/[^\d]/g, "");
       if (digitsBefore >= allDigits.length) return;
-      const nextDigits =
-        allDigits.slice(0, digitsBefore) + allDigits.slice(digitsBefore + 1);
+      const nextDigits = allDigits.slice(0, digitsBefore) + allDigits.slice(digitsBefore + 1);
       applyDigits(nextDigits, digitsBefore);
     }
   };
@@ -233,15 +220,17 @@ const MoneyInput: FC<MoneyInputProps> = ({
           return;
         }
         const caret = e.target.selectionStart ?? raw.length;
-        const digitsBeforeCaret = raw
-          .slice(0, caret)
-          .replace(/[^\d]/g, "").length;
+        const digitsBeforeCaret = raw.slice(0, caret).replace(/[^\d]/g, "").length;
         const digits = raw.replace(/[^\d]/g, "");
         applyDigits(digits, digitsBeforeCaret);
       }}
     />
   );
 };
+
+const emptySubscribe = () => () => {};
+const getClientHydrated = () => true;
+const getServerHydrated = () => false;
 
 export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   config,
@@ -250,19 +239,12 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   onChildrenChange,
   bridgeContent,
 }) => {
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
+  const hydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
 
   const [personWage, setPersonWage] = useState<number>(DEFAULT_PERSON_WAGE);
   const [bizRevenue, setBizRevenue] = useState<number>(DEFAULT_BIZ_REVENUE);
-  const [bizSuppliers, setBizSuppliers] = useState<number>(
-    DEFAULT_BIZ_SUPPLIERS,
-  );
-  const [bizInvestments, setBizInvestments] = useState<number>(
-    DEFAULT_BIZ_INVESTMENTS,
-  );
+  const [bizSuppliers, setBizSuppliers] = useState<number>(DEFAULT_BIZ_SUPPLIERS);
+  const [bizInvestments, setBizInvestments] = useState<number>(DEFAULT_BIZ_INVESTMENTS);
   const [bizWages, setBizWages] = useState<number>(DEFAULT_BIZ_WAGES);
 
   const yPct = Math.round(config.yRate * 100);
@@ -270,41 +252,29 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   const isSteadyState = config.pensionTaxRate <= 0;
 
   // Pohlednice 01 — Člověk (shodné vzorce jako engine.ts)
-  const clampedChildren = Math.min(
-    MAX_CHILDREN,
-    Math.max(0, Math.round(childrenCount)),
-  );
+  const clampedChildren = Math.min(MAX_CHILDREN, Math.max(0, Math.round(childrenCount)));
   const workerXYearly = config.xWorkerYearly;
   const childrenXYearly = clampedChildren * config.xChildYearly;
   const totalXForY = workerXYearly + childrenXYearly;
   const personBaseY = Math.max(0, personWage - totalXForY);
   const personTaxY = Math.round(personBaseY * config.yRate);
   const personBasePen = Math.max(0, personWage - workerXYearly);
-  const personTaxPen = isSteadyState
-    ? 0
-    : Math.round(personBasePen * config.pensionTaxRate);
+  const personTaxPen = isSteadyState ? 0 : Math.round(personBasePen * config.pensionTaxRate);
   const personTotalTax = personTaxY + personTaxPen;
   const personHealthYearly = Math.round(
-    (config.healthAdultMonthly +
-      clampedChildren * macro.healthcare.childMonthlyCzk) *
-      12,
+    (config.healthAdultMonthly + clampedChildren * macro.healthcare.childMonthlyCzk) * 12,
   );
   const personNetYearly = personWage - personTotalTax - personHealthYearly;
   const personNetMonthly = Math.round(personNetYearly / 12);
 
   // Pohlednice 02 — Podnikání (cash flow)
   const bizNetBeforeTax = bizRevenue - bizSuppliers - bizInvestments - bizWages;
-  const bizTax =
-    bizNetBeforeTax > 0 ? Math.round(bizNetBeforeTax * config.yRate) : 0;
+  const bizTax = bizNetBeforeTax > 0 ? Math.round(bizNetBeforeTax * config.yRate) : 0;
   const bizAfterTax = bizNetBeforeTax - bizTax;
   const sroWithholdingPct = macro.sroNeutralWithholdingRate * 100;
 
   const childrenWord =
-    clampedChildren === 1
-      ? "dítě"
-      : clampedChildren >= 2 && clampedChildren <= 4
-        ? "děti"
-        : "dětí";
+    clampedChildren === 1 ? "dítě" : clampedChildren >= 2 && clampedChildren <= 4 ? "děti" : "dětí";
   const childrenLabel = `${clampedChildren}${NBSP}${childrenWord}`;
 
   return (
@@ -342,10 +312,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                 <ol className="ds-pc-rows">
                   <li className="ds-pc-row">
                     <span className="ds-pc-row__num">1.</span>
-                    <label
-                      htmlFor="pc-person-wage"
-                      className="ds-pc-row__label"
-                    >
+                    <label htmlFor="pc-person-wage" className="ds-pc-row__label">
                       Mzdy a{NBSP}odměny
                     </label>
                     <span className="ds-pc-row__sign" aria-hidden="true">
@@ -367,11 +334,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                       Počet dětí
                     </span>
                     <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <div
-                      className="ds-pc-stepper"
-                      role="group"
-                      aria-labelledby="pc-children-label"
-                    >
+                    <div className="ds-pc-stepper" role="group" aria-labelledby="pc-children-label">
                       <button
                         type="button"
                         className="ds-pc-step-btn"
@@ -402,15 +365,10 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                         className="ds-pc-step-btn"
                         aria-label="Přidat dítě"
                         disabled={!hydrated}
-                        aria-disabled={
-                          !hydrated || clampedChildren >= MAX_CHILDREN
-                        }
+                        aria-disabled={!hydrated || clampedChildren >= MAX_CHILDREN}
                         onClick={() => {
-                          if (!hydrated || clampedChildren >= MAX_CHILDREN)
-                            return;
-                          onChildrenChange(
-                            Math.min(MAX_CHILDREN, clampedChildren + 1),
-                          );
+                          if (!hydrated || clampedChildren >= MAX_CHILDREN) return;
+                          onChildrenChange(Math.min(MAX_CHILDREN, clampedChildren + 1));
                         }}
                       >
                         +
@@ -431,9 +389,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
 
                   <li
                     className={
-                      childrenXYearly === 0
-                        ? "ds-pc-row ds-pc-row--inactive"
-                        : "ds-pc-row"
+                      childrenXYearly === 0 ? "ds-pc-row ds-pc-row--inactive" : "ds-pc-row"
                     }
                   >
                     <span className="ds-pc-row__num" aria-hidden="true" />
@@ -467,29 +423,19 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                     <span className="ds-pc-row__val">{fmtInt(personTaxY)}</span>
                   </li>
 
-                  <li
-                    className={
-                      isSteadyState
-                        ? "ds-pc-row ds-pc-row--inactive"
-                        : "ds-pc-row"
-                    }
-                  >
+                  <li className={isSteadyState ? "ds-pc-row ds-pc-row--inactive" : "ds-pc-row"}>
                     <span className="ds-pc-row__num" aria-hidden="true" />
                     <span className="ds-pc-row__label">
                       Důchodová {penPct}
                       {NBSP}% (bez{NBSP}odpočtu na{NBSP}děti)
                     </span>
                     <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <span className="ds-pc-row__val">
-                      {fmtInt(personTaxPen)}
-                    </span>
+                    <span className="ds-pc-row__val">{fmtInt(personTaxPen)}</span>
                   </li>
 
                   <li className="ds-pc-row">
                     <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--total">
-                      Daň celkem
-                    </span>
+                    <span className="ds-pc-row__label ds-pc-row__label--total">Daň celkem</span>
                     <span className="ds-pc-row__sign" aria-hidden="true" />
                     <span className="ds-pc-row__val ds-pc-row__val--total ds-pc-row__val--accent ds-pc-row__val--double">
                       {fmtInt(personTotalTax)}
@@ -509,9 +455,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
 
                   <li className="ds-pc-row">
                     <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--total">
-                      Zbude vám
-                    </span>
+                    <span className="ds-pc-row__label ds-pc-row__label--total">Zbude vám</span>
                     <span className="ds-pc-row__sign" aria-hidden="true">
                       =
                     </span>
@@ -530,9 +474,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
 
                   <li className="ds-pc-row">
                     <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--muted">
-                      Měsíčně
-                    </span>
+                    <span className="ds-pc-row__label ds-pc-row__label--muted">Měsíčně</span>
                     <span className="ds-pc-row__sign" aria-hidden="true" />
                     <span
                       className={
@@ -549,9 +491,8 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
             </div>
 
             <p className="ds-pc-footnote">
-              Zbude vám ={NBSP}mzdy −{NBSP}daň celkem −{NBSP}zdravotnictví.
-              Zdravotnictví se platí přímo pojišťovně (
-              {fmtKc(config.healthAdultMonthly)}/měs. dospělý,{" "}
+              Zbude vám ={NBSP}mzdy −{NBSP}daň celkem −{NBSP}zdravotnictví. Zdravotnictví se platí
+              přímo pojišťovně ({fmtKc(config.healthAdultMonthly)}/měs. dospělý,{" "}
               {fmtKc(Math.round(macro.healthcare.childMonthlyCzk))}/měs. dítě).
             </p>
           </div>
@@ -665,9 +606,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                       {NBSP}%
                     </span>
                     <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <span className="ds-pc-row__val ds-pc-row__val--total">
-                      {fmtInt(bizTax)}
-                    </span>
+                    <span className="ds-pc-row__val ds-pc-row__val--total">{fmtInt(bizTax)}</span>
                   </li>
 
                   <li className="ds-pc-row ds-pc-row--gap-top">

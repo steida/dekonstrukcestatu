@@ -18,8 +18,7 @@ const PAGE_META = getStaticPageMeta("/o-autorovi");
 
 export const metadata: Metadata = buildStaticPageMetadata(PAGE_META);
 
-const SHORT_CAPTION_BIO =
-  "Zakladatel a autor nezávislého think-tanku Dekonstrukce státu.";
+const SHORT_CAPTION_BIO = "Zakladatel a autor nezávislého think-tanku Dekonstrukce státu.";
 
 const CONFERENCE_BIO =
   "Daniel Steigerwald je zakladatel a autor nezávislého think-tanku Dekonstrukce státu, zaměřeného na obnovu vlastnictví a zjednodušování státu. Vystudoval ekonomii a přes dvacet let působí jako programátor (mj. vyvíjí local-first platformu Evolu).";
@@ -111,40 +110,34 @@ export default function OAutoroviPage() {
       {/* Main narrative */}
       <section className="ds-narrow ds-narrow--left ds-narrative">
         <p className="ds-body ds-body--ink">
-          <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100%
-          nezávislý think&#8209;tank. Neberu žádné peníze od státu – žádné
-          dotace, veřejné granty ani státní zakázky. Žiju z vlastní práce a
-          dobrovolné podpory. Díky tomu si mohu dovolit pojmenovat zbytečnou
-          složitost, nefunkční motivace a metodické chyby bez ohledu na to, z
-          jakého politického tábora přicházejí.
+          <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100% nezávislý
+          think&#8209;tank. Neberu žádné peníze od státu – žádné dotace, veřejné granty ani státní
+          zakázky. Žiju z vlastní práce a dobrovolné podpory. Díky tomu si mohu dovolit pojmenovat
+          zbytečnou složitost, nefunkční motivace a metodické chyby bez ohledu na to, z jakého
+          politického tábora přicházejí.
         </p>
         <p className="ds-body ds-body--ink">
-          Vystudoval jsem ekonomii a více než dvacet let pracuji jako
-          programátor. Dnes vyvíjím local-first open-source platformu{" "}
+          Vystudoval jsem ekonomii a více než dvacet let pracuji jako programátor. Dnes vyvíjím
+          local-first open-source platformu{" "}
           <ExternalLink href="https://www.evolu.dev/" className="ds-link">
             Evolu
           </ExternalLink>
-          , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu.
-          Časem mi došlo, že moji práci v obou oborech spojuje jediná věc –{" "}
-          <strong>obnova vlastnictví</strong>, tedy jak lidem vrátit to, co by
-          mělo být jejich: <strong>peníze</strong> (Bitcoin),{" "}
-          <strong>software a data</strong> (Evolu) a <strong>stát</strong>{" "}
-          (Dekonstrukce státu). Ten dnes lidem nepatří, ačkoliv by podle Ústavy
-          patřit měl.
+          , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu. Časem mi došlo, že moji
+          práci v obou oborech spojuje jediná věc – <strong>obnova vlastnictví</strong>, tedy jak
+          lidem vrátit to, co by mělo být jejich: <strong>peníze</strong> (Bitcoin),{" "}
+          <strong>software a data</strong> (Evolu) a <strong>stát</strong> (Dekonstrukce státu). Ten
+          dnes lidem nepatří, ačkoliv by podle Ústavy patřit měl.
         </p>
         <p className="ds-body ds-body--ink">
-          Vývoj softwaru mě naučil dvě tvrdé lekce. První: největším nepřítelem
-          každého systému je zbytečná složitost. Každý řádek navíc zvyšuje cenu
-          údržby a plodí chyby, které se navzájem násobí. Přesně totéž se stalo
-          daňovým zákonům, potažmo celému státu – jen bez přirozené zpětné
-          vazby, která by rozbitý systém donutila ke zjednodušení. Druhá: je
-          obrovský rozdíl mezi krásnou teorií nebo technologickým demem a
-          řešením, které škáluje ve velkém.
+          Vývoj softwaru mě naučil dvě tvrdé lekce. První: největším nepřítelem každého systému je
+          zbytečná složitost. Každý řádek navíc zvyšuje cenu údržby a plodí chyby, které se navzájem
+          násobí. Přesně totéž se stalo daňovým zákonům, potažmo celému státu – jen bez přirozené
+          zpětné vazby, která by rozbitý systém donutila ke zjednodušení. Druhá: je obrovský rozdíl
+          mezi krásnou teorií nebo technologickým demem a řešením, které škáluje ve velkém.
         </p>
         <p className="ds-body ds-body--ink">
-          Proto místo neškálovatelných utopií i dalších záplat na stovky stran
-          hledám konkrétní, civilizované kroky: čím začít a jak složitost státu
-          ubírat vrstvu po vrstvě – od{" "}
+          Proto místo neškálovatelných utopií i dalších záplat na stovky stran hledám konkrétní,
+          civilizované kroky: čím začít a jak složitost státu ubírat vrstvu po vrstvě – od{" "}
           <Link href="/danova-reforma" className="ds-link">
             daňové reformy na dvě pohlednice
           </Link>{" "}
@@ -158,10 +151,9 @@ export default function OAutoroviPage() {
         <aside aria-label="Zdroje, metodika a opravy" className="ds-callout">
           <p className="ds-eyebrow">Zdroje, metodika a opravy</p>
           <p className="ds-body">
-            Analýzy a fact-checky vycházejí především z primárních PDF a dat
-            Eurostatu / DG TAXUD, OECD a MF ČR; sekundární zdroje (např. Tax
-            Foundation) jsou vždy výslovně uvedeny u konkrétního údaje.
-            Kompletní zdrojové texty jsou veřejně na{" "}
+            Analýzy a fact-checky vycházejí především z primárních PDF a dat Eurostatu / DG TAXUD,
+            OECD a MF ČR; sekundární zdroje (např. Tax Foundation) jsou vždy výslovně uvedeny u
+            konkrétního údaje. Kompletní zdrojové texty jsou veřejně na{" "}
             <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu"
               className="ds-link ds-link--ink"
@@ -176,11 +168,10 @@ export default function OAutoroviPage() {
               GitHub Issue
             </ExternalLink>{" "}
             nebo napište na{" "}
-            <a
-              href="mailto:info@dekonstrukcestatu.cz"
-              className="ds-link ds-link--mono"
-            >
-              info@<wbr />dekonstrukcestatu.cz
+            <a href="mailto:info@dekonstrukcestatu.cz" className="ds-link ds-link--mono">
+              info@
+              <wbr />
+              dekonstrukcestatu.cz
             </a>
             .
           </p>
@@ -193,11 +184,10 @@ export default function OAutoroviPage() {
         <h2 className="ds-h2">Pro novináře, podcasty a organizátory akcí</h2>
         <p className="ds-body">
           Ozvěte se mi na{" "}
-          <a
-            href="mailto:info@dekonstrukcestatu.cz"
-            className="ds-link ds-link--mono"
-          >
-            info@<wbr />dekonstrukcestatu.cz
+          <a href="mailto:info@dekonstrukcestatu.cz" className="ds-link ds-link--mono">
+            info@
+            <wbr />
+            dekonstrukcestatu.cz
           </a>{" "}
           nebo na X (
           <ExternalLink href="https://x.com/steidacz" className="ds-link">
@@ -220,9 +210,7 @@ export default function OAutoroviPage() {
           <ol className="ds-stream ds-stream--no-top">
             {SPEAKING_TOPICS.map((topic) => (
               <li key={topic.code} className="ds-numbered-item">
-                <span className="ds-numbered-item__num ds-bl">
-                  {topic.code}
-                </span>
+                <span className="ds-numbered-item__num ds-bl">{topic.code}</span>
                 <div className="ds-numbered-item__body">
                   <h4 className="ds-h3">{topic.title}</h4>
                   <p className="ds-body">{topic.desc}</p>
@@ -235,9 +223,7 @@ export default function OAutoroviPage() {
         {/* Copyable bios */}
         <div className="ds-press-bios">
           <div className="ds-press-card">
-            <p className="ds-eyebrow ds-eyebrow--muted">
-              Jednořádkový titulek (TV / podcast)
-            </p>
+            <p className="ds-eyebrow ds-eyebrow--muted">Jednořádkový titulek (TV / podcast)</p>
             <p className="ds-body ds-body--ink">
               <CopyValue text={SHORT_CAPTION_BIO} label="Jednořádkový titulek">
                 {SHORT_CAPTION_BIO}
@@ -246,9 +232,7 @@ export default function OAutoroviPage() {
           </div>
 
           <div className="ds-press-card">
-            <p className="ds-eyebrow ds-eyebrow--muted">
-              Krátké bio na konferenci (~30 slov)
-            </p>
+            <p className="ds-eyebrow ds-eyebrow--muted">Krátké bio na konferenci (~30 slov)</p>
             <p className="ds-body ds-body--ink">
               <CopyValue text={CONFERENCE_BIO} label="Krátké bio">
                 {CONFERENCE_BIO}
@@ -261,10 +245,7 @@ export default function OAutoroviPage() {
         <div className="ds-press-photo">
           <div className="ds-press-photo__lead">
             <picture className="ds-press-photo__picture">
-              <source
-                srcSet="/images/daniel-steigerwald-180.webp"
-                type="image/webp"
-              />
+              <source srcSet="/images/daniel-steigerwald-180.webp" type="image/webp" />
               <img
                 src="/images/daniel-steigerwald.jpg"
                 alt="Portrétní fotografie Daniela Steigerwalda pro média"
@@ -275,12 +256,8 @@ export default function OAutoroviPage() {
               />
             </picture>
             <div>
-              <span className="ds-eyebrow ds-eyebrow--muted">
-                Portrétní fotografie (Press Kit)
-              </span>
-              <p className="ds-h4">
-                Daniel Steigerwald – čtvercový portrét (1080 × 1080 px, JPG)
-              </p>
+              <span className="ds-eyebrow ds-eyebrow--muted">Portrétní fotografie (Press Kit)</span>
+              <p className="ds-h4">Daniel Steigerwald – čtvercový portrét (1080 × 1080 px, JPG)</p>
               <p className="ds-small">
                 Pro náhledy podcastů, programy konferencí a redakční použití.
               </p>
@@ -297,48 +274,34 @@ export default function OAutoroviPage() {
 
         {/* Direct contacts & links */}
         <div className="ds-contacts">
-          <h3 className="ds-eyebrow ds-eyebrow--muted">
-            Přímé kontakty a odkazy
-          </h3>
+          <h3 className="ds-eyebrow ds-eyebrow--muted">Přímé kontakty a odkazy</h3>
           <ul className="ds-contacts__list">
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">E-mail: </span>
-              <a
-                href="mailto:info@dekonstrukcestatu.cz"
-                className="ds-link ds-link--mono"
-              >
-                info@<wbr />dekonstrukcestatu.cz
+              <a href="mailto:info@dekonstrukcestatu.cz" className="ds-link ds-link--mono">
+                info@
+                <wbr />
+                dekonstrukcestatu.cz
               </a>
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">X: </span>
               <span className="ds-nowrap--md">
-                <ExternalLink
-                  href="https://x.com/dekonstrukcecz"
-                  className="ds-links-list__a"
-                >
+                <ExternalLink href="https://x.com/dekonstrukcecz" className="ds-links-list__a">
                   @dekonstrukcecz
                 </ExternalLink>
-                <span className="ds-contacts__label">
-                  {" "}
-                  (think&#8209;tank)
-                </span>
+                <span className="ds-contacts__label"> (think&#8209;tank)</span>
               </span>
               <span className="ds-contacts__label"> · </span>
               <span className="ds-nowrap">
-                <ExternalLink
-                  href="https://x.com/steidacz"
-                  className="ds-links-list__a"
-                >
+                <ExternalLink href="https://x.com/steidacz" className="ds-links-list__a">
                   @steidacz
                 </ExternalLink>
                 <span className="ds-contacts__label">&#160;(autor)</span>
               </span>
             </li>
             <li className="ds-body ds-body--ink">
-              <span className="ds-contacts__label">
-                GitHub (Dekonstrukce státu):{" "}
-              </span>
+              <span className="ds-contacts__label">GitHub (Dekonstrukce státu): </span>
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
                 className="ds-links-list__a"
@@ -357,10 +320,7 @@ export default function OAutoroviPage() {
             </li>
             <li className="ds-body ds-body--ink">
               <span className="ds-contacts__label">Open-source projekt: </span>
-              <ExternalLink
-                href="https://www.evolu.dev/"
-                className="ds-links-list__a"
-              >
+              <ExternalLink href="https://www.evolu.dev/" className="ds-links-list__a">
                 evolu.dev
               </ExternalLink>
             </li>

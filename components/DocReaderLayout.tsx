@@ -39,14 +39,12 @@ const SidebarDocList: FC<{
             href={item.url}
             prefetch={false}
             aria-current={isActive ? "page" : undefined}
-            className={
-              item.code
-                ? "ds-sidebar__link ds-sidebar__link--coded"
-                : "ds-sidebar__link"
-            }
+            className={item.code ? "ds-sidebar__link ds-sidebar__link--coded" : "ds-sidebar__link"}
           >
             {item.code && <span className="ds-sidebar__code">{item.code}</span>}
-            <span><Cz>{item.shortTitle}</Cz></span>
+            <span>
+              <Cz>{item.shortTitle}</Cz>
+            </span>
           </Link>
         </li>
       );
@@ -68,8 +66,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
   prev,
   next,
 }) => {
-  const hasLeadEssay =
-    sidebarItems.length > 1 && sidebarItems[0].code === "Esej";
+  const hasLeadEssay = sidebarItems.length > 1 && sidebarItems[0].code === "Esej";
   const essayItem = hasLeadEssay ? sidebarItems[0] : null;
   const remainingItems = hasLeadEssay ? sidebarItems.slice(1) : sidebarItems;
   const followupSlugs = new Set([
@@ -120,17 +117,12 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   >
                     Hlavní esej
                   </p>
-                  <ul
-                    aria-labelledby="sidebar-group-essay"
-                    className="ds-sidebar__list"
-                  >
+                  <ul aria-labelledby="sidebar-group-essay" className="ds-sidebar__list">
                     <li>
                       <Link
                         href={essayItem.url}
                         prefetch={false}
-                        aria-current={
-                          essayItem.url === currentDoc.url ? "page" : undefined
-                        }
+                        aria-current={essayItem.url === currentDoc.url ? "page" : undefined}
                         className="ds-sidebar__link"
                       >
                         <Cz>{essayItem.shortTitle}</Cz>
@@ -198,20 +190,17 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   <Link
                     href={essayItem.url}
                     prefetch={false}
-                    aria-current={
-                      essayItem.url === currentDoc.url ? "page" : undefined
-                    }
+                    aria-current={essayItem.url === currentDoc.url ? "page" : undefined}
                     className="ds-sidebar__link ds-sidebar__link--coded"
                   >
                     <span className="ds-sidebar__code">Esej</span>
-                    <span><Cz>{essayItem.shortTitle}</Cz></span>
+                    <span>
+                      <Cz>{essayItem.shortTitle}</Cz>
+                    </span>
                   </Link>
                 </div>
               )}
-              <SidebarDocList
-                items={numberedItems}
-                currentUrl={currentDoc.url}
-              />
+              <SidebarDocList items={numberedItems} currentUrl={currentDoc.url} />
               {followupItems.length > 0 && (
                 <div className="ds-sidebar__group--top">
                   <p
@@ -244,18 +233,12 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
 
             <TableOfContents items={toc} />
 
-            <div
-              className="ds-prose"
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
+            <div className="ds-prose" dangerouslySetInnerHTML={{ __html: html }} />
           </article>
 
           {/* Bottom Prev / Next navigation */}
           {(prev || next) && (
-            <nav
-              aria-label="Navigace mezi kapitolami"
-              className="ds-prevnext no-print"
-            >
+            <nav aria-label="Navigace mezi kapitolami" className="ds-prevnext no-print">
               {prev ? (
                 <Link href={prev.url} className="ds-prevnext__card">
                   <div className="ds-eyebrow ds-eyebrow--muted">

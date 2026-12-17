@@ -4,16 +4,10 @@ import { BlogStreamItem } from "@/components/BlogStreamItem";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { BLOG_FEED } from "@/lib/blog-feed";
-import {
-  getStaticPageMeta,
-  PITVA_PAQ_CHAPTERS,
-  PITVA_PAQ_ESSAY,
-} from "@/lib/documents";
+import { getStaticPageMeta, PITVA_PAQ_CHAPTERS, PITVA_PAQ_ESSAY } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildStaticPageMetadata(
-  getStaticPageMeta("/blog"),
-);
+export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/blog"));
 
 export default function BlogPage() {
   const page = (
@@ -29,13 +23,14 @@ export default function BlogPage() {
         <p className="ds-eyebrow">Eseje, audity a komentáře</p>
         <div className="ds-page-head__row">
           <h1 className="ds-h1">Blog</h1>
+          {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed in public/, not a Next.js route */}
           <a href="/rss.xml" className="ds-btn-sm">
             RSS kanál
           </a>
         </div>
         <p className="ds-lead ds-lead--muted">
-          Průběžné eseje, forenzní pitvy cizích studií a fact-checky k aktuálním
-          návrhům. Hlavní programové a výzkumné texty najdete v sekci{" "}
+          Průběžné eseje, forenzní pitvy cizích studií a fact-checky k aktuálním návrhům. Hlavní
+          programové a výzkumné texty najdete v sekci{" "}
           <Link href="/publikace" className="ds-link">
             Publikace
           </Link>

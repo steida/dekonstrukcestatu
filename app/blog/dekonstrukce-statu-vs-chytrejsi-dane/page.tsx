@@ -39,10 +39,7 @@ export default async function BlogSrovnaniReforemPage() {
           readingMinutes={readingMinutes}
         />
 
-        <div
-          className="ds-prose"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
+        <div className="ds-prose" dangerouslySetInnerHTML={{ __html: html }} />
 
         <BottomNav
           prev={{ href: "/blog", label: "Zpět na blog" }}

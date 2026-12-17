@@ -35,25 +35,18 @@ import {
 // ============================================================================
 
 const YPercent = brand("YPercent", between(0, 60)(NonNegativeInt));
-const YPercentFromString = transform(
-  "YPercentFromString",
-  IntFromString,
-  YPercent,
-  { from: ok, to: identity },
-);
+const YPercentFromString = transform("YPercentFromString", IntFromString, YPercent, {
+  from: ok,
+  to: identity,
+});
 
 const VatPercent = brand("VatPercent", between(15, 30)(NonNegativeInt));
-const VatPercentFromString = transform(
-  "VatPercentFromString",
-  IntFromString,
-  VatPercent,
-  { from: ok, to: identity },
-);
+const VatPercentFromString = transform("VatPercentFromString", IntFromString, VatPercent, {
+  from: ok,
+  to: identity,
+});
 
-const XWorkerThousands = brand(
-  "XWorkerThousands",
-  between(0, 400)(NonNegativeInt),
-);
+const XWorkerThousands = brand("XWorkerThousands", between(0, 400)(NonNegativeInt));
 const XWorkerThousandsFromString = transform(
   "XWorkerThousandsFromString",
   IntFromString,
@@ -61,10 +54,7 @@ const XWorkerThousandsFromString = transform(
   { from: ok, to: identity },
 );
 
-const XChildThousands = brand(
-  "XChildThousands",
-  between(0, 400)(NonNegativeInt),
-);
+const XChildThousands = brand("XChildThousands", between(0, 400)(NonNegativeInt));
 const XChildThousandsFromString = transform(
   "XChildThousandsFromString",
   IntFromString,
@@ -79,10 +69,7 @@ const HealthAdultMonthlyFromString = transform(
   { from: ok, to: identity },
 );
 
-const HealthChildPercent = brand(
-  "HealthChildPercent",
-  between(0, 100)(NonNegativeInt),
-);
+const HealthChildPercent = brand("HealthChildPercent", between(0, 100)(NonNegativeInt));
 const HealthChildPercentFromString = transform(
   "HealthChildPercentFromString",
   IntFromString,
@@ -90,10 +77,7 @@ const HealthChildPercentFromString = transform(
   { from: ok, to: identity },
 );
 
-const PensionTaxPercent = brand(
-  "PensionTaxPercent",
-  between(0, 35)(NonNegativeInt),
-);
+const PensionTaxPercent = brand("PensionTaxPercent", between(0, 35)(NonNegativeInt));
 const PensionTaxPercentFromString = transform(
   "PensionTaxPercentFromString",
   IntFromString,
@@ -117,10 +101,8 @@ export function isDefaultConfig(config: SevenNumberConfig): boolean {
     config.xWorkerYearly === def.xWorkerYearly &&
     config.xChildYearly === def.xChildYearly &&
     config.healthAdultMonthly === def.healthAdultMonthly &&
-    Math.round(config.healthChildWeight * 100) ===
-      Math.round(def.healthChildWeight * 100) &&
-    Math.round(config.pensionTaxRate * 100) ===
-      Math.round(def.pensionTaxRate * 100) &&
+    Math.round(config.healthChildWeight * 100) === Math.round(def.healthChildWeight * 100) &&
+    Math.round(config.pensionTaxRate * 100) === Math.round(def.pensionTaxRate * 100) &&
     config.exciseMode === def.exciseMode
   );
 }
@@ -141,12 +123,9 @@ export function parseConfigFromHash(rawHash: string): ParsedHashConfig {
   let vatRate: VatRate = DEFAULT_PETADVACITKY_CONFIG.vatRate;
   let xWorkerYearly: XWorkerYearly = DEFAULT_PETADVACITKY_CONFIG.xWorkerYearly;
   let xChildYearly: XChildYearly = DEFAULT_PETADVACITKY_CONFIG.xChildYearly;
-  let healthAdultMonthly: HealthAdultMonthly =
-    DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
-  let healthChildWeight: HealthChildWeight =
-    DEFAULT_PETADVACITKY_CONFIG.healthChildWeight;
-  let pensionTaxRate: PensionTaxRate =
-    DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate;
+  let healthAdultMonthly: HealthAdultMonthly = DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
+  let healthChildWeight: HealthChildWeight = DEFAULT_PETADVACITKY_CONFIG.healthChildWeight;
+  let pensionTaxRate: PensionTaxRate = DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate;
   let exciseMode: ExciseMode = DEFAULT_PETADVACITKY_CONFIG.exciseMode;
 
   let hasParams = false;
@@ -236,9 +215,7 @@ export function parseConfigFromHash(rawHash: string): ParsedHashConfig {
   if (rawSpotrebni !== null) {
     const parsed = ExciseHashValue.fromUnknown(rawSpotrebni);
     if (parsed.ok) {
-      exciseMode = ExciseMode.orThrow(
-        parsed.value === "eu" ? "eu_min" : "current",
-      );
+      exciseMode = ExciseMode.orThrow(parsed.value === "eu" ? "eu_min" : "current");
       hasParams = true;
     }
   }
@@ -278,23 +255,17 @@ export function formatConfigToHash(config: SevenNumberConfig): string {
   }
 
   if (config.xWorkerYearly !== def.xWorkerYearly) {
-    const valid = XWorkerThousands.fromUnknown(
-      Math.round(config.xWorkerYearly / 1_000),
-    );
+    const valid = XWorkerThousands.fromUnknown(Math.round(config.xWorkerYearly / 1_000));
     if (valid.ok) parts.push(`x=${XWorkerThousandsFromString.to(valid.value)}`);
   }
 
   if (config.xChildYearly !== def.xChildYearly) {
-    const valid = XChildThousands.fromUnknown(
-      Math.round(config.xChildYearly / 1_000),
-    );
+    const valid = XChildThousands.fromUnknown(Math.round(config.xChildYearly / 1_000));
     if (valid.ok) parts.push(`xd=${XChildThousandsFromString.to(valid.value)}`);
   }
 
   if (config.healthAdultMonthly !== def.healthAdultMonthly) {
-    parts.push(
-      `zp=${HealthAdultMonthlyFromString.to(config.healthAdultMonthly)}`,
-    );
+    parts.push(`zp=${HealthAdultMonthlyFromString.to(config.healthAdultMonthly)}`);
   }
 
   const zpdPct = Math.round(config.healthChildWeight * 100);
@@ -314,9 +285,7 @@ export function formatConfigToHash(config: SevenNumberConfig): string {
   }
 
   if (config.exciseMode !== def.exciseMode) {
-    const token = ExciseHashValue.orThrow(
-      config.exciseMode === "eu_min" ? "eu" : "current",
-    );
+    const token = ExciseHashValue.orThrow(config.exciseMode === "eu_min" ? "eu" : "current");
     parts.push(`spotrebni=${token}`);
   }
 

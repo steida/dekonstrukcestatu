@@ -1,17 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  ALL_DOCS,
-  FLAGSHIP_DOCS,
-  SITE_URL,
-  STATIC_SITE_PAGES,
-} from "../lib/documents.ts";
+import { ALL_DOCS, FLAGSHIP_DOCS, SITE_URL, STATIC_SITE_PAGES } from "../lib/documents.ts";
 import { IMPLEMENTACE_CONTENT } from "../lib/implementace-content.ts";
 import { paymentQrSvg } from "../lib/payment.ts";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WEB_ROOT = path.resolve(__dirname, "..");
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const WEB_ROOT = path.resolve(SCRIPT_DIR, "..");
 const OUT_DIR = path.join(WEB_ROOT, "out");
 
 function urlToHtmlRel(url) {
@@ -37,9 +32,7 @@ function expectedCanonicalForRel(rel) {
 }
 
 function hasNoindexMeta(html) {
-  return /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*noindex)[^>]*>/i.test(
-    html,
-  );
+  return /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*noindex)[^>]*>/i.test(html);
 }
 
 function isErrorHtmlRel(rel) {
@@ -157,10 +150,7 @@ function walkFiles(dir, extensions) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...walkFiles(full, extensions));
-    } else if (
-      entry.isFile() &&
-      extensions.some((ext) => entry.name.endsWith(ext))
-    ) {
+    } else if (entry.isFile() && extensions.some((ext) => entry.name.endsWith(ext))) {
       results.push(full);
     }
   }
@@ -198,9 +188,7 @@ function resolveInternalFile(href) {
     return isExistingFile(idx) ? idx : null;
   }
   const rel = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
-  const outPrefix = OUT_DIR.endsWith(path.sep)
-    ? OUT_DIR
-    : `${OUT_DIR}${path.sep}`;
+  const outPrefix = OUT_DIR.endsWith(path.sep) ? OUT_DIR : `${OUT_DIR}${path.sep}`;
   const candidates = [
     path.resolve(OUT_DIR, rel),
     path.resolve(OUT_DIR, `${rel}.html`),
@@ -217,16 +205,12 @@ function verifyFragment(rawFrag, targetIds, contextLabel, targetFileLabel) {
   if (rawFrag.includes("=")) {
     // Query-style state fragment (e.g. calculator preset #y=30&dph=19) — not a DOM id.
     if (/[^a-zA-Z0-9_=&.-]/.test(rawFrag)) {
-      errors.push(
-        `Invalid state fragment in ${contextLabel} (must match [A-Za-z0-9_=&.-])`,
-      );
+      errors.push(`Invalid state fragment in ${contextLabel} (must match [A-Za-z0-9_=&.-])`);
     }
     return;
   }
   if (/[^a-zA-Z0-9_-]/.test(rawFrag) || rawFrag.includes("--")) {
-    errors.push(
-      `Invalid fragment in ${contextLabel} (must match [A-Za-z0-9_-] without '--')`,
-    );
+    errors.push(`Invalid fragment in ${contextLabel} (must match [A-Za-z0-9_-] without '--')`);
   }
   let frag;
   try {
@@ -236,9 +220,7 @@ function verifyFragment(rawFrag, targetIds, contextLabel, targetFileLabel) {
     return;
   }
   if (!targetIds || !targetIds.has(frag)) {
-    const missingDetail = targetFileLabel
-      ? ` (missing id="${frag}" in ${targetFileLabel})`
-      : "";
+    const missingDetail = targetFileLabel ? ` (missing id="${frag}" in ${targetFileLabel})` : "";
     errors.push(`Broken fragment in ${contextLabel}${missingDetail}`);
   }
 }
@@ -292,9 +274,7 @@ const PERSON_LD_ID = `${SITE_URL}/o-autorovi#daniel-steigerwald`;
 const htmlFiles = walkFiles(OUT_DIR, [".html"]);
 const textFiles = walkFiles(OUT_DIR, [".html", ".txt", ".xml"]);
 const nextStaticDir = path.join(OUT_DIR, "_next", "static");
-const jsFiles = fs.existsSync(nextStaticDir)
-  ? walkFiles(nextStaticDir, [".js"])
-  : [];
+const jsFiles = fs.existsSync(nextStaticDir) ? walkFiles(nextStaticDir, [".js"]) : [];
 let checkedLinkCount = 0;
 let checkedFragmentCount = 0;
 let checkedLlmsFullFragmentCount = 0;
@@ -314,14 +294,10 @@ for (const filePath of htmlFiles) {
   // Strip script/style bodies (keeping opening tags such as <script id="_R_">)
   // and HTML comments so prose, code text, and RSC payloads are never parsed as tags.
   const tagsSource = content
-    .replace(
-      /(<(script|style)\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/\2>/gi,
-      "$1",
-    )
+    .replace(/(<(script|style)\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/\2>/gi, "$1")
     .replace(/<!--[\s\S]*?-->/g, "");
   const tagRe = /<[a-zA-Z][a-zA-Z0-9:-]*\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
-  const attrRe =
-    /\s+([a-zA-Z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+)))?/g;
+  const attrRe = /\s+([a-zA-Z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+)))?/g;
   let tagMatch;
   while ((tagMatch = tagRe.exec(tagsSource)) !== null) {
     const attrs = tagMatch[1].replace(/\/$/, "");
@@ -339,9 +315,7 @@ for (const filePath of htmlFiles) {
       } else {
         ids.add(id);
         if (/[^a-zA-Z0-9_-]/.test(id) || id.includes("--")) {
-          errors.push(
-            `Invalid id="${id}" in out/${rel} (must match [A-Za-z0-9_-] without '--')`,
-          );
+          errors.push(`Invalid id="${id}" in out/${rel} (must match [A-Za-z0-9_-] without '--')`);
         }
       }
     }
@@ -362,11 +336,7 @@ for (const filePath of textFiles) {
   }
 
   // Generic guard: zero local relative .md link targets in rendered HTML/TXT/XML
-  if (
-    /(?:href="[^"]*\.md(?:#[^"]*)?"|\]\([^)\s]*\.md(?:#[^)\s]*)?\))/i.test(
-      content,
-    )
-  ) {
+  if (/(?:href="[^"]*\.md(?:#[^"]*)?"|\]\([^)\s]*\.md(?:#[^)\s]*)?\))/i.test(content)) {
     errors.push(`Raw .md link leaked into out/${rel}`);
   }
 
@@ -380,9 +350,7 @@ for (const filePath of textFiles) {
     if (!PUBLIC_TXT_FILES.has(m[1].toLowerCase())) leakedNames.add(m[1]);
   }
   if (leakedNames.size > 0) {
-    errors.push(
-      `Source file name(s) ${[...leakedNames].join(", ")} leaked into out/${rel}`,
-    );
+    errors.push(`Source file name(s) ${[...leakedNames].join(", ")} leaked into out/${rel}`);
   }
 }
 
@@ -415,12 +383,7 @@ for (const filePath of htmlFiles) {
     if (href.startsWith("#")) {
       const rawFrag = href.slice(1);
       checkedFragmentCount++;
-      verifyFragment(
-        rawFrag,
-        htmlIds.get(filePath),
-        `out/${rel}: href="${href}"`,
-        null,
-      );
+      verifyFragment(rawFrag, htmlIds.get(filePath), `out/${rel}: href="${href}"`, null);
       continue;
     }
 
@@ -455,10 +418,12 @@ for (const filePath of htmlFiles) {
       `Decomposed KaTeX MathML accent (<mover accent="true"><mtext>) found in out/${rel}`,
     );
   }
+  if (content.includes("katex-accent")) {
+    errors.push(`Rozložená diakritika v KaTeX HTML (katex-accent) v out/${rel}`);
+  }
 
   // 3c. Validate every JSON-LD script block parses cleanly and enforces entity invariants
-  const jsonLdRe =
-    /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
+  const jsonLdRe = /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
   let ldMatch;
   let hasOrgLd = false;
   let hasPersonLd = false;
@@ -498,15 +463,11 @@ for (const filePath of htmlFiles) {
         hasPersonLd = true;
         checkedPersonLdCount++;
         if (Object.hasOwn(node, "email")) {
-          errors.push(
-            `JSON-LD Person must not define an "email" property in out/${rel}`,
-          );
+          errors.push(`JSON-LD Person must not define an "email" property in out/${rel}`);
         }
         const sameAs = Array.isArray(node.sameAs) ? node.sameAs : [];
         if (!sameAs.includes("https://x.com/steidacz")) {
-          errors.push(
-            `JSON-LD Person.sameAs missing "https://x.com/steidacz" in out/${rel}`,
-          );
+          errors.push(`JSON-LD Person.sameAs missing "https://x.com/steidacz" in out/${rel}`);
         }
         if (sameAs.includes("https://x.com/dekonstrukcecz")) {
           errors.push(
@@ -531,18 +492,12 @@ for (const filePath of htmlFiles) {
     const expectedUrl = expectedCanonicalForRel(rel);
     if (hasNoindexMeta(content)) {
       if (expectedIndexableUrls.has(normalizeUrl(expectedUrl))) {
-        errors.push(
-          `Unexpected noindex meta tag on indexable SSOT page out/${rel}`,
-        );
+        errors.push(`Unexpected noindex meta tag on indexable SSOT page out/${rel}`);
       }
       continue;
     }
-    const canonicalMatch = content.match(
-      /<link rel="canonical" href="([^"]*)"/,
-    );
-    const ogUrlMatch = content.match(
-      /<meta property="og:url" content="([^"]*)"/,
-    );
+    const canonicalMatch = content.match(/<link rel="canonical" href="([^"]*)"/);
+    const ogUrlMatch = content.match(/<meta property="og:url" content="([^"]*)"/);
     if (!canonicalMatch) {
       errors.push(`Missing <link rel="canonical"> in out/${rel}`);
     } else if (normalizeUrl(canonicalMatch[1]) !== normalizeUrl(expectedUrl)) {
@@ -552,13 +507,8 @@ for (const filePath of htmlFiles) {
     }
     if (!ogUrlMatch) {
       errors.push(`Missing <meta property="og:url"> in out/${rel}`);
-    } else if (
-      canonicalMatch &&
-      normalizeUrl(ogUrlMatch[1]) !== normalizeUrl(canonicalMatch[1])
-    ) {
-      errors.push(
-        `og:url (${ogUrlMatch[1]}) !== canonical (${canonicalMatch[1]}) in out/${rel}`,
-      );
+    } else if (canonicalMatch && normalizeUrl(ogUrlMatch[1]) !== normalizeUrl(canonicalMatch[1])) {
+      errors.push(`og:url (${ogUrlMatch[1]}) !== canonical (${canonicalMatch[1]}) in out/${rel}`);
     }
     const rssAltMatch = content.match(
       /<link\b[^>]*rel="alternate"[^>]*type="application\/rss\+xml"[^>]*href="([^"]*)"/,
@@ -584,9 +534,7 @@ for (const filePath of htmlFiles) {
       );
     }
     if (
-      !/<meta\b(?=[^>]*\bname="twitter:creator")(?=[^>]*\bcontent="@steidacz")[^>]*>/i.test(
-        content,
-      )
+      !/<meta\b(?=[^>]*\bname="twitter:creator")(?=[^>]*\bcontent="@steidacz")[^>]*>/i.test(content)
     ) {
       errors.push(
         `Missing or invalid <meta name="twitter:creator" content="@steidacz"> in out/${rel}`,
@@ -610,27 +558,18 @@ for (const filePath of htmlFiles) {
           .replace(/<[^>]+>/g, " ")
           .replace(/\s+/g, " ")
           .trim();
-        if (
-          !footerXText.includes("X") ||
-          !footerXText.includes("@dekonstrukcecz")
-        ) {
+        if (!footerXText.includes("X") || !footerXText.includes("@dekonstrukcecz")) {
           errors.push(
             `Institutional X footer link in out/${rel} must include "X" and "@dekonstrukcecz" (got "${footerXText}")`,
           );
         }
       }
       if (footerHtml.includes("steidacz")) {
-        errors.push(
-          `Unexpected personal @steidacz reference inside <footer> in out/${rel}`,
-        );
+        errors.push(`Unexpected personal @steidacz reference inside <footer> in out/${rel}`);
       }
     }
-    const twitterTitleMatch = content.match(
-      /<meta name="twitter:title" content="([^"]*)"/,
-    );
-    const ogTitleMatch = content.match(
-      /<meta property="og:title" content="([^"]*)"/,
-    );
+    const twitterTitleMatch = content.match(/<meta name="twitter:title" content="([^"]*)"/);
+    const ogTitleMatch = content.match(/<meta property="og:title" content="([^"]*)"/);
     if (!twitterTitleMatch) {
       errors.push(`Missing <meta name="twitter:title"> in out/${rel}`);
     }
@@ -639,9 +578,7 @@ for (const filePath of htmlFiles) {
     }
     if (rel !== "index.html") {
       if (ogTitleMatch && ogTitleMatch[1] === "Dekonstrukce státu") {
-        errors.push(
-          `Subpage out/${rel} inherited bare homepage og:title "Dekonstrukce státu"`,
-        );
+        errors.push(`Subpage out/${rel} inherited bare homepage og:title "Dekonstrukce státu"`);
       }
       if (twitterTitleMatch && twitterTitleMatch[1] === "Dekonstrukce státu") {
         errors.push(
@@ -659,12 +596,7 @@ const hr05Path = path.join(
 );
 if (fs.existsSync(hr05Path)) {
   const hr05 = htmlContents.get(hr05Path);
-  for (const expectedCurrency of [
-    "6 200 USD",
-    "16 500 USD",
-    "9 500 USD",
-    "25 500 USD",
-  ]) {
+  for (const expectedCurrency of ["6 200 USD", "16 500 USD", "9 500 USD", "25 500 USD"]) {
     if (!hr05.includes(expectedCurrency)) {
       errors.push(
         `Currency value "${expectedCurrency}" missing or mangled in out/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.html`,
@@ -682,10 +614,7 @@ if (fs.existsSync(hr05Path)) {
 if (fs.existsSync(path.join(OUT_DIR, "pitva-paq.html"))) {
   errors.push(`Legacy out/pitva-paq.html should not exist`);
 }
-const pitvaPath = path.join(
-  OUT_DIR,
-  "blog/zjednodusovaci-a-komplikatori/audit.html",
-);
+const pitvaPath = path.join(OUT_DIR, "blog/zjednodusovaci-a-komplikatori/audit.html");
 if (fs.existsSync(pitvaPath)) {
   const pitva = htmlContents.get(pitvaPath);
   if (!pitva.includes('class="table-wrap"')) {
@@ -713,18 +642,13 @@ if (fs.existsSync(doplneniPath)) {
   const doplneni = htmlContents.get(doplneniPath);
   for (let n = 1; n <= 10; n++) {
     if (!doplneni.includes(`id="${n}"`) || !doplneni.includes(`href="#${n}"`)) {
-      errors.push(
-        `Missing Doplnění #${n} anchor/link in out/danova-reforma/doplneni.html`,
-      );
+      errors.push(`Missing Doplnění #${n} anchor/link in out/danova-reforma/doplneni.html`);
     }
   }
 }
 
 // 7. Verify /blog/zjednodusovaci-a-komplikatori links, clean prose & footer contact
-const paqClanekPath = path.join(
-  OUT_DIR,
-  "blog/zjednodusovaci-a-komplikatori.html",
-);
+const paqClanekPath = path.join(OUT_DIR, "blog/zjednodusovaci-a-komplikatori.html");
 if (fs.existsSync(paqClanekPath)) {
   const paqClanek = htmlContents.get(paqClanekPath);
   if (!paqClanek.includes('href="/blog/zjednodusovaci-a-komplikatori/audit"')) {
@@ -733,9 +657,7 @@ if (fs.existsSync(paqClanekPath)) {
     );
   }
   if (!paqClanek.includes('href="/danova-reforma"')) {
-    errors.push(
-      `Missing link to /danova-reforma in out/blog/zjednodusovaci-a-komplikatori.html`,
-    );
+    errors.push(`Missing link to /danova-reforma in out/blog/zjednodusovaci-a-komplikatori.html`);
   }
   if (!paqClanek.includes('href="mailto:info@dekonstrukcestatu.cz"')) {
     errors.push(
@@ -763,9 +685,7 @@ for (const filePath of htmlFiles) {
       /(?<![\w/.])@(?!steidacz\b|dekonstrukcecz\b)[A-Za-z0-9_]{3,15}\b/g,
     );
     if (rawHandles) {
-      errors.push(
-        `Uncleaned raw @handle(s) ${rawHandles.join(", ")} in prose of out/${rel}`,
-      );
+      errors.push(`Uncleaned raw @handle(s) ${rawHandles.join(", ")} in prose of out/${rel}`);
     }
   }
 }
@@ -776,9 +696,7 @@ for (const contactFile of ["o-autorovi.html", "podpora.html", "media.html"]) {
   if (fs.existsSync(contactPath)) {
     const contactHtml = htmlContents.get(contactPath);
     if (!contactHtml.includes('href="mailto:info@dekonstrukcestatu.cz"')) {
-      errors.push(
-        `Missing contact href="mailto:info@dekonstrukcestatu.cz" in out/${contactFile}`,
-      );
+      errors.push(`Missing contact href="mailto:info@dekonstrukcestatu.cz" in out/${contactFile}`);
     }
   }
 }
@@ -790,9 +708,7 @@ if (fs.existsSync(danovaPath)) {
       "<title>Daňová reforma podle Dekonstrukce státu | Dekonstrukce státu</title>",
     )
   ) {
-    errors.push(
-      `Duplicate "Dekonstrukce státu" in <title> on out/danova-reforma.html`,
-    );
+    errors.push(`Duplicate "Dekonstrukce státu" in <title> on out/danova-reforma.html`);
   }
 }
 
@@ -814,9 +730,7 @@ for (const exportedUrl of exportedIndexableUrls) {
 }
 for (const expectedUrl of expectedIndexableUrls) {
   if (!exportedIndexableUrls.has(expectedUrl)) {
-    errors.push(
-      `SSOT URL missing from exported indexable HTML in out/: ${expectedUrl}`,
-    );
+    errors.push(`SSOT URL missing from exported indexable HTML in out/: ${expectedUrl}`);
   }
 }
 
@@ -825,9 +739,7 @@ const sitemapPath = path.join(OUT_DIR, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
   const sitemapXml = readText(sitemapPath);
   const sitemapUrls = new Set(
-    [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
-      normalizeUrl(m[1].trim()),
-    ),
+    [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => normalizeUrl(m[1].trim())),
   );
   for (const expectedUrl of exportedIndexableUrls) {
     if (!sitemapUrls.has(expectedUrl)) {
@@ -887,11 +799,7 @@ if (fs.existsSync(llmsPath)) {
   const llmsTxt = readText(llmsPath);
   const escapedSite = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const llmsUrls = new Set(
-    [
-      ...llmsTxt.matchAll(
-        new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"),
-      ),
-    ]
+    [...llmsTxt.matchAll(new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"))]
       .map((m) => normalizeUrl(m[1]))
       .filter((u) => !/\.(?:xml|txt)$/i.test(u)),
   );
@@ -925,9 +833,7 @@ if (fs.existsSync(llmsPath)) {
   }
   // Newspeak guard outside single-line citations/quotes
   if (/pojistn/i.test(stripSingleLineQuotes(llmsTxt))) {
-    errors.push(
-      `Newspeak token "pojistn*" found outside quotes in out/llms.txt`,
-    );
+    errors.push(`Newspeak token "pojistn*" found outside quotes in out/llms.txt`);
   }
 }
 
@@ -948,9 +854,7 @@ if (fs.existsSync(llmsFullPath)) {
   }
 
   if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(llmsFullNoCode)) {
-    errors.push(
-      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker leaked into out/llms-full.txt`,
-    );
+    errors.push(`Unreplaced GRID_TOGGLE / DIAGRAM_* marker leaked into out/llms-full.txt`);
   }
   if (/<!--[\s\S]*?-->/.test(llmsFullNoCode)) {
     errors.push(`Raw HTML comment leaked into out/llms-full.txt`);
@@ -959,16 +863,13 @@ if (fs.existsSync(llmsFullPath)) {
     errors.push(`Raw <br> HTML tag leaked into out/llms-full.txt`);
   }
   if (/^> \*\*Diagram [—–] [^*\n]+:\*\*/m.test(llmsFullNoCode)) {
-    errors.push(
-      `Diagram caption has colon collision (":**") in out/llms-full.txt`,
-    );
+    errors.push(`Diagram caption has colon collision (":**") in out/llms-full.txt`);
   }
 
   const extraFullStaticPages = STATIC_SITE_PAGES.filter(
     (page) => page.url === "/danova-reforma/implementace",
   );
-  const expectedFullArticles =
-    FLAGSHIP_DOCS.length + extraFullStaticPages.length;
+  const expectedFullArticles = FLAGSHIP_DOCS.length + extraFullStaticPages.length;
   const sectionBlocks = llmsFull.split(/\n---\n\nURL: /).slice(1);
   if (sectionBlocks.length !== expectedFullArticles) {
     errors.push(
@@ -1000,17 +901,12 @@ if (fs.existsSync(llmsFullPath)) {
   }
 
   // Zero-drift parity check: /danova-reforma/implementace HTML vs llms-full.txt vs IMPLEMENTACE_CONTENT
-  const implementaceHtmlPath = path.join(
-    OUT_DIR,
-    "danova-reforma/implementace.html",
-  );
+  const implementaceHtmlPath = path.join(OUT_DIR, "danova-reforma/implementace.html");
   const implementaceMeta = STATIC_SITE_PAGES.find(
     (page) => page.url === "/danova-reforma/implementace",
   );
   if (!implementaceLlmsBlock) {
-    errors.push(
-      `Missing /danova-reforma/implementace section in out/llms-full.txt`,
-    );
+    errors.push(`Missing /danova-reforma/implementace section in out/llms-full.txt`);
   } else if (fs.existsSync(implementaceHtmlPath) && implementaceMeta) {
     const htmlPlain = htmlToPlainText(htmlContents.get(implementaceHtmlPath));
     const llmsPlain = markdownToPlainText(implementaceLlmsBlock);
@@ -1019,22 +915,14 @@ if (fs.existsSync(llmsFullPath)) {
       ["lead", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.lead)],
       ...IMPLEMENTACE_CONTENT.leadBlocks.flatMap((block, idx) => {
         if (block.type === "p" || block.type === "h2") {
-          return [
-            [
-              `leadBlocks[${idx}] (${block.type})`,
-              inlineNodesToPlainText(block.nodes),
-            ],
-          ];
+          return [[`leadBlocks[${idx}] (${block.type})`, inlineNodesToPlainText(block.nodes)]];
         }
         return block.items.map((item, itemIdx) => [
           `leadBlocks[${idx}].${block.type}[${itemIdx}]`,
           inlineNodesToPlainText(item),
         ]);
       }),
-      [
-        "postcardsBridge",
-        inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsBridge),
-      ],
+      ["postcardsBridge", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsBridge)],
       [
         "politicalRealityHeading",
         normalizeWhitespace(IMPLEMENTACE_CONTENT.politicalRealityHeading),
@@ -1043,10 +931,7 @@ if (fs.existsSync(llmsFullPath)) {
         `politicalRealityParagraphs[${idx}]`,
         inlineNodesToPlainText(para),
       ]),
-      [
-        "roadmapHeading",
-        normalizeWhitespace(IMPLEMENTACE_CONTENT.roadmapHeading),
-      ],
+      ["roadmapHeading", normalizeWhitespace(IMPLEMENTACE_CONTENT.roadmapHeading)],
       ...IMPLEMENTACE_CONTENT.roadmapItems.flatMap((item) => [
         [`roadmap ${item.code} title`, normalizeWhitespace(item.title)],
         [`roadmap ${item.code} body`, inlineNodesToPlainText(item.body)],
@@ -1068,9 +953,7 @@ if (fs.existsSync(llmsFullPath)) {
     for (const item of IMPLEMENTACE_CONTENT.roadmapItems) {
       const mdHeading = `### ${item.code} – ${item.title}`;
       if (!implementaceLlmsBlock.includes(mdHeading)) {
-        errors.push(
-          `Parity drift: out/llms-full.txt missing heading "${mdHeading}"`,
-        );
+        errors.push(`Parity drift: out/llms-full.txt missing heading "${mdHeading}"`);
       }
     }
   }
@@ -1123,14 +1006,8 @@ if (fs.existsSync(robotsPath)) {
   if (!/^Allow:\s*\/\s*$/im.test(robotsTxt)) {
     errors.push(`Missing "Allow: /" rule in out/robots.txt`);
   }
-  if (
-    /^Disallow:\s*\/(?:\*?(?:\.txt)?\s*$|_next|llms|rss|sitemap)/im.test(
-      robotsTxt,
-    )
-  ) {
-    errors.push(
-      `Unexpected Disallow directive blocking site, assets, or feeds in out/robots.txt`,
-    );
+  if (/^Disallow:\s*\/(?:\*?(?:\.txt)?\s*$|_next|llms|rss|sitemap)/im.test(robotsTxt)) {
+    errors.push(`Unexpected Disallow directive blocking site, assets, or feeds in out/robots.txt`);
   }
 }
 
@@ -1216,15 +1093,9 @@ if (fs.existsSync(rssPath)) {
       return null;
     }
     const expectedDow =
-      RFC822_DAYS[
-        new Date(
-          Date.UTC(Number(m[4]), RFC822_MONTHS[m[3]], Number(m[2])),
-        ).getUTCDay()
-      ];
+      RFC822_DAYS[new Date(Date.UTC(Number(m[4]), RFC822_MONTHS[m[3]], Number(m[2]))).getUTCDay()];
     if (expectedDow !== m[1]) {
-      errors.push(
-        `Wrong weekday in ${label} "${value}" (expected ${expectedDow}) in out/rss.xml`,
-      );
+      errors.push(`Wrong weekday in ${label} "${value}" (expected ${expectedDow}) in out/rss.xml`);
     }
     return ts;
   }
@@ -1267,16 +1138,11 @@ if (fs.existsSync(rssPath)) {
     }
   }
 
-  const lastBuildMatch = rssXml.match(
-    /<lastBuildDate>([^<]+)<\/lastBuildDate>/,
-  );
+  const lastBuildMatch = rssXml.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/);
   if (!lastBuildMatch) {
     errors.push(`Missing <lastBuildDate> in out/rss.xml`);
   } else {
-    const lastBuildMs = parseRfc822(
-      lastBuildMatch[1].trim(),
-      "<lastBuildDate>",
-    );
+    const lastBuildMs = parseRfc822(lastBuildMatch[1].trim(), "<lastBuildDate>");
     if (lastBuildMs !== null && lastBuildMs < maxPubDateMs) {
       errors.push(
         `<lastBuildDate> ("${lastBuildMatch[1].trim()}") is older than newest item's <pubDate> in out/rss.xml`,
@@ -1331,14 +1197,8 @@ const SOURCE_LEAK_PATTERNS = [
   ["local macOS path", /\/Users\//],
   ["local Windows path", /C:\\Users/i],
   ["retired personal email", /steigerwald\.cz/i],
-  [
-    "editorial metadata line",
-    /^\s*\*?\s*\*{0,2}(?:Zpracoval|Autor auditu)\s*:/im,
-  ],
-  [
-    "relative .md link",
-    /\]\((?![a-z][a-z\d+.-]*:|\/|#)[^)\s]*\.md(?:#[^)\s]*)?\)/i,
-  ],
+  ["editorial metadata line", /^\s*\*?\s*\*{0,2}(?:Zpracoval|Autor auditu)\s*:/im],
+  ["relative .md link", /\]\((?![a-z][a-z\d+.-]*:|\/|#)[^)\s]*\.md(?:#[^)\s]*)?\)/i],
 ];
 const sourceFiles = [
   ...walkFiles(path.join(WEB_ROOT, "content"), [".md"]),
@@ -1364,9 +1224,7 @@ if (
   fs.existsSync(podporaHtmlPath) &&
   !fs.readFileSync(podporaHtmlPath, "utf8").includes(paymentQrSvg())
 ) {
-  errors.push(
-    "QR Platba SVG in out/podpora.html does not match lib/payment.ts",
-  );
+  errors.push("QR Platba SVG in out/podpora.html does not match lib/payment.ts");
 }
 
 // 11. Article markers on diagram essays were all replaced and expected figures rendered
@@ -1392,9 +1250,7 @@ for (const { rel, minFigures, desc } of DIAGRAM_PAGE_EXPECTATIONS) {
   if (!fs.existsSync(pageHtmlPath)) continue;
   const pageHtml = fs.readFileSync(pageHtmlPath, "utf8");
   if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(pageHtml)) {
-    errors.push(
-      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/${rel}`,
-    );
+    errors.push(`Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/${rel}`);
   }
   const figureCount = (pageHtml.match(/<figure\b/g) ?? []).length;
   if (figureCount < minFigures) {

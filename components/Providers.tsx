@@ -31,11 +31,7 @@ const ThemeWatcher: FC = () => {
 };
 
 export const Providers: FC<{ children: ReactNode }> = ({ children }) => (
-  <ThemeProvider
-    attribute="class"
-    defaultTheme="system"
-    disableTransitionOnChange
-  >
+  <ThemeProvider attribute="class" defaultTheme="system" disableTransitionOnChange>
     <ThemeWatcher />
     <GridOverlay />
     {children}

@@ -17,8 +17,8 @@ import {
 } from "../lib/documents.ts";
 import { renderImplementaceMarkdown } from "../lib/implementace-content.ts";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WEB_ROOT = path.resolve(__dirname, "..");
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const WEB_ROOT = path.resolve(SCRIPT_DIR, "..");
 
 function absUrl(relPath) {
   return relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`;
@@ -62,8 +62,7 @@ function prepareForLlmsFull(raw, docUrl) {
       // Normalize any canonical/non-www self-links (parity with lib/markdown.ts)
       .replace(
         /\]\(https?:\/\/(?:www\.)?dekonstrukcestatu\.cz(\/[^)\s]*)?\)/gi,
-        (_m, relPath) =>
-          `](${!relPath || relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`})`,
+        (_m, relPath) => `](${!relPath || relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`})`,
       )
       // Make internal markdown links and bare #fragment anchors absolute URLs
       .replace(/\]\((\/[^)\s]*)\)/g, (_m, relPath) => `](${absUrl(relPath)})`)
@@ -74,9 +73,7 @@ function prepareForLlmsFull(raw, docUrl) {
 const implementacePage = STATIC_SITE_PAGES.find(
   (page) => page.url === "/danova-reforma/implementace",
 );
-const vyzkumIndexPage = STATIC_SITE_PAGES.find(
-  (page) => page.url === "/danova-reforma/vyzkum",
-);
+const vyzkumIndexPage = STATIC_SITE_PAGES.find((page) => page.url === "/danova-reforma/vyzkum");
 if (!implementacePage || !vyzkumIndexPage) {
   console.error(
     "ERROR: Required static pages (/danova-reforma/implementace, /danova-reforma/vyzkum) missing from STATIC_SITE_PAGES.",
@@ -84,14 +81,10 @@ if (!implementacePage || !vyzkumIndexPage) {
   process.exit(1);
 }
 
-const mainPages = STATIC_SITE_PAGES.filter(
-  (page) => page.llmsSection === "main",
-);
+const mainPages = STATIC_SITE_PAGES.filter((page) => page.llmsSection === "main");
 const blogEssays = ALL_DOCS.filter((doc) => doc.llmsSection === "blog-essays");
 const factChecks = ALL_DOCS.filter((doc) => doc.llmsSection === "fact-checks");
-const standaloneArticles = STATIC_SITE_PAGES.filter(
-  (page) => page.type === "article",
-);
+const standaloneArticles = STATIC_SITE_PAGES.filter((page) => page.type === "article");
 
 function formatFullSection({ url, isoDate, modifiedIsoDate, body }) {
   return `\n---\n\nURL: ${url}\nDatum: ${isoDate}\nAktualizováno: ${modifiedIsoDate ?? isoDate}\nAutor: Daniel Steigerwald (Dekonstrukce státu)\n\n${body}\n`;
@@ -187,11 +180,7 @@ fs.writeFileSync(path.join(WEB_ROOT, "public/llms.txt"), LLMS_TXT, "utf8");
 // Dynamically count unique indexed site pages linked in llms.txt
 const escapedSite = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const indexedPageCount = new Set(
-  [
-    ...LLMS_TXT.matchAll(
-      new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"),
-    ),
-  ]
+  [...LLMS_TXT.matchAll(new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"))]
     .map((m) => m[1])
     .filter((u) => !/\.(?:xml|txt)$/i.test(u)),
 ).size;
@@ -216,11 +205,7 @@ const fullSections = [
   ...fullArticleSections,
 ];
 
-fs.writeFileSync(
-  path.join(WEB_ROOT, "public/llms-full.txt"),
-  fullSections.join("\n"),
-  "utf8",
-);
+fs.writeFileSync(path.join(WEB_ROOT, "public/llms-full.txt"), fullSections.join("\n"), "utf8");
 
 // Generate valid RSS 2.0 feed (public/rss.xml) from SSOT
 function escapeXml(str) {
@@ -263,9 +248,7 @@ function isoToRfc822(isoString) {
   }
   const [, yyyy, mm, dd, hh, min, ss, sign, tzH, tzM] = match;
   const weekday =
-    RFC822_DAYS[
-      new Date(Date.UTC(Number(yyyy), Number(mm) - 1, Number(dd))).getUTCDay()
-    ];
+    RFC822_DAYS[new Date(Date.UTC(Number(yyyy), Number(mm) - 1, Number(dd))).getUTCDay()];
   const month = RFC822_MONTHS[Number(mm) - 1];
   return `${weekday}, ${dd} ${month} ${yyyy} ${hh}:${min}:${ss} ${sign}${tzH}${tzM}`;
 }
@@ -273,9 +256,7 @@ function isoToRfc822(isoString) {
 function toRssItem(entry, fallbackCategory) {
   const pubIso = normalizeIsoTimestamp(entry.publishedTime ?? entry.isoDate);
   const pubTimestamp = Date.parse(pubIso);
-  const modIso = entry.modifiedIsoDate
-    ? normalizeIsoTimestamp(entry.modifiedIsoDate)
-    : null;
+  const modIso = entry.modifiedIsoDate ? normalizeIsoTimestamp(entry.modifiedIsoDate) : null;
   const modTimestamp = modIso ? Date.parse(modIso) : Number.NEGATIVE_INFINITY;
   const latestIso = modTimestamp > pubTimestamp ? modIso : pubIso;
 
@@ -300,12 +281,7 @@ const rssItems = [
     toRssItem(page, "Publikace"),
   ),
   ...ALL_DOCS.map((doc) => toRssItem(doc, "Publikace")),
-]
-  .map((item, order) => ({ ...item, order }))
-  .sort(
-    (a, b) =>
-      Date.parse(b.pubDate) - Date.parse(a.pubDate) || a.order - b.order,
-  );
+].toSorted((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
 
 const latestBuildItem = rssItems.reduce((latest, current) =>
   current.latestTimestamp > latest.latestTimestamp ? current : latest,

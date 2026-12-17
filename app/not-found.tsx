@@ -16,8 +16,7 @@ export default function NotFound() {
         <p className="ds-eyebrow">Chyba 404</p>
         <h1 className="ds-h1">Stránka nenalezena</h1>
         <p className="ds-lead ds-lead--muted">
-          Požadovaná adresa na webu Dekonstrukce státu neexistuje nebo byla
-          přesunuta.
+          Požadovaná adresa na webu Dekonstrukce státu neexistuje nebo byla přesunuta.
         </p>
         <div className="ds-btn-row">
           <Link href="/" className="ds-btn">

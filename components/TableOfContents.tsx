@@ -11,11 +11,7 @@ interface TocGroup {
 function groupTocItems(items: TocItem[]): TocGroup[] {
   const groups: TocGroup[] = [];
   for (const item of items) {
-    if (
-      item.level === 3 &&
-      groups.length > 0 &&
-      groups[groups.length - 1].item.level === 2
-    ) {
+    if (item.level === 3 && groups.length > 0 && groups[groups.length - 1].item.level === 2) {
       groups[groups.length - 1].children.push(item);
     } else {
       groups.push({ item, children: [] });
@@ -51,9 +47,7 @@ export const TableOfContents: FC<{
               <a
                 href={`#${item.id}`}
                 className={
-                  item.level === 3
-                    ? "ds-toc__link ds-toc__link--sub ds-bl"
-                    : "ds-toc__link ds-bl"
+                  item.level === 3 ? "ds-toc__link ds-toc__link--sub ds-bl" : "ds-toc__link ds-bl"
                 }
               >
                 <Cz>{item.text}</Cz>
@@ -62,10 +56,7 @@ export const TableOfContents: FC<{
                 <ol className="ds-toc__sublist">
                   {children.map((sub) => (
                     <li key={sub.id}>
-                      <a
-                        href={`#${sub.id}`}
-                        className="ds-toc__link ds-toc__link--sub ds-bl"
-                      >
+                      <a href={`#${sub.id}`} className="ds-toc__link ds-toc__link--sub ds-bl">
                         <Cz>{sub.text}</Cz>
                       </a>
                     </li>

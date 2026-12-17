@@ -13,9 +13,7 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
 
   useEffect(() => {
     const hero = triggerRef.current?.closest<HTMLElement>(".ds-hero");
-    const statement = triggerRef.current?.closest<HTMLElement>(
-      ".ds-hero__statement",
-    );
+    const statement = triggerRef.current?.closest<HTMLElement>(".ds-hero__statement");
     const list = listRef.current;
     if (!hero || !statement || !list) return;
 
@@ -25,9 +23,7 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
     }
 
     const syncPortraitHeight = () => {
-      const portrait = hero.querySelector<HTMLElement>(
-        ".ds-hero__portrait-link",
-      );
+      const portrait = hero.querySelector<HTMLElement>(".ds-hero__portrait-link");
       if (!portrait || getComputedStyle(portrait).display === "none") {
         hero.style.removeProperty("--ds-portrait-locked-h");
         return;
@@ -37,13 +33,9 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
         list.getBoundingClientRect().height +
         parseFloat(listStyle.marginTop) +
         parseFloat(listStyle.marginBottom);
-      const portraitMarginTop = parseFloat(
-        getComputedStyle(portrait).marginTop,
-      );
+      const portraitMarginTop = parseFloat(getComputedStyle(portrait).marginTop);
       const closedHeight =
-        statement.getBoundingClientRect().height -
-        listOuterHeight -
-        portraitMarginTop;
+        statement.getBoundingClientRect().height - listOuterHeight - portraitMarginTop;
       if (closedHeight > 0) {
         hero.style.setProperty("--ds-portrait-locked-h", `${closedHeight}px`);
       }
@@ -71,12 +63,7 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
         </button>{" "}
         státu
       </h1>
-      <ul
-        ref={listRef}
-        id="dekonstrukce"
-        className="ds-hero__def-list"
-        hidden={!open}
-      >
+      <ul ref={listRef} id="dekonstrukce" className="ds-hero__def-list" hidden={!open}>
         {children}
       </ul>
     </>

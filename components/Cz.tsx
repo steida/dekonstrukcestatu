@@ -9,15 +9,7 @@ import {
 import { czechNbsp, hyphenWordParts } from "@/lib/czech-typography";
 
 // Text inside these elements is kept verbatim.
-const VERBATIM = new Set([
-  "code",
-  "pre",
-  "kbd",
-  "samp",
-  "script",
-  "style",
-  "svg",
-]);
+const VERBATIM = new Set(["code", "pre", "kbd", "samp", "script", "style", "svg"]);
 
 /**
  * Czech non-breaking spaces and dashes, and hyphenated words kept whole in a
@@ -29,15 +21,20 @@ const typeset = (text: string, english: boolean): ReactNode => {
   if (english) return spaced;
   const parts = hyphenWordParts(spaced);
   if (parts.length === 1 && typeof parts[0] === "string") return parts[0];
-  return parts.map((part, index) =>
-    typeof part === "string"
-      ? part
-      : createElement(
-          "span",
-          { key: index, className: part.className },
-          part.word,
-        ),
-  );
+  let offset = 0;
+  return parts.map((part) => {
+    const pos = offset;
+    if (typeof part === "string") {
+      offset += part.length;
+      return part;
+    }
+    offset += part.word.length;
+    return createElement(
+      "span",
+      { key: `${pos}-${part.word}`, className: part.className },
+      part.word,
+    );
+  });
 };
 
 /**
@@ -72,8 +69,7 @@ const cz = (node: ReactNode, english = false): ReactNode => {
   // going into either would wrap the same word twice.
   if (
     isValidElement<{ className?: string }>(node) &&
-    (node.type === Cz ||
-      String(node.props.className ?? "").startsWith("ds-nowrap"))
+    (node.type === Cz || String(node.props.className ?? "").startsWith("ds-nowrap"))
   ) {
     return node;
   }
@@ -82,10 +78,7 @@ const cz = (node: ReactNode, english = false): ReactNode => {
     node.props.children !== undefined &&
     !(typeof node.type === "string" && VERBATIM.has(node.type))
   ) {
-    const next = cz(
-      node.props.children,
-      english || String(node.props.lang ?? "").startsWith("en"),
-    );
+    const next = cz(node.props.children, english || String(node.props.lang ?? "").startsWith("en"));
     return Array.isArray(next)
       ? cloneElement(node, undefined, ...next)
       : cloneElement(node, undefined, next);

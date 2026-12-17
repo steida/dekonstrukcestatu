@@ -153,10 +153,7 @@
 
 .ds-pc-row {
   display: grid;
-  grid-template-columns: 1.2rem minmax(0, 1fr) 0.75rem minmax(
-      var(--pc-col),
-      max-content
-    );
+  grid-template-columns: 1.2rem minmax(0, 1fr) 0.75rem minmax(var(--pc-col), max-content);
   align-items: start;
   column-gap: 0.25rem;
   line-height: var(--v-1);
@@ -865,11 +862,7 @@
 }
 
 .ds-calc__table tbody tr:last-child td {
-  background-image: linear-gradient(
-    to top,
-    var(--border-strong) 1px,
-    transparent 1px
-  );
+  background-image: linear-gradient(to top, var(--border-strong) 1px, transparent 1px);
 }
 
 .ds-calc__table tr.ds-calc__row-total {
@@ -881,11 +874,7 @@
   padding-block: 0;
   height: var(--v-1);
   line-height: var(--v-1);
-  background-image: linear-gradient(
-    to bottom,
-    var(--rule-strong) 2px,
-    transparent 2px
-  );
+  background-image: linear-gradient(to bottom, var(--rule-strong) 2px, transparent 2px);
 }
 
 .ds-calc__table tbody tr.ds-calc__row-total:last-child td {
@@ -935,11 +924,7 @@
 
 .ds-calc__table tr.ds-calc__row-detail td {
   padding: var(--v-1) 0.85rem var(--v-1) 1.8rem;
-  background-image: linear-gradient(
-    to top,
-    var(--border-strong) 1px,
-    transparent 1px
-  );
+  background-image: linear-gradient(to top, var(--border-strong) 1px, transparent 1px);
 }
 
 .ds-calc__steps {
@@ -1535,8 +1520,7 @@
 
 /* Universal typographic grid visualization for calculator controls & plates */
 @media screen and (forced-colors: none) {
-  body:has([data-grid-overlay-root])
-    :where(.ds-calc__seg-btn, .ds-calc__summary, .ds-pc-stepper) {
+  body:has([data-grid-overlay-root]) :where(.ds-calc__seg-btn, .ds-calc__summary, .ds-pc-stepper) {
     position: relative;
     z-index: 20;
   }
@@ -1591,11 +1575,7 @@
     body:has([data-grid-overlay-root]) .ds-pc-footnote {
       position: relative;
       z-index: 20;
-      background-color: color-mix(
-        in srgb,
-        var(--ds-grid-mask-bg) 88%,
-        transparent
-      );
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
     }
 
     body:has([data-grid-overlay-root]) .ds-pc-footnote::before {
@@ -1604,11 +1584,7 @@
       inset: var(--bl-lock) 0 0 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
       background-size: 100% 1lh;
       background-position: left 1cap;
     }
@@ -1640,8 +1616,7 @@
     background-repeat: no-repeat;
   }
 
-  body:has([data-grid-overlay-root])
-    :where(.ds-calc__input, .ds-pc-input):not(:focus-visible) {
+  body:has([data-grid-overlay-root]) :where(.ds-calc__input, .ds-pc-input):not(:focus-visible) {
     outline: 1px dashed var(--ds-grid-frame);
     outline-offset: -1px;
   }

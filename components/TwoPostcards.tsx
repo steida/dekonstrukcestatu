@@ -7,9 +7,7 @@ interface TwoPostcardsProps {
   variant?: "simple" | "detailed";
 }
 
-export const TwoPostcards: FC<TwoPostcardsProps> = ({
-  variant = "simple",
-}) => {
+export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple" }) => {
   const isDetailed = variant === "detailed";
 
   return (
@@ -30,9 +28,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                 : "Podle modelu Hall–Rabushka · 2 formuláře, 2 parametry (X a Y %)"}
             </p>
             <h2 className="ds-h2">
-              {isDetailed
-                ? "Dvě pohlednice podrobně"
-                : "Celý daňový systém na dvě pohlednice"}
+              {isDetailed ? "Dvě pohlednice podrobně" : "Celý daňový systém na dvě pohlednice"}
             </h2>
           </div>
           <PrintPostcardsButton />
@@ -58,9 +54,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                 <li className="ds-postcard__row">
                   <span>
                     <span className="ds-postcard__row-num">1.</span>
-                    {isDetailed
-                      ? "Celkové mzdy a odměny za rok"
-                      : "Mzdy a odměny za rok"}
+                    {isDetailed ? "Celkové mzdy a odměny za rok" : "Mzdy a odměny za rok"}
                   </span>
                   <span className="ds-postcard__row-op">+</span>
                 </li>
@@ -69,12 +63,9 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                     <span className="ds-postcard__row-num">2.</span>
                     {isDetailed ? (
                       <>
-                        Odpočet ročního nezdanitelného minima <strong>X</strong>{" "}
-                        (příp. navýšení <strong>X</strong> za každé dítě, viz{" "}
-                        <Link
-                          href="/danova-reforma/doplneni#9"
-                          className="ds-link"
-                        >
+                        Odpočet ročního nezdanitelného minima <strong>X</strong> (příp. navýšení{" "}
+                        <strong>X</strong> za každé dítě, viz{" "}
+                        <Link href="/danova-reforma/doplneni#9" className="ds-link">
                           Doplnění #9
                         </Link>
                         )
@@ -85,15 +76,11 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                       </>
                     )}
                   </span>
-                  <span className="ds-postcard__row-op ds-postcard__row-op--ink">
-                    − X
-                  </span>
+                  <span className="ds-postcard__row-op ds-postcard__row-op--ink">− X</span>
                 </li>
                 <li className="ds-postcard__row ds-postcard__row--total">
                   <span>
-                    <span className="ds-postcard__row-num ds-postcard__row-num--accent">
-                      3.
-                    </span>
+                    <span className="ds-postcard__row-num ds-postcard__row-num--accent">3.</span>
                     {isDetailed
                       ? "Daň ze zbytku nad nulou (řádek 1 − řádek 2)"
                       : "Daň ze zbytku nad nulou"}
@@ -104,8 +91,8 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
             </div>
 
             <div className="ds-postcard__foot">
-              <strong className="ds-meta__accent">0 %:</strong> úspory · úroky ·
-              dividendy · akcie · Bitcoin · vlastní bydlení · dědictví
+              <strong className="ds-meta__accent">0 %:</strong> úspory · úroky · dividendy · akcie ·
+              Bitcoin · vlastní bydlení · dědictví
             </div>
           </div>
 
@@ -140,53 +127,36 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                       <span className="ds-postcard__row-num">2.</span>
                       Nákupy od dodavatelů
                     </span>
-                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">
-                      −
-                    </span>
+                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">−</span>
                   </li>
                   <li className="ds-postcard__row">
                     <span>
                       <span className="ds-postcard__row-num">3.</span>
-                      <strong>100 % investic</strong> hned první rok (ztráta se
-                      přenáší, viz{" "}
-                      <Link
-                        href="/danova-reforma/doplneni#1"
-                        className="ds-link"
-                      >
+                      <strong>100 % investic</strong> hned první rok (ztráta se přenáší, viz{" "}
+                      <Link href="/danova-reforma/doplneni#1" className="ds-link">
                         Doplnění #1
                       </Link>
                       )
                     </span>
-                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">
-                      −
-                    </span>
+                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">−</span>
                   </li>
                   <li className="ds-postcard__row">
                     <span>
                       <span className="ds-postcard__row-num">4.</span>
                       Vyplacené mzdy a odměny (vč. vlastní odměny pro X, viz{" "}
-                      <Link
-                        href="/danova-reforma/doplneni#2"
-                        className="ds-link"
-                      >
+                      <Link href="/danova-reforma/doplneni#2" className="ds-link">
                         Doplnění #2
                       </Link>
                       )
                     </span>
-                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">
-                      −
-                    </span>
+                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">−</span>
                   </li>
                   <li className="ds-postcard__row ds-postcard__row--total">
                     <span>
-                      <span className="ds-postcard__row-num ds-postcard__row-op--ink">
-                        5.
-                      </span>
+                      <span className="ds-postcard__row-num ds-postcard__row-op--ink">5.</span>
                       Daň ze zbytku (stejná sazba jako na Pohlednici 1)
                     </span>
-                    <span className="ds-postcard__chip ds-postcard__chip--ink">
-                      × Y %
-                    </span>
+                    <span className="ds-postcard__chip ds-postcard__chip--ink">× Y %</span>
                   </li>
                 </ol>
               ) : (
@@ -203,28 +173,21 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                       <span className="ds-postcard__row-num">2.</span>
                       Podnikatelské náklady, investice a mzdy
                     </span>
-                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">
-                      −
-                    </span>
+                    <span className="ds-postcard__row-op ds-postcard__row-op--ink">−</span>
                   </li>
                   <li className="ds-postcard__row ds-postcard__row--total">
                     <span>
-                      <span className="ds-postcard__row-num ds-postcard__row-op--ink">
-                        3.
-                      </span>
+                      <span className="ds-postcard__row-num ds-postcard__row-op--ink">3.</span>
                       Daň ze zbytku
                     </span>
-                    <span className="ds-postcard__chip ds-postcard__chip--ink">
-                      × Y %
-                    </span>
+                    <span className="ds-postcard__chip ds-postcard__chip--ink">× Y %</span>
                   </li>
                 </ol>
               )}
             </div>
 
             <div className="ds-postcard__foot ds-postcard__foot--muted">
-              Bez odpisových skupin · bez hotovostních vratek (karuselů) · bez
-              švarcsystému
+              Bez odpisových skupin · bez hotovostních vratek (karuselů) · bez švarcsystému
             </div>
           </div>
         </div>

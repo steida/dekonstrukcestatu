@@ -29,15 +29,11 @@ export default function VyzkumIndexPage() {
         <p className="ds-eyebrow">Podkladové studie · {studyRange}</p>
         <h1 className="ds-h1">Hloubkový výzkum Hall–Rabushka Flat Tax</h1>
         <p className="ds-lead ds-lead--muted">
-          Pět odborných studií, které jdou za rámec úvodního článku: přesná
-          mechanika a okrajové případy, zkušenosti ze světa, makroekonomické
-          propočty pro Českou republiku v rámci EU, nejsilnější verze kritiky a
-          analýza DPH v mezinárodním obchodě. Živý model pro Česko 2026 se všemi
-          sedmi čísly a dopady na domácnosti najdete v{" "}
-          <Link
-            href="/danova-reforma/implementace#kalkulacka"
-            className="ds-link"
-          >
+          Pět odborných studií, které jdou za rámec úvodního článku: přesná mechanika a okrajové
+          případy, zkušenosti ze světa, makroekonomické propočty pro Českou republiku v rámci EU,
+          nejsilnější verze kritiky a analýza DPH v mezinárodním obchodě. Živý model pro Česko 2026
+          se všemi sedmi čísly a dopady na domácnosti najdete v{" "}
+          <Link href="/danova-reforma/implementace#kalkulacka" className="ds-link">
             interaktivní kalkulačce
           </Link>
           .
@@ -60,21 +56,11 @@ export default function VyzkumIndexPage() {
                 <Cz>{study.description}</Cz>
               </p>
               <div className="ds-stream__links">
-                <Link
-                  href={study.url}
-                  className="ds-card__action-primary ds-bl"
-                >
+                <Link href={study.url} className="ds-card__action-primary ds-bl">
                   Číst studii <span aria-hidden="true">→</span>
                 </Link>
-                <time
-                  dateTime={study.modifiedIsoDate ?? study.isoDate}
-                  className="ds-meta"
-                >
-                  <Cz>
-                    {study.modifiedDate
-                      ? `Aktualizováno ${study.modifiedDate}`
-                      : study.date}
-                  </Cz>
+                <time dateTime={study.modifiedIsoDate ?? study.isoDate} className="ds-meta">
+                  <Cz>{study.modifiedDate ? `Aktualizováno ${study.modifiedDate}` : study.date}</Cz>
                 </time>
               </div>
             </article>

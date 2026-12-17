@@ -112,9 +112,7 @@ export const BLOG_FEED: BlogFeedEntry[] = [
     home: {
       description:
         "48 záznamů Daniela Prokopa v Českém rozhlase za 12 měsíců, pravidelný týdenní pořad bez oponenta a fact-check titulku a 9 klíčových výroků z rozhovoru na iROZHLASu.",
-      links: [
-        { label: "Podkladový fact-check", href: PITVA_PAQ_DANOVY_RAJ.url },
-      ],
+      links: [{ label: "Podkladový fact-check", href: PITVA_PAQ_DANOVY_RAJ.url }],
     },
   },
   {

@@ -31,10 +31,7 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
       aria-describedby={descId}
     >
       {/* Browsers make the frame focusable only when it scrolls (narrow screens). */}
-      <div
-        className="ds-figure__frame"
-        dangerouslySetInnerHTML={{ __html: svg }}
-      />
+      <div className="ds-figure__frame" dangerouslySetInnerHTML={{ __html: svg }} />
       {/* Hidden, yet still the region's description */}
       <p id={descId} hidden>
         {description}
@@ -50,7 +47,9 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
           {credit && (
             <>
               <br />
-              <span className="ds-figure__credit"><Cz>{credit}</Cz></span>
+              <span className="ds-figure__credit">
+                <Cz>{credit}</Cz>
+              </span>
             </>
           )}
         </figcaption>

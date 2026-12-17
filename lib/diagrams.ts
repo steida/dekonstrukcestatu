@@ -7,7 +7,7 @@ export type { DiagramSpec };
 const DIAGRAMS_DIR = path.join(process.cwd(), "content/blog/diagrams");
 
 export type ArticleSegment<K extends string, E extends string = never> =
-  | { type: "html"; html: string }
+  | { type: "html"; key: string; html: string }
   | ([E] extends [never] ? never : { type: "extra"; key: E })
   | {
       type: "diagram";
@@ -22,10 +22,7 @@ export function readDiagramSvg(file: string): string {
   return fs.readFileSync(path.join(DIAGRAMS_DIR, file), "utf8").trim();
 }
 
-export function splitArticleSegments<
-  K extends string,
-  E extends string = never,
->(
+export function splitArticleSegments<K extends string, E extends string = never>(
   html: string,
   diagrams: Record<K, DiagramSpec>,
   extraTokens: readonly E[] = [],
@@ -34,19 +31,20 @@ export function splitArticleSegments<
   const allTokens = [...extraTokens, ...diagramKeys];
   if (allTokens.length === 0) {
     const trimmed = html.trim();
-    return trimmed ? [{ type: "html", html: trimmed }] : [];
+    return trimmed ? [{ type: "html", key: "prose-0", html: trimmed }] : [];
   }
 
   const markerRe = new RegExp(`<!--\\s*(${allTokens.join("|")})\\s*-->`, "g");
   const extraSet = new Set<string>(extraTokens);
   const segments: ArticleSegment<K, E>[] = [];
   let lastIndex = 0;
+  let proseCount = 0;
 
   for (const match of html.matchAll(markerRe)) {
     const index = match.index ?? 0;
     const before = html.slice(lastIndex, index).trim();
     if (before) {
-      segments.push({ type: "html", html: before });
+      segments.push({ type: "html", key: `prose-${proseCount++}`, html: before });
     }
 
     const token = match[1];
@@ -70,7 +68,7 @@ export function splitArticleSegments<
 
   const tail = html.slice(lastIndex).trim();
   if (tail) {
-    segments.push({ type: "html", html: tail });
+    segments.push({ type: "html", key: `prose-${proseCount++}`, html: tail });
   }
 
   return segments;

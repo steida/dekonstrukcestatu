@@ -9,19 +9,13 @@ interface BlogStreamItemProps {
   children?: ReactNode;
 }
 
-export const BlogStreamItem: FC<BlogStreamItemProps> = ({
-  entry,
-  variant,
-  children,
-}) => {
+export const BlogStreamItem: FC<BlogStreamItemProps> = ({ entry, variant, children }) => {
   const isHome = variant === "home";
   const Tag = isHome ? "li" : "article";
   const Heading = isHome ? "h3" : "h2";
   const headingClass = isHome ? "ds-h3" : "ds-h2";
 
-  const category = isHome
-    ? (entry.home?.category ?? entry.doc.category)
-    : entry.doc.category;
+  const category = isHome ? (entry.home?.category ?? entry.doc.category) : entry.doc.category;
   const description = isHome
     ? (entry.home?.description ?? entry.doc.description)
     : entry.doc.description;
@@ -30,26 +24,28 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({
   return (
     <Tag className="ds-stream__item">
       <div className="ds-meta">
-        <time dateTime={entry.doc.isoDate}><Cz>{entry.doc.date}</Cz></time>
+        <time dateTime={entry.doc.isoDate}>
+          <Cz>{entry.doc.date}</Cz>
+        </time>
         <span aria-hidden="true">/</span>
-        <span className="ds-meta__accent"><Cz>{category}</Cz></span>
+        <span className="ds-meta__accent">
+          <Cz>{category}</Cz>
+        </span>
       </div>
       <Heading className={headingClass}>
         <Link href={entry.doc.url} className="ds-title-link">
           <Cz>{entry.doc.title}</Cz>
         </Link>
       </Heading>
-      <p className="ds-body"><Cz>{description}</Cz></p>
+      <p className="ds-body">
+        <Cz>{description}</Cz>
+      </p>
       <div className="ds-stream__links">
         <Link href={entry.doc.url} className="ds-card__action-primary ds-bl">
           <Cz>{entry.primaryLabel}</Cz> <span aria-hidden="true">→</span>
         </Link>
         {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="ds-card__action-secondary ds-bl"
-          >
+          <Link key={link.href} href={link.href} className="ds-card__action-secondary ds-bl">
             <Cz>{link.label}</Cz>
           </Link>
         ))}

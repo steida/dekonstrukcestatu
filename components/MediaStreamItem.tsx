@@ -10,12 +10,7 @@ interface MediaStreamItemProps {
   headingAs?: "h2" | "h3";
 }
 
-export const MediaStreamItem: FC<MediaStreamItemProps> = ({
-  item,
-  variant,
-  index,
-  headingAs,
-}) => {
+export const MediaStreamItem: FC<MediaStreamItemProps> = ({ item, variant, index, headingAs }) => {
   const isHome = variant === "home";
   const Heading = headingAs ?? (isHome ? "h3" : "h2");
   const note = isHome ? (item.homeNote ?? item.note) : item.note;
@@ -24,15 +19,17 @@ export const MediaStreamItem: FC<MediaStreamItemProps> = ({
   const content = (
     <>
       <div className="ds-meta">
-        <span className="ds-meta__accent"><Cz>{item.outlet}</Cz></span>
+        <span className="ds-meta__accent">
+          <Cz>{item.outlet}</Cz>
+        </span>
         <span aria-hidden="true">/</span>
-        <time dateTime={item.dateIso}><Cz>{item.date}</Cz></time>
+        <time dateTime={item.dateIso}>
+          <Cz>{item.date}</Cz>
+        </time>
       </div>
       <Heading className="ds-h3">
         <ExternalLink href={item.href} className="ds-title-link">
-          <span lang={item.titleLang}>
-            {item.titleLang ? item.title : <Cz>{item.title}</Cz>}
-          </span>
+          <span lang={item.titleLang}>{item.titleLang ? item.title : <Cz>{item.title}</Cz>}</span>
         </ExternalLink>
       </Heading>
       {(note || extras.length > 0) && (

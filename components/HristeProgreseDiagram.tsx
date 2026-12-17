@@ -82,18 +82,14 @@ function taxCzk(inc: number, xYear: number, yRate: number): number {
   return Math.max(0, ((inc - xYear) * yRate) / 100);
 }
 
-function buildCurvePath(xYear: number, yRate: number): {
+function buildCurvePath(
+  xYear: number,
+  yRate: number,
+): {
   line: string;
   area: string;
 } {
-  const samples = new Set<number>([
-    0,
-    100_000,
-    200_000,
-    400_000,
-    800_000,
-    INC_MAX,
-  ]);
+  const samples = new Set<number>([0, 100_000, 200_000, 400_000, 800_000, INC_MAX]);
   if (xYear > 0) {
     samples.add(xYear);
     for (let k = 1; k <= 16; k++) {
@@ -106,7 +102,7 @@ function buildCurvePath(xYear: number, yRate: number): {
     const inc = LOG_SHIFT * (Math.exp(t * LOG_DENOM) - 1);
     samples.add(inc);
   }
-  const sorted = Array.from(samples).sort((a, b) => a - b);
+  const sorted = Array.from(samples).toSorted((a, b) => a - b);
   const pts = sorted.map((inc) => ({
     x: sx(inc),
     y: sy(effPct(inc, xYear, yRate)),
@@ -169,9 +165,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
   const rangeXRef = useRef<HTMLInputElement | null>(null);
   const rangeYRef = useRef<HTMLInputElement | null>(null);
   const targetParamsRef = useRef(targetParams);
-  targetParamsRef.current = targetParams;
   const currentParamsRef = useRef(animParams);
-  currentParamsRef.current = animParams;
   const rafRef = useRef<number | null>(null);
 
   const curveGeometry = useMemo(
@@ -233,10 +227,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
         const x = X0 + t * (X1 - X0);
         const y = Y0 - (effPct(inc, xYear, yRate) / Y_MAX_PCT) * (Y0 - Y_TOP);
         const fade = t < 0.06 ? t / 0.06 : t > 0.94 ? (1 - t) / 0.06 : 1;
-        node.setAttribute(
-          "transform",
-          `translate(${x.toFixed(2)} ${y.toFixed(2)})`,
-        );
+        node.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
         node.style.opacity = fade.toFixed(3);
       }
       rafId = requestAnimationFrame(tick);
@@ -253,10 +244,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
     };
 
     let io: IntersectionObserver | null = null;
-    if (
-      typeof IntersectionObserver !== "undefined" &&
-      figureRef.current !== null
-    ) {
+    if (typeof IntersectionObserver !== "undefined" && figureRef.current !== null) {
       io = new IntersectionObserver(
         (entries) => {
           inView = entries.some((entry) => entry.isIntersecting);
@@ -323,8 +311,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
       const start = { ...currentParamsRef.current };
       if (
         reducedMotion ||
-        (Math.abs(start.xYear - preset.xYear) < 1 &&
-          Math.abs(start.yRate - preset.yRate) < 0.001)
+        (Math.abs(start.xYear - preset.xYear) < 1 && Math.abs(start.yRate - preset.yRate) < 0.001)
       ) {
         currentParamsRef.current = nextTarget;
         setAnimParams(nextTarget);
@@ -390,10 +377,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
       const aboveY = r2(Math.min(py - 16, Y0 - 26));
       const lineReaches = px - 10 >= xPos - 4;
       const hitsAsym =
-        lineReaches &&
-        animParams.xYear > 0 &&
-        aboveY - 20 < yAsym &&
-        yAsym < aboveY + 9;
+        lineReaches && animParams.xYear > 0 && aboveY - 20 < yAsym && yAsym < aboveY + 9;
       if (hitsAsym) {
         if (!isMorphing && py + 33 <= Y0 - 8) {
           // Flip cleanly below-right of the dot (strictly under the rising curve)
@@ -425,12 +409,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
       : `X = ${Math.round(targetParams.xYear / 1000)} tis. Kč/rok, Y = ${targetParams.yRate} %`;
 
   return (
-    <figure
-      ref={figureRef}
-      id={anchorId}
-      className="ds-figure"
-      aria-describedby={descId}
-    >
+    <figure ref={figureRef} id={anchorId} className="ds-figure" aria-describedby={descId}>
       <div className="ds-diagram-controls ds-narrow">
         <div className="ds-diagram-sliders">
           <div className="ds-diagram-slider">
@@ -438,9 +417,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               <label htmlFor={rangeXId} className="ds-diagram-slider__label">
                 <Cz>{"Nezdanitelné minimum\u00A0X"}</Cz>
               </label>
-              <span className="ds-diagram-slider__value">
-                {fmtXValue(targetParams.xYear)}
-              </span>
+              <span className="ds-diagram-slider__value">{fmtXValue(targetParams.xYear)}</span>
             </div>
             <input
               ref={rangeXRef}
@@ -465,9 +442,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               <label htmlFor={rangeYId} className="ds-diagram-slider__label">
                 Y
               </label>
-              <span className="ds-diagram-slider__value">
-                {targetParams.yRate} %
-              </span>
+              <span className="ds-diagram-slider__value">{targetParams.yRate} %</span>
             </div>
             <input
               ref={rangeYRef}
@@ -488,24 +463,17 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
           </div>
         </div>
 
-        <div
-          className="ds-diagram-presets"
-          role="group"
-          aria-label="Rychlé příklady"
-        >
+        <div className="ds-diagram-presets" role="group" aria-label="Rychlé příklady">
           {PRESETS.map((preset) => {
             const isActive =
-              targetParams.xYear === preset.xYear &&
-              targetParams.yRate === preset.yRate;
+              targetParams.xYear === preset.xYear && targetParams.yRate === preset.yRate;
             return (
               <button
                 key={preset.key}
                 type="button"
                 aria-pressed={isActive}
                 className={
-                  isActive
-                    ? "ds-diagram-preset ds-diagram-preset--active"
-                    : "ds-diagram-preset"
+                  isActive ? "ds-diagram-preset ds-diagram-preset--active" : "ds-diagram-preset"
                 }
                 onClick={() => applyPreset(preset)}
               >
@@ -631,39 +599,14 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
           <defs>
             <linearGradient id={washId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="var(--b-blue)" stopOpacity="0.16" />
-              <stop
-                offset="100%"
-                stopColor="var(--b-blue)"
-                stopOpacity="0.02"
-              />
+              <stop offset="100%" stopColor="var(--b-blue)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
           {/* Structural Swiss rules */}
-          <line
-            x1="28"
-            y1="64"
-            x2="1572"
-            y2="64"
-            stroke="var(--border-strong)"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="28"
-            y1="622"
-            x2="1572"
-            y2="622"
-            stroke="var(--border)"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="1086"
-            y1="64"
-            x2="1086"
-            y2="622"
-            stroke="var(--border)"
-            strokeWidth="1.2"
-          />
+          <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" strokeWidth="1.5" />
+          <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" strokeWidth="1.5" />
+          <line x1="1086" y1="64" x2="1086" y2="622" stroke="var(--border)" strokeWidth="1.2" />
 
           {/* Header */}
           <text x="28" y="44" className="hp-eyebrow">
@@ -675,14 +618,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
 
           {/* Chart Legend strip (IBM Plex Sans, 20 px) */}
           <g>
-            <line
-              x1="118"
-              y1="93"
-              x2="150"
-              y2="93"
-              stroke="var(--b-blue)"
-              strokeWidth="4.5"
-            />
+            <line x1="118" y1="93" x2="150" y2="93" stroke="var(--b-blue)" strokeWidth="4.5" />
             <text x="160" y="99" className="hp-legend hp-legend-primary">
               Kolik % z příjmu stát bere
             </text>
@@ -701,14 +637,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               Y
             </text>
 
-            <rect
-              x="580"
-              y="86"
-              width="24"
-              height="14"
-              fill="var(--b-yellow)"
-              fillOpacity="0.88"
-            />
+            <rect x="580" y="86" width="24" height="14" fill="var(--b-yellow)" fillOpacity="0.88" />
             <text x="614" y="99" className="hp-legend">
               Nezdanitelné minimum X
             </text>
@@ -728,26 +657,14 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                     stroke={pct === 0 ? "var(--ink)" : "var(--border)"}
                     strokeWidth={pct === 0 ? 2 : 1}
                   />
-                  <text
-                    x="104"
-                    y={y + 7}
-                    textAnchor="end"
-                    className="hp-tick"
-                  >
+                  <text x="104" y={y + 7} textAnchor="end" className="hp-tick">
                     {pct} %
                   </text>
                 </g>
               );
             })}
 
-            <line
-              x1={X0}
-              y1={Y0}
-              x2={X0}
-              y2="540"
-              stroke="var(--ink)"
-              strokeWidth="1.5"
-            />
+            <line x1={X0} y1={Y0} x2={X0} y2="540" stroke="var(--ink)" strokeWidth="1.5" />
             <text x={X0} y="566" textAnchor="middle" className="hp-tick">
               0
             </text>
@@ -758,14 +675,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               const anchor = isEnd ? "end" : "middle";
               return (
                 <g key={tk.label}>
-                  <line
-                    x1={x}
-                    y1={Y0}
-                    x2={x}
-                    y2="540"
-                    stroke="var(--ink)"
-                    strokeWidth="1.5"
-                  />
+                  <line x1={x} y1={Y0} x2={x} y2="540" stroke="var(--ink)" strokeWidth="1.5" />
                   <text
                     x={x}
                     y="566"
@@ -778,14 +688,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               );
             })}
 
-            <line
-              x1={X0}
-              y1={Y_TOP}
-              x2={X0}
-              y2={Y0}
-              stroke="var(--ink)"
-              strokeWidth="2"
-            />
+            <line x1={X0} y1={Y_TOP} x2={X0} y2={Y0} stroke="var(--ink)" strokeWidth="2" />
             <text
               x="30"
               y="330"
@@ -795,12 +698,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
             >
               STÁT BERE Z PŘÍJMU (%)
             </text>
-            <text
-              x="587"
-              y="606"
-              textAnchor="middle"
-              className="hp-axis-label"
-            >
+            <text x="587" y="606" textAnchor="middle" className="hp-axis-label">
               ROČNÍ PŘÍJEM (KČ)
             </text>
           </g>
@@ -828,12 +726,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
             strokeDasharray="6 5"
             strokeOpacity="0.65"
           />
-          <text
-            x={X1}
-            y={r2(yAsym - 19)}
-            textAnchor="end"
-            className="hp-plot-val hp-halo"
-          >
+          <text x={X1} y={r2(yAsym - 19)} textAnchor="end" className="hp-plot-val hp-halo">
             Y = {roundedY} %
           </text>
 
@@ -874,12 +767,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
           {/* Continuous Bauhaus bead gliding along the live blue curve */}
           <g ref={beadRef} className="hp-anim-dot">
             <circle r="10.5" fill="var(--b-blue)" fillOpacity="0.16" />
-            <circle
-              r="5.6"
-              fill="var(--b-yellow)"
-              stroke="var(--b-blue)"
-              strokeWidth="2.4"
-            />
+            <circle r="5.6" fill="var(--b-yellow)" stroke="var(--b-blue)" strokeWidth="2.4" />
           </g>
 
           {/* RIGHT SPECIFICATION COLUMN: single unified Swiss card (x=1108..1572) */}
@@ -910,25 +798,13 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
             <text x="1128" y="200" className="hp-table-head">
               PŘÍJEM
             </text>
-            <text
-              x="1372"
-              y="200"
-              textAnchor="end"
-              className="hp-table-head hp-table-head-rate"
-            >
+            <text x="1372" y="200" textAnchor="end" className="hp-table-head hp-table-head-rate">
               STÁT BERE
             </text>
             <text x="1552" y="200" textAnchor="end" className="hp-table-head">
               KČ / ROK
             </text>
-            <line
-              x1="1128"
-              y1="224"
-              x2="1552"
-              y2="224"
-              stroke="var(--border)"
-              strokeWidth="1"
-            />
+            <line x1="1128" y1="224" x2="1552" y2="224" stroke="var(--border)" strokeWidth="1" />
 
             {/* 4 live story rows */}
             {livePoints.map((pt, i) => {
@@ -948,20 +824,10 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                   <text x="1128" y={ry} className="hp-table-income">
                     {pt.label}
                   </text>
-                  <text
-                    x="1372"
-                    y={ry}
-                    textAnchor="end"
-                    className="hp-table-rate"
-                  >
+                  <text x="1372" y={ry} textAnchor="end" className="hp-table-rate">
                     {fmtPct(pt.pct)}
                   </text>
-                  <text
-                    x="1552"
-                    y={ry}
-                    textAnchor="end"
-                    className="hp-table-tax"
-                  >
+                  <text x="1552" y={ry} textAnchor="end" className="hp-table-tax">
                     {fmtTax(pt.tax)}
                   </text>
                 </g>
@@ -972,9 +838,8 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {targetHeadline}: 200 tis. {fmtPct(targetRates[0])}, 400 tis.{" "}
-        {fmtPct(targetRates[1])}, 800 tis. {fmtPct(targetRates[2])}, 2 mil.{" "}
-        {fmtPct(targetRates[3])}.
+        {targetHeadline}: 200 tis. {fmtPct(targetRates[0])}, 400 tis. {fmtPct(targetRates[1])}, 800
+        tis. {fmtPct(targetRates[2])}, 2 mil. {fmtPct(targetRates[3])}.
       </p>
       <p id={descId} hidden>
         {description}

@@ -105,10 +105,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "Nezdanitelné minimum X" },
           " – do něj se z příjmu neplatí žádná daň.",
         ],
-        [
-          { type: "strong", text: "Jednotná daň Y" },
-          " – kolik % si vezme stát.",
-        ],
+        [{ type: "strong", text: "Jednotná daň Y" }, " – kolik % si vezme stát."],
         [{ type: "strong", text: "Jednotná DPH" }, " – bez snížených sazeb."],
         [
           { type: "strong", text: "Odpočet na každé dítě" },
@@ -118,10 +115,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "Pevná platba za zdravotnictví" },
           " – místo zdravotního odvodu měsíční cena péče stejná pro každého dospělého (kdo na ni nemá, tomu ji adresně doplatí stát).",
         ],
-        [
-          { type: "strong", text: "Platba za zdravotnictví dítěte" },
-          " – zlomek platby dospělého.",
-        ],
+        [{ type: "strong", text: "Platba za zdravotnictví dítěte" }, " – zlomek platby dospělého."],
         [
           { type: "strong", text: "Důchodová daň" },
           " – místo sociálního odvodu: kolik se vybere nad X, tolik se rovným dílem rozdělí mezi důchodce.",
@@ -368,10 +362,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
   ],
 };
 
-function renderInlineMarkdown(
-  nodes: readonly InlineNode[],
-  siteUrl: string,
-): string {
+function renderInlineMarkdown(nodes: readonly InlineNode[], siteUrl: string): string {
   const base = siteUrl.replace(/\/+$/, "");
   return nodes
     .map((node) => {
@@ -396,9 +387,7 @@ function renderIntroBlockMarkdown(block: IntroBlock, siteUrl: string): string {
     return renderInlineMarkdown(block.nodes, siteUrl);
   }
   if (block.type === "ul") {
-    return block.items
-      .map((item) => `- ${renderInlineMarkdown(item, siteUrl)}`)
-      .join("\n");
+    return block.items.map((item) => `- ${renderInlineMarkdown(item, siteUrl)}`).join("\n");
   }
   return block.items
     .map((item, idx) => `${idx + 1}. ${renderInlineMarkdown(item, siteUrl)}`)
@@ -406,9 +395,7 @@ function renderIntroBlockMarkdown(block: IntroBlock, siteUrl: string): string {
 }
 
 function inlineNodesToPlain(nodes: readonly InlineNode[]): string {
-  return nodes
-    .map((node) => (typeof node === "string" ? node : node.text))
-    .join("");
+  return nodes.map((node) => (typeof node === "string" ? node : node.text)).join("");
 }
 
 export function getImplementaceReadingMinutes(): number {
@@ -459,10 +446,7 @@ export function renderImplementaceMarkdown(
     .join("\n\n");
 
   const itemsMd = roadmapItems
-    .map(
-      (item) =>
-        `### ${item.code} – ${item.title}\n${renderInlineMarkdown(item.body, siteUrl)}`,
-    )
+    .map((item) => `### ${item.code} – ${item.title}\n${renderInlineMarkdown(item.body, siteUrl)}`)
     .join("\n\n");
 
   return [

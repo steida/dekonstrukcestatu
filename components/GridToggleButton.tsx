@@ -1,31 +1,25 @@
 "use client";
 
-import { type FC, useEffect, useState } from "react";
-import { GRID_CHANGE_EVENT, readStoredGridEnabled } from "./GridOverlay";
+import { type FC, useSyncExternalStore } from "react";
+import { getGridEnabledSnapshot, subscribeGridState } from "./GridOverlay";
+
+const getServerGridEnabled = () => false;
 
 export const GridToggleButton: FC<{
   showLabel?: string;
   hideLabel?: string;
 }> = ({ showLabel = "Zobrazit mřížku", hideLabel = "Skrýt mřížku" }) => {
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    setEnabled(readStoredGridEnabled());
-    const onGridChange = (e: Event) => {
-      const detail = (e as CustomEvent<{ enabled?: boolean }>).detail;
-      setEnabled(Boolean(detail?.enabled));
-    };
-    window.addEventListener(GRID_CHANGE_EVENT, onGridChange);
-    return () => window.removeEventListener(GRID_CHANGE_EVENT, onGridChange);
-  }, []);
+  const enabled = useSyncExternalStore(
+    subscribeGridState,
+    getGridEnabledSnapshot,
+    getServerGridEnabled,
+  );
 
   return (
     <button
       type="button"
       data-grid-toggle="true"
-      className={
-        enabled ? "ds-btn-sm ds-btn-sm--active no-print" : "ds-btn-sm no-print"
-      }
+      className={enabled ? "ds-btn-sm ds-btn-sm--active no-print" : "ds-btn-sm no-print"}
     >
       {enabled ? hideLabel : showLabel}
     </button>

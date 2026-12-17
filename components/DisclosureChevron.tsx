@@ -9,10 +9,6 @@ export const DisclosureChevron: FC = () => (
     className="ds-disclosure__chevron"
     aria-hidden="true"
   >
-    <path
-      d="m5 7.5 5 5 5-5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+    <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );

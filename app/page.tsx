@@ -5,21 +5,14 @@ import { BlogStreamItem } from "@/components/BlogStreamItem";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
 import { HeroHeading } from "@/components/HeroHeading";
-import {
-  AUTHOR_PERSON_LD,
-  JsonLd,
-  ORGANIZATION_LD,
-  WEBSITE_LD,
-} from "@/components/JsonLd";
+import { AUTHOR_PERSON_LD, JsonLd, ORGANIZATION_LD, WEBSITE_LD } from "@/components/JsonLd";
 import { MediaStreamItem } from "@/components/MediaStreamItem";
 import { BLOG_FEED } from "@/lib/blog-feed";
 import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { FEATURED_MEDIA } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildStaticPageMetadata(
-  getStaticPageMeta("/"),
-);
+export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/"));
 
 export default function HomePage() {
   const page = (
@@ -33,33 +26,29 @@ export default function HomePage() {
 
       {/* Editorial hero – 12-column typographic grid (8 cols statement + 3 cols portrait) */}
       <section className="ds-grid ds-hero">
-        <p className="ds-eyebrow ds-hero__eyebrow">
-          Nezávislý think&#8209;tank
-        </p>
+        <p className="ds-eyebrow ds-hero__eyebrow">Nezávislý think&#8209;tank</p>
 
         <div className="ds-hero__statement">
           <HeroHeading>
             <li className="ds-small">
-              <strong>V běžné řeči:</strong> Rozebrat složitý celek na části,
-              aby bylo vidět, jak funguje.
+              <strong>V běžné řeči:</strong> Rozebrat složitý celek na části, aby bylo vidět, jak
+              funguje.
             </li>
             <li className="ds-small">
-              <strong>Ve filozofii:</strong> Odhalit skryté předpoklady a
-              rozpory v tom, co se tváří jako samozřejmost.
+              <strong>Ve filozofii:</strong> Odhalit skryté předpoklady a rozpory v tom, co se tváří
+              jako samozřejmost.
             </li>
             <li className="ds-small">
-              <strong>V architektuře:</strong> Narušit zažitý řád a tvary, na
-              které si všichni zvykli jen ze setrvačnosti.
+              <strong>V architektuře:</strong> Narušit zažitý řád a tvary, na které si všichni
+              zvykli jen ze setrvačnosti.
             </li>
           </HeroHeading>
           <p className="ds-lead">
-            Máme problém. Ten problém je složitost státu. Stát se stal tak
-            složitým, že je téměř nemožné jej chápat, diskutovat, řídit. Když
-            jeden hlas rozhoduje o všem, nerozhoduje skoro o ničem.
+            Máme problém. Ten problém je složitost státu. Stát se stal tak složitým, že je téměř
+            nemožné jej chápat, diskutovat, řídit. Když jeden hlas rozhoduje o všem, nerozhoduje
+            skoro o ničem.
           </p>
-          <p className="ds-lead">
-            Cílem Dekonstrukce státu je stát&nbsp;zjednodušit.
-          </p>
+          <p className="ds-lead">Cílem Dekonstrukce státu je stát&nbsp;zjednodušit.</p>
         </div>
 
         <Link
@@ -72,10 +61,7 @@ export default function HomePage() {
               media="(max-width: 63.99em)"
               srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
             />
-            <source
-              srcSet="/images/daniel-steigerwald-hero.webp"
-              type="image/webp"
-            />
+            <source srcSet="/images/daniel-steigerwald-hero.webp" type="image/webp" />
             <img
               src="/images/daniel-steigerwald-hero.jpg"
               alt="Daniel Steigerwald – zakladatel think-tanku Dekonstrukce státu"
@@ -100,10 +86,7 @@ export default function HomePage() {
                 media="(min-width: 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               />
-              <source
-                srcSet="/images/daniel-steigerwald-avatar.webp"
-                type="image/webp"
-              />
+              <source srcSet="/images/daniel-steigerwald-avatar.webp" type="image/webp" />
               <img
                 src="/images/daniel-steigerwald.jpg"
                 alt=""
@@ -116,8 +99,7 @@ export default function HomePage() {
             </picture>
           </Link>
           <span>
-            Založil a píše{" "}
-            <strong className="ds-body--ink">Daniel Steigerwald</strong>
+            Založil a píše <strong className="ds-body--ink">Daniel Steigerwald</strong>
             {" – "}
             <Link href="/o-autorovi" className="ds-link">
               O autorovi &amp; Press Kit&#160;
@@ -132,9 +114,7 @@ export default function HomePage() {
         <div className="ds-section__head ds-section__head--ruled">
           <div>
             <h2 className="ds-h2">Publikace</h2>
-            <p className="ds-body">
-              Hlavní programové a výzkumné texty Dekonstrukce státu.
-            </p>
+            <p className="ds-body">Hlavní programové a výzkumné texty Dekonstrukce státu.</p>
           </div>
           <Link href="/publikace" className="ds-action-link ds-bl">
             Všechny publikace <span aria-hidden="true">→</span>
@@ -157,30 +137,20 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="ds-body">
-                  Dvě pohlednice, dva parametry (<strong>X</strong> a{" "}
-                  <strong>Y %</strong>). Jak by vypadal nejméně škodlivý daňový
-                  systém odolný vůči bipolární poruše státu – od modelu Halla a
-                  Rabushky až po ankap okénko.
+                  Dvě pohlednice, dva parametry (<strong>X</strong> a <strong>Y %</strong>). Jak by
+                  vypadal nejméně škodlivý daňový systém odolný vůči bipolární poruše státu – od
+                  modelu Halla a Rabushky až po ankap okénko.
                 </p>
               </div>
 
               <div className="ds-card__actions">
-                <Link
-                  href="/danova-reforma"
-                  className="ds-card__action-primary ds-bl"
-                >
+                <Link href="/danova-reforma" className="ds-card__action-primary ds-bl">
                   Číst publikaci <span aria-hidden="true">→</span>
                 </Link>
-                <Link
-                  href="/danova-reforma/doplneni"
-                  className="ds-card__action-secondary ds-bl"
-                >
+                <Link href="/danova-reforma/doplneni" className="ds-card__action-secondary ds-bl">
                   Doplnění #1–#10
                 </Link>
-                <Link
-                  href="/danova-reforma/vyzkum"
-                  className="ds-card__action-secondary ds-bl"
-                >
+                <Link href="/danova-reforma/vyzkum" className="ds-card__action-secondary ds-bl">
                   Studie (01–
                   {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
                 </Link>
@@ -223,8 +193,8 @@ export default function HomePage() {
                 </Link>
               </h3>
               <p className="ds-body">
-                Proč se stát nedá řídit jedním volebním hlasem, komu stát
-                doopravdy patří a jak jeho agendy postupně vrátit občanům.
+                Proč se stát nedá řídit jedním volebním hlasem, komu stát doopravdy patří a jak jeho
+                agendy postupně vrátit občanům.
               </p>
             </div>
             <Link href="/manifest" className="ds-card__action-primary ds-bl">
@@ -240,18 +210,15 @@ export default function HomePage() {
           <div>
             <h2 className="ds-h2">Blog</h2>
             <p className="ds-body">
-              Eseje, forenzní pitvy cizích studií a komentáře k aktuálním
-              návrhům.
+              Eseje, forenzní pitvy cizích studií a komentáře k aktuálním návrhům.
             </p>
           </div>
           <div className="ds-section__head-actions">
             <Link href="/blog" className="ds-action-link ds-bl">
               Vše na blogu <span aria-hidden="true">→</span>
             </Link>
-            <a
-              href="/rss.xml"
-              className="ds-action-link ds-action-link--muted ds-bl"
-            >
+            {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed served from public/ */}
+            <a href="/rss.xml" className="ds-action-link ds-action-link--muted ds-bl">
               RSS
             </a>
           </div>
@@ -288,9 +255,9 @@ export default function HomePage() {
               <p className="ds-eyebrow">Kniha</p>
               <h2 className="ds-h2">Kniha Dekonstrukce státu</h2>
               <p className="ds-body">
-                Rozpracovaný knižní projekt o složitosti státu a možnostech jeho
-                postupné dekonstrukce – jednotlivé kapitoly a výzkumné podklady
-                průběžně vycházejí otevřeně přímo tady na webu.
+                Rozpracovaný knižní projekt o složitosti státu a možnostech jeho postupné
+                dekonstrukce – jednotlivé kapitoly a výzkumné podklady průběžně vycházejí otevřeně
+                přímo tady na webu.
               </p>
               <p className="ds-body">
                 <ExternalLink
@@ -323,27 +290,19 @@ export default function HomePage() {
             <h2 className="ds-h2">Sledovat a číst zdroje</h2>
             <ul className="ds-links-list">
               <li className="ds-links-list__item ds-bl">
-                <ExternalLink
-                  href="https://x.com/dekonstrukcecz"
-                  className="ds-links-list__a"
-                >
+                <ExternalLink href="https://x.com/dekonstrukcecz" className="ds-links-list__a">
                   x.com/dekonstrukcecz
                 </ExternalLink>
                 <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;think&#8209;tank</span>{" "}
-                  (nové texty)
+                  <span className="ds-nowrap">–&#160;think&#8209;tank</span> (nové texty)
                 </span>
               </li>
               <li className="ds-links-list__item ds-bl">
-                <ExternalLink
-                  href="https://x.com/steidacz"
-                  className="ds-links-list__a"
-                >
+                <ExternalLink href="https://x.com/steidacz" className="ds-links-list__a">
                   x.com/steidacz
                 </ExternalLink>
                 <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;autor</span> (komentáře a
-                  diskuse)
+                  <span className="ds-nowrap">–&#160;autor</span> (komentáře a diskuse)
                 </span>
               </li>
               <li className="ds-links-list__item ds-bl">
@@ -354,11 +313,11 @@ export default function HomePage() {
                   github.com/steida/dekonstrukcestatu
                 </ExternalLink>
                 <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;otevřené</span> zdrojové
-                  texty
+                  <span className="ds-nowrap">–&#160;otevřené</span> zdrojové texty
                 </span>
               </li>
               <li className="ds-links-list__item ds-bl">
+                {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed served from public/ */}
                 <a href="/rss.xml" className="ds-links-list__a">
                   RSS kanál
                 </a>
@@ -378,9 +337,9 @@ export default function HomePage() {
             <p className="ds-eyebrow">Dobrovolná podpora</p>
             <h2 className="ds-h2">Podpořte nezávislý výzkum</h2>
             <p className="ds-body">
-              Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací,
-              grantů ani státních zakázek). Pokud vám texty a analýzy dávají
-              smysl, můžete mou práci podpořit dobrovolným příspěvkem.
+              Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací, grantů ani státních
+              zakázek). Pokud vám texty a analýzy dávají smysl, můžete mou práci podpořit
+              dobrovolným příspěvkem.
             </p>
           </div>
           <Link href="/podpora" className="ds-btn">

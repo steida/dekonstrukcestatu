@@ -8,18 +8,8 @@ interface ExternalLinkProps {
   children: ReactNode;
 }
 
-export const ExternalLink: FC<ExternalLinkProps> = ({
-  href,
-  className,
-  icon = "↗",
-  children,
-}) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={className}
-  >
+export const ExternalLink: FC<ExternalLinkProps> = ({ href, className, icon = "↗", children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
     {children}
     {icon && (
       <>

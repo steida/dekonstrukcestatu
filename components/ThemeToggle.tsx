@@ -1,15 +1,15 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { type FC, useEffect, useState } from "react";
+import { type FC, useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
 
 export const ThemeToggle: FC = () => {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(emptySubscribe, getClientMounted, getServerMounted);
 
   const isDark = mounted && resolvedTheme === "dark";
   const otherTheme = resolvedTheme === "dark" ? "light" : "dark";

@@ -36,15 +36,10 @@ export default async function DanovaReformaPage() {
 
   // Place TwoPostcards right after "Řešení na dvě pohlednice" (before "Ankap okénko"),
   // replacing the redundant <hr> between those two sections.
-  const splitMatch = html.match(
-    /(?:<hr\s*\/?>\s*)?(?=<h2\b[^>]*id="ankap-ok[eé]nko)/i,
-  );
+  const splitMatch = html.match(/(?:<hr\s*\/?>\s*)?(?=<h2\b[^>]*id="ankap-ok[eé]nko)/i);
   const splitIndex = splitMatch?.index ?? -1;
   const htmlBefore = splitIndex > 0 ? html.slice(0, splitIndex) : html;
-  const htmlAfter =
-    splitIndex > 0
-      ? html.slice(splitIndex + (splitMatch?.[0].length ?? 0))
-      : "";
+  const htmlAfter = splitIndex > 0 ? html.slice(splitIndex + (splitMatch?.[0].length ?? 0)) : "";
 
   const page = (
     <div className="ds-page">
@@ -82,30 +77,18 @@ export default async function DanovaReformaPage() {
 
         <TableOfContents items={toc} />
 
-        <div
-          className="ds-prose"
-          dangerouslySetInnerHTML={{ __html: htmlBefore }}
-        />
+        <div className="ds-prose" dangerouslySetInnerHTML={{ __html: htmlBefore }} />
 
         <TwoPostcards />
 
-        {htmlAfter && (
-          <div
-            className="ds-prose"
-            dangerouslySetInnerHTML={{ __html: htmlAfter }}
-          />
-        )}
+        {htmlAfter && <div className="ds-prose" dangerouslySetInnerHTML={{ __html: htmlAfter }} />}
 
-        <aside
-          aria-label="Implementace pro Česko"
-          className="ds-callout no-print"
-        >
+        <aside aria-label="Implementace pro Česko" className="ds-callout no-print">
           <p className="ds-body">
-            <strong>A jak tohle provést v praxi v Česku (uvnitř EU)?</strong>{" "}
-            Tento článek drží čisté první principy; živé pohlednice, kalkulačku
-            sedmi čísel pro rok 2026 (jednotná DPH od 15 %, zdravotnictví mimo
-            mzdu, důchodová daň) i zbývající právní a technické body najdete v
-            návrhu{" "}
+            <strong>A jak tohle provést v praxi v Česku (uvnitř EU)?</strong> Tento článek drží
+            čisté první principy; živé pohlednice, kalkulačku sedmi čísel pro rok 2026 (jednotná DPH
+            od 15 %, zdravotnictví mimo mzdu, důchodová daň) i zbývající právní a technické body
+            najdete v návrhu{" "}
             <Link href="/danova-reforma/implementace" className="ds-link">
               Implementace pro Česko <span aria-hidden="true">→</span>
             </Link>
@@ -113,10 +96,7 @@ export default async function DanovaReformaPage() {
         </aside>
 
         {/* Continuation links */}
-        <nav
-          aria-label="Pokračujte hlouběji"
-          className="ds-continuation no-print"
-        >
+        <nav aria-label="Pokračujte hlouběji" className="ds-continuation no-print">
           <p className="ds-eyebrow">Pokračujte hlouběji</p>
           <div className="ds-tile-grid ds-tile-grid--2">
             <Link href="/danova-reforma/doplneni" className="ds-tile">
@@ -127,9 +107,7 @@ export default async function DanovaReformaPage() {
             </Link>
 
             <Link href="/danova-reforma/vyzkum" className="ds-tile">
-              <div className="ds-eyebrow">
-                {VYZKUM_HR_STUDIES.length} podkladových studií
-              </div>
+              <div className="ds-eyebrow">{VYZKUM_HR_STUDIES.length} podkladových studií</div>
               <div className="ds-tile__title ds-bl">
                 Výzkum Hall–Rabushka (01–
                 {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}){" "}
@@ -140,10 +118,7 @@ export default async function DanovaReformaPage() {
         </nav>
 
         {/* Related blog essays */}
-        <nav
-          aria-label="Související na blogu"
-          className="ds-continuation no-print"
-        >
+        <nav aria-label="Související na blogu" className="ds-continuation no-print">
           <p className="ds-eyebrow">Související na blogu</p>
           <div className="ds-tile-grid ds-tile-grid--2">
             {RELATED_BLOG_DOCS.map((doc) => (

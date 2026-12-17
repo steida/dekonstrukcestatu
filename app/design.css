@@ -25,11 +25,7 @@
   --ds-max-w: 72rem;
   --ds-container: var(--ds-max-w);
   --ds-gutter: 1.5rem;
-  --ds-pad-x: clamp(
-    16px,
-    3vi,
-    24px
-  ); /* px bounds so large root font doesn't squeeze text */
+  --ds-pad-x: clamp(16px, 3vi, 24px); /* px bounds so large root font doesn't squeeze text */
   --ds-card-pad: clamp(
     16px,
     9.85px + 1.9231vi,
@@ -47,54 +43,18 @@
      recompute it if --ds-rlh-min/max or viewport bounds change. */
   --ds-rlh-min: 1.875rem;
   --ds-rlh-max: 2.0625rem;
-  --ds-rlh: round(
-    nearest,
-    clamp(var(--ds-rlh-min), 1.8029rem + 0.3606vi, var(--ds-rlh-max)),
-    1px
-  );
+  --ds-rlh: round(nearest, clamp(var(--ds-rlh-min), 1.8029rem + 0.3606vi, var(--ds-rlh-max)), 1px);
 
   /* Progressive-enhancement Utopia clamp() fallback computed from base * ratio^n
      (<1px max diff for older Safari 18 / Firefox ESR without progress()) */
-  --ds-step--2: clamp(
-    0.8398rem,
-    0.8548rem - 0.0208vi,
-    0.8507rem
-  ); /* 13.6 -> 13.4px */
-  --ds-step--1: clamp(
-    0.9783rem,
-    0.9604rem + 0.0891vi,
-    1.0246rem
-  ); /* 15.7 -> 16.4px */
-  --ds-step-0: clamp(
-    1.125rem,
-    1.0769rem + 0.2404vi,
-    1.25rem
-  ); /* 18.0 -> 20.0px */
-  --ds-step-1: clamp(
-    1.2937rem,
-    1.2048rem + 0.4447vi,
-    1.525rem
-  ); /* 20.7 -> 24.4px */
-  --ds-step-2: clamp(
-    1.4878rem,
-    1.3445rem + 0.7167vi,
-    1.8605rem
-  ); /* 23.8 -> 29.8px */
-  --ds-step-3: clamp(
-    1.711rem,
-    1.4961rem + 1.0747vi,
-    2.2698rem
-  ); /* 27.4 -> 36.3px */
-  --ds-step-4: clamp(
-    1.9676rem,
-    1.6593rem + 1.5414vi,
-    2.7692rem
-  ); /* 31.5 -> 44.3px */
-  --ds-step-5: clamp(
-    2.2628rem,
-    1.8337rem + 2.1454vi,
-    3.3784rem
-  ); /* 36.2 -> 54.1px */
+  --ds-step--2: clamp(0.8398rem, 0.8548rem - 0.0208vi, 0.8507rem); /* 13.6 -> 13.4px */
+  --ds-step--1: clamp(0.9783rem, 0.9604rem + 0.0891vi, 1.0246rem); /* 15.7 -> 16.4px */
+  --ds-step-0: clamp(1.125rem, 1.0769rem + 0.2404vi, 1.25rem); /* 18.0 -> 20.0px */
+  --ds-step-1: clamp(1.2937rem, 1.2048rem + 0.4447vi, 1.525rem); /* 20.7 -> 24.4px */
+  --ds-step-2: clamp(1.4878rem, 1.3445rem + 0.7167vi, 1.8605rem); /* 23.8 -> 29.8px */
+  --ds-step-3: clamp(1.711rem, 1.4961rem + 1.0747vi, 2.2698rem); /* 27.4 -> 36.3px */
+  --ds-step-4: clamp(1.9676rem, 1.6593rem + 1.5414vi, 2.7692rem); /* 31.5 -> 44.3px */
+  --ds-step-5: clamp(2.2628rem, 1.8337rem + 2.1454vi, 3.3784rem); /* 36.2 -> 54.1px */
 
   /* Reading measure: 56ch of body text. 1ch is the width of "0" (0.6em in
      IBM Plex Sans), so this is ~70 Czech characters per line. Shared by text,
@@ -162,13 +122,9 @@
 @supports (opacity: progress(100vi, 20rem, 72rem)) {
   :root {
     --ds-t: progress(100vi, var(--ds-min-w), var(--ds-max-w));
-    --ds-base: calc(
-      var(--ds-base-min) + (var(--ds-base-max) - var(--ds-base-min)) *
-        var(--ds-t)
-    );
+    --ds-base: calc(var(--ds-base-min) + (var(--ds-base-max) - var(--ds-base-min)) * var(--ds-t));
     --ds-ratio: calc(
-      var(--ds-ratio-min) + (var(--ds-ratio-max) - var(--ds-ratio-min)) *
-        var(--ds-t)
+      var(--ds-ratio-min) + (var(--ds-ratio-max) - var(--ds-ratio-min)) * var(--ds-t)
     );
     --ds-step--2: calc(var(--ds-base) * pow(var(--ds-ratio), -2));
     --ds-step--1: calc(var(--ds-base) * pow(var(--ds-ratio), -1));
@@ -1280,15 +1236,14 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 /* The underline spans the label only, not the side padding */
 .ds-subnav__link:hover {
   color: var(--ink);
-  background: linear-gradient(var(--border-strong) 0 0) bottom center /
-    calc(100% - 0.75rem) 2px no-repeat;
+  background: linear-gradient(var(--border-strong) 0 0) bottom center / calc(100% - 0.75rem) 2px
+    no-repeat;
 }
 
 .ds-subnav__link[data-active="true"] {
   font-weight: 600;
   color: var(--ink);
-  background: linear-gradient(var(--accent) 0 0) bottom center /
-    calc(100% - 0.75rem) 2px no-repeat;
+  background: linear-gradient(var(--accent) 0 0) bottom center / calc(100% - 0.75rem) 2px no-repeat;
 }
 
 .ds-version-tag {
@@ -1471,8 +1426,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   /* Keep the portrait locked to its closed-state height when the H1 definition
      list expands, so it stays aligned to the H1 cap-top without stretching or
      zooming in on the face. */
-  .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"])
-    .ds-hero__portrait-link {
+  .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
     align-self: start;
     height: var(--ds-portrait-locked-h, calc(7rlh + 0.5cap));
   }
@@ -1482,8 +1436,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
       margin-block-start: calc(2rlh - 1cap);
     }
 
-    .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"])
-      .ds-hero__portrait-link {
+    .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
       height: var(--ds-portrait-locked-h, calc(6rlh + 1cap));
     }
   }
@@ -1509,14 +1462,11 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 
 /* A list that ends its section hands the closing rule to the next section,
    so the two rules do not stack. */
-.ds-section:has(+ :is(.ds-section--ruled, .ds-section--strong)):has(
-    > .ds-stream:last-child
-  ) {
+.ds-section:has(+ :is(.ds-section--ruled, .ds-section--strong)):has(> .ds-stream:last-child) {
   padding-block-end: 0;
 }
 
-.ds-section:has(+ :is(.ds-section--ruled, .ds-section--strong))
-  > .ds-stream:last-child {
+.ds-section:has(+ :is(.ds-section--ruled, .ds-section--strong)) > .ds-stream:last-child {
   border-bottom: 0;
   --stream-under: var(--no-rule);
 }
@@ -3933,17 +3883,10 @@ article:has(.ds-prose--essay)
 @supports (text-box-trim: trim-both) {
   @media screen and (forced-colors: none) {
     .ds-prose li:has(> blockquote:last-child) + li,
-    .ds-prose
-      li:has(> :is(ul, ol):last-child > li:last-child > blockquote:last-child)
-      + li,
+    .ds-prose li:has(> :is(ul, ol):last-child > li:last-child > blockquote:last-child) + li,
     .ds-prose li > blockquote + .ds-list--spaced,
-    .ds-prose
-      li
-      > .ds-list--spaced:has(> li:last-child > blockquote:last-child)
-      + *,
-    .ds-prose
-      :is(ul, ol):has(> li:last-child > blockquote:last-child)
-      + :not(h2):not(h3) {
+    .ds-prose li > .ds-list--spaced:has(> li:last-child > blockquote:last-child) + *,
+    .ds-prose :is(ul, ol):has(> li:last-child > blockquote:last-child) + :not(h2):not(h3) {
       margin-block-start: 0;
     }
 
@@ -4296,7 +4239,7 @@ article:has(.ds-prose--essay)
    off the grid. Negative block margins on the (already inline-block, still
    breakable) .base boxes keep them out of the line height; the glyphs only
    use a little of the leading. */
-.ds-prose :not(.katex-display) > .katex .base {
+.ds-prose :not(.katex-display) > .katex :is(.base, .katex-base) {
   margin-block: -0.5em;
 }
 
@@ -4359,12 +4302,7 @@ article:has(.ds-prose--essay)
     border-left-color: var(--ink);
   }
 
-  :is(
-    .ds-card__actions,
-    .ds-footer-cta__bar,
-    .ds-banner-link,
-    .ds-header__mobile-row
-  ) {
+  :is(.ds-card__actions, .ds-footer-cta__bar, .ds-banner-link, .ds-header__mobile-row) {
     box-shadow: none;
     border-top: 1px solid var(--border);
   }
@@ -4382,13 +4320,7 @@ article:has(.ds-prose--essay)
     }
   }
 
-  :is(
-    .ds-header,
-    .ds-subnav,
-    .ds-section__head--ruled,
-    .ds-stream,
-    .ds-postcard__top
-  ) {
+  :is(.ds-header, .ds-subnav, .ds-section__head--ruled, .ds-stream, .ds-postcard__top) {
     box-shadow: none;
     border-bottom: 1px solid var(--border);
   }
@@ -4615,11 +4547,7 @@ span.ds-section-anchor {
     body:has([data-grid-overlay-root]) :is(.ds-h1, .ds-h1-hero) {
       position: relative;
       z-index: 20;
-      background-color: color-mix(
-        in srgb,
-        var(--ds-grid-mask-bg) 88%,
-        transparent
-      );
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
     }
 
     body:has([data-grid-overlay-root]) :is(.ds-h1, .ds-h1-hero)::before {
@@ -4628,11 +4556,7 @@ span.ds-section-anchor {
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
       background-size: 100% 1lh;
       background-position: left bottom;
     }
@@ -4654,11 +4578,7 @@ span.ds-section-anchor {
     body:has([data-grid-overlay-root]) .ds-h1 {
       position: relative;
       z-index: 20;
-      background-color: color-mix(
-        in srgb,
-        var(--ds-grid-mask-bg) 88%,
-        transparent
-      );
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
     }
 
     body:has([data-grid-overlay-root]) .ds-h1::before {
@@ -4667,11 +4587,7 @@ span.ds-section-anchor {
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
       background-size: 100% 1lh;
       background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
     }
@@ -4697,11 +4613,7 @@ span.ds-section-anchor {
       body:has([data-grid-overlay-root]) .ds-h1-hero {
         position: relative;
         z-index: 20;
-        background-color: color-mix(
-          in srgb,
-          var(--ds-grid-mask-bg) 88%,
-          transparent
-        );
+        background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
       }
 
       body:has([data-grid-overlay-root]) .ds-h1-hero::before {
@@ -4710,11 +4622,7 @@ span.ds-section-anchor {
         inset: 0;
         pointer-events: none;
         z-index: 1;
-        background-image: linear-gradient(
-          to bottom,
-          var(--ds-grid-local) 1px,
-          transparent 1px
-        );
+        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
         background-size: 100% 1lh;
         background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
       }
@@ -4745,29 +4653,18 @@ span.ds-section-anchor {
       :is(.ds-figure__caption, .ds-meta:not(.ds-disclosure__summary *)) {
       position: relative;
       z-index: 20;
-      background-color: color-mix(
-        in srgb,
-        var(--ds-grid-mask-bg) 88%,
-        transparent
-      );
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
     }
 
     /* Top-anchored (first baseline = var(--bl-lock) + 1cap = 1rlh, then +1lh per line) */
     body:has([data-grid-overlay-root])
-      :is(
-        .ds-figure__caption,
-        .ds-meta:not(.ds-disclosure__summary *)
-      )::before {
+      :is(.ds-figure__caption, .ds-meta:not(.ds-disclosure__summary *))::before {
       content: "";
       position: absolute;
       inset: var(--bl-lock) 0 0 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
       background-size: 100% 1lh;
       background-position: left 1cap;
     }
@@ -4776,9 +4673,7 @@ span.ds-section-anchor {
        including flex .ds-meta:has(> .ds-meta__rest) whose row-gap = 1lh - 1cap keeps all
        wrapped lines on exact 1lh steps upward from bottom: 0. */
     body:has([data-grid-overlay-root])
-      .ds-meta:not(.ds-disclosure__summary *):has(
-        + :is(h1, h2, h3, h4)
-      )::before {
+      .ds-meta:not(.ds-disclosure__summary *):has(+ :is(h1, h2, h3, h4))::before {
       inset: 0;
       background-position: left bottom;
     }
@@ -4799,41 +4694,23 @@ span.ds-section-anchor {
      thead th 1.35 bottom-aligned; active under @supports (calc-size)).
      Clip to content-box so repeating tiles never leak into cell padding. */
   @supports (height: calc-size(auto, size)) {
-    body:has([data-grid-overlay-root])
-      .ds-prose
-      .table-wrap[data-prose="true"] {
+    body:has([data-grid-overlay-root]) .ds-prose .table-wrap[data-prose="true"] {
       z-index: 20;
     }
 
-    body:has([data-grid-overlay-root])
-      .ds-prose
-      .table-wrap[data-prose="true"]
-      thead
-      th {
+    body:has([data-grid-overlay-root]) .ds-prose .table-wrap[data-prose="true"] thead th {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
       background-size: 100% 1lh;
       background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
       background-repeat: repeat-y;
     }
 
-    body:has([data-grid-overlay-root])
-      .ds-prose
-      .table-wrap[data-prose="true"]
-      tbody
-      td {
+    body:has([data-grid-overlay-root]) .ds-prose .table-wrap[data-prose="true"] tbody td {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
       background-size: 100% 1lh;
       background-position: left calc(0.5lh + var(--ds-grid-bl-off));
       background-repeat: repeat-y;
@@ -4851,16 +4728,10 @@ span.ds-section-anchor {
     outline-offset: -1px;
   }
 
-  body:has([data-grid-overlay-root])
-    .ds-sidebar__sticky
-    .ds-sidebar__group-label {
+  body:has([data-grid-overlay-root]) .ds-sidebar__sticky .ds-sidebar__group-label {
     background-origin: content-box;
     background-clip: content-box;
-    background-image: linear-gradient(
-      to bottom,
-      var(--ds-grid-local) 1px,
-      transparent 1px
-    );
+    background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
     background-size: 100% 1lh;
     background-position: left calc(0.5lh + var(--ds-grid-bl-off));
     background-repeat: repeat-y;
@@ -4899,9 +4770,7 @@ span.ds-section-anchor {
 
   /* Scrollers use inset dashed outline so the frame stays pinned during horizontal scroll */
   body:has([data-grid-overlay-root])
-    :is(.ds-figure__frame, .ds-prose .table-wrap, .ds-prose .katex-display):not(
-      :focus-visible
-    ) {
+    :is(.ds-figure__frame, .ds-prose .table-wrap, .ds-prose .katex-display):not(:focus-visible) {
     outline: 1px dashed var(--ds-grid-frame);
     outline-offset: -1px;
   }
@@ -4935,8 +4804,7 @@ span.ds-section-anchor {
     z-index: 20;
   }
 
-  body:has([data-grid-overlay-root])
-    :is(.ds-hero__portrait-link, .ds-payment__qr-frame) {
+  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-link, .ds-payment__qr-frame) {
     z-index: 20;
   }
 

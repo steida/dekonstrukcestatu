@@ -5,9 +5,7 @@ import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 type CopyStatus = "idle" | "copied" | "error";
 
 /** Copies text to the clipboard; the status falls back to "idle" after 2.5 s. */
-const useCopyToClipboard = (
-  text: string,
-): { status: CopyStatus; copy: () => Promise<void> } => {
+const useCopyToClipboard = (text: string): { status: CopyStatus; copy: () => Promise<void> } => {
   const [status, setStatus] = useState<CopyStatus>("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -33,9 +31,7 @@ const useCopyToClipboard = (
       throw new Error("Clipboard API unavailable");
     } catch {
       const prevFocus =
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null;
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
       try {
         const textarea = document.createElement("textarea");
         textarea.value = text;
@@ -110,9 +106,9 @@ export const CopyValue: FC<{
           )}
         </svg>
       </button>
-      <span role="status" aria-live="polite" className="sr-only">
+      <output className="sr-only" aria-live="polite">
         {statusAnnouncement}
-      </span>
+      </output>
     </>
   );
 };

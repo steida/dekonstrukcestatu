@@ -6,18 +6,12 @@ import { BANK_ACCOUNT } from "@/lib/payment";
 
 export const ArticleFooterCta: FC = () => (
   <Cz>
-    <aside
-      aria-label="Připomínky, kontakt a podpora výzkumu"
-      className="ds-footer-cta no-print"
-    >
+    <aside aria-label="Připomínky, kontakt a podpora výzkumu" className="ds-footer-cta no-print">
       <div className="ds-footer-cta__card ds-footer-cta__card--wide">
         <div>
-          <p className="ds-eyebrow ds-eyebrow--muted">
-            Připomínky, námitky a opravy
-          </p>
+          <p className="ds-eyebrow ds-eyebrow--muted">Připomínky, námitky a opravy</p>
           <p className="ds-body">
-            Našli jste chybu nebo máte námitku? Celý obsah webu je na
-            GitHubu&nbsp;– otevřete issue.
+            Našli jste chybu nebo máte námitku? Celý obsah webu je na GitHubu&nbsp;– otevřete issue.
           </p>
         </div>
         <div className="ds-footer-cta__bar ds-footer-cta__bar--inline">
@@ -42,8 +36,8 @@ export const ArticleFooterCta: FC = () => (
         <div>
           <p className="ds-eyebrow">Podcasty, debaty a přednášky</p>
           <p className="ds-body">
-            Chcete mě pozvat do podcastu nebo uspořádat přednášku o dekonstrukci
-            státu a&nbsp;daňové reformě?
+            Chcete mě pozvat do podcastu nebo uspořádat přednášku o dekonstrukci státu a&nbsp;daňové
+            reformě?
           </p>
         </div>
         <div className="ds-footer-cta__bar">
@@ -51,12 +45,11 @@ export const ArticleFooterCta: FC = () => (
             href="mailto:info@dekonstrukcestatu.cz"
             className="ds-links-list__a ds-footer__link--mono ds-bl"
           >
-            info@<wbr />dekonstrukcestatu.cz
+            info@
+            <wbr />
+            dekonstrukcestatu.cz
           </a>
-          <Link
-            href="/o-autorovi#press-kit"
-            className="ds-card__action-primary ds-bl"
-          >
+          <Link href="/o-autorovi#press-kit" className="ds-card__action-primary ds-bl">
             Press Kit&#160;<span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -64,19 +57,14 @@ export const ArticleFooterCta: FC = () => (
 
       <div className="ds-footer-cta__card">
         <div>
-          <p className="ds-eyebrow ds-eyebrow--muted">
-            Nezávislý výzkum bez peněz od státu
-          </p>
+          <p className="ds-eyebrow ds-eyebrow--muted">Nezávislý výzkum bez peněz od státu</p>
           <p className="ds-body">
-            Projekt vzniká bez jakýchkoli peněz od státu (dotací, veřejných
-            grantů i&nbsp;zakázek). Podpořit ho můžete dobrovolným bankovním
-            převodem.
+            Projekt vzniká bez jakýchkoli peněz od státu (dotací, veřejných grantů i&nbsp;zakázek).
+            Podpořit ho můžete dobrovolným bankovním převodem.
           </p>
         </div>
         <div className="ds-footer-cta__bar">
-          <span className="ds-footer__link--mono ds-body--ink ds-bl">
-            {BANK_ACCOUNT}
-          </span>
+          <span className="ds-footer__link--mono ds-body--ink ds-bl">{BANK_ACCOUNT}</span>
           <Link href="/podpora" className="ds-card__action-primary ds-bl">
             QR Platba a údaje&#160;<span aria-hidden="true">→</span>
           </Link>

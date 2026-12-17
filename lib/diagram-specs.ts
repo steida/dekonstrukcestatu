@@ -30,10 +30,7 @@ export const PROGRESE_POHLEDNICE_DIAGRAM: DiagramMeta = {
     "Interaktivní graf efektivního zdanění v procentech ceny práce (posunuté logaritmické měřítko) v roce 2026 pro stejný daňový výběr jako dnes bez DPH (DPH, spotřební a majetkové daně zůstávají v obou systémech beze změny). Červená křivka ukazuje čistý dnešní zákonný mzdový klín bezdětného zaměstnance bez DPH (daň z příjmu a povinné odvody zaměstnance i zaměstnavatele; pod minimální mzdou lineární model bez minimálního vyměřovacího základu zdravotního odvodu a bez DPP): začíná na 33,9 % od první koruny, na minimální mzdě (22 400 Kč hrubého, cena práce 29 971 Kč) činí 36,6 %, na průměrné (48 967 Kč hrubého, cena práce 65 518 Kč) 41,2 %, vrcholí na 45,7 % u stropu sociálních odvodů (195 868 Kč hrubého, cena práce 262 071 Kč) a při milionu hrubého (cena práce 1 138 575 Kč) klesá na 36,3 % – tedy níž než u minimální mzdy. Okrová vodorovná čára na 32,85 % ukazuje dnešní efektivní zdanění majitele firmy při výplatě zisku (21% daň z příjmu právnických osob + 15% srážková daň ze zbylých 79 %), tedy pod celou křivkou zaměstnance. Modrá křivka Daní na dvě pohlednice na téže bez-DPH bázi při stejném výběru jako dnes nese dnešní přímé daně a povinné odvody včetně firemní daně (daň z příjmu fyzických a právnických osob, sociální a zdravotní odvody celkem 1 920 mld. Kč hotovostně na očištěné základně 4 554 mld. Kč, Scénář 2C) a umožňuje kliknutím přepínat tři polohy pomoci lidem dole (minimum X v Kč/rok z roční ceny práce; na Pohlednici 2 platí firma tutéž sazbu Y): 01 Žádná (X = 0 Kč/rok, Y = 42,2 %: rovná vodorovná čára pro všechny i majitele firmy), 02 Jako dnes (X = 75 tis. Kč/rok, Y = 46,2 %: 0 % do 75 tis. Kč/rok, minimální mzda 36,6 %, průměr 41,8 %, strop sociálních odvodů 45,1 %, milion 45,9 %, majitel firmy 46,2 % – kopíruje střed dnešní křivky a napravuje oba extrémy) a 03 Velká (X = 250 tis. Kč/rok, Y = 59,2 %: 0 % do 250 tis. Kč/rok, minimální mzda 18,0 %, průměr 40,4 %, strop sociálních odvodů 54,5 %, milion 58,1 %, majitel firmy 59,2 %; nejde o návrh sazby, ale o účet za stejný výběr dnešních přímých daní a odvodů).",
 };
 
-export const DANOVA_PASMA_DIAGRAMS: Record<
-  DanovaPasmaDiagramKey,
-  DiagramSpec
-> = {
+export const DANOVA_PASMA_DIAGRAMS: Record<DanovaPasmaDiagramKey, DiagramSpec> = {
   DIAGRAM_DNESNI_CESKO: {
     file: "dnesni-cesko-prace-a-firmy.svg",
     anchorId: "graf-dnesni-cesko",
@@ -75,10 +72,7 @@ export type ProcStatDaniDiagramKey =
   | "DIAGRAM_CESTA_POHLEDNICE"
   | "DIAGRAM_FISKALNI_MLHA";
 
-export const PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS: Record<
-  ProcStatDaniDiagramKey,
-  DiagramSpec
-> = {
+export const PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS: Record<ProcStatDaniDiagramKey, DiagramSpec> = {
   DIAGRAM_CESTA_KORUNY: {
     file: "cesta-koruny.svg",
     caption:
@@ -109,20 +103,15 @@ export const PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS: Record<
   },
   DIAGRAM_FISKALNI_MLHA: {
     file: "fiskalni-mlha.svg",
-    caption:
-      "Fiskální mlha vs. rozsvícená cenovka: stejný rozpočet, ale konečně na jednom řádku.",
+    caption: "Fiskální mlha vs. rozsvícená cenovka: stejný rozpočet, ale konečně na jednom řádku.",
     description:
       "Srovnání fiskální mlhy (dnes + PAQ) a rozsvícené cenovky v čistém modelu Daní na dvě pohlednice. Vlevo (Účet rozsekaný na plátky): nahoře je vidět daň z příjmu (15 / 23 %), pod ní mizí v mlze sedm dalších dnešních vrstev (skryté odvody zaměstnavatele 33,8 %, odvody zaměstnance 11,6 %, DPH 12 / 21 % + spotřební daně, firemní daň 21 % + dividenda 15 %, daň z úroků ze spoření 15 %, každoroční daň z bytu a pozemku, inflace jako skrytá daň ze schodků a ČNB) a tři čárkované vrstvy PAQ (stropy na akcie, zlato, obrazy; exit tax při opuštění republiky; daň z dědictví a darů 23–40 %); vpravo stojí rámeček ? % skutečná cenovka a efekt: rozdělit účet na patnáct daní bolí méně – mlha chrání výdaje. Vpravo (Jediná viditelná cenovka): pohlednice Člověk ((Mzda − X) × Y %, úspory, majetek i dědictví 0 %), pohlednice Podnikání ((Tržby − náklady − mzdy) × Y %, 100% okamžitý odpis investic, vyplacený zisk majiteli 0 %), dva otočné knoflíky X (nezdanitelné minimum, 0 % do hranice X) a Y % (jednotná sazba Y %, celá cenovka na 1 řádku) a efekt: když každý vidí cenu státu, konečně začne debata o plýtvání.",
   },
 };
 
-export type DaneTypografieDiagramKey =
-  "DIAGRAM_REDUKCE" | "DIAGRAM_SCHODY" | "DIAGRAM_VYKRES";
+export type DaneTypografieDiagramKey = "DIAGRAM_REDUKCE" | "DIAGRAM_SCHODY" | "DIAGRAM_VYKRES";
 
-export const DANE_TYPOGRAFIE_DIAGRAMS: Record<
-  DaneTypografieDiagramKey,
-  DiagramSpec
-> = {
+export const DANE_TYPOGRAFIE_DIAGRAMS: Record<DaneTypografieDiagramKey, DiagramSpec> = {
   DIAGRAM_REDUKCE: {
     file: "redukce-chaosu.svg",
     caption: "Redukce na kostru: dvě pohlednice a čtyři konstanty.",
@@ -143,9 +132,7 @@ export const DANE_TYPOGRAFIE_DIAGRAMS: Record<
   },
 };
 
-function mergeDiagramSpecs(
-  ...groups: Record<string, DiagramMeta>[]
-): Record<string, DiagramMeta> {
+function mergeDiagramSpecs(...groups: Record<string, DiagramMeta>[]): Record<string, DiagramMeta> {
   const merged: Record<string, DiagramMeta> = {};
   for (const group of groups) {
     for (const [key, spec] of Object.entries(group)) {
@@ -158,13 +145,12 @@ function mergeDiagramSpecs(
   return merged;
 }
 
-export const ALL_DIAGRAMS_BY_ID: Record<string, DiagramMeta> =
-  mergeDiagramSpecs(
-    {
-      DIAGRAM_HRISTE_PROGRESE: HRISTE_PROGRESE_DIAGRAM,
-      DIAGRAM_PROGRESE_POHLEDNICE: PROGRESE_POHLEDNICE_DIAGRAM,
-    },
-    DANOVA_PASMA_DIAGRAMS,
-    PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS,
-    DANE_TYPOGRAFIE_DIAGRAMS,
-  );
+export const ALL_DIAGRAMS_BY_ID: Record<string, DiagramMeta> = mergeDiagramSpecs(
+  {
+    DIAGRAM_HRISTE_PROGRESE: HRISTE_PROGRESE_DIAGRAM,
+    DIAGRAM_PROGRESE_POHLEDNICE: PROGRESE_POHLEDNICE_DIAGRAM,
+  },
+  DANOVA_PASMA_DIAGRAMS,
+  PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS,
+  DANE_TYPOGRAFIE_DIAGRAMS,
+);

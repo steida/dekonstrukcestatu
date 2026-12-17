@@ -81,20 +81,11 @@ const RULES: ReadonlyArray<readonly [RegExp, string]> = [
   ],
   // d) Dates: "24. 11." and "24. 11. 2026".
   [/(?<=(?<![\p{N}.,])\p{N}{1,2}\.) (?=\p{N}{1,2}\.)/gu, NBSP],
-  [
-    /(?<=(?<![\p{N}.,])\p{N}{1,2}\.[  ]\p{N}{1,2}\.) (?=\p{N}{4}(?!\p{N}))/gu,
-    NBSP,
-  ],
+  [/(?<=(?<![\p{N}.,])\p{N}{1,2}\.[  ]\p{N}{1,2}\.) (?=\p{N}{4}(?!\p{N}))/gu, NBSP],
   // c) Thousands groups: "4 371", "1 234 567" (never glue 4+ digit years or decimals).
-  [
-    /(?<=(?:^|[^\p{N}.,])\p{N}{1,3}(?:[\u00A0 ]\p{N}{3})*) (?=\p{N}{3}(?!\p{N}))/gu,
-    NBSP,
-  ],
+  [/(?<=(?:^|[^\p{N}.,])\p{N}{1,3}(?:[\u00A0 ]\p{N}{3})*) (?=\p{N}{3}(?!\p{N}))/gu, NBSP],
   // b) Number and unit: "15 %", "4 371 Kč", "3 p. b.".
-  [
-    new RegExp(`(?<=\\p{N}) (?=(?:${NUMBER_UNITS})(?![\\p{L}\\p{N}]))`, "gu"),
-    NBSP,
-  ],
+  [new RegExp(`(?<=\\p{N}) (?=(?:${NUMBER_UNITS})(?![\\p{L}\\p{N}]))`, "gu"), NBSP],
   // b) A variable letter before a percent sign: "Y %".
   [/(?<=(?:^|[^\p{L}\p{N}])[A-Z]) (?=%)/gu, NBSP],
   // f) A punctuation dash never starts a line: "text – text", including the
@@ -123,8 +114,7 @@ export function czechNbsp(text: string): string {
  */
 export type HyphenWordPart = string | { word: string; className: string };
 
-const HYPHEN_TOKEN =
-  /^([„‚"'(\[«]*)(\p{L}+(?:-\p{L}+)+)([“”‘’"'()\].,;:!?…»]*)$/u;
+const HYPHEN_TOKEN = /^([„‚"'([«]*)(\p{L}+(?:-\p{L}+)+)([“”‘’"'()\].,;:!?…»]*)$/u;
 
 export function hyphenWordParts(text: string): HyphenWordPart[] {
   if (!text.includes("-")) return [text];
@@ -149,16 +139,7 @@ export function hyphenWordParts(text: string): HyphenWordPart[] {
   return parts;
 }
 
-const SKIP_TAGS = new Set([
-  "code",
-  "pre",
-  "kbd",
-  "samp",
-  "script",
-  "style",
-  "svg",
-  "math",
-]);
+const SKIP_TAGS = new Set(["code", "pre", "kbd", "samp", "script", "style", "svg", "math"]);
 
 // Table cells keep narrow columns wrappable (no one-letter prepositions or
 // hyphenated-word nowrap), while short numeric expressions stay glued so
@@ -195,26 +176,11 @@ const TABLE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
     NBSP,
   ],
   [/(?<=\p{N}) (?=Sb\.)/gu, NBSP],
-  [
-    /(?<=(?<!\p{L})(?:tis|mil|mld|bil)\.) (?=(?:Kč|EUR|USD|€)(?!\p{L}))/gu,
-    NBSP,
-  ],
+  [/(?<=(?<!\p{L})(?:tis|mil|mld|bil)\.) (?=(?:Kč|EUR|USD|€)(?!\p{L}))/gu, NBSP],
   [/(?<=(?<![\p{N}.,])\p{N}{1,2}\.) (?=\p{N}{1,2}\.)/gu, NBSP],
-  [
-    /(?<=(?<![\p{N}.,])\p{N}{1,2}\.[ \u00A0]\p{N}{1,2}\.) (?=\p{N}{4}(?!\p{N}))/gu,
-    NBSP,
-  ],
-  [
-    /(?<=(?:^|[^\p{N}.,])\p{N}{1,3}(?:[\u00A0 ]\p{N}{3})*) (?=\p{N}{3}(?!\p{N}))/gu,
-    NBSP,
-  ],
-  [
-    new RegExp(
-      `(?<=\\p{N}) (?=(?:${TABLE_NUMBER_UNITS})(?![\\p{L}\\p{N}]))`,
-      "gu",
-    ),
-    NBSP,
-  ],
+  [/(?<=(?<![\p{N}.,])\p{N}{1,2}\.[ \u00A0]\p{N}{1,2}\.) (?=\p{N}{4}(?!\p{N}))/gu, NBSP],
+  [/(?<=(?:^|[^\p{N}.,])\p{N}{1,3}(?:[\u00A0 ]\p{N}{3})*) (?=\p{N}{3}(?!\p{N}))/gu, NBSP],
+  [new RegExp(`(?<=\\p{N}) (?=(?:${TABLE_NUMBER_UNITS})(?![\\p{L}\\p{N}]))`, "gu"), NBSP],
   [/(?<=(?:^|[^\p{L}\p{N}])[A-Z]) (?=%)/gu, NBSP],
 ];
 
@@ -248,9 +214,7 @@ export function rehypeCzechNbsp() {
     const walk = (node: Root | Element, inCell: boolean) => {
       for (const child of node.children) {
         if (child.type === "text") {
-          child.value = inCell
-            ? czechTableNbsp(child.value)
-            : czechNbsp(child.value);
+          child.value = inCell ? czechTableNbsp(child.value) : czechNbsp(child.value);
         } else if (child.type === "element" && !isSkipped(child)) {
           walk(child, inCell || CELL_TAGS.has(child.tagName));
         }

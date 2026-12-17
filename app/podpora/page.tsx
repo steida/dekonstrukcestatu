@@ -57,10 +57,9 @@ export default function PodporaPage() {
           <p className="ds-eyebrow">Dobrovolná podpora · 0 Kč od státu</p>
           <h1 className="ds-h1">Podpořte Dekonstrukci státu</h1>
           <p className="ds-lead ds-lead--muted">
-            Dekonstrukce státu funguje bez jakýchkoli peněz od státu – bez
-            dotací, veřejných grantů i státních zakázek. Pokud vám analýzy,
-            fact-checky a návrhy reforem dávají smysl, můžete mou práci podpořit
-            dobrovolným bankovním převodem.
+            Dekonstrukce státu funguje bez jakýchkoli peněz od státu – bez dotací, veřejných grantů
+            i státních zakázek. Pokud vám analýzy, fact-checky a návrhy reforem dávají smysl, můžete
+            mou práci podpořit dobrovolným bankovním převodem.
           </p>
         </header>
 
@@ -84,9 +83,7 @@ export default function PodporaPage() {
             <dl className="ds-payment__dl">
               <div className="ds-payment__dl-row">
                 <dt className="ds-payment__dt ds-bl">Majitel účtu:</dt>
-                <dd className="ds-payment__dd ds-bl">
-                  Daniel Steigerwald (soukromý účet)
-                </dd>
+                <dd className="ds-payment__dd ds-bl">Daniel Steigerwald (soukromý účet)</dd>
               </div>
               <div className="ds-payment__dl-row">
                 <dt className="ds-payment__dt ds-bl">IBAN:</dt>
@@ -119,21 +116,16 @@ export default function PodporaPage() {
         </section>
 
         {/* Transparency: what support enables */}
-        <section
-          aria-labelledby="na-co-podpora-jde"
-          className="ds-section ds-section--ruled"
-        >
+        <section aria-labelledby="na-co-podpora-jde" className="ds-section ds-section--ruled">
           <h2 id="na-co-podpora-jde" className="ds-h2">
             Co vaše podpora umožňuje
           </h2>
           <ul className="ds-bullet-list">
             <li className="ds-body">
-              Čas na hloubkový výzkum, ověřování primárních dat a psaní nových
-              publikací i knihy.
+              Čas na hloubkový výzkum, ověřování primárních dat a psaní nových publikací i knihy.
             </li>
             <li className="ds-body">
-              Otevřený web – všechny texty jsou veřejně dostupné pod licencí CC
-              BY 4.0 na{" "}
+              Otevřený web – všechny texty jsou veřejně dostupné pod licencí CC BY 4.0 na{" "}
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
                 className="ds-link ds-link--ink"
@@ -147,11 +139,10 @@ export default function PodporaPage() {
 
           <p className="ds-body ds-subblock">
             Máte dotaz k podpoře nebo chcete probrat větší dar? Napište mi na{" "}
-            <a
-              href="mailto:info@dekonstrukcestatu.cz"
-              className="ds-link ds-link--mono"
-            >
-              info@<wbr />dekonstrukcestatu.cz
+            <a href="mailto:info@dekonstrukcestatu.cz" className="ds-link ds-link--mono">
+              info@
+              <wbr />
+              dekonstrukcestatu.cz
             </a>
             .
           </p>

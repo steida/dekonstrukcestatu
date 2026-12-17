@@ -4,12 +4,7 @@ import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import {
-  DEFAULT_OG_ALT,
-  DEFAULT_OG_IMAGE,
-  SITE_DESCRIPTION,
-  SITE_URL,
-} from "@/lib/documents";
+import { DEFAULT_OG_ALT, DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_URL } from "@/lib/documents";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -35,9 +30,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: {
     types: {
-      "application/rss+xml": [
-        { url: "/rss.xml", title: "Dekonstrukce státu (RSS)" },
-      ],
+      "application/rss+xml": [{ url: "/rss.xml", title: "Dekonstrukce státu (RSS)" }],
     },
   },
   openGraph: {

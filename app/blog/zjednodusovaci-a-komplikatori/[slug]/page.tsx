@@ -39,9 +39,7 @@ export default async function PitvaPaqChapterPage({
   const doc = getPitvaChapter(slug);
   if (!doc) notFound();
 
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
-    doc.filePath,
-  );
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(doc.filePath);
   const { prev, next } = getPrevNext(PITVA_PAQ_ALL, doc.url);
 
   return (

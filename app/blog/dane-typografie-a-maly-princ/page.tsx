@@ -21,9 +21,7 @@ export default async function BlogDaneTypografieMalyPrincPage() {
   );
 
   const heroSvg = readDiagramSvg("matylda-hlavicka.svg");
-  const segments = splitArticleSegments(html, DANE_TYPOGRAFIE_DIAGRAMS, [
-    "GRID_TOGGLE",
-  ] as const);
+  const segments = splitArticleSegments(html, DANE_TYPOGRAFIE_DIAGRAMS, ["GRID_TOGGLE"] as const);
 
   return (
     <div className="ds-page">
@@ -61,11 +59,11 @@ export default async function BlogDaneTypografieMalyPrincPage() {
           <TableOfContents items={toc} />
         </div>
 
-        {segments.map((segment, index) => {
+        {segments.map((segment) => {
           if (segment.type === "extra") {
             return (
               <div
-                key={`grid-${index}`}
+                key={segment.key}
                 className="ds-narrow ds-btn-row no-print"
                 style={{ marginBlock: "var(--v-1)" }}
               >
@@ -88,7 +86,7 @@ export default async function BlogDaneTypografieMalyPrincPage() {
 
           return (
             <div
-              key={`prose-${index}`}
+              key={segment.key}
               className="ds-narrow ds-prose ds-prose--essay"
               dangerouslySetInnerHTML={{ __html: segment.html }}
             />

@@ -1,17 +1,10 @@
 import type { MetadataRoute } from "next";
-import {
-  ALL_DOCS,
-  SITE_URL,
-  STATIC_SITE_PAGES,
-  type SitemapHub,
-} from "@/lib/documents";
+import { ALL_DOCS, SITE_URL, STATIC_SITE_PAGES, type SitemapHub } from "@/lib/documents";
 
 export const dynamic = "force-static";
 
 function maxIsoDate(dates: string[]): string {
-  return dates.reduce((latest, current) =>
-    current > latest ? current : latest,
-  );
+  return dates.reduce((latest, current) => (current > latest ? current : latest));
 }
 
 function docLastModified(doc: { isoDate: string; modifiedIsoDate?: string }) {

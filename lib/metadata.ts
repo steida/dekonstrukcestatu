@@ -35,11 +35,7 @@ export function buildPageMetadata({
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
-  const socialTitle = absoluteTitle
-    ? absoluteTitle
-    : title
-      ? title
-      : SITE_NAME;
+  const socialTitle = absoluteTitle ? absoluteTitle : title ? title : SITE_NAME;
   const imageType = image.endsWith(".png")
     ? "image/png"
     : image.endsWith(".webp")
@@ -54,9 +50,7 @@ export function buildPageMetadata({
     alternates: {
       ...(noIndex ? {} : { canonical: canonicalPath }),
       types: {
-        "application/rss+xml": [
-          { url: "/rss.xml", title: "Dekonstrukce státu (RSS)" },
-        ],
+        "application/rss+xml": [{ url: "/rss.xml", title: "Dekonstrukce státu (RSS)" }],
       },
     },
     ...(noIndex && canonicalPath !== "/404"
@@ -70,9 +64,7 @@ export function buildPageMetadata({
     openGraph: {
       type,
       locale: "cs_CZ",
-      ...(noIndex
-        ? {}
-        : { url: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}` }),
+      ...(noIndex ? {} : { url: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}` }),
       siteName: SITE_NAME,
       title: socialTitle,
       description,

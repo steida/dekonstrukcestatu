@@ -13,8 +13,7 @@ export interface SchemaEntityRef {
 }
 
 export interface SchemaCitation {
-  "@type":
-    "CreativeWork" | "Report" | "Article" | "NewsArticle" | "ScholarlyArticle";
+  "@type": "CreativeWork" | "Report" | "Article" | "NewsArticle" | "ScholarlyArticle";
   "@id"?: string;
   name: string;
   author?: { "@type": "Organization" | "Person"; name: string; url?: string }[];
@@ -22,8 +21,7 @@ export interface SchemaCitation {
   url: string;
 }
 
-export type LlmsSection =
-  "main" | "blog-essays" | "fact-checks" | "pitva-paq" | "danova-reforma";
+export type LlmsSection = "main" | "blog-essays" | "fact-checks" | "pitva-paq" | "danova-reforma";
 
 export type SitemapHub = "publikace" | "blog" | "vyzkum";
 
@@ -87,8 +85,7 @@ export const SITE_DESCRIPTION =
   "Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.";
 
 export const DEFAULT_OG_IMAGE = "/images/og-default.png";
-export const DEFAULT_OG_ALT =
-  "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda";
+export const DEFAULT_OG_ALT = "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda";
 
 const CHYTREJSI_DANE_PDF_URL =
   "https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf";
@@ -120,10 +117,7 @@ export const ENTITY_PROKOP: SchemaEntityRef = {
     name: "PAQ Research",
     url: "https://www.paqresearch.cz/",
   },
-  sameAs: [
-    "https://x.com/dan_prokop",
-    "https://www.linkedin.com/in/daniel-prokop-819b2035/",
-  ],
+  sameAs: ["https://x.com/dan_prokop", "https://www.linkedin.com/in/daniel-prokop-819b2035/"],
 };
 
 export const ENTITY_HALL_RABUSHKA: SchemaEntityRef = {
@@ -234,8 +228,7 @@ export const CITATION_PAQ_OSVC: SchemaCitation = {
 
 const OG_ALT_DANOVA_REFORMA =
   "Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici (Hall–Rabushka)";
-const OG_ALT_PITVA_PAQ =
-  "Forenzní audit studie Chytřejší daně (PAQ Research, CVF a IDEA)";
+const OG_ALT_PITVA_PAQ = "Forenzní audit studie Chytřejší daně (PAQ Research, CVF a IDEA)";
 
 const PITVA_PAQ_ABOUT: SchemaEntityRef[] = [
   ENTITY_CHYTREJSI_DANE,
@@ -295,8 +288,7 @@ export const DOPLNENI_DOC: DocMeta = {
   modifiedIsoDate: "2026-12-17",
   modifiedDate: "17. 12. 2026",
   ogImage: "/images/og-doplneni.png",
-  ogImageAlt:
-    "Doplnění k Daním na dvě pohlednice – odpovědi na klíčové námitky",
+  ogImageAlt: "Doplnění k Daním na dvě pohlednice – odpovědi na klíčové námitky",
   category: "Publikace",
   llmsSection: "danova-reforma",
   sitemapHub: "publikace",
@@ -352,8 +344,7 @@ export const CITATION_INLIST_MUSK: SchemaCitation = {
 export const FILMOVE_POBIDKY_MUSK_PANEK_DOC: DocMeta = {
   slug: "filmove-pobidky-musk-a-panek",
   shortTitle: "Filmové pobídky, Musk a Pánek",
-  title:
-    "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí",
+  title: "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí",
   seoTitle: "Filmové pobídky, Musk a Pánek: tři titulky, žádná pravda",
   description:
     "Přitom pravda není ani jedno. O filmových pobídkách, Elonu Muskovi, článku Inlistu a tom, proč současný stát neumí zjistit přání občanů.",
@@ -524,8 +515,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     seoTitle: "Audit Chytřejších daní · Kap. 1: Rámování",
     description:
       "Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.",
-    filePath:
-      "content/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy.md",
+    filePath: "content/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy.md",
     url: "/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
@@ -575,8 +565,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     seoTitle: "Audit Chytřejších daní · Kap. 3: Spotřeba",
     description:
       "Audit kap. 3 Chytřejších daní (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.",
-    filePath:
-      "content/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby.md",
+    filePath: "content/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby.md",
     url: "/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
@@ -601,8 +590,7 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     seoTitle: "Audit Chytřejších daní · Kap. 4: Majetek",
     description:
       "Audit kap. 4 Chytřejších daní (str. 136–182): daň z nemovitostí a cenové mapy pozemků, nelikvidita vlastníků, dědická daň, daň z bohatství a exit tax.",
-    filePath:
-      "content/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku.md",
+    filePath: "content/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku.md",
     url: "/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
@@ -648,13 +636,11 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
     slug: "06-metodika-a-obskurantismus",
     code: "06",
     shortTitle: "Metodika a obskurantismus",
-    title:
-      "Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
+    title: "Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
     seoTitle: "Audit Chytřejších daní · Kap. 6: Metodika",
     description:
       "Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.",
-    filePath:
-      "content/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus.md",
+    filePath: "content/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus.md",
     url: "/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus",
     date: "25. 11. 2026",
     isoDate: "2026-11-25",
@@ -728,8 +714,7 @@ export const PITVA_PAQ_SVARCSYSTEM: DocMeta = {
   slug: "fact-check-svarcsystem",
   code: "09",
   shortTitle: "Fact-check: Švarcsystém (PAQ)",
-  title:
-    "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
+  title: "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
   seoTitle: "Švarcsystém: fact-check studie PAQ Research",
   description:
     "Fact-check studie PAQ Research o švarcsystému: fantom „určené pracovní doby“, 10× chyba u HDP, data Eurostatu i proč stačí dobrovolný zákoník práce.",
@@ -766,13 +751,11 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     slug: "05-hr-mechanika-a-okrajove-pripady",
     code: "01",
     shortTitle: "Mechanika a okrajové případy",
-    title:
-      "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
+    title: "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
     seoTitle: "Hall–Rabushka 01: Mechanika rovné daně",
     description:
       "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
-    filePath:
-      "content/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.md",
+    filePath: "content/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.md",
     url: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
@@ -798,8 +781,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     seoTitle: "Hall–Rabushka 02: Praxe ve světě a historie",
     description:
       "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a administrativních nákladech.",
-    filePath:
-      "content/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.md",
+    filePath: "content/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.md",
     url: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
     date: "24. 11. 2026",
     isoDate: "2026-11-24",
@@ -872,8 +854,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     slug: "09-hr-dph-obchod-a-hacky",
     code: "05",
     shortTitle: "DPH, obchod a 5 hacků",
-    title:
-      "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
+    title: "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
     seoTitle: "Hall–Rabushka 05: DPH, obchod a 5 hacků",
     description:
       "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
@@ -915,9 +896,7 @@ export const ALL_DOCS: DocMeta[] = [
 ];
 
 /** Flagship Markdown texts included in full in public/llms-full.txt (derived from ALL_DOCS). */
-export const FLAGSHIP_DOCS: DocMeta[] = ALL_DOCS.filter(
-  (doc) => doc.isFlagship,
-);
+export const FLAGSHIP_DOCS: DocMeta[] = ALL_DOCS.filter((doc) => doc.isFlagship);
 
 const VYZKUM_RANGE = `01–${String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}`;
 
@@ -926,8 +905,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
   {
     url: "/",
     title: "Úvod",
-    absoluteTitle:
-      "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda",
+    absoluteTitle: "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda",
     description: SITE_DESCRIPTION,
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
@@ -994,8 +972,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     description:
       "Podpořte nezávislý výzkum Dekonstrukce státu bez státních dotací, grantů a zakázek. Dobrovolný příspěvek bankovním převodem nebo přes QR Platbu.",
     ogImage: "/images/og-podpora.png",
-    ogImageAlt:
-      "Podpořte Dekonstrukci státu – 0 Kč od státu, bankovní převod a QR Platba",
+    ogImageAlt: "Podpořte Dekonstrukci státu – 0 Kč od státu, bankovní převod a QR Platba",
     isoDate: "2026-11-24",
     modifiedIsoDate: "2026-11-30",
     sitemapPriority: 0.8,

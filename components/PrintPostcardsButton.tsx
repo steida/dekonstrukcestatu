@@ -2,6 +2,27 @@
 
 import { type FC, useEffect } from "react";
 
+const handlePrint = () => {
+  document.body.setAttribute("data-print-postcards", "true");
+
+  const mediaQuery = window.matchMedia?.("print");
+  const onMediaChange = (e: MediaQueryListEvent) => {
+    if (!e.matches) {
+      cleanup();
+    }
+  };
+  const cleanup = () => {
+    document.body.removeAttribute("data-print-postcards");
+    window.removeEventListener("afterprint", cleanup);
+    mediaQuery?.removeEventListener?.("change", onMediaChange);
+  };
+
+  window.addEventListener("afterprint", cleanup, { once: true });
+  mediaQuery?.addEventListener?.("change", onMediaChange);
+
+  window.print();
+};
+
 export const PrintPostcardsButton: FC = () => {
   useEffect(() => {
     return () => {
@@ -9,33 +30,8 @@ export const PrintPostcardsButton: FC = () => {
     };
   }, []);
 
-  const handlePrint = () => {
-    document.body.setAttribute("data-print-postcards", "true");
-
-    const mediaQuery = window.matchMedia?.("print");
-    const onMediaChange = (e: MediaQueryListEvent) => {
-      if (!e.matches) {
-        cleanup();
-      }
-    };
-    const cleanup = () => {
-      document.body.removeAttribute("data-print-postcards");
-      window.removeEventListener("afterprint", cleanup);
-      mediaQuery?.removeEventListener?.("change", onMediaChange);
-    };
-
-    window.addEventListener("afterprint", cleanup, { once: true });
-    mediaQuery?.addEventListener?.("change", onMediaChange);
-
-    window.print();
-  };
-
   return (
-    <button
-      type="button"
-      onClick={handlePrint}
-      className="ds-btn-sm ds-btn-sm--elevated no-print"
-    >
+    <button type="button" onClick={handlePrint} className="ds-btn-sm ds-btn-sm--elevated no-print">
       <svg
         viewBox="0 0 24 24"
         fill="none"

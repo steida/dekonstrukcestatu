@@ -7,9 +7,7 @@ import { getStaticPageMeta } from "@/lib/documents";
 import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildStaticPageMetadata(
-  getStaticPageMeta("/media"),
-);
+export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/media"));
 
 export default function MediaPage() {
   const page = (
@@ -22,13 +20,11 @@ export default function MediaPage() {
       />
 
       <header className="ds-page-head">
-        <p className="ds-eyebrow">
-          Vybraná vystoupení · {CURATED_MEDIA.length} záznamů
-        </p>
+        <p className="ds-eyebrow">Vybraná vystoupení · {CURATED_MEDIA.length} záznamů</p>
         <h1 className="ds-h1">Média, rozhovory a&nbsp;přednášky</h1>
         <p className="ds-lead ds-lead--muted">
-          Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu –
-          složitost státu, daňová jednoduchost, demonopolizace a zdravé peníze.
+          Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu – složitost státu, daňová
+          jednoduchost, demonopolizace a zdravé peníze.
         </p>
       </header>
 
@@ -68,9 +64,7 @@ export default function MediaPage() {
       <section>
         <div className="ds-group-head">
           <h2 className="ds-eyebrow">Záznamy a&nbsp;rozhovory</h2>
-          <span className="ds-eyebrow ds-eyebrow--muted">
-            {CURATED_MEDIA.length} záznamů
-          </span>
+          <span className="ds-eyebrow ds-eyebrow--muted">{CURATED_MEDIA.length} záznamů</span>
         </div>
 
         <ol className="ds-stream ds-stream--no-top">
@@ -87,20 +81,15 @@ export default function MediaPage() {
       </section>
 
       <section className="ds-section">
-        <aside
-          aria-label="Pozvání do médií a na přednášky"
-          className="ds-cta-box"
-        >
+        <aside aria-label="Pozvání do médií a na přednášky" className="ds-cta-box">
           <div className="ds-cta-box__copy">
             <p className="ds-eyebrow">Pozvání do médií a na přednášky</p>
             <p className="ds-body">
-              Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište
-              mi na{" "}
-              <a
-                href="mailto:info@dekonstrukcestatu.cz"
-                className="ds-link ds-link--mono"
-              >
-                info@<wbr />dekonstrukcestatu.cz
+              Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište mi na{" "}
+              <a href="mailto:info@dekonstrukcestatu.cz" className="ds-link ds-link--mono">
+                info@
+                <wbr />
+                dekonstrukcestatu.cz
               </a>{" "}
               nebo se podívejte na připravené okruhy a bio v{" "}
               <Link href="/o-autorovi#press-kit" className="ds-link">

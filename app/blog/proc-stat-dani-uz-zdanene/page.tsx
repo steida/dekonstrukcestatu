@@ -11,19 +11,14 @@ import { PROC_STAT_DANI_UZ_ZDANENE_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildDocMetadata(
-  PROC_STAT_DANI_UZ_ZDANENE_DOC,
-);
+export const metadata: Metadata = buildDocMetadata(PROC_STAT_DANI_UZ_ZDANENE_DOC);
 
 export default async function BlogProcStatDaniUzZdanenePage() {
   const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
     PROC_STAT_DANI_UZ_ZDANENE_DOC.filePath,
     { linkifyXHandles: true },
   );
-  const segments = splitArticleSegments(
-    html,
-    PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS,
-  );
+  const segments = splitArticleSegments(html, PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS);
 
   return (
     <div className="ds-page">
@@ -53,7 +48,7 @@ export default async function BlogProcStatDaniUzZdanenePage() {
           <TableOfContents items={toc} />
         </div>
 
-        {segments.map((segment, index) => {
+        {segments.map((segment) => {
           if (segment.type === "diagram") {
             return (
               <DiagramFigure
@@ -68,7 +63,7 @@ export default async function BlogProcStatDaniUzZdanenePage() {
 
           return (
             <div
-              key={`prose-${index}`}
+              key={segment.key}
               className="ds-narrow ds-prose ds-prose--essay"
               dangerouslySetInnerHTML={{ __html: segment.html }}
             />

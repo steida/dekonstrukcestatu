@@ -104,9 +104,7 @@ function czWedgeFromGross(gross: number): { lc: number; pct: number } {
   const eeZp = 0.045 * gross;
   const dpfo = Math.max(
     0,
-    0.15 * Math.min(gross, THRESH_23) +
-      0.23 * Math.max(0, gross - THRESH_23) -
-      SLEVA_M,
+    0.15 * Math.min(gross, THRESH_23) + 0.23 * Math.max(0, gross - THRESH_23) - SLEVA_M,
   );
   const total = empSp + empZp + eeSp + eeZp + dpfo;
   return { lc, pct: (total / lc) * 100 };
@@ -127,15 +125,13 @@ function buildCzPath(): string {
     const t = i / 110;
     grossSamples.add(Math.exp(t * Math.log(1_000_001)) - 1);
   }
-  const sorted = Array.from(grossSamples).sort((a, b) => a - b);
+  const sorted = Array.from(grossSamples).toSorted((a, b) => a - b);
   const pts = sorted.map((g) => {
     const { lc, pct } = czWedgeFromGross(g);
     return { x: sx(lc), y: sy(pct) };
   });
 
-  return pts
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-    .join(" ");
+  return pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 }
 
 function hrPct(lc: number, xYear: number, yRate: number): number {
@@ -175,7 +171,7 @@ function buildHrPath(
     const lc = LOG_SHIFT * (Math.exp(t * LOG_DENOM) - 1);
     lcSamples.add(lc);
   }
-  const sorted = Array.from(lcSamples).sort((a, b) => a - b);
+  const sorted = Array.from(lcSamples).toSorted((a, b) => a - b);
   const pts = sorted.map((lc) => ({
     x: sx(lc),
     y: sy(hrPct(lc, xYear, yRate)),
@@ -250,7 +246,6 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const beadRef = useRef<SVGGElement | null>(null);
   const currentParamsRef = useRef(animParams);
-  currentParamsRef.current = animParams;
   const rafRef = useRef<number | null>(null);
 
   const czLine = useMemo(() => buildCzPath(), []);
@@ -299,10 +294,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
         const x = X0 + t * (X1 - X0);
         const y = Y0 - (hrPct(lc, xYear, yRate) / Y_MAX_PCT) * (Y0 - Y_TOP);
         const fade = t < 0.06 ? t / 0.06 : t > 0.94 ? (1 - t) / 0.06 : 1;
-        node.setAttribute(
-          "transform",
-          `translate(${x.toFixed(2)} ${y.toFixed(2)})`,
-        );
+        node.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
         node.style.opacity = fade.toFixed(3);
       }
       rafId = requestAnimationFrame(tick);
@@ -319,10 +311,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
     };
 
     let io: IntersectionObserver | null = null;
-    if (
-      typeof IntersectionObserver !== "undefined" &&
-      figureRef.current !== null
-    ) {
+    if (typeof IntersectionObserver !== "undefined" && figureRef.current !== null) {
       io = new IntersectionObserver(
         (entries) => {
           inView = entries.some((entry) => entry.isIntersecting);
@@ -354,10 +343,11 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
       const start = { ...currentParamsRef.current };
       if (
         reducedMotion ||
-        (Math.abs(start.xYear - target.xYear) < 1 &&
-          Math.abs(start.yRate - target.yRate) < 0.001)
+        (Math.abs(start.xYear - target.xYear) < 1 && Math.abs(start.yRate - target.yRate) < 0.001)
       ) {
-        setAnimParams({ xYear: target.xYear, yRate: target.yRate });
+        const nextParams = { xYear: target.xYear, yRate: target.yRate };
+        currentParamsRef.current = nextParams;
+        setAnimParams(nextParams);
         return;
       }
 
@@ -366,10 +356,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
       const step = (now: number) => {
         const raw = Math.min(1, (now - t0) / MORPH_MS);
         const e = easeInOutCubic(raw);
-        setAnimParams({
+        const nextFrame = {
           xYear: start.xYear + (target.xYear - start.xYear) * e,
           yRate: start.yRate + (target.yRate - start.yRate) * e,
-        });
+        };
+        currentParamsRef.current = nextFrame;
+        setAnimParams(nextFrame);
         if (raw < 1) {
           rafRef.current = requestAnimationFrame(step);
         } else {
@@ -386,8 +378,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
     (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
       let nextIdx: number | null = null;
       if (e.key === "ArrowRight") nextIdx = (idx + 1) % SCENARIOS.length;
-      else if (e.key === "ArrowLeft")
-        nextIdx = (idx - 1 + SCENARIOS.length) % SCENARIOS.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + SCENARIOS.length) % SCENARIOS.length;
       else if (e.key === "Home") nextIdx = 0;
       else if (e.key === "End") nextIdx = SCENARIOS.length - 1;
       if (nextIdx !== null) {
@@ -463,21 +454,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
   ] as const;
 
   return (
-    <figure
-      ref={figureRef}
-      id={anchorId}
-      className="ds-figure"
-      aria-describedby={descId}
-    >
+    <figure ref={figureRef} id={anchorId} className="ds-figure" aria-describedby={descId}>
       <div className="ds-diagram-controls ds-narrow">
         <p id={`${id}-tabs-label`} className="ds-diagram-tabs-label">
           <Cz>{"Pomoc lidem dole (minimum\u00A0X)"}</Cz>
         </p>
-        <div
-          className="ds-diagram-tabs"
-          role="tablist"
-          aria-labelledby={`${id}-tabs-label`}
-        >
+        <div className="ds-diagram-tabs" role="tablist" aria-labelledby={`${id}-tabs-label`}>
           {SCENARIOS.map((sc, idx) => {
             const isActive = idx === activeIndex;
             const tabId = `${id}-tab-${sc.key}`;
@@ -494,11 +476,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                 aria-selected={isActive}
                 aria-controls={panelId}
                 aria-label={`${sc.shortNum} ${sc.tabLabel}, ${sc.ariaMeta}`}
-                className={
-                  isActive
-                    ? "ds-diagram-tab ds-diagram-tab--active"
-                    : "ds-diagram-tab"
-                }
+                className={isActive ? "ds-diagram-tab ds-diagram-tab--active" : "ds-diagram-tab"}
                 onClick={() => selectScenario(idx)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
@@ -677,39 +655,14 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
           <defs>
             <linearGradient id={washId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="var(--b-blue)" stopOpacity="0.16" />
-              <stop
-                offset="100%"
-                stopColor="var(--b-blue)"
-                stopOpacity="0.02"
-              />
+              <stop offset="100%" stopColor="var(--b-blue)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
           {/* Structural Swiss rules */}
-          <line
-            x1="28"
-            y1="64"
-            x2="1572"
-            y2="64"
-            stroke="var(--border-strong)"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="28"
-            y1="622"
-            x2="1572"
-            y2="622"
-            stroke="var(--border)"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="1086"
-            y1="64"
-            x2="1086"
-            y2="622"
-            stroke="var(--border)"
-            strokeWidth="1.2"
-          />
+          <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" strokeWidth="1.5" />
+          <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" strokeWidth="1.5" />
+          <line x1="1086" y1="64" x2="1086" y2="622" stroke="var(--border)" strokeWidth="1.2" />
 
           {/* Header */}
           <text x="28" y="44" className="p1-eyebrow">
@@ -721,26 +674,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
 
           {/* Chart Legend strip (IBM Plex Sans, 20 px) */}
           <g>
-            <line
-              x1="118"
-              y1="93"
-              x2="150"
-              y2="93"
-              stroke="var(--b-blue)"
-              strokeWidth="4.5"
-            />
+            <line x1="118" y1="93" x2="150" y2="93" stroke="var(--b-blue)" strokeWidth="4.5" />
             <text x="160" y="99" className="p1-legend p1-legend-blue">
               Dvě pohlednice
             </text>
 
-            <line
-              x1="344"
-              y1="93"
-              x2="376"
-              y2="93"
-              stroke="var(--accent)"
-              strokeWidth="4"
-            />
+            <line x1="344" y1="93" x2="376" y2="93" stroke="var(--accent)" strokeWidth="4" />
             <text x="386" y="99" className="p1-legend p1-legend-red">
               Bezdětný zaměstnanec dnes
             </text>
@@ -780,14 +719,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               );
             })}
 
-            <line
-              x1={X0}
-              y1={Y0}
-              x2={X0}
-              y2="518"
-              stroke="var(--ink)"
-              strokeWidth="1.5"
-            />
+            <line x1={X0} y1={Y0} x2={X0} y2="518" stroke="var(--ink)" strokeWidth="1.5" />
             <text x={X0} y="542" textAnchor="middle" className="p1-tick">
               0
             </text>
@@ -797,14 +729,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               const isAccent = "accent" in lm && lm.accent;
               return (
                 <g key={lm.tick}>
-                  <line
-                    x1={x}
-                    y1={Y0}
-                    x2={x}
-                    y2="518"
-                    stroke="var(--ink)"
-                    strokeWidth="1.5"
-                  />
+                  <line x1={x} y1={Y0} x2={x} y2="518" stroke="var(--ink)" strokeWidth="1.5" />
                   <text
                     x={x}
                     y="542"
@@ -813,26 +738,14 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                   >
                     {lm.tick}
                   </text>
-                  <text
-                    x={x}
-                    y="570"
-                    textAnchor={lm.anchor}
-                    className="p1-tick-sub"
-                  >
+                  <text x={x} y="570" textAnchor={lm.anchor} className="p1-tick-sub">
                     {lm.sub}
                   </text>
                 </g>
               );
             })}
 
-            <line
-              x1={X0}
-              y1={Y_TOP}
-              x2={X0}
-              y2={Y0}
-              stroke="var(--ink)"
-              strokeWidth="2"
-            />
+            <line x1={X0} y1={Y_TOP} x2={X0} y2={Y0} stroke="var(--ink)" strokeWidth="2" />
             <text
               x="30"
               y="319"
@@ -860,12 +773,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
           )}
 
           {/* Asymptote marginal rate label Y */}
-          <text
-            x={X1}
-            y={r2(yAsym - 16)}
-            textAnchor="end"
-            className="p1-plot-val p1-halo"
-          >
+          <text x={X1} y={r2(yAsym - 16)} textAnchor="end" className="p1-plot-val p1-halo">
             Y = {fmtPct(animParams.yRate)}
           </text>
 
@@ -883,12 +791,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             strokeDasharray="8 5"
             strokeOpacity="0.92"
           />
-          <text
-            x={X1 - 8}
-            y={r2(ySro + 26)}
-            textAnchor="end"
-            className="p1-sro-val p1-halo"
-          >
+          <text x={X1 - 8} y={r2(ySro + 26)} textAnchor="end" className="p1-sro-val p1-halo">
             firma 32,85 %
           </text>
 
@@ -1025,12 +928,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             stroke="var(--surface-elevated)"
             strokeWidth="2"
           />
-          <text
-            x={avgLabelX}
-            y={avgLabelY}
-            textAnchor="middle"
-            className="p1-plot-val p1-halo"
-          >
+          <text x={avgLabelX} y={avgLabelY} textAnchor="middle" className="p1-plot-val p1-halo">
             {fmtPct(hrAvg)}
           </text>
 
@@ -1075,12 +973,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
           {/* Continuous Bauhaus bead gliding along the live blue curve */}
           <g ref={beadRef} className="p1-anim-dot">
             <circle r="10.5" fill="var(--b-blue)" fillOpacity="0.16" />
-            <circle
-              r="5.6"
-              fill="var(--b-yellow)"
-              stroke="var(--b-blue)"
-              strokeWidth="2.4"
-            />
+            <circle r="5.6" fill="var(--b-yellow)" stroke="var(--b-blue)" strokeWidth="2.4" />
           </g>
 
           {/* RIGHT SPECIFICATION COLUMN: single unified Swiss comparison card (x=1108..1572) */}
@@ -1098,12 +991,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             <text x="1128" y="138" className="p1-card-title">
               {liveHeadlineX}
             </text>
-            <text
-              x="1552"
-              y="138"
-              textAnchor="end"
-              className="p1-card-title p1-card-title-y"
-            >
+            <text x="1552" y="138" textAnchor="end" className="p1-card-title p1-card-title-y">
               {liveHeadlineY}
             </text>
             <line
@@ -1119,30 +1007,13 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             <text x="1128" y="196" className="p1-table-head">
               SKUPINA
             </text>
-            <text
-              x="1442"
-              y="196"
-              textAnchor="end"
-              className="p1-table-head p1-table-head-blue"
-            >
+            <text x="1442" y="196" textAnchor="end" className="p1-table-head p1-table-head-blue">
               POHLEDNICE
             </text>
-            <text
-              x="1552"
-              y="196"
-              textAnchor="end"
-              className="p1-table-head p1-table-head-red"
-            >
+            <text x="1552" y="196" textAnchor="end" className="p1-table-head p1-table-head-red">
               DNES
             </text>
-            <line
-              x1="1128"
-              y1="214"
-              x2="1552"
-              y2="214"
-              stroke="var(--border)"
-              strokeWidth="1"
-            />
+            <line x1="1128" y1="214" x2="1552" y2="214" stroke="var(--border)" strokeWidth="1" />
 
             {/* 5 Employee rows (all 3 columns uniformly 20 px) */}
             {tableRows.map((row, i) => {
@@ -1162,20 +1033,10 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                   <text x="1128" y={ry} className="p1-table-label">
                     {row.label}
                   </text>
-                  <text
-                    x="1442"
-                    y={ry}
-                    textAnchor="end"
-                    className="p1-table-rate"
-                  >
+                  <text x="1442" y={ry} textAnchor="end" className="p1-table-rate">
                     {row.hr}
                   </text>
-                  <text
-                    x="1552"
-                    y={ry}
-                    textAnchor="end"
-                    className="p1-table-today"
-                  >
+                  <text x="1552" y={ry} textAnchor="end" className="p1-table-today">
                     {row.today}
                   </text>
                 </g>
@@ -1198,12 +1059,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             <text x="1442" y="570" textAnchor="end" className="p1-table-rate">
               {fmtPct(animParams.yRate)}
             </text>
-            <text
-              x="1552"
-              y="570"
-              textAnchor="end"
-              className="p1-table-sro-today"
-            >
+            <text x="1552" y="570" textAnchor="end" className="p1-table-sro-today">
               32,85 %
             </text>
           </g>
@@ -1211,9 +1067,9 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {active.shortNum} {active.tabLabel} ({active.ariaMeta}): Min. mzda{" "}
-        {fmtPct(activeMin)}, Průměrná mzda {fmtPct(activeAvg)}, 1 mil. hrubého{" "}
-        {fmtPct(active1M)}, Majitel firmy {fmtPct(active.yRate)} (dnes 32,85 %).
+        {active.shortNum} {active.tabLabel} ({active.ariaMeta}): Min. mzda {fmtPct(activeMin)},
+        Průměrná mzda {fmtPct(activeAvg)}, 1 mil. hrubého {fmtPct(active1M)}, Majitel firmy{" "}
+        {fmtPct(active.yRate)} (dnes 32,85 %).
       </p>
       <p id={descId} hidden>
         {description}

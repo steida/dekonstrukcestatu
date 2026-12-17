@@ -1,6 +1,6 @@
 "use client";
 
-import { type FC, useCallback, useEffect, useState } from "react";
+import { type FC, useEffect, useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "ds-grid-overlay";
 export const GRID_CHANGE_EVENT = "ds-grid-change";
@@ -18,6 +18,11 @@ const DEFAULT_STATE: GridState = {
   mode: "1rlh",
   columns: false,
 };
+
+const GRID_COLUMNS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+
+let cachedState: GridState | null = null;
+const stateListeners = new Set<() => void>();
 
 export function readStoredGridEnabled(): boolean {
   try {
@@ -44,6 +49,56 @@ function readStoredState(): GridState {
   }
 }
 
+function readInitialState(): GridState {
+  const params = new URLSearchParams(window.location.search);
+  const gridParam = params.get("grid");
+  const colsParam = params.get("cols") === "1";
+  if (gridParam === "1" || gridParam === "true" || gridParam === "rlh") {
+    return { enabled: true, mode: "1rlh", columns: colsParam };
+  }
+  if (gridParam === "half" || gridParam === "0.5") {
+    return { enabled: true, mode: "half", columns: colsParam };
+  }
+  if (gridParam === "0" || gridParam === "false") {
+    return DEFAULT_STATE;
+  }
+  return readStoredState();
+}
+
+function getClientGridState(): GridState {
+  cachedState ??= readInitialState();
+  return cachedState;
+}
+
+const getServerGridState = (): GridState => DEFAULT_STATE;
+
+export function subscribeGridState(listener: () => void): () => void {
+  stateListeners.add(listener);
+  return () => {
+    stateListeners.delete(listener);
+  };
+}
+
+export function getGridEnabledSnapshot(): boolean {
+  return getClientGridState().enabled;
+}
+
+function updateGridState(updater: (prev: GridState) => GridState): void {
+  const prev = getClientGridState();
+  const next = updater(prev);
+  if (next.enabled === prev.enabled && next.mode === prev.mode && next.columns === prev.columns) {
+    return;
+  }
+  cachedState = next;
+  for (const listener of stateListeners) {
+    listener();
+  }
+}
+
+function toggleGridState(): void {
+  updateGridState((prev) => ({ ...prev, enabled: !prev.enabled }));
+}
+
 function writeStoredState(state: GridState): void {
   try {
     if (!state.enabled) {
@@ -54,47 +109,16 @@ function writeStoredState(state: GridState): void {
   } catch {
     // Ignore storage errors
   }
-  window.dispatchEvent(
-    new CustomEvent(GRID_CHANGE_EVENT, { detail: { enabled: state.enabled } }),
-  );
+  window.dispatchEvent(new CustomEvent(GRID_CHANGE_EVENT, { detail: { enabled: state.enabled } }));
 }
 
 export const GridOverlay: FC = () => {
-  const [state, setState] = useState<GridState | null>(null);
+  const state = useSyncExternalStore(subscribeGridState, getClientGridState, getServerGridState);
   const [viewportWidth, setViewportWidth] = useState(0);
   const [rlhPx, setRlhPx] = useState(30);
 
-  const updateState = useCallback((updater: (prev: GridState) => GridState) => {
-    setState((prev) => updater(prev ?? DEFAULT_STATE));
-  }, []);
-
-  const toggleGrid = useCallback(() => {
-    updateState((prev) => ({ ...prev, enabled: !prev.enabled }));
-  }, [updateState]);
-
-  // Restore persisted state or activate via ?grid=1 / ?grid=half (&cols=1) URL parameter
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const gridParam = params.get("grid");
-    const colsParam = params.get("cols") === "1";
-    if (gridParam === "1" || gridParam === "true" || gridParam === "rlh") {
-      setState({ enabled: true, mode: "1rlh", columns: colsParam });
-      return;
-    }
-    if (gridParam === "half" || gridParam === "0.5") {
-      setState({ enabled: true, mode: "half", columns: colsParam });
-      return;
-    }
-    if (gridParam === "0" || gridParam === "false") {
-      setState(DEFAULT_STATE);
-      return;
-    }
-    setState(readStoredState());
-  }, []);
-
   // Persist grid state to sessionStorage and notify listeners after commit
   useEffect(() => {
-    if (state === null) return;
     writeStoredState(state);
   }, [state]);
 
@@ -111,21 +135,21 @@ export const GridOverlay: FC = () => {
       if (target.closest("[data-grid-toggle]")) {
         e.preventDefault();
         e.stopPropagation();
-        toggleGrid();
+        toggleGridState();
         return;
       }
 
       if (e.shiftKey && target.closest("[data-grid-logo]")) {
         e.preventDefault();
         e.stopPropagation();
-        toggleGrid();
+        toggleGridState();
         return;
       }
 
       if (target.closest("[data-grid-dot]")) {
         e.preventDefault();
         e.stopPropagation();
-        toggleGrid();
+        toggleGridState();
       }
     };
 
@@ -139,30 +163,20 @@ export const GridOverlay: FC = () => {
           target.isContentEditable);
       if (isEditable) return;
 
-      if (
-        e.shiftKey &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey &&
-        e.key.toLowerCase() === "g"
-      ) {
+      if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "g") {
         e.preventDefault();
-        toggleGrid();
+        toggleGridState();
         return;
       }
 
       if (e.key === "Escape") {
         if (
           e.defaultPrevented ||
-          document.querySelector(
-            "dialog:modal, [role='dialog'][aria-modal='true']",
-          )
+          document.querySelector("dialog:modal, [role='dialog'][aria-modal='true']")
         ) {
           return;
         }
-        updateState((prev) =>
-          prev.enabled ? { ...prev, enabled: false } : prev,
-        );
+        updateGridState((prev) => (prev.enabled ? { ...prev, enabled: false } : prev));
       }
     };
 
@@ -172,9 +186,9 @@ export const GridOverlay: FC = () => {
       document.removeEventListener("click", onClickCapture, true);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [toggleGrid, updateState]);
+  }, []);
 
-  const enabled = state?.enabled ?? false;
+  const enabled = state.enabled;
 
   // The readout only; the overlay itself is sized by CSS (inset: 0 on body).
   useEffect(() => {
@@ -195,7 +209,7 @@ export const GridOverlay: FC = () => {
     return () => window.removeEventListener("resize", measure);
   }, [enabled]);
 
-  if (!state?.enabled) return null;
+  if (!state.enabled) return null;
 
   const baselineBg =
     state.mode === "half"
@@ -259,8 +273,7 @@ export const GridOverlay: FC = () => {
                 bottom: 0,
                 left: 0,
                 width: 0,
-                borderLeft:
-                  "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
+                borderLeft: "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
               }}
             />
             <div
@@ -270,8 +283,7 @@ export const GridOverlay: FC = () => {
                 bottom: 0,
                 right: 0,
                 width: 0,
-                borderRight:
-                  "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
+                borderRight: "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
               }}
             />
             <div
@@ -283,16 +295,13 @@ export const GridOverlay: FC = () => {
                   "inset 1px 0 0 color-mix(in srgb, var(--ink) 24%, transparent), inset -1px 0 0 color-mix(in srgb, var(--ink) 24%, transparent)",
               }}
             >
-              {Array.from({ length: 12 }).map((_, i) => (
+              {GRID_COLUMNS.map((col) => (
                 <div
-                  key={i}
-                  className={
-                    i >= 4 ? "ds-grid-overlay__col--desktop" : undefined
-                  }
+                  key={col}
+                  className={col > 4 ? "ds-grid-overlay__col--desktop" : undefined}
                   style={{
                     height: "100%",
-                    background:
-                      "color-mix(in srgb, var(--ink) 4.5%, transparent)",
+                    background: "color-mix(in srgb, var(--ink) 4.5%, transparent)",
                   }}
                 />
               ))}
@@ -301,8 +310,7 @@ export const GridOverlay: FC = () => {
         </div>
       )}
 
-      <div
-        role="region"
+      <section
         aria-label="Ovládání mřížky"
         className="no-print"
         style={{
@@ -317,8 +325,7 @@ export const GridOverlay: FC = () => {
           gap: "0.25rem",
           padding: "0.25rem",
           border: "1px solid var(--border-strong)",
-          background:
-            "color-mix(in srgb, var(--surface-elevated) 95%, transparent)",
+          background: "color-mix(in srgb, var(--surface-elevated) 95%, transparent)",
           backdropFilter: "blur(6px)",
           fontFamily: "var(--font-mono)",
           fontSize: "0.75rem",
@@ -342,7 +349,7 @@ export const GridOverlay: FC = () => {
         <button
           type="button"
           onClick={() =>
-            updateState((prev) => ({
+            updateGridState((prev) => ({
               ...prev,
               mode: prev.mode === "1rlh" ? "half" : "1rlh",
             }))
@@ -363,9 +370,7 @@ export const GridOverlay: FC = () => {
         <button
           type="button"
           aria-pressed={state.columns}
-          onClick={() =>
-            updateState((prev) => ({ ...prev, columns: !prev.columns }))
-          }
+          onClick={() => updateGridState((prev) => ({ ...prev, columns: !prev.columns }))}
           style={{
             height: "1.5rem",
             paddingInline: "0.5rem",
@@ -386,7 +391,7 @@ export const GridOverlay: FC = () => {
         />
         <button
           type="button"
-          onClick={() => updateState((prev) => ({ ...prev, enabled: false }))}
+          onClick={() => updateGridState((prev) => ({ ...prev, enabled: false }))}
           aria-label="Zavřít mřížku (Esc)"
           title="Zavřít mřížku (Esc)"
           style={{
@@ -400,7 +405,7 @@ export const GridOverlay: FC = () => {
         >
           ×
         </button>
-      </div>
+      </section>
     </>
   );
 };

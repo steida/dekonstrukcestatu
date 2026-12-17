@@ -16,12 +16,9 @@ const NAV_ITEMS = [
   { href: "/podpora", label: "Podpora", match: ["/podpora"] },
 ] as const;
 
-export const SiteNav: FC<{ variant?: "desktop" | "mobile" }> = ({
-  variant = "desktop",
-}) => {
+export const SiteNav: FC<{ variant?: "desktop" | "mobile" }> = ({ variant = "desktop" }) => {
   const rawPathname = usePathname() || "/";
-  const pathname =
-    rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
+  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
 
   return (
     <nav
@@ -32,9 +29,7 @@ export const SiteNav: FC<{ variant?: "desktop" | "mobile" }> = ({
         const isExact = pathname === item.href;
         const isActive =
           item.match.length > 0 &&
-          item.match.some(
-            (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-          );
+          item.match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
         return (
           <Link
             key={item.href}

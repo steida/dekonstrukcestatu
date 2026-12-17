@@ -32,14 +32,13 @@ const TABS: {
 
 export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
   const rawPathname = usePathname() || "/";
-  const pathname =
-    rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
+  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
   const listRef = useRef<HTMLUListElement>(null);
-  const activeRef = useRef<HTMLAnchorElement>(null);
+  const tabRefs = useRef<Partial<Record<TaxSectionKey, HTMLAnchorElement | null>>>({});
 
   useEffect(() => {
     const list = listRef.current;
-    const item = activeRef.current;
+    const item = tabRefs.current[active];
     if (!list || !item || list.scrollWidth <= list.clientWidth) return;
 
     const listRect = list.getBoundingClientRect();
@@ -60,16 +59,16 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
           return (
             <li key={tab.key}>
               <Link
-                ref={isActive ? activeRef : undefined}
+                ref={(el) => {
+                  tabRefs.current[tab.key] = el;
+                }}
                 href={tab.href}
                 aria-current={isExact ? "page" : isActive ? "true" : undefined}
                 data-active={isActive ? "true" : undefined}
                 className="ds-subnav__link"
               >
                 {tab.label}
-                {tab.badge && (
-                  <span className="ds-version-tag">{tab.badge}</span>
-                )}
+                {tab.badge && <span className="ds-version-tag">{tab.badge}</span>}
               </Link>
             </li>
           );
