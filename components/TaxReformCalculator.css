@@ -817,6 +817,16 @@
   background-attachment: local, local, scroll, scroll;
 }
 
+@keyframes ds-calc-group-sticky {
+  0% {
+    left: 0.65rem;
+  }
+  5%,
+  100% {
+    left: 1.5rem;
+  }
+}
+
 @media screen {
   @supports (animation-timeline: scroll()) {
     .ds-calc__table-wrap {
@@ -838,8 +848,14 @@
       animation-timeline: scroll(nearest inline);
     }
 
+    .ds-calc__group-heading-text {
+      animation: ds-calc-group-sticky linear both;
+      animation-timeline: scroll(nearest inline);
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .ds-calc__table-wrap > table {
+      .ds-calc__table-wrap > table,
+      .ds-calc__group-heading-text {
         animation-duration: auto !important;
       }
     }
@@ -851,7 +867,8 @@
     background-image: none;
   }
 
-  .ds-calc__table-wrap > table {
+  .ds-calc__table-wrap > table,
+  .ds-calc__group-heading-text {
     mask-image: none;
     animation: none;
   }

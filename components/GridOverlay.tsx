@@ -3,7 +3,6 @@
 import { type FC, useEffect, useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "ds-grid-overlay";
-export const GRID_CHANGE_EVENT = "ds-grid-change";
 
 type GridMode = "1rlh" | "half";
 
@@ -23,16 +22,6 @@ const GRID_COLUMNS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
 let cachedState: GridState | null = null;
 const stateListeners = new Set<() => void>();
-
-export function readStoredGridEnabled(): boolean {
-  try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return false;
-    return Boolean((JSON.parse(raw) as Partial<GridState>).enabled);
-  } catch {
-    return false;
-  }
-}
 
 function readStoredState(): GridState {
   try {
@@ -109,7 +98,6 @@ function writeStoredState(state: GridState): void {
   } catch {
     // Ignore storage errors
   }
-  window.dispatchEvent(new CustomEvent(GRID_CHANGE_EVENT, { detail: { enabled: state.enabled } }));
 }
 
 export const GridOverlay: FC = () => {

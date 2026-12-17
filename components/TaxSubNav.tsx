@@ -41,12 +41,13 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
     const item = tabRefs.current[active];
     if (!list || !item || list.scrollWidth <= list.clientWidth) return;
 
+    const fadePad = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
     const listRect = list.getBoundingClientRect();
     const itemRect = item.getBoundingClientRect();
-    if (itemRect.left < listRect.left) {
-      list.scrollLeft += itemRect.left - listRect.left;
-    } else if (itemRect.right > listRect.right) {
-      list.scrollLeft += itemRect.right - listRect.right;
+    if (itemRect.left < listRect.left + fadePad) {
+      list.scrollLeft += itemRect.left - listRect.left - fadePad;
+    } else if (itemRect.right > listRect.right - fadePad) {
+      list.scrollLeft += itemRect.right - listRect.right + fadePad;
     }
   }, [active]);
 
