@@ -153,7 +153,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Začal jsem naivně s Y na 25 % a pak už jen všude dával pětadvacítky s tím, že to budu ladit celý večer, a ono to vyšlo na první dobrou – ve středním odhadu daně pokryjí dnešní stát i zdravotnictví včetně zdražení nákupů o DPH s rezervou 11 miliard (+0,4 %), v nejopatrnější variantě chybí 47 miliard (1,7 %). 😳",
+        "Začal jsem od oka s Y na 25 % a všude házel pětadvacítky s tím, že to budu ladit celý večer, a ono to vyšlo na první dobrou – ve středním odhadu daně pokryjí dnešní stát i zdravotnictví včetně zdražení nákupů o DPH s rezervou 11 miliard (+0,4 %), v nejopatrnější variantě chybí 47 miliard (1,7 %). 😳",
       ],
     },
     {
