@@ -8,7 +8,6 @@
     "deploy/**",
     "README.md",
     "AGENTS.md",
-    "next-env.d.ts",
-    "app/manifest/page.tsx"
+    "next-env.d.ts"
   ]
 }

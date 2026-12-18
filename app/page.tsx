@@ -171,9 +171,8 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="ds-body">
-                  Dvě pohlednice, dva parametry (<strong>X</strong> a <strong>Y %</strong>). Jak by
-                  vypadal nejméně škodlivý daňový systém odolný vůči bipolární poruše státu – od
-                  modelu Halla a Rabushky až po ankap okénko.
+                  Čistý daňový model od nuly: dvě pohlednice a dva parametry (<strong>X</strong> a{" "}
+                  <strong>Y %</strong>) pro levici i pravici. Každá koruna daněná jednou a jednotně.
                 </p>
               </div>
 
@@ -217,9 +216,8 @@ export default function HomePage() {
                 </div>
                 <p className="ds-body">
                   <Cz>
-                    Jak čistý model přenést do reálného Česka uprostřed EU: sedm čísel a kalkulačka
-                    na datech MF&#160;ČR a ČSÚ, která spočítá dopad na rozpočet,{" "}
-                    {CANONICAL_HOUSEHOLDS.length}
+                    Jak čistý model přenést do Česka: sedm čísel a kalkulačka na datech MF&#160;ČR a
+                    ČSÚ, která spočítá dopad na rozpočet, {CANONICAL_HOUSEHOLDS.length}
                     &#160;domácností i váš příjem.
                   </Cz>
                 </p>

@@ -68,7 +68,7 @@ export default async function DanovaReformaPage() {
         </div>
 
         <ArticleHeader
-          rubric="Daňová reforma"
+          rubric="Čistý model"
           title={DANOVA_REFORMA_DOC.title}
           date={DANOVA_REFORMA_DOC.date}
           isoDate={DANOVA_REFORMA_DOC.isoDate}
@@ -86,9 +86,8 @@ export default async function DanovaReformaPage() {
         <aside aria-label="Implementace pro Česko" className="ds-callout no-print">
           <p className="ds-body">
             <strong>A jak tohle provést v praxi v Česku (uvnitř EU)?</strong> Tento článek drží
-            čisté první principy; živé pohlednice, kalkulačku sedmi čísel pro rok 2026 (jednotná DPH
-            od 15 %, zdravotnictví mimo mzdu, důchodová daň) i zbývající právní a technické body
-            najdete v návrhu{" "}
+            čistý model; živé pohlednice, kalkulačku sedmi čísel pro rok 2026 i zbývající právní a
+            technické body najdete na stránce{" "}
             <Link href="/danova-reforma/implementace" className="ds-link">
               Implementace pro Česko <span aria-hidden="true">→</span>
             </Link>

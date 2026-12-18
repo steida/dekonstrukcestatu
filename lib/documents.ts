@@ -82,7 +82,7 @@ export interface StaticSitePageMeta {
 export const SITE_URL = "https://www.dekonstrukcestatu.cz";
 
 export const SITE_DESCRIPTION =
-  "Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.";
+  "Nezávislý think-tank zaměřený na zjednodušování státu, daňovou reformu na dvě pohlednice, forenzní pitvy a fact-checky.";
 
 export const DEFAULT_OG_IMAGE = "/images/og-default.png";
 export const DEFAULT_OG_ALT = "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda";
@@ -253,9 +253,9 @@ export const DANOVA_REFORMA_DOC: DocMeta = {
   title: "Daňová reforma podle Dekonstrukce státu",
   seoTitle: "Daňová reforma: Daně na dvě pohlednice",
   description:
-    "Daně na dvě pohlednice (Hall–Rabushka): rovná daň se dvěma parametry X a Y %. Nejméně škodlivý systém pro státisty i anarchisty, bez výjimek a záplat.",
+    "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
   cardDescription:
-    "Jak by vypadal nejméně škodlivý daňový systém odolný vůči bipolární poruše státu, bez výjimek a záplat.",
+    "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
   filePath: "content/danova-reforma/index.md",
   url: "/danova-reforma",
   date: "24. 11. 2026",
@@ -308,7 +308,7 @@ export const DANOVA_PASMA_DOC: DocMeta = {
   title: "Milionářská daň chudým nepomáhá. Co tedy?",
   seoTitle: "Milionářská daň chudým nepomáhá. Co tedy?",
   description:
-    "Daňová pásma pro bohaté a nejbohatší, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“",
+    "Pásma pro bohaté, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“",
   filePath: "content/blog/milionarska-dan-chudym-nepomaha-co-tedy.md",
   url: "/blog/milionarska-dan-chudym-nepomaha-co-tedy",
   date: "14. 12. 2026",
@@ -347,7 +347,7 @@ export const FILMOVE_POBIDKY_MUSK_PANEK_DOC: DocMeta = {
   title: "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí",
   seoTitle: "Filmové pobídky, Musk a Pánek: tři titulky, žádná pravda",
   description:
-    "Přitom pravda není ani jedno. O filmových pobídkách, Elonu Muskovi, článku Inlistu a tom, proč současný stát neumí zjistit přání občanů.",
+    "O filmových pobídkách, Elonu Muskovi, článku Inlistu i o tom, proč současný stát neumí zjistit, co občané doopravdy chtějí.",
   filePath: "content/blog/filmove-pobidky-musk-a-panek.md",
   url: "/blog/filmove-pobidky-musk-a-panek",
   date: "7. 12. 2026",
@@ -385,7 +385,7 @@ export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = {
   title: "Proč stát daní už zdaněné?",
   seoTitle: "Proč stát daní už zdaněné? Úspory a majetek",
   description:
-    "Od výplaty, šperků a zlata po exit tax a dědictví. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak daně zjednodušit.",
+    "Od výplaty, úspor, nemovitostí a akcií po exit tax a smrt. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak je zjednodušit.",
   filePath: "content/blog/proc-stat-dani-uz-zdanene.md",
   url: "/blog/proc-stat-dani-uz-zdanene",
   date: "29. 11. 2026",
@@ -410,7 +410,7 @@ export const DANE_TYPOGRAFIE_DOC: DocMeta = {
   title: "Jak spolu souvisí daně, typografie a Malý princ?",
   seoTitle: "Jak souvisí daně, typografie a Malý princ?",
   description:
-    "Čtyři konstanty v CSS, celočíselná typografická mřížka a em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.",
+    "Čtyři konstanty v CSS, celočíselná typografická mřížka a breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.",
   filePath: "content/blog/dane-typografie-a-maly-princ.md",
   url: "/blog/dane-typografie-a-maly-princ",
   date: "28. 11. 2026",
@@ -435,7 +435,7 @@ export const SROVNANI_REFOREM_DOC: DocMeta = {
   title: "Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty",
   seoTitle: "Srovnání: dvě pohlednice vs. Chytřejší daně",
   description:
-    "Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i zásadní rozdíly.",
+    "Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i rozdíly.",
   filePath: "content/blog/dekonstrukce-statu-vs-chytrejsi-dane.md",
   url: "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
   date: "25. 11. 2026",
@@ -666,7 +666,7 @@ export const PITVA_PAQ_DANOVY_RAJ: DocMeta = {
   title: "Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)",
   seoTitle: "Fact-check: Daňový ráj Evropy (PAQ 2026)",
   description:
-    "Fact-check PAQ Research Daňový ráj Evropy: s firemní daní je zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax).",
+    "Po započtení firemní daně leží zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax). Ověření podle EK a OECD.",
   filePath: "content/blog/fact-check-danovy-raj-evropy.md",
   url: "/blog/fact-check-danovy-raj-evropy",
   date: "25. 11. 2026",
@@ -717,7 +717,7 @@ export const PITVA_PAQ_SVARCSYSTEM: DocMeta = {
   title: "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
   seoTitle: "Švarcsystém: fact-check studie PAQ Research",
   description:
-    "Fact-check studie PAQ Research o švarcsystému: fantom „určené pracovní doby“, 10× chyba u HDP, data Eurostatu i proč stačí dobrovolný zákoník práce.",
+    "Místo aby lidé pracovali, jak chtějí, řeší stát švarcsystém a hrozí pokutami. Ověření studie PAQ Research proti zákonům, Eurostatu i datům OECD.",
   filePath: "content/blog/fact-check-svarcsystem.md",
   url: "/blog/fact-check-svarcsystem",
   date: "26. 11. 2026",
@@ -752,7 +752,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     code: "01",
     shortTitle: "Mechanika a okrajové případy",
     title: "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
-    seoTitle: "Hall–Rabushka 01: Mechanika rovné daně",
+    seoTitle: "Hall–Rabushka 01: Mechanika a okrajové případy",
     description:
       "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
     filePath: "content/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.md",
@@ -806,7 +806,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely",
     seoTitle: "Hall–Rabushka 03: Česko, EU a makropropočty",
     description:
-      "Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
+      "Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
     filePath: "content/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla.md",
     url: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
     date: "24. 11. 2026",
@@ -857,7 +857,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
     title: "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
     seoTitle: "Hall–Rabushka 05: DPH, obchod a 5 hacků",
     description:
-      "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
+      "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
     filePath: "content/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky.md",
     url: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
     date: "24. 11. 2026",
@@ -917,8 +917,8 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
   {
     url: "/publikace",
     title: "Publikace",
-    seoTitle: "Publikace: daňová reforma a výzkum",
-    description: `Vlajkové publikace think-tanku Dekonstrukce státu: Daňová reforma na dvě pohlednice, implementace a kalkulačka pro Česko, ${VYZKUM_HR_STUDIES.length} podkladových studií a Manifest.`,
+    seoTitle: "Publikace: daňová reforma, výzkum a Manifest",
+    description: `Daňová reforma na dvě pohlednice, implementace a kalkulačka pro Česko, ${VYZKUM_HR_STUDIES.length} výzkumných studií a Manifest dekonstrukce státu.`,
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
@@ -929,9 +929,9 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
   {
     url: "/blog",
     title: "Blog",
-    seoTitle: "Blog: eseje, audity a fact-checky o daních",
+    seoTitle: "Blog: eseje, forenzní pitvy a fact-checky",
     description:
-      "Eseje, forenzní audity a fact-checky Dekonstrukce státu: daně, složitost státu a rozbory daňových studií PAQ Research, CVF a IDEA při CERGE-EI.",
+      "Eseje, forenzní pitvy studií a fact-checky o daních, dotacích, regulacích a složitosti státu.",
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-25",
@@ -944,7 +944,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: "O autorovi & Press Kit",
     seoTitle: "O autorovi & Press Kit – Daniel Steigerwald",
     description:
-      "Daniel Steigerwald – zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.",
+      "Zakladatel think-tanku Dekonstrukce státu, ekonom, programátor a tvůrce local-first platformy Evolu. Bio, kontakty a podklady pro média a debaty.",
     ogImage: "/images/og-o-autorovi.png",
     ogImageAlt: "Daniel Steigerwald – O autorovi, Press & Speaker Kit",
     isoDate: "2026-11-24",
@@ -957,7 +957,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: "Média, rozhovory a přednášky",
     seoTitle: "Rozhovory a přednášky – Daniel Steigerwald",
     description:
-      "Vybrané debaty, rozhovory a konferenční přednášky Daniela Steigerwalda k dekonstrukci státu, daňové reformě, demonopolizaci a zdravým penězům.",
+      "Debaty, rozhovory a přednášky (DVTV, BTC Prague, ChainCamp aj.) o dekonstrukci státu, daních, demonopolizaci a bitcoinu.",
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
@@ -970,7 +970,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: "Podpora",
     seoTitle: "Podpořte nezávislý výzkum (0 Kč od státu)",
     description:
-      "Podpořte nezávislý výzkum Dekonstrukce státu bez státních dotací, grantů a zakázek. Dobrovolný příspěvek bankovním převodem nebo přes QR Platbu.",
+      "Bez dotací, grantů a veřejných zakázek. Práci Dekonstrukce státu můžete podpořit dobrovolným bankovním převodem nebo přes QR Platbu.",
     ogImage: "/images/og-podpora.png",
     ogImageAlt: "Podpořte Dekonstrukci státu – 0 Kč od státu, bankovní převod a QR Platba",
     isoDate: "2026-11-24",
@@ -983,7 +983,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: "Manifest dekonstrukce státu (návrh)",
     absoluteTitle: "Manifest dekonstrukce státu (návrh)",
     description:
-      "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.",
+      "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny 🙃. O problému složitosti státu a jeho dekonstrukci.",
     type: "article",
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: "Manifest dekonstrukce státu (návrh) – Daniel Steigerwald",
@@ -1001,7 +1001,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: "Daňová reforma: Implementace pro Česko",
     seoTitle: "Daňová reforma: Implementace pro Česko",
     description:
-      "Interaktivní kalkulačka dvou pohlednic pro Česko 2026 (7 čísel, 15 domácností) a plán implementace: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.",
+      "Jak čistý model dvou pohlednic přenést do Česka: sedm čísel a kalkulačka na datech MF ČR a ČSÚ, která spočítá dopad na rozpočet, 15 domácností i váš příjem.",
     type: "article",
     ogImage: "/images/og-implementace.png",
     ogImageAlt: "Daňová reforma: Implementace pro Česko",
@@ -1022,7 +1022,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     title: `Hloubkový výzkum Hall–Rabushka Flat Tax (studie ${VYZKUM_RANGE})`,
     seoTitle: `Výzkum Hall–Rabushka Flat Tax (${VYZKUM_RANGE})`,
     description:
-      "Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a jednotná DPH v obchodě.",
+      "Pět odborných studií k dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a jednotná DPH v obchodě.",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     isoDate: "2026-11-24",

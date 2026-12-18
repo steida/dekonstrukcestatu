@@ -1,6 +1,6 @@
 # Dekonstrukce státu
 
-> Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.
+> Nezávislý think-tank zaměřený na zjednodušování státu, daňovou reformu na dvě pohlednice, forenzní pitvy a fact-checky.
 
 - Web: https://www.dekonstrukcestatu.cz
 - X (Dekonstrukce státu): https://x.com/dekonstrukcecz
@@ -19,27 +19,27 @@
 
 ## Hlavní stránky
 
-- [Úvod](https://www.dekonstrukcestatu.cz): Nezávislý český think-tank zaměřený na odstraňování složitosti státu, daňovou reformu na dvě pohlednice a forenzní pitvu složitých daňových návrhů.
-- [Publikace](https://www.dekonstrukcestatu.cz/publikace): Vlajkové publikace think-tanku Dekonstrukce státu: Daňová reforma na dvě pohlednice, implementace a kalkulačka pro Česko, 5 podkladových studií a Manifest.
-- [Blog](https://www.dekonstrukcestatu.cz/blog): Eseje, forenzní audity a fact-checky Dekonstrukce státu: daně, složitost státu a rozbory daňových studií PAQ Research, CVF a IDEA při CERGE-EI.
-- [O autorovi & Press Kit](https://www.dekonstrukcestatu.cz/o-autorovi): Daniel Steigerwald – zakladatel a autor nezávislého think-tanku Dekonstrukce státu a programátor Evolu. Podklady pro novináře, podcasty a pořadatele debat.
-- [Média, rozhovory a přednášky](https://www.dekonstrukcestatu.cz/media): Vybrané debaty, rozhovory a konferenční přednášky Daniela Steigerwalda k dekonstrukci státu, daňové reformě, demonopolizaci a zdravým penězům.
-- [Podpora](https://www.dekonstrukcestatu.cz/podpora): Podpořte nezávislý výzkum Dekonstrukce státu bez státních dotací, grantů a zakázek. Dobrovolný příspěvek bankovním převodem nebo přes QR Platbu.
-- [Manifest dekonstrukce státu (návrh)](https://www.dekonstrukcestatu.cz/manifest): První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.
+- [Úvod](https://www.dekonstrukcestatu.cz): Nezávislý think-tank zaměřený na zjednodušování státu, daňovou reformu na dvě pohlednice, forenzní pitvy a fact-checky.
+- [Publikace](https://www.dekonstrukcestatu.cz/publikace): Daňová reforma na dvě pohlednice, implementace a kalkulačka pro Česko, 5 výzkumných studií a Manifest dekonstrukce státu.
+- [Blog](https://www.dekonstrukcestatu.cz/blog): Eseje, forenzní pitvy studií a fact-checky o daních, dotacích, regulacích a složitosti státu.
+- [O autorovi & Press Kit](https://www.dekonstrukcestatu.cz/o-autorovi): Zakladatel think-tanku Dekonstrukce státu, ekonom, programátor a tvůrce local-first platformy Evolu. Bio, kontakty a podklady pro média a debaty.
+- [Média, rozhovory a přednášky](https://www.dekonstrukcestatu.cz/media): Debaty, rozhovory a přednášky (DVTV, BTC Prague, ChainCamp aj.) o dekonstrukci státu, daních, demonopolizaci a bitcoinu.
+- [Podpora](https://www.dekonstrukcestatu.cz/podpora): Bez dotací, grantů a veřejných zakázek. Práci Dekonstrukce státu můžete podpořit dobrovolným bankovním převodem nebo přes QR Platbu.
+- [Manifest dekonstrukce státu (návrh)](https://www.dekonstrukcestatu.cz/manifest): První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny 🙃. O problému složitosti státu a jeho dekonstrukci.
 
 ## Blog – Eseje a srovnání
 
-- [Milionářská daň chudým nepomáhá. Co tedy?](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy): Daňová pásma pro bohaté a nejbohatší, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“
-- [Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí](https://www.dekonstrukcestatu.cz/blog/filmove-pobidky-musk-a-panek): Přitom pravda není ani jedno. O filmových pobídkách, Elonu Muskovi, článku Inlistu a tom, proč současný stát neumí zjistit přání občanů.
-- [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene): Od výplaty, šperků a zlata po exit tax a dědictví. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak daně zjednodušit.
-- [Jak spolu souvisí daně, typografie a Malý princ?](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ): Čtyři konstanty v CSS, celočíselná typografická mřížka a em breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.
-- [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane): Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i zásadní rozdíly.
+- [Milionářská daň chudým nepomáhá. Co tedy?](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy): Pásma pro bohaté, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“
+- [Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí](https://www.dekonstrukcestatu.cz/blog/filmove-pobidky-musk-a-panek): O filmových pobídkách, Elonu Muskovi, článku Inlistu i o tom, proč současný stát neumí zjistit, co občané doopravdy chtějí.
+- [Proč stát daní už zdaněné?](https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene): Od výplaty, úspor, nemovitostí a akcií po exit tax a smrt. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak je zjednodušit.
+- [Jak spolu souvisí daně, typografie a Malý princ?](https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ): Čtyři konstanty v CSS, celočíselná typografická mřížka a breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.
+- [Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane): Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i rozdíly.
 
 ## Fact-checky PAQ Research (11/2026)
 
-- [Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem): Fact-check studie PAQ Research o švarcsystému: fantom „určené pracovní doby“, 10× chyba u HDP, data Eurostatu i proč stačí dobrovolný zákoník práce.
+- [Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému](https://www.dekonstrukcestatu.cz/blog/fact-check-svarcsystem): Místo aby lidé pracovali, jak chtějí, řeší stát švarcsystém a hrozí pokutami. Ověření studie PAQ Research proti zákonům, Eurostatu i datům OECD.
 - [„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)](https://www.dekonstrukcestatu.cz/blog/danime-praci-ale-majetek-temer-vubec): 48 záznamů Daniela Prokopa v ČRo za 12 měsíců, týdenní pořad bez oponenta a fact-check titulku i 9 klíčových výroků z rozhovoru na iROZHLASu.
-- [Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)](https://www.dekonstrukcestatu.cz/blog/fact-check-danovy-raj-evropy): Fact-check PAQ Research Daňový ráj Evropy: s firemní daní je zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax).
+- [Fact-check studie PAQ Research „Daňový ráj Evropy“ (11/2026)](https://www.dekonstrukcestatu.cz/blog/fact-check-danovy-raj-evropy): Po započtení firemní daně leží zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax). Ověření podle EK a OECD.
 
 ## Pitva studie Chytřejší daně (PAQ Research, CVF, IDEA)
 
@@ -54,12 +54,12 @@
 
 ## Daňová reforma podle Dekonstrukce státu (Daně na dvě pohlednice · Hall–Rabushka Flat Tax)
 
-- [Daňová reforma podle Dekonstrukce státu](https://www.dekonstrukcestatu.cz/danova-reforma): Daně na dvě pohlednice (Hall–Rabushka): rovná daň se dvěma parametry X a Y %. Nejméně škodlivý systém pro státisty i anarchisty, bez výjimek a záplat.
+- [Daňová reforma podle Dekonstrukce státu](https://www.dekonstrukcestatu.cz/danova-reforma): Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.
 - [Doplnění k článku „Daňová reforma podle Dekonstrukce státu“](https://www.dekonstrukcestatu.cz/danova-reforma/doplneni): Odpovědi na námitky z diskuse: ztráty, OSVČ, dvě pohlednice, dividendy, jednotná DPH v EU, pojišťovny, 0 % z kapitálových výnosů, děti i progresivní křivka.
-- [Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum): Pět odborných studií k rovné dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a jednotná DPH v obchodě.
+- [Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–05)](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum): Pět odborných studií k dani Hall–Rabushka Flat Tax: mechanika, světová praxe, makropropočty pro Česko v EU, 15 námitek a jednotná DPH v obchodě.
   - [01 – Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady): Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.
   - [02 – Hall–Rabushka Flat Tax a příbuzné daňové reformy v reálném světě: historie, data a empirické lekce](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie): Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a administrativních nákladech.
-  - [03 – Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla): Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH v EU, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.
+  - [03 – Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla): Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.
   - [04 – Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty): Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy – 5 hlavních min a 15 nejtvrdších otázek.
-  - [05 – Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky): Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“ na DPH: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.
-- [Daňová reforma: Implementace pro Česko](https://www.dekonstrukcestatu.cz/danova-reforma/implementace): Interaktivní kalkulačka dvou pohlednic pro Česko 2026 (7 čísel, 15 domácností) a plán implementace: jednotná DPH, zdravotnictví, důchodová daň a právní mantinely.
+  - [05 – Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH](https://www.dekonstrukcestatu.cz/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky): Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.
+- [Daňová reforma: Implementace pro Česko](https://www.dekonstrukcestatu.cz/danova-reforma/implementace): Jak čistý model dvou pohlednic přenést do Česka: sedm čísel a kalkulačka na datech MF ČR a ČSÚ, která spočítá dopad na rozpočet, 15 domácností i váš příjem.

@@ -29,7 +29,7 @@ export interface ImplementaceContent {
 }
 
 export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
-  rubric: "Pracovní návrh k diskusi",
+  rubric: "Česko v EU · 2026",
   lead: [
     { type: "link", text: "Daně na dvě pohlednice", href: "/danova-reforma" },
     " jsou čistým daňovým modelem, myšlenkovým experimentem, jak o daních přemýšlet od nuly. Jsou nejjednodušší a nejspravedlivější, protože se v nich každá vydělaná koruna daní jednou a jednotně:",

@@ -574,7 +574,7 @@ Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 Stát nepřemýšlí, nerozhoduje ani nic nechce. Kdykoli píšu, že stát něco dělá nebo chce, čtěte: **politici, úředníci, akademici, ale i firmy a další lidé žijící z daní** (tzv. členové státu¹).
 
-*Dekonstrukce státu* neříká, kolik má stát přerozdělovat – o tom v demokracii rozhodují voliči. Chcete štědré přerozdělování? Prosím – jen ať každý jasně vidí jeho skutečnou cenovku. Cílem *Dekonstrukce státu* je daňový systém **zjednodušit**.
+*Dekonstrukce státu* neříká, kolik má stát přerozdělovat – o tom v demokracii rozhodují voliči. Chcete velké přerozdělování? Prosím – jen ať každý jasně vidí jeho skutečnou cenovku. Cílem *Dekonstrukce státu* je daňový systém **zjednodušit**.
 
 A právě tady vyvstává zvláštní otázka. Pokud má stát vybrat určitou sumu peněz, proč ji nevybere čistě a jednou? Nové mzdy a zisky přece vznikají každý rok znovu, stejně jako výdaje na silnice, armádu nebo školy. Proč mají politici i část ekonomů takové nutkání zdaňovat už jednou zdaněné peníze podruhé, potřetí, počtvrté – donekonečna?
 
@@ -1182,7 +1182,7 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejš�
 - **Chytřejší daně:** Přeladění a přerozdělování pomocí více než 30 nových mechanismů, pásem a záplat.
 
 ### Celkové daně a přerozdělování
-- **Dekonstrukce státu:** Rozpočtově neutrální rámec – kolik má stát přerozdělovat, si občané určí sedmi čísly (v [kalkulačce](https://www.dekonstrukcestatu.cz/danova-reforma/implementace#kalkulacka) si nastavíte štědrý i štíhlý stát; výchozí „pětadvacítky“ – všechny sazby 25 % – pokrývají dnešní stát i zdravotnictví včetně zdražení jejich nákupů o DPH s rezervou **+0,4 %** ve středním odhadu, v nejopatrnější variantě chybí **1,7 %**).¹
+- **Dekonstrukce státu:** Rozpočtově neutrální rámec – kolik má stát přerozdělovat, si občané určí sedmi čísly (v [kalkulačce](https://www.dekonstrukcestatu.cz/danova-reforma/implementace#kalkulacka) si nastavíte velké i malé přerozdělování; výchozí „pětadvacítky“ – všechny sazby 25 % – pokrývají dnešní stát i zdravotnictví včetně zdražení jejich nákupů o DPH s rezervou **+0,4 %** ve středním odhadu, v nejopatrnější variantě chybí **1,7 %**).¹
 - **Chytřejší daně:** Hlavní varianta zvedá daně o **+73 mld. Kč** ročně – uleví zaměstnancům (−43 mld.) a přitíží OSVČ (+24 mld.), takže zdanění práce klesne jen z 18,3 % na 18,2 % HDP.²
 
 ### Formuláře a pravidla
@@ -1431,7 +1431,7 @@ Studii jsem přečetl od obálky po metodické přílohy. Tady je to nejdůleži
 
 ## Dvě pohlednice versus 224 stran
 
-*Chytřejší daně* jsou [přesným opakem](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane) návrhu z mého předchozího článku [Daňová reforma podle Dekonstrukce státu](https://www.dekonstrukcestatu.cz/danova-reforma) – systému na dvě pohlednice podle ekonomů Roberta Halla (v říjnu 2026 dostal Nobelovu cenu) a Alvina Rabushky. Jedna pohlednice slouží člověku, druhá podnikání jen podle skutečných příjmů a výdajů, s jedinou sazbou a v čisté podobě i s koncem ostatních daní (uvnitř EU pak vedle vykuchané jednotné 15% DPH a unijních minim spotřebních daní). **Můj návrh je navíc rozpočtově neutrální rámec – sám o sobě výběr daní ani nesnižuje, ani nezvyšuje**, a právě tím bez příkras ukazuje, že při dnešním ~3bilionovém výběru daní a odvodů si stát (při nezdanitelném minimu X = 150–250 tis. Kč ročně) vynutí sazbu **60–67 %** na teritoriální základně dvou pohlednic (resp. **66–74 %** na konzervativní základně domácí spotřeby, 61–70 % vedle samotné povinné 15% DPH, 57–66 % při hotovostním cíli 2 873 mld. Kč v EU-hybridu s dnešními spotřebními daněmi a poplatky – při jejich stažení na unijní minima zhruba o jeden a půl procentního bodu výš). Kolik má stát přerozdělovat, je politická otázka, kterou vyřeší dva viditelné knoflíky: nezdanitelné minimum **X** a jediná sazba **Y %**. Chce levice štědrý stát? Stačí zvednout **X** i **Y %**, jen u toho poprvé přizná skutečnou cenovku státu, místo aby ji schovávala do „odvodů zaměstnavatele“ a deseti dalších daní.
+*Chytřejší daně* jsou [přesným opakem](https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane) návrhu z mého předchozího článku [Daňová reforma podle Dekonstrukce státu](https://www.dekonstrukcestatu.cz/danova-reforma) – systému na dvě pohlednice podle ekonomů Roberta Halla (v říjnu 2026 dostal Nobelovu cenu) a Alvina Rabushky. Jedna pohlednice slouží člověku, druhá podnikání jen podle skutečných příjmů a výdajů, s jedinou sazbou a v čisté podobě i s koncem ostatních daní. **Můj návrh je navíc rozpočtově neutrální rámec – sám o sobě výběr daní ani nesnižuje, ani nezvyšuje.** V [implementaci pro dnešní Česko uvnitř EU](https://www.dekonstrukcestatu.cz/danova-reforma/implementace) pokrývají dnešní ~3bilionový rozpočet výchozí „pětadvacítky“ (25% daň **Y**, 25% důchodová daň nad **X**, 25% DPH a pevná platba za zdravotnictví – v součtu nejvýš 60 % z koruny nad nezdanitelných 250 tis. Kč ročně, pokud ji člověk celou utratí, stejně jako kdyby se celý dnešní stát schoval do jediné sazby **Y** bez DPH). Kolik má stát přerozdělovat, je politická otázka, kterou vyřeší viditelné parametry. Chce levice hodně přerozdělovat? Stačí zvednout **X** i sazby, jen u toho poprvé přizná skutečnou cenovku státu, místo aby ji schovávala do „odvodů zaměstnavatele“ a deseti dalších daní.
 
 Cílem je ušetřit práci všem – kromě daňových poradců. Upřímně ale pochybuji, že věčné kličkování v pětisetstránkových záplatách baví i je. Mnohem lépe se uplatní ve **finančním a manažerském účetnictví**, které je na rozdíl od daňových obstrukcí skrz naskrz racionální.
 
@@ -1886,7 +1886,7 @@ Kolik stát vybere, od koho a komu peníze půjdou, řídí nejmenší možný p
 6. **Platba za zdravotnictví dítěte** – zlomek platby dospělého.
 7. **Důchodová daň** – místo sociálního odvodu: kolik se vybere nad X, tolik se rovným dílem rozdělí mezi důchodce.
 
-Pomocí těchto sedmi čísel lze nastavit stát štědrý i štíhlý, míru pomoci chudým i zátěž bohatých, úlevu rodinám s dětmi, výši důchodů i cenu společného zdravotnictví.
+Pomocí těchto sedmi čísel lze nastavit vysoké i nízké přerozdělování, míru pomoci chudým i zátěž bohatých, úlevu rodinám s dětmi, výši důchodů i cenu společného zdravotnictví.
 
 Zvláštní je to číslo sedm: dní v týdnu, statečných, tónů stupnice, barev duhy, moří a kontinentů – ale především zhruba tolik věcí udrží člověk najednou [v krátkodobé paměti](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#fn-16).
 
