@@ -63,7 +63,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Jednodušší už to být nemůže. Spravedlivější také ne: jednotně, takže žádná arbitrárně (uměle) vybraná skupina obyvatel nemůže být zvýhodněna, a jednou, takže občan ví, na čem je, a stát si nemůže došlápnout tuhle na lidi s vlastním bydlením, támhle na ty, kteří chtějí spořit, tak či onak.",
+        "Jednodušší už to být nemůže. Spravedlivější také ne: jednotně, takže žádná uměle vybraná skupina obyvatel nemůže být zvýhodněna (jako dnes OSVČ, jednočlenná s. r. o. nebo příjemci daňových výjimek), a jednou, takže občan ví, na čem je, a stát si nemůže došlápnout tuhle na lidi s vlastním bydlením, támhle na ty, kteří chtějí spořit, tak či onak.",
       ],
     },
     {
@@ -126,7 +126,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Pomocí těchto sedmi čísel lze nastavit vysoké i nízké přerozdělování, míru pomoci chudým i zátěž bohatých, úlevu rodinám s dětmi, výši důchodů i cenu společného zdravotnictví.",
+        "Těmito sedmi čísly lze nastavit vysoké i nízké přerozdělování, míru pomoci chudým i zátěž bohatých, úlevu rodinám s dětmi, výši důchodů i cenu společného zdravotnictví.",
       ],
     },
     {
@@ -145,7 +145,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       type: "p",
       nodes: [
         { type: "em", text: "Dekonstrukce státu" },
-        " neříká, jak vysoké daně mají být ani koho preferovat. Pro kalkulačku a srovnání jsou ale potřeba nějaká výchozí čísla, která co nejlépe odpovídají ",
+        " neříká, jak vysoké daně mají být ani komu pomáhat. Pro kalkulačku a srovnání jsou ale potřeba nějaké výchozí hodnoty, které co nejlépe odpovídají ",
         { type: "strong", text: "dnešnímu výběru daní" },
         " (včetně všech odvodů).",
       ],
@@ -153,7 +153,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Začal jsem od oka s Y na 25 % a všude házel pětadvacítky s tím, že to budu ladit celý večer, a ono to vyšlo na první dobrou – ve středním odhadu daně pokryjí dnešní stát i zdravotnictví včetně zdražení nákupů o DPH s rezervou 11 miliard (+0,4 %), v nejopatrnější variantě chybí 47 miliard (1,7 %). 😳",
+        "Začal jsem od oka s Y na 25 % a všude házel pětadvacítky s tím, že to budu ladit celý večer, a ono to vyšlo na první dobrou – dnešní stát to pokryje zhruba na procento přesně 😳.",
       ],
     },
     {
@@ -252,7 +252,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "A to je celé, a to i kdyby někdo namítal, že Dvěma pohlednicím chybí milionářská pásma či daně pro miliardáře. Nejsou tam záměrně, protože tyto daně buď skoro nic nevyberou (nejvýš jednotky procent), nebo dopadnou na chudé. V obou případech vrací složitý daňový zákoník, ve druhém chudým navíc i ublíží. Proč, detailně rozebírá esej ",
+        "A to je celé, a to i kdyby někdo namítal, že Dvěma pohlednicím chybí milionářská pásma či daně pro miliardáře. Nejsou tam záměrně, protože takové daně buď skoro nic nevyberou (nejvýš jednotky procent), nebo dopadnou na chudé. V obou případech vrací složitý daňový zákoník, ve druhém chudým navíc i ublíží. Proč, detailně rozebírá esej ",
         {
           type: "link",
           text: "Milionářská daň chudým nepomáhá. Co tedy?",
@@ -301,7 +301,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       { type: "em", text: "Dekonstrukce státu" },
       " je, že ",
       { type: "link", text: "sedm základních čísel státu", href: "#sedm-cisel" },
-      " by si občané měli mít možnost nastavit sami – a kdy je lepší příležitost, než když člověk vyplňuje daňové přiznání? Stačí je každý rok dopsat přímo na něj (kdo nic nevydělal, napíše do příjmu nulu) a stát u každého čísla jen vezme medián – prostřední hodnotu, se kterou pár extrémů nepohne (a kolik se tím vybere, tolik stát smí utratit). Kdo čísla nevyplní, prostě nehlasoval, a kdo je nastavovat nechce, deleguje je na politickou stranu, které věří. V tomhle každý nejlépe zastoupí sám sebe. Aby to fungovalo, tato volba musí být veřejná, ať každý vidí, co ostatní navrhují (name and shame).",
+      " by si občané měli mít možnost nastavit sami – a kdy je lepší příležitost, než když člověk vyplňuje daňové přiznání? Stačí je každý rok dopsat přímo na něj (kdo nic nevydělal, napíše do příjmu nulu) a stát u každého čísla jen vezme medián – prostřední hodnotu, se kterou pár extrémů nepohne (a kolik se tím vybere, tolik stát smí utratit). Kdo čísla nevyplní, prostě nehlasoval, a kdo je nastavovat nechce, deleguje je na politickou stranu, které věří. V tomhle každý nejlépe zastoupí sám sebe. Aby to fungovalo, tahle volba musí být veřejná, ať každý vidí, co ostatní navrhují (name and shame).",
     ],
     [
       "Že se pak daně mohou měnit každý rok? Dnes se mění stejně, jen ne na sedmi číslech, ale přes každoroční novely zákonů. Tady aspoň voliči hned uvidí, když to přepískli, a příští rok to opraví – nemusí čtyři roky čekat a modlit se, ať příští volby dopadnou jinak.",
@@ -326,7 +326,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           text: "studie Česko, EU a makročísla",
           href: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
         },
-        "). Otevřený zůstává také nový klíč rozpočtového určení daní (RUD) pro obce po zrušení daně z nemovitostí a délka pobytové podmínky u nových důchodových nároků podle nařízení č. 883/2004. Zákon k prvnímu dni navýší hrubé mzdy ve všech smlouvách i minimální mzdu o zrušené odvody firmy (× 1,338 do stropu sociálních odvodů 195 868 Kč/měs., nad stropem se připočítá už jen 9 % zdravotního odvodu firmy), aby celá skutečná cena práce přešla na první pohlednici – s tím počítá tabulka domácností i výpočet „Jak to vyjde mně?“ Bilance v kalkulačce platí pro ustálený stav: pokud zákon firmám dovolí doodepsat starý majetek (studie Mechanika počítá zhruba s 5 lety), vybere daň Y v prvních letech méně a schodek se dočasně prohloubí. Kalkulačka dělí důchodovou daň rovným dílem mezi všechny důchodce od prvního dne. Kdo má dnes na život víc, než kolik vychází nový důchod (při výchozích číslech 22 667 Kč), dostal by méně; pokud mu zákon vyšší důchod ponechá do doběhu podle ústavní ochrany (Pl. ÚS 30/23), zaplatí to buď ostatní důchodci, nebo stát – tento přechod kalkulačka zatím nepočítá. Otevřené je i to, jak rovný důchod obstojí vedle nálezu Pl. ÚS 8/07, který zrušil výpočet důchodu kvůli příliš slabé vazbě na odvedené „pojistné“: zákon musí výslovně říct, že důchodová daň není pojištění, ale přerozdělení.",
+        "). Otevřený zůstává také nový klíč rozpočtového určení daní (RUD) pro obce po zrušení daně z nemovitostí a délka pobytové podmínky u nových důchodových nároků podle nařízení č. 883/2004. Zákon k prvnímu dni navýší hrubé mzdy ve všech smlouvách i minimální mzdu o zrušené odvody firmy (× 1,338 do stropu sociálních odvodů 195 868 Kč/měs., nad stropem se připočítá už jen 9 % zdravotního odvodu firmy), aby celá skutečná cena práce přešla na první pohlednici – s tím počítá tabulka domácností i výpočet „Jak to vyjde mně?“ Bilance v kalkulačce platí pro ustálený stav: pokud zákon firmám dovolí doodepsat starý majetek (studie Mechanika počítá zhruba s 5 lety), vybere daň Y v prvních letech méně a schodek se dočasně prohloubí. Kalkulačka dělí důchodovou daň rovným dílem mezi všechny důchodce od prvního dne. Kdo dnes bere vyšší důchod, než kolik nově zbude po zaplacení zdravotnictví (při výchozích hodnotách 22 667 Kč), dostal by méně; pokud mu zákon vyšší důchod ponechá do doběhu podle ústavní ochrany (Pl. ÚS 30/23), zaplatí to buď ostatní důchodci, nebo stát – tento přechod kalkulačka zatím nepočítá. Otevřené je i to, jak rovný důchod obstojí vedle nálezu Pl. ÚS 8/07, který zrušil výpočet důchodu kvůli příliš slabé vazbě na odvedené „pojistné“: zákon musí výslovně říct, že důchodová daň není pojištění, ale přerozdělení.",
       ],
     },
     {
@@ -358,7 +358,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       body: [
         "Kalkulačka je ",
         { type: "strong", text: "statický výpočet" },
-        " – nepočítá, jak lidé a firmy změní chování, tedy přesun služeb na dálku do ciziny, šedou ekonomiku ani promítnutí do cen řemesel. Právě proto nelze dlouhodobě držet 50% mezní zdanění práce nad X a právě proto dává smysl – pokud o tom rozhodnou voliči – zastavit vznik nových průběžných nároků a nechat důchodovou daň během desítek let doběhnout k nule (cílový stav 0 % ukazuje až konec tohoto doběhu; jak se při něm započtou už odpracované roky, zbývá dořešit). Sjednocení daní OSVČ a zaměstnanců navíc musí jít ruku v ruce s uvolněním tuhého zákoníku práce – dnešní živnost je pro mnoho lidí jediný únikový ventil a bez uvolnění trhu práce by sjednocení ekonomice spíš uškodilo. Obavu, že živnostník potřebuje drahé stroje nebo vybavení dílny, řeší okamžitý 100% odpis všech investic na druhé pohlednici včetně úročeného přenosu ztráty (",
+        " – nepočítá, jak lidé a firmy změní chování, tedy přesun služeb na dálku do ciziny, šedou ekonomiku ani promítnutí do cen řemesel. Právě proto nelze dlouhodobě držet 50% mezní zdanění práce nad X a právě proto dává smysl – pokud o tom rozhodnou voliči – zastavit vznik nových průběžných nároků a nechat důchodovou daň během desítek let doběhnout k nule (cílový stav 0 % ukazuje až konec tohoto doběhu; jak se při něm započtou už odpracované roky, zbývá dořešit). Sjednocení daní OSVČ a zaměstnanců se navíc neobejde bez uvolnění tuhého zákoníku práce – dnešní živnost je pro mnoho lidí jediný únikový ventil a bez uvolnění trhu práce by sjednocení ekonomice spíš uškodilo. Obavu, že živnostník potřebuje drahé stroje nebo vybavení dílny, řeší okamžitý 100% odpis všech investic na druhé pohlednici včetně úročeného přenosu ztráty (",
         {
           type: "link",
           text: "Doplnění #1",

@@ -11,7 +11,7 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejš�
 - **Chytřejší daně:** Přeladění a přerozdělování pomocí více než 30 nových mechanismů, pásem a záplat.
 
 ### Celkové daně a přerozdělování
-- **Dekonstrukce státu:** Rozpočtově neutrální rámec – kolik má stát přerozdělovat, si občané určí sedmi čísly (v [kalkulačce](/danova-reforma/implementace#kalkulacka) si nastavíte velké i malé přerozdělování; výchozí „pětadvacítky“ – všechny sazby 25 % – pokrývají dnešní stát i zdravotnictví včetně zdražení jejich nákupů o DPH s rezervou **+0,4 %** ve středním odhadu, v nejopatrnější variantě chybí **1,7 %**).¹
+- **Dekonstrukce státu:** Rozpočtově neutrální rámec – kolik má stát přerozdělovat, si občané určí sedmi čísly (v [kalkulačce](/danova-reforma/implementace#kalkulacka) si nastavíte velké i malé přerozdělování; výchozí „pětadvacítky“ – všechny sazby 25 % – pokrývají dnešní stát i zdravotnictví zhruba na procento přesně).¹
 - **Chytřejší daně:** Hlavní varianta zvedá daně o **+73 mld. Kč** ročně – uleví zaměstnancům (−43 mld.) a přitíží OSVČ (+24 mld.), takže zdanění práce klesne jen z 18,3 % na 18,2 % HDP.²
 
 ### Formuláře a pravidla

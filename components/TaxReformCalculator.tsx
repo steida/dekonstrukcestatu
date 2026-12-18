@@ -498,7 +498,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         <div className="ds-calc__guide">
           <p className="ds-body ds-calc__guide-p">
             {czechNbsp(
-              `A nyní si můžete zahrát na politiky a nastavit všech sedm čísel; výchozí pětadvacítky ve středním odhadu pokrývají dnešní stát. Karta „Stát${NBSP}+${NBSP}zdravotnictví“ pod táhly ukazuje rozdíl proti dnešku – v minusu musí stát ušetřit (nebo se ještě víc zadlužit), v plusu může utrácet víc. Důchody se počítají zvlášť: kolik vybere důchodová daň, tolik se rozdělí důchodcům. Co které táhlo udělá, uvidíte hned v tabulce domácností:`,
+              `A nyní si můžete zahrát na politiky a nastavit všech sedm čísel; výchozí pětadvacítky zhruba pokrývají dnešní stát. Karta „Stát${NBSP}+${NBSP}zdravotnictví“ pod táhly ukazuje rozdíl proti dnešku – v minusu musí stát ušetřit (nebo se ještě víc zadlužit), v plusu může utrácet víc. Důchody se počítají zvlášť: kolik vybere důchodová daň, tolik se rozdělí důchodcům. Co které táhlo udělá, uvidíte hned v tabulce domácností:`,
             )}
           </p>
           <ul className="ds-body ds-calc__guide-list">
@@ -920,7 +920,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {czechNbsp("Pětadvacítky nejsou návrhem ")}
             <em>{czechNbsp("Dekonstrukce státu")}</em>
             {czechNbsp(
-              " – jsou to jen výchozí čísla, která ve středním odhadu pokrývají dnešní stát. Vlastní čísla si nastavíte táhly výše a tabulka se hned přepočítá. Ukazuje měsíční rozdíl proti dnešku v korunách – nominálně (na účet), nebo reálně (po DPH).",
+              " – jsou to jen výchozí hodnoty, které zhruba pokrývají dnešní stát. Vlastní čísla si nastavíte táhly výše a tabulka se hned přepočítá. Ukazuje měsíční rozdíl proti dnešku v korunách – nominálně (na účet), nebo reálně (po DPH).",
             )}
           </p>
 
@@ -1590,11 +1590,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 benefitsVatMld >= 0 &&
                 pensionsNetChangeMld >= 0 &&
                 macro.combinedRow1Row2RealBalanceMidMld >= 0
-                ? `Proč výběr roste o ${fmtMld(totalDeltaMid, 0)} (střed), když jen nahrazujeme dnešní stát? ${fmtMld(vatSelfMld, 0)} zaplatí stát a pojišťovny samy sobě jako vyšší DPH na vlastních nákupech, ${fmtMld(benefitsVatMld, 0)} jde na navýšení dávek a invalidních důchodů o DPH, ${fmtMld(pensionsNetChangeMld, 0)} na vyšší starobní důchody a zbylých ${fmtMld(macro.combinedRow1Row2RealBalanceMidMld, 0)} je rezerva středního odhadu – ${
+                ? `Proč výběr roste zhruba o ${fmtMld(totalDeltaMid, 0)}, když jen nahrazujeme dnešní stát? ${fmtMld(vatSelfMld, 0)} zaplatí stát a pojišťovny samy sobě jako vyšší DPH na vlastních nákupech, ${fmtMld(benefitsVatMld, 0)} jde na navýšení dávek a invalidních důchodů o DPH, ${fmtMld(pensionsNetChangeMld, 0)} na vyšší starobní důchody a zbylých ${fmtMld(macro.combinedRow1Row2RealBalanceMidMld, 0)} tvoří rezervu (${
                     macro.combinedRow1Row2RealBalanceConsMld < 0
-                      ? `konzervativně naopak ${fmtMld(Math.abs(macro.combinedRow1Row2RealBalanceConsMld), 0)} chybí`
-                      : `konzervativně je přebytek ${fmtMld(macro.combinedRow1Row2RealBalanceConsMld, 0)}`
-                  }.`
+                      ? `v opatrném výpočtu naopak ${fmtMld(Math.abs(macro.combinedRow1Row2RealBalanceConsMld), 0)} chybí`
+                      : `i v opatrném výpočtu je přebytek ${fmtMld(macro.combinedRow1Row2RealBalanceConsMld, 0)}`
+                  }).`
                 : `Rozklad změny výběru ve středu (${fmtSignedMld(totalDeltaMid, 0)}): DPH veřejných nákupů ${fmtSignedMld(vatSelfMld, 0)}, valorizace dávek ${fmtSignedMld(benefitsVatMld, 0)}, čisté starobní důchody ${fmtSignedMld(pensionsNetChangeMld, 0)}${isSteadyState ? `, záchranná síť ${fmtSignedMld(macro.row1SteadySeniorSafetyNetMld, 0)}` : ""}, bilance prvních dvou řádků ${fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}.`,
             )}
           </p>

@@ -4,6 +4,8 @@ Pečlivá příprava na diskusi v DVTV se zástupcem PAQ Research Petrem Vilíme
 
 Tady máte návod, jak o tom přemýšlet – pro naprosté státisty i úplné anarchisty.
 
+*(Tento článek vysvětluje čistý model od nuly. Pokud rovnou hledáte přenos do dnešního Česka – sedm čísel, živé pohlednice a kalkulačku –, pokračujte na [Implementaci pro Česko](/danova-reforma/implementace).)*
+
 ---
 
 ## Dvě základní podmínky
