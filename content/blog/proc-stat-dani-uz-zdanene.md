@@ -2,7 +2,7 @@
 
 Stát nepřemýšlí, nerozhoduje ani nic nechce. Kdykoli píšu, že stát něco dělá nebo chce, čtěte: **politici, úředníci, akademici, ale i firmy a další lidé žijící z daní** (tzv. členové státu¹).
 
-*Dekonstrukce státu* neříká, kolik má stát přerozdělovat – o tom v demokracii rozhodují voliči. Chcete štědré přerozdělování? Prosím – jen ať každý jasně vidí jeho skutečnou cenovku. Cílem *Dekonstrukce státu* je daňový systém **zjednodušit**.
+*Dekonstrukce státu* neříká, kolik má stát přerozdělovat – o tom v demokracii rozhodují voliči. Chcete velké přerozdělování? Prosím – jen ať každý jasně vidí jeho skutečnou cenovku. Cílem *Dekonstrukce státu* je daňový systém **zjednodušit**.
 
 A právě tady vyvstává zvláštní otázka. Pokud má stát vybrat určitou sumu peněz, proč ji nevybere čistě a jednou? Nové mzdy a zisky přece vznikají každý rok znovu, stejně jako výdaje na silnice, armádu nebo školy. Proč mají politici i část ekonomů takové nutkání zdaňovat už jednou zdaněné peníze podruhé, potřetí, počtvrté – donekonečna?
 

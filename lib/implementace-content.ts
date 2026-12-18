@@ -126,7 +126,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Pomocí těchto sedmi čísel lze nastavit stát štědrý i štíhlý, míru pomoci chudým i zátěž bohatých, úlevu rodinám s dětmi, výši důchodů i cenu společného zdravotnictví.",
+        "Pomocí těchto sedmi čísel lze nastavit vysoké i nízké přerozdělování, míru pomoci chudým i zátěž bohatých, úlevu rodinám s dětmi, výši důchodů i cenu společného zdravotnictví.",
       ],
     },
     {
