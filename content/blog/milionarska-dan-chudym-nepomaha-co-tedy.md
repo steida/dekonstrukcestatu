@@ -257,7 +257,7 @@ A tím máme odpověď na obě otázky z úvodu kapitoly – **jak nejlépe pomo
 - **Chudým a rodinám** zůstane víc peněz přímo dole díky nezdanitelnému minimu **X** (třeba při 250 tisících na pracujícího i na každé dítě neplatí dvoupříjmová čtyřčlenná rodina na dani **Y** ani korunu až do milionu ceny práce ročně, když oba rodiče vydělají aspoň 250 tisíc) – a lidem v nouzi pomáhá přímá adresná dávka.
 - **Podnikatelé a firmy** platí od prvního dne rovných **25 %** ze zisku (místo dnešních 21 %), ale s okamžitým 100% odpisem investic. Důchodová daň firmy samotné nezatěžuje – týká se až výplaty do osobní kapsy ovládajícího majitele (jinak by přes firmy utíkaly mzdy), a pokud průběžný systém skončí, klesá i ta na konečných **25 %** místo dnešních **32,85 %**.¹⁷
 
-Po započtení vyšší DPH na nákupech státu i zdravotnictví pokrývají pětadvacítky dnešní stát na procento přesně – jen místo zamotaného klubka všechno řídí **sedm jasných čísel**. S každým z nich (nižší DPH, jiné **X**, jiné důchody) i s dopady na patnáct typických domácností si může každý pohrát v [interaktivní kalkulačce pro bipolárního politika](/danova-reforma/implementace#kalkulacka) uvnitř [implementace pro Česko](/danova-reforma/implementace).
+Po započtení vyšší DPH na nákupech státu i zdravotnictví pokrývají pětadvacítky dnešní stát na procento přesně – jen místo zamotaného klubka všechno řídí **sedm jasných čísel**. S každým z nich (nižší DPH, jiné **X**, jiné důchody) i s dopady na patnáct typických domácností si může každý pohrát v [interaktivní kalkulačce pro bipolárního politika](/danova-reforma/implementace#kalkulacka) uvnitř implementace pro Česko.
 
 ### Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.
 

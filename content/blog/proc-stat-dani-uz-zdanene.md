@@ -10,8 +10,6 @@ A právě tady vyvstává zvláštní otázka. Pokud má stát vybrat určitou s
 
 ## Cesta jedné vydělané koruny
 
-Stačí se bez ideologie podívat na to, co dnes v Česku potká jednu vydělanou korunu.
-
 Zaměstnanci stát nejprve srazí skryté odvody zaměstnavatele (33,8 % nad hrubou mzdou) a hned nato daň z příjmu s povinnými odvody zaměstnance. U průměrné mzdy zmizí v této první mýtné bráně zhruba **41 %** celkové ceny práce.
 
 Podnikatel ve své firmě zase odvede **21 %** z firemního zisku. Jakmile si zbylý zisk vyplatí jako dividendu, srazí mu stát dalších **15 %** z už zdaněných peněz – dohromady **32,85 %**. Už tady stát uměle rozděluje lidi podle formy práce a podnikání, místo aby každá koruna prošla stejnou sazbou jednou.
@@ -43,7 +41,7 @@ Když ten seznam vidíte pohromadě – výplata, byt, zlato, obraz na zdi, špe
 
 ## Důvod první: Střet dvou modelů světa
 
-Svést celý tenhle sklon jen na zlý úmysl by byl slaměný panák. Většina ekonomů a výzkumníků, kteří tyhle návrhy píšou, to myslí dobře. Jen se na ekonomiku dívají přes jiný model světa – a v debatě pak vzniká klasická *Babylon speech*, kdy se oba tábory vůbec neslyší.
+Svést celý tenhle sklon jen na zlý úmysl by byl slaměný panák. Většina ekonomů a výzkumníků, kteří tyhle návrhy píšou, to myslí dobře. Jen se na ekonomiku dívají přes jiný model světa – a v debatě pak vzniká babylonské zmatení jazyků, kdy se oba tábory vůbec neslyší.
 
 **Model jednoho zdanění** (John Stuart Mill v roce 1848, Irving Fisher, Robert Hall a Alvin Rabushka) říká prostou věc: každá koruna má projít daní jednou. Pokud ji hned utratíte za večeři nebo knihu, zaplatíte daň jednou a stát vás nechá být. Pokud si za ni koupíte akcie, stroj nebo zlatou minci a stát vám zdaní výnos, samotnou držbu i převod dětem, trestá vás za to, že jste spotřebu odložili do budoucna.
 

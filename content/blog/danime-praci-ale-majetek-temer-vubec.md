@@ -132,7 +132,7 @@ Dokonce i severská studie Jakobsena a kol. (2026), kterou cituje samo PAQ, spo�
 
 **Logická chyba (otočení příčiny a následku):** Švarcsystém nevzniká z „jedné velké daně“, ale z chaosu tří odvodů a různě zdaněných škatulek.
 
-Přesně obráceně: [švarcsystém](/blog/fact-check-svarcsystem) i dohody nevznikají z „jedné velké daně“, ale ze **tří paralelních odvodů a různě zdaněných forem práce** (zaměstnání, dohody, OSVČ, s. r. o.). Víc „menších“ daní (cenové mapy, kontrola oborů živností, dědická daň, EET, sedm záplat za časové testy) žádné „díry“ nezavře – jen vyrobí spoustu nových arbitráží a schová cenu státu do mlhy ([Zjednodušovači a komplikátoři](/blog/zjednodusovaci-a-komplikatori)). Konec švarcsystému přinese **jediná viditelná sazba Y % nad nezdanitelným minimem X**, stejná pro zaměstnance, OSVČ i firmy ([Daňová reforma](/danova-reforma)).
+Přesně obráceně: [švarcsystém](/blog/fact-check-svarcsystem) i dohody nevznikají z „jedné velké daně“, ale ze **tří paralelních odvodů a různě zdaněných forem práce** (zaměstnání, dohody, OSVČ, s. r. o.). Víc „menších“ daní (cenové mapy, kontrola oborů živností, dědická daň, EET, sedm záplat za časové testy) žádné „díry“ nezavře – jen vyrobí spoustu nových arbitráží a schová cenu státu do mlhy ([Zjednodušovači a komplikátoři](/blog/zjednodusovaci-a-komplikatori)). Konec švarcsystému přinese **jediná viditelná sazba Y % nad nezdanitelným minimem X**, stejná pro zaměstnance, OSVČ i firmy.
 
 ---
 

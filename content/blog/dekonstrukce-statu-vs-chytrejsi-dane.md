@@ -2,12 +2,12 @@
 
 Nemáte čas číst 224 stran studie [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) od PAQ Research, Centra veřejných financí (CVF) a IDEA při CERGE-EI – ani můj článek [Daňová reforma podle Dekonstrukce státu](/danova-reforma)? Tady je rychlý přehled obou přístupů za tři minuty.
 
-Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejší daně* detailně přelaďují dnešní systém, kdežto [Implementace pro Česko](/danova-reforma/implementace) staví na čistém principu [dvou pohlednic](/danova-reforma) a řídí ji sedm čísel (v kalkulačce si je kdokoli nastaví podle sebe).
+Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejší daně* detailně přelaďují dnešní systém, kdežto [Implementace pro Česko](/danova-reforma/implementace) staví na čistém principu dvou pohlednic a řídí ji sedm čísel (v kalkulačce si je kdokoli nastaví podle sebe).
 
 ## Srovnání v 7 oblastech
 
 ### Základní princip
-- **Dekonstrukce státu:** *Daně na dvě pohlednice* v [implementaci pro Česko](/danova-reforma/implementace) řídí **sedm jasných čísel**: nezdanitelné minimum **X** (a odpočet na dítě), jednotná daň **Y**, jednotná DPH, pevná platba za zdravotnictví (dospělý + zlomek za dítě) a důchodová daň. Každá koruna se daní **jednou a jednotně**.
+- **Dekonstrukce státu:** *Daně na dvě pohlednice* v implementaci pro Česko řídí **sedm jasných čísel**: nezdanitelné minimum **X** (a odpočet na dítě), jednotná daň **Y**, jednotná DPH, pevná platba za zdravotnictví (dospělý + zlomek za dítě) a důchodová daň. Každá koruna se daní **jednou a jednotně**.
 - **Chytřejší daně:** Přeladění a přerozdělování pomocí více než 30 nových mechanismů, pásem a záplat.
 
 ### Celkové daně a přerozdělování
