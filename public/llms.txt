@@ -7,6 +7,7 @@
 - Autor: Daniel Steigerwald – programátor (Evolu) a zakladatel Dekonstrukce státu (https://www.dekonstrukcestatu.cz/o-autorovi · https://x.com/steidacz)
 - Kontakt (média, přednášky, opravy, podpora): info@dekonstrukcestatu.cz
 - GitHub: https://github.com/steida/dekonstrukcestatu
+- Licence: CC BY 4.0 (texty – uveďte autora Daniel Steigerwald, Dekonstrukce státu a odkaz) / MIT (kód a výpočty)
 - Sitemap: https://www.dekonstrukcestatu.cz/sitemap.xml
 - RSS: https://www.dekonstrukcestatu.cz/rss.xml
 - Výběr hlavních textů v plném znění (13 z 25 článků): https://www.dekonstrukcestatu.cz/llms-full.txt
