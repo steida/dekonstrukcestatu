@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BlogStreamItem } from "@/components/BlogStreamItem";
+import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
 import { HeroHeading } from "@/components/HeroHeading";
@@ -171,8 +172,7 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="ds-body">
-                  Čistý daňový model od nuly: dvě pohlednice a dva parametry (<strong>X</strong> a{" "}
-                  <strong>Y %</strong>) pro levici i pravici. Každá koruna daněná jednou a jednotně.
+                  <DanovaReformaLead />
                 </p>
               </div>
 

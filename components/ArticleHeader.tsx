@@ -4,6 +4,8 @@ import { Cz } from "./Cz";
 interface ArticleHeaderProps {
   rubric: string;
   title: string;
+  /** Optional short lead/perex rendered below the title inside the header. */
+  lead?: ReactNode;
   /** Optional items rendered before the date (e.g. author name or page count). */
   leadingMeta?: readonly (string | false | null | undefined)[];
   date: string;
@@ -18,6 +20,7 @@ const EMPTY_LEADING_META: readonly (string | false | null | undefined)[] = [];
 export const ArticleHeader: FC<ArticleHeaderProps> = ({
   rubric,
   title,
+  lead,
   leadingMeta = EMPTY_LEADING_META,
   date,
   isoDate,
@@ -86,6 +89,11 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
       <h1 className="ds-h1">
         <Cz>{title}</Cz>
       </h1>
+      {lead && (
+        <p className="ds-body">
+          <Cz>{lead}</Cz>
+        </p>
+      )}
     </header>
   );
 };

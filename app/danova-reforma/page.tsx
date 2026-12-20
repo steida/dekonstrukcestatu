@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
+import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { Cz } from "@/components/Cz";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
@@ -70,6 +71,7 @@ export default async function DanovaReformaPage() {
         <ArticleHeader
           rubric="Čistý model"
           title={DANOVA_REFORMA_DOC.title}
+          lead={<DanovaReformaLead />}
           date={DANOVA_REFORMA_DOC.date}
           isoDate={DANOVA_REFORMA_DOC.isoDate}
           readingMinutes={readingMinutes}

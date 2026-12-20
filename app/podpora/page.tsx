@@ -116,7 +116,7 @@ export default function PodporaPage() {
         </section>
 
         {/* Transparency: what support enables */}
-        <section aria-labelledby="na-co-podpora-jde" className="ds-section ds-section--ruled">
+        <section aria-labelledby="na-co-podpora-jde" className="ds-section">
           <h2 id="na-co-podpora-jde" className="ds-h2">
             Co vaše podpora umožňuje
           </h2>

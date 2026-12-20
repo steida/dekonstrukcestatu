@@ -510,12 +510,14 @@
    only for now. */
 @media screen {
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
-    .ds-meta:not(.ds-disclosure__summary *) {
+    .ds-meta:not(.ds-disclosure__summary *),
+    .ds-eyebrow:not(.ds-calc__quota-head, .ds-sidebar__group-label) {
       line-height: 1.4;
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
     }
 
-    .ds-meta:not(.ds-disclosure__summary *):has(+ :is(h1, h2, h3, h4)) {
+    .ds-meta:not(.ds-disclosure__summary *):has(+ :is(h1, h2, h3, h4)),
+    .ds-eyebrow:not(.ds-calc__quota-head, .ds-sidebar__group-label):has(+ :is(h1, h2, h3, h4)) {
       align-content: unsafe end;
     }
   }
@@ -644,6 +646,7 @@
   gap: 0.375rem;
   min-height: var(--v-2);
   max-width: 100%;
+  padding-block: 0;
   padding-inline: 1.25rem;
   border: 0;
   background: var(--ink);
@@ -671,8 +674,9 @@
   gap: 0.375rem;
   min-height: var(--v-2);
   max-width: 100%;
+  padding-block: 0;
   padding-inline: 1.25rem;
-  /* A 0px-layout border, so n wrapped lines are exactly n rlh */
+  /* A 0px-layout border, so wrapped lines stay snapped to integer rlh */
   border: 0;
   box-shadow: inset 0 0 0 1px var(--border-strong);
   background: transparent;
@@ -705,7 +709,7 @@
   max-width: 100%;
   padding-block: 0;
   padding-inline: 0.75rem;
-  /* A 0px-layout border, so n lines are exactly n rlh */
+  /* A 0px-layout border, so wrapped lines stay snapped to integer rlh */
   border: 0;
   box-shadow: inset 0 0 0 1px var(--border-strong);
   background: var(--bg);
@@ -722,6 +726,23 @@
     color 150ms ease,
     box-shadow 150ms ease,
     background-color 150ms ease;
+}
+
+@media screen {
+  @supports (height: calc-size(auto, size)) {
+    :where(.ds-btn, .ds-btn-outline, .ds-btn-sm) {
+      line-height: 1.35;
+      height: calc-size(auto, round(up, size - 0.5px, 1rlh));
+    }
+
+    :where(.ds-btn, .ds-btn-outline) {
+      padding-block: 0.5rem;
+    }
+
+    .ds-btn-sm {
+      padding-block: 0.25rem;
+    }
+  }
 }
 
 .ds-btn-sm:hover {
@@ -1516,6 +1537,11 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   padding-block: var(--v-2);
 }
 
+.ds-section:last-child,
+.ds-section:has(+ .ds-bottom-nav) {
+  padding-block-end: 0;
+}
+
 .ds-section--ruled {
   box-shadow: var(--rule-top);
   padding-block-start: var(--v-2);
@@ -1539,6 +1565,18 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   --stream-under: var(--no-rule);
 }
 
+/* When an implementation section ends in a stream list right before
+   .ds-continuation, hand the closing rule to .ds-continuation and drop the
+   trailing item padding so there is one rule with a clean 2rlh gap. */
+.ds-impl-section:has(+ .ds-continuation) > .ds-stream:last-child {
+  border-bottom: 0;
+  --stream-under: var(--no-rule);
+}
+
+.ds-impl-section:has(+ .ds-continuation) > .ds-stream:last-child > :last-child {
+  padding-block-end: 0;
+}
+
 .ds-section--strong {
   box-shadow: var(--rule-top-strong);
   padding-block: var(--v-2) 0;
@@ -1555,6 +1593,12 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   justify-content: space-between;
   column-gap: var(--ds-gutter);
   padding-block-end: var(--v-1);
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-section__head {
+    align-items: flex-start;
+  }
 }
 
 .ds-section__head--ruled {
@@ -1790,6 +1834,12 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
     flex-direction: row;
     align-items: baseline;
   }
+
+  @supports (text-box-trim: trim-both) {
+    .ds-stream__item-head {
+      align-items: flex-start;
+    }
+  }
 }
 
 .ds-stream__links {
@@ -1797,6 +1847,12 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 1.25rem;
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-stream__links {
+    align-items: flex-start;
+  }
 }
 
 /* Numbered index list (/media, /o-autorovi topics, /vyzkum index, /implementace) */
@@ -1828,6 +1884,10 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 .ds-numbered-item__body > .ds-body {
   max-width: var(--ds-measure);
+}
+
+.ds-numbered-item__body > .ds-body + .ds-body {
+  margin-block-start: var(--v-1);
 }
 
 @media (min-width: 40em) {
@@ -2234,6 +2294,12 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 23.99em) {
+  .ds-payment__account {
+    font-size: var(--ds-step-2);
+  }
+}
+
 .ds-payment__dl {
   display: flex;
   flex-direction: column;
@@ -2269,6 +2335,11 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   font-variant-numeric: tabular-nums;
 }
 
+/* Keep the final short word/digits glued to the inline copy button */
+.ds-copy-tail {
+  white-space: nowrap;
+}
+
 /* Compact inline copy-icon button trailing a selectable value (account,
    IBAN, press bio). Expanded invisible hit area keeps touch tapping easy
    without shifting the line's 1rlh rhythm. */
@@ -2277,7 +2348,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  vertical-align: -0.1em;
+  vertical-align: -0.125em;
   margin-inline-start: 0.35em;
   padding: 0;
   border: 0;
@@ -2289,18 +2360,19 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 /* Keep inset-inline-start at 0 so the hit area never overlaps the trailing
-   digit or gap (avoids Firefox drag-selection truncation on IBAN / bios). */
+   digit or gap (avoids Firefox drag-selection truncation on IBAN / bios),
+   and cap right expansion at 1rem so it stays inside card padding at 320px. */
 .ds-copy-btn::after {
   content: "";
   position: absolute;
-  inset: -0.5rem;
-  inset-inline-start: 0;
+  inset-block: -0.875rem;
+  inset-inline: 0 -1rem;
 }
 
 .ds-copy-btn__icon {
   display: block;
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 @media (hover: hover) {
@@ -2309,7 +2381,8 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   }
 }
 
-.ds-copy-btn[data-status="copied"] {
+.ds-copy-btn[data-status="copied"],
+.ds-copy-btn[data-status="error"] {
   color: var(--accent);
 }
 
@@ -2618,7 +2691,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 .ds-range::-webkit-slider-runnable-track {
   height: 3px;
-  background: var(--border-strong);
+  background: var(--ink-faint);
 }
 
 .ds-range::-webkit-slider-thumb {
@@ -2643,7 +2716,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   height: 3px;
   border: none;
   border-radius: 0;
-  background: var(--border-strong);
+  background: var(--ink-faint);
 }
 
 .ds-range::-moz-range-thumb {
@@ -2660,6 +2733,43 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 .ds-range::-moz-range-thumb:hover {
   transform: scale(1.12);
+}
+
+@media (pointer: coarse) {
+  .ds-range::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    margin-top: -10.5px;
+  }
+
+  .ds-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-range::-webkit-slider-runnable-track {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ds-range::-moz-range-track {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ds-range::-webkit-slider-thumb {
+    background: Highlight;
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ds-range::-moz-range-thumb {
+    background: Highlight;
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
 }
 
 .ds-diagram-presets {
@@ -2720,7 +2830,11 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   .ds-diagram-tab__meta {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0.1em 0.75em;
+    gap: 0.1em 0.35em;
+  }
+
+  .ds-diagram-tab__meta > :first-child::after {
+    content: "\00a0·";
   }
 
   .ds-diagram-sliders {
@@ -2982,6 +3096,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-postcard {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2995,12 +3110,14 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   --box-edge: inset 4px 0 0 var(--ink);
 }
 
+/* Let the eyebrow span the full card width above title + stamp so
+   "POHLEDNICE 02 · FIRMY A OSVČ" stays single-line beside the --ds-step--2
+   stamp and rows 1–4 align horizontally across both postcards. */
 .ds-postcard__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  column-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 0.5rem;
   row-gap: 0;
   padding-block-end: var(--v-1);
   margin-block-end: var(--v-1);
@@ -3008,17 +3125,28 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-postcard__top > :first-child {
-  flex: 1 1 8.5rem;
+  display: contents;
+}
+
+.ds-postcard__top .ds-eyebrow {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.ds-postcard__top .ds-h3 {
+  grid-column: 1;
+  grid-row: 2;
   min-width: 0;
 }
 
 .ds-postcard__stamp {
-  flex-shrink: 0;
-  margin-inline-start: auto;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-block-start: 0.5rlh;
+  margin-block: 0.25rlh -0.75rlh;
   height: 1.5rlh;
   padding: 0 0.5rem;
   border: 0;
@@ -3026,10 +3154,23 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   outline-offset: -1px;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1rem;
+  font-size: var(--ds-step--2);
+  line-height: 1.25;
   text-transform: uppercase;
   color: var(--ink-faint);
+}
+
+@container (max-width: 16rem) {
+  .ds-postcard__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-postcard__stamp {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    margin-block: 0.5rlh 0;
+  }
 }
 
 .ds-postcard__rows {
@@ -3266,6 +3407,38 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   padding: 1px;
 }
 
+.ds-mobile-switcher .ds-mobile-switcher__label {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ds-mobile-switcher__current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-mobile-switcher__series {
+  display: none;
+}
+
+@media (min-width: 40em) {
+  .ds-mobile-switcher__series {
+    display: inline-flex;
+    align-items: baseline;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .ds-mobile-switcher__sep::before,
+  .ds-mobile-switcher__sep::after {
+    content: "\00a0";
+  }
+}
+
 /* Inside the inline mobile switcher, use integer 1rlh metrics so opening the
    disclosure never pushes the article below off the baseline grid. The extra
    1px on top is the slot of the body's rule. */
@@ -3361,6 +3534,12 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   box-shadow: var(--rule-top);
 }
 
+@supports not (text-box-trim: trim-both) {
+  .ds-toc .ds-disclosure__body {
+    padding-block: calc(0.5rlh + 1px) calc(0.5rlh - 1px);
+  }
+}
+
 /* Article header. Its rule and the TOC end where the text ends; code, CTA
    cards and figures are the only wider elements. */
 .ds-article-head {
@@ -3372,6 +3551,14 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 
 .ds-article-head:has(+ .ds-toc) {
   margin-block-end: 0.5rlh;
+}
+
+.ds-article-head > .ds-body {
+  margin-block-start: var(--v-1);
+}
+
+.ds-article-head > .ds-body strong {
+  color: var(--ink);
 }
 
 /* Table of Contents */
@@ -3505,6 +3692,12 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   box-shadow: var(--rule-top);
   font-size: var(--ds-step--1);
   line-height: var(--v-1);
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-footer-cta__bar {
+    align-items: flex-start;
+  }
 }
 
 .ds-footer-cta__bar--inline {
@@ -3677,7 +3870,7 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 
 @keyframes ds-fn-ref-flash {
   0%,
-  35% {
+  50% {
     background-color: color-mix(in srgb, var(--accent) 18%, transparent);
   }
   100% {
@@ -3686,7 +3879,7 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 }
 
 .ds-prose .ds-fn-ref:target {
-  animation: ds-fn-ref-flash 1.6s ease-out forwards;
+  animation: ds-fn-ref-flash 5s ease-out forwards;
 }
 
 @media (forced-colors: active) {
@@ -4315,6 +4508,49 @@ article:has(.ds-prose--essay)
   }
 }
 
+/* Narrow viewports: prevent crushed 1st columns and towering mobile headers/rows
+   on 4+ column tables by giving scrolling multi-column tables readable column floors
+   and compact 1.35 / 1.45 leading (outer .table-wrap still snaps to integer 1rlh). */
+@media (max-width: 47.99em) {
+  .ds-prose
+    .table-wrap:not([data-narrow-first="true"])
+    table:has(thead th:nth-child(4))
+    :is(thead th, tbody td):first-child {
+    min-width: 10.5rem;
+  }
+
+  .ds-prose
+    .table-wrap:not([data-prose="true"])
+    table:has(thead th:nth-child(4))
+    :is(thead th, tbody td):not(:first-child):not([align="right"]):not([align="center"]) {
+    min-width: 11rem;
+  }
+
+  .ds-prose
+    .table-wrap[data-prose="true"]
+    table:has(thead th:nth-child(4))
+    :is(thead th, tbody td):not(:first-child) {
+    min-width: 14rem;
+  }
+}
+
+@media screen and (forced-colors: none) and (max-width: 47.99em) {
+  @supports (height: calc-size(auto, size)) {
+    .ds-prose .table-wrap table {
+      line-height: 1.45;
+    }
+
+    .ds-prose .table-wrap thead th {
+      line-height: 1.35;
+      padding-block: 0.55em;
+    }
+
+    .ds-prose .table-wrap tbody td {
+      padding-block: 0.45em;
+    }
+  }
+}
+
 .ds-prose .katex {
   position: relative;
   font-size: 1.02em;
@@ -4524,18 +4760,24 @@ article:has(.ds-prose--essay)
     color: ButtonText;
   }
 
-  .ds-diagram-tab--active {
+  .ds-diagram-tab--active,
+  .ds-diagram-preset.ds-diagram-preset--active,
+  .ds-btn-sm.ds-btn-sm--active {
     border-color: Highlight;
     outline: 2px solid Highlight;
     outline-offset: -4px;
   }
 
-  .ds-diagram-tab--active:focus-visible {
+  .ds-diagram-tab--active:focus-visible,
+  .ds-diagram-preset.ds-diagram-preset--active:focus-visible,
+  .ds-btn-sm.ds-btn-sm--active:focus-visible {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
 
-  .ds-diagram-tab--active .ds-diagram-tab__label {
+  .ds-diagram-tab--active .ds-diagram-tab__label,
+  .ds-diagram-preset.ds-diagram-preset--active,
+  .ds-btn-sm.ds-btn-sm--active {
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -4545,7 +4787,7 @@ article:has(.ds-prose--essay)
 .ds-spec-lead {
   max-width: var(--ds-measure);
   font-size: var(--ds-step-0);
-  line-height: var(--ds-rlh);
+  line-height: var(--v-1);
   color: var(--ink);
   margin-block: var(--v-1);
 }
@@ -4617,7 +4859,11 @@ span.ds-section-anchor {
       .ds-payment,
       .ds-cta-box,
       .ds-postcard,
-      .ds-callout--elevated
+      .ds-callout--elevated,
+      .ds-diagram-slider,
+      .ds-calc__kpi,
+      .ds-calc__me,
+      .ds-calc__details
     ) {
     --ds-grid-mask-bg: var(--surface-elevated);
   }
@@ -4629,9 +4875,16 @@ span.ds-section-anchor {
       .ds-quickjump,
       .ds-contacts,
       .ds-toc,
-      .ds-mobile-switcher
+      .ds-mobile-switcher,
+      .ds-postcard__foot--muted,
+      .ds-calc__me-card,
+      .ds-calc__deck
     ) {
     --ds-grid-mask-bg: var(--surface);
+  }
+
+  body:has([data-grid-overlay-root]) .ds-postcard__foot:not(.ds-postcard__foot--muted) {
+    --ds-grid-mask-bg: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
   }
 
   /* 8A. Local 1lh rhythm — H1 & Hero H1 (line-height: 1.15)
@@ -4739,11 +4992,15 @@ span.ds-section-anchor {
     }
   }
 
-  /* 8B. Local 1lh rhythm — metadata & figure captions (1.4 under @supports
-     (text-box-trim) and (calc-size); without them both stay on global 1rlh). */
+  /* 8B. Local 1lh rhythm — metadata, eyebrows & figure captions
+     (1.4 under @supports (text-box-trim) and (calc-size); without them all stay on global 1rlh). */
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
     body:has([data-grid-overlay-root])
-      :is(.ds-figure__caption, .ds-meta:not(.ds-disclosure__summary *)) {
+      :is(
+        .ds-figure__caption,
+        .ds-meta:not(.ds-disclosure__summary *),
+        .ds-eyebrow:not(.ds-calc__quota-head, .ds-sidebar__group-label)
+      ) {
       position: relative;
       z-index: 20;
       background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
@@ -4751,7 +5008,11 @@ span.ds-section-anchor {
 
     /* Top-anchored (first baseline = var(--bl-lock) + 1cap = 1rlh, then +1lh per line) */
     body:has([data-grid-overlay-root])
-      :is(.ds-figure__caption, .ds-meta:not(.ds-disclosure__summary *))::before {
+      :is(
+        .ds-figure__caption,
+        .ds-meta:not(.ds-disclosure__summary *),
+        .ds-eyebrow:not(.ds-calc__quota-head, .ds-sidebar__group-label)
+      )::before {
       content: "";
       position: absolute;
       inset: var(--bl-lock) 0 0 0;
@@ -4762,17 +5023,24 @@ span.ds-section-anchor {
       background-position: left 1cap;
     }
 
-    /* Heading-introducing metadata (align-content: unsafe end): last baseline = bottom: 0,
+    /* Heading-introducing metadata/eyebrows (align-content: unsafe end): last baseline = bottom: 0,
        including flex .ds-meta:has(> .ds-meta__rest) whose row-gap = 1lh - 1cap keeps all
        wrapped lines on exact 1lh steps upward from bottom: 0. */
     body:has([data-grid-overlay-root])
-      .ds-meta:not(.ds-disclosure__summary *):has(+ :is(h1, h2, h3, h4))::before {
+      :is(
+        .ds-meta:not(.ds-disclosure__summary *),
+        .ds-eyebrow:not(.ds-calc__quota-head, .ds-sidebar__group-label)
+      ):has(+ :is(h1, h2, h3, h4))::before {
       inset: 0;
       background-position: left bottom;
     }
 
     body:has([data-grid-overlay-root])
-      :is(.ds-figure__caption, .ds-meta:not(.ds-disclosure__summary *))::after {
+      :is(
+        .ds-figure__caption,
+        .ds-meta:not(.ds-disclosure__summary *),
+        .ds-eyebrow:not(.ds-calc__quota-head, .ds-sidebar__group-label)
+      )::after {
       content: "";
       position: absolute;
       inset: 0 0 -1px 0;
@@ -4784,8 +5052,9 @@ span.ds-section-anchor {
   }
 
   /* 8C. Local 1lh rhythm — compact prose tables (tbody td 1.45 top-aligned,
-     thead th 1.35 bottom-aligned; active under @supports (calc-size)).
-     Clip to content-box so repeating tiles never leak into cell padding. */
+     thead th 1.35 bottom-aligned; active under @supports (calc-size), plus all
+     tables on mobile < 48em). Clip to content-box so repeating tiles never leak
+     into cell padding. */
   @supports (height: calc-size(auto, size)) {
     body:has([data-grid-overlay-root]) .ds-prose .table-wrap[data-prose="true"] {
       z-index: 20;
@@ -4807,6 +5076,30 @@ span.ds-section-anchor {
       background-size: 100% 1lh;
       background-position: left calc(0.5lh + var(--ds-grid-bl-off));
       background-repeat: repeat-y;
+    }
+
+    @media (max-width: 47.99em) {
+      body:has([data-grid-overlay-root]) .ds-prose .table-wrap {
+        z-index: 20;
+      }
+
+      body:has([data-grid-overlay-root]) .ds-prose .table-wrap thead th {
+        background-origin: content-box;
+        background-clip: content-box;
+        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-size: 100% 1lh;
+        background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
+        background-repeat: repeat-y;
+      }
+
+      body:has([data-grid-overlay-root]) .ds-prose .table-wrap tbody td {
+        background-origin: content-box;
+        background-clip: content-box;
+        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-size: 100% 1lh;
+        background-position: left calc(0.5lh + var(--ds-grid-bl-off));
+        background-repeat: repeat-y;
+      }
     }
   }
 
@@ -4849,7 +5142,16 @@ span.ds-section-anchor {
   }
 
   /* 8E. Return to global 1rlh grid — embedded plates (SVGs, photos, math, tables, QR).
-     No text grid inside SVGs or photos; only the outer snapped boundary. */
+     No text grid inside SVGs or photos; only the outer snapped boundary.
+     .ds-figure has container-type: inline-size (its own stacking context), so lift
+     the transparent figure container to z-index: 20 while GridOverlay is active:
+     opaque plates/sliders/tabs mask gray grid lines while transparent margins and
+     .ds-figure__hint keep showing them. */
+  body:has([data-grid-overlay-root]) .ds-figure {
+    position: relative;
+    z-index: 20;
+  }
+
   body:has([data-grid-overlay-root]) .ds-figure__frame {
     position: relative;
     z-index: 20;

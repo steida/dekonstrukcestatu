@@ -171,15 +171,19 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
           {/* Mobile zero-JS chapter switcher */}
           <details className="ds-mobile-switcher no-print">
             <summary className="ds-disclosure__summary">
-              <span className="ds-meta">
-                <span className="ds-meta__accent">
+              <span className="ds-meta ds-mobile-switcher__label">
+                <span className="ds-meta__accent ds-mobile-switcher__current">
                   {currentDoc.code ? `${currentDoc.code} ` : ""}
                   <Cz>{currentDoc.shortTitle}</Cz>
                 </span>
-                <span className="sr-only"> – </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  <Cz>{sidebarTitle}</Cz>
+                <span className="ds-mobile-switcher__series">
+                  <span className="sr-only"> – </span>
+                  <span className="ds-mobile-switcher__sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>
+                    <Cz>{sidebarTitle}</Cz>
+                  </span>
                 </span>
               </span>
               <DisclosureChevron />

@@ -426,9 +426,11 @@ function rehypeWrapTables() {
           parent.properties.className.includes("table-wrap")
         )
       ) {
-        // Add scope="col" to all column headers inside <thead> and detect long-prose tables
+        // Add scope="col" to all column headers inside <thead>, detect long-prose tables,
+        // and mark tables whose 1st column holds only short index/year values (<= 8 chars)
         const headerTexts: string[] = [];
         const bodyCellLens: number[] = [];
+        const firstColLens: number[] = [];
         visit(node, "element", (cell: Element) => {
           if (cell.tagName === "thead") {
             visit(cell, "element", (th: Element) => {
@@ -443,9 +445,23 @@ function rehypeWrapTables() {
               }
             });
           } else if (cell.tagName === "tbody") {
-            visit(cell, "element", (td: Element) => {
-              if (td.tagName === "td") {
-                bodyCellLens.push(hastToString(td).trim().length);
+            visit(cell, "element", (tr: Element) => {
+              if (tr.tagName !== "tr") return;
+              let seenFirstCell = false;
+              for (const child of tr.children) {
+                if (
+                  child.type === "element" &&
+                  (child.tagName === "td" || child.tagName === "th")
+                ) {
+                  const len = hastToString(child).trim().length;
+                  if (child.tagName === "td") {
+                    bodyCellLens.push(len);
+                  }
+                  if (!seenFirstCell) {
+                    firstColLens.push(len);
+                    seenFirstCell = true;
+                  }
+                }
               }
             });
           }
@@ -457,6 +473,7 @@ function rehypeWrapTables() {
             ? bodyCellLens.reduce((sum, len) => sum + len, 0) / bodyCellLens.length
             : 0;
         const isProseTable = maxCellLen >= 220 && avgCellLen >= 75;
+        const isNarrowFirst = firstColLens.length > 0 && Math.max(...firstColLens) <= 8;
 
         const contextName =
           currentHeading || (headerTexts.length > 0 ? headerTexts.join(" / ") : "");
@@ -468,6 +485,7 @@ function rehypeWrapTables() {
           properties: {
             className: ["table-wrap"],
             ...(isProseTable ? { dataProse: "true" } : {}),
+            ...(isNarrowFirst ? { dataNarrowFirst: "true" } : {}),
             tabIndex: 0,
             role: "region",
             ariaLabel: makeUniqueRegionLabel(baseLabel, usedLabels),

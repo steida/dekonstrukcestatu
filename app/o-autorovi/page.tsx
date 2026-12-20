@@ -31,7 +31,7 @@ const SPEAKING_TOPICS = [
   },
   {
     code: "02",
-    title: "Daňová reforma na dvě pohlednice (Hall–Rabushka)",
+    title: "Daňová reforma na dvě pohlednice",
     desc: "Jak nahradit pět set stran daňových zákonů dvěma parametry (X a Y %) a odhalit skutečnou cenovku státu.",
   },
   {
@@ -129,11 +129,10 @@ export default function OAutoroviPage() {
           dnes lidem nepatří, ačkoliv by podle Ústavy patřit měl.
         </p>
         <p className="ds-body ds-body--ink">
-          Vývoj softwaru mě naučil dvě tvrdé lekce. První: největším nepřítelem každého systému je
-          zbytečná složitost. Každý řádek navíc zvyšuje cenu údržby a plodí chyby, které se navzájem
-          násobí. Přesně totéž se stalo daňovým zákonům, potažmo celému státu – jen bez přirozené
-          zpětné vazby, která by rozbitý systém donutila ke zjednodušení. Druhá: je obrovský rozdíl
-          mezi krásnou teorií nebo technologickým demem a řešením, které škáluje ve velkém.
+          Vývoj softwaru mě naučil, že největším nepřítelem každého systému je zbytečná složitost.
+          Každý řádek navíc zvyšuje cenu údržby a plodí chyby, které se navzájem násobí. Přesně
+          totéž se stalo daňovým zákonům, potažmo celému státu. Pak také, že je obrovský rozdíl mezi
+          krásnou teorií nebo technologickým demem a řešením, které škáluje ve velkém.
         </p>
         <p className="ds-body ds-body--ink">
           Proto místo neškálovatelných utopií i dalších záplat na stovky stran hledám konkrétní,
@@ -276,15 +275,15 @@ export default function OAutoroviPage() {
         <div className="ds-contacts">
           <h3 className="ds-eyebrow ds-eyebrow--muted">Přímé kontakty a odkazy</h3>
           <ul className="ds-contacts__list">
-            <li className="ds-body ds-body--ink">
+            <li className="ds-small">
               <span className="ds-contacts__label">E-mail: </span>
-              <a href="mailto:info@dekonstrukcestatu.cz" className="ds-link ds-link--mono">
+              <a href="mailto:info@dekonstrukcestatu.cz" className="ds-links-list__a">
                 info@
                 <wbr />
                 dekonstrukcestatu.cz
               </a>
             </li>
-            <li className="ds-body ds-body--ink">
+            <li className="ds-small">
               <span className="ds-contacts__label">X: </span>
               <span className="ds-nowrap--md">
                 <ExternalLink href="https://x.com/dekonstrukcecz" className="ds-links-list__a">
@@ -300,8 +299,8 @@ export default function OAutoroviPage() {
                 <span className="ds-contacts__label">&#160;(autor)</span>
               </span>
             </li>
-            <li className="ds-body ds-body--ink">
-              <span className="ds-contacts__label">GitHub (Dekonstrukce státu): </span>
+            <li className="ds-small">
+              <span className="ds-contacts__label">GitHub: </span>
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
                 className="ds-links-list__a"
@@ -309,7 +308,7 @@ export default function OAutoroviPage() {
                 github.com/steida/dekonstrukcestatu
               </ExternalLink>
             </li>
-            <li className="ds-body ds-body--ink">
+            <li className="ds-small">
               <span className="ds-contacts__label">Kniha (Startovač): </span>
               <ExternalLink
                 href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
@@ -318,17 +317,20 @@ export default function OAutoroviPage() {
                 startovac.cz/projekty/kniha-dekonstrukce-statu
               </ExternalLink>
             </li>
-            <li className="ds-body ds-body--ink">
+            <li className="ds-small">
               <span className="ds-contacts__label">Open-source projekt: </span>
               <ExternalLink href="https://www.evolu.dev/" className="ds-links-list__a">
                 evolu.dev
               </ExternalLink>
             </li>
-            <li className="ds-body ds-body--ink">
+            <li className="ds-small">
               <span className="ds-contacts__label">Podpora výzkumu: </span>
-              <Link href="/podpora" className="ds-links-list__a ds-mono">
-                {BANK_ACCOUNT}&#160;<span aria-hidden="true">→</span>
+              <Link href="/podpora" className="ds-links-list__a">
+                {BANK_ACCOUNT}
               </Link>
+              <span className="ds-contacts__label" aria-hidden="true">
+                &#160;→
+              </span>
             </li>
           </ul>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
+import { Children, type FC, type ReactNode, useEffect, useRef, useState } from "react";
 
 type CopyStatus = "idle" | "copied" | "error";
 
@@ -55,6 +55,32 @@ const useCopyToClipboard = (text: string): { status: CopyStatus; copy: () => Pro
   return { status, copy: handleCopy };
 };
 
+const MAX_COPY_TAIL_CHARS = 16;
+
+/**
+ * Splits off the final short word or digit group from `children` so it can be
+ * wrapped together with the copy button in `.ds-copy-tail` (`white-space: nowrap`),
+ * preventing the icon from wrapping alone onto an indented line on narrow screens.
+ */
+const splitTrailingToken = (children: ReactNode): { head: ReactNode; tail: string | null } => {
+  const items = Children.toArray(children);
+  const last = items.at(-1);
+  if (typeof last !== "string") {
+    return { head: children, tail: null };
+  }
+  const match = /^([\s\S]*?)(\S+\s*)$/.exec(last);
+  if (!match) {
+    return { head: children, tail: null };
+  }
+  const [, prefix, tail] = match;
+  if (tail.trim().length > MAX_COPY_TAIL_CHARS) {
+    return { head: children, tail: null };
+  }
+  const headItems = items.slice(0, -1);
+  if (prefix) headItems.push(prefix);
+  return { head: headItems, tail };
+};
+
 /**
  * Renders an ordinary selectable value (account number, IBAN, press bio)
  * followed by a compact inline copy-icon button that turns into a check once
@@ -67,6 +93,7 @@ export const CopyValue: FC<{
   children: ReactNode;
 }> = ({ text, label, children }) => {
   const { status, copy } = useCopyToClipboard(text);
+  const { head, tail } = splitTrailingToken(children);
 
   const statusAnnouncement =
     status === "copied"
@@ -75,37 +102,56 @@ export const CopyValue: FC<{
         ? `${label}: kopírování do schránky se nezdařilo.`
         : "";
 
+  const copyButton = (
+    <button
+      type="button"
+      onClick={copy}
+      className="ds-copy-btn no-print"
+      data-status={status}
+      aria-label={`Zkopírovat: ${label}`}
+      title={
+        status === "copied"
+          ? "Zkopírováno"
+          : status === "error"
+            ? "Kopírování se nezdařilo – označte text ručně"
+            : undefined
+      }
+    >
+      <svg
+        aria-hidden="true"
+        className="ds-copy-btn__icon"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {status === "copied" ? (
+          <path d="M3 8.5 6.5 12 13 4.5" />
+        ) : status === "error" ? (
+          <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
+        ) : (
+          <>
+            <rect x="5.5" y="5.5" width="8" height="8" rx="1" />
+            <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
+          </>
+        )}
+      </svg>
+    </button>
+  );
+
   return (
     <>
-      {children}
-      <button
-        type="button"
-        onClick={copy}
-        className="ds-copy-btn no-print"
-        data-status={status}
-        aria-label={`Zkopírovat: ${label}`}
-        title={status === "copied" ? "Zkopírováno" : undefined}
-      >
-        <svg
-          aria-hidden="true"
-          className="ds-copy-btn__icon"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {status === "copied" ? (
-            <path d="M3 8.5 6.5 12 13 4.5" />
-          ) : (
-            <>
-              <rect x="5.5" y="5.5" width="8" height="8" rx="1" />
-              <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
-            </>
-          )}
-        </svg>
-      </button>
+      {head}
+      {tail !== null ? (
+        <span className="ds-copy-tail">
+          {tail}
+          {copyButton}
+        </span>
+      ) : (
+        copyButton
+      )}
       <output className="sr-only" aria-live="polite">
         {statusAnnouncement}
       </output>
