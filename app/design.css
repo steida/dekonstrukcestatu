@@ -731,11 +731,17 @@
 @media screen {
   @supports (height: calc-size(auto, size)) {
     :where(.ds-btn, .ds-btn-outline, .ds-btn-sm) {
-      line-height: 1.35;
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
     }
 
-    :where(.ds-btn, .ds-btn-outline) {
+    .ds-btn,
+    .ds-btn-outline,
+    .ds-btn-sm {
+      line-height: 1.35;
+    }
+
+    .ds-btn,
+    .ds-btn-outline {
       padding-block: 0.5rem;
     }
 
@@ -2830,11 +2836,16 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   .ds-diagram-tab__meta {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0.1em 0.35em;
+    gap: 0.1em 3ch;
+    overflow-x: clip;
   }
 
-  .ds-diagram-tab__meta > :first-child::after {
-    content: "\00a0·";
+  .ds-diagram-tab__meta > :last-child {
+    margin-inline-start: -2ch;
+  }
+
+  .ds-diagram-tab__meta > :last-child::before {
+    content: "·\00a0";
   }
 
   .ds-diagram-sliders {
@@ -4783,25 +4794,13 @@ article:has(.ds-prose--essay)
   }
 }
 
-/* Lead and quick-jump strip (/danova-reforma/implementace) */
+/* Lead (/danova-reforma/implementace) */
 .ds-spec-lead {
   max-width: var(--ds-measure);
   font-size: var(--ds-step-0);
   line-height: var(--v-1);
   color: var(--ink);
   margin-block: var(--v-1);
-}
-
-.ds-spec-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0 1.25rem;
-  min-height: var(--v-1);
-  margin-block-start: var(--v-1);
-  font-family: var(--font-mono);
-  font-size: var(--ds-step--2);
-  line-height: var(--v-1);
 }
 
 .ds-numbered-item {

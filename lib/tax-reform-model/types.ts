@@ -198,7 +198,7 @@ export interface MacroBudgetResult {
   yRevenueHrMld: number;
   /** Změna čistého základu DPH vlivem poklesu spotřebních daní dle § 36 odst. 1 a odst. 3 písm. a) ZDPH (`0` při `current`, `−46,1 mld.` při `eu_min`). */
   vatExciseDeltaMld: number;
-  /** Efektivní čistý základ DPH po zohlednění spotřebních daní (`3 549,3` při `current`, `3 514,5 mld.` při `eu_min`). */
+  /** Efektivní čistý základ DPH po zohlednění spotřebních daní (`3 549,3` při `current`, `3 503,2 mld.` při `eu_min`). */
   vatBaseEffectiveMld: number;
   vatRevenueMld: number;
   exciseMld: number;
@@ -242,6 +242,18 @@ export interface MacroBudgetResult {
   totalConsolidatedConsMld: number;
   totalConsolidatedHrMld: number;
   totalConsolidatedMidMld: number;
+  /** Výběr daní a odvodů od lidí a firem bez neodečitatelné DPH veřejných nákupů S.13 a 7 ZP (konzervativní / H&R / střed, mld. Kč). */
+  privateTaxExtractionConsMld: number;
+  privateTaxExtractionHrMld: number;
+  privateTaxExtractionMidMld: number;
+  /** Změna výběru od lidí a firem proti dnešku (bez DPH veřejných nákupů, mld. Kč). */
+  privateTaxExtractionDeltaConsMld: number;
+  privateTaxExtractionDeltaHrMld: number;
+  privateTaxExtractionDeltaMidMld: number;
+  /** Modelový ukazatel daňové zátěže: výběr od lidí a firem bez DPH veřejných nákupů v % pevného dnešního HDP (8 969 mld. Kč; nezaokrouhlené). */
+  privateTaxToTodayGdpConsPct: number;
+  privateTaxToTodayGdpHrPct: number;
+  privateTaxToTodayGdpMidPct: number;
   /** Přibližná složená daňová kvóta v metodice Eurostat ESA 2010 (% HDP): (34,8 % × HDP 2026 + změna výběru v ESA 2010 vč. plateb státu za nepracující a plateb důchodců za zdravotnictví) / (HDP 2026 + změna výběru DPH a spotřebních daní). */
   taxToGdpEsaMidPct: number;
   todayRow1Mld: number;
@@ -265,14 +277,13 @@ export interface HouseholdProfile {
   /** Explicitní daňový režim výdajů pro `osvc_expenses` (skutečné výdaje vs. paušál 40/60/80 % se stropem 2 mil.). */
   expenseRegime?: OsvcTaxExpenseRegime;
   pausalBand?: 1 | 2 | 3;
-  /** Převažující druh činnosti OSVČ v paušální dani dle § 2a odst. 5 ZDP (40 / 60 / 80 %). */
+  /** Hlavní činnost OSVČ v paušální dani (do 1 mil. Kč platí vždy 1. pásmo; nad 1 mil. rozhoduje podíl ≥ 75 % příjmů dle § 2a odst. 5 ZDP, 60% a 80% příjmy se sčítají). */
   pausalActivityRate?: OsvcLumpSumRate;
   monthlyPension?: number;
   sroRetainInFirm?: boolean;
   /** Roční investice firmy (Kč) do dlouhodobého majetku při ponechání zisku ve firmě (2. odpisová skupina: odpis za 5 let, nový stroj v 1. roce 30 % zrychleně, vs. 100% odpis hned). */
   sroAnnualInvestment?: number;
   children: number;
-  basketProfile: BasketProfileKey;
 }
 
 export interface HouseholdImpactResult {
@@ -336,7 +347,7 @@ export interface CustomProfileInput {
   /**
    * Zákonný výdajový paušál OSVČ (`0.4 | 0.6 | 0.8`) nebo `null` pro skutečné výdaje.
    * - Pro `osvc_expenses`: `null` = skutečné výdaje (bez 2mil. stropu); číslo = paušál se stropem 2 mil. Kč (§ 7 odst. 7 ZDP), i kdyby se shodovalo s `realExpenseRatio`.
-   * - Pro `osvc_pausal`: určuje převažující druh činnosti pro pásmo dle § 2a odst. 5 ZDP (`null` → výchozích 60 %).
+   * - Pro `osvc_pausal`: určuje hlavní činnost pro pásmo nad 1 mil. Kč dle § 2a odst. 5 ZDP (do 1 mil. platí vždy 1. pásmo; nad 1 mil. podíl ≥ 75 % příjmů, 60% a 80% příjmy se sčítají; `null` → výchozích 60 %).
    */
   statutoryExpenseRate: OsvcLumpSumRate | null;
   /** U s. r. o.: true = zisk zůstává ve firmě (reinvestice), false = výplata (mzda X + dividenda). */

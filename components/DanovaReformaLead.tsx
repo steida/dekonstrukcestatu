@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 import type { FC } from "react";
 
 export const DanovaReformaLead: FC = () => (

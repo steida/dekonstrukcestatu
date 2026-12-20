@@ -48,7 +48,10 @@ const fmtKc = (n: number): string => {
   return `${sign}${digits}\u00A0Kč`;
 };
 
-const fmtPct1 = (v: number): string => `${v.toFixed(1).replace(".", ",")} %`;
+const fmtPct1 = (v: number): string => {
+  const r = Math.round(v * 10) / 10;
+  return `${r < 0 ? "−" : ""}${Math.abs(r).toFixed(1).replace(".", ",")} %`;
+};
 
 const fmtAdults = (n: number): string =>
   n === 1 ? "dospělý" : n >= 2 && n <= 4 ? "dospělí" : "dospělých";
@@ -293,7 +296,7 @@ export function calcTodayPensionPitMonthly(grossPensionMonthly: number): number 
   return Math.max(0, pitGross - LAW_2026.taxpayerCreditMonthly);
 }
 
-/** Parametry spotřebního koše (kanonické i spojitě interpolované pro vlastní profil). */
+/** Parametry spotřebního koše (kanonické kotvy i spojitě interpolované pro tabulku a vlastní profil). */
 export interface CustomBasketWeights {
   readonly share12: number;
   readonly share21: number;
@@ -733,6 +736,25 @@ export function evaluateMacroBudget(config: SevenNumberConfig): MacroBudgetResul
     row1RevenueConsMld + directHouseholdRow2Mld + oldAgePensionsTotalMld;
   const totalConsolidatedHrMld = row1RevenueHrMld + directHouseholdRow2Mld + oldAgePensionsTotalMld;
   const totalConsolidatedMidMld = (totalConsolidatedConsMld + totalConsolidatedHrMld) / 2;
+
+  // Výběr od lidí a firem bez neodečitatelné DPH veřejných nákupů (v % pevného dnešního HDP 8 969 mld. Kč)
+  const newPublicPurchasesVatMld =
+    MACRO_2026.todayPublicPurchasesVatMld +
+    row1VatPublicPurchasesMld +
+    healthcareVatPurchasesDeltaMld;
+  const privateTaxExtractionConsMld = totalConsolidatedConsMld - newPublicPurchasesVatMld;
+  const privateTaxExtractionHrMld = totalConsolidatedHrMld - newPublicPurchasesVatMld;
+  const privateTaxExtractionMidMld = totalConsolidatedMidMld - newPublicPurchasesVatMld;
+  const privateTaxExtractionDeltaConsMld =
+    privateTaxExtractionConsMld - MACRO_2026.todayPrivateTaxExtractionMld;
+  const privateTaxExtractionDeltaHrMld =
+    privateTaxExtractionHrMld - MACRO_2026.todayPrivateTaxExtractionMld;
+  const privateTaxExtractionDeltaMidMld =
+    privateTaxExtractionMidMld - MACRO_2026.todayPrivateTaxExtractionMld;
+  const privateTaxToTodayGdpConsPct =
+    (privateTaxExtractionConsMld / MACRO_2026.gdpNominalMld) * 100;
+  const privateTaxToTodayGdpHrPct = (privateTaxExtractionHrMld / MACRO_2026.gdpNominalMld) * 100;
+  const privateTaxToTodayGdpMidPct = (privateTaxExtractionMidMld / MACRO_2026.gdpNominalMld) * 100;
   const esaQuotaDeltaMld =
     totalConsolidatedMidMld +
     stateNonOldAgeFromRow1Mld +
@@ -796,6 +818,15 @@ export function evaluateMacroBudget(config: SevenNumberConfig): MacroBudgetResul
     totalConsolidatedConsMld,
     totalConsolidatedHrMld,
     totalConsolidatedMidMld,
+    privateTaxExtractionConsMld,
+    privateTaxExtractionHrMld,
+    privateTaxExtractionMidMld,
+    privateTaxExtractionDeltaConsMld,
+    privateTaxExtractionDeltaHrMld,
+    privateTaxExtractionDeltaMidMld,
+    privateTaxToTodayGdpConsPct,
+    privateTaxToTodayGdpHrPct,
+    privateTaxToTodayGdpMidPct,
     taxToGdpEsaMidPct,
     todayRow1Mld: MACRO_2026.todayRow1BudgetMld,
     todayRow2Mld: MACRO_2026.todayRow2HealthDirectMld,
@@ -1385,26 +1416,11 @@ export function evaluateCustomProfile(
   const children = Math.min(8, Math.max(0, Math.round(input.children)));
   const realExp = Math.min(0.85, Math.max(0, input.realExpenseRatio));
 
-  const calcEqMonthly = (totalMonthlyApprox: number, adults: number): number => {
-    // Modifikovaná škála OECD (1 + 0,5 × další dospělý + 0,3 × dítě)
-    const eqUnits = 1 + 0.5 * Math.max(0, adults - 1) + 0.3 * children;
-    return totalMonthlyApprox / eqUnits;
-  };
-
-  const inferBasketKey = (eqMonthly: number): BasketProfileKey => {
-    if (input.kind === "pensioner") return "pensioner";
-    if (eqMonthly < 32_000) return "low_income";
-    if (eqMonthly < 58_000) return "middle";
-    if (eqMonthly < 250_000) return "upper_middle";
-    return "top_earner";
-  };
-
   let profile: HouseholdProfile;
   if (input.kind === "employee") {
     // 0 = 1 dospělý v domácnosti; > 0 = 2 pracující dospělí (včetně pevné platby zdravotnictví
     // za 2. dospělého a jeho individuálního nezdanitelného minima X).
     const list = safeSecond > 0 ? [safeAmount, safeSecond] : [safeAmount];
-    const eqMonthly = calcEqMonthly(safeAmount + safeSecond, list.length);
     profile = {
       id: "custom",
       label: "Váš vlastní profil · zaměstnanec",
@@ -1415,13 +1431,11 @@ export function evaluateCustomProfile(
       group: "employee",
       grossMonthlyList: list,
       children,
-      basketProfile: inferBasketKey(eqMonthly),
     };
   } else if (input.kind === "osvc_pausal") {
     const annualRev = safeAmount * 12;
     const activityRate: OsvcLumpSumRate = input.statutoryExpenseRate ?? 0.6;
     const band = getOsvcPausalBand2026(annualRev, activityRate);
-    const eqMonthly = calcEqMonthly(safeAmount * (1 - realExp), 1);
     if (band === null) {
       profile = {
         id: "custom",
@@ -1432,7 +1446,6 @@ export function evaluateCustomProfile(
         realExpenseRatio: realExp,
         expenseRegime: { kind: "lump_sum", rate: activityRate },
         children,
-        basketProfile: inferBasketKey(eqMonthly),
       };
     } else {
       profile = {
@@ -1448,13 +1461,11 @@ export function evaluateCustomProfile(
         pausalBand: band,
         pausalActivityRate: activityRate,
         children,
-        basketProfile: inferBasketKey(eqMonthly),
       };
     }
   } else if (input.kind === "osvc_expenses") {
     const annualRev = safeAmount * 12;
     const expenseRegime = toOsvcTaxExpenseRegime(input.statutoryExpenseRate);
-    const eqMonthly = calcEqMonthly(safeAmount * (1 - realExp), 1);
     profile = {
       id: "custom",
       label: "Váš vlastní profil · OSVČ",
@@ -1464,11 +1475,9 @@ export function evaluateCustomProfile(
       realExpenseRatio: realExp,
       expenseRegime,
       children,
-      basketProfile: inferBasketKey(eqMonthly),
     };
   } else if (input.kind === "sro_owner") {
     const annualProfit = safeAmount * 12;
-    const eqMonthly = calcEqMonthly(safeAmount, 1);
     profile = {
       id: "custom",
       label: input.sroRetainInFirm
@@ -1480,7 +1489,6 @@ export function evaluateCustomProfile(
       sroRetainInFirm: input.sroRetainInFirm,
       sroAnnualInvestment: input.sroRetainInFirm ? Math.max(0, input.sroAnnualInvestment) : 0,
       children,
-      basketProfile: inferBasketKey(eqMonthly),
     };
   } else {
     profile = {
@@ -1490,7 +1498,6 @@ export function evaluateCustomProfile(
       group: "pensioner",
       monthlyPension: safeAmount,
       children: 0,
-      basketProfile: "pensioner",
     };
   }
 

@@ -209,27 +209,6 @@ export default async function ImplementacePage() {
             readingMinutes={getImplementaceReadingMinutes()}
           />
 
-          <nav aria-label="Rychlá navigace po stránce" className="ds-spec-actions no-print">
-            <a href="#kalkulacka" className="ds-link ds-bl">
-              Kalkulačka ↓
-            </a>
-            <a href="#calc-me-heading" className="ds-link ds-bl">
-              Jak to vyjde mně? ↓
-            </a>
-            <a href="#pohlednice" className="ds-link ds-bl">
-              Pohlednice ↓
-            </a>
-            <a href="#srovnani-toku" className="ds-link ds-bl">
-              Kam tečou daně ↓
-            </a>
-            <a href="#otazky" className="ds-link ds-bl">
-              Časté otázky ↓
-            </a>
-            <a href="#co-zbyva-doresit" className="ds-link ds-bl">
-              Co zbývá dořešit ↓
-            </a>
-          </nav>
-
           <p className="ds-spec-lead ds-bl">{renderInlineJsx(lead)}</p>
 
           <div className="ds-prose">{leadBlocks.map((block) => renderIntroBlockJsx(block))}</div>
@@ -311,7 +290,8 @@ export default async function ImplementacePage() {
               <span className="ds-meta">{roadmapRange}</span>
             </div>
 
-            <ol className="ds-stream ds-stream--no-top">
+            {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none */}
+            <ol role="list" className="ds-stream ds-stream--no-top">
               {roadmapItems.map((item) => (
                 <li key={item.code} id={item.id} className="ds-numbered-item">
                   <span className="ds-numbered-item__num ds-bl">{item.code}</span>

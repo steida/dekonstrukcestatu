@@ -103,6 +103,11 @@ const CONSUMPTION_HOUSEHOLDS_MLD = 4_268.0;
 const CONSUMPTION_GOVERNMENT_MLD = 1_816.0;
 const IMPUTED_RENT_GVA_MLD = 740.0;
 const EFFECTIVE_VAT_RATE_TODAY = 0.1875;
+const GDP_NOMINAL_2026_MLD = 8_969.0;
+const ROW1_PUBLIC_PURCHASES_12_MLD = 42.0;
+const ROW1_PUBLIC_PURCHASES_21_MLD = 453.0;
+const HEALTHCARE_PURCHASES_12_MLD = 142.0;
+const HEALTHCARE_PURCHASES_21_MLD = 90.0;
 
 /** Hotovostní příjmy z daní a povinných odvodů 2026 (složený zdroj, mld. Kč): 6 hlavních toků = 2 790,8 mld. přímo z MF ČR VIII/2026 (2026-08-21_VRP-Tabulka-II-Prijmy.xlsx, PID MFCRGXUJPV) + `otherTaxesMld` 82,0 mld. (složený odhad S.13 níže). */
 const REVENUES_CASH_2026 = {
@@ -146,10 +151,16 @@ const CORE_STATE_SPENDING_MLD = round2(
     DISABILITY_AND_SURVIVOR_PENSIONS_MLD -
     ZP_STATE_TRANSFER_TODAY_MLD,
 );
+const TODAY_PUBLIC_PURCHASES_VAT_MLD =
+  ROW1_PUBLIC_PURCHASES_12_MLD * (0.12 / 1.12) +
+  ROW1_PUBLIC_PURCHASES_21_MLD * (0.21 / 1.21) +
+  HEALTHCARE_PURCHASES_12_MLD * (0.12 / 1.12) +
+  HEALTHCARE_PURCHASES_21_MLD * (0.21 / 1.21);
+const TODAY_PRIVATE_TAX_EXTRACTION_MLD = TOTAL_CASH_GFS_MLD - TODAY_PUBLIC_PURCHASES_VAT_MLD;
 
 export const MACRO_2026 = {
   /** Nominální HDP ČR 2026 (mld. Kč; Makroekonomická predikce MF ČR VIII/2026, konzistentní se spotřebou C + G a mzdami D.1; XI/2026: 8 957 mld.). */
-  gdpNominalMld: mld(8_969.0),
+  gdpNominalMld: mld(GDP_NOMINAL_2026_MLD),
   /** Výchozí složená daňová kvóta ČR pro rok 2026 bez reformy v akruální metodice ESA 2010 (% HDP; Fiskální výhled MF ČR XI/2026, tab. 2.2.1 „Daňová kvóta“: daně 1 672 + sociální příspěvky 1 444 mld. Kč / HDP 8 957 mld. Kč; skutečnost 2025 podle MF i podle Eurostatu s povinnými odvody 35,1 %). */
   todayTaxToGdpEsaPct: 34.8,
   /** Spotřeba domácností a NISD (C, mld. Kč; Makroekonomická predikce MF ČR VIII/2026, tab. 3.1.3). */
@@ -197,24 +208,30 @@ export const MACRO_2026 = {
    * Nepřekrývá se se 109,4 mld. zdravotnické mezispotřeby v S.13: zdravotnické vstupy veřejných nemocnic hrazené z úhrad ZP (`HF12_13`)
    * jsou modelovány výhradně v `healthcarePurchases*` (142/90), zatímco `row1PublicPurchases*` (42/453) pokrývá jen rozpočtové S.13 (ministerstva, obce, SFDI) mimo péči hrazenou pojišťovnami (`HF11` + nezdravotnické COFOG).
    */
-  row1PublicPurchases12Mld: mld(42.0),
+  row1PublicPurchases12Mld: mld(ROW1_PUBLIC_PURCHASES_12_MLD),
   /**
    * Kalibrovaný odhad neodečitatelných hrubých nákupů veřejného sektoru S.13 mimo 7 ZP (bez S.1314) v 21% DPH (kupní ceny 2026, mld. Kč).
    * 378 mld. rozpočtový S.13 mimo péči hrazenou ZP (`HF12_13`) + 75 mld. dotačně financované investice a údržba ŘSD s. p. / SFDI (Výroční zpráva ŘSD 2025:
    * na kapitálové dotace SFDI ani na fakturaci údržby SFDI nemá konsolidovaný S.13 nárok na odpočet DPH). Přísně disjunktní vůči `healthcarePurchases*` (142/90).
    */
-  row1PublicPurchases21Mld: mld(453.0),
+  row1PublicPurchases21Mld: mld(ROW1_PUBLIC_PURCHASES_21_MLD),
   /**
    * Kalibrovaný odhad neodečitatelných hrubých nákupů zdravotnictví (7 ZP, S.1314 / HF12_13) v 12% DPH (kupní ceny 2026, mld. Kč).
    * Odvozeno z Eurostat 2024: `hlth_sha11_hchf` HC5 × HF12_13 (61,7 mld. v roce 2024 škálováno nominálním růstem výdajů zdravotnictví 2024→2026 ~+6,6 % → 65,8 mld.)
    * + `naio_10_cp16` Q86 (nemocniční léky, ZP, strava/voda/teplo hrazené z úhrad ZP ~75,7 mld.). Disjunktní vůči `row1PublicPurchases*` (42/453).
    */
-  healthcarePurchases12Mld: mld(142.0),
+  healthcarePurchases12Mld: mld(HEALTHCARE_PURCHASES_12_MLD),
   /**
    * Kalibrovaný odhad neodečitatelných hrubých nákupů zdravotnictví (7 ZP, S.1314 / HF12_13) v 21% DPH (kupní ceny 2026, mld. Kč).
    * Ostatní zdanitelné vstupy Q86 hrazené z úhrad ZP (~61,9 mld.) + investice z úhrad/odpisů ZP a režie S.1314 (~28,5 mld.); celkem 232 mld. hrubě (201,2 mld. bez DPH, vážená sazba 15,33 %). Disjunktní vůči `row1PublicPurchases*`.
    */
-  healthcarePurchases21Mld: mld(90.0),
+  healthcarePurchases21Mld: mld(HEALTHCARE_PURCHASES_21_MLD),
+  /** Dnešní neodečitatelná DPH na nákupy veřejného sektoru S.13 a 7 ZP (42 × 12/112 + 453 × 21/121 + 142 × 12/112 + 90 × 21/121 ≈ 113,95 mld. Kč). */
+  todayPublicPurchasesVatMld: mld(TODAY_PUBLIC_PURCHASES_VAT_MLD),
+  /** Dnešní hotovostní výběr od lidí a firem bez DPH veřejných nákupů (2 872,8 − 113,95 ≈ 2 758,85 mld. Kč). */
+  todayPrivateTaxExtractionMld: mld(TODAY_PRIVATE_TAX_EXTRACTION_MLD),
+  /** Modelový ukazatel dnešní zátěže lidí a firem bez DPH veřejných nákupů v % dnešního HDP (2 758,85 / 8 969 ≈ 30,76 %). */
+  todayPrivateTaxToTodayGdpPct: (TODAY_PRIVATE_TAX_EXTRACTION_MLD / GDP_NOMINAL_2026_MLD) * 100,
 
   /** Spotřební daně: dnešní 2026 (MF ČR VIII/2026: 176,5 mld.) vs. unijní minimum EU po komoditách (paliva, tabák, alkohol dle směrnic 2003/96/ES, 2011/64/EU, 92/83/EHS a 92/84/EHS: ~110 mld. při 0 % všude, kde to právo EU dovoluje, ~116 mld. při ponechání ostatních položek vč. neidentifikovaných ~5,4 mld., ~121 mld. při zachování zahřívaného tabáku; model pracuje s opatrným odhadem 115,0 mld. u horní hranice 110–116 mld.). */
   exciseCurrentMld: REVENUES_CASH_2026.exciseMld,
@@ -327,9 +344,12 @@ export const OSVC_PROFIT_QUANTILES_2026 = {
 };
 
 /**
- * Profily spotřebního koše domácností (kalibrace na ČSÚ SRÚ 2025, publikace 160066-26):
- * - podíl výdajů v 12% DPH, 21% DPH a osvobozených položkách (podíl 12% sazby je napříč
- *   příjmovými kvintily téměř plochý: 32–34 %) + sklon ke spotřebě,
+ * Profily spotřebního koše domácností (kotvy pro spojitou interpolaci v tabulce i vlastním profilu):
+ * - `share12` / `share21` / `shareExempt`: podíly výdajů v 12% DPH, 21% DPH a osvobozených položkách
+ *   kalibrované na ČSÚ SRÚ 2025 (publikace 160066-26; podíl 12% sazby je napříč příjmovými kvintily
+ *   téměř plochý: 32–34 %),
+ * - `consumeRatio`: modelový předpoklad klesajícího sklonu ke spotřebě podle příjmového pásma
+ *   (0,98 / 0,80 / 0,60 / 0,40; důchodce zvlášť 0,96; nad 5. kvintilem data ČSÚ SRÚ neexistují),
  * - `exciseEuMinPreVatCutShare`: před-DPH snížení výdajů koše při stažení spotřebních daní
  *   na minimum EU (−61,5 mld. Kč: 176,5 → 115,0 mld.; přepočteno poměrem 61,5/46,5 ze starší
  *   kalibrace na −46,5 mld. z ČSÚ SRÚ 2025 + Eurostat `nama_10_cp18` / `hbs_str_t223`).
@@ -391,7 +411,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [35_000],
     children: 2,
-    basketProfile: "low_income",
   },
   {
     id: "family_2kids",
@@ -400,7 +419,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [55_000, 40_000],
     children: 2,
-    basketProfile: "middle",
   },
   {
     id: "family_1kid",
@@ -409,7 +427,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [55_000, 40_000],
     children: 1,
-    basketProfile: "middle",
   },
   {
     id: "pensioner_avg",
@@ -419,7 +436,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "pensioner",
     monthlyPension: LAW_2026.pensionAvgOldAgeMonthly,
     children: 0,
-    basketProfile: "pensioner",
   },
   // 2) Zaměstnanci bez dětí
   {
@@ -429,7 +445,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [12_000],
     children: 0,
-    basketProfile: "low_income",
   },
   {
     id: "min_wage",
@@ -438,7 +453,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [22_400],
     children: 0,
-    basketProfile: "low_income",
   },
   {
     id: "median_emp",
@@ -447,7 +461,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [Math.round(LAW_2026.medianWage2025Monthly * LAW_2026.wageGrowth2025To2026)],
     children: 0,
-    basketProfile: "middle",
   },
   {
     id: "avg_emp",
@@ -456,7 +469,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [LAW_2026.avgWageMonthly],
     children: 0,
-    basketProfile: "middle",
   },
   {
     id: "programmer",
@@ -465,7 +477,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [120_000],
     children: 0,
-    basketProfile: "upper_middle",
   },
   {
     id: "sp_cap_emp",
@@ -474,7 +485,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [LAW_2026.spCapMonthly],
     children: 0,
-    basketProfile: "upper_middle",
   },
   {
     id: "director_1m",
@@ -483,7 +493,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     group: "employee",
     grossMonthlyList: [1_000_000],
     children: 0,
-    basketProfile: "top_earner",
   },
   // 3) Podnikatelé bez dětí
   {
@@ -496,7 +505,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     pausalBand: 1,
     pausalActivityRate: 0.6,
     children: 0,
-    basketProfile: "upper_middle",
   },
   {
     id: "osvc_60pct",
@@ -507,7 +515,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     realExpenseRatio: 0.25,
     expenseRegime: { kind: "lump_sum", rate: 0.6 },
     children: 0,
-    basketProfile: "upper_middle",
   },
   {
     id: "osvc_actual",
@@ -518,7 +525,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     realExpenseRatio: 0.25,
     expenseRegime: { kind: "actual" },
     children: 0,
-    basketProfile: "upper_middle",
   },
   {
     id: "sro_owner_1_5m",
@@ -528,7 +534,6 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     annualRevenueOrProfit: 1_500_000,
     sroRetainInFirm: false,
     children: 0,
-    basketProfile: "upper_middle",
   },
 ];
 

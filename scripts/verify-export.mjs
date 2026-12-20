@@ -9,6 +9,7 @@ import {
   CANONICAL_HOUSEHOLDS,
   DEFAULT_PETADVACITKY_CONFIG,
   LAW_2026,
+  MACRO_2026,
   POLITICIAN_GUIDE_SCENARIOS,
   estimateXExhaustion,
   evaluateCustomProfile,
@@ -1449,9 +1450,9 @@ if (
       errors.push(
         `ESA 2010 tax-to-GDP quota: no golden value for "${id}" (${actual.toFixed(2)} %)`,
       );
-    } else if (Math.abs(actual - expected) > 0.006) {
+    } else if (!(Number.isFinite(actual) && Math.abs(actual - expected) <= 0.006)) {
       errors.push(
-        `ESA 2010 tax-to-GDP quota drifted for "${id}": ${actual.toFixed(2)} % (expected ${expected.toFixed(2)} ± 0.006 %)`,
+        `ESA 2010 tax-to-GDP quota drifted for "${id}": ${String(actual)} % (expected ${expected.toFixed(2)} ± 0.006 %)`,
       );
     }
   };
@@ -1464,6 +1465,53 @@ if (
     if (!checkedQuotaIds.has(id)) {
       errors.push(`ESA 2010 tax-to-GDP quota: golden preset "${id}" no longer exists`);
     }
+  }
+
+  // Private-sector tax extraction indicator (net of public-purchase VAT, % of fixed 2026 GDP)
+  const expectedPrivatePctById = {
+    default: 31.35,
+    levice: 31.35,
+    rodiny: 31.06,
+    pravice: 30.3,
+    vetsina: 27.1,
+    "bez-duchodu": 24.41,
+  };
+  if (!(
+    Number.isFinite(MACRO_2026.todayPrivateTaxToTodayGdpPct) &&
+    Math.abs(MACRO_2026.todayPrivateTaxToTodayGdpPct - 30.76) <= 0.006
+  )) {
+    errors.push(
+      `Today private tax % of 2026 GDP drifted: ${String(MACRO_2026.todayPrivateTaxToTodayGdpPct)} % (expected 30.76 ± 0.006 %)`,
+    );
+  }
+  const checkPrivateTax = (id, macroObj) => {
+    const expected = expectedPrivatePctById[id];
+    const actual = macroObj.privateTaxToTodayGdpMidPct;
+    if (expected === undefined) {
+      errors.push(`Private tax % of 2026 GDP: no golden value for "${id}" (${String(actual)} %)`);
+    } else if (!(Number.isFinite(actual) && Math.abs(actual - expected) <= 0.006)) {
+      errors.push(
+        `Private tax % of 2026 GDP drifted for "${id}": ${String(actual)} % (expected ${expected.toFixed(2)} ± 0.006 %)`,
+      );
+    }
+    const pensionsNet =
+      macroObj.oldAgePensionsTotalMld -
+      macroObj.healthcare.oldAgePensionersFromRow3Mld -
+      macroObj.todayRow3Mld;
+    const rhs =
+      pensionsNet +
+      macroObj.row1VatDisabilitySocialValorizationMld +
+      macroObj.row1SteadySeniorSafetyNetMld +
+      macroObj.combinedRow1Row2RealBalanceMidMld;
+    if (!(Math.abs(macroObj.privateTaxExtractionDeltaMidMld - rhs) <= 0.001)) {
+      errors.push(
+        `Private tax breakdown identity failed for "${id}": delta ${macroObj.privateTaxExtractionDeltaMidMld.toFixed(3)} vs rhs ${rhs.toFixed(3)}`,
+      );
+    }
+  };
+  checkPrivateTax("default", defaultMacro);
+  for (const scenario of POLITICIAN_GUIDE_SCENARIOS) {
+    checkPrivateTax(scenario.id, evaluateMacroBudget(scenario.config));
   }
 }
 
@@ -1618,9 +1666,7 @@ const singleParentMinWage = (children, config, macro) =>
                   children: hh.children,
                   realExpenseRatio: hh.realExpenseRatio ?? 0.25,
                   statutoryExpenseRate:
-                    hh.expenseRegime?.kind === "actual"
-                      ? "actual"
-                      : (hh.expenseRegime?.rate ?? 0.6),
+                    hh.expenseRegime?.kind === "actual" ? null : (hh.expenseRegime?.rate ?? 0.6),
                   sroRetainInFirm: false,
                   sroAnnualInvestment: 0,
                 }
@@ -1650,7 +1696,7 @@ const singleParentMinWage = (children, config, macro) =>
         (tableRow.diffNominalMonthly ?? 0) - (customRow.diffNominalMonthly ?? 0),
       );
       const dReal = Math.abs((tableRow.diffRealMonthly ?? 0) - (customRow.diffRealMonthly ?? 0));
-      if (dNom > 0.01 || dReal > 0.01) {
+      if (!(dNom <= 0.01 && dReal <= 0.01)) {
         errors.push(
           `A20 table/custom mismatch for "${hh.id}" (excise=${exciseMode}): nominal delta ${dNom.toFixed(2)} Kč, real delta ${dReal.toFixed(2)} Kč`,
         );

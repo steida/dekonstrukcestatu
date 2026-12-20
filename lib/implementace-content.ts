@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
 // https://www.dekonstrukcestatu.cz/danova-reforma/implementace
 // https://github.com/steida/dekonstrukcestatu
-// SPDX-License-Identifier: CC-BY-4.0
+// SPDX-License-Identifier: CC-BY-4.0 AND MIT
 
 export type InlineNode =
   | string
@@ -257,7 +257,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "OSVČ:" },
           " Platí ji z celého zisku nad minimum ",
           { type: "strong", text: "X" },
-          " (25 %), stejně jako zaměstnanec ze mzdy, a dostanou z ní i stejný důchod (dnes mají OSVČ s nízkými odvody nižší důchod; proč končí paušály i částečný opt-out z důchodů jen pro živnostníky, vysvětluje sekce ",
+          " (25 %), stejně jako zaměstnanec ze mzdy, a dostanou z ní i stejný důchod (dnes mají OSVČ s nízkými odvody nižší důchod; proč končí paušály i dnešní částečný opt-out živnostníků z důchodů, vysvětluje sekce ",
           {
             type: "link",
             text: "Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.",
@@ -269,7 +269,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "Firma:" },
           " Z ponechaného zisku se neplatí. Majitel vlastní firmy si ale může místo mzdy vyplatit zisk, proto ji doplatí při výplatě zisku, prodeji podílu nebo likvidaci firmy: ze 100 Kč zisku jde 25 Kč na daň Y, ze zbylých 75 Kč se strhne třetina (33,3 %, tedy 25 Kč) na důchody a majiteli zbude 50 Kč, stejně jako ze mzdy nad minimem ",
           { type: "strong", text: "X" },
-          ". (Oproti dnešním 21 % DPPO si firma neodečte placené úroky, ale z přijatých úroků nic neplatí, investice odepíše hned a drobní akcionáři z dividend neplatí 15 % – u firmy bez úvěru se stálou investicí tak rozhoduje čistě sazba Y\u00A0nad či pod 21 %.)",
+          ".",
         ],
       ],
     },
@@ -452,7 +452,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           "Otevřený zůstává také nový klíč rozpočtového určení daní (RUD) pro obce po zrušení daně z nemovitostí a délka pobytové podmínky u nových důchodových nároků podle nařízení (ES) č. 883/2004.",
         ],
         [
-          "Zákon k prvnímu dni navýší hrubé mzdy ve všech smlouvách i minimální mzdu o zrušené odvody firmy (u běžné mzdy × 1,338 do stropu sociálních odvodů 195 868 Kč/měs., nad stropem se připočítá už jen 9 % zdravotního odvodu firmy; u DPP pod 12 000 Kč/měs., kde firma odvody neplatí, se nepřičte nic), aby celá skutečná cena práce přešla na první pohlednici – s tím počítá tabulka domácností i výpočet „Jak to vyjde mně?“ Bilance v kalkulačce platí pro ustálený stav: pokud zákon firmám dovolí doodepsat starý majetek (studie Mechanika počítá zhruba s 5\u00A0lety), vybere daň Y v prvních letech méně a schodek se dočasně prohloubí.",
+          "Zákon k prvnímu dni navýší hrubé mzdy ve všech smlouvách i minimální mzdu o zrušené odvody firmy (u běžné mzdy × 1,338 do stropu sociálních odvodů 195 868 Kč/měs., nad stropem se připočítá už jen 9 % zdravotního odvodu firmy; u DPP pod 12 000 Kč/měs., kde firma odvody neplatí, se nepřičte nic; kalkulačka počítá s běžným pracovním poměrem), aby celá skutečná cena práce přešla na první pohlednici – s tím počítá tabulka domácností i výpočet „Jak to vyjde mně?“ Bilance v kalkulačce platí pro ustálený stav: pokud zákon firmám dovolí doodepsat starý majetek (studie Mechanika počítá zhruba s 5\u00A0lety), vybere daň Y v prvních letech méně a schodek se dočasně prohloubí.",
         ],
         [
           "Kalkulačka dělí důchodovou daň rovným dílem mezi všechny důchodce od prvního dne. Kdo dnes bere vyšší důchod, než kolik nově zbude po zaplacení zdravotnictví (při výchozích hodnotách 22 667 Kč), dostal by méně; pokud mu zákon vyšší důchod ponechá do doběhu podle ústavní ochrany (Pl.\u00A0ÚS\u00A030/23), zaplatí to buď ostatní důchodci, nebo stát – tento přechod kalkulačka zatím nepočítá. Otevřené je i to, jak rovný důchod obstojí vedle nálezu Pl.\u00A0ÚS\u00A08/07, který zrušil výpočet důchodu kvůli příliš slabé vazbě na odvedené „pojistné“: zákon musí výslovně říct, že důchodová daň není pojištění, ale přerozdělení.",

@@ -13,12 +13,18 @@
   --calc-neg: var(--accent);
   --calc-neg-bg: var(--accent-soft);
   --calc-header-h: var(--v-3);
-  --calc-dock-h: var(--v-2);
+  --calc-dock-h: var(--v-3);
 
   margin-block: var(--v-2) 0;
   padding-block: 0;
   box-shadow: none;
   scroll-margin-top: var(--calc-header-h);
+}
+
+@media (min-width: 36em) {
+  .ds-calc {
+    --calc-dock-h: var(--v-2);
+  }
 }
 
 @media (min-width: 48em) {
@@ -362,8 +368,12 @@
   outline-offset: -2px;
 }
 
-.ds-pc-step-btn:is(:disabled, [aria-disabled="true"]) {
+.ds-pc-step-btn:is(:disabled, [aria-disabled="true"]):where(:not(:focus-visible)) {
   opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.ds-pc-step-btn:is(:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
 }
 
@@ -506,7 +516,7 @@
   align-items: center;
   justify-content: space-between;
   column-gap: 0.5rem;
-  height: calc(var(--v-1) - 1px);
+  height: calc(var(--v-2) - 1px);
   padding-inline: 0.5rem;
   box-shadow: var(--rule-bottom);
   font-family: var(--font-sans);
@@ -520,8 +530,11 @@
 
 .ds-calc__dock-metrics {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  align-content: center;
   justify-content: space-between;
+  row-gap: 0.15rem;
   column-gap: 0.35rem;
   flex: 1 1 auto;
   min-width: 0;
@@ -533,7 +546,6 @@
 }
 
 .ds-calc__dock-metric strong,
-.ds-calc__dock-quota-btn strong,
 .ds-calc__dock-marginal strong {
   font-family: var(--font-mono);
   font-weight: 700;
@@ -558,7 +570,12 @@
   color: var(--ink-faint);
 }
 
-.ds-calc__dock-quota-only {
+.ds-calc__dock-private {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.ds-calc__dock-private-sep {
   display: none;
 }
 
@@ -570,33 +587,6 @@
   .ds-calc__dock-long {
     display: inline;
   }
-}
-
-.ds-calc__dock-quota-btn {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  line-height: inherit;
-  color: inherit;
-  white-space: nowrap;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 3px;
-  transition: color 140ms ease;
-}
-
-.ds-calc__dock-quota-btn:hover,
-.ds-calc__dock-quota-btn:hover strong {
-  color: var(--b-blue);
-  text-decoration-color: var(--b-blue);
-}
-
-.ds-calc__dock-quota-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
 }
 
 .ds-calc__dock-marginal {
@@ -613,7 +603,27 @@
     justify-content: flex-start;
   }
 
-  .ds-calc__dock-sep:not(.ds-calc__dock-quota-only) {
+  .ds-calc__dock-sep:not(.ds-calc__dock-private-sep) {
+    display: inline;
+  }
+}
+
+@media (min-width: 36em) {
+  .ds-calc__dock-status {
+    height: calc(var(--v-1) - 1px);
+  }
+
+  .ds-calc__dock-metrics {
+    flex-wrap: nowrap;
+    row-gap: 0;
+  }
+
+  .ds-calc__dock-private {
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .ds-calc__dock-private-sep {
     display: inline;
   }
 }
@@ -724,18 +734,6 @@
   outline-offset: -2px;
   position: relative;
   z-index: 1;
-}
-
-@media (pointer: coarse) {
-  .ds-calc__deck-btn {
-    position: relative;
-  }
-
-  .ds-calc__deck-btn::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-  }
 }
 
 /* Mobile (< 48em): collapsed 2rlh bar (status + param selector + range)
@@ -946,16 +944,6 @@
     flex: 0 1 auto;
   }
 
-  .ds-calc__dock-quota-only {
-    display: inline;
-  }
-
-  .ds-calc__dock-quota-btn.ds-calc__dock-quota-only {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-  }
-
   .ds-calc__deck-desktop {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -987,7 +975,15 @@
   flex-wrap: wrap;
   align-content: flex-start;
   column-gap: 0.35rem;
-  row-gap: 0;
+  row-gap: var(--v-1);
+}
+
+@media screen {
+  @supports (height: calc-size(auto, size)) {
+    .ds-calc__seg {
+      row-gap: 0.35rem;
+    }
+  }
 }
 
 .ds-calc__table-seg {
@@ -1242,7 +1238,7 @@
 }
 
 .ds-calc__table {
-  --calc-cell-x: 0.65rem;
+  --calc-cell-x: 0.6rem;
   width: 100%;
   border-collapse: collapse;
   font-size: var(--ds-step--2);
@@ -1255,7 +1251,7 @@
 }
 
 .ds-calc__table th[scope="col"] {
-  padding: 0 0.65rem;
+  padding: 0 var(--calc-cell-x);
   height: var(--v-1);
   line-height: var(--v-1);
   border: 0;
@@ -1284,8 +1280,12 @@
   white-space: nowrap;
 }
 
+.ds-calc__table td.num .ds-calc__row-note {
+  white-space: normal;
+}
+
 .ds-calc__table tbody th.ds-calc__group-heading {
-  padding: 0 0.65rem;
+  padding: 0 var(--calc-cell-x);
   height: var(--v-1);
   line-height: var(--v-1);
   border: 0;
@@ -1310,11 +1310,11 @@
 .ds-calc__group-heading-text {
   display: inline-block;
   position: sticky;
-  left: 0.65rem;
+  left: var(--calc-cell-x);
 }
 
 .ds-calc__table :is(td, th[scope="row"]) {
-  padding: 0 0.65rem;
+  padding: 0 var(--calc-cell-x);
   border: 0;
   background-image: linear-gradient(to top, var(--border) 1px, transparent 1px);
   vertical-align: middle;
@@ -1815,42 +1815,6 @@
   margin-block: 0 var(--v-2);
 }
 
-.ds-calc__quota-summary-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 1rem;
-  row-gap: 0.1rem;
-  min-width: 0;
-}
-
-.ds-calc__quota-summary-main {
-  min-width: 0;
-}
-
-.ds-calc__quota-summary-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.85rem;
-  row-gap: 0.1rem;
-  font-family: var(--font-sans);
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.ds-calc__quota-summary-item {
-  white-space: nowrap;
-}
-
-.ds-calc__quota-summary-val {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
 .ds-calc__quota-lead {
   margin: 0 0 var(--v-1);
   max-width: var(--ds-measure);
@@ -1998,7 +1962,7 @@
 }
 
 @media screen and (forced-colors: none) {
-  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+  @supports (text-box-trim: trim-both) {
     /* Unified baseline-locked drawer padding inside 1px-padded .ds-calc__details
        (matches .ds-disclosure__body in design.css). Drawers opening directly on
        non-baseline content (steps, formulas, or column-headed breakdown grid)
@@ -2144,15 +2108,6 @@
   .ds-calc__table {
     --calc-cell-x: 0.4rem;
   }
-
-  .ds-calc__table th,
-  .ds-calc__table td {
-    padding-inline: 0.4rem;
-  }
-
-  .ds-calc__group-heading-text {
-    left: 0.4rem;
-  }
 }
 
 @media (max-width: 47.99em) {
@@ -2165,17 +2120,8 @@
     --calc-cell-x: 0.45rem;
   }
 
-  .ds-calc__table th,
-  .ds-calc__table td {
-    padding-inline: 0.45rem;
-  }
-
   .ds-calc__table :is(td, th[scope="row"]):first-child {
     min-width: 9rem;
-  }
-
-  .ds-calc__group-heading-text {
-    left: 0.45rem;
   }
 }
 
