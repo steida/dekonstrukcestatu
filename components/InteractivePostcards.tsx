@@ -318,7 +318,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
       <section
         id="pohlednice"
         aria-labelledby="pohlednice-priznani-nadpis"
-        className="ds-postcards ds-postcards--live ds-section-anchor postcards-print"
+        className="ds-postcards ds-postcards--live ds-section-anchor"
       >
         <span id="okruh-03" className="ds-section-anchor" aria-hidden="true" />
         <div className="ds-calc__block-head">

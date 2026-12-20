@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { FC } from "react";
-import { PrintPostcardsButton } from "./PrintPostcardsButton";
 import { Cz } from "@/components/Cz";
 
 interface TwoPostcardsProps {
@@ -18,7 +17,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple" }) => {
             ? "Podrobný rozpis obou daňových pohlednic"
             : "Celý daňový systém na dvě pohlednice"
         }
-        className="ds-postcards postcards-print"
+        className="ds-postcards"
       >
         <div className="ds-postcards__head">
           <div>
@@ -31,7 +30,6 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple" }) => {
               {isDetailed ? "Dvě pohlednice podrobně" : "Celý daňový systém na dvě pohlednice"}
             </h2>
           </div>
-          <PrintPostcardsButton />
         </div>
 
         <div className="ds-postcards__grid">

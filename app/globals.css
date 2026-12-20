@@ -524,21 +524,6 @@ details > summary:focus-visible {
     background-image: none !important;
   }
 
-  /* Postcard-only print mode triggered by PrintPostcardsButton */
-  body[data-print-postcards="true"] main > div > :not(article),
-  body[data-print-postcards="true"]
-    article
-    :not(.postcards-print):not(.postcards-print *):not(:has(.postcards-print)) {
-    display: none !important;
-  }
-
-  body[data-print-postcards="true"] .postcards-print {
-    margin-block: 0 !important;
-    padding-block: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
-  }
-
   a {
     color: #000000 !important;
     text-decoration: underline !important;

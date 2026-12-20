@@ -790,12 +790,6 @@
   }
 }
 
-.ds-btn-sm__icon {
-  width: 0.875rem;
-  height: 0.875rem;
-  flex-shrink: 0;
-}
-
 /* Vertical stacks & page header */
 .ds-stack-1 {
   display: flex;
