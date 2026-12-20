@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BottomNav } from "@/components/BottomNav";
 import { CopyValue } from "@/components/CopyValue";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -147,12 +146,6 @@ export default function PodporaPage() {
             .
           </p>
         </section>
-
-        <BottomNav
-          ariaLabel="Navigace"
-          prev={{ href: "/", label: "Zpět na úvod" }}
-          next={{ href: "/publikace", label: "Publikace a výzkum" }}
-        />
       </div>
     </div>
   );

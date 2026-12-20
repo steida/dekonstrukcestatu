@@ -60,7 +60,8 @@ export default function HomePage() {
         <Link
           href="/o-autorovi"
           className="ds-hero__portrait-link"
-          aria-label="Daniel Steigerwald – O autorovi a Press Kit"
+          aria-hidden="true"
+          tabIndex={-1}
         >
           <span className="ds-hero__portrait-frame">
             <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--light">
@@ -193,7 +194,8 @@ export default function HomePage() {
             <Link
               href="/danova-reforma"
               className="ds-banner-link"
-              aria-label="Otevřít publikaci Daňová reforma podle Dekonstrukce státu"
+              aria-hidden="true"
+              tabIndex={-1}
             >
               <Image
                 src="/images/danova-reforma-header.webp"
@@ -321,7 +323,8 @@ export default function HomePage() {
               href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Kniha Dekonstrukce státu na Startovači (otevře se v novém okně)"
+              aria-hidden="true"
+              tabIndex={-1}
               className="ds-book-cover-link"
             >
               <Image

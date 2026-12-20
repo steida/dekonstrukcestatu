@@ -20,7 +20,7 @@ export default function MediaPage() {
       />
 
       <header className="ds-page-head">
-        <p className="ds-eyebrow">Vybraná vystoupení · {CURATED_MEDIA.length} záznamů</p>
+        <p className="ds-eyebrow">Vybraná vystoupení</p>
         <h1 className="ds-h1">Média, rozhovory a&nbsp;přednášky</h1>
         <p className="ds-lead ds-lead--muted">
           Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu – složitost státu, daňová
@@ -91,14 +91,10 @@ export default function MediaPage() {
                 <wbr />
                 dekonstrukcestatu.cz
               </a>{" "}
-              nebo se podívejte na připravené okruhy a bio v{" "}
-              <Link href="/o-autorovi#press-kit" className="ds-link">
-                Press Kitu
-              </Link>
-              .
+              nebo se podívejte na připravené okruhy a bio v Press Kitu.
             </p>
           </div>
-          <Link href="/o-autorovi" className="ds-btn">
+          <Link href="/o-autorovi#press-kit" className="ds-btn">
             O autorovi &amp; Press Kit <span aria-hidden="true">→</span>
           </Link>
         </aside>

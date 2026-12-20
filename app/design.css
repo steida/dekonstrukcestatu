@@ -2164,7 +2164,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   max-width: 66ch;
 }
 
-/* Bottom Prev / Next inline bar (Podpora, Doplnění, Srovnání, Manifest) */
+/* Bottom Prev / Next inline bar (Doplnění, Srovnání, eseje, Manifest) */
 .ds-bottom-nav {
   display: flex;
   flex-wrap: wrap;
