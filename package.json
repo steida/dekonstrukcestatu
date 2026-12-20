@@ -9,7 +9,7 @@
     "lint": "oxlint --deny-warnings --report-unused-disable-directives",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "generate-feeds": "node scripts/generate-feeds.mjs",
     "verify": "node scripts/verify-export.mjs"
   },
