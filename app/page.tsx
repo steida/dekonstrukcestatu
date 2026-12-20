@@ -7,10 +7,8 @@ import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
 import { HeroHeading } from "@/components/HeroHeading";
 import { AUTHOR_PERSON_LD, JsonLd, ORGANIZATION_LD, WEBSITE_LD } from "@/components/JsonLd";
-import { MediaStreamItem } from "@/components/MediaStreamItem";
 import { BLOG_FEED } from "@/lib/blog-feed";
 import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
-import { FEATURED_MEDIA } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
 
@@ -57,12 +55,7 @@ export default function HomePage() {
           <p className="ds-lead">Cílem Dekonstrukce státu je stát&nbsp;zjednodušit.</p>
         </div>
 
-        <Link
-          href="/o-autorovi"
-          className="ds-hero__portrait-link"
-          aria-hidden="true"
-          tabIndex={-1}
-        >
+        <div className="ds-hero__portrait-wrap" aria-hidden="true">
           <span className="ds-hero__portrait-frame">
             <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--light">
               <source
@@ -96,15 +89,10 @@ export default function HomePage() {
               />
             </picture>
           </span>
-        </Link>
+        </div>
 
         <p className="ds-body ds-hero__byline">
-          <Link
-            href="/o-autorovi"
-            className="ds-hero__avatar-link"
-            aria-hidden="true"
-            tabIndex={-1}
-          >
+          <span className="ds-hero__avatar-wrap" aria-hidden="true">
             <picture className="ds-picture ds-hero__avatar-picture ds-hero__avatar-picture--light">
               <source
                 media="(min-width: 64em)"
@@ -133,14 +121,9 @@ export default function HomePage() {
                 className="ds-hero__avatar"
               />
             </picture>
-          </Link>
-          <span>
+          </span>
+          <span className="ds-hero__byline-text">
             Založil a píše <strong className="ds-body--ink">Daniel Steigerwald</strong>
-            {" – "}
-            <Link href="/o-autorovi" className="ds-link">
-              O autorovi &amp; Press Kit&#160;
-              <span aria-hidden="true">→</span>
-            </Link>
           </span>
         </p>
       </section>
@@ -278,22 +261,6 @@ export default function HomePage() {
         <ul className="ds-stream">
           {BLOG_FEED.map((entry) => (
             <BlogStreamItem key={entry.doc.url} entry={entry} variant="home" />
-          ))}
-        </ul>
-      </section>
-
-      {/* Rozhovory a přednášky – Curated TOP 6 */}
-      <section className="ds-section ds-section--ruled">
-        <div className="ds-section__head">
-          <h2 className="ds-h2">Rozhovory a přednášky</h2>
-          <Link href="/media" className="ds-action-link ds-bl">
-            Všechna vystoupení <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <ul className="ds-stream">
-          {FEATURED_MEDIA.map((item) => (
-            <MediaStreamItem key={item.href} item={item} variant="home" />
           ))}
         </ul>
       </section>

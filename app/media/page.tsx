@@ -69,13 +69,7 @@ export default function MediaPage() {
 
         <ol className="ds-stream ds-stream--no-top">
           {CURATED_MEDIA.map((item, index) => (
-            <MediaStreamItem
-              key={item.href}
-              item={item}
-              variant="numbered"
-              index={index}
-              headingAs="h3"
-            />
+            <MediaStreamItem key={item.href} item={item} index={index} headingAs="h3" />
           ))}
         </ol>
       </section>

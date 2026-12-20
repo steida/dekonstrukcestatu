@@ -1373,7 +1373,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 }
 
 /* Phones & tablets: a small avatar beside "Založil a píše"; the big portrait from 64em */
-.ds-hero__portrait-link {
+.ds-hero__portrait-wrap {
   display: none;
   position: relative;
   align-self: stretch;
@@ -1381,7 +1381,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 
 .ds-hero__byline {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
 }
 
@@ -1389,7 +1389,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   display: block;
 }
 
-.ds-hero__avatar-link {
+.ds-hero__avatar-wrap {
   flex: none;
   display: block;
   width: var(--v-2);
@@ -1420,7 +1420,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
     padding-block-start: 0;
   }
 
-  .ds-hero__byline > span {
+  .ds-hero__byline-text {
     text-box: trim-both cap alphabetic;
     padding-block-start: var(--bl-lock);
   }
@@ -1431,7 +1431,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
       padding-block-start: var(--bl-lock);
     }
 
-    .ds-hero__byline > span {
+    .ds-hero__byline-text {
       text-box: normal;
       padding-block-start: 0;
     }
@@ -1493,13 +1493,6 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
   height: 100%;
   translate: 0% 0;
   translate: random(--ds-hero-pose, -50%, 0%, 50%) 0;
-  transition: opacity 150ms ease;
-}
-
-@media (hover: hover) {
-  .ds-hero__portrait-link:hover .ds-hero__portrait {
-    opacity: 0.88;
-  }
 }
 
 @media (min-width: 64em) {
@@ -1522,7 +1515,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
      the .ds-eyebrow cap-height, bottom edge meets the .ds-hero__byline baseline.
      Capped at 17rem (~272px) and right-aligned so the engraving holds column 12
      without crowding column 8 when text wraps taller at 1024px. */
-  .ds-hero__portrait-link {
+  .ds-hero__portrait-wrap {
     display: block;
     grid-column: 9 / span 4;
     grid-row: 1 / span 3;
@@ -1537,17 +1530,17 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
 
   /* Keep the portrait locked to its closed-state height when the H1 definition
      list expands, so it stays aligned to the eyebrow cap-top without growing. */
-  .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
+  .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-wrap {
     align-self: start;
     height: var(--ds-portrait-locked-h, calc(10.5rlh + 0.5cap));
   }
 
   @supports (text-box-trim: trim-both) {
-    .ds-hero__portrait-link {
+    .ds-hero__portrait-wrap {
       margin-block-start: var(--bl-lock);
     }
 
-    .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-link {
+    .ds-hero:has(.ds-hero__def-trigger[aria-expanded="true"]) .ds-hero__portrait-wrap {
       height: var(--ds-portrait-locked-h, calc(10rlh + 1cap));
     }
   }
@@ -1557,7 +1550,7 @@ body:has([data-grid-overlay-root]) .ds-footer__inner {
     display: block;
   }
 
-  .ds-hero__avatar-link {
+  .ds-hero__avatar-wrap {
     display: none;
   }
 }
@@ -5256,7 +5249,7 @@ span.ds-section-anchor {
       .ds-article-banner,
       .ds-banner-link,
       .ds-triptych__item,
-      .ds-hero__avatar-link,
+      .ds-hero__avatar-wrap,
       .ds-book-cover-link,
       .ds-press-photo__picture
     ) {
@@ -5264,11 +5257,11 @@ span.ds-section-anchor {
     z-index: 20;
   }
 
-  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-link, .ds-payment__qr-frame) {
+  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-wrap, .ds-payment__qr-frame) {
     z-index: 20;
   }
 
-  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-link, .ds-hero__avatar-link) {
+  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-wrap, .ds-hero__avatar-wrap) {
     background-color: var(--ds-grid-mask-bg);
   }
 
@@ -5281,8 +5274,8 @@ span.ds-section-anchor {
       .ds-article-banner,
       .ds-banner-link,
       .ds-triptych__item,
-      .ds-hero__portrait-link,
-      .ds-hero__avatar-link,
+      .ds-hero__portrait-wrap,
+      .ds-hero__avatar-wrap,
       .ds-book-cover-link,
       .ds-press-photo__picture,
       .ds-payment__qr-frame

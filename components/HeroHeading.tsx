@@ -23,7 +23,7 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
     }
 
     const syncPortraitHeight = () => {
-      const portrait = hero.querySelector<HTMLElement>(".ds-hero__portrait-link");
+      const portrait = hero.querySelector<HTMLElement>(".ds-hero__portrait-wrap");
       if (!portrait || getComputedStyle(portrait).display === "none") {
         hero.style.removeProperty("--ds-portrait-locked-h");
         return;
