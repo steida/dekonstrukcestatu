@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 /**
  * Typově bezpečný obousměrný codec mezi SevenNumberConfig a hash URL (#y=30&dph=19&duchod=28000).
  *
@@ -17,7 +22,7 @@ import {
   transform,
   union,
 } from "@evolu/common";
-import { DEFAULT_PETADVACITKY_CONFIG } from "./data";
+import { DEFAULT_PETADVACITKY_CONFIG } from "./data.ts";
 import {
   ExciseMode,
   HealthAdultMonthly,
@@ -28,7 +33,7 @@ import {
   XChildYearly,
   XWorkerYearly,
   YRate,
-} from "./types";
+} from "./types.ts";
 
 // ============================================================================
 // EVOLU TYPE KODEKY PRO JEDNOTLIVÉ PARAMETRY V HASH URL

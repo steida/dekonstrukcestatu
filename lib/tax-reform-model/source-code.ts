@@ -1,8 +1,13 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 import fs from "node:fs";
 import path from "node:path";
 import { getSingletonHighlighter } from "shiki";
 
-export const MODEL_DATE = "17. 12. 2026";
+export const MODEL_DATE = "20. 12. 2026";
 
 const SHIKI_LIGHT_THEME = "github-light-high-contrast";
 const SHIKI_DARK_THEME = "vesper";

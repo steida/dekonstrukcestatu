@@ -1,11 +1,16 @@
 "use client";
 
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 import { type FC, type KeyboardEvent, useCallback, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_PETADVACITKY_CONFIG,
   evaluateMacroBudget,
   MACRO_2026,
-  PensionTaxRate,
+  POLITICIAN_GUIDE_SCENARIOS,
 } from "@/lib/tax-reform-model";
 import { Cz } from "./Cz";
 
@@ -26,17 +31,33 @@ interface ModeTab {
   ariaMeta: string;
 }
 
+const STEADY_SCENARIO = POLITICIAN_GUIDE_SCENARIOS.find((s) => s.id === "bez-duchodu");
+if (!STEADY_SCENARIO) {
+  throw new Error('POLITICIAN_GUIDE_SCENARIOS is missing "bez-duchodu"');
+}
+const STEADY_CONFIG = STEADY_SCENARIO.config;
+const TRANSITION_Y_PCT = Math.round(DEFAULT_PETADVACITKY_CONFIG.yRate * 100);
+const TRANSITION_VAT_PCT = Math.round(DEFAULT_PETADVACITKY_CONFIG.vatRate * 100);
+const TRANSITION_PEN_PCT = Math.round(DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate * 100);
+const STEADY_Y_PCT = Math.round(STEADY_CONFIG.yRate * 100);
+const STEADY_VAT_PCT = Math.round(STEADY_CONFIG.vatRate * 100);
+
 const TRANSITION_MACRO_PREVIEW = evaluateMacroBudget(DEFAULT_PETADVACITKY_CONFIG);
-const STEADY_MACRO_PREVIEW = evaluateMacroBudget({
-  ...DEFAULT_PETADVACITKY_CONFIG,
-  pensionTaxRate: PensionTaxRate.orThrow(0),
-});
-const SAVED_MLD_PREVIEW = Math.round(
+const STEADY_MACRO_PREVIEW = evaluateMacroBudget(STEADY_CONFIG);
+const PENSIONS_NET_LIVING_PREVIEW = Math.round(
   Math.max(
     0,
     TRANSITION_MACRO_PREVIEW.oldAgePensionsTotalMld -
       TRANSITION_MACRO_PREVIEW.healthcare.oldAgePensionersFromRow3Mld,
   ),
+);
+const SAVED_TOTAL_MLD_PREVIEW = Math.max(
+  0,
+  Math.round(TRANSITION_MACRO_PREVIEW.totalConsolidatedMidMld) -
+    Math.round(STEADY_MACRO_PREVIEW.totalConsolidatedMidMld),
+);
+const SOCIAL_NON_OLD_AGE_BENEFITS_MLD = Math.round(
+  MACRO_2026.sicknessAndSpzMld + MACRO_2026.disabilityAndSurvivorPensionsMld,
 );
 
 const MODE_TABS: readonly ModeTab[] = [
@@ -44,17 +65,17 @@ const MODE_TABS: readonly ModeTab[] = [
     key: "transition",
     shortNum: "01",
     tabLabel: "Přechod",
-    tabMetaA: "Y\u00A025\u00A0% · DPH\u00A025\u00A0%",
-    tabMetaB: "Důch. daň\u00A025\u00A0%",
-    ariaMeta: `Přechod s důchodovou daní 25 % nad X, celkem ${Math.round(TRANSITION_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${Math.round(TRANSITION_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč`,
+    tabMetaA: `Y\u00A0${TRANSITION_Y_PCT}\u00A0% · DPH\u00A0${TRANSITION_VAT_PCT}\u00A0%`,
+    tabMetaB: `Důch. daň\u00A0${TRANSITION_PEN_PCT}\u00A0%`,
+    ariaMeta: `Přechod s důchodovou daní ${TRANSITION_PEN_PCT} % nad X, celkem ${fmtMld(TRANSITION_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${fmtMld(TRANSITION_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč`,
   },
   {
     key: "steady",
     shortNum: "02",
     tabLabel: "Cílový stav",
-    tabMetaA: "Y\u00A025\u00A0% · DPH\u00A025\u00A0%",
+    tabMetaA: `Y\u00A0${STEADY_Y_PCT}\u00A0% · DPH\u00A0${STEADY_VAT_PCT}\u00A0%`,
     tabMetaB: "Důch. daň\u00A00\u00A0%",
-    ariaMeta: `Cílový stav bez důchodové daně, horní odhad ${Math.round(STEADY_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${Math.round(STEADY_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč, minus ${SAVED_MLD_PREVIEW} mld. Kč v rukou lidí`,
+    ariaMeta: `Cílový stav bez důchodové daně (Y ${STEADY_Y_PCT} %), horní odhad ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč, celkový výběr klesá o ${fmtMld(SAVED_TOTAL_MLD_PREVIEW)} mld. Kč`,
   },
 ];
 
@@ -287,8 +308,11 @@ function buildLeftToday() {
 }
 
 function buildRightReform(mode: FlowMode) {
-  const transitionMacro = TRANSITION_MACRO_PREVIEW;
-  const macro = mode === "transition" ? transitionMacro : STEADY_MACRO_PREVIEW;
+  const isTransition = mode === "transition";
+  const cfg = isTransition ? DEFAULT_PETADVACITKY_CONFIG : STEADY_CONFIG;
+  const macro = isTransition ? TRANSITION_MACRO_PREVIEW : STEADY_MACRO_PREVIEW;
+  const yPct = Math.round(cfg.yRate * 100);
+  const vatPct = Math.round(cfg.vatRate * 100);
 
   const yMid = (macro.yRevenueConsMld + macro.yRevenueHrMld) / 2;
   const vatMld = macro.vatRevenueMld;
@@ -307,8 +331,6 @@ function buildRightReform(mode: FlowMode) {
   const pensionsGross = macro.oldAgePensionsTotalMld;
   const pensionsNetLiving = Math.max(0, pensionsGross - seniorsZpFromRow3);
 
-  const isTransition = mode === "transition";
-
   const sourceSpecs: Array<{
     id: string;
     label: string;
@@ -319,7 +341,7 @@ function buildRightReform(mode: FlowMode) {
   }> = [
     {
       id: "y",
-      label: "Daň Y (25 %)",
+      label: `Daň Y (${yPct} %)`,
       sub: `${fmtMld(macro.yRevenueConsMld)}–${fmtMld(macro.yRevenueHrMld)} mld.`,
       value: yMid,
       barClass: "dt-bar-blue",
@@ -327,7 +349,7 @@ function buildRightReform(mode: FlowMode) {
     {
       id: "vat",
       label: "Jednotná DPH",
-      sub: "jediná sazba 25 %",
+      sub: `jediná sazba ${vatPct} %`,
       value: vatMld,
       barClass: "dt-bar-blue",
     },
@@ -373,7 +395,9 @@ function buildRightReform(mode: FlowMode) {
     {
       id: "state",
       label: "Ostatní stát",
-      sub: isTransition ? "stát, inv., nem." : "+ 50 záchr. síť",
+      sub: isTransition
+        ? "stát, inv., nem."
+        : `vč. ${MACRO_2026.steadyStateSeniorSafetyNetMld} záchr. sítě`,
       value: stateCore,
       barClass: "dt-bar-blue",
     },
@@ -472,9 +496,11 @@ function buildRightReform(mode: FlowMode) {
     stateCoreMld: stateCore,
     healthTotalMld: healthTotal,
     directZpMld: directZpTotal,
+    yPct,
     consMld: macro.totalConsolidatedConsMld,
     hrMld: macro.totalConsolidatedHrMld,
-    savedMld: SAVED_MLD_PREVIEW,
+    savedMld: SAVED_TOTAL_MLD_PREVIEW,
+    pensionsNetLivingMld: PENSIONS_NET_LIVING_PREVIEW,
   };
 }
 
@@ -565,7 +591,11 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
           className="svg-dt"
           viewBox="0 0 1600 640"
           role="img"
-          aria-label="Srovnání daňových toků v Česku 2026: dnešní roztříštěný systém se skrytým křížením oproti třem odděleným vrstvám v návrhu Dvě pohlednice"
+          aria-label={
+            mode === "transition"
+              ? "Srovnání daňových toků v Česku 2026: dnešní roztříštěný systém se skrytým křížením oproti třem odděleným vrstvám v návrhu Dvě pohlednice"
+              : "Srovnání daňových toků v Česku 2026: dnešní roztříštěný systém se skrytým křížením oproti dvěma odděleným vrstvám v návrhu Dvě pohlednice"
+          }
           xmlns="http://www.w3.org/2000/svg"
         >
           <style>{`
@@ -847,9 +877,13 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
           </g>
 
           {/* Left footnote */}
-          <text x="28" y="606" className="dt-foot">
+          <text x="28" y="588" className="dt-foot">
             <tspan className="dt-foot-accent">Křížení:</tspan>
             {` ${fmtMld(leftData.socialToStateMld)} mld. ze soc. odvodů do státu ↔ ${fmtMld(leftData.zpStateMld)} mld. z daní do zdravotnictví`}
+          </text>
+          <text x="28" y="612" className="dt-foot">
+            (z toho {fmtMld(SOCIAL_NON_OLD_AGE_BENEFITS_MLD)} mld.: invalidní a pozůstalostní
+            důchody, nemocenská, nezaměstnanost)
           </text>
 
           {/* RIGHT PANEL: DVĚ POHLEDNICE */}
@@ -860,10 +894,10 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
             ~{fmtMld(rightData.totalMld)} mld. Kč
           </text>
           <text x="828" y="120" className="dt-col-head">
-            3 ODDĚLENÉ VRSTVY
+            {mode === "transition" ? "3 ODDĚLENÉ VRSTVY" : "2 ODDĚLENÉ VRSTVY"}
           </text>
           <text x="1572" y="120" textAnchor="end" className="dt-col-head">
-            STEJNÉ 3 ÚČELY
+            {mode === "transition" ? "STEJNÉ 3 ÚČELY" : "2 ÚČELY Z DANÍ"}
           </text>
 
           {/* Right ribbons (zero crossings) */}
@@ -938,10 +972,11 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
             <g>
               <rect x="828" y="486" width="744" height="82" className="dt-zero-box" />
               <text x="848" y="519" className="dt-zero-title">
-                DŮCHODOVÁ DAŇ 0 % · −{rightData.savedMld} MLD. KČ
+                DŮCHODOVÁ DAŇ 0 % · VÝBĚR −{fmtMld(rightData.savedMld)} MLD. KČ
               </text>
               <text x="848" y="549" className="dt-zero-sub">
-                Zůstává lidem na vlastní úspory · 50 mld. záchranná síť v rozpočtu
+                Zůstává lidem na vlastní úspory · v rozpočtu orientačně{" "}
+                {MACRO_2026.steadyStateSeniorSafetyNetMld} mld. na záchrannou síť
               </text>
             </g>
           )}
@@ -956,21 +991,21 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
             ) : (
               <>
                 <tspan className="dt-foot-blue">Bez důchodové daně:</tspan>
-                {` práce nad X i zisky firem jen 25 % · ${fmtMld(rightData.consMld)}–${fmtMld(rightData.hrMld)} mld. (horní odhad)`}
+                {` práce nad X i zisky firem ${rightData.yPct} % · ${fmtMld(rightData.consMld)}–${fmtMld(rightData.hrMld)} mld. (horní odhad)`}
               </>
             )}
           </text>
         </svg>
       </div>
 
-      <p className="ds-figure__hint ds-narrow" aria-hidden="true">
+      <p className="ds-figure__hint ds-bl ds-narrow" aria-hidden="true">
         ← posuňte diagram do strany →
       </p>
 
       <div className="sr-only" aria-live="polite">
         {mode === "transition"
-          ? `Aktivní režim: Přechod. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard, Starobní důchody na život ${rightData.savedMld} miliard.`
-          : `Aktivní režim: Cílový stav bez důchodové daně. Horní odhad celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard včetně 50 miliard záchranné sítě, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard (z toho ${fmtMld(rightData.directZpMld)} miliard přímá platba domácností jako horní odhad), důchodová daň 0 procent (minus ${rightData.savedMld} miliard v rukou lidí).`}
+          ? `Aktivní režim: Přechod. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard, Starobní důchody na život ${fmtMld(rightData.pensionsNetLivingMld)} miliard.`
+          : `Aktivní režim: Cílový stav bez důchodové daně (daň Y ${rightData.yPct} %). Horní odhad celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard včetně orientačních ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard na záchrannou síť, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard (z toho ${fmtMld(rightData.directZpMld)} miliard přímá platba domácností jako horní odhad), důchodová daň 0 procent (celkový výběr klesá o ${fmtMld(rightData.savedMld)} miliard).`}
       </div>
 
       <p id={descId} className="sr-only">

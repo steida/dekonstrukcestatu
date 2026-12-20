@@ -1,8 +1,13 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 /**
  * Výpočetní jádro kalkulačky daní na dvě pohlednice (ČR 2026).
  *
  * Přesně tenhle TypeScript kód běží v prohlížeči při každém posunutí posuvníků
- * a zároveň se beze změny zobrazuje v rozbalovací sekci „Jak se to počítá“.
+ * a zároveň se beze změny zobrazuje v rozbalovací sekci „Přesný zdrojový kód výpočtu“.
  */
 
 import {
@@ -14,7 +19,7 @@ import {
   OSVC_PROFIT_QUANTILES_2026,
   VAT_BASKET_PROFILES,
   WAGE_QUANTILES_2025,
-} from "./data";
+} from "./data.ts";
 import type {
   BasketProfileKey,
   CurrentTaxBreakdown,
@@ -32,7 +37,7 @@ import type {
   XChildYearly,
   XExhaustionResult,
   XWorkerYearly,
-} from "./types";
+} from "./types.ts";
 
 const fmtKc = (n: number): string => {
   const rounded = Math.round(n);
@@ -305,11 +310,10 @@ const CUSTOM_BASKET_ANCHORS: readonly (readonly [number, BasketProfileKey])[] = 
 ];
 
 /**
- * Spojitá po částech lineární interpolace spotřebního koše pro vlastní profil („Jak to vyjde mně?“)
- * mezi 4 kanonickými kotvami (20 / 50 / 120 / 350 tis. Kč ekvivalentního hrubého příjmu/měs.).
- * Odstraňuje nespojité schody mezi profily v osobní kalkulačce; tabulka 15 kanonických domácností
- * používá 5 pevných profilů (`VAT_BASKET_PROFILES`), takže shodné vstupy mimo přesné kotvy mohou mít
- * v osobním výpočtu mírně odlišný dopad DPH při identické dani z práce.
+ * Spojitá po částech lineární interpolace spotřebního koše mezi 4 kanonickými kotvami
+ * (20 / 50 / 120 / 350 tis. Kč ekvivalentního hrubého příjmu/měs. dle modifikované škály OECD).
+ * Stejnou interpolaci používá jak tabulka 15 domácností, tak vlastní profil („Jak to vyjde mně?“),
+ * takže totožný vstup vždy dá totožný výsledek.
  */
 export function interpolateCustomBasket(monthlyEquivalentGross: number): CustomBasketWeights {
   const x = Math.max(0, monthlyEquivalentGross);
@@ -656,14 +660,14 @@ export function evaluateMacroBudget(config: SevenNumberConfig): MacroBudgetResul
   const exciseMld =
     config.exciseMode === "eu_min" ? MACRO_2026.exciseEuMinMld : MACRO_2026.exciseCurrentMld;
   // § 36 odst. 1 a odst. 3 písm. a) ZDPH: spotřební daň vstupuje do základu DPH. Při poklesu spotřebních daní
-  // na minimum EU (−46,5 mld.) klesá základ DPH o neodečitatelnou část (empiricky 75 % → −34,9 mld.).
+  // na minimum EU (−61,5 mld.) klesá základ DPH o neodečitatelnou část (empiricky 75 % → −46,1 mld.).
   const vatExciseDeltaMld =
     (exciseMld - MACRO_2026.exciseCurrentMld) * MACRO_2026.exciseNonDeductibleShare;
   const vatBaseEffectiveMld = MACRO_2026.vatTaxableBaseNetMld + vatExciseDeltaMld;
   const vatRevenueMld = vatBaseEffectiveMld * config.vatRate;
   const otherFeesMld = MACRO_2026.otherFeesKeptMld;
 
-  // Konzistentní statická makro uzávěra (stav k 17. 12. 2026; fixní reálná spotřeba a předdaňové ceny faktorů):
+  // Konzistentní statická makro uzávěra (stav k 20. 12. 2026; fixní reálná spotřeba a předdaňové ceny faktorů):
   // Předdaňová základna P1 + P2 (4 502 mld. / 4 972 mld. rozšířená domácí H&R) zůstává invariantní vůči
   // sazbě DPH i spotřebních daní, protože změna nepřímých daní se promítá 1:1 do spotřebitelských cen
   // (shodně s výpočtem dopadu na domácnosti).
@@ -721,11 +725,29 @@ export function evaluateMacroBudget(config: SevenNumberConfig): MacroBudgetResul
   const combinedRow1Row2RealBalanceMidMld = row1BalanceMidMld + systemBalanceVsTodayVatAdjustedMld;
   const combinedRow1Row2RealBalanceHrMld = row1BalanceHrMld + systemBalanceVsTodayVatAdjustedMld;
 
-  // F) Konsolidovaný součet (Řádek 1 + 2 + 3)
+  // F) Konsolidovaný součet (Řádek 1 + 2 + 3) a přepočet daňové kvóty na metodiku Eurostat ESA 2010
+  // Čitatel porovnává oba systémy v jednotné ESA 2010 definici (včetně plateb státu za státní pojištěnce
+  // a plateb starobních důchodců za zdravotnictví z důchodu); jmenovatel upravuje nominální HDP v tržních
+  // cenách o změnu nepřímých daní (DPH + spotřební daně) při fixních předdaňových cenách faktorů.
   const totalConsolidatedConsMld =
     row1RevenueConsMld + directHouseholdRow2Mld + oldAgePensionsTotalMld;
   const totalConsolidatedHrMld = row1RevenueHrMld + directHouseholdRow2Mld + oldAgePensionsTotalMld;
   const totalConsolidatedMidMld = (totalConsolidatedConsMld + totalConsolidatedHrMld) / 2;
+  const esaQuotaDeltaMld =
+    totalConsolidatedMidMld +
+    stateNonOldAgeFromRow1Mld +
+    oldAgePensionersFromRow3Mld -
+    (MACRO_2026.totalCashGfsMld + MACRO_2026.zpStateTransferTodayMld);
+  const gdpMarketPriceAdjMld =
+    MACRO_2026.gdpNominalMld +
+    (vatRevenueMld +
+      exciseMld -
+      MACRO_2026.revenuesCash.vatMld -
+      MACRO_2026.revenuesCash.exciseMld);
+  const taxToGdpEsaMidPct =
+    (((MACRO_2026.todayTaxToGdpEsaPct / 100) * MACRO_2026.gdpNominalMld + esaQuotaDeltaMld) /
+      gdpMarketPriceAdjMld) *
+    100;
 
   const combinedMarginalRateAboveXPct = (config.yRate + pensionTaxRate) * 100;
 
@@ -774,6 +796,7 @@ export function evaluateMacroBudget(config: SevenNumberConfig): MacroBudgetResul
     totalConsolidatedConsMld,
     totalConsolidatedHrMld,
     totalConsolidatedMidMld,
+    taxToGdpEsaMidPct,
     todayRow1Mld: MACRO_2026.todayRow1BudgetMld,
     todayRow2Mld: MACRO_2026.todayRow2HealthDirectMld,
     todayRow3Mld: MACRO_2026.todayRow3OldAgePensionsMld,
@@ -788,6 +811,33 @@ export function evaluateMacroBudget(config: SevenNumberConfig): MacroBudgetResul
 // 4. MIKRO-DOPAD NA JEDNOTLIVÉ DOMÁCNOSTI A VLASTNÍ PROFIL („KOLIK TO BUDE STÁT MĚ“)
 // ============================================================================
 
+/** Určí spotřební koš jednotně pro tabulku 15 domácností i pro vlastní profil („Jak to vyjde mně?“). */
+function resolveHouseholdBasket(hh: HouseholdProfile): CustomBasketWeights {
+  if (hh.group === "pensioner") {
+    return VAT_BASKET_PROFILES.pensioner;
+  }
+  let totalMonthlyApprox: number;
+  let adults = 1;
+  if (hh.group === "employee") {
+    const list = hh.grossMonthlyList ?? [LAW_2026.avgWageMonthly];
+    totalMonthlyApprox = list.reduce((acc, g) => acc + g, 0);
+    adults = list.length;
+  } else if (hh.group === "osvc_pausal") {
+    const rev = hh.annualRevenueOrProfit ?? 900_000;
+    const realExp = hh.realExpenseRatio ?? 0.2;
+    totalMonthlyApprox = (rev / 12) * (1 - realExp);
+  } else if (hh.group === "osvc_expenses") {
+    const rev = hh.annualRevenueOrProfit ?? 1_200_000;
+    const realExp = hh.realExpenseRatio ?? 0.25;
+    totalMonthlyApprox = (rev / 12) * (1 - realExp);
+  } else {
+    totalMonthlyApprox = (hh.annualRevenueOrProfit ?? 1_500_000) / 12;
+  }
+  // Modifikovaná škála OECD (1 + 0,5 × další dospělý + 0,3 × dítě)
+  const eqUnits = 1 + 0.5 * Math.max(0, adults - 1) + 0.3 * hh.children;
+  return interpolateCustomBasket(totalMonthlyApprox / eqUnits);
+}
+
 export function evaluateHousehold(
   hh: HouseholdProfile,
   config: SevenNumberConfig,
@@ -797,7 +847,7 @@ export function evaluateHousehold(
   const xWorkerMonthly = config.xWorkerYearly / 12;
   const xChildMonthly = config.xChildYearly / 12;
   const childHealthEach = config.healthAdultMonthly * config.healthChildWeight;
-  const basket: CustomBasketWeights = basketOverride ?? VAT_BASKET_PROFILES[hh.basketProfile];
+  const basket: CustomBasketWeights = basketOverride ?? resolveHouseholdBasket(hh);
   const vatShock =
     basket.share12 * ((1 + config.vatRate) / 1.12 - 1) +
     basket.share21 * ((1 + config.vatRate) / 1.21 - 1);
@@ -853,7 +903,7 @@ export function evaluateHousehold(
           : [
               exciseSaving! > 0
                 ? `Dopad nepřímých daní (koš DPH ${fmtPct1(vatShock * 100)}: ${vatHit! >= 0 ? "−" : "+"}${fmtKc(Math.abs(vatHit!))}/měs., spotřební daně na min. EU: +${fmtKc(exciseSaving!)}/měs.) → reálně ${diffReal! >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffReal!))}/měs.`
-                : `Dopad DPH (${fmtPct1(vatShock * 100)} z dnešní čisté spotřeby): ${vatHit! >= 0 ? "−" : "+"}${fmtKc(Math.abs(vatHit!))}/měs. → reálně ${diffReal! >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffReal!))}/měs.`,
+                : `Dopad koše DPH (${fmtPct1(vatShock * 100)} z dnešní čisté spotřeby): ${vatHit! >= 0 ? "−" : "+"}${fmtKc(Math.abs(vatHit!))}/měs. → reálně ${diffReal! >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffReal!))}/měs.`,
             ]),
     ];
 
@@ -884,6 +934,9 @@ export function evaluateHousehold(
       privateSavingMonthly: 0,
       diffRealAfterSavingMonthly: diffReal,
       newEffectiveDirectPct,
+      todayMarginalRatePct:
+        ((calcTodayPensionPitMonthly(todayPensionGross + 1_000) - todayPensionPitMonthly) / 1_000) *
+        100,
       localMarginalRatePct: 0,
       isNonComparableSteadyStatePensioner: isNonComparable,
       formulaSteps: steps,
@@ -898,11 +951,41 @@ export function evaluateHousehold(
     const profitMonthly = today.laborCostMonthly;
 
     if (retain) {
-      // Korporátní srovnání ponechaného zisku ve firmě (bez osobního zdravotního tarifu majitele):
-      // 21 % DPPO dnes vs. Y % na Pohlednici 2 (100% odpis se uplatní až při reálné investici, nikoli při prostém držení hotovosti).
-      const taxY = profitMonthly * config.yRate;
-      const newNetNominal = profitMonthly - taxY;
-      const diffNominal = newNetNominal - today.netMonthly;
+      // Korporátní srovnání ponechaného zisku ve firmě (bez osobního zdravotního tarifu majitele a bez odpočtu úroků):
+      // Při pravidelné stejné roční investici odepisuje firma v ustáleném stavu i dnes 100 % (2. odpisová skupina: celý majetek odepsán za 5 let);
+      // v 1. roce jednorázové investice si dnes odepíše 30 % (zrychleně podle § 32 ZDP: 20 % + 10 % pro prvního odpisovatele nového majetku) oproti 100% okamžitému odpisu na Pohlednici 02.
+      const annualInvestment = Math.max(0, hh.sroAnnualInvestment ?? 0);
+      const invMonthly = annualInvestment / 12;
+      const taxableBaseSteady = Math.max(0, profitMonthly - invMonthly);
+      const todayTaxSteady = taxableBaseSteady * LAW_2026.citRate;
+      const todayNetSteady = profitMonthly - todayTaxSteady;
+      const newTaxY = taxableBaseSteady * config.yRate;
+      const newNetNominal = profitMonthly - newTaxY;
+      const diffNominal = newNetNominal - todayNetSteady;
+
+      const taxableBaseYear1Today = Math.max(0, profitMonthly - invMonthly * 0.3);
+      const todayTaxYear1 = taxableBaseYear1Today * LAW_2026.citRate;
+      const sroYear1DiffMonthly = todayTaxYear1 - newTaxY;
+
+      const retainedPensionStep =
+        config.pensionTaxRate > 0
+          ? `Zisk ponechaný ve firmě důchodovou daň zatím neplatí – majitel ji zaplatí až při výplatě zisku nebo likvidaci firmy (vyrovnávací srážka ${fmtPct1(macro.sroNeutralWithholdingRate * 100)} ze zisku po dani Y), anebo když prodá podíl. Pohlednice 02 neodečítá úroky z úvěrů.`
+          : `Při nulové důchodové dani odpadá i vyrovnávací srážka. Pohlednice 02 neodečítá úroky z úvěrů.`;
+
+      const steps: string[] =
+        annualInvestment > 0
+          ? [
+              `Dnes (2026, stálá roční investice ${fmtKc(annualInvestment)}/rok): od 5.\u00A0roku firma každý rok odepíše celou roční investici (${fmtKc(invMonthly)}/měs.) → základ ${fmtKc(taxableBaseSteady)}/měs. × 21 % DPPO = ${fmtKc(todayTaxSteady)}/měs. → zbude ${fmtKc(todayNetSteady)}/měs.`,
+              `Dvě pohlednice (Pohlednice 02, 100% odpis hned): základ ${fmtKc(taxableBaseSteady)}/měs. × ${fmtPct1(config.yRate * 100)} daň Y = ${fmtKc(newTaxY)}/měs. → zbude ${fmtKc(newNetNominal)}/měs. (${diffNominal >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffNominal))}/měs. dlouhodobě).`,
+              `V 1.\u00A0roce jednorázové investice: dnes zrychlený odpis nového stroje 30 % podle § 32 ZDP (${fmtKc(invMonthly * 0.3)}/měs. → DPPO ${fmtKc(todayTaxYear1)}/měs.) oproti 100% odpisu hned (${fmtKc(invMonthly)}/měs. → daň Y ${fmtKc(newTaxY)}/měs.) → rozdíl v roce nákupu ${sroYear1DiffMonthly >= 0 ? "+" : "−"}${fmtKc(Math.abs(sroYear1DiffMonthly))}/měs. (${sroYear1DiffMonthly >= 0 ? "+" : "−"}${fmtKc(Math.abs(sroYear1DiffMonthly * 12))}/rok).`,
+              retainedPensionStep,
+            ]
+          : [
+              `Dnes (2026): zdanění na úrovni firmy (bez osobního zdravotního odvodu majitele) – ponechaný zisk ${fmtKc(profitMonthly)}/měs. − 21 % DPPO (${fmtKc(todayTaxSteady)}) = ${fmtKc(todayNetSteady)}/měs.`,
+              `Dvě pohlednice (Pohlednice 02, korporátní úroveň): ponechaný zisk − ${fmtPct1(config.yRate * 100)} daň Y (${fmtKc(newTaxY)}) = ${fmtKc(newNetNominal)}/měs. (100% okamžitý odpis se uplatní až při zadání skutečné investice).`,
+              retainedPensionStep,
+            ];
+
       return {
         id: hh.id,
         label: hh.label,
@@ -910,10 +993,10 @@ export function evaluateHousehold(
         group: hh.group,
         children: hh.children,
         laborCostMonthly: profitMonthly,
-        todayNetMonthly: today.netMonthly,
-        todayTotalTaxMonthly: today.totalTaxAndLeviesMonthly,
-        todayEffectivePct: today.effectiveWedgePct,
-        newTaxYMonthly: taxY,
+        todayNetMonthly: todayNetSteady,
+        todayTotalTaxMonthly: todayTaxSteady,
+        todayEffectivePct: profitMonthly > 0 ? (100 * todayTaxSteady) / profitMonthly : 0,
+        newTaxYMonthly: newTaxY,
         newPensionTaxMonthly: 0,
         newHealthAdultMonthly: 0,
         newHealthChildMonthly: 0,
@@ -929,14 +1012,22 @@ export function evaluateHousehold(
         diffRealMonthly: diffNominal,
         privateSavingMonthly: 0,
         diffRealAfterSavingMonthly: diffNominal,
-        newEffectiveDirectPct: config.yRate * 100,
-        localMarginalRatePct: config.yRate * 100,
+        newEffectiveDirectPct: profitMonthly > 0 ? (100 * newTaxY) / profitMonthly : 0,
+        todayMarginalRatePct:
+          profitMonthly + 1_000 > invMonthly
+            ? (1 -
+                (profitMonthly +
+                  1_000 -
+                  Math.max(0, profitMonthly + 1_000 - invMonthly) * LAW_2026.citRate -
+                  todayNetSteady) /
+                  1_000) *
+              100
+            : 0,
+        localMarginalRatePct: profitMonthly >= invMonthly ? config.yRate * 100 : 0,
         isNonComparableSteadyStatePensioner: false,
-        formulaSteps: [
-          `Dnes (2026): zdanění na úrovni firmy (bez osobního zdravotního odvodu majitele) – ponechaný zisk ${fmtKc(profitMonthly)}/měs. − 21 % DPPO (${fmtKc(today.totalTaxAndLeviesMonthly)}) = ${fmtKc(today.netMonthly)}/měs.`,
-          `Dvě pohlednice (Pohlednice 2, korporátní úroveň): ponechaný zisk − ${fmtPct1(config.yRate * 100)} daň Y (${fmtKc(taxY)}) = ${fmtKc(newNetNominal)}/měs. (100% okamžitý odpis se uplatní až při skutečné investici, nikoli při pouhém držení hotovosti).`,
-          `Zisk ponechaný ve firmě neplatí důchodovou daň ani dividendovou srážku.`,
-        ],
+        sroYear1DiffMonthly,
+        sroAnnualInvestment: annualInvestment,
+        formulaSteps: steps,
       };
     }
 
@@ -969,17 +1060,27 @@ export function evaluateHousehold(
     const diffReal = diffNominal - indirectTaxHit;
     const totalDirect = taxY + totalPensionTax + healthTotal;
 
+    const sroIndirectStepPart =
+      exciseSaving > 0
+        ? `dopad nepřímých daní (koš DPH ${fmtPct1(vatShock * 100)}: ${vatHit >= 0 ? "−" : "+"}${fmtKc(Math.abs(vatHit))}/měs., spotřební daně na min. EU: +${fmtKc(exciseSaving)}/měs.)`
+        : `dopad koše DPH (${fmtPct1(vatShock * 100)} z dnešní čisté spotřeby): ${vatHit >= 0 ? "−" : "+"}${fmtKc(Math.abs(vatHit))}/měs.`;
+
     const steps: string[] = [
-      `Dnes (2026): zisk ${fmtKc(profitMonthly)}/měs. → 21 % DPPO + 15 % dividenda (${fmtKc(today.corporateAndDividendTaxMonthly)}) + minimální zdravotní odvod (${fmtKc(today.zpTotalMonthly)}) → čistě ${fmtKc(today.netMonthly)}/měs.`,
+      `Dnes (2026): zisk ${fmtKc(profitMonthly)}/měs. → 21 % DPPO + 15% srážková daň z dividendy (${fmtKc(today.corporateAndDividendTaxMonthly)}) + minimální zdravotní odvod (${fmtKc(today.zpTotalMonthly)}) → čistě ${fmtKc(today.netMonthly)}/měs.`,
       `Dvě pohlednice: odměna do X (${fmtKc(ownerWageX)}/měs., daň Y = 0 Kč) + zbytek zisku ${fmtKc(remainingProfit)}/měs. × ${fmtPct1(config.yRate * 100)} = daň Y ${fmtKc(taxY)}/měs.`,
       config.pensionTaxRate <= 0
-        ? `Důchodová daň: 0 Kč (cílový stav bez důchodové daně a bez dividendové srážky).`
+        ? `Důchodová daň: 0 Kč (cílový stav bez důchodové daně a bez vyrovnávací srážky).`
         : `Důchodová daň a vyrovnávací srážka (${fmtPct1(macro.sroNeutralWithholdingRate * 100)} na vyplacenou dividendu): ${fmtKc(totalPensionTax)}/měs. → shodná mezní sazba jako u mzdy (${fmtPct1(macro.combinedMarginalRateAboveXPct)}).`,
       `Zdravotnictví: ${fmtKc(healthAdult)} dospělý${hh.children > 0 ? ` + ${hh.children}× ${fmtKc(childHealthEach)} ${fmtChildren(hh.children)}` : ""} = ${fmtKc(healthTotal)}/měs.`,
-      exciseSaving > 0
-        ? `Dopad nepřímých daní (koš DPH ${fmtPct1(vatShock * 100)}: ${vatHit >= 0 ? "−" : "+"}${fmtKc(Math.abs(vatHit))}/měs., spotřební daně na min. EU: +${fmtKc(exciseSaving)}/měs.).`
-        : `Dopad koše DPH (${fmtPct1(vatShock * 100)} z dnešní čisté spotřeby): ${vatHit >= 0 ? "−" : "+"}${fmtKc(Math.abs(vatHit))}/měs.`,
+      `Čistě na účet: ${fmtKc(newNetNominal)}/měs. (${diffNominal >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffNominal))}/měs. oproti dnešku); ${sroIndirectStepPart} → reálně ${diffReal >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffReal))}/měs.`,
     ];
+
+    const todaySroBumped = calcTodaySroOwnerMonthly(annualProfit + 12_000, false);
+    const todaySroDeltaLc = todaySroBumped.laborCostMonthly - today.laborCostMonthly;
+    const todaySroMarginalRatePct =
+      todaySroDeltaLc > 0
+        ? (1 - (todaySroBumped.netMonthly - today.netMonthly) / todaySroDeltaLc) * 100
+        : 0;
 
     return {
       id: hh.id,
@@ -1008,6 +1109,7 @@ export function evaluateHousehold(
       privateSavingMonthly: 0,
       diffRealAfterSavingMonthly: diffReal,
       newEffectiveDirectPct: profitMonthly > 0 ? (100 * totalDirect) / profitMonthly : 0,
+      todayMarginalRatePct: todaySroMarginalRatePct,
       // Pravostranná mezní sazba z další 1 Kč zisku (shodně se zaměstnancem a OSVČ)
       localMarginalRatePct:
         profitMonthly >= totalXMonthly
@@ -1024,6 +1126,7 @@ export function evaluateHousehold(
   let lcMonthly = 0;
   let todayNetMonthly = 0;
   let todayTotalTaxMonthly = 0;
+  let todayMarginalRatePct = 0;
   let comparablePensionBaseGross = 0;
   let earnerLcs: number[] = [];
   let todayDesc = "";
@@ -1033,23 +1136,34 @@ export function evaluateHousehold(
     // § 35c odst. 9 ZDP vylučuje souběžné uplatnění daňového zvýhodnění na totéž dítě více poplatníky
     // v témže měsíci; model volí toho z rodičů, u kterého vyjde vyšší společný čistý příjem
     // (např. když jeden rodič nedosáhne na limit bonusu 6× min. mzda = 11 200 Kč/měs. dle § 35c odst. 4 ZDP).
-    let calcs = list.map((g, i) => calcTodayEmployeeMonthly(g, i === 0 ? hh.children : 0, false));
-    if (list.length > 1 && hh.children > 0) {
-      let bestNet = calcs.reduce((acc, c) => acc + c.netMonthly, 0);
-      for (let claimIdx = 1; claimIdx < list.length; claimIdx++) {
-        const candidate = list.map((g, i) =>
-          calcTodayEmployeeMonthly(g, i === claimIdx ? hh.children : 0, false),
-        );
-        const candidateNet = candidate.reduce((acc, c) => acc + c.netMonthly, 0);
-        if (candidateNet > bestNet) {
-          bestNet = candidateNet;
-          calcs = candidate;
+    const evalEmployeeHouseholdToday = (grossList: readonly number[]) => {
+      let best = grossList.map((g, i) =>
+        calcTodayEmployeeMonthly(g, i === 0 ? hh.children : 0, false),
+      );
+      if (grossList.length > 1 && hh.children > 0) {
+        let bestNet = best.reduce((acc, c) => acc + c.netMonthly, 0);
+        for (let claimIdx = 1; claimIdx < grossList.length; claimIdx++) {
+          const candidate = grossList.map((g, i) =>
+            calcTodayEmployeeMonthly(g, i === claimIdx ? hh.children : 0, false),
+          );
+          const candidateNet = candidate.reduce((acc, c) => acc + c.netMonthly, 0);
+          if (candidateNet > bestNet) {
+            bestNet = candidateNet;
+            best = candidate;
+          }
         }
       }
-    }
+      return best;
+    };
+    const calcs = evalEmployeeHouseholdToday(list);
     lcMonthly = calcs.reduce((acc, c) => acc + c.laborCostMonthly, 0);
     todayNetMonthly = calcs.reduce((acc, c) => acc + c.netMonthly, 0);
     todayTotalTaxMonthly = calcs.reduce((acc, c) => acc + c.totalTaxAndLeviesMonthly, 0);
+    const bumpedCalcs = evalEmployeeHouseholdToday(list.map((g, i) => (i === 0 ? g + 1_000 : g)));
+    const bumpedLc = bumpedCalcs.reduce((acc, c) => acc + c.laborCostMonthly, 0);
+    const bumpedNet = bumpedCalcs.reduce((acc, c) => acc + c.netMonthly, 0);
+    const deltaLc = bumpedLc - lcMonthly;
+    todayMarginalRatePct = deltaLc > 0 ? (1 - (bumpedNet - todayNetMonthly) / deltaLc) * 100 : 0;
     comparablePensionBaseGross = list.reduce(
       (acc, g) => acc + Math.min(g, LAW_2026.spCapMonthly),
       0,
@@ -1080,6 +1194,16 @@ export function evaluateHousehold(
       lcMonthly = o.laborCostMonthly;
       todayNetMonthly = o.netMonthly;
       todayTotalTaxMonthly = o.totalTaxAndLeviesMonthly;
+      const revBumped = rev + 12_000 / Math.max(0.01, 1 - realExp);
+      const oBumped = calcTodayOsvcStandardMonthly(
+        revBumped,
+        realExp,
+        { kind: "lump_sum", rate: activityRate },
+        hh.children,
+      );
+      const deltaLc = oBumped.laborCostMonthly - lcMonthly;
+      todayMarginalRatePct =
+        deltaLc > 0 ? (1 - (oBumped.netMonthly - todayNetMonthly) / deltaLc) * 100 : 0;
       comparablePensionBaseGross = Math.min(o.grossMonthly, LAW_2026.spCapMonthly);
       earnerLcs = [lcMonthly];
       todayDesc = `Dnes (2026): OSVČ nad limitem paušální daně 2 mil. Kč (${Math.round(activityRate * 100)} % paušál (strop 2 mil.), reálný zisk ${fmtKc(lcMonthly)}/měs.) → DPFO + SP + ZP celkem ${fmtKc(todayTotalTaxMonthly)}, čistě ${fmtKc(todayNetMonthly)}/měs.`;
@@ -1088,6 +1212,8 @@ export function evaluateHousehold(
       lcMonthly = o.laborCostMonthly;
       todayNetMonthly = o.netMonthly;
       todayTotalTaxMonthly = o.totalTaxAndLeviesMonthly;
+      // Uvnitř pásma paušální daně se odvod nemění → lokální mezní sazba z další koruny je 0 %.
+      todayMarginalRatePct = 0;
       comparablePensionBaseGross = Math.min(o.grossMonthly, LAW_2026.spCapMonthly);
       earnerLcs = [lcMonthly];
       const activityNote =
@@ -1115,6 +1241,11 @@ export function evaluateHousehold(
     lcMonthly = o.laborCostMonthly;
     todayNetMonthly = o.netMonthly;
     todayTotalTaxMonthly = o.totalTaxAndLeviesMonthly;
+    const revBumped = rev + 12_000 / Math.max(0.01, 1 - realExp);
+    const oBumped = calcTodayOsvcStandardMonthly(revBumped, realExp, expenseRegime, hh.children);
+    const deltaLc = oBumped.laborCostMonthly - lcMonthly;
+    todayMarginalRatePct =
+      deltaLc > 0 ? (1 - (oBumped.netMonthly - todayNetMonthly) / deltaLc) * 100 : 0;
     comparablePensionBaseGross = Math.min(o.grossMonthly, LAW_2026.spCapMonthly);
     earnerLcs = [lcMonthly];
     const modeLabel =
@@ -1170,21 +1301,26 @@ export function evaluateHousehold(
   // Pravostranná lokální mezní sazba v bodě (+0,01 Kč ceny práce prvního živitele, analyticky shodná se s. r. o.)
   const delta = 0.01;
   const bumped = evalForLcs(earnerLcs.map((v, i) => (i === 0 ? v + delta : v)));
-  const localMarginalRatePct = (1 - (bumped.netNominal - cur.netNominal) / delta) * 100;
+  const rawLocalMarginal = (1 - (bumped.netNominal - cur.netNominal) / delta) * 100;
+  const localMarginalRatePct = Math.abs(rawLocalMarginal) < 1e-4 ? 0 : rawLocalMarginal;
 
   const singleEarnerX = xWorkerMonthly + hh.children * xChildMonthly;
   const combinedHeadroom = earnerLcs.reduce((sum, lc) => sum + Math.max(0, lc - xWorkerMonthly), 0);
   const childrenXMonthly = hh.children * xChildMonthly;
   const taxYStep =
     nEarners === 1
-      ? `Daň Y (${fmtPct1(config.yRate * 100)} nad X = ${fmtKc(singleEarnerX)}/měs.): max(0; ${fmtKc(lcMonthly)} − ${fmtKc(singleEarnerX)}) × ${fmtPct1(config.yRate * 100)} = ${fmtKc(cur.taxY)}/měs.`
+      ? hh.children > 0
+        ? `Daň Y (${fmtPct1(config.yRate * 100)}, X = ${fmtKc(xWorkerMonthly)} + ${hh.children}× ${fmtKc(xChildMonthly)} na ${fmtChildren(hh.children)} = ${fmtKc(singleEarnerX)}/měs.): max(0; ${fmtKc(lcMonthly)} − ${fmtKc(singleEarnerX)}) × ${fmtPct1(config.yRate * 100)} = ${fmtKc(cur.taxY)}/měs.`
+        : `Daň Y (${fmtPct1(config.yRate * 100)} nad X = ${fmtKc(singleEarnerX)}/měs.): max(0; ${fmtKc(lcMonthly)} − ${fmtKc(singleEarnerX)}) × ${fmtPct1(config.yRate * 100)} = ${fmtKc(cur.taxY)}/měs.`
       : hh.children > 0
         ? `Daň Y (${fmtPct1(config.yRate * 100)}, individuální X ${fmtKc(xWorkerMonthly)}/měs. na pracujícího + rodinné X na děti ${fmtKc(childrenXMonthly)}/měs.): max(0; základ nad X ${fmtKc(combinedHeadroom)} − ${fmtKc(childrenXMonthly)}) × ${fmtPct1(config.yRate * 100)} = ${fmtKc(cur.taxY)}/měs.`
         : `Daň Y (${fmtPct1(config.yRate * 100)}, individuální X ${fmtKc(xWorkerMonthly)}/měs. na každého pracujícího): základ nad X ${fmtKc(combinedHeadroom)} × ${fmtPct1(config.yRate * 100)} = ${fmtKc(cur.taxY)}/měs.`;
-  const pensionModeLabel =
+  const pensionStep =
     config.pensionTaxRate <= 0
-      ? "0 % (bez důchodové daně)"
-      : `${fmtPct1(macro.pensionTaxRate * 100)} nad X pracujícího`;
+      ? `Důchodová daň (0 % – bez důchodové daně): 0 Kč/měs.`
+      : nEarners === 1
+        ? `Důchodová daň (${fmtPct1(macro.pensionTaxRate * 100)} nad X\u00A0pracujícího ${fmtKc(xWorkerMonthly)}/měs.): max(0; ${fmtKc(lcMonthly)} − ${fmtKc(xWorkerMonthly)}) × ${fmtPct1(macro.pensionTaxRate * 100)} = ${fmtKc(cur.taxPen)}/měs.`
+        : `Důchodová daň (${fmtPct1(macro.pensionTaxRate * 100)} nad individuální X\u00A0pracujícího ${fmtKc(xWorkerMonthly)}/měs.): základ nad X ${fmtKc(combinedHeadroom)} × ${fmtPct1(macro.pensionTaxRate * 100)} = ${fmtKc(cur.taxPen)}/měs.`;
 
   const indirectStepPart =
     exciseSaving > 0
@@ -1194,7 +1330,7 @@ export function evaluateHousehold(
   const steps: string[] = [
     todayDesc,
     taxYStep,
-    `Důchodová daň (${pensionModeLabel}): ${fmtKc(cur.taxPen)}/měs.`,
+    pensionStep,
     `Zdravotnictví: ${nEarners}× ${fmtKc(config.healthAdultMonthly)} ${fmtAdults(nEarners)}${hh.children > 0 ? ` + ${hh.children}× ${fmtKc(childHealthEach)} ${fmtChildren(hh.children)}` : ""} = ${fmtKc(healthTotal)}/měs.`,
     `Čistě na účet: ${fmtKc(cur.netNominal)}/měs. (${diffNominal >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffNominal))}/měs. oproti dnešku); ${indirectStepPart} → reálně ${diffReal >= 0 ? "+" : "−"}${fmtKc(Math.abs(diffReal))}/měs.`,
   ];
@@ -1231,6 +1367,7 @@ export function evaluateHousehold(
     privateSavingMonthly: privateSaving,
     diffRealAfterSavingMonthly: diffRealAfterSaving,
     newEffectiveDirectPct,
+    todayMarginalRatePct,
     localMarginalRatePct,
     isNonComparableSteadyStatePensioner: false,
     formulaSteps: steps,
@@ -1263,13 +1400,11 @@ export function evaluateCustomProfile(
   };
 
   let profile: HouseholdProfile;
-  let basketOverride: CustomBasketWeights | undefined;
   if (input.kind === "employee") {
     // 0 = 1 dospělý v domácnosti; > 0 = 2 pracující dospělí (včetně pevné platby zdravotnictví
     // za 2. dospělého a jeho individuálního nezdanitelného minima X).
     const list = safeSecond > 0 ? [safeAmount, safeSecond] : [safeAmount];
     const eqMonthly = calcEqMonthly(safeAmount + safeSecond, list.length);
-    basketOverride = interpolateCustomBasket(eqMonthly);
     profile = {
       id: "custom",
       label: "Váš vlastní profil · zaměstnanec",
@@ -1287,7 +1422,6 @@ export function evaluateCustomProfile(
     const activityRate: OsvcLumpSumRate = input.statutoryExpenseRate ?? 0.6;
     const band = getOsvcPausalBand2026(annualRev, activityRate);
     const eqMonthly = calcEqMonthly(safeAmount * (1 - realExp), 1);
-    basketOverride = interpolateCustomBasket(eqMonthly);
     if (band === null) {
       profile = {
         id: "custom",
@@ -1321,7 +1455,6 @@ export function evaluateCustomProfile(
     const annualRev = safeAmount * 12;
     const expenseRegime = toOsvcTaxExpenseRegime(input.statutoryExpenseRate);
     const eqMonthly = calcEqMonthly(safeAmount * (1 - realExp), 1);
-    basketOverride = interpolateCustomBasket(eqMonthly);
     profile = {
       id: "custom",
       label: "Váš vlastní profil · OSVČ",
@@ -1336,7 +1469,6 @@ export function evaluateCustomProfile(
   } else if (input.kind === "sro_owner") {
     const annualProfit = safeAmount * 12;
     const eqMonthly = calcEqMonthly(safeAmount, 1);
-    basketOverride = interpolateCustomBasket(eqMonthly);
     profile = {
       id: "custom",
       label: input.sroRetainInFirm
@@ -1346,6 +1478,7 @@ export function evaluateCustomProfile(
       group: "sro_owner",
       annualRevenueOrProfit: annualProfit,
       sroRetainInFirm: input.sroRetainInFirm,
+      sroAnnualInvestment: input.sroRetainInFirm ? Math.max(0, input.sroAnnualInvestment) : 0,
       children,
       basketProfile: inferBasketKey(eqMonthly),
     };
@@ -1361,7 +1494,7 @@ export function evaluateCustomProfile(
     };
   }
 
-  return evaluateHousehold(profile, config, macro, basketOverride);
+  return evaluateHousehold(profile, config, macro);
 }
 
 /** Kompletní jednorázový výpočet makrobilance i všech 15 typických domácností. */

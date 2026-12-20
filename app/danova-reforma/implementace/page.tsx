@@ -45,8 +45,20 @@ const ROADMAP_LEGACY_ANCHORS: Readonly<Record<string, readonly string[]>> = {
 
 export const metadata: Metadata = buildStaticPageMetadata(PAGE_META);
 
+/** Matches SPACED_LIST_MIN_AVG_CHARS in web/lib/markdown.ts. */
+const SPACED_LIST_MIN_AVG_CHARS = 80;
+
 function inlineNodesText(nodes: readonly InlineNode[]): string {
   return nodes.map((n) => (typeof n === "string" ? n : n.text)).join("");
+}
+
+function isSpacedIntroList(items: readonly (readonly InlineNode[])[]): boolean {
+  if (items.length === 0) return false;
+  const totalChars = items.reduce(
+    (sum, item) => sum + inlineNodesText(item).replace(/\s+/g, " ").trim().length,
+    0,
+  );
+  return totalChars / items.length > SPACED_LIST_MIN_AVG_CHARS;
 }
 
 function renderInlineJsx(nodes: readonly InlineNode[], inProse = false): ReactNode[] {
@@ -114,14 +126,19 @@ function renderIntroBlockJsx(block: IntroBlock): ReactNode {
   }
   if (block.type === "p") {
     return (
-      <p key={block.id ?? `p-${inlineNodesText(block.nodes)}`} id={block.id}>
+      <p
+        key={block.id ?? `p-${inlineNodesText(block.nodes)}`}
+        id={block.id}
+        className={block.id ? "ds-section-anchor" : undefined}
+      >
         {renderInlineJsx(block.nodes, true)}
       </p>
     );
   }
+  const listClassName = isSpacedIntroList(block.items) ? "ds-list--spaced" : undefined;
   if (block.type === "ul") {
     return (
-      <ul key={`ul-${inlineNodesText(block.items[0] ?? [])}`}>
+      <ul key={`ul-${inlineNodesText(block.items[0] ?? [])}`} className={listClassName}>
         {block.items.map((item) => (
           <li key={inlineNodesText(item)}>{renderInlineJsx(item, true)}</li>
         ))}
@@ -129,7 +146,7 @@ function renderIntroBlockJsx(block: IntroBlock): ReactNode {
     );
   }
   return (
-    <ol key={`ol-${inlineNodesText(block.items[0] ?? [])}`}>
+    <ol key={`ol-${inlineNodesText(block.items[0] ?? [])}`} className={listClassName}>
       {block.items.map((item) => (
         <li key={inlineNodesText(item)}>{renderInlineJsx(item, true)}</li>
       ))}
@@ -143,9 +160,12 @@ export default async function ImplementacePage() {
     rubric,
     lead,
     leadBlocks,
+    postcardsIntro,
     postcardsBridge,
     politicalRealityHeading,
     politicalRealityParagraphs,
+    faqHeading,
+    faqItems,
     roadmapHeading,
     roadmapItems,
   } = IMPLEMENTACE_CONTENT;
@@ -190,14 +210,20 @@ export default async function ImplementacePage() {
           />
 
           <nav aria-label="Rychlá navigace po stránce" className="ds-spec-actions no-print">
-            <a href="#pohlednice" className="ds-link ds-bl">
-              Pohlednice ↓
-            </a>
             <a href="#kalkulacka" className="ds-link ds-bl">
               Kalkulačka ↓
             </a>
+            <a href="#calc-me-heading" className="ds-link ds-bl">
+              Jak to vyjde mně? ↓
+            </a>
+            <a href="#pohlednice" className="ds-link ds-bl">
+              Pohlednice ↓
+            </a>
             <a href="#srovnani-toku" className="ds-link ds-bl">
               Kam tečou daně ↓
+            </a>
+            <a href="#otazky" className="ds-link ds-bl">
+              Časté otázky ↓
             </a>
             <a href="#co-zbyva-doresit" className="ds-link ds-bl">
               Co zbývá dořešit ↓
@@ -210,6 +236,7 @@ export default async function ImplementacePage() {
 
           <TaxReformCalculator
             modelSources={modelSources}
+            postcardsIntro={<Cz>{renderInlineJsx(postcardsIntro)}</Cz>}
             postcardsBridge={<Cz>{renderInlineJsx(postcardsBridge)}</Cz>}
             politicalRealityHeading={politicalRealityHeading}
             politicalRealityNote={
@@ -230,19 +257,57 @@ export default async function ImplementacePage() {
               <h2 className="ds-h2">Kam tečou daně</h2>
               <span className="ds-meta">{TODAY_TOTAL_MLD_LABEL}</span>
             </div>
-            <p className="ds-body">Diagram ukazuje výchozí pětadvacítky – táhla výše ho nemění.</p>
+            <p className="ds-body">
+              Diagram ukazuje výchozí pětadvacítky (v cílovém stavu bez důchodové daně
+              Y&nbsp;26&nbsp;% kvůli orientační 50mld.{" "}
+              <a href="#proc-duchodova-dan-k-nule" className="ds-link">
+                záchranné síti
+              </a>
+              ) – táhla výše ho nemění.
+            </p>
           </div>
 
           <DanoveTokyDiagram
             id="danove-toky"
-            description={`Srovnávací tokový diagram v miliardách korun pro rok 2026: vlevo současný český systém o šesti zdrojích se skrytým křížením (${TODAY_SOCIAL_TO_STATE_MLD} miliard ze sociálních odvodů míří do obecného rozpočtu a ${TODAY_ZP_STATE_MLD} miliard z daní zpět do zdravotnictví), vpravo tři oddělené vrstvy návrhu Dvě pohlednice v přechodu s důchodovou daní i v cílovém stavu bez ní.`}
+            description={`Srovnávací tokový diagram v miliardách korun pro rok 2026: vlevo současný český systém o šesti zdrojích se skrytým křížením (${TODAY_SOCIAL_TO_STATE_MLD} miliard ze sociálních odvodů míří do obecného rozpočtu a ${TODAY_ZP_STATE_MLD} miliard z daní zpět do zdravotnictví), vpravo návrh Dvě pohlednice: v přechodu tři oddělené vrstvy včetně důchodové daně, v cílovém stavu dvě.`}
           />
         </section>
 
         <div className="ds-narrow">
-          <section id="co-zbyva-doresit" className="ds-section ds-impl-section ds-section-anchor">
+          <section
+            id="otazky"
+            aria-labelledby="otazky-heading"
+            className="ds-section ds-impl-section ds-section-anchor"
+          >
             <div className="ds-impl-section-head">
-              <h2 className="ds-h2">{roadmapHeading}</h2>
+              <h2 id="otazky-heading" className="ds-h2">
+                {faqHeading}
+              </h2>
+            </div>
+
+            <div className="ds-prose">
+              {faqItems.map((item) => (
+                <Fragment key={item.id}>
+                  <h3 id={item.id} className="ds-section-anchor">
+                    {item.question}
+                  </h3>
+                  {item.paragraphs.map((para) => (
+                    <p key={inlineNodesText(para)}>{renderInlineJsx(para, true)}</p>
+                  ))}
+                </Fragment>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="co-zbyva-doresit"
+            aria-labelledby="co-zbyva-doresit-heading"
+            className="ds-section ds-impl-section ds-section-anchor"
+          >
+            <div className="ds-impl-section-head">
+              <h2 id="co-zbyva-doresit-heading" className="ds-h2">
+                {roadmapHeading}
+              </h2>
               <span className="ds-meta">{roadmapRange}</span>
             </div>
 
@@ -260,7 +325,11 @@ export default async function ImplementacePage() {
                       />
                     ))}
                     <h3 className="ds-h3">{item.title}</h3>
-                    <p className="ds-body">{renderInlineJsx(item.body)}</p>
+                    {item.paragraphs.map((para) => (
+                      <p key={inlineNodesText(para)} className="ds-body">
+                        {renderInlineJsx(para)}
+                      </p>
+                    ))}
                   </div>
                 </li>
               ))}

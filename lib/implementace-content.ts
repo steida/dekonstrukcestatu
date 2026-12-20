@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: CC-BY-4.0
+
 export type InlineNode =
   | string
   | { type: "strong"; text: string; mono?: boolean }
@@ -10,20 +15,29 @@ export type IntroBlock =
   | { type: "ul"; items: InlineNode[][] }
   | { type: "ol"; items: InlineNode[][] };
 
+export interface ImplementaceFaqItem {
+  id: string;
+  question: string;
+  paragraphs: readonly (readonly InlineNode[])[];
+}
+
 export interface ImplementaceRoadmapItem {
   code: string;
   id: string;
   title: string;
-  body: InlineNode[];
+  paragraphs: readonly (readonly InlineNode[])[];
 }
 
 export interface ImplementaceContent {
   rubric: string;
   lead: readonly InlineNode[];
   leadBlocks: readonly IntroBlock[];
+  postcardsIntro: readonly InlineNode[];
   postcardsBridge: readonly InlineNode[];
   politicalRealityHeading: string;
   politicalRealityParagraphs: readonly (readonly InlineNode[])[];
+  faqHeading: string;
+  faqItems: readonly ImplementaceFaqItem[];
   roadmapHeading: string;
   roadmapItems: readonly ImplementaceRoadmapItem[];
 }
@@ -78,7 +92,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Na téhle stránce rozebírám, jak čistý model přenést do reálného Česka uprostřed EU, a to za běhu. Unie nedovolí zrušit DPH ani spotřební daně. Zdravotnictví a průběžné důchody, které jsou v čistém modelu součástí jediné sazby Y, tu mají vlastní čísla a platí je lidé, ne firmy. Jen tak může zůstat jedna sazba Y pro práci i zisk firem a zároveň klesnout tak nízko, aby zisky a investice neodcházely za hranice. Proč to jinak nejde, vysvětluji v článku ",
+        "Jak ale čistý model přenést do reálného Česka uprostřed EU, a to za běhu? Unie nedovolí zrušit DPH ani spotřební daně. Zdravotnictví a průběžné důchody, které jsou v čistém modelu součástí jediné sazby Y, tu mají vlastní čísla a platí je lidé, ne firmy. Jen tak může zůstat jedna sazba Y pro práci i podnikání a zároveň klesnout tak nízko, aby firmy a investice neodcházely za hranice. Proč to jinak nejde, vysvětluji v článku ",
         {
           type: "link",
           text: "Milionářská daň chudým nepomáhá. Co tedy?",
@@ -90,7 +104,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       type: "p",
       id: "sedm-cisel",
       nodes: [
-        "Kolik stát vybere, od koho a komu peníze půjdou, řídí nejmenší možný počet čísel – ",
+        "Kolik stát vybere, od koho a komu peníze půjdou, určuje nejmenší možný počet čísel – ",
         {
           type: "link",
           text: "sedm",
@@ -153,23 +167,33 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Začal jsem od oka s Y na 25 % a všude házel pětadvacítky s tím, že to budu ladit celý večer, a ono to vyšlo na první dobrou – dnešní stát to pokryje zhruba na procento přesně 😳.",
+        "Začal jsem od oka s Y na 25 % a všude házel pětadvacítky (a jejich násobky) s tím, že to budu ladit celý večer, a ono to vyšlo na první dobrou – pětadvacítky pokryjí dnešní stát na procento přesně 😳.",
       ],
     },
     {
       type: "p",
-      nodes: ["Podívejte, jak pětadvacítky fungují:"],
+      nodes: ["Podívejte, jak hezky to vychází:"],
     },
     {
       type: "ul",
       items: [
         [
+          { type: "strong", text: "Nezdanitelné minimum X:" },
+          " Z prvních ",
+          { type: "strong", text: "250 tisíc Kč" },
+          " ročně se neplatí daň ",
+          { type: "strong", text: "Y" },
+          " ani důchodová daň. Kdo má děti, odečte si za každé dalších ",
+          { type: "strong", text: "250 tisíc Kč" },
+          " ze základu daně ",
+          { type: "strong", text: "Y" },
+          " (nevyužitý odpočet se nevyplácí).",
+        ],
+        [
           { type: "strong", text: "Daň Y a důchodová daň:" },
           " Z peněz, co člověk vydělá nad nezdanitelné minimum ",
           { type: "strong", text: "X" },
-          " – takže ne ze všech, jen z těch nad ",
-          { type: "strong", text: "250 tisíc Kč" },
-          " ročně –, dá čtvrtku (",
+          ", dá čtvrtku (",
           { type: "strong", text: "25 %" },
           ") státu na provoz a druhou čtvrtku (",
           { type: "strong", text: "25 %" },
@@ -182,14 +206,6 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           "). Pozor, v součtu z další stokoruny nad minimum to není 75 %, ale ",
           { type: "strong", text: "60 %" },
           ". Jak to? Počítejte se mnou: ze 100 Kč jde 25 Kč státu, 25 Kč důchodcům a ze zbylých 50 Kč je 10 Kč DPH, když za 40 Kč koupíte zboží a služby.",
-        ],
-        [
-          { type: "strong", text: "Děti:" },
-          " Kdo má děti, odečte si za každé dalších ",
-          { type: "strong", text: "250 tisíc Kč" },
-          " ze základu daně ",
-          { type: "strong", text: "Y" },
-          ".",
         ],
         [
           { type: "strong", text: "Zdravotnictví:" },
@@ -206,7 +222,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       nodes: [
         "Z celého příjmu zaplatí člověk na daních vždycky méně než 60 %, protože z prvních 250 tisíc se daň z příjmu neplatí: kdo vydělá 250 tisíc ročně, zaplatí i s DPH ",
         { type: "strong", text: "15 %" },
-        ", medián se 750 tisíci ",
+        ", medián se 750 tisíci (hrubá mzda i odvody firmy) ",
         { type: "strong", text: "45 %" },
         " a kdo vydělá 10 milionů, ",
         { type: "strong", text: "59 %" },
@@ -216,9 +232,9 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "Pamatujte, krom spotřebních daní z paliv, alkoholu a tabáku (EU nařizuje jejich minimum a dnes tvoří zhruba 6 % všeho, co stát vybere) ",
-        { type: "strong", text: "tohle jsou jediné daně, které člověk platí" },
-        " – zbytek jsou drobnosti jako cla, daň z hazardu či silniční daň kamionů, necelá 2 %. Nic jiného už tam není – žádné skryté odvody zaměstnavatele, žádná daň z nemovitostí, z úroků, z akcií a jejich dividend, z Bitcoinu ani dědictví, žádná daňová pásma ani desítky slev a výjimek.",
+        "A tím výčet daní končí: žádné skryté odvody zaměstnavatele, žádná daň z nemovitostí, z úroků, z akcií a jejich dividend, z Bitcoinu ani dědictví, žádná daňová pásma ani desítky slev a výjimek. Kromě ",
+        { type: "strong", text: "daně Y, důchodové daně a DPH" },
+        " zbývají jen povinné unijní spotřební daně z paliv, alkoholu a tabáku (dnes asi 6 % výběru) a drobnosti jako cla, hazard či silniční daň kamionů (necelá 2 %).",
       ],
     },
     {
@@ -229,7 +245,9 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
         { type: "strong", text: "daň Y (25 %)" },
         " – ze zbytku po odečtení nákupů, mezd a ",
         { type: "strong", text: "všech investic hned v roce nákupu" },
-        ", bez odpisových skupin a bez švarcsystému. Liší se jen v důchodové dani:",
+        ", bez odpisových skupin a bez švarcsystému. Mezi sebou se liší jen v ",
+        { type: "strong", text: "důchodové dani" },
+        ":",
       ],
     },
     {
@@ -239,13 +257,19 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "OSVČ:" },
           " Platí ji z celého zisku nad minimum ",
           { type: "strong", text: "X" },
-          " – druhou čtvrtku (",
-          { type: "strong", text: "25 %" },
-          "), celkem tedy 50 %, stejně jako zaměstnanec ze mzdy.",
+          " (25 %), stejně jako zaměstnanec ze mzdy, a dostanou z ní i stejný důchod (dnes mají OSVČ s nízkými odvody nižší důchod; proč končí paušály i částečný opt-out z důchodů jen pro živnostníky, vysvětluje sekce ",
+          {
+            type: "link",
+            text: "Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.",
+            href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#proc-kalkulacka-zvedla-dane-osvc-a-jednoclennym-s-r-o",
+          },
+          ").",
         ],
         [
           { type: "strong", text: "Firma:" },
-          " Ze zisku ponechaného ve firmě se důchodová daň neplatí. Majitel vlastní firmy si ale může místo mzdy vyplatit zisk, proto ji zaplatí při jeho výplatě – zase čtvrtku původního zisku: ze 100 Kč zisku jde 25 Kč na daň Y, ze zbylých 75 Kč se strhne třetina (33,3 %, tedy 25 Kč) na důchody a majiteli zbude 50 Kč, stejně jako ze mzdy nad minimum. Když důchodová daň klesne na 0 %, zmizí i srážka.",
+          " Z ponechaného zisku se neplatí. Majitel vlastní firmy si ale může místo mzdy vyplatit zisk, proto ji doplatí při výplatě zisku, prodeji podílu nebo likvidaci firmy: ze 100 Kč zisku jde 25 Kč na daň Y, ze zbylých 75 Kč se strhne třetina (33,3 %, tedy 25 Kč) na důchody a majiteli zbude 50 Kč, stejně jako ze mzdy nad minimem ",
+          { type: "strong", text: "X" },
+          ". (Oproti dnešním 21 % DPPO si firma neodečte placené úroky, ale z přijatých úroků nic neplatí, investice odepíše hned a drobní akcionáři z dividend neplatí 15 % – u firmy bez úvěru se stálou investicí tak rozhoduje čistě sazba Y\u00A0nad či pod 21 %.)",
         ],
       ],
     },
@@ -266,14 +290,11 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
         "Chudým pomáhá něco jiného: kdo je v nouzi, dostane adresnou dávku s testem příjmu i majetku. Dávky zůstávají jako dnes a stát je zvedne o dopad DPH.",
       ],
     },
-    {
-      type: "p",
-      nodes: [
-        "Zkuste si níže na pohlednicích zadat vlastní čísla – do mezd patří celá cena práce, tedy hrubá mzda i skryté odvody firmy. Výchozích ",
-        { type: "strong", text: "750 000 Kč" },
-        " (3 × 250 tisíc 🙃) je zaokrouhlený odhad mediánu pro rok 2026: 46 643 Kč hrubého měsíčně plus 33,8 % odvodů firmy dělá 749 tisíc ročně. Na pohlednici pak vyjde daň celkem přesně 250 000 Kč 🤷‍♂️.",
-      ],
-    },
+  ],
+  postcardsIntro: [
+    "Zkuste si níže na pohlednicích zadat vlastní částky – do mezd patří celá cena práce, tedy hrubá mzda i skryté odvody firmy. Výchozích ",
+    { type: "strong", text: "750 000 Kč" },
+    " (3 × 250 tisíc 🙃) je zaokrouhlený odhad mediánu pro rok 2026: 46 643 Kč hrubého měsíčně plus 33,8 % odvodů firmy dělá 749 tisíc ročně. S výchozími pětadvacítkami pak na pohlednici vyjde daň celkem přesně 250 000 Kč 🤷‍♂️.",
   ],
   postcardsBridge: [
     { type: "strong", text: "Věřte nevěřte, tohle je celé daňové přiznání." },
@@ -304,67 +325,182 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       " by si občané měli mít možnost nastavit sami – a kdy je lepší příležitost, než když člověk vyplňuje daňové přiznání? Stačí je každý rok dopsat přímo na něj (kdo nic nevydělal, napíše do příjmu nulu) a stát u každého čísla jen vezme medián – prostřední hodnotu, se kterou pár extrémů nepohne (a kolik se tím vybere, tolik stát smí utratit). Kdo čísla nevyplní, prostě nehlasoval, a kdo je nastavovat nechce, deleguje je na politickou stranu, které věří. V tomhle každý nejlépe zastoupí sám sebe. Aby to fungovalo, tahle volba musí být veřejná, ať každý vidí, co ostatní navrhují (name and shame).",
     ],
     [
-      "Že se pak daně mohou měnit každý rok? Dnes se mění stejně, jen ne na sedmi číslech, ale přes každoroční novely zákonů. Tady aspoň voliči hned uvidí, když to přepískli, a příští rok to opraví – nemusí čtyři roky čekat a modlit se, ať příští volby dopadnou jinak.",
+      "Že se pak daně mohou měnit každý rok? Dnes se mění stejně, jen ne na sedmi číslech, ale přes každoroční novely zákonů. Tady aspoň voliči hned uvidí, když to přepískli, a příští rok to opraví – nemusí čtyři roky čekat a modlit se, ať příští volby dopadnou jinak (a politici splní, co slíbili).",
     ],
+  ],
+  faqHeading: "Časté otázky",
+  faqItems: [
+    {
+      id: "proc-pevna-platba-za-zdravotnictvi",
+      question: "Proč se zdravotnictví platí pevnou částkou, a ne procentem ze mzdy?",
+      paragraphs: [
+        [
+          "Zdravotní péče má konkrétní cenu na člověka, ne podle výše výplaty – stejně jako chleba nebo povinné ručení. Kdo dnes platí procento ze mzdy, netuší, kolik ho péče skutečně stojí, a navíc je to jen další skrytá daň z práce (včetně sporu zaměstnanci vs. OSVČ). Přerozdělování patří na jedno viditelné místo: do nezdanitelného minima ",
+          { type: "strong", text: "X" },
+          " a adresného doplatku pro ty, kdo na platbu nemají (podrobně v kapitole ",
+          {
+            type: "link",
+            text: "Jak stlačit Y dolů?",
+            href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#jak-stlacit-y-dolu",
+          },
+          ").",
+        ],
+      ],
+    },
+    {
+      id: "proc-duchodova-dan-k-nule",
+      question: "Dá se důchodová daň snížit až na 0 %?",
+      paragraphs: [
+        [
+          "Ano, ale nejde to přes noc – a model to ani nenařizuje. Voliči mohou průběžnou důchodovou daň klidně držet dál, jen průhledně na jediném čísle. Její oddělení od daně ",
+          { type: "strong", text: "Y" },
+          " ale otevírá i druhou cestu: zastavit vznik nových průběžných nároků a nechat důchodovou daň během desítek let klesat, jak budou dobíhat závazky vůči dnešním důchodcům. Každý si pak na stáří spoří bez daní z úspor a investic, zdanění práce klesne na jedinou sazbu ",
+          { type: "strong", text: "Y" },
+          "\u00A0a zmizí i srážka při výplatě zisku z vlastní firmy (pro lidi v nouzi model orientačně počítá se záchrannou sítí 50 miliard Kč – zhruba 8 % dnešních starobních důchodů; podrobně v ",
+          {
+            type: "link",
+            text: "Doplnění #9",
+            href: "/danova-reforma/doplneni#9",
+          },
+          " a v kapitole ",
+          {
+            type: "link",
+            text: "Jak stlačit Y dolů?",
+            href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#jak-stlacit-y-dolu",
+          },
+          ").",
+        ],
+      ],
+    },
+    {
+      id: "proc-duchodova-dan-nema-odpocet-na-deti",
+      question: "Proč odpočet na děti nesnižuje i důchodovou daň?",
+      paragraphs: [
+        [
+          "Při výchozích 250 tisících na dítě by to ubralo důchodcům asi 111 miliard Kč ročně – rovný důchod by spadl téměř o čtyři tisíce (po zdravotnictví na 18 801 Kč), nebo by důchodová daň musela vylézt asi na 29 % pro všechny bez vyživovaných dětí, včetně rodičů, jejichž děti už odrostly. Rodinám model ulevuje na dani ",
+          { type: "strong", text: "Y" },
+          " (při výchozích pětadvacítkách až 62 500 Kč ročně za každé dítě, 2× až 4× víc než dnešní sleva) a na jedné pohlednici je jedno, z kterého řádku peníze zbydou. A pokud voliči důchodovou daň časem utlumí k nule, spor o to, kdo vychovává budoucí plátce, zmizí sám.",
+        ],
+      ],
+    },
+    {
+      id: "proc-se-nevyplaci-danovy-bonus",
+      question: "Proč se nevyužitý odpočet na děti nevyplácí jako dnešní daňový bonus?",
+      paragraphs: [
+        [
+          "Odpočet ",
+          { type: "strong", text: "X na dítě" },
+          " snižuje daň ",
+          { type: "strong", text: "Y" },
+          " nejvýš na nulu – celou úlevu tedy využije jen rodič, který daň ",
+          { type: "strong", text: "Y" },
+          " skutečně platí. Samoživitel s minimální mzdou (22 400 Kč hrubého) a dvěma dětmi proto při výchozích pětadvacítkách přijde o dnešní daňový bonus a nově platí Zdravotnictví dětí – bez dávek a po DPH má o 3 073 Kč měsíčně méně než dnes, se třemi dětmi o 6 761 Kč. V praxi je ",
+          {
+            type: "strong",
+            text: "dnešní daňový bonus sociální dávka schovaná v dani z příjmu",
+          },
+          " a díra v současném systému: stát ji vyplácí naslepo, bez kontroly majetku i příjmů partnera, klidně člověku ve vlastní vile. ",
+          { type: "em", text: "Dekonstrukce státu" },
+          " ale drží jednoduché pravidlo: ",
+          {
+            type: "strong",
+            text: "finančák nedělá sociálku a stát nemá podporovat ty, kdo to nepotřebují",
+          },
+          " – rodinám v tísni pomůže nižší Zdravotnictví dítěte, vyšší ",
+          { type: "strong", text: "X pracujícího" },
+          " nebo přiznaná adresná dávka s majetkovým testem.",
+        ],
+      ],
+    },
+    {
+      id: "proc-rovny-duchod",
+      question: "Proč rovný důchod pro všechny, a ne podle výdělku nebo počtu dětí?",
+      paragraphs: [
+        [
+          "Dnešní „zásluhovost“ vyžaduje 40letou evidenci výdělků, vyloučených dob a redukčních hranic, ale výsledkem je stejně silně rovnostářský důchod a prostor pro slibování na dluh. Skutečnou zásluhovost dává 0% daň z úspor a investic – co si člověk s vyšším příjmem našetří, to mu žádná příští vláda nepřeškrtá. Totéž platí pro návrhy vázat důchod na počet dětí: rodina potřebuje peníze při výchově dětí (přes odpočet ",
+          { type: "strong", text: "X na dítě" },
+          " nebo přímou podporu hned), ne nejistý slib v sedmdesáti, který další vláda zruší nebo u kterého úředník posuzuje rozvody a střídavou péči. Státní průběžný pilíř pak dělá bez dluhu a složitých vzorců jedinou věc: kolik vybere důchodová daň, tolik rovným dílem rozdělí (přechod u dnešních vyšších důchodů viz ",
+          { type: "link", text: "níže", href: "#otevrene-body-zakona" },
+          ").",
+        ],
+      ],
+    },
   ],
   roadmapHeading: "Co zbývá dořešit",
   roadmapItems: [
     {
       code: "01",
       id: "otevrene-body-zakona",
-      title: "Den 1 pro firmy, banky, obce a důchody",
-      body: [
-        "Pro znění zákona k prvnímu dni reformy zbývá dotáhnout přechod starých daňových odpisů, zásob, pohledávek a běžících firemních úvěrů při náběhu na okamžitý 100% odpis investic a přesný režim zdanění úrokového rozpětí bank v mantinelech státní podpory (čl. 107 Smlouvy o fungování EU) a globální minimální daně (Pilíř 2; principy viz ",
-        {
-          type: "link",
-          text: "studie Mechanika a okrajové případy",
-          href: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
-        },
-        " a ",
-        {
-          type: "link",
-          text: "studie Česko, EU a makročísla",
-          href: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
-        },
-        "). Otevřený zůstává také nový klíč rozpočtového určení daní (RUD) pro obce po zrušení daně z nemovitostí a délka pobytové podmínky u nových důchodových nároků podle nařízení č. 883/2004. Zákon k prvnímu dni navýší hrubé mzdy ve všech smlouvách i minimální mzdu o zrušené odvody firmy (× 1,338 do stropu sociálních odvodů 195 868 Kč/měs., nad stropem se připočítá už jen 9 % zdravotního odvodu firmy), aby celá skutečná cena práce přešla na první pohlednici – s tím počítá tabulka domácností i výpočet „Jak to vyjde mně?“ Bilance v kalkulačce platí pro ustálený stav: pokud zákon firmám dovolí doodepsat starý majetek (studie Mechanika počítá zhruba s 5 lety), vybere daň Y v prvních letech méně a schodek se dočasně prohloubí. Kalkulačka dělí důchodovou daň rovným dílem mezi všechny důchodce od prvního dne. Kdo dnes bere vyšší důchod, než kolik nově zbude po zaplacení zdravotnictví (při výchozích hodnotách 22 667 Kč), dostal by méně; pokud mu zákon vyšší důchod ponechá do doběhu podle ústavní ochrany (Pl. ÚS 30/23), zaplatí to buď ostatní důchodci, nebo stát – tento přechod kalkulačka zatím nepočítá. Otevřené je i to, jak rovný důchod obstojí vedle nálezu Pl. ÚS 8/07, který zrušil výpočet důchodu kvůli příliš slabé vazbě na odvedené „pojistné“: zákon musí výslovně říct, že důchodová daň není pojištění, ale přerozdělení.",
+      title: "Den 1: mzdy, firmy, banky, obce a důchody",
+      paragraphs: [
+        [
+          "Pro znění zákona k prvnímu dni reformy zbývá dotáhnout přechod starých daňových odpisů, zásob, pohledávek a běžících firemních úvěrů při náběhu na okamžitý 100% odpis investic a přesný režim zdanění úrokového rozpětí bank v mantinelech státní podpory (čl. 107 Smlouvy o fungování EU) a globální minimální daně (Pilíř 2; principy viz ",
+          {
+            type: "link",
+            text: "studie Mechanika a okrajové případy",
+            href: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
+          },
+          " a ",
+          {
+            type: "link",
+            text: "studie Česko, EU a makročísla",
+            href: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
+          },
+          ").",
+        ],
+        [
+          "Otevřený zůstává také nový klíč rozpočtového určení daní (RUD) pro obce po zrušení daně z nemovitostí a délka pobytové podmínky u nových důchodových nároků podle nařízení (ES) č. 883/2004.",
+        ],
+        [
+          "Zákon k prvnímu dni navýší hrubé mzdy ve všech smlouvách i minimální mzdu o zrušené odvody firmy (u běžné mzdy × 1,338 do stropu sociálních odvodů 195 868 Kč/měs., nad stropem se připočítá už jen 9 % zdravotního odvodu firmy; u DPP pod 12 000 Kč/měs., kde firma odvody neplatí, se nepřičte nic), aby celá skutečná cena práce přešla na první pohlednici – s tím počítá tabulka domácností i výpočet „Jak to vyjde mně?“ Bilance v kalkulačce platí pro ustálený stav: pokud zákon firmám dovolí doodepsat starý majetek (studie Mechanika počítá zhruba s 5\u00A0lety), vybere daň Y v prvních letech méně a schodek se dočasně prohloubí.",
+        ],
+        [
+          "Kalkulačka dělí důchodovou daň rovným dílem mezi všechny důchodce od prvního dne. Kdo dnes bere vyšší důchod, než kolik nově zbude po zaplacení zdravotnictví (při výchozích hodnotách 22 667 Kč), dostal by méně; pokud mu zákon vyšší důchod ponechá do doběhu podle ústavní ochrany (Pl.\u00A0ÚS\u00A030/23), zaplatí to buď ostatní důchodci, nebo stát – tento přechod kalkulačka zatím nepočítá. Otevřené je i to, jak rovný důchod obstojí vedle nálezu Pl.\u00A0ÚS\u00A08/07, který zrušil výpočet důchodu kvůli příliš slabé vazbě na odvedené „pojistné“: zákon musí výslovně říct, že důchodová daň není pojištění, ale přerozdělení.",
+        ],
       ],
     },
     {
       code: "02",
       id: "pravni-mantinely-eu",
-      title: "Právní mantinely EU, mezinárodní smlouvy a přechodová srážka",
-      body: [
-        "Unijní mantinely – soulad druhé pohlednice se zákazem druhé DPH (čl. 401 směrnice o DPH), jednotná DPH minimálně 15 % s dobrovolným hotovostním režimem do obratu 2 mil. EUR, 0 % spotřebních daní tam, kde to právo EU dovoluje, koordinace podle nařízení č. 883/2004 a ochrana mateřských korporací podle směrnice o mateřských a dceřiných společnostech (PSD) – řeší ",
-        {
-          type: "link",
-          text: "studie Česko, EU a makročísla",
-          href: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
-        },
-        " a ",
-        {
-          type: "link",
-          text: "studie o DPH, obchodu a pěti „hackech“",
-          href: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
-        },
-        ". Technicky zbývá dořešit mezinárodní uznání druhé pohlednice pro účely amerického zápočtu daně (IRC § 901), čl. 2 smluv o zamezení dvojího zdanění (SZDZ) a dvě kritická místa Pilíře 2. Po dobu přechodové vyrovnávací srážky (33,3 % při 25% důchodové dani, cílené jen na ovládající fyzické osoby) patří k otevřeným bodům také protizneužívací pravidla (GAAR), zaměstnanecké akciové opce (ESOP), větší nepeněžní benefity (např. firemní bydlení), stropy 5–15 % v SZDZ u nerezidentů a přeshraniční srážka u rezidenta pojištěného v jiném státě EU (rozsudek Soudního dvora EU ",
-        { type: "em", text: "de Ruyter" },
-        ", C-623/13) – s koncem důchodové daně a jednotnou sazbou na obou pohlednicích však tyto otevřené body odpadají.",
+      title: "Právní mantinely EU, mezinárodní smlouvy a srážka z výplaty zisku",
+      paragraphs: [
+        [
+          "Unijní mantinely – soulad druhé pohlednice se zákazem druhé DPH (čl. 401 směrnice o DPH), jednotná DPH minimálně 15 % s dobrovolným hotovostním režimem do obratu 2 mil. EUR, 0 % spotřebních daní tam, kde to právo EU dovoluje, koordinace podle nařízení (ES) č. 883/2004 a ochrana mateřských korporací podle směrnice o mateřských a dceřiných společnostech (PSD) – řeší ",
+          {
+            type: "link",
+            text: "studie Česko, EU a makročísla",
+            href: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
+          },
+          " a ",
+          {
+            type: "link",
+            text: "studie o DPH, obchodu a pěti „hackech“",
+            href: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
+          },
+          ". Technicky zbývá dořešit mezinárodní uznání druhé pohlednice pro účely amerického zápočtu daně (IRC § 901), čl. 2 smluv o zamezení dvojího zdanění (SZDZ) a dvě kritická místa Pilíře 2. Dokud platí důchodová daň a s ní vyrovnávací srážka z výplaty zisku (33,3 % při výchozí 25% dani Y i důchodové dani, cílená jen na ovládající fyzické osoby), patří k otevřeným bodům také protizneužívací pravidla (GAAR), pojistka srážky při prodeji podílu, likvidaci firmy a dlouhodobých půjčkách ovládající osobě (zisk z prodeje podílu nerezidentem smí podle řady SZDZ, např. se Slovenskem, zdanit jen stát jeho bydliště), zaměstnanecké akciové opce (ESOP), větší nepeněžní benefity (např. firemní bydlení), stropy 5–15 % v SZDZ u nerezidentů a přeshraniční srážka u rezidenta pojištěného v jiném státě EU (rozsudek Soudního dvora EU ",
+          { type: "em", text: "de Ruyter" },
+          ", C-623/13) – s koncem důchodové daně a jednotnou sazbou na obou pohlednicích však tyto otevřené body odpadají.",
+        ],
       ],
     },
     {
       code: "03",
       id: "osvc-a-zamestnanci",
       title: "Sjednocení OSVČ a zaměstnanců: chování lidí a zákoník práce",
-      body: [
-        "Kalkulačka je ",
-        { type: "strong", text: "statický výpočet" },
-        " – nepočítá, jak lidé a firmy změní chování, tedy přesun služeb na dálku do ciziny, šedou ekonomiku ani promítnutí do cen řemesel. Právě proto nelze dlouhodobě držet 50% mezní zdanění práce nad X a právě proto dává smysl – pokud o tom rozhodnou voliči – zastavit vznik nových průběžných nároků a nechat důchodovou daň během desítek let doběhnout k nule (cílový stav 0 % ukazuje až konec tohoto doběhu; jak se při něm započtou už odpracované roky, zbývá dořešit). Sjednocení daní OSVČ a zaměstnanců se navíc neobejde bez uvolnění tuhého zákoníku práce – dnešní živnost je pro mnoho lidí jediný únikový ventil a bez uvolnění trhu práce by sjednocení ekonomice spíš uškodilo. Obavu, že živnostník potřebuje drahé stroje nebo vybavení dílny, řeší okamžitý 100% odpis všech investic na druhé pohlednici včetně úročeného přenosu ztráty (",
-        {
-          type: "link",
-          text: "Doplnění #1",
-          href: "/danova-reforma/doplneni#1",
-        },
-        "), a ručení celým majetkem řeší jednočlenná s. r. o. za 1 Kč, nikoli rozdílné daňové sazby.",
+      paragraphs: [
+        [
+          "Kalkulačka je ",
+          { type: "strong", text: "statický výpočet" },
+          " – nepočítá, jak lidé a firmy změní chování, tedy přesun služeb na dálku do ciziny, šedou ekonomiku ani promítnutí do cen řemesel. Čím výš voliči nastaví součet daně ",
+          { type: "strong", text: "Y" },
+          " a důchodové daně (u výchozích pětadvacítek 50 % nad X), tím silnější bude tlak na přesun příjmů do ciziny a šedou ekonomiku. Pokud se proto voliči rozhodnou průběžné důchody postupně utlumit k 0 %, zbývá dořešit započtení už odpracovaných let (stav 0 % v kalkulačce ukazuje až konec tohoto doběhu). Sjednocení daní OSVČ a zaměstnanců se navíc neobejde bez uvolnění tuhého zákoníku práce – dnešní živnost je pro mnoho lidí jediný únikový ventil a bez uvolnění trhu práce by sjednocení ekonomice spíš uškodilo. Obavu, že živnostník potřebuje drahé stroje nebo vybavení dílny, řeší okamžitý 100% odpis všech investic na druhé pohlednici včetně úročeného přenosu ztráty (",
+          {
+            type: "link",
+            text: "Doplnění #1",
+            href: "/danova-reforma/doplneni#1",
+          },
+          "), a ručení celým majetkem řeší jednočlenná s. r. o. za 1 Kč, nikoli rozdílné daňové sazby.",
+        ],
       ],
     },
   ],
@@ -409,6 +545,7 @@ function inlineNodesToPlain(nodes: readonly InlineNode[]): string {
 export function getImplementaceReadingMinutes(): number {
   const chunks: string[] = [
     inlineNodesToPlain(IMPLEMENTACE_CONTENT.lead),
+    inlineNodesToPlain(IMPLEMENTACE_CONTENT.postcardsIntro),
     inlineNodesToPlain(IMPLEMENTACE_CONTENT.postcardsBridge),
     IMPLEMENTACE_CONTENT.politicalRealityHeading,
     ...IMPLEMENTACE_CONTENT.politicalRealityParagraphs.map(inlineNodesToPlain),
@@ -420,8 +557,11 @@ export function getImplementaceReadingMinutes(): number {
       for (const item of block.items) chunks.push(inlineNodesToPlain(item));
     }
   }
+  for (const item of IMPLEMENTACE_CONTENT.faqItems) {
+    chunks.push(item.question, ...item.paragraphs.map(inlineNodesToPlain));
+  }
   for (const item of IMPLEMENTACE_CONTENT.roadmapItems) {
-    chunks.push(item.title, inlineNodesToPlain(item.body));
+    chunks.push(item.title, ...item.paragraphs.map(inlineNodesToPlain));
   }
   const words = chunks.join(" ").trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
@@ -438,9 +578,12 @@ export function renderImplementaceMarkdown(
   const {
     lead,
     leadBlocks,
+    postcardsIntro,
     postcardsBridge,
     politicalRealityHeading,
     politicalRealityParagraphs,
+    faqHeading,
+    faqItems,
     roadmapHeading,
     roadmapItems,
   } = IMPLEMENTACE_CONTENT;
@@ -453,8 +596,18 @@ export function renderImplementaceMarkdown(
     .map((para) => renderInlineMarkdown(para, siteUrl))
     .join("\n\n");
 
+  const faqMd = faqItems
+    .map(
+      (item) =>
+        `### ${item.question}\n${item.paragraphs.map((para) => renderInlineMarkdown(para, siteUrl)).join("\n\n")}`,
+    )
+    .join("\n\n");
+
   const itemsMd = roadmapItems
-    .map((item) => `### ${item.code} – ${item.title}\n${renderInlineMarkdown(item.body, siteUrl)}`)
+    .map(
+      (item) =>
+        `### ${item.code} – ${item.title}\n${item.paragraphs.map((para) => renderInlineMarkdown(para, siteUrl)).join("\n\n")}`,
+    )
     .join("\n\n");
 
   return [
@@ -464,11 +617,17 @@ export function renderImplementaceMarkdown(
     "",
     leadBlocksMd,
     "",
+    renderInlineMarkdown(postcardsIntro, siteUrl),
+    "",
     renderInlineMarkdown(postcardsBridge, siteUrl),
     "",
     `## ${politicalRealityHeading}`,
     "",
     politicalRealityMd,
+    "",
+    `## ${faqHeading}`,
+    "",
+    faqMd,
     "",
     `## ${roadmapHeading}`,
     "",

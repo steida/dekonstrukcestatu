@@ -1,5 +1,10 @@
 "use client";
 
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 import Link from "next/link";
 import {
   type FC,
@@ -18,6 +23,7 @@ interface InteractivePostcardsProps {
   macro: MacroBudgetResult;
   childrenCount: number;
   onChildrenChange: (children: number) => void;
+  introContent?: ReactNode;
   bridgeContent: ReactNode;
 }
 
@@ -54,7 +60,8 @@ export function fmtCleanDec(v: number, decimals = 1): string {
 
 interface MoneyInputProps {
   id: string;
-  label: string;
+  label?: string;
+  className?: string;
   value: number;
   step?: number;
   max?: number;
@@ -85,6 +92,10 @@ function parseWholeCzk(
   return { isEmpty: false, value: Math.min(max, Math.max(0, parsed)) };
 }
 
+function formatDigitGroups(digits: string): string {
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+}
+
 function caretOffsetForDigits(formatted: string, digitCount: number): number {
   if (digitCount <= 0) return 0;
   let seen = 0;
@@ -97,9 +108,10 @@ function caretOffsetForDigits(formatted: string, digitCount: number): number {
   return formatted.length;
 }
 
-const MoneyInput: FC<MoneyInputProps> = ({
+export const MoneyInput: FC<MoneyInputProps> = ({
   id,
   label,
+  className = "ds-pc-input",
   value,
   step = 50_000,
   max = 999_000_000,
@@ -128,8 +140,8 @@ const MoneyInput: FC<MoneyInputProps> = ({
   }, [displayValue, caretTick]);
 
   const applyDigits = (digits: string, digitsBeforeCaret: number) => {
-    setEditDraft(null);
     if (digits === "") {
+      setEditDraft(null);
       setIsEmpty(true);
       pendingCaretDigitsRef.current = 0;
       setCaretTick((t) => t + 1);
@@ -140,6 +152,26 @@ const MoneyInput: FC<MoneyInputProps> = ({
     const parsed = Number.parseInt(digits, 10);
     if (!Number.isFinite(parsed)) return;
     const clamped = Math.min(max, Math.max(0, parsed));
+
+    // Zachovej vedoucí nuly během psaní (např. 200 000 → smazání „2“ → 00 000 → dopsání „4“ → 400 000),
+    // kromě případu, kdy bylo v poli jen „0“ a uživatel dopisuje za ni („04“ → „4“).
+    const maxDigitsLen = String(max).length;
+    const keepLeadingZeros =
+      digits.length > 1 &&
+      digits.startsWith("0") &&
+      parsed <= max &&
+      !(displayValue === "0" && digitsBeforeCaret === digits.length);
+
+    if (keepLeadingZeros) {
+      const cappedDigits = digits.slice(0, maxDigitsLen);
+      setEditDraft(formatDigitGroups(cappedDigits));
+      pendingCaretDigitsRef.current = Math.min(cappedDigits.length, digitsBeforeCaret);
+      setCaretTick((t) => t + 1);
+      onChange(clamped);
+      return;
+    }
+
+    setEditDraft(null);
     const normalizedLen = String(clamped).length;
     const leadingZeros =
       parsed === 0 ? Math.max(0, digits.length - 1) : (digits.match(/^0+/)?.[0].length ?? 0);
@@ -165,7 +197,7 @@ const MoneyInput: FC<MoneyInputProps> = ({
       return;
     }
 
-    if (editDraft !== null) return;
+    if (editDraft !== null && /[.,]/.test(editDraft)) return;
 
     // Backspace / Delete directly adjacent to a thousands separator space
     // deletes the adjacent digit instead of getting stuck on the NBSP.
@@ -200,7 +232,7 @@ const MoneyInput: FC<MoneyInputProps> = ({
       autoComplete="off"
       readOnly={readOnly}
       aria-label={label}
-      className="ds-pc-input"
+      className={className}
       value={displayValue}
       onBlur={() => {
         setEditDraft(null);
@@ -240,6 +272,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   macro,
   childrenCount,
   onChildrenChange,
+  introContent,
   bridgeContent,
 }) => {
   const hydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
@@ -281,19 +314,21 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   const childrenLabel = `${clampedChildren}${NBSP}${childrenWord}`;
 
   return (
-    <div className="ds-live-postcards-wrap">
+    <div className="ds-live-postcards-wrap ds-calc__block">
       <section
         id="pohlednice"
         aria-labelledby="pohlednice-priznani-nadpis"
-        className="ds-postcards ds-postcards--live ds-impl-section ds-section-anchor postcards-print"
+        className="ds-postcards ds-postcards--live ds-section-anchor postcards-print"
       >
         <span id="okruh-03" className="ds-section-anchor" aria-hidden="true" />
-        <div className="ds-impl-section-head">
-          <h2 id="pohlednice-priznani-nadpis" className="ds-h2">
+        <div className="ds-calc__block-head">
+          <h3 id="pohlednice-priznani-nadpis" className="ds-h3">
             Daňové přiznání na dvě pohlednice
-          </h2>
-          <span className="ds-meta">Roční čísla v{NBSP}Kč</span>
+          </h3>
+          <span className="ds-meta">{czechNbsp("Roční čísla v Kč podle táhel výše")}</span>
         </div>
+
+        {introContent && <p className="ds-body ds-calc__intro">{introContent}</p>}
 
         <div className="ds-postcards__grid ds-pc-grid">
           {/* Sloupec 1: Pohlednice 01 — Člověk + řádek pod pohlednicí */}
@@ -303,7 +338,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                 <div className="ds-postcard__top">
                   <div>
                     <p className="ds-eyebrow">Pohlednice 01 · Člověk</p>
-                    <h3 className="ds-h3">Mzdy a{NBSP}odměny</h3>
+                    <h4 className="ds-h3">Mzdy a{NBSP}odměny</h4>
                   </div>
                   <div className="ds-postcard__stamp">
                     Finanční úřad
@@ -430,7 +465,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                     <span className="ds-pc-row__num" aria-hidden="true" />
                     <span className="ds-pc-row__label">
                       Důchodová {penPct}
-                      {NBSP}% (bez{NBSP}odpočtu na{NBSP}děti)
+                      {NBSP}%
                     </span>
                     <span className="ds-pc-row__sign" aria-hidden="true" />
                     <span className="ds-pc-row__val">{fmtInt(personTaxPen)}</span>
@@ -509,7 +544,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                     <p className="ds-eyebrow ds-eyebrow--ink-muted">
                       Pohlednice 02 · Firmy a{NBSP}OSVČ
                     </p>
-                    <h3 className="ds-h3">Podnikání (cash flow)</h3>
+                    <h4 className="ds-h3">Podnikání (cash flow)</h4>
                   </div>
                   <div className="ds-postcard__stamp">
                     Finanční úřad
@@ -641,8 +676,8 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
               </Link>
               .{" "}
               {isSteadyState
-                ? `Při 0${NBSP}% důchodové daně odpadá i${NBSP}srážka při výplatě zisku z${NBSP}vlastní firmy.`
-                : `OSVČ platí důchodovou daň z${NBSP}celého zisku nad X, majitel vlastní firmy až při výplatě zisku srážkou ${fmtCleanDec(sroWithholdingPct)}${NBSP}%.`}
+                ? `Při nulové důchodové dani odpadá i${NBSP}srážka při výplatě zisku z${NBSP}vlastní firmy.`
+                : `OSVČ platí důchodovou daň z${NBSP}celého zisku nad X, majitel vlastní firmy až při výplatě zisku (srážkou ${fmtCleanDec(sroWithholdingPct)}${NBSP}%), prodeji podílu nebo likvidaci firmy.`}
             </p>
           </div>
         </div>

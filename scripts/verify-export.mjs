@@ -4,6 +4,19 @@ import { fileURLToPath } from "node:url";
 import { ALL_DOCS, FLAGSHIP_DOCS, SITE_URL, STATIC_SITE_PAGES } from "../lib/documents.ts";
 import { IMPLEMENTACE_CONTENT } from "../lib/implementace-content.ts";
 import { paymentQrSvg } from "../lib/payment.ts";
+import {
+  BALANCE_NEUTRAL_BAND_MLD,
+  CANONICAL_HOUSEHOLDS,
+  DEFAULT_PETADVACITKY_CONFIG,
+  LAW_2026,
+  POLITICIAN_GUIDE_SCENARIOS,
+  estimateXExhaustion,
+  evaluateCustomProfile,
+  evaluateMacroBudget,
+  formatConfigToHash,
+  parseConfigFromHash,
+  runTaxReformCalculator,
+} from "../lib/tax-reform-model/index.ts";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -929,6 +942,7 @@ if (fs.existsSync(llmsFullPath)) {
           inlineNodesToPlainText(item),
         ]);
       }),
+      ["postcardsIntro", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsIntro)],
       ["postcardsBridge", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsBridge)],
       [
         "politicalRealityHeading",
@@ -938,10 +952,21 @@ if (fs.existsSync(llmsFullPath)) {
         `politicalRealityParagraphs[${idx}]`,
         inlineNodesToPlainText(para),
       ]),
+      ["faqHeading", normalizeWhitespace(IMPLEMENTACE_CONTENT.faqHeading)],
+      ...IMPLEMENTACE_CONTENT.faqItems.flatMap((item) => [
+        [`faq ${item.id} question`, normalizeWhitespace(item.question)],
+        ...item.paragraphs.map((para, idx) => [
+          `faq ${item.id} p[${idx}]`,
+          inlineNodesToPlainText(para),
+        ]),
+      ]),
       ["roadmapHeading", normalizeWhitespace(IMPLEMENTACE_CONTENT.roadmapHeading)],
       ...IMPLEMENTACE_CONTENT.roadmapItems.flatMap((item) => [
         [`roadmap ${item.code} title`, normalizeWhitespace(item.title)],
-        [`roadmap ${item.code} body`, inlineNodesToPlainText(item.body)],
+        ...item.paragraphs.map((para, idx) => [
+          `roadmap ${item.code} p[${idx}]`,
+          inlineNodesToPlainText(para),
+        ]),
       ]),
     ];
 
@@ -957,11 +982,38 @@ if (fs.existsSync(llmsFullPath)) {
         );
       }
     }
+    for (const item of IMPLEMENTACE_CONTENT.faqItems) {
+      const mdHeading = `### ${item.question}`;
+      if (!implementaceLlmsBlock.includes(mdHeading)) {
+        errors.push(`Parity drift: out/llms-full.txt missing heading "${mdHeading}"`);
+      }
+    }
     for (const item of IMPLEMENTACE_CONTENT.roadmapItems) {
       const mdHeading = `### ${item.code} – ${item.title}`;
       if (!implementaceLlmsBlock.includes(mdHeading)) {
         errors.push(`Parity drift: out/llms-full.txt missing heading "${mdHeading}"`);
       }
+    }
+    const faqIds = IMPLEMENTACE_CONTENT.faqItems.map((i) => i.id);
+    const faqQs = IMPLEMENTACE_CONTENT.faqItems.map((i) => normalizeWhitespace(i.question));
+    const ls = implementaceLlmsBlock.indexOf(`## ${IMPLEMENTACE_CONTENT.faqHeading}\n`);
+    const le = implementaceLlmsBlock.indexOf("\n## ", ls + 3);
+    const llmsQs = [
+      ...implementaceLlmsBlock.slice(ls, le < 0 ? undefined : le).matchAll(/^### (.+)$/gm),
+    ].map((m) => normalizeWhitespace(m[1]));
+    if (ls < 0 || llmsQs.join("\n") !== faqQs.join("\n")) {
+      errors.push(`FAQ list/order drift in out/llms-full.txt: ${llmsQs.length} vs ${faqQs.length}`);
+    }
+    const implHtmlRaw = htmlContents.get(implementaceHtmlPath) ?? "";
+    const hs = implHtmlRaw.indexOf(`<h3 id="${faqIds[0]}"`);
+    const he = implHtmlRaw.indexOf("<h2", hs);
+    const faqHtmlIds = [
+      ...implHtmlRaw.slice(hs, he < 0 ? undefined : he).matchAll(/<h3 id="([^"]+)"/g),
+    ].map((m) => m[1]);
+    if (hs < 0 || faqHtmlIds.join("|") !== faqIds.join("|")) {
+      errors.push(
+        `FAQ list/order drift in out/danova-reforma/implementace.html: ${faqHtmlIds.join(", ")}`,
+      );
     }
   }
 
@@ -1273,6 +1325,340 @@ if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
   );
 }
 
+// 12. Tax-reform model invariants: balanced politician guide presets (±15 mld.), slider steps, URL round-trip, guide direction + s.r.o. investment math
+{
+  const D = DEFAULT_PETADVACITKY_CONFIG;
+  const GRID = {
+    yRate: 0.01,
+    vatRate: 0.01,
+    xWorkerYearly: 10_000,
+    xChildYearly: 10_000,
+    healthAdultMonthly: 250,
+    healthChildWeight: 0.05,
+    pensionTaxRate: 0.01,
+  };
+  const TEXT_DIRECTION = {
+    levice: (c) =>
+      c.vatRate < D.vatRate &&
+      c.xWorkerYearly > D.xWorkerYearly &&
+      c.yRate > D.yRate &&
+      c.pensionTaxRate > D.pensionTaxRate,
+    rodiny: (c) =>
+      c.xChildYearly > D.xChildYearly &&
+      c.healthChildWeight === 0 &&
+      c.healthAdultMonthly > D.healthAdultMonthly &&
+      c.yRate > D.yRate,
+    pravice: (c) =>
+      c.yRate < D.yRate &&
+      c.xWorkerYearly < D.xWorkerYearly &&
+      c.healthAdultMonthly > D.healthAdultMonthly &&
+      c.pensionTaxRate < D.pensionTaxRate,
+    vetsina: (c) => c.yRate < D.yRate && c.vatRate < D.vatRate,
+    "bez-duchodu": (c) => c.pensionTaxRate === 0 && Math.round((c.yRate - D.yRate) * 100) === 1,
+  };
+
+  for (const scenario of POLITICIAN_GUIDE_SCENARIOS) {
+    for (const [k, step] of Object.entries(GRID)) {
+      const n = scenario.config[k] / step;
+      if (Math.abs(n - Math.round(n)) > 1e-9) {
+        errors.push(
+          `Preset "${scenario.id}": ${k}=${scenario.config[k]} is off slider step ${step}`,
+        );
+      }
+    }
+    const back = parseConfigFromHash(formatConfigToHash(scenario.config)).config;
+    for (const k of [...Object.keys(GRID), "exciseMode"]) {
+      if (back[k] !== scenario.config[k]) {
+        errors.push(`Preset "${scenario.id}": share link round-trip changes ${k}`);
+      }
+    }
+    if (!TEXT_DIRECTION[scenario.id]?.(scenario.config)) {
+      errors.push(`Preset "${scenario.id}" contradicts its politician guide text`);
+    }
+
+    const res = runTaxReformCalculator(scenario.config);
+    const bal = res.macro.combinedRow1Row2RealBalanceMidMld;
+    if (scenario.expectBalanced && Math.abs(bal) > BALANCE_NEUTRAL_BAND_MLD) {
+      errors.push(
+        `Politician guide preset "${scenario.id}" drifted out of ±${BALANCE_NEUTRAL_BAND_MLD} mld. balance band: ${bal.toFixed(1)} mld. Kč`,
+      );
+    }
+    if (["levice", "rodiny", "pravice"].includes(scenario.id)) {
+      const state = res.macro.row1BalanceMidMld;
+      const health = res.macro.healthcare.systemBalanceVsTodayVatAdjustedMld;
+      if (
+        Math.abs(state) > BALANCE_NEUTRAL_BAND_MLD ||
+        Math.abs(health) > BALANCE_NEUTRAL_BAND_MLD
+      ) {
+        errors.push(
+          `Politician guide preset "${scenario.id}" balances only by shifting money between the state (${state.toFixed(1)} mld.) and healthcare (${health.toFixed(1)} mld.)`,
+        );
+      }
+    }
+    if (scenario.id === "vetsina") {
+      const greenReal = res.households.filter(
+        (h) => h.diffRealMonthly !== null && Math.round(h.diffRealMonthly) > 0,
+      ).length;
+      if (bal >= -BALANCE_NEUTRAL_BAND_MLD || greenReal * 2 <= res.households.length) {
+        errors.push(
+          `Politician guide preset "vetsina" lost expected shape (bal=${bal.toFixed(1)} mld., greenReal=${greenReal}/${res.households.length})`,
+        );
+      }
+    }
+  }
+}
+
+// Golden values: profit 1.5 M/yr, investment 600k/yr, Y 25 %, DPPO 21 %, today's year-1 write-off 30 % (§ 32 ZDP: 20 % + 10 % first owner)
+const defaultMacro = evaluateMacroBudget(DEFAULT_PETADVACITKY_CONFIG);
+const sroInvCheck = evaluateCustomProfile(
+  {
+    kind: "sro_owner",
+    monthlyAmount: 125_000,
+    secondEarnerGrossMonthly: 0,
+    realExpenseRatio: 0.2,
+    statutoryExpenseRate: 0.6,
+    sroRetainInFirm: true,
+    sroAnnualInvestment: 600_000,
+    children: 0,
+  },
+  DEFAULT_PETADVACITKY_CONFIG,
+  defaultMacro,
+);
+if (
+  Math.round(sroInvCheck.diffNominalMonthly ?? 0) !== -3000 ||
+  Math.round(sroInvCheck.sroYear1DiffMonthly ?? 0) !== 4350
+) {
+  errors.push(
+    `s.r.o. retained investment invariant failed: steady=${sroInvCheck.diffNominalMonthly}, year1=${sroInvCheck.sroYear1DiffMonthly} (expected -3000 and +4350)`,
+  );
+}
+
+// 13. ESA 2010 live tax-to-GDP quota invariants (A3: consistent numerator + market-price GDP denominator)
+{
+  const expectedQuotaById = {
+    default: 35.76,
+    levice: 36.35,
+    rodiny: 35.74,
+    pravice: 34.87,
+    vetsina: 31.96,
+    "bez-duchodu": 27.43,
+  };
+  const checkQuota = (id, actual) => {
+    const expected = expectedQuotaById[id];
+    if (expected === undefined) {
+      errors.push(
+        `ESA 2010 tax-to-GDP quota: no golden value for "${id}" (${actual.toFixed(2)} %)`,
+      );
+    } else if (Math.abs(actual - expected) > 0.006) {
+      errors.push(
+        `ESA 2010 tax-to-GDP quota drifted for "${id}": ${actual.toFixed(2)} % (expected ${expected.toFixed(2)} ± 0.006 %)`,
+      );
+    }
+  };
+  checkQuota("default", defaultMacro.taxToGdpEsaMidPct);
+  for (const scenario of POLITICIAN_GUIDE_SCENARIOS) {
+    checkQuota(scenario.id, evaluateMacroBudget(scenario.config).taxToGdpEsaMidPct);
+  }
+  const checkedQuotaIds = new Set(["default", ...POLITICIAN_GUIDE_SCENARIOS.map((s) => s.id)]);
+  for (const id of Object.keys(expectedQuotaById)) {
+    if (!checkedQuotaIds.has(id)) {
+      errors.push(`ESA 2010 tax-to-GDP quota: golden preset "${id}" no longer exists`);
+    }
+  }
+}
+
+// 14. Hard-coded numbers in the implementace FAQ must match the model (default config)
+const fmtFaqInt = (n) => Math.round(n).toLocaleString("cs-CZ").replace(/\s/g, " ");
+const singleParentMinWage = (children, config, macro) =>
+  evaluateCustomProfile(
+    {
+      kind: "employee",
+      monthlyAmount: LAW_2026.minWageMonthly,
+      secondEarnerGrossMonthly: 0,
+      children,
+      realExpenseRatio: 0.4,
+      statutoryExpenseRate: 0.6,
+      sroRetainInFirm: false,
+      sroAnnualInvestment: 0,
+    },
+    config,
+    macro,
+  ).diffRealMonthly ?? 0;
+{
+  const faqText = (id) => {
+    const item = IMPLEMENTACE_CONTENT.faqItems.find((f) => f.id === id);
+    if (!item) {
+      errors.push(`FAQ item #${id} missing from IMPLEMENTACE_CONTENT`);
+      return "";
+    }
+    return item.paragraphs.map(inlineNodesToPlainText).join(" ");
+  };
+  const expectInFaq = (id, snippet) => {
+    if (!faqText(id).includes(snippet)) {
+      errors.push(`FAQ #${id} drifted from the model: expected "${snippet}"`);
+    }
+  };
+  const bonusId = "proc-se-nevyplaci-danovy-bonus";
+  const bonus2 = singleParentMinWage(2, DEFAULT_PETADVACITKY_CONFIG, defaultMacro);
+  const bonus3 = singleParentMinWage(3, DEFAULT_PETADVACITKY_CONFIG, defaultMacro);
+  if (bonus2 >= 0 || bonus3 >= 0) {
+    errors.push(`FAQ #${bonusId}: single parent is no longer below today (${bonus2}, ${bonus3})`);
+  }
+  expectInFaq(bonusId, `minimální mzdou (${fmtFaqInt(LAW_2026.minWageMonthly)} Kč hrubého)`);
+  expectInFaq(bonusId, `má o ${fmtFaqInt(-bonus2)} Kč měsíčně méně než dnes`);
+  expectInFaq(bonusId, `se třemi dětmi o ${fmtFaqInt(-bonus3)} Kč`);
+  const rodinyConfig = POLITICIAN_GUIDE_SCENARIOS.find((s) => s.id === "rodiny").config;
+  const rodiny3 = singleParentMinWage(3, rodinyConfig, evaluateMacroBudget(rodinyConfig));
+  if (rodiny3 >= 0) {
+    errors.push(
+      `Guide preset "rodiny" says the single parent has less than today, model gives ${rodiny3}`,
+    );
+  }
+  const xEx = estimateXExhaustion(
+    DEFAULT_PETADVACITKY_CONFIG.xWorkerYearly,
+    DEFAULT_PETADVACITKY_CONFIG.xChildYearly,
+  );
+  const pensionLossMld = xEx.usedChildXMld * DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate;
+  const pensionNetAfter =
+    (defaultMacro.pensionMonthlyGross * (defaultMacro.oldAgePensionsTotalMld - pensionLossMld)) /
+      defaultMacro.oldAgePensionsTotalMld -
+    DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
+  const pensionRateNeededPct =
+    (100 * defaultMacro.oldAgePensionsTotalMld) /
+    (defaultMacro.pensionTaxBaseMld - xEx.usedChildXMld);
+  const pensionId = "proc-duchodova-dan-nema-odpocet-na-deti";
+  expectInFaq(pensionId, `asi ${fmtFaqInt(pensionLossMld)} miliard`);
+  expectInFaq(pensionId, `na ${fmtFaqInt(pensionNetAfter)} Kč`);
+  expectInFaq(pensionId, `asi na ${Math.round(pensionRateNeededPct)} %`);
+}
+
+// 15. Table note claim (A12: today's effective direct tax shares, independent of sliders)
+{
+  const defaultRes = runTaxReformCalculator(DEFAULT_PETADVACITKY_CONFIG);
+  const pct = (label) => {
+    const h = defaultRes.households.find((x) => x.label === label);
+    if (!h) throw new Error(`verify: household "${label}" missing`);
+    return h.todayEffectivePct;
+  };
+  const median = pct("Mediánová mzda");
+  const director = pct("Ředitel · milion měsíčně");
+  const warehouse = pct("Skladník · minimální mzda");
+  const pausal = Math.max(pct("OSVČ · paušální daň (1. pásmo)"), pct("OSVČ · 60% výdajový paušál"));
+  if (!(director < median && director < warehouse && pausal * 2 < median)) {
+    errors.push(
+      `Table note claim drifted: director ${director.toFixed(1)} %, warehouse ${warehouse.toFixed(1)} %, median ${median.toFixed(1)} %, flat-rate OSVČ ${pausal.toFixed(1)} %`,
+    );
+  }
+}
+
+// 16. Dock and KPI card must show net living pension (A13: 22 667 Kč), not gross pension (27 667 Kč)
+{
+  const implHtml = htmlContents.get(path.join(OUT_DIR, "danova-reforma/implementace.html")) ?? "";
+  const expectedNetPension = String(Math.round(defaultMacro.pensionerNetLivingMonthly));
+  const dockMatch = implHtml.match(
+    /<span>Důchod<span class="ds-calc__dock-long">[^<]*<\/span><\/span>(?:\s|<!-- -->)*<strong>([^<]+)<\/strong>/,
+  );
+  if (!dockMatch) {
+    errors.push("Could not find dock pension value in out/danova-reforma/implementace.html");
+  } else if (dockMatch[1].replace(/\D/g, "") !== expectedNetPension) {
+    errors.push(
+      `Dock pension shows "${dockMatch[1]}", expected net living pension ${expectedNetPension} Kč`,
+    );
+  }
+  const kpiMatch = implHtml.match(
+    /<span class="ds-calc__kpi-label">Důchod na život<\/span>(?:\s|<!-- -->)*<span class="ds-calc__kpi-val">([^<]+)<\/span>/,
+  );
+  if (!kpiMatch) {
+    errors.push(
+      "Could not find 'Důchod na život' KPI card in out/danova-reforma/implementace.html",
+    );
+  } else if (kpiMatch[1].replace(/\D/g, "") !== expectedNetPension) {
+    errors.push(
+      `KPI card 'Důchod na život' shows "${kpiMatch[1]}", expected net living pension ${expectedNetPension} Kč`,
+    );
+  }
+}
+
+// 17. Canonical 15-household table must match "Jak to vyjde mně?" 1:1 (A20 parity invariant)
+{
+  for (const exciseMode of ["current", "eu_min"]) {
+    const cfg = { ...DEFAULT_PETADVACITKY_CONFIG, exciseMode };
+    const res = runTaxReformCalculator(cfg);
+    for (let i = 0; i < CANONICAL_HOUSEHOLDS.length; i++) {
+      const hh = CANONICAL_HOUSEHOLDS[i];
+      const tableRow = res.households[i];
+      const customInput =
+        hh.group === "employee"
+          ? {
+              kind: "employee",
+              monthlyAmount: hh.grossMonthlyList?.[0] ?? LAW_2026.avgWageMonthly,
+              secondEarnerGrossMonthly: hh.grossMonthlyList?.[1] ?? 0,
+              children: hh.children,
+              realExpenseRatio: 0.2,
+              statutoryExpenseRate: 0.6,
+              sroRetainInFirm: false,
+              sroAnnualInvestment: 0,
+            }
+          : hh.group === "osvc_pausal"
+            ? {
+                kind: "osvc_pausal",
+                monthlyAmount: (hh.annualRevenueOrProfit ?? 900_000) / 12,
+                secondEarnerGrossMonthly: 0,
+                children: hh.children,
+                realExpenseRatio: hh.realExpenseRatio ?? 0.2,
+                statutoryExpenseRate: hh.pausalActivityRate ?? 0.6,
+                sroRetainInFirm: false,
+                sroAnnualInvestment: 0,
+              }
+            : hh.group === "osvc_expenses"
+              ? {
+                  kind: "osvc_expenses",
+                  monthlyAmount: (hh.annualRevenueOrProfit ?? 1_200_000) / 12,
+                  secondEarnerGrossMonthly: 0,
+                  children: hh.children,
+                  realExpenseRatio: hh.realExpenseRatio ?? 0.25,
+                  statutoryExpenseRate:
+                    hh.expenseRegime?.kind === "actual"
+                      ? "actual"
+                      : (hh.expenseRegime?.rate ?? 0.6),
+                  sroRetainInFirm: false,
+                  sroAnnualInvestment: 0,
+                }
+              : hh.group === "sro_owner"
+                ? {
+                    kind: "sro_owner",
+                    monthlyAmount: (hh.annualRevenueOrProfit ?? 1_500_000) / 12,
+                    secondEarnerGrossMonthly: 0,
+                    children: hh.children,
+                    realExpenseRatio: 0.2,
+                    statutoryExpenseRate: 0.6,
+                    sroRetainInFirm: hh.sroRetainInFirm === true,
+                    sroAnnualInvestment: hh.sroAnnualInvestment ?? 0,
+                  }
+                : {
+                    kind: "pensioner",
+                    monthlyAmount: hh.monthlyPension ?? LAW_2026.pensionAvgOldAgeMonthly,
+                    secondEarnerGrossMonthly: 0,
+                    children: 0,
+                    realExpenseRatio: 0.2,
+                    statutoryExpenseRate: 0.6,
+                    sroRetainInFirm: false,
+                    sroAnnualInvestment: 0,
+                  };
+      const customRow = evaluateCustomProfile(customInput, cfg, res.macro);
+      const dNom = Math.abs(
+        (tableRow.diffNominalMonthly ?? 0) - (customRow.diffNominalMonthly ?? 0),
+      );
+      const dReal = Math.abs((tableRow.diffRealMonthly ?? 0) - (customRow.diffRealMonthly ?? 0));
+      if (dNom > 0.01 || dReal > 0.01) {
+        errors.push(
+          `A20 table/custom mismatch for "${hh.id}" (excise=${exciseMode}): nominal delta ${dNom.toFixed(2)} Kč, real delta ${dReal.toFixed(2)} Kč`,
+        );
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error("VERIFY FAILED:");
   for (const err of errors) {
@@ -1282,5 +1668,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} HTML + ${checkedLlmsFullFragmentCount} llms-full fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free.`,
+  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} HTML + ${checkedLlmsFullFragmentCount} llms-full fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free, ${POLITICIAN_GUIDE_SCENARIOS.length} guide presets + s.r.o. + A20 parity invariants checked.`,
 );

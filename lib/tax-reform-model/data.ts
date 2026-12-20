@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 /**
  * Vstupní data (ČSÚ, MF ČR, ČSSZ) a modelové předpoklady České republiky pro rok 2026.
  *
@@ -26,8 +31,10 @@ import {
   XWorkerYearly,
   YRate,
   type BasketProfileKey,
+  type EuTaxQuotaCountry,
   type HouseholdProfile,
-} from "./types";
+  type PoliticianGuideScenario,
+} from "./types.ts";
 
 const persons = (n: number): PersonsCount => PersonsCount.orThrow(n);
 const mld = (n: number): MldCzk => MldCzk.orThrow(n);
@@ -40,7 +47,7 @@ const mult = (n: number): GrowthMultiplier => GrowthMultiplier.orThrow(n);
 export const DEMOGRAPHY_2026 = {
   /** Celkový počet obyvatel ČR (ČSÚ). */
   populationTotal: persons(10_903_655),
-  /** Přeshraniční pendleři pracující v DE/AT (v systému jiného státu dle nařízení EU 883/2004). */
+  /** Přeshraniční pendleři pracující v DE/AT (v systému jiného státu dle nařízení (ES) č. 883/2004). */
   crossBorderPendlers: persons(100_000),
   /** Tuzemská populace v českém veřejném zdravotnictví (ČSÚ 10 903 655 − 100 000 pendlerů; oproti evidenci MZ/VZP ~10,844 mil. k jinému datu kohorty by +40 tis. pojištěnců přidalo +2,4 mld. Kč zdravotnictví). */
   domesticInsuredPop: persons(10_803_655),
@@ -121,7 +128,7 @@ const TOTAL_CASH_GFS_MLD = round2(
     REVENUES_CASH_2026.healthPayersMld,
 );
 const TODAY_ROW2_HEALTH_DIRECT_MLD = REVENUES_CASH_2026.healthPayersMld;
-/** Zaokrouhlený modelový rozpad z celkových důchodových výdajů ~740 mld. Kč (schválený rozpočet MF 2026 FIN 1-12 OSS § 4111 má 622,85 mld. vč. 0,42 mld. poštovného a výplat do zahraničí, samotné dávky 622,43 mld., a § 4112–4117 invalidní/pozůstalostní 116,72 mld.; nový důchod v Řádku 3 model rozděluje výhradně 2,396 mil. tuzemským příjemcům, zatímco již přiznané zahraniční nároky spadají do přechodového doběhu dle nařízení 883/2004). */
+/** Zaokrouhlený modelový rozpad z celkových důchodových výdajů ~740 mld. Kč (schválený rozpočet MF 2026 FIN 1-12 OSS § 4111 má 622,85 mld. vč. 0,42 mld. poštovného a výplat do zahraničí, samotné dávky 622,43 mld., a § 4112–4117 invalidní/pozůstalostní 116,72 mld.; nový důchod v Řádku 3 model rozděluje výhradně 2,396 mil. tuzemským příjemcům, zatímco již přiznané zahraniční nároky spadají do přechodového doběhu dle nařízení (ES) č. 883/2004). */
 const TODAY_ROW3_OLD_AGE_PENSIONS_MLD = 621.0;
 const TODAY_ROW1_BUDGET_MLD = round2(
   TOTAL_CASH_GFS_MLD - TODAY_ROW2_HEALTH_DIRECT_MLD - TODAY_ROW3_OLD_AGE_PENSIONS_MLD,
@@ -141,6 +148,10 @@ const CORE_STATE_SPENDING_MLD = round2(
 );
 
 export const MACRO_2026 = {
+  /** Nominální HDP ČR 2026 (mld. Kč; Makroekonomická predikce MF ČR VIII/2026, konzistentní se spotřebou C + G a mzdami D.1; XI/2026: 8 957 mld.). */
+  gdpNominalMld: mld(8_969.0),
+  /** Výchozí složená daňová kvóta ČR pro rok 2026 bez reformy v akruální metodice ESA 2010 (% HDP; Fiskální výhled MF ČR XI/2026, tab. 2.2.1 „Daňová kvóta“: daně 1 672 + sociální příspěvky 1 444 mld. Kč / HDP 8 957 mld. Kč; skutečnost 2025 podle MF i podle Eurostatu s povinnými odvody 35,1 %). */
+  todayTaxToGdpEsaPct: 34.8,
   /** Spotřeba domácností a NISD (C, mld. Kč; Makroekonomická predikce MF ČR VIII/2026, tab. 3.1.3). */
   consumptionHouseholdsMld: mld(CONSUMPTION_HOUSEHOLDS_MLD),
   /** Spotřeba vládních institucí (G, mld. Kč; Makroekonomická predikce MF ČR VIII/2026, tab. 3.1.3). */
@@ -175,7 +186,7 @@ export const MACRO_2026 = {
   /** Dnešní měsíční platba státu za 1 osobu hrazenou státem ve zdravotnictví (Kč/měs.). */
   zpStatePaymentTodayMonthlyCzk: czkM(2_188),
 
-  /** Empirický modelový předpoklad vážené efektivní sazby dnešní DPH (18,75 %, poblíž agregátních odhadů MF ČR ~18,8 %; veřejné sešity FS neuvádějí rozpad základů podle sazeb DPH; citlivost ±0,25 p. b. ≈ ∓12 mld. Kč na saldu, bod zvratu středu 18,991 %). */
+  /** Empirický modelový předpoklad vážené efektivní sazby dnešní DPH (18,75 %; veřejné sešity FS neuvádějí rozpad základů podle sazeb DPH; citlivost ±0,25 p. b. ≈ ∓12 mld. Kč na saldu, bod zvratu středu 18,991 %). */
   effectiveVatRateToday: rate(EFFECTIVE_VAT_RATE_TODAY),
   /** Základna DPH bez daně (665,5 / 0,1875 = 3 549,3 mld. Kč; zahrnuje domácnosti, osvobozené sektory, veřejný sektor S.13 i zdravotnictví 7 ZP). */
   vatTaxableBaseNetMld: mld(REVENUES_CASH_2026.vatMld / EFFECTIVE_VAT_RATE_TODAY),
@@ -205,9 +216,9 @@ export const MACRO_2026 = {
    */
   healthcarePurchases21Mld: mld(90.0),
 
-  /** Spotřební daně: dnešní 2026 (MF ČR VIII/2026: 176,5 mld.) vs. unijní minimum EU (130,0 mld.). */
+  /** Spotřební daně: dnešní 2026 (MF ČR VIII/2026: 176,5 mld.) vs. unijní minimum EU po komoditách (paliva, tabák, alkohol dle směrnic 2003/96/ES, 2011/64/EU, 92/83/EHS a 92/84/EHS: ~110 mld. při 0 % všude, kde to právo EU dovoluje, ~116 mld. při ponechání ostatních položek vč. neidentifikovaných ~5,4 mld., ~121 mld. při zachování zahřívaného tabáku; model pracuje s opatrným odhadem 115,0 mld. u horní hranice 110–116 mld.). */
   exciseCurrentMld: REVENUES_CASH_2026.exciseMld,
-  exciseEuMinMld: mld(130.0),
+  exciseEuMinMld: mld(115.0),
   /**
    * Empirický odhad podílu poklesu spotřebních daní dopadajícího na konečné (DPH neodečitatelné) odběratele.
    * Pravidlo, že spotřební daň vstupuje do základu DPH, plyne z § 36 odst. 1 a odst. 3 písm. a) ZDPH;
@@ -316,10 +327,12 @@ export const OSVC_PROFIT_QUANTILES_2026 = {
 };
 
 /**
- * Profily spotřebního koše domácností:
- * - podíl výdajů v 12% DPH, 21% DPH a osvobozených položkách + sklon ke spotřebě,
- * - `exciseEuMinPreVatCutShare`: před-DPH snížení výdajů koše při stažení spotřebních daní na minimum EU (−46,5 mld. Kč: 176,5 → 130,0 mld.;
- *   přepočteno poměrem 46,5/50 z kalibrace na ČSÚ SRÚ 2025 + Eurostat `nama_10_cp18` / `hbs_str_t223`).
+ * Profily spotřebního koše domácností (kalibrace na ČSÚ SRÚ 2025, publikace 160066-26):
+ * - podíl výdajů v 12% DPH, 21% DPH a osvobozených položkách (podíl 12% sazby je napříč
+ *   příjmovými kvintily téměř plochý: 32–34 %) + sklon ke spotřebě,
+ * - `exciseEuMinPreVatCutShare`: před-DPH snížení výdajů koše při stažení spotřebních daní
+ *   na minimum EU (−61,5 mld. Kč: 176,5 → 115,0 mld.; přepočteno poměrem 61,5/46,5 ze starší
+ *   kalibrace na −46,5 mld. z ČSÚ SRÚ 2025 + Eurostat `nama_10_cp18` / `hbs_str_t223`).
  */
 export const VAT_BASKET_PROFILES: Record<
   BasketProfileKey,
@@ -336,35 +349,35 @@ export const VAT_BASKET_PROFILES: Record<
     share21: share(0.43),
     shareExempt: share(0.22),
     consumeRatio: share(0.96),
-    exciseEuMinPreVatCutShare: share(0.007),
+    exciseEuMinPreVatCutShare: share(0.0093),
   },
   low_income: {
     share12: share(0.32),
     share21: share(0.44),
     shareExempt: share(0.24),
     consumeRatio: share(0.98),
-    exciseEuMinPreVatCutShare: share(0.0088),
+    exciseEuMinPreVatCutShare: share(0.0116),
   },
   middle: {
-    share12: share(0.27),
-    share21: share(0.52),
-    shareExempt: share(0.21),
-    consumeRatio: share(0.88),
-    exciseEuMinPreVatCutShare: share(0.0102),
+    share12: share(0.33),
+    share21: share(0.48),
+    shareExempt: share(0.19),
+    consumeRatio: share(0.8),
+    exciseEuMinPreVatCutShare: share(0.0135),
   },
   upper_middle: {
-    share12: share(0.2),
-    share21: share(0.62),
-    shareExempt: share(0.18),
-    consumeRatio: share(0.72),
-    exciseEuMinPreVatCutShare: share(0.0093),
+    share12: share(0.32),
+    share21: share(0.48),
+    shareExempt: share(0.2),
+    consumeRatio: share(0.6),
+    exciseEuMinPreVatCutShare: share(0.0123),
   },
   top_earner: {
-    share12: share(0.12),
-    share21: share(0.73),
-    shareExempt: share(0.15),
+    share12: share(0.32),
+    share21: share(0.48),
+    shareExempt: share(0.2),
     consumeRatio: share(0.4),
-    exciseEuMinPreVatCutShare: share(0.0037),
+    exciseEuMinPreVatCutShare: share(0.0049),
   },
 };
 
@@ -401,7 +414,8 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "pensioner_avg",
     label: "Starobní důchodce",
-    shortNote: "dnes průměr 21 803 Kč → nově stejný důchod pro všechny minus zdravotnictví",
+    shortNote:
+      "dnes průměr 21 803 Kč → nově stejný důchod pro všechny minus zdravotnictví (kdo dnes bere víc, dostane méně)",
     group: "pensioner",
     monthlyPension: LAW_2026.pensionAvgOldAgeMonthly,
     children: 0,
@@ -497,7 +511,7 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   },
   {
     id: "osvc_actual",
-    label: "OSVČ · skutečné náklady",
+    label: "OSVČ · skutečné výdaje",
     shortNote: "tržby 1,2 mil./rok, reálné náklady 25 % (zisk 75 tis./měs.)",
     group: "osvc_expenses",
     annualRevenueOrProfit: 1_200_000,
@@ -518,6 +532,49 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   },
 ];
 
+/**
+ * Složená daňová kvóta všech 27 zemí EU v % HDP za rok 2025
+ * (Eurostat `gov_10a_taxag`, `na_item = D2_D5_D91_D61_M_D611V_D612_M_M_D613V_D614_M_D995`, `sector = S13_S212`, `unit = PC_GDP`, verze dat 5. 11. 2026; Belgie a Německo předběžně).
+ * Zahrnuje daně a povinné sociální a zdravotní odvody (vč. platby státu za státní pojištěnce), bez imputovaných a dobrovolných odvodů – stejný ukazatel používá Evropská komise (DG TAXUD).
+ */
+export const EU_TAX_QUOTA_2025 = {
+  year: 2025,
+  eu27WeightedPct: 39.7,
+  postCommunistAvgPct: 34.8,
+  westernAvgPct: 38.7,
+  postCommunist: [
+    { code: "SI", name: "Slovinsko", pct: 38.7 },
+    { code: "HR", name: "Chorvatsko", pct: 38.7 },
+    { code: "PL", name: "Polsko", pct: 36.7 },
+    { code: "EE", name: "Estonsko", pct: 36.2 },
+    { code: "SK", name: "Slovensko", pct: 35.8 },
+    { code: "HU", name: "Maďarsko", pct: 35.4 },
+    { code: "CZ", name: "Česko", pct: 35.1, isCzechia: true },
+    { code: "LV", name: "Lotyšsko", pct: 33.7 },
+    { code: "LT", name: "Litva", pct: 33.4 },
+    { code: "BG", name: "Bulharsko", pct: 30.6 },
+    { code: "RO", name: "Rumunsko", pct: 28.5 },
+  ] as readonly EuTaxQuotaCountry[],
+  western: [
+    { code: "FR", name: "Francie", pct: 44.2 },
+    { code: "DK", name: "Dánsko", pct: 43.8 },
+    { code: "AT", name: "Rakousko", pct: 43.5 },
+    { code: "IT", name: "Itálie", pct: 42.8 },
+    { code: "FI", name: "Finsko", pct: 42.4 },
+    { code: "BE", name: "Belgie", pct: 42.3 },
+    { code: "LU", name: "Lucembursko", pct: 40.8 },
+    { code: "SE", name: "Švédsko", pct: 40.5 },
+    { code: "DE", name: "Německo", pct: 40.1 },
+    { code: "EL", name: "Řecko", pct: 39.7 },
+    { code: "NL", name: "Nizozemsko", pct: 39.1 },
+    { code: "ES", name: "Španělsko", pct: 37.7 },
+    { code: "PT", name: "Portugalsko", pct: 35.2 },
+    { code: "CY", name: "Kypr", pct: 35.0 },
+    { code: "MT", name: "Malta", pct: 29.9 },
+    { code: "IE", name: "Irsko", pct: 22.1, note: "*" },
+  ] as readonly EuTaxQuotaCountry[],
+} as const;
+
 /** Výchozí konfigurace přesně podle tabulky „Pětadvacet oko bere“ v článku. */
 export const DEFAULT_PETADVACITKY_CONFIG: SevenNumberConfig = SevenNumberConfig.orThrow({
   yRate: YRate.orThrow(0.25),
@@ -529,3 +586,66 @@ export const DEFAULT_PETADVACITKY_CONFIG: SevenNumberConfig = SevenNumberConfig.
   pensionTaxRate: PensionTaxRate.orThrow(0.25),
   exciseMode: "current",
 });
+
+/** Pásmo rozpočtové a zdravotní neutrality proti dnešku (modrá karta v kalkulačce i kontrola presetů ve verify). */
+export const BALANCE_NEUTRAL_BAND_MLD = 15;
+
+/**
+ * Ukázkové scénáře pro „Scénáře podle politických priorit“ nad tabulkou domácností.
+ * Vyrovnané scénáře (`expectBalanced: true`) hlídá `scripts/verify-export.mjs` v pásmu ±15 mld. Kč;
+ * levici, rodiny a pravici navíc zvlášť i ve státu a ve zdravotnictví, aby rozpočet nevyrovnával
+ * skrytý přesun mezi nimi.
+ */
+export const POLITICIAN_GUIDE_SCENARIOS: readonly PoliticianGuideScenario[] = [
+  {
+    id: "levice",
+    expectBalanced: true,
+    config: SevenNumberConfig.orThrow({
+      ...DEFAULT_PETADVACITKY_CONFIG,
+      vatRate: VatRate.orThrow(0.17),
+      xWorkerYearly: XWorkerYearly.orThrow(280_000),
+      yRate: YRate.orThrow(0.34),
+      pensionTaxRate: PensionTaxRate.orThrow(0.27),
+    }),
+  },
+  {
+    id: "rodiny",
+    expectBalanced: true,
+    config: SevenNumberConfig.orThrow({
+      ...DEFAULT_PETADVACITKY_CONFIG,
+      xChildYearly: XChildYearly.orThrow(400_000),
+      healthChildWeight: HealthChildWeight.orThrow(0),
+      healthAdultMonthly: HealthAdultMonthly.orThrow(5_500),
+      yRate: YRate.orThrow(0.27),
+    }),
+  },
+  {
+    id: "pravice",
+    expectBalanced: true,
+    config: SevenNumberConfig.orThrow({
+      ...DEFAULT_PETADVACITKY_CONFIG,
+      yRate: YRate.orThrow(0.19),
+      xWorkerYearly: XWorkerYearly.orThrow(100_000),
+      healthAdultMonthly: HealthAdultMonthly.orThrow(5_250),
+      pensionTaxRate: PensionTaxRate.orThrow(0.18),
+    }),
+  },
+  {
+    id: "vetsina",
+    expectBalanced: false,
+    config: SevenNumberConfig.orThrow({
+      ...DEFAULT_PETADVACITKY_CONFIG,
+      yRate: YRate.orThrow(0.18),
+      vatRate: VatRate.orThrow(0.19),
+    }),
+  },
+  {
+    id: "bez-duchodu",
+    expectBalanced: true,
+    config: SevenNumberConfig.orThrow({
+      ...DEFAULT_PETADVACITKY_CONFIG,
+      pensionTaxRate: PensionTaxRate.orThrow(0),
+      yRate: YRate.orThrow(0.26),
+    }),
+  },
+] as const;

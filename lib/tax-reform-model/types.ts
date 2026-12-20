@@ -1,3 +1,8 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz/danova-reforma/implementace
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
 /**
  * Doménové typy a Evolu Type schémata pro interaktivní kalkulačku daní na dvě pohlednice (ČR 2026).
  *
@@ -82,7 +87,7 @@ export type HealthChildWeight = typeof HealthChildWeight.Output;
 export const PensionTaxRate = brand("PensionTaxRate", between(0, 0.35)(Ratio));
 export type PensionTaxRate = typeof PensionTaxRate.Output;
 
-/** Spotřební daně ponechané na úrovni 2026 (176,5 mld.) vs. stažené na minimum EU (130 mld.). */
+/** Spotřební daně ponechané na úrovni 2026 (176,5 mld.) vs. stažené na minimum EU (115 mld.). */
 export const ExciseMode = union("current", "eu_min");
 export type ExciseMode = typeof ExciseMode.Output;
 
@@ -173,6 +178,14 @@ export interface HealthcareSystemResult {
   systemBalanceVsTodayVatAdjustedMld: number;
 }
 
+export interface EuTaxQuotaCountry {
+  readonly code: string;
+  readonly name: string;
+  readonly pct: number;
+  readonly isCzechia?: true;
+  readonly note?: string;
+}
+
 export interface MacroBudgetResult {
   // Řádek 1: Daně do rozpočtu
   /** Předdaňová základna bez DPH a spotřebních daní v roce 2026 (5 344 − 665,5 − 176,5 = 4 502 mld. Kč), invariantní vůči `vatRate` a `exciseMode`. */
@@ -183,7 +196,7 @@ export interface MacroBudgetResult {
   nonRefundableChildXBufferMld: number;
   yRevenueConsMld: number;
   yRevenueHrMld: number;
-  /** Změna čistého základu DPH vlivem poklesu spotřebních daní dle § 36 odst. 1 a odst. 3 písm. a) ZDPH (`0` při `current`, `−34,9 mld.` při `eu_min`). */
+  /** Změna čistého základu DPH vlivem poklesu spotřebních daní dle § 36 odst. 1 a odst. 3 písm. a) ZDPH (`0` při `current`, `−46,1 mld.` při `eu_min`). */
   vatExciseDeltaMld: number;
   /** Efektivní čistý základ DPH po zohlednění spotřebních daní (`3 549,3` při `current`, `3 514,5 mld.` při `eu_min`). */
   vatBaseEffectiveMld: number;
@@ -229,6 +242,8 @@ export interface MacroBudgetResult {
   totalConsolidatedConsMld: number;
   totalConsolidatedHrMld: number;
   totalConsolidatedMidMld: number;
+  /** Přibližná složená daňová kvóta v metodice Eurostat ESA 2010 (% HDP): (34,8 % × HDP 2026 + změna výběru v ESA 2010 vč. plateb státu za nepracující a plateb důchodců za zdravotnictví) / (HDP 2026 + změna výběru DPH a spotřebních daní). */
+  taxToGdpEsaMidPct: number;
   todayRow1Mld: number;
   todayRow2Mld: number;
   todayRow3Mld: number;
@@ -254,6 +269,8 @@ export interface HouseholdProfile {
   pausalActivityRate?: OsvcLumpSumRate;
   monthlyPension?: number;
   sroRetainInFirm?: boolean;
+  /** Roční investice firmy (Kč) do dlouhodobého majetku při ponechání zisku ve firmě (2. odpisová skupina: odpis za 5 let, nový stroj v 1. roce 30 % zrychleně, vs. 100% odpis hned). */
+  sroAnnualInvestment?: number;
   children: number;
   basketProfile: BasketProfileKey;
 }
@@ -296,9 +313,15 @@ export interface HouseholdImpactResult {
   diffRealAfterSavingMonthly: number | null;
   /** U důchodce je `null`, když `isNonComparableSteadyStatePensioner === true`. */
   newEffectiveDirectPct: number | null;
+  /** Dnešní lokální mezní sazba (konečná diference +1 000 Kč hrubé mzdy / zisku v % z přírůstku ceny práce / zisku). */
+  todayMarginalRatePct: number;
   localMarginalRatePct: number;
   /** `true` pro starobního důchodce, u něhož nelze srovnání s dneškem vyčíslit: v cílovém stavu bez průběžných důchodů (`pensionTaxRate === 0`), nebo když státní důchod nepokryje pevnou platbu za zdravotnictví (`healthAdultMonthly - pensionMonthlyGross > 0,5 Kč`). */
   isNonComparableSteadyStatePensioner: boolean;
+  /** U s. r. o. při ponechání zisku ve firmě: měsíční rozdíl daně v 1. roce investice (30% zrychlený odpis dnes vs. 100% odpis hned). */
+  sroYear1DiffMonthly?: number;
+  /** U s. r. o. při ponechání zisku ve firmě: zadaná roční investice (Kč). */
+  sroAnnualInvestment?: number;
   formulaSteps: readonly string[];
 }
 
@@ -318,7 +341,15 @@ export interface CustomProfileInput {
   statutoryExpenseRate: OsvcLumpSumRate | null;
   /** U s. r. o.: true = zisk zůstává ve firmě (reinvestice), false = výplata (mzda X + dividenda). */
   sroRetainInFirm: boolean;
+  /** U s. r. o. při ponechání zisku ve firmě: roční investice do dlouhodobého majetku (Kč). */
+  sroAnnualInvestment: number;
   children: number;
+}
+
+export interface PoliticianGuideScenario {
+  readonly id: "levice" | "rodiny" | "pravice" | "vetsina" | "bez-duchodu";
+  readonly expectBalanced: boolean;
+  readonly config: SevenNumberConfig;
 }
 
 export interface FullCalculatorOutput {
