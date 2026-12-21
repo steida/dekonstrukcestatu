@@ -310,6 +310,13 @@
   }
 }
 
+.ds-pc-input:active {
+  box-shadow:
+    0 2px 0 var(--surface-elevated),
+    0 4px 0 var(--accent);
+  transition-duration: 0s;
+}
+
 .ds-pc-input:focus,
 .ds-pc-input:focus-visible {
   box-shadow:
@@ -366,6 +373,12 @@
   .ds-pc-step-btn:not(:disabled, [aria-disabled="true"]):hover {
     color: var(--ink);
   }
+}
+
+.ds-pc-step-btn:not(:disabled, [aria-disabled="true"]):active {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  transition-duration: 0s;
 }
 
 .ds-pc-step-btn:focus-visible {
@@ -732,9 +745,15 @@
 
 @media (hover: hover) {
   .ds-calc__deck-btn:hover {
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--accent);
   }
+}
+
+.ds-calc__deck-btn:active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  transition-duration: 0s;
 }
 
 .ds-calc__deck-btn:focus-visible {
@@ -786,12 +805,30 @@
 
 @media (hover: hover) {
   .ds-calc__mobile-param-btn:hover {
-    background: var(--bg);
+    background-color: var(--bg);
   }
 }
 
 .ds-calc__mobile-param-btn[aria-expanded="true"] {
-  background: var(--b-blue-tint);
+  background-color: var(--b-blue-tint);
+}
+
+.ds-calc__mobile-param-btn:active {
+  background-color: var(--b-blue-tint);
+  transition-duration: 0s;
+}
+
+.ds-calc__mobile-param-btn:active .ds-calc__mobile-param-chev {
+  color: var(--b-blue);
+}
+
+.ds-calc__mobile-param-btn[aria-expanded="true"]:active {
+  background-color: var(--accent-soft);
+  transition-duration: 0s;
+}
+
+.ds-calc__mobile-param-btn[aria-expanded="true"]:active .ds-calc__mobile-param-chev {
+  color: var(--accent);
 }
 
 .ds-calc__mobile-param-btn:focus-visible {
@@ -916,6 +953,34 @@
   }
 }
 
+.ds-calc__mobile-chip:active {
+  background-color: var(--b-blue-tint);
+  transition-duration: 0s;
+}
+
+.ds-calc__mobile-chip.ds-calc__mobile-chip--active:active {
+  background-color: color-mix(in srgb, var(--b-blue) 26%, var(--surface));
+  transition-duration: 0s;
+}
+
+.ds-calc__mobile-chip.ds-calc__mobile-chip--active:active
+  :is(.ds-calc__mobile-chip-label, .ds-calc__mobile-chip-val) {
+  color: var(--ink);
+  transition-duration: 0s;
+}
+
+.ds-calc__mobile-chip.ds-calc__mobile-chip--reset:active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  transition-duration: 0s;
+}
+
+.ds-calc__mobile-chip.ds-calc__mobile-chip--reset:active
+  :is(.ds-calc__mobile-chip-label, .ds-calc__mobile-chip-val) {
+  color: var(--accent);
+  transition-duration: 0s;
+}
+
 .ds-calc__mobile-chip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
@@ -931,6 +996,7 @@
   line-height: 1.25;
   color: var(--ink-muted);
   white-space: nowrap;
+  transition: color 140ms ease;
 }
 
 .ds-calc__mobile-chip--active .ds-calc__mobile-chip-label {
@@ -946,6 +1012,7 @@
   line-height: 1.25;
   color: var(--ink);
   white-space: nowrap;
+  transition: color 140ms ease;
 }
 
 .ds-calc__mobile-chip--active .ds-calc__mobile-chip-val {
@@ -1064,6 +1131,31 @@
   box-shadow: inset 0 0 0 1px var(--b-blue);
   background: var(--b-blue);
   color: var(--bg);
+}
+
+.ds-calc__seg-btn:not(.ds-calc__seg-btn--active):active {
+  background-color: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  transition-duration: 0s;
+}
+
+.ds-calc__seg-btn--blue:not(.ds-calc__seg-btn--active):active {
+  background-color: var(--b-blue-tint);
+  color: var(--b-blue);
+  box-shadow: inset 0 0 0 1px var(--b-blue);
+  transition-duration: 0s;
+}
+
+.ds-calc__seg-btn--active:active {
+  background-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  transition-duration: 0s;
+}
+
+.ds-calc__seg-btn--blue.ds-calc__seg-btn--active:active {
+  background-color: color-mix(in srgb, var(--b-blue) 80%, var(--ink));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b-blue) 80%, var(--ink));
+  transition-duration: 0s;
 }
 
 /* KPI summary cards — strict 1rlh vertical rhythm, 0px inset rules */
@@ -1393,6 +1485,15 @@
   }
 }
 
+.ds-calc__row-btn:active {
+  color: var(--accent);
+  transition-duration: 0s;
+}
+
+.ds-calc__row-btn:active .ds-calc__row-expand-icon {
+  color: var(--accent);
+}
+
 .ds-calc__row-note {
   display: block;
   font-family: var(--font-sans);
@@ -1613,6 +1714,20 @@
   }
 }
 
+.ds-calc__scenario-btn:not(.ds-calc__scenario-btn--active):active {
+  background-color: var(--b-blue-tint);
+  color: var(--b-blue);
+  box-shadow: inset 0 0 0 1px var(--b-blue);
+  transition-duration: 0s;
+}
+
+.ds-calc__scenario-btn--active:active {
+  box-shadow: inset 0 0 0 2px var(--b-blue);
+  background-color: color-mix(in srgb, var(--b-blue) 26%, var(--surface));
+  color: var(--ink);
+  transition-duration: 0s;
+}
+
 @media (max-width: 28em) {
   .ds-calc__politician-guide {
     padding-inline: 0.75rem;
@@ -1696,6 +1811,11 @@
   outline-offset: -2px;
 }
 
+.ds-calc__input:active {
+  box-shadow: inset 0 0 0 1px var(--b-blue);
+  transition-duration: 0s;
+}
+
 .ds-calc__me-results {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1765,6 +1885,9 @@
   letter-spacing: 0.04em;
   color: var(--ink);
   user-select: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .ds-calc__details + .ds-calc__details > .ds-calc__summary {
@@ -1777,13 +1900,24 @@
 
 @media (hover: hover) {
   .ds-calc__summary:hover {
-    background: var(--surface);
+    background-color: var(--surface);
   }
 }
 
 .ds-calc__details[open] > .ds-calc__summary {
   box-shadow: var(--rule-bottom);
-  background: var(--surface);
+  background-color: var(--surface);
+}
+
+.ds-calc__summary:active,
+.ds-calc__details[open] > .ds-calc__summary:active {
+  background-color: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  transition-duration: 0s;
+}
+
+.ds-calc__summary:active .ds-calc__chev {
+  color: var(--accent);
 }
 
 .ds-calc__details[open] > .ds-calc__summary .ds-calc__chev {

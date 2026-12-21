@@ -345,38 +345,22 @@ export const GridOverlay: FC = () => {
         />
         <button
           type="button"
+          className="ds-grid-overlay__btn"
           onClick={() =>
             updateGridState((prev) => ({
               ...prev,
               mode: prev.mode === "1rlh" ? "half" : "1rlh",
             }))
           }
-          style={{
-            height: "1.5rem",
-            paddingInline: "0.5rem",
-            border: 0,
-            background: "transparent",
-            color: "inherit",
-            cursor: "pointer",
-            fontWeight: 500,
-          }}
           title="Přepnout 1rlh / 0.5rlh"
         >
           {state.mode === "1rlh" ? "1rlh" : "0.5rlh"}
         </button>
         <button
           type="button"
+          className="ds-grid-overlay__btn ds-grid-overlay__btn--muted"
           aria-pressed={state.columns}
           onClick={() => updateGridState((prev) => ({ ...prev, columns: !prev.columns }))}
-          style={{
-            height: "1.5rem",
-            paddingInline: "0.5rem",
-            border: 0,
-            background: "transparent",
-            color: state.columns ? "var(--accent)" : "var(--ink-muted)",
-            cursor: "pointer",
-            fontWeight: 500,
-          }}
           title="Zapnout/vypnout sloupcovou mřížku"
         >
           <span className="ds-grid-overlay__label--mobile">4 col</span>
@@ -388,17 +372,10 @@ export const GridOverlay: FC = () => {
         />
         <button
           type="button"
+          className="ds-grid-overlay__btn ds-grid-overlay__btn--close"
           onClick={() => updateGridState((prev) => ({ ...prev, enabled: false }))}
           aria-label="Zavřít mřížku (Esc)"
           title="Zavřít mřížku (Esc)"
-          style={{
-            width: "1.5rem",
-            height: "1.5rem",
-            border: 0,
-            background: "transparent",
-            color: "var(--ink-muted)",
-            cursor: "pointer",
-          }}
         >
           ×
         </button>

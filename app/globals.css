@@ -75,6 +75,7 @@ html {
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -212,6 +213,11 @@ details > summary:focus-visible {
   font-size: var(--ds-step--1);
   line-height: var(--v-1);
   font-weight: 600;
+}
+
+.skip-link:active {
+  background-color: var(--accent);
+  transition-duration: 0s;
 }
 
 .ds-shell {
