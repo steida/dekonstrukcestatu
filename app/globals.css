@@ -316,6 +316,7 @@ details > summary:focus-visible {
 @media screen {
   @supports (animation-timeline: scroll()) {
     .scroll-fade-x {
+      background-color: transparent;
       background-image: none;
       mask-image: linear-gradient(
         to right,
