@@ -2,7 +2,7 @@
 
 Nečekejte filozoficko-moralistický článek o „spravedlivých daních“. Tohle je jen kronika užití tohoto slovního spojení od vzniku Československa do roku 2026.
 
-Nekladu politikům za vinu, že své daně rádi označují za spravedlivé. Všichni dobře víme, že daně spravedlivé nejsou – nejen z definice, ale hlavně ze života – a trocha více spravedlnosti přeci není nikdy na škodu, no ne?
+Nekladu politikům za vinu, že své daňové nápady rádi označují za spravedlivé. Všichni dobře víme, že daně spravedlivé nejsou – nejen z definice, ale hlavně ze života – a trocha více spravedlnosti přeci není nikdy na škodu, no ne?
 
 V samotných zákonech pojem „spravedlivé daně“ neexistuje. Dokonce i ve sněmovních stenoprotokolech z let 1993–2026 se přesná fráze objevuje překvapivě zřídka (nejstarší doslovný výskyt v digitálním archivu Parlamentu pochází už z roku 1919, kdy poslankyně Františka Zeminová žádala zdanění válečných zisků a velkého majetku¹).
 
