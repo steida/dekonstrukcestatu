@@ -38,7 +38,7 @@ export default async function BlogDaneTypografieMalyPrincPage() {
         ]}
       />
 
-      <article>
+      <article className="ds-article--essay">
         <DiagramFigure
           id="hero-matylda"
           variant="hero"

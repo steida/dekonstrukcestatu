@@ -44,7 +44,7 @@ export default async function BlogDanovaPasmaPage() {
         ]}
       />
 
-      <article>
+      <article className="ds-article--essay">
         <div className="ds-narrow">
           <ArticleHeader
             rubric="Blog · Esej"

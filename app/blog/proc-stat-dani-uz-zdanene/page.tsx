@@ -35,7 +35,7 @@ export default async function BlogProcStatDaniUzZdanenePage() {
         ]}
       />
 
-      <article>
+      <article className="ds-article--essay">
         <div className="ds-narrow">
           <ArticleHeader
             rubric="Blog · Esej"

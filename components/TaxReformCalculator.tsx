@@ -6,7 +6,19 @@
 // SPDX-License-Identifier: MIT
 
 import Link from "next/link";
-import { type FC, Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type FC,
+  Fragment,
+  memo,
+  type ReactNode,
+  type RefObject,
+  type SyntheticEvent,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { ExternalLink } from "@/components/ExternalLink";
 import {
   InteractivePostcards,
@@ -46,15 +58,31 @@ import {
   type OsvcLumpSumRate,
   type SevenNumberConfig,
 } from "@/lib/tax-reform-model";
-import type { HighlightedModelSource } from "@/lib/tax-reform-model/source-code";
+import type {
+  HighlightedModelSourceFile,
+  ModelSourceMeta,
+} from "@/lib/tax-reform-model/source-code";
 import "./TaxReformCalculator.css";
 
 export interface TaxReformCalculatorProps {
-  modelSources: HighlightedModelSource;
+  modelMeta: ModelSourceMeta;
   postcardsIntro?: ReactNode;
   postcardsBridge: ReactNode;
   politicalRealityHeading?: string;
   politicalRealityNote?: ReactNode;
+}
+
+const staticNbspCache = new Map<string, string>();
+
+/** Memoized Czech typography pass for static / finite-set UI strings. */
+function staticNbsp(text: string): string {
+  const cached = staticNbspCache.get(text);
+  if (cached !== undefined) return cached;
+  const formatted = czechNbsp(text);
+  if (staticNbspCache.size < 256) {
+    staticNbspCache.set(text, formatted);
+  }
+  return formatted;
 }
 
 const CHILDREN_OPTIONS = Array.from({ length: MAX_CHILDREN + 1 }, (_, n) => n);
@@ -139,6 +167,150 @@ const Chevron: FC = () => (
     <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+const modelSourceHtmlCache = new Map<string, string>();
+
+interface LazyModelSourceDetailsProps {
+  src: string;
+  githubHref: string;
+  ariaLabel: string;
+  summary: ReactNode;
+}
+
+const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
+  ({ src, githubHref, ariaLabel, summary }) => {
+    const [html, setHtml] = useState<string | null>(() => modelSourceHtmlCache.get(src) ?? null);
+    const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+    const detailsRef = useRef<HTMLDetailsElement>(null);
+    const abortRef = useRef<AbortController | null>(null);
+
+    const loadSource = () => {
+      if (html !== null || status === "loading") return;
+      const cached = modelSourceHtmlCache.get(src);
+      if (cached !== undefined) {
+        setHtml(cached);
+        return;
+      }
+      setStatus("loading");
+      const controller = new AbortController();
+      abortRef.current = controller;
+      void (async () => {
+        try {
+          const res = await fetch(src, { signal: controller.signal });
+          if (!res.ok) throw new Error(`HTTP ${String(res.status)}`);
+          const payload = (await res.json()) as HighlightedModelSourceFile;
+          if (typeof payload.html !== "string") throw new Error("Invalid source payload");
+          modelSourceHtmlCache.set(src, payload.html);
+          setHtml(payload.html);
+          setStatus("idle");
+        } catch (err: unknown) {
+          if (err instanceof DOMException && err.name === "AbortError") return;
+          setStatus("error");
+        }
+      })();
+    };
+
+    const loadIfAlreadyOpen = useEffectEvent(() => {
+      if (detailsRef.current?.open) {
+        loadSource();
+      }
+    });
+
+    useEffect(() => {
+      loadIfAlreadyOpen();
+      return () => {
+        abortRef.current?.abort();
+      };
+    }, []);
+
+    const handleToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
+      if (!e.currentTarget.open) return;
+      loadSource();
+    };
+
+    return (
+      <details ref={detailsRef} className="ds-calc__details" onToggle={handleToggle}>
+        <summary className="ds-calc__summary">
+          <span>{summary}</span>
+          <Chevron />
+        </summary>
+        {html !== null ? (
+          <section
+            className="ds-calc__code-scroll"
+            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard scrolling for overflow code container (WCAG 2.1.1)
+            tabIndex={0}
+            aria-label={ariaLabel}
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        ) : (
+          <div className="ds-calc__details-body">
+            <p className="ds-calc__me-note">
+              {status === "error" ? (
+                <>
+                  Zdrojový kód se nepodařilo načíst. Otevřete jej přímo na{" "}
+                  <ExternalLink href={githubHref} className="ds-link">
+                    GitHubu
+                  </ExternalLink>
+                  .
+                </>
+              ) : (
+                <>
+                  Načítám zdrojový kód… (nebo zobrazit přímo na{" "}
+                  <ExternalLink href={githubHref} className="ds-link">
+                    GitHubu
+                  </ExternalLink>
+                  )
+                </>
+              )}
+            </p>
+          </div>
+        )}
+      </details>
+    );
+  },
+);
+LazyModelSourceDetails.displayName = "LazyModelSourceDetails";
+
+interface KpiLiveAnnouncerProps {
+  announcement: string;
+  config: SevenNumberConfig;
+  initialHydratedHashRef: RefObject<string | null>;
+}
+
+const KpiLiveAnnouncer: FC<KpiLiveAnnouncerProps> = memo(
+  ({ announcement, config, initialHydratedHashRef }) => {
+    const [liveSummary, setLiveSummary] = useState("");
+    const hasMountedRef = useRef(false);
+
+    useEffect(() => {
+      if (!hasMountedRef.current) {
+        hasMountedRef.current = true;
+        return;
+      }
+      if (
+        initialHydratedHashRef.current !== null &&
+        initialHydratedHashRef.current === formatConfigToHash(config)
+      ) {
+        initialHydratedHashRef.current = null;
+        return;
+      }
+      initialHydratedHashRef.current = null;
+      const timer = window.setTimeout(() => {
+        setLiveSummary(announcement);
+      }, 350);
+      return () => {
+        window.clearTimeout(timer);
+      };
+    }, [announcement, config, initialHydratedHashRef]);
+
+    return (
+      <output className="sr-only" aria-live="polite" aria-atomic="true">
+        {liveSummary}
+      </output>
+    );
+  },
+);
+KpiLiveAnnouncer.displayName = "KpiLiveAnnouncer";
 
 const ROLE_OPTIONS: readonly { kind: HouseholdGroup; label: string }[] = [
   { kind: "employee", label: "Zaměstnanec" },
@@ -264,7 +436,7 @@ function isSameConfig(a: SevenNumberConfig, b: SevenNumberConfig): boolean {
 }
 
 export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
-  modelSources,
+  modelMeta,
   postcardsIntro,
   postcardsBridge,
   politicalRealityHeading,
@@ -277,11 +449,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   const [includePrivateSaving, setIncludePrivateSaving] = useState<boolean>(false);
   const [expandedRows, setExpandedRows] = useState<ReadonlySet<string>>(() => new Set());
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
-  const [kpiLiveSummary, setKpiLiveSummary] = useState<string>("");
   const configRef = useRef<SevenNumberConfig>(config);
   const hasHydratedHashRef = useRef<boolean>(false);
   const initialHydratedHashRef = useRef<string | null>(null);
-  const hasMountedLiveRef = useRef<boolean>(false);
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const mobileParamBtnRef = useRef<HTMLButtonElement>(null);
@@ -434,11 +604,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         title: "Přidat rodinám s dětmi:",
         body: (
           <>
-            {czechNbsp(
+            {staticNbsp(
               `nahoru X${NBSP}na dítě i Y, Zdravotnictví dětí na nulu a dospělých o ${fmtInt(rodinyAdultHealthUp)} Kč nahoru – zaplatí hlavně bezdětní se středními a vyššími příjmy, část i důchodci. Rodiny s minimální mzdou ale přijdou o dnešní daňový bonus a s více dětmi vycházejí níž než dnes (`,
             )}
             <a href="#proc-se-nevyplaci-danovy-bonus" className="ds-link">
-              {czechNbsp("proč se nevyplácí daňový bonus")}
+              {staticNbsp("proč se nevyplácí daňový bonus")}
             </a>
             ).
           </>
@@ -459,11 +629,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         title: "Bez průběžných důchodů (cílový stav po doběhu):",
         body: (
           <>
-            {czechNbsp(
+            {staticNbsp(
               `Důchodová daň na 0 %, Y${NBSP}o bod nahoru – zaměstnancům zbydou tisíce až desetitisíce měsíčně na vlastní spoření s nulovou daní z výnosů, OSVČ s paušálem ale zaplatí víc než dnes. Až doběhnou nároky dnešních důchodců, senioři žijí z úspor a pro nouzi model počítá s `,
             )}
             <a href="#proc-duchodova-dan-k-nule" className="ds-link">
-              {czechNbsp(
+              {staticNbsp(
                 `orientační záchrannou sítí ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard`,
               )}
             </a>
@@ -797,27 +967,6 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   const pensionerRealLabel = isEuMin ? "po DPH a spotř." : "po DPH";
   const nextKpiAnnouncement = `Rozpočet proti dnešku ${fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}${combinedRow1Row2Status === "blue" ? " (zhruba jako dnes)" : ""}, od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, důchod ${isSteadyState ? "z úspor" : `na účet ${fmtKc(macro.pensionerNetLivingMonthly)}${pensionerRealDiffMonthly !== null ? ` (${pensionerRealLabel} ${fmtSignedKc(pensionerRealDiffMonthly)})` : ""}`}.`;
 
-  useEffect(() => {
-    if (!hasMountedLiveRef.current) {
-      hasMountedLiveRef.current = true;
-      return;
-    }
-    if (
-      initialHydratedHashRef.current !== null &&
-      initialHydratedHashRef.current === formatConfigToHash(config)
-    ) {
-      initialHydratedHashRef.current = null;
-      return;
-    }
-    initialHydratedHashRef.current = null;
-    const timer = window.setTimeout(() => {
-      setKpiLiveSummary(nextKpiAnnouncement);
-    }, 350);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [nextKpiAnnouncement, config]);
-
   const meNominalTone = signedCardTone(
     customResult.diffNominalMonthly,
     customResult.isNonComparableSteadyStatePensioner,
@@ -846,7 +995,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       >
         {showRealAfterVat
           ? isEuMin
-            ? czechNbsp("Reálně celkem")
+            ? staticNbsp("Reálně celkem")
             : "Rozdíl po DPH"
           : "Rozdíl na účet"}
       </th>
@@ -889,22 +1038,22 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           Kalkulačka daňové reformy
         </h2>
         <span className="ds-meta">
-          {czechNbsp(`ČR${NBSP}2026 · stav k ${modelSources.modelDate}`)}
+          {staticNbsp(`ČR${NBSP}2026 · stav k ${modelMeta.modelDate}`)}
         </span>
       </div>
       <div className="ds-calc__guide">
         <p className="ds-body ds-calc__guide-p">
-          {czechNbsp("A nyní si můžete zahrát na politiky a nastavit všech ")}
+          {staticNbsp("A nyní si můžete zahrát na politiky a nastavit všech ")}
           <a href="#sedm-cisel" className="ds-link">
-            {czechNbsp("sedm čísel")}
+            {staticNbsp("sedm čísel")}
           </a>
-          {czechNbsp(
+          {staticNbsp(
             ". Vlastní hodnoty si nastavíte táhly a všechna čísla v kalkulačce včetně pohlednic se hned přepočítají. Výchozí pětadvacítky nejsou návrhem ",
           )}
-          <em>{czechNbsp("Dekonstrukce státu")}</em>
-          {czechNbsp(" – jsou to prostě jen ")}
-          <strong>{czechNbsp("vtipná, snadno zapamatovatelná")}</strong>
-          {czechNbsp(" čísla.")}
+          <em>{staticNbsp("Dekonstrukce státu")}</em>
+          {staticNbsp(" – jsou to prostě jen ")}
+          <strong>{staticNbsp("vtipná, snadno zapamatovatelná")}</strong>
+          {staticNbsp(" čísla.")}
         </p>
         <div className="ds-calc__guide-actions no-print">
           <button
@@ -927,9 +1076,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           role="region"
           aria-label="Nastavení sedmi čísel daňové reformy"
         >
-          <output className="sr-only" aria-live="polite" aria-atomic="true">
-            {kpiLiveSummary}
-          </output>
+          <KpiLiveAnnouncer
+            announcement={nextKpiAnnouncement}
+            config={config}
+            initialHydratedHashRef={initialHydratedHashRef}
+          />
           <output className="sr-only" aria-live="polite" aria-atomic="true">
             {copiedShareUrl ? "Odkaz s nastavením kalkulačky byl zkopírován do schránky." : ""}
           </output>
@@ -990,9 +1141,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 `Z každé další koruny nad X jde ${Math.round(directMarginalRate * 100)} % přímo státu a ze zbytku při plně zdaněné spotřebě ${vatPct} % DPH – celkem ${fmtCleanDec(totalMarginalWithVatPct)} % (ne naivní součet ${naiveTaxSumPct} %).`,
               )}
             >
-              {czechNbsp("mezní nad X s DPH: ")}
+              {staticNbsp("mezní nad X s DPH: ")}
               <strong>{marginalWithVatLabel}</strong>
-              {czechNbsp(` (ne ${naiveTaxSumPct} %)`)}
+              {` (ne${NBSP}${naiveTaxSumPct}${NBSP}%)`}
             </span>
           </div>
 
@@ -1129,7 +1280,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         {/* 4 klíčové KPI dlaždice */}
         <div className="ds-calc__kpis">
           <div className="ds-calc__kpi ds-calc__kpi--blue">
-            <span className="ds-calc__kpi-label">{czechNbsp("Od lidí a firem")}</span>
+            <span className="ds-calc__kpi-label">{staticNbsp("Od lidí a firem")}</span>
             <span className="ds-calc__kpi-val">
               {fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}
               <span className="sr-only"> (rozdíl proti dnešku bez DPH veřejných nákupů)</span>
@@ -1205,18 +1356,18 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         {/* Srovnání daňové kvóty (% HDP) napříč EU27 – bez čísel v zavřené hlavičce */}
         <details id="danova-kvota" className="ds-calc__details ds-calc__quota">
           <summary className="ds-calc__summary">
-            <span>{czechNbsp("Daňová kvóta a srovnání s EU (metodika Eurostat ESA 2010)")}</span>
+            <span>{staticNbsp("Daňová kvóta a srovnání s EU (metodika Eurostat ESA 2010)")}</span>
             <Chevron />
           </summary>
           <div className="ds-calc__details-body">
             <p className="ds-calc__quota-lead">
-              <strong>{czechNbsp("Evropská daňová kvóta je jen orientační srovnání.")}</strong>{" "}
-              {czechNbsp(
+              <strong>{staticNbsp("Evropská daňová kvóta je jen orientační srovnání.")}</strong>{" "}
+              {staticNbsp(
                 `Eurostat (ESA 2010) do ní počítá i peníze, které stát platí sám sobě nebo hned vrací lidem – v Česku platbu státu za státní pojištěnce (${fmtMld(MACRO_2026.zpStateTransferTodayMld, 1)}, ${fmtNumDec(todayZpTransferPct, 1)} % HDP) i DPH z nákupů státu a nemocnic (${fmtMld(MACRO_2026.todayPublicPurchasesVatMld, 0)}, ${fmtNumDec(todayPubVatPct, 1)} % HDP), v Německu a Rakousku zdravotní odvody strhávané přímo z důchodů.`,
               )}
             </p>
             <p className="ds-calc__quota-lead">
-              <strong>{czechNbsp("Při vašem nastavení")}</strong>{" "}
+              <strong>{staticNbsp("Při vašem nastavení")}</strong>{" "}
               {czechNbsp(
                 `vychází kvóta podle pravidel Eurostatu na ${liveQuotaLabel} proti dnešním ${fmtPct(MACRO_2026.todayTaxToGdpEsaPct, 1)}. Rozdíl tvoří tři položky: změna celkového výběru ${fmtSignedMld(totalDeltaMid, 0)} (od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, DPH veřejných nákupů ${fmtSignedMld(vatSelfMld, 0)} → ${fmtSignedPp(totalDeltaQuotaPp)}), ${
                   esaInternalZpDeltaMld > 0.5
@@ -1232,24 +1383,26 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               )}
             </p>
             <p className="ds-calc__quota-lead">
-              {czechNbsp(`Srovnávejme srovnatelné: průměr 11${NBSP}postkomunistických zemí EU je `)}
+              {staticNbsp(
+                `Srovnávejme srovnatelné: průměr 11${NBSP}postkomunistických zemí EU je `,
+              )}
               <strong>
-                {czechNbsp(`${fmtPct(EU_TAX_QUOTA_2025.postCommunistAvgPct, 1)}${NBSP}HDP`)}
+                {staticNbsp(`${fmtPct(EU_TAX_QUOTA_2025.postCommunistAvgPct, 1)}${NBSP}HDP`)}
               </strong>
               {" a "}
-              <strong>{czechNbsp(`Česko (${fmtPct(CZ_QUOTA_2025.pct, 1)})`)}</strong>
-              {czechNbsp(` ${CZ_VS_POST_COMM_TEXT}. Vážený průměr celé EU (`)}
+              <strong>{staticNbsp(`Česko (${fmtPct(CZ_QUOTA_2025.pct, 1)})`)}</strong>
+              {staticNbsp(` ${CZ_VS_POST_COMM_TEXT}. Vážený průměr celé EU (`)}
               <strong>
-                {czechNbsp(`${fmtPct(EU_TAX_QUOTA_2025.eu27WeightedPct, 1)}${NBSP}HDP`)}
+                {staticNbsp(`${fmtPct(EU_TAX_QUOTA_2025.eu27WeightedPct, 1)}${NBSP}HDP`)}
               </strong>
-              {czechNbsp(
+              {staticNbsp(
                 ") táhnou západní země bez 40 let komunismu a s generacemi nahromaděného bohatství.",
               )}
             </p>
             <div className="ds-calc__breakdown-grid">
               <div>
                 <p className="ds-eyebrow ds-eyebrow--muted ds-calc__quota-head">
-                  {czechNbsp("Postkomunistické země EU (11)")}
+                  {staticNbsp("Postkomunistické země EU (11)")}
                 </p>
                 <div className="ds-calc__kv-list">
                   {quotaPostCommunistRows.map((row) =>
@@ -1263,7 +1416,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                         key={row.country.code}
                         className={`ds-calc__kv${row.country.isCzechia ? " ds-calc__quota-cz" : ""}`}
                       >
-                        <span>{czechNbsp(row.country.name)}</span>
+                        <span>{staticNbsp(row.country.name)}</span>
                         <span className="ds-calc__kv-val">{fmtPct(row.country.pct, 1)}</span>
                       </div>
                     ),
@@ -1273,7 +1426,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
               <div>
                 <p className="ds-eyebrow ds-eyebrow--muted ds-calc__quota-head">
-                  {czechNbsp("Západní a jižní země EU (16)")}
+                  {staticNbsp("Západní a jižní země EU (16)")}
                 </p>
                 <div className="ds-calc__kv-list">
                   {quotaWesternRows.map((row) =>
@@ -1325,46 +1478,46 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           <p className="ds-body ds-calc__intro">
-            {czechNbsp("Až budete koukat na čísla, mějte na paměti:")}
+            {staticNbsp("Až budete koukat na čísla, mějte na paměti:")}
           </p>
 
           <ul className="ds-body ds-calc__guide-list ds-calc__guide-list--table">
             <li>
-              <strong>{czechNbsp("Výpočet je statický:")}</strong>{" "}
-              {czechNbsp(
+              <strong>{staticNbsp("Výpočet je statický:")}</strong>{" "}
+              {staticNbsp(
                 "v režimu „Reálně po DPH“ hned promítne změnu DPH do cen, ale nepočítá reakce ekonomiky (například růst mezd díky okamžitému 100% odpisu investic). Při výchozích pětadvacítkách tak po DPH zčervenají i domácnosti, kterým na účtu zbude víc – samoživitelka, rodina s 1 dítětem i starobní důchodce.",
               )}
             </li>
             <li>
-              <strong>{czechNbsp("Tabulka nepočítá zrušené daně")}</strong>
-              {czechNbsp(
+              <strong>{staticNbsp("Tabulka nepočítá zrušené daně")}</strong>
+              {staticNbsp(
                 ", například daň z nemovitostí (asi 24 miliard ročně) ani z úroků a akcií (včetně dividend drobných akcionářů) – a nepočítá ani dávky. Superdávka s testem příjmu i majetku zůstává a stát ji zvedne o dopad DPH.",
               )}
             </li>
             <li>
-              <strong>{czechNbsp("OSVČ ze zisku i majitel s. r. o. při výplatě")}</strong>{" "}
-              {czechNbsp(
+              <strong>{staticNbsp("OSVČ ze zisku i majitel s. r. o. při výplatě")}</strong>{" "}
+              {staticNbsp(
                 "zaplatí přesně tolik jako zaměstnanec se stejným příjmem – to není chyba, ale záměr (viz ",
               )}
               <Link
                 href="/blog/milionarska-dan-chudym-nepomaha-co-tedy#proc-kalkulacka-zvedla-dane-osvc-a-jednoclennym-s-r-o"
                 className="ds-link"
               >
-                {czechNbsp("Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.")}
+                {staticNbsp("Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.")}
               </Link>
-              {czechNbsp("). Zisk ponechaný ve firmě tabulka nepočítá – spočítáte si ho v ")}
+              {staticNbsp("). Zisk ponechaný ve firmě tabulka nepočítá – spočítáte si ho v ")}
               <a href="#calc-me-heading" className="ds-link">
-                {czechNbsp("„Jak to vyjde mně?“")}
+                {staticNbsp("„Jak to vyjde mně?“")}
               </a>
               .
             </li>
             <li>
               <strong>
-                {czechNbsp(
+                {staticNbsp(
                   "Při výchozích pětadvacítkách jsou mzdy od mediánu výš červené i bez DPH.",
                 )}
               </strong>{" "}
-              {czechNbsp(
+              {staticNbsp(
                 `Z každé koruny ceny práce nad X${NBSP}jde 25 % na daň Y${NBSP}a 25 % na důchodovou daň, a ta nemá strop. Dnešní sociální odvody končí na stropu ${fmtInt(LAW_2026.spCapMonthly)} Kč hrubého měsíčně – proto ředitel s milionem měsíčně ztrácí nejvíc.`,
               )}
             </li>
@@ -1373,7 +1526,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           <div className="ds-calc__politician-guide">
             <h4 className="ds-eyebrow ds-eyebrow--muted">Scénáře podle politických priorit</h4>
             <p className="ds-calc__guide-intro">
-              {czechNbsp(
+              {staticNbsp(
                 "Každý scénář vychází z pětadvacítek a popisuje posun od nich – ostatní táhla i spotřební daně vrátí na výchozí hodnoty. Tabulka pod ním dál ukazuje rozdíl proti dnešku.",
               )}
             </p>
@@ -1384,8 +1537,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 return (
                   <li key={item.scenario.id} className="ds-calc__guide-scenario">
                     <span className="ds-calc__guide-scenario-text">
-                      <strong>{czechNbsp(item.title)}</strong>{" "}
-                      {typeof item.body === "string" ? czechNbsp(item.body) : item.body}
+                      <strong>{staticNbsp(item.title)}</strong>{" "}
+                      {typeof item.body === "string" ? staticNbsp(item.body) : item.body}
                     </span>
                     <button
                       type="button"
@@ -1424,7 +1577,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               aria-pressed={showRealAfterVat}
               onClick={() => setShowRealAfterVat(true)}
             >
-              {isEuMin ? czechNbsp("Reálně po DPH a spotř.") : "Reálně po DPH"}
+              {isEuMin ? staticNbsp("Reálně po DPH a spotř.") : "Reálně po DPH"}
             </button>
             <button
               type="button"
@@ -1458,7 +1611,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 <tbody key={group.key}>
                   <tr className="ds-calc__group-row">
                     <th colSpan={6} scope="rowgroup" className="ds-calc__group-heading">
-                      <span className="ds-calc__group-heading-text">{czechNbsp(group.label)}</span>
+                      <span className="ds-calc__group-heading-text">{staticNbsp(group.label)}</span>
                     </th>
                   </tr>
                   {groupIdx > 0 && (
@@ -1489,8 +1642,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                                 {isOpen ? "−" : "+"}
                               </span>
                               <span>
-                                {czechNbsp(h.label)}
-                                <span className="ds-calc__row-note">{czechNbsp(h.shortNote)}</span>
+                                {staticNbsp(h.label)}
+                                <span className="ds-calc__row-note">{staticNbsp(h.shortNote)}</span>
                               </span>
                             </button>
                           </th>
@@ -1541,8 +1694,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                           <tr className="ds-calc__row-detail">
                             <td colSpan={6}>
                               <div className="ds-calc__steps">
-                                {h.formulaSteps.map((step) => (
-                                  <div key={step}>{czechNbsp(step)}</div>
+                                {h.formulaSteps.map((step, stepIdx) => (
+                                  <div key={`${h.id}-step-${String(stepIdx)}`}>
+                                    {czechNbsp(step)}
+                                  </div>
                                 ))}
                               </div>
                             </td>
@@ -1557,7 +1712,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           <p className="ds-body ds-calc__table-note">
-            {czechNbsp(
+            {staticNbsp(
               "Tabulka je seřazená podle principu, na kterém se (aspoň slovně) shodne naprostá většina: pokud už tu stát máme, má nejvíc pomáhat těm, kdo to nejvíc potřebují. Proto začíná rodinami s dětmi a důchodci. Dnešní pravidla to často obracejí: ředitel s milionem měsíčně odvede státu menší díl než mediánová mzda, dokonce menší než skladník s minimální mzdou. OSVČ s paušálem odvede ani ne polovinu toho, co mediánová mzda – viz sloupec „Státu bez DPH“.",
             )}
           </p>
@@ -1594,7 +1749,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     ? "Průměrné měsíční tržby (Kč)"
                     : custom.kind === "sro_owner"
                       ? custom.sroRetainInFirm
-                        ? czechNbsp("Měsíční zisk před odpisy a daní (Kč)")
+                        ? staticNbsp("Měsíční zisk před odpisy a daní (Kč)")
                         : "Měsíční zisk firmy před daní (Kč)"
                       : "Dnešní hrubý měsíční důchod (Kč)"}
               </label>
@@ -1667,8 +1822,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   }
                 >
                   {custom.kind === "osvc_pausal"
-                    ? czechNbsp("Hlavní činnost (pásmo nad 1 mil.)")
-                    : czechNbsp("Dnešní výdaje v daňovém přiznání")}
+                    ? staticNbsp("Hlavní činnost (pásmo nad 1 mil.)")
+                    : staticNbsp("Dnešní výdaje v daňovém přiznání")}
                 </label>
                 <select
                   id="me-stat-exp"
@@ -1698,16 +1853,16 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 >
                   {custom.kind === "osvc_pausal" ? (
                     <>
-                      <option value="0.4">{czechNbsp("40 % svobodné povolání")}</option>
-                      <option value="0.6">{czechNbsp("60 % živnost")}</option>
-                      <option value="0.8">{czechNbsp("80 % řemeslo")}</option>
+                      <option value="0.4">{staticNbsp("40 % svobodné povolání")}</option>
+                      <option value="0.6">{staticNbsp("60 % živnost")}</option>
+                      <option value="0.8">{staticNbsp("80 % řemeslo")}</option>
                     </>
                   ) : (
                     <>
                       <option value="actual">Skutečné výdaje (evidence)</option>
-                      <option value="0.4">{czechNbsp("40 % výdajový paušál")}</option>
-                      <option value="0.6">{czechNbsp("60 % výdajový paušál")}</option>
-                      <option value="0.8">{czechNbsp("80 % výdajový paušál")}</option>
+                      <option value="0.4">{staticNbsp("40 % výdajový paušál")}</option>
+                      <option value="0.6">{staticNbsp("60 % výdajový paušál")}</option>
+                      <option value="0.8">{staticNbsp("80 % výdajový paušál")}</option>
                     </>
                   )}
                 </select>
@@ -1741,7 +1896,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
               <div className="ds-calc__field">
                 <label htmlFor="me-sro-inv" className="ds-calc__field-label">
-                  {czechNbsp("Investuji ročně (Kč)")}
+                  {staticNbsp("Investuji ročně (Kč)")}
                 </label>
                 <MoneyInput
                   id="me-sro-inv"
@@ -1763,7 +1918,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               !(custom.kind === "sro_owner" && custom.sroRetainInFirm) && (
                 <div className="ds-calc__field">
                   <span className="ds-calc__field-label">
-                    {czechNbsp("Vyživované děti (do 18 let)")}
+                    {staticNbsp("Vyživované děti (do 18 let)")}
                   </span>
                   <div
                     className="ds-calc__seg"
@@ -1850,9 +2005,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       ? `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}Kč${NBSP}· 100% odpis hned`
                       : `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}Kč${NBSP}· bez investice`
                     : custom.kind === "employee"
-                      ? czechNbsp(
-                          `z ceny práce ${fmtKc(customResult.laborCostMonthly)}: Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`,
-                        )
+                      ? `z${NBSP}ceny práce ${fmtKc(customResult.laborCostMonthly)}: Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`
                       : `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`}
               </span>
             </div>
@@ -1860,7 +2013,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             <div className={`ds-calc__me-card ${meNominalTone.card}`}>
               <span className="ds-calc__kpi-label">
                 {custom.kind === "sro_owner" && custom.sroRetainInFirm
-                  ? czechNbsp("Rozdíl ve firmě / měs.")
+                  ? staticNbsp("Rozdíl ve firmě / měs.")
                   : "Rozdíl na účet / měs."}
               </span>
               <span className={`ds-calc__kpi-val ${meNominalTone.val}`}>
@@ -1873,7 +2026,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 {customResult.isNonComparableSteadyStatePensioner ||
                 customResult.diffNominalMonthly === null
                   ? isSteadyState
-                    ? czechNbsp(`bez znalosti úspor${NBSP}· záchranná síť 50 mld.`)
+                    ? staticNbsp(`bez znalosti úspor${NBSP}· záchranná síť 50 mld.`)
                     : czechNbsp(
                         `bez znalosti úspor${NBSP}· doplatek zdravotnictví ${fmtKc(macro.pensionerHealthShortfallMonthly)}`,
                       )
@@ -1907,8 +2060,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               <div className={`ds-calc__me-card ${meRealTone.card}`}>
                 <span className="ds-calc__kpi-label">
                   {isEuMin
-                    ? czechNbsp("Reálně po DPH a spotř.")
-                    : czechNbsp("Reálně po DPH / měs.")}
+                    ? staticNbsp("Reálně po DPH a spotř.")
+                    : staticNbsp("Reálně po DPH / měs.")}
                 </span>
                 <span className={`ds-calc__kpi-val ${meRealTone.val}`}>
                   {customResult.isNonComparableSteadyStatePensioner ||
@@ -1948,8 +2101,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </summary>
             <div className="ds-calc__details-body">
               <div className="ds-calc__steps">
-                {customResult.formulaSteps.map((step) => (
-                  <div key={step}>{czechNbsp(step)}</div>
+                {customResult.formulaSteps.map((step, stepIdx) => (
+                  <div key={`custom-step-${String(stepIdx)}`}>{czechNbsp(step)}</div>
                 ))}
               </div>
             </div>
@@ -1963,7 +2116,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           <p className="ds-body ds-calc__intro">
-            {czechNbsp(
+            {staticNbsp(
               `Kalkulačka nemodeluje jen příjmy státního rozpočtu (~2,0 bil. Kč bez dotací z EU), ale celý výběr daní veřejných financí (${fmtMld(MACRO_2026.totalCashGfsMld, 0)} Kč pro stát, obce, kraje i zdravotní pojišťovny; bez dotací z EU a bez schodku).`,
             )}
           </p>
@@ -1975,7 +2128,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               aria-pressed={config.exciseMode === "current"}
               onClick={() => updateConfig({ exciseMode: "current" })}
             >
-              {czechNbsp(`Dnešní spotřební (${fmtMld(MACRO_2026.exciseCurrentMld, 1)})`)}
+              {staticNbsp(`Dnešní spotřební (${fmtMld(MACRO_2026.exciseCurrentMld, 1)})`)}
             </button>
             <button
               type="button"
@@ -1983,7 +2136,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               aria-pressed={config.exciseMode === "eu_min"}
               onClick={() => updateConfig({ exciseMode: "eu_min" })}
             >
-              {czechNbsp(`Minimum EU (${fmtMld(MACRO_2026.exciseEuMinMld, 0)})`)}
+              {staticNbsp(`Minimum EU (${fmtMld(MACRO_2026.exciseEuMinMld, 0)})`)}
             </button>
           </div>
 
@@ -2120,7 +2273,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           <p className="ds-body ds-calc__intro">
-            {czechNbsp(
+            {staticNbsp(
               "Kalkulačka počítá náhradu dnešního výběru daní při dnešním schodku (MF ČR: 2,8 % HDP), ne vyrovnaný rozpočet.",
             )}
           </p>
@@ -2144,7 +2297,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     </div>
                     <div className="ds-calc__kv">
                       <span>
-                        {czechNbsp(
+                        {staticNbsp(
                           `Daň Y (rozšířená domácí základna Hall–Rabushka, horní odhad +${fmtInt(MACRO_2026.exactHrBaseAddonMld)} mld., bez čistého exportu NX ≈ +436 mld.)`,
                         )}
                       </span>
@@ -2152,7 +2305,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     </div>
                     <div className="ds-calc__kv">
                       <span>
-                        {czechNbsp(
+                        {staticNbsp(
                           "Odpočet X ze základny Y (už odečten v řádcích daně Y výše · mimo součet)",
                         )}
                       </span>
@@ -2217,7 +2370,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       </span>
                     </div>
                     <div className="ds-calc__kv">
-                      <span>{czechNbsp("Neodečitatelná DPH nákupů státu a obcí (S.13)")}</span>
+                      <span>{staticNbsp("Neodečitatelná DPH nákupů státu a obcí (S.13)")}</span>
                       <span className="ds-calc__kv-val">
                         {fmtSignedMld(macro.row1VatPublicPurchasesMld, 1)}
                       </span>
@@ -2232,7 +2385,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     )}
                     <div className="ds-calc__kv">
                       <span>
-                        {czechNbsp(
+                        {staticNbsp(
                           "Mimo obecný rozpočet: neodečitatelná DPH nákupů zdravotnictví (7 zdravotních pojišťoven)",
                         )}
                       </span>
@@ -2303,7 +2456,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
               <div className="ds-calc__formula-item">
                 <span className="ds-calc__formula-title">
-                  {czechNbsp("2. Výnos DPH a neodečitatelná DPH veřejného sektoru")}
+                  {staticNbsp("2. Výnos DPH a neodečitatelná DPH veřejného sektoru")}
                 </span>
                 <span className="ds-calc__formula-expr">
                   {czechNbsp(
@@ -2319,7 +2472,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
               <div className="ds-calc__formula-item">
                 <span className="ds-calc__formula-title">
-                  {czechNbsp(
+                  {staticNbsp(
                     "3. Zdravotnictví (rozpad 10,804 mil. pojištěnců s dopočtem aktivních dospělých do celku)",
                   )}
                 </span>
@@ -2379,7 +2532,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
               <div className="ds-calc__formula-item">
                 <span className="ds-calc__formula-title">
-                  {czechNbsp("5. Metodické poznámky a datové kotvy")}
+                  {staticNbsp("5. Metodické poznámky a datové kotvy")}
                 </span>
                 <span className="ds-calc__formula-expr">
                   {czechNbsp(
@@ -2395,50 +2548,28 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
         </details>
 
-        <details className="ds-calc__details">
-          <summary className="ds-calc__summary">
-            <span>
-              Přesný zdrojový kód výpočtu · TypeScript (engine.ts ·{" "}
-              {fmtInt(modelSources.engineLineCount)}
-              {NBSP}řádků)
-            </span>
-            <Chevron />
-          </summary>
-          <section
-            className="ds-calc__code-scroll"
-            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard scrolling for overflow code container (WCAG 2.1.1)
-            tabIndex={0}
-            aria-label="Zdrojový kód výpočetního enginu kalkulačky (TypeScript)"
-            dangerouslySetInnerHTML={{ __html: modelSources.engineHtml }}
-          />
-        </details>
+        <LazyModelSourceDetails
+          src="/danova-reforma/implementace/model-source/engine.json"
+          githubHref="https://github.com/steida/dekonstrukcestatu/blob/main/lib/tax-reform-model/engine.ts"
+          ariaLabel="Zdrojový kód výpočetního enginu kalkulačky (TypeScript)"
+          summary={`Přesný zdrojový kód výpočtu · TypeScript (engine.ts · ${fmtInt(modelMeta.engineLineCount)}${NBSP}řádků)`}
+        />
 
-        <details className="ds-calc__details">
-          <summary className="ds-calc__summary">
-            <span>
-              Vstupní data a{NBSP}modelové předpoklady ČR{NBSP}2026 · TypeScript (data.ts ·{" "}
-              {modelSources.dataLineCount}
-              {NBSP}řádků)
-            </span>
-            <Chevron />
-          </summary>
-          <section
-            className="ds-calc__code-scroll"
-            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard scrolling for overflow code container (WCAG 2.1.1)
-            tabIndex={0}
-            aria-label="Vstupní data a modelové předpoklady České republiky 2026 pro kalkulačku (TypeScript)"
-            dangerouslySetInnerHTML={{ __html: modelSources.dataHtml }}
-          />
-        </details>
+        <LazyModelSourceDetails
+          src="/danova-reforma/implementace/model-source/data.json"
+          githubHref="https://github.com/steida/dekonstrukcestatu/blob/main/lib/tax-reform-model/data.ts"
+          ariaLabel="Vstupní data a modelové předpoklady České republiky 2026 pro kalkulačku (TypeScript)"
+          summary={`Vstupní data a${NBSP}modelové předpoklady ČR${NBSP}2026 · TypeScript (data.ts · ${modelMeta.dataLineCount}${NBSP}řádků)`}
+        />
 
         <div className="ds-calc__audit-copy">
           <p className="ds-body ds-calc__audit-copy-text">
-            {czechNbsp(
+            {staticNbsp(
               "Výpočet je statický: nepočítá, jak lidé a firmy změní chování – kolik utratí, kolik nakoupí v zahraničí, kolik investují nebo kolik se přesune do šedé ekonomiky. Některé změny by výběr zvýšily, jiné snížily.",
             )}
           </p>
           <p className="ds-body ds-calc__audit-copy-text">
-            {czechNbsp("Celý zdrojový kód modelu je veřejný na")}
+            {staticNbsp("Celý zdrojový kód modelu je veřejný na")}
             {NBSP}
             <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu/tree/main/lib/tax-reform-model"
@@ -2446,7 +2577,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             >
               GitHubu
             </ExternalLink>
-            {czechNbsp(" – můžete ho kdykoli předat vlastní AI nebo přepočítat ručně.")}
+            {staticNbsp(" – můžete ho kdykoli předat vlastní AI nebo přepočítat ručně.")}
           </p>
         </div>
       </div>

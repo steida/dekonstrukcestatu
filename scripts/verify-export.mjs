@@ -110,6 +110,8 @@ const EXPECTED_FILES = [
   "apple-icon.png",
   "favicon.ico",
   "icon.svg",
+  "danova-reforma/implementace/model-source/engine.json",
+  "danova-reforma/implementace/model-source/data.json",
   "_headers",
   "_redirects",
 ];
@@ -1701,6 +1703,29 @@ const singleParentMinWage = (children, config, macro) =>
           `A20 table/custom mismatch for "${hh.id}" (excise=${exciseMode}): nominal delta ${dNom.toFixed(2)} Kč, real delta ${dReal.toFixed(2)} Kč`,
         );
       }
+    }
+  }
+}
+
+// 18. Lazy-loaded Shiki model source JSON files must be valid and non-empty
+for (const rel of [
+  "danova-reforma/implementace/model-source/engine.json",
+  "danova-reforma/implementace/model-source/data.json",
+]) {
+  const full = path.join(OUT_DIR, rel);
+  if (fs.existsSync(full)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(full, "utf8"));
+      if (
+        typeof parsed.html !== "string" ||
+        !parsed.html.includes('class="shiki') ||
+        typeof parsed.lineCount !== "number" ||
+        parsed.lineCount < 100
+      ) {
+        errors.push(`Invalid highlighted source payload in out/${rel}`);
+      }
+    } catch (err) {
+      errors.push(`Corrupt JSON in out/${rel}: ${String(err)}`);
     }
   }
 }

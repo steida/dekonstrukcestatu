@@ -2531,6 +2531,12 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
       min-height: 3rlh;
     }
 
+    @media (40em <= width < 49.5em) {
+      .ds-diagram-controls:has(.ds-diagram-sliders) {
+        min-height: 5rlh;
+      }
+    }
+
     @media (width < 40em) {
       .ds-diagram-controls:has(.ds-diagram-sliders) {
         min-height: 7rlh;
@@ -2545,9 +2551,15 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
       }
     }
 
+    @media (width < 24.7em) {
+      .ds-diagram-controls:has(.ds-diagram-sliders) {
+        min-height: 8rlh;
+      }
+    }
+
     @media (width < 23.4em) {
       .ds-diagram-controls:has(.ds-diagram-sliders) {
-        min-height: 9rlh;
+        min-height: 10rlh;
       }
     }
   }
@@ -2664,6 +2676,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 }
 
 .ds-diagram-slider {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -2679,6 +2692,14 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.15rem 0.5rem;
+}
+
+@container (inline-size < 21.5rem) {
+  .ds-diagram-slider__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
 }
 
 .ds-diagram-slider__label {
@@ -4133,14 +4154,14 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
    Standalone essays also center their reading measure on the shared axis
    with their wide diagrams and footer cards (without altering doc readers
    or /manifest). */
-article:has(.ds-prose--essay) .ds-article-head,
-article:has(.ds-prose--essay) .ds-toc,
-article:has(.ds-prose--essay) .ds-btn-row {
+article.ds-article--essay .ds-article-head,
+article.ds-article--essay .ds-toc,
+article.ds-article--essay .ds-btn-row {
   max-width: var(--ds-measure);
   margin-inline: auto;
 }
 
-article:has(.ds-prose--essay)
+article.ds-article--essay
   .ds-prose--essay
   > :not(.table-wrap, .ds-code, .ds-figure, .katex-display) {
   max-width: var(--ds-measure);

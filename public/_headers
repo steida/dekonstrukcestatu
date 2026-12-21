@@ -10,6 +10,10 @@
 /*.txt
   X-Robots-Tag: noindex
 
+# Lazy-loaded Shiki source code fragments for the calculator audit disclosures.
+/danova-reforma/implementace/model-source/*
+  X-Robots-Tag: noindex
+
 # Public plain-text and feed files: explicit UTF-8 charset and indexable.
 /llms.txt
   ! X-Robots-Tag

@@ -31,7 +31,7 @@ export default async function BlogSpravedliveDanePage() {
         ]}
       />
 
-      <article className="ds-narrow">
+      <article className="ds-narrow ds-article--essay">
         <ArticleHeader
           rubric="Blog · Esej"
           title={SPRAVEDLIVE_DANE_DOC.title}

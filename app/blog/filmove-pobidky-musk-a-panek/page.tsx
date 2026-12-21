@@ -31,7 +31,7 @@ export default async function BlogFilmovePobidkyMuskPanekPage() {
         ]}
       />
 
-      <article className="ds-narrow">
+      <article className="ds-narrow ds-article--essay">
         <ArticleHeader
           rubric="Blog · Esej"
           title={FILMOVE_POBIDKY_MUSK_PANEK_DOC.title}

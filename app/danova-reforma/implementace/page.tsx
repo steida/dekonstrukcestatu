@@ -9,7 +9,7 @@ import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { TaxReformCalculator } from "@/components/TaxReformCalculator";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { MACRO_2026 } from "@/lib/tax-reform-model";
-import { loadHighlightedModelSources } from "@/lib/tax-reform-model/source-code";
+import { getModelSourceMeta } from "@/lib/tax-reform-model/source-code";
 import {
   CITATION_HALL_RABUSHKA,
   DANOVA_REFORMA_DOC,
@@ -154,8 +154,8 @@ function renderIntroBlockJsx(block: IntroBlock): ReactNode {
   );
 }
 
-export default async function ImplementacePage() {
-  const modelSources = await loadHighlightedModelSources();
+export default function ImplementacePage() {
+  const modelMeta = getModelSourceMeta();
   const {
     rubric,
     lead,
@@ -214,7 +214,7 @@ export default async function ImplementacePage() {
           <div className="ds-prose">{leadBlocks.map((block) => renderIntroBlockJsx(block))}</div>
 
           <TaxReformCalculator
-            modelSources={modelSources}
+            modelMeta={modelMeta}
             postcardsIntro={<Cz>{renderInlineJsx(postcardsIntro)}</Cz>}
             postcardsBridge={<Cz>{renderInlineJsx(postcardsBridge)}</Cz>}
             politicalRealityHeading={politicalRealityHeading}

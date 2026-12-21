@@ -9,6 +9,19 @@ import { getSingletonHighlighter } from "shiki";
 
 export const MODEL_DATE = "20. 12. 2026";
 
+export type ModelSourceKey = "engine" | "data";
+
+export interface ModelSourceMeta {
+  engineLineCount: number;
+  dataLineCount: number;
+  modelDate: string;
+}
+
+export interface HighlightedModelSourceFile {
+  html: string;
+  lineCount: number;
+}
+
 const SHIKI_LIGHT_THEME = "github-light-high-contrast";
 const SHIKI_DARK_THEME = "vesper";
 
@@ -19,44 +32,53 @@ const SHIKI_COLOR_REPLACEMENTS: Record<string, Record<string, string>> = {
   },
 };
 
-export interface HighlightedModelSource {
-  engineHtml: string;
-  engineLineCount: number;
-  dataHtml: string;
-  dataLineCount: number;
-  modelDate: string;
+const SOURCE_FILES: Readonly<Record<ModelSourceKey, string>> = {
+  engine: "engine.ts",
+  data: "data.ts",
+};
+
+function readModelSource(key: ModelSourceKey): string {
+  const filePath = path.join(process.cwd(), "lib", "tax-reform-model", SOURCE_FILES[key]);
+  return fs.readFileSync(filePath, "utf8").trimEnd();
 }
 
 /**
- * Načte při buildu reálné soubory výpočetního jádra a zvýrazní je přes Shiki
- * (nulová režie v klientském JS, 100% shoda zobrazeného kódu s běžícím výpočtem).
+ * Vrátí lehká metadata pro SSR stránku bez vkládání 729 KB Shiki HTML do
+ * samotného dokumentu (zdrojáky se stahují líně až po rozkliknutí <details>).
  */
-export async function loadHighlightedModelSources(): Promise<HighlightedModelSource> {
-  const modelDir = path.join(process.cwd(), "lib", "tax-reform-model");
-  const engineCode = fs.readFileSync(path.join(modelDir, "engine.ts"), "utf8");
-  const dataCode = fs.readFileSync(path.join(modelDir, "data.ts"), "utf8");
+export function getModelSourceMeta(): ModelSourceMeta {
+  return {
+    engineLineCount: readModelSource("engine").split("\n").length,
+    dataLineCount: readModelSource("data").split("\n").length,
+    modelDate: MODEL_DATE,
+  };
+}
 
+/**
+ * Při buildu zvýrazní jeden reálný soubor výpočetního jádra přes Shiki pro
+ * statický JSON endpoint (nulová režie v klientském JS, 100% shoda s kódem).
+ */
+export async function loadHighlightedModelSource(
+  key: ModelSourceKey,
+): Promise<HighlightedModelSourceFile> {
+  const code = readModelSource(key);
   const highlighter = await getSingletonHighlighter({
     themes: [SHIKI_LIGHT_THEME, SHIKI_DARK_THEME],
     langs: ["ts"],
   });
 
-  const highlight = (code: string) =>
-    highlighter.codeToHtml(code.trimEnd(), {
-      lang: "ts",
-      themes: {
-        light: SHIKI_LIGHT_THEME,
-        dark: SHIKI_DARK_THEME,
-      },
-      defaultColor: false,
-      colorReplacements: SHIKI_COLOR_REPLACEMENTS,
-    });
+  const html = highlighter.codeToHtml(code, {
+    lang: "ts",
+    themes: {
+      light: SHIKI_LIGHT_THEME,
+      dark: SHIKI_DARK_THEME,
+    },
+    defaultColor: false,
+    colorReplacements: SHIKI_COLOR_REPLACEMENTS,
+  });
 
   return {
-    engineHtml: highlight(engineCode),
-    engineLineCount: engineCode.trimEnd().split("\n").length,
-    dataHtml: highlight(dataCode),
-    dataLineCount: dataCode.trimEnd().split("\n").length,
-    modelDate: MODEL_DATE,
+    html,
+    lineCount: code.split("\n").length,
   };
 }
