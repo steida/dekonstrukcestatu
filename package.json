@@ -11,7 +11,8 @@
     "format:check": "oxfmt --check",
     "typecheck": "next typegen && tsc --noEmit",
     "generate-feeds": "node scripts/generate-feeds.mjs",
-    "verify": "node scripts/verify-export.mjs"
+    "verify:export": "node scripts/verify-export.mjs",
+    "verify": "node --run lint && oxfmt && node scripts/generate-feeds.mjs && next build && node scripts/verify-export.mjs"
   },
   "dependencies": {
     "@evolu/common": "^8.30.0",

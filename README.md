@@ -74,13 +74,13 @@ pnpm dev           # lokální vývojový server (Next.js)
 pnpm lint          # statická kontrola kódu (oxlint)
 pnpm format        # formátování kódu (oxfmt)
 pnpm format:check  # kontrola formátování (oxfmt --check)
-pnpm build         # prebuild + statický export do out/
-pnpm typecheck     # kontrola typů (tsc --noEmit)
-pnpm verify        # kontrola vyexportovaného webu v out/
+pnpm build          # prebuild + statický export do out/ (včetně kontroly typů v Next.js)
+pnpm typecheck      # rychlá kontrola typů bez buildu (next typegen + tsc --noEmit)
+pnpm verify:export  # samostatná kontrola vyexportovaného webu v out/
+pnpm verify         # kompletní předcommitová kontrola (lint + format + feedy + build + verify:export)
 ```
 
-- `pnpm build` před samotným exportem do `out/` automaticky spustí `prebuild` ([`scripts/generate-feeds.mjs`](scripts/generate-feeds.mjs)), který vygeneruje [`public/llms.txt`](public/llms.txt), [`public/llms-full.txt`](public/llms-full.txt) a [`public/rss.xml`](public/rss.xml) (samostatně lze spustit přes `pnpm generate-feeds`).
-- `pnpm verify` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)) ověří vyexportovaný adresář `out/`: přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML i textových souborů. Kromě toho projde zdrojové soubory webu (`content/`, `app/`, `components/`, `lib/`), jestli neobsahují lokální cesty nebo interní poznámky.
+- `pnpm verify` je jediný příkaz před commitem i v CI: spustí `oxlint`, `oxfmt`, přegeneruje [`public/llms.txt`](public/llms.txt), [`public/llms-full.txt`](public/llms-full.txt) a [`public/rss.xml`](public/rss.xml) ([`scripts/generate-feeds.mjs`](scripts/generate-feeds.mjs)), provede čerstvý `next build` (včetně typové kontroly) a nakonec spustí `verify:export` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)), který ověří přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML, textových i zdrojových souborů (`content/`, `app/`, `components/`, `lib/`). Pro samotné přegenerování feedů existuje `pnpm generate-feeds` (spouští ho i `prebuild` při samostatném `pnpm build`) a pro rychlý re-run export checku bez nového buildu `pnpm verify:export`.
 - Cílové prohlížeče (`browserslist` v [`package.json`](package.json)): Chrome/Edge 125+, Firefox 121+, Safari a iOS 17.5+. CSS spoléhá na nativní `light-dark()` a `:has()` bez náhrad, takže ve starších prohlížečích (např. iOS 16) se rozpadne barevná paleta.
 
 ## Nasazení
@@ -89,7 +89,7 @@ Next.js vytváří čistě statický export do adresáře `out/` (`output: "expo
 
 Každý push do větve `main` spouští dvoufázový workflow [`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml):
 
-1. **`build`** bez přístupových tajemství provede `pnpm lint`, `pnpm format:check`, `pnpm build`, `pnpm typecheck` a `pnpm verify` a předá `out/` jako artefakt.
+1. **`build`** bez přístupových tajemství provede `pnpm verify` (`lint`, `oxfmt`, přegenerování feedů, `next build` včetně typové kontroly a `verify:export`), ověří čistotu git stromu (`git status --porcelain`, aby nezůstaly necommitnuté feedy či formátování) a předá `out/` jako artefakt.
 2. **`deploy`** ze sparse checkoutu adresáře [`deploy/`](deploy) nainstaluje zafixovaný Wrangler bez instalačních skriptů (`deploy/.npmrc`) a nasadí aktuální commit větve `main` — žádný kód ze závislostí webu v něm neběží.
 
 Job `deploy` používá GitHub environment `cloudflare` (*Settings → Environments*), kam smí nasazovat jen větev `main`. Obsahuje:

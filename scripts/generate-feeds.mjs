@@ -176,8 +176,6 @@ ${VYZKUM_HR_STUDIES.map((study) => formatBullet(`${study.code} – ${study.title
 ${formatBullet(implementacePage.title, implementacePage.url, implementacePage.description)}
 `;
 
-fs.writeFileSync(path.join(WEB_ROOT, "public/llms.txt"), LLMS_TXT, "utf8");
-
 // Dynamically count unique indexed site pages linked in llms.txt
 const escapedSite = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const indexedPageCount = new Set(
@@ -206,8 +204,6 @@ const fullSections = [
 `,
   ...fullArticleSections,
 ];
-
-fs.writeFileSync(path.join(WEB_ROOT, "public/llms-full.txt"), fullSections.join("\n"), "utf8");
 
 // Generate valid RSS 2.0 feed (public/rss.xml) from SSOT
 function escapeXml(str) {
@@ -323,6 +319,8 @@ ${rssItems
 </rss>
 `;
 
+fs.writeFileSync(path.join(WEB_ROOT, "public/llms.txt"), LLMS_TXT, "utf8");
+fs.writeFileSync(path.join(WEB_ROOT, "public/llms-full.txt"), fullSections.join("\n"), "utf8");
 fs.writeFileSync(path.join(WEB_ROOT, "public/rss.xml"), rssXml, "utf8");
 
 console.log(
