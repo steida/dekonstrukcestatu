@@ -66,7 +66,7 @@ Jakmile tenhle jediný nutný rozdíl přijmeme a vyškrtáme všechno ostatní,
 ### Pohlednice 1 – Člověk (zaměstnanci, tedy zhruba 84 % pracujících)
 Nevede žádné účetnictví a neřeší žádné náklady. Doslova tři řádky: celkové mzdy mínus nezdanitelné minimum **X**, ze zbytku **Y %**.
 
-**Co se sem vůbec nepíše (0 %):** úspory, úroky, dividendy, prodej akcií, prodej firmy, Bitcoin, vlastní bydlení (nemovitost, ve které sami bydlíte; pronajímané a komerční nemovitosti patří vždy na Pohlednici 2) ani dědictví. Jakmile peníze jednou projdou daní, jsou navždy jeho.
+**Co se sem vůbec nepíše (0 %):** úspory, úroky, dividendy, prodej akcií, prodej firmy, kryptoaktiva, vlastní bydlení (nemovitost, ve které sami bydlíte; pronajímané a komerční nemovitosti patří vždy na Pohlednici 2) ani dědictví. Jakmile peníze jednou projdou daní, jsou navždy jeho.
 
 ### Pohlednice 2 – Podnikání (stejná pro OSVČ, s. r. o. i velké firmy)
 Žádné složité účetnictví pro finančák, žádné 30leté odpisy, žádná DPH ani EET. Jen jednoduché cash flow (příjmy mínus reálné výdaje): tržby − nákupy od dodavatelů (kotel, nafta, mouka) − 100 % všech podnikatelských investic (stroje, svářečky, budovy, pozemky, software – nové i použité) hned v roce nákupu − vyplacené mzdy (ty už daní lidé na Pohlednici 1). Ze zbytku podnik zaplatí přesně tu samou sazbu **Y %**. Když pak zisk vyplatí majiteli, majitel už platí 0 %. *(OSVČ nebo majitel firmy si své nezdanitelné minimum **X** uplatní jednoduše tak, že si z podnikání vyplatí odměnu sám sobě na Pohlednici 1 – detailně v [Doplnění #2](/danova-reforma/doplneni#2).)*
@@ -75,7 +75,7 @@ Ekonomicky jde přitom pořád o jednu jedinou daň a jednu rovnici: **(příjmy
 
 Podívejme se, co všechno tím vyřešíme:
 - **Konec války zaměstnanci vs. OSVČ:** Každý člověk má stejnou hranici **X** a všechno nad ní – ať ze mzdy, nebo ze zisku firmy – se daní do koruny stejnou sazbou **Y %**. Končí tím teologické hádky o švarcsystém (kolik znaků závislé práce a jakých)³ i daňový důvod obcházet rozdíl mezi zaměstnancem a OSVČ.
-- **Žádné dvojí zdanění ani trestání investic:** Koupíte svářečku nebo kamion → odečtete hned 100 %. Naspoříte si na stáří do akcií, ETF, Bitcoinu nebo postavíte rodinnou firmu → stát už na to nikdy znovu nesáhne.
+- **Žádné dvojí zdanění ani trestání investic:** Koupíte svářečku nebo kamion → odečtete hned 100 %. Naspoříte si na stáří do akcií, ETF, kryptoaktiv nebo postavíte rodinnou firmu → stát už na to nikdy znovu nesáhne.
 
 ### „Počkat – a nebude státu chybět hromada peněz?“
 Státu bude vždy chybět hromada peněz – i kdyby vybíral dvakrát tolik. Tohle je ale čistý daňový model, myšlenkový experiment, jak o daních přemýšlet od nuly. Dva knoflíky (**X** a **Y %**) dokážou vybrat cokoli, jen už nikomu nedovolí schovat účet za „15% daň z příjmu“: dnešní tříbilionový stát by v čistém modelu bez DPH musel na jediném čísle přiznat sazbu **Y** kolem šedesáti procent nad minimem **X** (zahrnuje totiž i firemní a spotřební daně; přes polovinu si ostatně z průměrné mzdy skrytě bere už dnes přes odvody a DPH). Jak tenhle princip přenést do reálného Česka uprostřed EU, rozebírám samostatně [v konkrétní implementaci pro Česko](/danova-reforma/implementace).

@@ -115,7 +115,7 @@ Celá sekce 3.3 stojí na argumentu, že spotřební daně mají „pokrýt spol
 
 2. **Nulová úvaha o tržním zdravotním pojištění:**
    - Proč vůbec vzniká fiskální externalita v českém zdravotnictví? **Výhradně proto, že stát zavedl povinný jednotný zdravotní monopol se zákazem oceňování rizika!**
-   - Jak přesně vystihuje [Daňová reforma podle Dekonstrukce státu](/danova-reforma): *„Jenže to není úloha finančního úřadu, ale **tržních zdravotních pojišťoven**. Kdo kouří nebo pije, ať si zaplatí vyšší pojistné – úplně stejně jako u pojištění auta. Daňový systém nemá být vychovatel dospělých lidí.“*
+   - Jak přesně vystihuje [Daňová reforma podle Dekonstrukce státu](/danova-reforma): *„Jenže to není úloha finančního úřadu, ale zdravotních pojišťoven.“* Kdo kouří nebo pije, má si zaplatit vyšší pojistné – úplně stejně jako u pojištění auta; daňový systém nemá vychovávat dospělé lidi.
    - Na celých 38 stranách Kapitoly 3 se pojem **tržní zdravotní pojištění / rizikové pojistné (bonus-malus)** nevyskytuje **ani jednou**. Studie (CVF/PAQ/IDEA) bere socialistický monopol zdravotnictví jako neměnný přírodní zákon a používá jím vytvořený morální hazard jako záminku ke kolektivnímu trestání i umírněných konzumentů ze zbylých **80 % dospělých** (umírněných pijáků a abstinentů), kteří podle vlastních dat studie (str. 110) vypijí jen 32,2 % alkoholu a připadá na ně podle jejího odhadu jen 10–30 % společenských nákladů!
 
 ---

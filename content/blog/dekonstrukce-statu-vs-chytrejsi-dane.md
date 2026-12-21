@@ -33,7 +33,7 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejš�
 🍷 *Ano, tři pásma tichého vína, čtete dobře – po vzoru irských „kategorií vína“ (9,4 / 18,8 / 28,2 Kč/l, str. 110 a 119; směrnice 92/83/EHS zakazuje danit víno přímo podle % alkoholu). V tabulce `T3.3.7` přitom u portského omylem uvádějí současnou sazbu 0 Kč/l, ačkoliv dolihované portské už dnes podléhá spotřební dani 23,40 Kč/l jako meziprodukt (§ 93 odst. 5 a § 96 zák. č. 353/2003 Sb.).*
 
 ### Majetek, spoření a dědictví
-- **Dekonstrukce státu:** **0% daň** z kapitálových zisků, úroků, akcií, Bitcoinu, nemovitostí, vlastního bydlení, odchodu ze země i dědictví – jakmile koruna projde daní, už se nikdy znovu nedaní a stát nedaní čistou inflaci.
+- **Dekonstrukce státu:** **0% daň** z kapitálových zisků, úroků, akcií, kryptoaktiv, vlastního bydlení, držení nemovitostí, odchodu ze země i dědictví – jakmile koruna projde daní, už se nikdy znovu nedaní a stát nedaní čistou inflaci.
 - **Chytřejší daně:** Cenové mapy daně z nemovitostí (v nejdražších lokalitách skok až **~24×**), omezení časových testů, **23–40% dědická daň** nad vysokým limitem⁵ a v diskusi o dani z bohatství i *exit tax* (daň z odchodu ze země 💀).
 
 💀 *Za komunismu bylo také trestné opustit republiku – a exit tax je nápad z podobného soudku.*

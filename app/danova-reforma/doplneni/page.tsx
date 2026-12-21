@@ -19,7 +19,7 @@ export default async function DoplneniPage() {
     },
   });
 
-  const supplements = toc.filter((item) => item.level === 2);
+  const supplements = toc.filter((item) => item.level === 2 && /^\d+$/.test(item.id));
 
   return (
     <div className="ds-page">

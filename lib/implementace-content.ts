@@ -54,7 +54,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       items: [
         [
           { type: "strong", text: "Jednou:" },
-          " jakmile koruna projde daní, už se nikdy znovu nedaní – žádné zdanění úspor, úroků, akcií a jejich dividend, Bitcoinu, vlastního bydlení, odchodu ze země ani smrti. Přečtěte si, ",
+          " jakmile koruna projde daní, už se nikdy znovu nedaní – žádné zdanění úspor, úroků, akcií a jejich dividend, kryptoaktiv, vlastního bydlení, odchodu ze země ani smrti. Přečtěte si, ",
           {
             type: "link",
             text: "proč stát daní už zdaněné",
@@ -232,7 +232,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       type: "p",
       nodes: [
-        "A tím výčet daní končí: žádné skryté odvody zaměstnavatele, žádná daň z nemovitostí, z úroků, z akcií a jejich dividend, z Bitcoinu ani dědictví, žádná daňová pásma ani desítky slev a výjimek. Kromě ",
+        "A tím výčet daní končí: žádné skryté odvody zaměstnavatele, žádná daň z nemovitostí, z úroků, z akcií a jejich dividend, z kryptoaktiv ani dědictví, žádná daňová pásma ani desítky slev a výjimek. Kromě ",
         { type: "strong", text: "daně Y, důchodové daně a DPH" },
         " zbývají jen povinné unijní spotřební daně z paliv, alkoholu a tabáku (dnes asi 6 % výběru) a drobnosti jako cla, hazard či silniční daň kamionů (necelá 2 %).",
       ],
@@ -356,7 +356,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "Y" },
           " ale otevírá i druhou cestu: zastavit vznik nových průběžných nároků a nechat důchodovou daň během desítek let klesat, jak budou dobíhat závazky vůči dnešním důchodcům. Každý si pak na stáří spoří bez daní z úspor a investic, zdanění práce klesne na jedinou sazbu ",
           { type: "strong", text: "Y" },
-          "\u00A0a zmizí i srážka při výplatě zisku z vlastní firmy (pro lidi v nouzi model orientačně počítá se záchrannou sítí 50 miliard Kč – zhruba 8 % dnešních starobních důchodů; podrobně v ",
+          "\u00A0a zmizí i srážka při výplatě zisku z vlastní firmy (podrobně k přechodu v ",
           {
             type: "link",
             text: "Doplnění #9",
@@ -367,6 +367,12 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
             type: "link",
             text: "Jak stlačit Y dolů?",
             href: "/blog/milionarska-dan-chudym-nepomaha-co-tedy#jak-stlacit-y-dolu",
+          },
+          "; pro lidi v nouzi model orientačně počítá se záchrannou sítí 50 miliard Kč – zhruba 8 % dnešních starobních důchodů, viz ",
+          {
+            type: "link",
+            text: "studii Česko, EU a makročísla",
+            href: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
           },
           ").",
         ],

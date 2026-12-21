@@ -90,7 +90,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple" }) => {
 
             <div className="ds-postcard__foot">
               <strong className="ds-meta__accent">0 %:</strong> úspory · úroky · dividendy · akcie ·
-              Bitcoin · vlastní bydlení · dědictví
+              kryptoaktiva · vlastní bydlení · dědictví
             </div>
           </div>
 

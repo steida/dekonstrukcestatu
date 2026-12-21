@@ -12,7 +12,7 @@ A právě tady vyvstává zvláštní otázka. Pokud má stát vybrat určitou s
 
 Zaměstnanci stát nejprve srazí skryté odvody zaměstnavatele (33,8 % nad hrubou mzdou) a hned nato daň z příjmu s povinnými odvody zaměstnance. U průměrné mzdy zmizí v této první mýtné bráně zhruba **41 %** celkové ceny práce.
 
-Podnikatel ve své firmě zase odvede **21 %** z firemního zisku. Jakmile si zbylý zisk vyplatí jako dividendu, srazí mu stát dalších **15 %** z už zdaněných peněz – dohromady **32,85 %**. Už tady stát uměle rozděluje lidi podle formy práce a podnikání, místo aby každá koruna prošla stejnou sazbou jednou.
+Podnikatel ve své firmě zase odvede **21 %** z firemního zisku. Jakmile si zbylý zisk vyplatí jako dividendu, srazí mu stát dalších **15 %** z už zdaněných peněz – dohromady **32,85 %** (mechanicky totéž, jako kdyby zaměstnanci podruhé zdanil čistou výplatu; v dnešním rozbitém systému to slouží jako záplata na nižší firemní daň oproti zdanění práce). Už tady stát uměle rozděluje lidi podle formy práce a podnikání, místo aby každá koruna prošla stejnou sazbou jednou.
 
 Tady se cesty rozcházejí. Člověk, který zdaněnou výplatu hned utratí v obchodě, zaplatí jednorázově **DPH** (12 % nebo 21 %, u benzínu či alkoholu navíc spotřební daň) a má klid.
 
