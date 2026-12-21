@@ -240,6 +240,7 @@ interface SliderDef {
   chipLabel: string;
   valueText: string;
   chipValue: string;
+  valueUnit: "pct" | "amount";
   ariaLabel: string;
   ariaValueText: string;
   min: number;
@@ -617,6 +618,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       chipLabel: "X",
       valueText: `${fmtInt(config.xWorkerYearly / 1000)}${NBSP}tis.`,
       chipValue: `${fmtInt(config.xWorkerYearly / 1000)}${NBSP}tis.`,
+      valueUnit: "amount",
       ariaLabel: "Nezdanitelné minimum X na pracujícího za rok",
       ariaValueText: `${fmtInt(config.xWorkerYearly / 1000)} tisíc Kč ročně`,
       min: 0,
@@ -635,6 +637,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       chipLabel: "Y",
       valueText: `${yPct}${NBSP}%`,
       chipValue: `${yPct}${NBSP}%`,
+      valueUnit: "pct",
       ariaLabel: "Daň Y – pracující (nad X), OSVČ i firmy",
       ariaValueText: `${yPct} %`,
       min: 0,
@@ -653,6 +656,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       chipLabel: "DPH",
       valueText: effectiveVatDisplay,
       chipValue: effectiveVatDisplay,
+      valueUnit: "pct",
       ariaLabel: "Jednotná DPH (minimum EU 15 %)",
       ariaValueText: `${vatPct} %`,
       min: 15,
@@ -671,6 +675,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       chipLabel: "Důch.",
       valueText: `${penPct}${NBSP}%`,
       chipValue: `${penPct}${NBSP}%`,
+      valueUnit: "pct",
       ariaLabel: "Důchodová daň nad X pracujícího (0 % = cílový stav)",
       ariaValueText: isSteadyState ? "0 % (cílový stav)" : `${penPct} %`,
       min: 0,
@@ -689,6 +694,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       chipLabel: `X${NBSP}dítě`,
       valueText: `${fmtInt(config.xChildYearly / 1000)}${NBSP}tis.`,
       chipValue: `${fmtInt(config.xChildYearly / 1000)}${NBSP}tis.`,
+      valueUnit: "amount",
       ariaLabel: "Odpočet X na každé dítě za rok (jen pro daň Y)",
       ariaValueText: `${fmtInt(config.xChildYearly / 1000)} tisíc Kč ročně za dítě`,
       min: 0,
@@ -707,6 +713,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       chipLabel: "Zdrav.",
       valueText: fmtKc(config.healthAdultMonthly),
       chipValue: fmtInt(config.healthAdultMonthly),
+      valueUnit: "amount",
       ariaLabel: "Pevná měsíční platba za zdravotnictví dospělého",
       ariaValueText: `${fmtKc(config.healthAdultMonthly)} měsíčně`,
       min: 0,
@@ -725,6 +732,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       chipLabel: `Zdrav.${NBSP}dítě`,
       valueText: fmtKc(macro.healthcare.childMonthlyCzk),
       chipValue: fmtInt(macro.healthcare.childMonthlyCzk),
+      valueUnit: "amount",
       ariaLabel: "Měsíční platba za zdravotnictví dítěte",
       ariaValueText: `${fmtKc(macro.healthcare.childMonthlyCzk)} měsíčně (${Math.round(config.healthChildWeight * 100)} % platby dospělého)`,
       min: 0,
@@ -1049,7 +1057,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 <span className="ds-calc__mobile-param-sep" aria-hidden="true">
                   ·
                 </span>
-                <span className="ds-calc__mobile-param-val">{activeMobileSliderDef.valueText}</span>
+                <span
+                  className={`ds-calc__mobile-param-val ds-calc__mobile-param-val--${activeMobileSliderDef.valueUnit}`}
+                >
+                  {activeMobileSliderDef.valueText}
+                </span>
                 <span className="ds-calc__mobile-param-chev" aria-hidden="true">
                   {mobilePickerOpen ? "▴" : "▾"}
                 </span>

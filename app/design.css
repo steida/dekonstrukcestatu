@@ -1161,7 +1161,7 @@
 }
 
 /* Keep footer links clear of the fixed grid toolbar while the grid is on */
-body:has([data-grid-overlay-root]) .ds-footer__inner {
+body[data-grid-enabled] .ds-footer__inner {
   padding-block-end: var(--v-3);
 }
 
@@ -4896,7 +4896,7 @@ span.ds-section-anchor {
 
 /* --------------------------------------------------------------------------
    8. UNIVERSAL TYPOGRAPHIC GRID VISUALIZATION (screen only, forced-colors: none)
-      Activates automatically whenever GridOverlay mounts [data-grid-overlay-root].
+      Activates automatically whenever GridOverlay toggles body[data-grid-enabled].
       - Gray (z-index: 10): global 1rlh / 0.5rlh rhythm.
       - Blue 1lh (z-index: 20): local non-1rlh rhythm, anchored to each rule's
         exact baseline, suppressing the global gray lines inside the block.
@@ -4906,7 +4906,7 @@ span.ds-section-anchor {
    -------------------------------------------------------------------------- */
 @media screen and (forced-colors: none) {
   /* Match surface token so local-rhythm masks attenuate global gray lines cleanly */
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :is(
       .ds-card,
       .ds-prevnext__card,
@@ -4926,7 +4926,7 @@ span.ds-section-anchor {
     --ds-grid-mask-bg: var(--surface-elevated);
   }
 
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :is(
       .ds-callout:not(.ds-callout--elevated),
       .ds-card__companion,
@@ -4941,20 +4941,20 @@ span.ds-section-anchor {
     --ds-grid-mask-bg: var(--surface);
   }
 
-  body:has([data-grid-overlay-root]) .ds-postcard__foot:not(.ds-postcard__foot--muted) {
+  body[data-grid-enabled] .ds-postcard__foot:not(.ds-postcard__foot--muted) {
     --ds-grid-mask-bg: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
   }
 
   /* 8A. Local 1lh rhythm — H1 & Hero H1 (line-height: 1.15)
      Regime 1: @supports (text-box-trim) and (calc-size) — last baseline pinned to bottom: 0 */
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
-    body:has([data-grid-overlay-root]) :is(.ds-h1, .ds-h1-hero) {
+    body[data-grid-enabled] :is(.ds-h1, .ds-h1-hero) {
       position: relative;
       z-index: 20;
       background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
     }
 
-    body:has([data-grid-overlay-root]) :is(.ds-h1, .ds-h1-hero)::before {
+    body[data-grid-enabled] :is(.ds-h1, .ds-h1-hero)::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -4965,7 +4965,7 @@ span.ds-section-anchor {
       background-position: left bottom;
     }
 
-    body:has([data-grid-overlay-root]) :is(.ds-h1, .ds-h1-hero)::after {
+    body[data-grid-enabled] :is(.ds-h1, .ds-h1-hero)::after {
       content: "";
       position: absolute;
       inset: 0 0 -1px 0;
@@ -4979,13 +4979,13 @@ span.ds-section-anchor {
   /* Regime 2 & 3: @supports not (calc-size) — .ds-h1 everywhere and .ds-h1-hero
      under 64em use 1.15; desktop .ds-h1-hero stays on the global 2rlh gray grid. */
   @supports not (height: calc-size(auto, size)) {
-    body:has([data-grid-overlay-root]) .ds-h1 {
+    body[data-grid-enabled] .ds-h1 {
       position: relative;
       z-index: 20;
       background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
     }
 
-    body:has([data-grid-overlay-root]) .ds-h1::before {
+    body[data-grid-enabled] .ds-h1::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -4996,7 +4996,7 @@ span.ds-section-anchor {
       background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
     }
 
-    body:has([data-grid-overlay-root]) .ds-h1::after {
+    body[data-grid-enabled] .ds-h1::after {
       content: "";
       position: absolute;
       inset: 0 0 -1px 0;
@@ -5007,20 +5007,20 @@ span.ds-section-anchor {
     }
 
     @supports (text-box-trim: trim-both) {
-      body:has([data-grid-overlay-root]) .ds-h1::before {
+      body[data-grid-enabled] .ds-h1::before {
         inset: 0;
         background-position: left bottom;
       }
     }
 
     @media (max-width: 63.99em) {
-      body:has([data-grid-overlay-root]) .ds-h1-hero {
+      body[data-grid-enabled] .ds-h1-hero {
         position: relative;
         z-index: 20;
         background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
       }
 
-      body:has([data-grid-overlay-root]) .ds-h1-hero::before {
+      body[data-grid-enabled] .ds-h1-hero::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -5031,7 +5031,7 @@ span.ds-section-anchor {
         background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
       }
 
-      body:has([data-grid-overlay-root]) .ds-h1-hero::after {
+      body[data-grid-enabled] .ds-h1-hero::after {
         content: "";
         position: absolute;
         inset: 0 0 -1px 0;
@@ -5042,7 +5042,7 @@ span.ds-section-anchor {
       }
 
       @supports (text-box-trim: trim-both) {
-        body:has([data-grid-overlay-root]) .ds-h1-hero::before {
+        body[data-grid-enabled] .ds-h1-hero::before {
           inset: 0;
           background-position: left bottom;
         }
@@ -5053,7 +5053,7 @@ span.ds-section-anchor {
   /* 8B. Local 1lh rhythm — metadata, eyebrows & figure captions
      (1.4 under @supports (text-box-trim) and (calc-size); without them all stay on global 1rlh). */
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
-    body:has([data-grid-overlay-root])
+    body[data-grid-enabled]
       :is(
         .ds-figure__caption,
         .ds-meta:not(.ds-disclosure__summary *),
@@ -5065,7 +5065,7 @@ span.ds-section-anchor {
     }
 
     /* Top-anchored (first baseline = var(--bl-lock) + 1cap = 1rlh, then +1lh per line) */
-    body:has([data-grid-overlay-root])
+    body[data-grid-enabled]
       :is(
         .ds-figure__caption,
         .ds-meta:not(.ds-disclosure__summary *),
@@ -5084,7 +5084,7 @@ span.ds-section-anchor {
     /* Heading-introducing metadata/eyebrows (align-content: unsafe end): last baseline = bottom: 0,
        including flex .ds-meta:has(> .ds-meta__rest) whose row-gap = 1lh - 1cap keeps all
        wrapped lines on exact 1lh steps upward from bottom: 0. */
-    body:has([data-grid-overlay-root])
+    body[data-grid-enabled]
       :is(
         .ds-meta:not(.ds-disclosure__summary *),
         .ds-eyebrow:not(.ds-calc__quota-head, .ds-sidebar__group-label)
@@ -5093,7 +5093,7 @@ span.ds-section-anchor {
       background-position: left bottom;
     }
 
-    body:has([data-grid-overlay-root])
+    body[data-grid-enabled]
       :is(
         .ds-figure__caption,
         .ds-meta:not(.ds-disclosure__summary *),
@@ -5114,11 +5114,11 @@ span.ds-section-anchor {
      tables on mobile < 48em). Clip to content-box so repeating tiles never leak
      into cell padding. */
   @supports (height: calc-size(auto, size)) {
-    body:has([data-grid-overlay-root]) .ds-prose .table-wrap[data-prose="true"] {
+    body[data-grid-enabled] .ds-prose .table-wrap[data-prose="true"] {
       z-index: 20;
     }
 
-    body:has([data-grid-overlay-root]) .ds-prose .table-wrap[data-prose="true"] thead th {
+    body[data-grid-enabled] .ds-prose .table-wrap[data-prose="true"] thead th {
       background-origin: content-box;
       background-clip: content-box;
       background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
@@ -5127,7 +5127,7 @@ span.ds-section-anchor {
       background-repeat: repeat-y;
     }
 
-    body:has([data-grid-overlay-root]) .ds-prose .table-wrap[data-prose="true"] tbody td {
+    body[data-grid-enabled] .ds-prose .table-wrap[data-prose="true"] tbody td {
       background-origin: content-box;
       background-clip: content-box;
       background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
@@ -5137,11 +5137,11 @@ span.ds-section-anchor {
     }
 
     @media (max-width: 47.99em) {
-      body:has([data-grid-overlay-root]) .ds-prose .table-wrap {
+      body[data-grid-enabled] .ds-prose .table-wrap {
         z-index: 20;
       }
 
-      body:has([data-grid-overlay-root]) .ds-prose .table-wrap thead th {
+      body[data-grid-enabled] .ds-prose .table-wrap thead th {
         background-origin: content-box;
         background-clip: content-box;
         background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
@@ -5150,7 +5150,7 @@ span.ds-section-anchor {
         background-repeat: repeat-y;
       }
 
-      body:has([data-grid-overlay-root]) .ds-prose .table-wrap tbody td {
+      body[data-grid-enabled] .ds-prose .table-wrap tbody td {
         background-origin: content-box;
         background-clip: content-box;
         background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
@@ -5162,17 +5162,17 @@ span.ds-section-anchor {
   }
 
   /* 8D. Local 1lh rhythm — intentionally off-grid desktop sticky sidebar (1.35 / 1.4) */
-  body:has([data-grid-overlay-root]) .ds-sidebar__sticky {
+  body[data-grid-enabled] .ds-sidebar__sticky {
     z-index: 20;
     background-color: color-mix(in srgb, var(--bg) 88%, transparent);
   }
 
-  body:has([data-grid-overlay-root]) .ds-sidebar__sticky:not(:focus-visible) {
+  body[data-grid-enabled] .ds-sidebar__sticky:not(:focus-visible) {
     outline: 1px dashed var(--ds-grid-frame);
     outline-offset: -1px;
   }
 
-  body:has([data-grid-overlay-root]) .ds-sidebar__sticky .ds-sidebar__group-label {
+  body[data-grid-enabled] .ds-sidebar__sticky .ds-sidebar__group-label {
     background-origin: content-box;
     background-clip: content-box;
     background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
@@ -5184,7 +5184,7 @@ span.ds-section-anchor {
   /* Two-layer background clips the blue 1lh guide lines strictly to content-box
      (no stray lines in padding) while letting background-color on :hover and
      [aria-current="page"] keep painting the full border-box. */
-  body:has([data-grid-overlay-root]) .ds-sidebar__sticky .ds-sidebar__link {
+  body[data-grid-enabled] .ds-sidebar__sticky .ds-sidebar__link {
     background-image:
       linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px),
       linear-gradient(transparent, transparent);
@@ -5205,35 +5205,35 @@ span.ds-section-anchor {
      the transparent figure container to z-index: 20 while GridOverlay is active:
      opaque plates/sliders/tabs mask gray grid lines while transparent margins and
      .ds-figure__hint keep showing them. */
-  body:has([data-grid-overlay-root]) .ds-figure {
+  body[data-grid-enabled] .ds-figure {
     position: relative;
     z-index: 20;
   }
 
-  body:has([data-grid-overlay-root]) .ds-figure__frame {
+  body[data-grid-enabled] .ds-figure__frame {
     position: relative;
     z-index: 20;
     background-color: var(--bg);
   }
 
-  body:has([data-grid-overlay-root]) .ds-prose .katex-display {
+  body[data-grid-enabled] .ds-prose .katex-display {
     position: relative;
     z-index: 20;
   }
 
   /* Scrollers use inset dashed outline so the frame stays pinned during horizontal scroll */
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :is(.ds-figure__frame, .ds-prose .table-wrap, .ds-prose .katex-display):not(:focus-visible) {
     outline: 1px dashed var(--ds-grid-frame);
     outline-offset: -1px;
   }
 
   /* Diagram control strip outer 1rlh snap envelope (keeps inner 1rlh label visible) */
-  body:has([data-grid-overlay-root]) .ds-diagram-controls {
+  body[data-grid-enabled] .ds-diagram-controls {
     position: relative;
   }
 
-  body:has([data-grid-overlay-root]) .ds-diagram-controls::after {
+  body[data-grid-enabled] .ds-diagram-controls::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -5244,7 +5244,7 @@ span.ds-section-anchor {
   }
 
   /* Photographic & artwork plates (keep flagship top rule above its banner) */
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :is(
       .ds-article-banner,
       .ds-banner-link,
@@ -5257,19 +5257,19 @@ span.ds-section-anchor {
     z-index: 20;
   }
 
-  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-wrap, .ds-payment__qr-frame) {
+  body[data-grid-enabled] :is(.ds-hero__portrait-wrap, .ds-payment__qr-frame) {
     z-index: 20;
   }
 
-  body:has([data-grid-overlay-root]) :is(.ds-hero__portrait-wrap, .ds-hero__avatar-wrap) {
+  body[data-grid-enabled] :is(.ds-hero__portrait-wrap, .ds-hero__avatar-wrap) {
     background-color: var(--ds-grid-mask-bg);
   }
 
-  body:has([data-grid-overlay-root]) .ds-card--flagship::after {
+  body[data-grid-enabled] .ds-card--flagship::after {
     z-index: 21;
   }
 
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :is(
       .ds-article-banner,
       .ds-banner-link,
@@ -5291,7 +5291,7 @@ span.ds-section-anchor {
 
   /* QR frame stays pure white in every theme; deepen --b-blue so the dashed frame
      stays legible on #fff in dark mode too. */
-  body:has([data-grid-overlay-root]) .ds-payment__qr-frame::after {
+  body[data-grid-enabled] .ds-payment__qr-frame::after {
     --ds-grid-frame: color-mix(in srgb, var(--b-blue) 78%, #000);
     --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 52%, transparent);
   }
@@ -5299,7 +5299,7 @@ span.ds-section-anchor {
   /* 8F. Closed controls — outer edges + two short side center ticks.
      Targeted strictly by control classes (never raw button, so open-text triggers
      like .ds-hero__def-trigger stay on open-text rhythm). */
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :where(
       .ds-btn,
       .ds-btn-outline,
@@ -5319,11 +5319,11 @@ span.ds-section-anchor {
   /* Transparent closed controls (2rlh centered over a 1rlh line) mask the global
      gray hairline behind their label while keeping hover/active background-image
      underlines and focus rings intact. Use :is() so (0,2,1) beats :hover/[data-active]. */
-  body:has([data-grid-overlay-root]) :is(.ds-subnav__link, .ds-btn-outline) {
+  body[data-grid-enabled] :is(.ds-subnav__link, .ds-btn-outline) {
     background-color: var(--ds-grid-mask-bg);
   }
 
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :where(
       .ds-btn,
       .ds-btn-outline,
@@ -5359,7 +5359,7 @@ span.ds-section-anchor {
      bottom guide separately at top: 100% directly on the global 1rlh hairline.
      Clipping/bordered controls (.ds-diagram-tab, .ds-subnav__link, .ds-diagram-preset,
      .ds-disclosure__summary, .ds-theme-toggle) keep their bottom edge inside ::after. */
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :where(
       .ds-btn,
       .ds-btn-outline,
@@ -5369,7 +5369,7 @@ span.ds-section-anchor {
     border-bottom-color: transparent;
   }
 
-  body:has([data-grid-overlay-root])
+  body[data-grid-enabled]
     :where(
       .ds-btn,
       .ds-btn-outline,
@@ -5387,12 +5387,12 @@ span.ds-section-anchor {
   }
 
   /* Compact preset pills have tight horizontal padding on mobile: keep ticks short (3px) */
-  body:has([data-grid-overlay-root]) .ds-diagram-preset {
+  body[data-grid-enabled] .ds-diagram-preset {
     --ds-grid-tick-len: 3px;
   }
 
   /* Stamp already carries its own dashed border; add only the optical center ticks */
-  body:has([data-grid-overlay-root]) .ds-postcard__stamp::after {
+  body[data-grid-enabled] .ds-postcard__stamp::after {
     --ds-grid-tick-len: 5px;
     content: "";
     position: absolute;
@@ -5412,14 +5412,14 @@ span.ds-section-anchor {
   }
 
   /* Keep center ticks & frame legible on inverted dark/light filled buttons */
-  body:has([data-grid-overlay-root]) :is(.ds-btn, .ds-btn-sm--active) {
+  body[data-grid-enabled] :is(.ds-btn, .ds-btn-sm--active) {
     --ds-grid-frame: color-mix(in srgb, var(--b-blue) 70%, var(--bg));
     --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 45%, var(--bg));
     --ds-grid-tick: color-mix(in srgb, var(--b-blue) 62%, var(--bg));
   }
 
   /* Range slider (replaced element cannot render ::after): outline + side center ticks */
-  body:has([data-grid-overlay-root]) .ds-range {
+  body[data-grid-enabled] .ds-range {
     position: relative;
     z-index: 20;
     background-image:
@@ -5434,13 +5434,13 @@ span.ds-section-anchor {
     background-repeat: no-repeat;
   }
 
-  body:has([data-grid-overlay-root]) .ds-range:not(:focus-visible) {
+  body[data-grid-enabled] .ds-range:not(:focus-visible) {
     outline: 1px dashed var(--ds-grid-frame-side);
     outline-offset: -1px;
   }
 
   /* Interactive diagram slider cards sit above gray lines so compact 1.25 labels stay legible */
-  body:has([data-grid-overlay-root]) .ds-diagram-slider {
+  body[data-grid-enabled] .ds-diagram-slider {
     position: relative;
     z-index: 20;
   }

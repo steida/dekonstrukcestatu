@@ -105,10 +105,19 @@ export const GridOverlay: FC = () => {
   const [viewportWidth, setViewportWidth] = useState(0);
   const [rlhPx, setRlhPx] = useState(30);
 
-  // Persist grid state to sessionStorage and notify listeners after commit
+  // Persist grid state to sessionStorage after commit
   useEffect(() => {
     writeStoredState(state);
   }, [state]);
+
+  // Mirror enabled state onto <body> so CSS targets body[data-grid-enabled]
+  // instead of expensive global body:has([data-grid-overlay-root]) selectors.
+  useEffect(() => {
+    document.body.toggleAttribute("data-grid-enabled", state.enabled);
+    return () => {
+      document.body.removeAttribute("data-grid-enabled");
+    };
+  }, [state.enabled]);
 
   // Global triggers:
   // 1) Any interactive [data-grid-toggle] button (e.g. GridToggleButton in articles)
