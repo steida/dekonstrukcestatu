@@ -307,6 +307,31 @@ export const DOPLNENI_DOC: DocMeta = {
   },
 };
 
+export const SPRAVEDLIVE_DANE_DOC: DocMeta = {
+  slug: "spravedlive-dane",
+  shortTitle: "„Spravedlivé“ daně",
+  title: "„Spravedlivé“ daně",
+  seoTitle: "„Spravedlivé“ daně: kronika jedné floskule (1919–2026)",
+  description:
+    "Kronika hesla „spravedlivé daně“ (1919–2026): rovná daň ODS, cigarety ve Sněmovně, EET, gratulující kalkulačka ČSSD, pirátský kočkopes i recyklace STAN.",
+  filePath: "content/blog/spravedlive-dane.md",
+  url: "/blog/spravedlive-dane",
+  date: "21. 12. 2026",
+  isoDate: "2026-12-21",
+  publishedTime: "2026-12-21T01:00:00+01:00",
+  modifiedIsoDate: "2026-12-21",
+  category: "Esej",
+  llmsSection: "blog-essays",
+  sitemapHub: "blog",
+  isFlagship: true,
+  sitemapPriority: 0.95,
+  about: [
+    { "@type": "Thing", name: "Daňová politika v České republice" },
+    { "@type": "Thing", name: "Spravedlivé daně" },
+    ENTITY_CHYTREJSI_DANE,
+  ],
+};
+
 export const DANOVA_PASMA_DOC: DocMeta = {
   slug: "milionarska-dan-chudym-nepomaha-co-tedy",
   shortTitle: "Milionářská daň chudým nepomáhá. Co tedy?",
@@ -884,6 +909,7 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
 
 /** Single source of truth for all Markdown documents on the site. */
 export const ALL_DOCS: DocMeta[] = [
+  SPRAVEDLIVE_DANE_DOC,
   DANOVA_PASMA_DOC,
   FILMOVE_POBIDKY_MUSK_PANEK_DOC,
   PROC_STAT_DANI_UZ_ZDANENE_DOC,
@@ -915,7 +941,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
-    modifiedIsoDate: "2026-12-20",
+    modifiedIsoDate: "2026-12-21",
     sitemapPriority: 1.0,
     llmsSection: "main",
   },
@@ -940,7 +966,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-25",
-    modifiedIsoDate: "2026-12-20",
+    modifiedIsoDate: "2026-12-21",
     sitemapPriority: 0.9,
     llmsSection: "main",
   },

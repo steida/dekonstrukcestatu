@@ -10,6 +10,7 @@ import {
   PITVA_PAQ_MAIN,
   PITVA_PAQ_SVARCSYSTEM,
   PROC_STAT_DANI_UZ_ZDANENE_DOC,
+  SPRAVEDLIVE_DANE_DOC,
   SROVNANI_REFOREM_DOC,
 } from "./documents";
 
@@ -31,6 +32,10 @@ export interface BlogFeedEntry {
 }
 
 export const BLOG_FEED: BlogFeedEntry[] = [
+  {
+    doc: SPRAVEDLIVE_DANE_DOC,
+    primaryLabel: "Číst esej",
+  },
   {
     doc: DANOVA_PASMA_DOC,
     primaryLabel: "Číst esej",

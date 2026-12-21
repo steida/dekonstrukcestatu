@@ -36,6 +36,7 @@ content/
     ├── milionarska-dan-chudym-nepomaha-co-tedy.md  → /blog/milionarska-dan-chudym-nepomaha-co-tedy
     ├── filmove-pobidky-musk-a-panek.md             → /blog/filmove-pobidky-musk-a-panek
     ├── proc-stat-dani-uz-zdanene.md                → /blog/proc-stat-dani-uz-zdanene
+    ├── spravedlive-dane.md                         → /blog/spravedlive-dane
     ├── diagrams/                                   → SVG ilustrace a diagramy k blogovým esejím
     │   ├── bumerang-milionarske-dane.svg
     │   ├── cesta-koruny.svg
