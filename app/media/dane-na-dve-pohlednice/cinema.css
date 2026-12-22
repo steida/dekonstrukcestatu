@@ -1,0 +1,705 @@
+/* This route is a full-bleed projection. Route-scoped chrome styles live in page.tsx (no root :has()). */
+.ds-cinema {
+  container: sala / inline-size;
+  --cinema-bg: #090909;
+  --cinema-serif: var(--font-cinema), Baskerville, "Baskerville Old Face", Georgia, serif;
+  font: 1rem/1.35 var(--cinema-serif);
+  --zlato: #ffda83;
+  --krem: #faedcf;
+  --ticho: #c3b39a;
+  --nit: #43392c;
+  text-align: left;
+  isolation: isolate;
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+.ds-cinema [hidden] {
+  display: none !important;
+}
+.ds-cinema :where(button:not(.ds-link)) {
+  color: inherit;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: inherit;
+  letter-spacing: inherit;
+}
+.ds-cinema :where(button:not(.ds-link)):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.ds-cinema img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+.ds-cinema .hall {
+  background: var(--cinema-bg);
+  color: var(--krem);
+}
+.ds-cinema .stage {
+  position: relative;
+}
+.ds-cinema .cue {
+  position: absolute;
+  top: 0;
+}
+.ds-cinema .art {
+  position: relative;
+  display: grid;
+  aspect-ratio: 2;
+  isolation: isolate;
+  align-items: center;
+}
+.ds-cinema .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  mask-image:
+    linear-gradient(to top, transparent, #000 13%),
+    linear-gradient(to left, transparent 19%, #000 42%);
+  mask-composite: intersect;
+}
+.ds-cinema .credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 43%;
+  margin-left: 55%;
+  padding-bottom: 1.5cqw;
+}
+.ds-cinema .credit .stud {
+  text-transform: uppercase;
+  font: 500 max(11px, 1.42cqw) / 1.5 var(--cinema-serif);
+  letter-spacing: 0.19em;
+}
+.ds-cinema .ins {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  font-style: italic;
+  font-size: 2.5cqw;
+  color: var(--zlato);
+}
+.ds-cinema .ins::before,
+.ds-cinema .ins::after {
+  content: "";
+  height: 1px;
+  width: 4cqw;
+  background: currentColor;
+  opacity: 0.5;
+}
+.ds-cinema .credit h1 {
+  font-size: 11.4cqw;
+  letter-spacing: -0.043em;
+  line-height: 0.97;
+  margin: 1.2cqw 0 3.6cqw;
+  font-weight: 400;
+}
+.ds-cinema .credit h1 i {
+  display: block;
+  color: var(--zlato);
+  font-size: 0.397em;
+  letter-spacing: -0.034em;
+  line-height: 1.03;
+}
+.ds-cinema .launch {
+  display: flex;
+  align-items: center;
+  gap: 1.25cqw;
+  padding: 0.45cqw 0.65cqw;
+  font-size: max(1rem, 2.44cqw);
+  min-height: 44px;
+}
+.ds-cinema .launch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ds-cinema .circle {
+  color: var(--zlato);
+  width: 4.7cqw;
+  height: 4.7cqw;
+  min-width: 32px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid;
+}
+.ds-cinema .circle svg {
+  width: 32%;
+  height: auto;
+  margin-left: 6%;
+}
+.ds-cinema time {
+  font: 400 max(0.8125rem, 1.52cqw) / 1.4 var(--cinema-serif);
+  color: var(--ticho);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.035em;
+}
+.ds-cinema .launch time {
+  border-left: 1px solid #736449;
+  padding-left: 1.24cqw;
+}
+.ds-cinema .exit {
+  position: absolute;
+  left: 3.3cqw;
+  top: 1.8cqw;
+  font: italic max(16px, 2.1cqw) / 1.25 var(--cinema-serif);
+  min-height: 44px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ds-cinema .exit svg {
+  width: 1.15em;
+  height: auto;
+}
+.ds-cinema .film {
+  background: #000;
+}
+.ds-cinema .film:focus {
+  outline: none;
+}
+.ds-cinema video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  color-scheme: dark;
+  background: #000;
+  object-fit: contain;
+  cursor: pointer;
+}
+.ds-cinema .film:not(:fullscreen) video {
+  max-height: max(180px, calc(100dvh - 110px));
+}
+.ds-cinema .rail {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  background: var(--cinema-bg);
+  color: var(--krem);
+  padding: 0 calc(4cqw - 9px);
+  font-size: max(13px, 1.7cqw);
+  font-variant-numeric: tabular-nums;
+}
+.ds-cinema .rail button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-content: center;
+  flex-shrink: 0;
+}
+.ds-cinema .rail svg {
+  width: 20px;
+  height: 20px;
+}
+.ds-cinema .rail input {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  height: 44px;
+  flex: 1;
+  background:
+    linear-gradient(currentColor, currentColor) left center no-repeat,
+    linear-gradient(#514b3f, #514b3f) left center / 100% 2px no-repeat;
+  color: var(--zlato);
+  cursor: pointer;
+}
+.ds-cinema .rail input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+.ds-cinema .rail input::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+.ds-cinema .rail input::-webkit-slider-thumb {
+  appearance: none;
+  background: currentColor;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: -5px;
+}
+.ds-cinema .rail input::-moz-range-thumb {
+  background: currentColor;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+}
+.ds-cinema .rail output {
+  min-width: 6.4em;
+  text-align: center;
+  font: inherit;
+}
+.ds-cinema .now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4cqw;
+  column-gap: 1em;
+  row-gap: 0;
+  color: var(--ticho);
+  font-style: italic;
+  font-size: max(16px, 2.1cqw);
+}
+.ds-cinema .now:has(.nowScene) {
+  flex-wrap: nowrap;
+}
+.ds-cinema .now button {
+  min-height: 44px;
+  color: var(--zlato);
+  flex-shrink: 0;
+}
+.ds-cinema .nowScene {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: 0.55em;
+  min-width: 0;
+}
+.ds-cinema .nowTitle {
+  white-space: nowrap;
+}
+.ds-cinema .nowSep {
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+.ds-cinema .nowRead {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--krem);
+}
+.ds-cinema .nowRead > span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-cinema .programme {
+  margin: 0 4.25cqw;
+  padding: 0 0 2cqw;
+}
+.ds-cinema .picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.65cqw;
+}
+.ds-cinema .reel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+  min-width: 0;
+}
+.ds-cinema .still {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3.04;
+  overflow: hidden;
+  position: relative;
+}
+.ds-cinema .still img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 88%;
+}
+.ds-cinema .caption {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1cqw;
+  row-gap: 0.15em;
+  font-size: max(1rem, 2.28cqw);
+  line-height: 1.2;
+}
+.ds-cinema .caption > span {
+  min-width: 0;
+}
+.ds-cinema .caption em {
+  color: var(--zlato);
+  font-size: 0.82em;
+}
+.ds-cinema .caption time {
+  margin-left: auto;
+}
+.ds-cinema .reel[aria-current="true"] .caption {
+  color: var(--zlato);
+}
+.ds-cinema .reel[aria-current="true"] .still::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--zlato);
+}
+.ds-cinema .picks {
+  transition: opacity 0.45s;
+}
+.ds-cinema .playing .picks:not(:focus-within) {
+  opacity: 0.83;
+}
+.ds-cinema .note {
+  margin-top: 3.5cqw;
+  box-shadow: inset 0 1px var(--nit);
+  color: var(--ticho);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: max(14px, 1.84cqw);
+  gap: 1.2em;
+  padding-top: 0.7cqw;
+}
+.ds-cinema .note button,
+.ds-cinema .note a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--krem);
+  flex-shrink: 0;
+  font-style: italic;
+}
+.ds-cinema .end {
+  text-align: center;
+  display: grid;
+  align-content: center;
+  min-height: 50cqw;
+  background: radial-gradient(ellipse at center, #201b15, #090909 77%);
+  padding: 2cqw;
+}
+.ds-cinema .end h2 {
+  font-size: 4.6cqw;
+  line-height: 1.12;
+  color: var(--krem);
+  letter-spacing: -0.015em;
+}
+.ds-cinema .cards {
+  display: flex;
+  padding: 2cqw 0 1.5cqw;
+}
+.ds-cinema .cards img {
+  width: 50%;
+  object-fit: contain;
+}
+.ds-cinema .end p {
+  font-size: 3.5cqw;
+  color: var(--zlato);
+  font-style: italic;
+}
+.ds-cinema .turn {
+  justify-self: center;
+  font-size: max(17px, 2.1cqw);
+  margin-top: 1.5cqw;
+  text-underline-offset: 0.25em;
+  color: var(--krem);
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.ds-cinema .turn svg {
+  width: 1.1em;
+  height: auto;
+  flex: none;
+}
+.ds-cinema .error {
+  padding: 1.2em;
+}
+.ds-cinema .captionError {
+  padding: 0.35em 4cqw 0.7em;
+  background: var(--cinema-bg);
+  color: var(--ticho);
+  font-style: italic;
+  font-size: max(14px, 1.7cqw);
+}
+@media (hover: hover) {
+  .ds-cinema .exit:hover,
+  .ds-cinema .note button:hover,
+  .ds-cinema .note a:hover,
+  .ds-cinema .now button:hover,
+  .ds-cinema .nowRead:hover,
+  .ds-cinema .reel:hover .caption {
+    color: var(--zlato);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .ds-cinema .launch:hover .circle {
+    background: var(--zlato);
+    border-color: var(--zlato);
+    color: var(--cinema-bg);
+  }
+  .ds-cinema .playing .picks:hover {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-cinema .picks {
+    transition: none;
+  }
+}
+@container sala (width < 38rem) {
+  .ds-cinema .art {
+    aspect-ratio: auto;
+    padding: 56cqw 0 8cqw;
+  }
+  .ds-cinema .photo {
+    height: 68cqw;
+    object-position: 43% 0;
+    mask-image: linear-gradient(to top, transparent 0%, black 22%);
+  }
+  .ds-cinema .credit {
+    margin: 0;
+    width: 100%;
+    padding: 0;
+  }
+  .ds-cinema .credit .stud {
+    font-size: clamp(11px, 3.25cqw, 15px);
+  }
+  .ds-cinema .ins {
+    font-size: 5.1cqw;
+    gap: 2.5cqw;
+  }
+  .ds-cinema .ins::before,
+  .ds-cinema .ins::after {
+    width: 9cqw;
+  }
+  .ds-cinema .credit h1 {
+    font-size: 21cqw;
+    margin: 1.6cqw 0 5cqw;
+  }
+  .ds-cinema .launch {
+    font-size: max(19px, 5cqw);
+    gap: 3cqw;
+    padding: 1cqw;
+  }
+  .ds-cinema .launch time {
+    padding-left: 3cqw;
+    font-size: 16px;
+  }
+  .ds-cinema .launch .circle {
+    width: 10cqw;
+    height: 10cqw;
+  }
+  .ds-cinema .exit {
+    text-shadow: 0 1px 5px #000;
+  }
+  .ds-cinema .picks {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ds-cinema .reel {
+    padding: 2.4cqw 0;
+    gap: 3.5cqw;
+    flex-direction: row;
+    align-items: center;
+    box-shadow: 0 -1px var(--nit);
+  }
+  .ds-cinema .still {
+    width: 29%;
+    flex-shrink: 0;
+    aspect-ratio: 2.24;
+  }
+  .ds-cinema .still img {
+    width: 136%;
+    margin-left: -18%;
+    object-position: 50% 98%;
+  }
+  .ds-cinema .caption {
+    font-size: clamp(18px, 5.5cqw, 23px);
+    gap: 2cqw;
+  }
+  .ds-cinema .caption time {
+    font-size: 14px;
+  }
+  .ds-cinema .note {
+    margin-top: 0;
+    padding: 3cqw 0;
+    line-height: 1.28;
+    gap: 4cqw;
+  }
+  .ds-cinema .note span {
+    max-width: 56%;
+  }
+  .ds-cinema .cards {
+    flex-direction: column;
+    gap: 3cqw;
+    padding: 5cqw 0;
+  }
+  .ds-cinema .cards img {
+    width: 100%;
+  }
+  .ds-cinema .end {
+    padding: 7cqw 3cqw;
+  }
+  .ds-cinema .end h2 {
+    font-size: 7.8cqw;
+  }
+  .ds-cinema .end p {
+    font-size: 6.5cqw;
+  }
+  .ds-cinema .rail output {
+    min-width: 5.2em;
+  }
+}
+
+.ds-cinema .paper {
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/var(--ds-rlh) var(--font-sans);
+  padding: var(--v-1) var(--ds-card-pad);
+  color-scheme: light;
+}
+.ds-cinema .paper .ds-postcards {
+  margin-block: 0 var(--v-1);
+}
+.ds-cinema .paperActions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.2em;
+  justify-content: space-between;
+}
+:where(.ds-cinema .paperActions button) {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.ds-cinema :is(.end, .paper):focus {
+  outline: none;
+}
+.ds-cinema .rail button[aria-pressed="true"] {
+  color: var(--zlato);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ds-cinema .film:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ds-cinema .film:fullscreen video {
+  min-height: 0;
+  flex: 1;
+}
+.ds-cinema
+  :is(
+    .reel,
+    .launch,
+    .exit,
+    .rail button,
+    .now button,
+    .nowRead,
+    .note button,
+    .note a,
+    .turn
+  ):active {
+  opacity: 0.7;
+}
+.ds-cinema :is(.reel, .exit, .nowRead, .note a, input):focus-visible {
+  outline-color: var(--zlato);
+}
+.ds-cinema video:focus-visible {
+  outline: 2px solid var(--zlato);
+  outline-offset: -2px;
+}
+.ds-cinema .error button {
+  text-decoration: underline;
+}
+.ds-cinema .caption em {
+  flex-shrink: 0;
+}
+@container sala (width < 38rem) {
+  .ds-cinema .rail {
+    display: grid;
+    grid-template-columns: 44px 1fr repeat(3, 44px);
+    row-gap: 0;
+  }
+  .ds-cinema .rail input {
+    grid-column: 1/-1;
+    grid-row: 1;
+    margin: 0 12px;
+  }
+  .ds-cinema .rail button {
+    grid-row: 2;
+  }
+  .ds-cinema .rail output {
+    grid-row: 2;
+    grid-column: 2;
+  }
+}
+@container sala (width < 40rem) {
+  .ds-cinema .now:has(.nowScene) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.75em;
+  }
+  .ds-cinema .nowScene {
+    display: contents;
+  }
+  .ds-cinema .nowSep {
+    display: none;
+  }
+  .ds-cinema .nowTitle {
+    justify-self: end;
+    text-align: right;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ds-cinema .nowRead {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+}
+@media (min-width: 80rem) {
+  .ds-cinema .photo {
+    mask-image:
+      linear-gradient(to top, transparent, #000 13%),
+      linear-gradient(to bottom, transparent, #000 10%),
+      linear-gradient(to left, transparent 19%, #000 42%);
+  }
+}
+@media (min-width: 80rem) and (min-height: 50rem) {
+  .ds-cinema {
+    padding-block-start: var(--v-1);
+  }
+}
+.ds-cinema .now {
+  background: var(--cinema-bg);
+}
+@media (forced-colors: active) {
+  .ds-cinema .rail input {
+    appearance: auto;
+  }
+  .ds-cinema .reel[aria-current="true"] {
+    outline: 2px solid Highlight;
+  }
+  .ds-cinema .reel {
+    border-bottom: 1px solid CanvasText;
+  }
+}

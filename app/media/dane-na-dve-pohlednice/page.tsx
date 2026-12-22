@@ -1,0 +1,36 @@
+import { Baskervville } from "next/font/google";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { TwoPostcards } from "@/components/TwoPostcards";
+import { CINEMA_PATH } from "@/lib/cinema";
+import { getStaticPageMeta } from "@/lib/documents";
+import { buildStaticPageMetadata } from "@/lib/metadata";
+import { Cinema } from "./Cinema";
+import "./cinema.css";
+
+const baskervville = Baskervville({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-cinema",
+});
+
+const film = getStaticPageMeta(CINEMA_PATH);
+export const metadata = buildStaticPageMetadata(film);
+
+export default function FilmPage() {
+  return (
+    <>
+      <style>{`html,.ds-shell{--cinema-bg:#090909;background:var(--cinema-bg)}.ds-header,.ds-footer{display:none}`}</style>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Domů", path: "/" },
+          { name: "Média", path: "/media" },
+          { name: film.title, path: film.url },
+        ]}
+      />
+      <Cinema className={baskervville.variable}>
+        <TwoPostcards />
+      </Cinema>
+    </>
+  );
+}

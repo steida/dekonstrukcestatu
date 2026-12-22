@@ -1,7 +1,7 @@
 # Dekonstrukce státu – Výběr hlavních textů v plném znění (14 z 26 článků)
 
 - Zdroj: https://www.dekonstrukcestatu.cz
-- Kompletní rozcestník všech 33 stránek webu (včetně 6 kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a 5 výzkumných studií Hall–Rabushka Flat Tax): https://www.dekonstrukcestatu.cz/llms.txt
+- Kompletní rozcestník všech 34 stránek webu (včetně 6 kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a 5 výzkumných studií Hall–Rabushka Flat Tax): https://www.dekonstrukcestatu.cz/llms.txt
 - X (Dekonstrukce státu): https://x.com/dekonstrukcecz
 - Autor: Daniel Steigerwald (https://www.dekonstrukcestatu.cz/o-autorovi · https://x.com/steidacz)
 - Licence: CC BY 4.0 (texty – uveďte autora Daniel Steigerwald, Dekonstrukce státu a odkaz) / MIT (kód a výpočty)

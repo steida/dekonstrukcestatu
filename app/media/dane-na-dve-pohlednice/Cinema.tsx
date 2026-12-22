@@ -1,0 +1,843 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { CINEMA_ASSETS } from "@/lib/cinema";
+import {
+  chapters,
+  FPS,
+  lengthOf,
+  POSTER_FRAME,
+  programSeconds,
+  type Scene,
+  sceneAt,
+  timecode,
+} from "./programme";
+
+type View = "poster" | "film" | "end" | "paper";
+const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+
+const SEEK_STEP = 5;
+const SEEK_PAGE_STEP = 15;
+
+function isAtEnd(video: HTMLVideoElement) {
+  return (video.duration > 0 && video.currentTime >= video.duration - 0.05) || video.ended;
+}
+
+type IosVideoElement = HTMLVideoElement & {
+  webkitDisplayingFullscreen?: boolean;
+  webkitEnterFullscreen?: () => void;
+  webkitExitFullscreen?: () => void;
+};
+
+function leaveFullscreen(movie?: HTMLVideoElement | null): Promise<void> {
+  const ios = movie as IosVideoElement | null | undefined;
+  if (ios?.webkitDisplayingFullscreen && ios.webkitExitFullscreen) {
+    try {
+      ios.webkitExitFullscreen();
+    } catch {
+      // Ignore if Safari already closed native fullscreen.
+    }
+  }
+  if (document.fullscreenElement?.matches(".ds-cinema .film")) {
+    return document.exitFullscreen().catch(() => {});
+  }
+  return Promise.resolve();
+}
+
+async function toggleFullscreen(movie: HTMLVideoElement) {
+  const screen = movie.parentElement;
+  const ios = movie as IosVideoElement;
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (ios.webkitDisplayingFullscreen && ios.webkitExitFullscreen) ios.webkitExitFullscreen();
+    else if (screen?.requestFullscreen && document.fullscreenEnabled)
+      await screen.requestFullscreen();
+    else if (ios.webkitEnterFullscreen) ios.webkitEnterFullscreen();
+    else movie.controls = true;
+  } catch {
+    movie.controls = true;
+  }
+}
+
+function Controls({
+  movieRef,
+  scene,
+  duration,
+  startTime,
+  captionError,
+  onToggleCaptions,
+  onSeek,
+  onScrubStart,
+  onScrubEnd,
+  onFinish,
+}: {
+  movieRef: RefObject<HTMLVideoElement | null>;
+  scene: (t: number) => Scene;
+  duration: number;
+  startTime: number;
+  captionError: boolean;
+  onToggleCaptions: () => void;
+  onSeek: (t: number) => void;
+  onScrubStart: () => void;
+  onScrubEnd: () => void;
+  onFinish: () => void;
+}) {
+  const [elapsed, setElapsed] = useState(startTime);
+  const [paused, setPaused] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [captions, setCaptions] = useState(false);
+  const latestTimeRef = useRef(startTime);
+
+  function seekTo(next: number) {
+    const movie = movieRef.current;
+    const clamped = Math.max(0, Math.min(duration, next));
+    latestTimeRef.current = clamped;
+    if (movie) {
+      try {
+        movie.currentTime = clamped;
+      } catch {
+        // iOS Safari may reject seeking before metadata loads; pendingSeekRef retries on loadedmetadata.
+      }
+    }
+    setElapsed(clamped);
+    onSeek(clamped);
+  }
+
+  useEffect(() => {
+    const movie = movieRef.current;
+    const screen = movie?.parentElement;
+    if (!movie || !screen) return;
+    const clock = () => {
+      if (movie.readyState >= 1) {
+        latestTimeRef.current = movie.currentTime;
+        setElapsed(movie.currentTime);
+      }
+    };
+    const playback = () => setPaused(movie.paused);
+    const sound = () => setMuted(movie.muted);
+    const tracks = () => setCaptions(movie.textTracks[0]?.mode === "showing");
+    const toggle = () => {
+      if (movie.controls) return;
+      if (movie.paused) {
+        void movie.play().catch((e: Error) => {
+          if (e.name !== "AbortError") {
+            movie.controls = true;
+            playback();
+          }
+        });
+      } else {
+        movie.pause();
+      }
+    };
+    const onVideoClick = () => {
+      movie.focus({ preventScroll: true });
+      toggle();
+    };
+    const seekBy = (delta: number) => {
+      const base = movie.readyState >= 1 ? movie.currentTime : latestTimeRef.current;
+      const clamped = Math.max(0, Math.min(duration, base + delta));
+      latestTimeRef.current = clamped;
+      try {
+        movie.currentTime = clamped;
+      } catch {
+        // iOS Safari may reject seeking before metadata loads; pendingSeekRef retries on loadedmetadata.
+      }
+      setElapsed(clamped);
+      onSeek(clamped);
+    };
+    const isSpaceToggleTarget = (target: HTMLElement | null) => {
+      if (target?.isContentEditable) return false;
+      const tag = target?.tagName;
+      if (tag === "TEXTAREA" || tag === "SELECT") return false;
+      const isRange = tag === "INPUT" && (target as HTMLInputElement).type === "range";
+      if (target?.closest("button, a") || (tag === "INPUT" && !isRange)) return false;
+      return true;
+    };
+    const onSpaceSuppress = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key !== " ") return;
+      if (!isSpaceToggleTarget(event.target as HTMLElement | null)) return;
+      event.preventDefault();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.isContentEditable) return;
+      const tag = target?.tagName;
+      if (tag === "TEXTAREA" || tag === "SELECT") return;
+      const isRange = tag === "INPUT" && (target as HTMLInputElement).type === "range";
+      if (tag === "INPUT" && !isRange) return;
+
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        if (isRange) return;
+        event.preventDefault();
+        seekBy(event.key === "ArrowRight" ? SEEK_STEP : -SEEK_STEP);
+        return;
+      }
+
+      if (event.key === " ") {
+        if (!isSpaceToggleTarget(target)) return;
+        event.preventDefault();
+        toggle();
+        return;
+      }
+
+      if (event.shiftKey) return;
+      const lower = event.key.toLowerCase();
+      if (lower === "k") {
+        event.preventDefault();
+        toggle();
+      } else if (lower === "m") {
+        event.preventDefault();
+        movie.muted = !movie.muted;
+      } else if (lower === "c") {
+        event.preventDefault();
+        onToggleCaptions();
+      } else if (lower === "f") {
+        event.preventDefault();
+        void toggleFullscreen(movie);
+      }
+    };
+    sound();
+    playback();
+    tracks();
+    movie.addEventListener("timeupdate", clock);
+    movie.addEventListener("seeked", clock);
+    movie.addEventListener("play", playback);
+    movie.addEventListener("pause", playback);
+    movie.addEventListener("volumechange", sound);
+    movie.addEventListener("click", onVideoClick);
+    movie.textTracks.addEventListener("change", tracks);
+    movie.textTracks.addEventListener("addtrack", tracks);
+    screen.addEventListener("keydown", onKeyDown);
+    screen.addEventListener("keypress", onSpaceSuppress);
+    screen.addEventListener("keyup", onSpaceSuppress);
+    window.addEventListener("pointerup", onScrubEnd);
+    window.addEventListener("pointercancel", onScrubEnd);
+    return () => {
+      movie.removeEventListener("timeupdate", clock);
+      movie.removeEventListener("seeked", clock);
+      movie.removeEventListener("play", playback);
+      movie.removeEventListener("pause", playback);
+      movie.removeEventListener("volumechange", sound);
+      movie.removeEventListener("click", onVideoClick);
+      movie.textTracks.removeEventListener("change", tracks);
+      movie.textTracks.removeEventListener("addtrack", tracks);
+      screen.removeEventListener("keydown", onKeyDown);
+      screen.removeEventListener("keypress", onSpaceSuppress);
+      screen.removeEventListener("keyup", onSpaceSuppress);
+      window.removeEventListener("pointerup", onScrubEnd);
+      window.removeEventListener("pointercancel", onScrubEnd);
+    };
+  }, [movieRef, duration, onSeek, onScrubEnd, onToggleCaptions]);
+
+  const current = scene(elapsed);
+
+  function keepFocusInPlayer() {
+    const screen = movieRef.current?.parentElement;
+    if (screen && !screen.contains(document.activeElement)) {
+      screen.focus({ preventScroll: true });
+    }
+  }
+
+  return (
+    <>
+      <div className="rail" role="group" aria-label="Ovládání projekce">
+        <button
+          type="button"
+          className="pause"
+          aria-label={paused ? "Pokračovat" : "Pozastavit"}
+          onClick={() => {
+            const movie = movieRef.current;
+            if (!movie) return;
+            if (movie.paused) {
+              void movie.play().catch((e: Error) => {
+                if (e.name !== "AbortError") movie.controls = true;
+              });
+            } else {
+              movie.pause();
+            }
+            keepFocusInPlayer();
+          }}
+        >
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d={paused ? "M4 2L18 10L4 18Z" : "M4 3H8V17H4ZM12 3H16V17H12Z"} />
+          </svg>
+        </button>
+        <input
+          type="range"
+          min="0"
+          max={duration}
+          step="0.1"
+          value={elapsed}
+          aria-label="Čas ve filmu"
+          aria-valuetext={timecode(elapsed) + " z " + timecode(duration)}
+          style={{ backgroundSize: (elapsed / duration) * 100 + "% 2px, 100% 2px" }}
+          onPointerDown={onScrubStart}
+          onPointerUp={onScrubEnd}
+          onPointerCancel={onScrubEnd}
+          onChange={(event) => {
+            seekTo(event.currentTarget.valueAsNumber);
+          }}
+          onKeyDown={(event) => {
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+            if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+              event.preventDefault();
+              seekTo(elapsed - SEEK_STEP);
+            } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+              event.preventDefault();
+              seekTo(elapsed + SEEK_STEP);
+            } else if (event.key === "PageDown") {
+              event.preventDefault();
+              seekTo(elapsed - SEEK_PAGE_STEP);
+            } else if (event.key === "PageUp") {
+              event.preventDefault();
+              seekTo(elapsed + SEEK_PAGE_STEP);
+            } else if (event.key === "Home") {
+              event.preventDefault();
+              seekTo(0);
+            } else if (event.key === "End") {
+              event.preventDefault();
+              seekTo(duration);
+            }
+          }}
+        />
+        <output aria-live="off">
+          {timecode(elapsed)} / {timecode(duration)}
+        </output>
+        <button
+          type="button"
+          aria-label="České titulky"
+          aria-pressed={captions && !captionError}
+          onClick={() => {
+            onToggleCaptions();
+            keepFocusInPlayer();
+          }}
+        >
+          CC
+        </button>
+        <button
+          type="button"
+          aria-label={muted ? "Zapnout zvuk" : "Vypnout zvuk"}
+          onClick={() => {
+            const movie = movieRef.current;
+            if (movie) movie.muted = !movie.muted;
+            keepFocusInPlayer();
+          }}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            aria-hidden="true"
+          >
+            <path d="M3 9H7L12 5V19L7 15H3Z" />
+            <path d={muted ? "M16 9L22 15M16 15L22 9" : "M15 8Q19 12 15 16M18 5Q25 12 18 19"} />
+          </svg>
+        </button>
+        <button
+          type="button"
+          aria-label="Přepnout celou obrazovku"
+          onClick={() => {
+            const movie = movieRef.current;
+            if (movie) void toggleFullscreen(movie);
+            keepFocusInPlayer();
+          }}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            aria-hidden="true"
+          >
+            <path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15" />
+          </svg>
+        </button>
+      </div>
+      <div className="now">
+        <button type="button" onClick={onFinish}>
+          ← Na plakát
+        </button>
+        <div className="nowScene">
+          <span className="nowTitle" aria-live="polite">
+            {current.title}
+          </span>
+          <span className="nowSep" aria-hidden="true">
+            ·
+          </span>
+          <Link
+            href={current.article.href}
+            className="nowRead"
+            onClick={(event) => {
+              if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+                void leaveFullscreen(movieRef.current);
+              }
+            }}
+          >
+            <span>
+              {current.article.title}
+              <span aria-hidden="true">{"\u00a0→"}</span>
+            </span>
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function Cinema({ children, className }: { children: ReactNode; className?: string }) {
+  const [view, setView] = useState<View>("poster");
+  const [selected, setSelected] = useState<Scene>();
+  const [playing, setPlaying] = useState<Scene>();
+  const [startTime, setStartTime] = useState(POSTER_FRAME / FPS);
+  const [playSeq, setPlaySeq] = useState(0);
+  const [focusSeq, setFocusSeq] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [error, setError] = useState(false);
+  const [trackKey, setTrackKey] = useState(0);
+  const [captionError, setCaptionError] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const programRef = useRef<HTMLVideoElement>(null);
+  const pendingSeekRef = useRef<number | null>(null);
+  const lastKnownTimeRef = useRef(POSTER_FRAME / FPS);
+  const wantCaptionsRef = useRef(false);
+  const scrubbingRef = useRef(false);
+  const exitFullscreenPromiseRef = useRef<Promise<void>>(Promise.resolve());
+
+  const changeView = useCallback((next: View, options?: { focus?: boolean }) => {
+    if (next !== "film") {
+      pendingSeekRef.current = null;
+      scrubbingRef.current = false;
+      exitFullscreenPromiseRef.current = leaveFullscreen(programRef.current);
+      programRef.current?.pause();
+    }
+    if (options?.focus ?? true) setFocusSeq((n) => n + 1);
+    setView(next);
+  }, []);
+
+  const finish = useCallback(
+    (fromEnded = false) => {
+      const active = document.activeElement;
+      const focusInsidePlayer =
+        !fromEnded ||
+        active === null ||
+        active === document.body ||
+        Boolean(active.closest(".ds-cinema .film, .ds-cinema .note button"));
+      changeView("end", { focus: focusInsidePlayer });
+    },
+    [changeView],
+  );
+
+  const handleSeek = useCallback((t: number) => {
+    lastKnownTimeRef.current = t;
+    const movie = programRef.current;
+    if (movie && movie.readyState < 1) {
+      pendingSeekRef.current = t;
+    } else {
+      pendingSeekRef.current = null;
+    }
+    setPlaying(sceneAt(t));
+  }, []);
+
+  const handleScrubStart = useCallback(() => {
+    scrubbingRef.current = true;
+  }, []);
+
+  const handleScrubEnd = useCallback(() => {
+    if (!scrubbingRef.current) return;
+    scrubbingRef.current = false;
+    const video = programRef.current;
+    if (video && isAtEnd(video)) {
+      finish(false);
+    }
+  }, [finish]);
+
+  const trackRef = useCallback((el: HTMLTrackElement | null) => {
+    if (!el) return;
+    const onLoad = () => {
+      setCaptionError(false);
+      if (wantCaptionsRef.current) el.track.mode = "showing";
+    };
+    const onError = () => {
+      wantCaptionsRef.current = false;
+      el.track.mode = "disabled";
+      setCaptionError(true);
+    };
+    el.addEventListener("load", onLoad);
+    el.addEventListener("error", onError);
+    if (wantCaptionsRef.current) el.track.mode = "showing";
+    return () => {
+      el.removeEventListener("load", onLoad);
+      el.removeEventListener("error", onError);
+    };
+  }, []);
+
+  const toggleCaptions = useCallback(() => {
+    const movie = programRef.current;
+    if (!movie) return;
+    const track = movie.textTracks[0];
+    const showing = track?.mode === "showing";
+    if (showing && !captionError) {
+      wantCaptionsRef.current = false;
+      if (track) track.mode = "disabled";
+      return;
+    }
+    wantCaptionsRef.current = true;
+    if (captionError) {
+      setCaptionError(false);
+      setTrackKey((n) => n + 1);
+      return;
+    }
+    if (track) track.mode = "showing";
+  }, [captionError]);
+
+  // Move focus after React commits the new view and any fullscreen transition settles.
+  useEffect(() => {
+    if (focusSeq === 0) return;
+    let cancelled = false;
+    const focusTarget = () => {
+      if (cancelled) return;
+      const area = stage.current;
+      if (!area) return;
+      if (area.getBoundingClientRect().top < 0) area.scrollIntoView({ block: "start" });
+      const target = area.querySelector<HTMLElement>("[data-primary], .pause");
+      if (!target) return;
+      target.focus({ preventScroll: true });
+      const rect = target.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight || rect.top < 0) {
+        target.scrollIntoView({ block: "nearest" });
+      }
+    };
+    void (async () => {
+      await exitFullscreenPromiseRef.current;
+      if (cancelled) return;
+      requestAnimationFrame(() => requestAnimationFrame(focusTarget));
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [focusSeq]);
+
+  // Direct links cue the requested scene. Only a deliberate play action starts sound.
+  useEffect(() => {
+    const onHash = () => {
+      const match = chapters.find((s) => s.id === window.location.hash.slice(1));
+      if (!match && window.location.hash) return;
+      pendingSeekRef.current = null;
+      scrubbingRef.current = false;
+      exitFullscreenPromiseRef.current = leaveFullscreen(programRef.current);
+      programRef.current?.pause();
+      setSelected(match);
+      setView("poster");
+    };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  function storeScene(scene?: Scene) {
+    setSelected(scene);
+    const url = new URL(window.location.href);
+    url.hash = scene?.id ?? "";
+    window.history.replaceState(window.history.state, "", url);
+  }
+
+  function poster() {
+    storeScene();
+    changeView("poster");
+  }
+
+  function play(scene?: Scene, resumeAt?: number) {
+    const movie = programRef.current;
+    if (!movie) return;
+    const target = resumeAt ?? (scene?.frame ?? POSTER_FRAME) / FPS;
+    lastKnownTimeRef.current = target;
+    setError(false);
+    movie.controls = false;
+    storeScene(scene);
+    setPlaying(scene ?? chapters[0]);
+    setStartTime(target);
+    setPlaySeq((n) => n + 1);
+    changeView("film");
+    if (movie.error) movie.load();
+    if (movie.readyState >= 1) {
+      pendingSeekRef.current = null;
+      movie.currentTime = target;
+    } else {
+      pendingSeekRef.current = target;
+      try {
+        movie.currentTime = target;
+      } catch {
+        // iOS Safari may reject seeking before metadata loads; onLoadedMetadata retries.
+      }
+    }
+    void movie.play().catch((e: Error) => {
+      if (e.name !== "AbortError") setError(true);
+    });
+  }
+
+  return (
+    <div className={className ? `ds-cinema ${className}` : "ds-cinema"}>
+      <article className={view === "film" ? "hall playing" : "hall"}>
+        <div className="stage" ref={stage}>
+          {chapters.map((item) => (
+            <span className="cue" key={item.id} id={item.id} />
+          ))}
+          <div className="art" hidden={view !== "poster"}>
+            <Image
+              unoptimized
+              loading="eager"
+              className="photo"
+              width={1600}
+              height={800}
+              src={CINEMA_ASSETS + "/cover.webp"}
+              alt="Diana drží v náručí kocoura s bílými brýlemi."
+            />
+            <div className="credit">
+              <div className="stud">Dekonstrukce státu</div>
+              <div className="ins">uvádí</div>
+              <h1>
+                Daně <i>na dvě pohlednice</i>
+              </h1>
+              <button
+                type="button"
+                className="launch"
+                data-primary={view === "poster" ? true : undefined}
+                onClick={() => play(selected)}
+              >
+                <span className="circle">
+                  <svg viewBox="0 0 18 22" fill="currentColor" aria-hidden="true">
+                    <path d="M1 1L17 11L1 21Z" />
+                  </svg>
+                </span>
+                <span>
+                  <span className="sr-only">
+                    {muted ? "Přehrát ztlumeně. " : "Přehrát se zvukem. "}
+                  </span>
+                  {selected?.title ?? "Sundat brýle"}
+                </span>
+                <time>
+                  {selected ? "od " + timecode(selected.frame / FPS) : timecode(programSeconds)}
+                </time>
+              </button>
+            </div>
+            <Link className="exit" href="/media">
+              <svg
+                viewBox="0 0 24 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                aria-hidden="true"
+              >
+                <path d="M23 8H1.5M9 .8L1.5 8 9 15.2" />
+              </svg>
+              Média
+            </Link>
+          </div>
+
+          <div className="film" tabIndex={-1} hidden={view !== "film"}>
+            <video
+              ref={programRef}
+              tabIndex={0}
+              playsInline
+              preload="none"
+              width={1600}
+              height={800}
+              crossOrigin="anonymous"
+              aria-label="Daně na dvě pohlednice"
+              src={CINEMA_ASSETS + "/program.mp4"}
+              onLoadedMetadata={(e) => {
+                const pending = pendingSeekRef.current;
+                if (pending === null) return;
+                pendingSeekRef.current = null;
+                if (Math.abs(e.currentTarget.currentTime - pending) > 0.05) {
+                  e.currentTarget.currentTime = pending;
+                }
+              }}
+              onTimeUpdate={(e) => {
+                if (view === "film" && pendingSeekRef.current === null) {
+                  lastKnownTimeRef.current = e.currentTarget.currentTime;
+                  setPlaying(sceneAt(e.currentTarget.currentTime));
+                }
+              }}
+              onSeeked={(e) => {
+                if (view !== "film") return;
+                const video = e.currentTarget;
+                lastKnownTimeRef.current = video.currentTime;
+                if (!scrubbingRef.current && isAtEnd(video)) {
+                  finish(false);
+                  return;
+                }
+                setPlaying(sceneAt(video.currentTime));
+              }}
+              onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
+              onEnded={() => {
+                if (!scrubbingRef.current) finish(true);
+              }}
+              onError={() => setError(true)}
+            >
+              <track
+                key={trackKey}
+                ref={trackRef}
+                kind="captions"
+                src={CINEMA_ASSETS + "/program.vtt"}
+                srcLang="cs"
+                label="Česky"
+              />
+            </video>
+            {view === "film" && (
+              <Controls
+                key={playSeq}
+                movieRef={programRef}
+                duration={programSeconds}
+                startTime={startTime}
+                scene={sceneAt}
+                captionError={captionError}
+                onToggleCaptions={toggleCaptions}
+                onSeek={handleSeek}
+                onScrubStart={handleScrubStart}
+                onScrubEnd={handleScrubEnd}
+                onFinish={poster}
+              />
+            )}
+            {captionError && (
+              <p className="captionError" role="status">
+                Titulky se nepodařilo načíst. Zkuste CC znovu.
+              </p>
+            )}
+            {error && (
+              <p className="error" role="alert">
+                Video se nepodařilo spustit.{" "}
+                <button
+                  type="button"
+                  onClick={() => play(sceneAt(lastKnownTimeRef.current), lastKnownTimeRef.current)}
+                >
+                  Zkusit znovu
+                </button>
+              </p>
+            )}
+          </div>
+
+          {view === "end" && (
+            <section className="end" tabIndex={-1} data-primary aria-label="Dvě filmové pohlednice">
+              <h2>Ze zbytku stejná sazba.</h2>
+              <div className="cards">
+                <Image
+                  unoptimized
+                  width={1120}
+                  height={560}
+                  alt="Člověk. Z roční mzdy odečti nezdanitelné minimum."
+                  src={CINEMA_ASSETS + "/clovek.webp"}
+                />
+                <Image
+                  unoptimized
+                  width={1120}
+                  height={560}
+                  alt="Podnikání. Od tržeb odečti nákupy pro firmu, investice a vyplacené mzdy."
+                  src={CINEMA_ASSETS + "/podnikani.webp"}
+                />
+              </div>
+              <p>Kolik? To si odhlasujte.</p>
+              <button type="button" className="turn" onClick={() => changeView("paper")}>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 1V5M12 19V23M1 12H5M19 12H23M4 4L7 7M17 17L20 20M4 20L7 17M17 7L20 4" />
+                </svg>
+                Rozsvítit
+              </button>
+            </section>
+          )}
+          {view === "paper" && (
+            <section className="paper" tabIndex={-1} data-primary aria-label="Daňový model">
+              {children}
+              <div className="paperActions">
+                <button type="button" className="ds-link" onClick={() => changeView("end")}>
+                  Zhasnout
+                </button>
+                <Link className="ds-link" href="/danova-reforma#reseni-na-dve-pohlednice">
+                  Návrh reformy →
+                </Link>
+                <Link className="ds-link" href="/danova-reforma/implementace#kalkulacka">
+                  Kalkulačka →
+                </Link>
+              </div>
+            </section>
+          )}
+        </div>
+
+        {(view === "end" || view === "paper") && (
+          <div className="now">
+            <button type="button" onClick={poster}>
+              ← Na plakát
+            </button>
+            <button type="button" onClick={() => play()}>
+              Přehrát znovu ↻
+            </button>
+          </div>
+        )}
+
+        <div className="programme">
+          <nav className="picks" aria-label="Přehrát od vybrané scény">
+            {chapters.map((item, index) => (
+              <a
+                key={item.id}
+                href={"#" + item.id}
+                className="reel"
+                aria-current={view === "film" && playing === item ? "true" : undefined}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+                  e.preventDefault();
+                  play(item);
+                }}
+              >
+                <span className="still">
+                  <Image
+                    unoptimized
+                    src={CINEMA_ASSETS + "/nahledy/" + item.id + ".webp"}
+                    alt=""
+                    width={600}
+                    height={300}
+                    style={{ objectPosition: "50% " + item.focus + "%" }}
+                  />
+                </span>
+                <span className="caption">
+                  <em aria-hidden="true">{numerals[index]}.</em>
+                  <span>
+                    <span className="sr-only">Přehrát od scény </span>
+                    {item.title}
+                  </span>
+                  <time>{timecode(lengthOf(item))}</time>
+                </span>
+              </a>
+            ))}
+          </nav>
+          <div className="note">
+            <span>
+              Satirický sestřih ze záběrů a&nbsp;hudby filmu <i>Až přijde kocour</i> (1963)
+            </span>
+            {view === "film" || view === "poster" ? (
+              <button type="button" onClick={() => finish(false)}>
+                Dvě pohlednice →
+              </button>
+            ) : (
+              <Link href="/media">Média →</Link>
+            )}
+          </div>
+        </div>
+        <noscript>
+          <p>Pro přehrávání zapněte JavaScript.</p>
+        </noscript>
+      </article>
+    </div>
+  );
+}

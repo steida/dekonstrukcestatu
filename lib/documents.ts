@@ -3,6 +3,8 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
+import { CINEMA_ASSETS, CINEMA_PATH } from "./cinema.ts";
+
 export interface SchemaEntityRef {
   "@type": "Thing" | "Organization" | "Person" | "CreativeWork" | "Report";
   "@id"?: string;
@@ -992,8 +994,20 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: DEFAULT_OG_ALT,
     isoDate: "2026-11-24",
-    modifiedIsoDate: "2026-11-30",
+    modifiedIsoDate: "2026-12-22",
     sitemapPriority: 0.8,
+    llmsSection: "main",
+  },
+  {
+    url: CINEMA_PATH,
+    title: "Daně na dvě pohlednice – filmová satira",
+    description:
+      "Satirický sestřih ze záběrů a hudby filmu Až přijde kocour (1963). Devět krátkých scén – kdo nakonec zaplatí daň z jachet?",
+    ogImage: `${CINEMA_ASSETS}/plakat.jpg`,
+    ogImageAlt: "Daně na dvě pohlednice. Diana drží kocoura v bílých brýlích.",
+    isoDate: "2026-12-22",
+    modifiedIsoDate: "2026-12-22",
+    sitemapPriority: 0.7,
     llmsSection: "main",
   },
   {

@@ -25,6 +25,7 @@
 - [Blog](https://www.dekonstrukcestatu.cz/blog): Eseje, forenzní pitvy studií a fact-checky o daních, dotacích, regulacích a složitosti státu.
 - [O autorovi & Press Kit](https://www.dekonstrukcestatu.cz/o-autorovi): Zakladatel think-tanku Dekonstrukce státu, ekonom, programátor a tvůrce local-first platformy Evolu. Bio, kontakty a podklady pro média a debaty.
 - [Média, rozhovory a přednášky](https://www.dekonstrukcestatu.cz/media): Debaty, rozhovory a přednášky (DVTV, BTC Prague, ChainCamp aj.) o dekonstrukci státu, daních, demonopolizaci a bitcoinu.
+- [Daně na dvě pohlednice – filmová satira](https://www.dekonstrukcestatu.cz/media/dane-na-dve-pohlednice): Satirický sestřih ze záběrů a hudby filmu Až přijde kocour (1963). Devět krátkých scén – kdo nakonec zaplatí daň z jachet?
 - [Podpora](https://www.dekonstrukcestatu.cz/podpora): Bez dotací, grantů a veřejných zakázek. Práci Dekonstrukce státu můžete podpořit dobrovolným bankovním převodem nebo přes QR Platbu.
 - [Manifest dekonstrukce státu (návrh)](https://www.dekonstrukcestatu.cz/manifest): První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny 🙃. O problému složitosti státu a jeho dekonstrukci.
 

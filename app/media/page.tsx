@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { MediaStreamItem } from "@/components/MediaStreamItem";
+import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
+import styles from "./media.module.css";
 
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/media"));
 
@@ -27,6 +30,29 @@ export default function MediaPage() {
           jednoduchost, demonopolizace a zdravé peníze.
         </p>
       </header>
+
+      <section id="kino" className="ds-section--compact">
+        <div className="ds-group-head">
+          <h2 className="ds-eyebrow">Kino a&nbsp;video</h2>
+        </div>
+        <Link href={CINEMA_PATH} className={styles.feature}>
+          <span className={styles.thumb}>
+            <Image
+              src={`${CINEMA_ASSETS}/nahledy/koruna.webp`}
+              width={600}
+              height={300}
+              unoptimized
+              alt=""
+            />
+          </span>
+          <div>
+            <p className="ds-meta">Filmová satira · 9 scén · 2:48</p>
+            <h3 className="ds-h3">
+              Daně na dvě pohlednice <span aria-hidden="true">→</span>
+            </h3>
+          </div>
+        </Link>
+      </section>
 
       {UPCOMING_TALKS.length > 0 && (
         <section id="nadchazejici" className="ds-section--compact">
