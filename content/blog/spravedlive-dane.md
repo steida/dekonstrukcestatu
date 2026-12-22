@@ -60,7 +60,9 @@ Ve volbách 2021 postavila ČSSD (Jan Hamáček, Jana Maláčová) kampaň *Spra
 
 Poslední inkarnace „spravedlivých daní“ je z daňové dílny **STAN**. Jejich daňová reforma vyzobává dílčí záplaty z 224stránkového balíku záplat známého jako [*Chytřejší daně*](/blog/zjednodusovaci-a-komplikatori). Zaregistroval jsem, že spojení „spravedlivé daně“ měl jejich poslanec a stínový ministr pro daně a podnikání Jan Papajanovský v biu na X (teď už ne) a ohánějí se tím i další poslanci hnutí. Hrozně mě zajímalo, co za tím je – a pak jsem zjistil, že z *Chytřejších daní* přebírají celé věty i nápady.¹⁶
 
-Proč o tom vůbec píšu? Doména `spravedlivedane.cz` byla volná, tak jsem si ji uzmul – ale jestli o ni STAN má zájem, rád jim ji přenechám. Pokud ne, časem tam dám filozoficko-moralistický obsah o spravedlnosti daní (nebo tam prostě jen napíšu, že daně jsou krádež).
+Škoda jen, že v parlamentu nesedí esteticky založená strana, která by navrhovala [krásné daně](/blog/dane-typografie-a-maly-princ) (když už máme daně spravedlivé a chytré).
+
+Proč o tom vůbec píšu? Doména `spravedlivedane.cz` byla volná, tak jsem si ji uzmul – ale jestli o ni STAN má zájem, rád jim ji přenechám. Pokud ne, časem tam dám filozoficko-moralistický obsah o spravedlnosti daní (nebo tam prostě jen napíšu, že ~~daně jsou krádež~~ nejsou konsensuální).
 
 ---
 
