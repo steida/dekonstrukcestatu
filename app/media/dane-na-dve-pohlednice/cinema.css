@@ -167,6 +167,19 @@
   height: auto;
 }
 .ds-cinema .film {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  background: #000;
+}
+.ds-cinema .film .startCover {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  pointer-events: none;
   background: #000;
 }
 .ds-cinema .film:focus {
@@ -596,13 +609,11 @@
   text-underline-offset: 0.2em;
 }
 .ds-cinema .film:fullscreen {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  grid-template-rows: minmax(0, 1fr);
 }
 .ds-cinema .film:fullscreen video {
   min-height: 0;
-  flex: 1;
+  height: 100%;
 }
 .ds-cinema
   :is(

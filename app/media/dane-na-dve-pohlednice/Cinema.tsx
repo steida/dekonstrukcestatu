@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { CINEMA_ASSETS } from "@/lib/cinema";
 import {
   chapters,
@@ -105,7 +113,7 @@ function Controls({
     onSeek(clamped);
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const movie = movieRef.current;
     const screen = movie?.parentElement;
     if (!movie || !screen) return;
@@ -114,6 +122,12 @@ function Controls({
         latestTimeRef.current = movie.currentTime;
         setElapsed(movie.currentTime);
       }
+    };
+    const onDirectSeek = (event: Event) => {
+      const target = (event as CustomEvent<number>).detail;
+      if (typeof target !== "number") return;
+      latestTimeRef.current = target;
+      setElapsed(target);
     };
     const playback = () => setPaused(movie.paused);
     const sound = () => setMuted(movie.muted);
@@ -204,7 +218,9 @@ function Controls({
     playback();
     tracks();
     movie.addEventListener("timeupdate", clock);
+    movie.addEventListener("seeking", clock);
     movie.addEventListener("seeked", clock);
+    movie.addEventListener("ds:seek", onDirectSeek);
     movie.addEventListener("play", playback);
     movie.addEventListener("pause", playback);
     movie.addEventListener("volumechange", sound);
@@ -218,7 +234,9 @@ function Controls({
     window.addEventListener("pointercancel", onScrubEnd);
     return () => {
       movie.removeEventListener("timeupdate", clock);
+      movie.removeEventListener("seeking", clock);
       movie.removeEventListener("seeked", clock);
+      movie.removeEventListener("ds:seek", onDirectSeek);
       movie.removeEventListener("play", playback);
       movie.removeEventListener("pause", playback);
       movie.removeEventListener("volumechange", sound);
@@ -394,7 +412,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
   const [selected, setSelected] = useState<Scene>();
   const [playing, setPlaying] = useState<Scene>();
   const [startTime, setStartTime] = useState(POSTER_FRAME / FPS);
-  const [playSeq, setPlaySeq] = useState(0);
+  const [showCover, setShowCover] = useState(false);
   const [focusSeq, setFocusSeq] = useState(0);
   const [muted, setMuted] = useState(false);
   const [error, setError] = useState(false);
@@ -412,6 +430,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
     if (next !== "film") {
       pendingSeekRef.current = null;
       scrubbingRef.current = false;
+      setShowCover(false);
       exitFullscreenPromiseRef.current = leaveFullscreen(programRef.current);
       programRef.current?.pause();
     }
@@ -495,6 +514,32 @@ export function Cinema({ children, className }: { children: ReactNode; className
     if (track) track.mode = "showing";
   }, [captionError]);
 
+  useLayoutEffect(() => {
+    const movie = programRef.current;
+    if (!movie || view !== "film" || !showCover || error) return;
+    let raf = 0;
+    const reveal = () => {
+      if (!movie.seeking && movie.readyState >= 2) setShowCover(false);
+    };
+    const afterPaint = () => {
+      if (movie.seeking || movie.readyState < 2) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        raf = requestAnimationFrame(reveal);
+      });
+    };
+    movie.addEventListener("seeked", afterPaint);
+    movie.addEventListener("loadeddata", afterPaint);
+    movie.addEventListener("playing", afterPaint);
+    afterPaint();
+    return () => {
+      cancelAnimationFrame(raf);
+      movie.removeEventListener("seeked", afterPaint);
+      movie.removeEventListener("loadeddata", afterPaint);
+      movie.removeEventListener("playing", afterPaint);
+    };
+  }, [view, showCover, error]);
+
   // Move focus after React commits the new view and any fullscreen transition settles.
   useEffect(() => {
     if (focusSeq === 0) return;
@@ -529,6 +574,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
       if (!match && window.location.hash) return;
       pendingSeekRef.current = null;
       scrubbingRef.current = false;
+      setShowCover(false);
       exitFullscreenPromiseRef.current = leaveFullscreen(programRef.current);
       programRef.current?.pause();
       setSelected(match);
@@ -549,6 +595,17 @@ export function Cinema({ children, className }: { children: ReactNode; className
   function poster() {
     storeScene();
     changeView("poster");
+    // Prepare the poster frame while the poster is visible, if already buffered.
+    const movie = programRef.current;
+    const target = POSTER_FRAME / FPS;
+    if (movie && !movie.error && movie.readyState >= 1) {
+      for (let i = 0; i < movie.buffered.length; i++) {
+        if (movie.buffered.start(i) <= target && target < movie.buffered.end(i)) {
+          movie.currentTime = target;
+          break;
+        }
+      }
+    }
   }
 
   function play(scene?: Scene, resumeAt?: number) {
@@ -557,11 +614,12 @@ export function Cinema({ children, className }: { children: ReactNode; className
     const target = resumeAt ?? (scene?.frame ?? POSTER_FRAME) / FPS;
     lastKnownTimeRef.current = target;
     setError(false);
+    setShowCover(view !== "film");
     movie.controls = false;
     storeScene(scene);
     setPlaying(scene ?? chapters[0]);
     setStartTime(target);
-    setPlaySeq((n) => n + 1);
+    movie.dispatchEvent(new CustomEvent("ds:seek", { detail: target }));
     changeView("film");
     if (movie.error) movie.load();
     if (movie.readyState >= 1) {
@@ -689,9 +747,19 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 label="Česky"
               />
             </video>
+            {view === "film" && showCover && !error && (
+              <Image
+                unoptimized
+                loading="eager"
+                className="startCover"
+                width={1600}
+                height={800}
+                src={CINEMA_ASSETS + "/cover.webp"}
+                alt=""
+              />
+            )}
             {view === "film" && (
               <Controls
-                key={playSeq}
                 movieRef={programRef}
                 duration={programSeconds}
                 startTime={startTime}
