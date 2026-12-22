@@ -1706,7 +1706,7 @@ Nejjednodušší model placení daní, kterému by rozuměl opravdu každý, vyp
 
 Člověk dostane peníze – do určité částky **X** ročně neplatí nic, a z každé koruny nad ní je „boháč“ a odvede **Y %** státu. Nic jiného neexistuje. Žádná firemní daň (firma je právní fikce, existují jen lidé¹), žádná DPH, žádné rádoby „pojistné“, žádná daň z práva na život (nemovitosti, majetek), ze smrti (dědická), z nemoci (tabák), z radosti ze života (alkohol) a už vůbec ne daň z toho, že jsi blbec, který neumí optimalizovat.
 
-A ne – státu nebude chybět ani koruna. Všechny dnešní skryté daně a odvody se jen slijí do dvou viditelných knoflíků: **X** a **Y %** určují, kolik stát přerozdělí i jak moc pomůže chudým – kdo jim chce nechat víc, zvedne **X** a posune výš **Y %** pro ostatní. Stejná dvě čísla tak stačí pravici i levici.
+A ne – státu nemusí chybět ani koruna. Všechny dnešní skryté daně a odvody se jen slijí do dvou viditelných knoflíků: **X** a **Y %** určují, kolik stát přerozdělí i [jak moc pomůže chudým](https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy#rovna-dan-s-nezdanitelnym-minimem-uz-progresivni-je) – kdo jim chce nechat víc, zvedne **X** a posune výš **Y %** pro ostatní. Stejná dvě čísla tak stačí pravici i levici.
 
 Tenhle model je krásně jednoduchý, avšak opomněli jsme jednu věc: **náklady**.
 
