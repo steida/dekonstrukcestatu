@@ -376,8 +376,7 @@
 }
 
 .ds-pc-step-btn:not(:disabled, [aria-disabled="true"]):active {
-  color: var(--accent);
-  background-color: var(--accent-soft);
+  background-color: color-mix(in srgb, var(--ink) 10%, var(--surface));
   transition-duration: 0s;
 }
 
@@ -818,19 +817,6 @@
   transition-duration: 0s;
 }
 
-.ds-calc__mobile-param-btn:active .ds-calc__mobile-param-chev {
-  color: var(--b-blue);
-}
-
-.ds-calc__mobile-param-btn[aria-expanded="true"]:active {
-  background-color: var(--accent-soft);
-  transition-duration: 0s;
-}
-
-.ds-calc__mobile-param-btn[aria-expanded="true"]:active .ds-calc__mobile-param-chev {
-  color: var(--accent);
-}
-
 .ds-calc__mobile-param-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
@@ -955,17 +941,6 @@
 
 .ds-calc__mobile-chip:active {
   background-color: var(--b-blue-tint);
-  transition-duration: 0s;
-}
-
-.ds-calc__mobile-chip.ds-calc__mobile-chip--active:active {
-  background-color: color-mix(in srgb, var(--b-blue) 26%, var(--surface));
-  transition-duration: 0s;
-}
-
-.ds-calc__mobile-chip.ds-calc__mobile-chip--active:active
-  :is(.ds-calc__mobile-chip-label, .ds-calc__mobile-chip-val) {
-  color: var(--ink);
   transition-duration: 0s;
 }
 
@@ -1143,18 +1118,6 @@
   background-color: var(--b-blue-tint);
   color: var(--b-blue);
   box-shadow: inset 0 0 0 1px var(--b-blue);
-  transition-duration: 0s;
-}
-
-.ds-calc__seg-btn--active:active {
-  background-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-  transition-duration: 0s;
-}
-
-.ds-calc__seg-btn--blue.ds-calc__seg-btn--active:active {
-  background-color: color-mix(in srgb, var(--b-blue) 80%, var(--ink));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b-blue) 80%, var(--ink));
   transition-duration: 0s;
 }
 
@@ -1486,12 +1449,8 @@
 }
 
 .ds-calc__row-btn:active {
-  color: var(--accent);
+  color: var(--b-blue);
   transition-duration: 0s;
-}
-
-.ds-calc__row-btn:active .ds-calc__row-expand-icon {
-  color: var(--accent);
 }
 
 .ds-calc__row-note {
@@ -1721,13 +1680,6 @@
   transition-duration: 0s;
 }
 
-.ds-calc__scenario-btn--active:active {
-  box-shadow: inset 0 0 0 2px var(--b-blue);
-  background-color: color-mix(in srgb, var(--b-blue) 26%, var(--surface));
-  color: var(--ink);
-  transition-duration: 0s;
-}
-
 @media (max-width: 28em) {
   .ds-calc__politician-guide {
     padding-inline: 0.75rem;
@@ -1911,13 +1863,8 @@
 
 .ds-calc__summary:active,
 .ds-calc__details[open] > .ds-calc__summary:active {
-  background-color: color-mix(in srgb, var(--accent) 12%, var(--surface));
-  color: var(--accent);
+  background-color: color-mix(in srgb, var(--ink) 10%, var(--surface));
   transition-duration: 0s;
-}
-
-.ds-calc__summary:active .ds-calc__chev {
-  color: var(--accent);
 }
 
 .ds-calc__details[open] > .ds-calc__summary .ds-calc__chev {
