@@ -72,9 +72,8 @@ export function getGridEnabledSnapshot(): boolean {
   return getClientGridState().enabled;
 }
 
-function updateGridState(updater: (prev: GridState) => GridState): void {
+function setGridState(next: GridState): void {
   const prev = getClientGridState();
-  const next = updater(prev);
   if (next.enabled === prev.enabled && next.mode === prev.mode && next.columns === prev.columns) {
     return;
   }
@@ -82,6 +81,10 @@ function updateGridState(updater: (prev: GridState) => GridState): void {
   for (const listener of stateListeners) {
     listener();
   }
+}
+
+function updateGridState(updater: (prev: GridState) => GridState): void {
+  setGridState(updater(getClientGridState()));
 }
 
 function toggleGridState(): void {
@@ -109,6 +112,27 @@ export const GridOverlay: FC = () => {
   useEffect(() => {
     writeStoredState(state);
   }, [state]);
+
+  // Chrome can render a page before it is opened, and Back can bring one from the
+  // browser's memory. Both may hold a grid state older than the last toggle.
+  useEffect(() => {
+    const onPrerenderingChange = () => {
+      const next = readInitialState();
+      setGridState(next);
+      // What a prerendered page stored before it was opened is thrown away.
+      writeStoredState(next);
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setGridState(readStoredState());
+    };
+
+    document.addEventListener("prerenderingchange", onPrerenderingChange);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      document.removeEventListener("prerenderingchange", onPrerenderingChange);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
 
   // Mirror enabled state onto <body> so CSS targets body[data-grid-enabled]
   // instead of expensive global body:has([data-grid-overlay-root]) selectors.

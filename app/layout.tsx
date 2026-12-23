@@ -65,6 +65,24 @@ export const metadata: Metadata = {
   },
 };
 
+// The browser preloads internal links itself, so plain <a> stays fast.
+// Chrome prerenders the page, Safari only prefetches its HTML.
+const speculationRule = {
+  where: {
+    and: [
+      { href_matches: "/*" },
+      // Paths with a dot are files (rss.xml, images), not pages.
+      { not: { href_matches: "/*.*" } },
+    ],
+  },
+  eagerness: "moderate",
+};
+
+const speculationRules = JSON.stringify({
+  prefetch: [speculationRule],
+  prerender: [speculationRule],
+});
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -83,6 +101,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <SiteFooter />
         </Providers>
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
       </body>
     </html>
   );
