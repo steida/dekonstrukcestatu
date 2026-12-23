@@ -62,7 +62,6 @@ import type {
   HighlightedModelSourceFile,
   ModelSourceMeta,
 } from "@/lib/tax-reform-model/source-code";
-import "./TaxReformCalculator.css";
 
 export interface TaxReformCalculatorProps {
   modelMeta: ModelSourceMeta;

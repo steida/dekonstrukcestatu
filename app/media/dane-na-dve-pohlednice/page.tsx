@@ -5,7 +5,6 @@ import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { Cinema } from "./Cinema";
-import "./cinema.css";
 
 const baskervville = Baskervville({
   subsets: ["latin", "latin-ext"],

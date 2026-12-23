@@ -56,7 +56,7 @@ export default function HomePage() {
           <span className="ds-hero__portrait-frame">
             <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--light">
               <source
-                media="(max-width: 63.99em)"
+                media="(width < 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               />
               <img
@@ -71,7 +71,7 @@ export default function HomePage() {
             </picture>
             <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--dark">
               <source
-                media="(max-width: 63.99em)"
+                media="(width < 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               />
               <img

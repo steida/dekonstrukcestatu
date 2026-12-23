@@ -5,7 +5,7 @@ import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DEFAULT_OG_ALT, DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_URL } from "@/lib/documents";
-import "./globals.css";
+import "./design.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"],

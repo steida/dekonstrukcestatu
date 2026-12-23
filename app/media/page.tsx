@@ -7,7 +7,6 @@ import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
-import styles from "./media.module.css";
 
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/media"));
 
@@ -34,8 +33,8 @@ export default function MediaPage() {
         <div className="ds-group-head">
           <h2 className="ds-eyebrow">Kino a&nbsp;video</h2>
         </div>
-        <a href={CINEMA_PATH} className={styles.feature}>
-          <span className={styles.thumb}>
+        <a href={CINEMA_PATH} className="ds-media-feature">
+          <span className="ds-media-thumb">
             <Image
               src={`${CINEMA_ASSETS}/nahledy/koruna.webp`}
               width={600}
