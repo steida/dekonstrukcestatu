@@ -171,9 +171,9 @@ ${PITVA_PAQ_CHAPTERS.map((chapter) => formatBullet(chapter.title, chapter.url, c
 
 ${formatBullet(DANOVA_REFORMA_DOC.title, DANOVA_REFORMA_DOC.url, DANOVA_REFORMA_DOC.description)}
 ${formatBullet(DOPLNENI_DOC.title, DOPLNENI_DOC.url, DOPLNENI_DOC.description)}
+${formatBullet(implementacePage.title, implementacePage.url, implementacePage.description)}
 ${formatBullet(vyzkumIndexPage.title, vyzkumIndexPage.url, vyzkumIndexPage.description)}
 ${VYZKUM_HR_STUDIES.map((study) => formatBullet(`${study.code} – ${study.title}`, study.url, study.description, "  ")).join("\n")}
-${formatBullet(implementacePage.title, implementacePage.url, implementacePage.description)}
 `;
 
 // Dynamically count unique indexed site pages linked in llms.txt
