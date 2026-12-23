@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { Cz } from "@/components/Cz";
+import { DanovaReformaLead } from "@/components/DanovaReformaLead";
+import { DocRevisions } from "@/components/DocRevisions";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TaxSubNav } from "@/components/TaxSubNav";
@@ -18,6 +19,7 @@ import {
 } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
+import { getRevisionsForUrl } from "@/lib/revisions";
 
 const RELATED_BLOG_DOCS = [
   DANOVA_PASMA_DOC,
@@ -37,6 +39,8 @@ export default async function DanovaReformaPage() {
   const parts = html.split(/<!--\s*TWO_POSTCARDS\s*-->/);
   if (parts.length !== 2) throw new Error("Expected exactly one TWO_POSTCARDS marker");
   const [htmlBefore, htmlAfter] = parts;
+
+  const hasRevisions = getRevisionsForUrl(DANOVA_REFORMA_DOC.url).length > 0;
 
   const page = (
     <div className="ds-page">
@@ -70,6 +74,7 @@ export default async function DanovaReformaPage() {
           lead={<DanovaReformaLead />}
           isoDate={DANOVA_REFORMA_DOC.isoDate}
           modifiedIsoDate={DANOVA_REFORMA_DOC.modifiedIsoDate}
+          revisionsHref={hasRevisions ? "#zmeny" : undefined}
           readingMinutes={readingMinutes}
         />
 
@@ -99,7 +104,7 @@ export default async function DanovaReformaPage() {
             <a href="/danova-reforma/doplneni" className="ds-tile">
               <div className="ds-eyebrow">Doplnění #1–#10</div>
               <div className="ds-tile__title ds-bl">
-                Odpovědi na námitky z diskuse <span aria-hidden="true">→</span>
+                Odpovědi na námitky z diskuse&#160;<span aria-hidden="true">→</span>
               </div>
             </a>
 
@@ -107,7 +112,7 @@ export default async function DanovaReformaPage() {
               <div className="ds-eyebrow">{VYZKUM_HR_STUDIES.length} podkladových studií</div>
               <div className="ds-tile__title ds-bl">
                 Výzkum Hall–Rabushka (01–
-                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}){" "}
+                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
                 <span aria-hidden="true">→</span>
               </div>
             </a>
@@ -122,12 +127,14 @@ export default async function DanovaReformaPage() {
               <a key={doc.url} href={doc.url} className="ds-tile">
                 <div className="ds-eyebrow">{doc.category}</div>
                 <div className="ds-tile__title ds-bl">
-                  {doc.shortTitle} <span aria-hidden="true">→</span>
+                  {doc.shortTitle}&#160;<span aria-hidden="true">→</span>
                 </div>
               </a>
             ))}
           </div>
         </nav>
+
+        <DocRevisions url={DANOVA_REFORMA_DOC.url} filePath={DANOVA_REFORMA_DOC.filePath} />
 
         <ArticleFooterCta />
       </article>

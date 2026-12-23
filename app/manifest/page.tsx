@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { BottomNav } from "@/components/BottomNav";
+import { DocRevisions } from "@/components/DocRevisions";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { getStaticPageMeta } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
+
+const MANIFEST_META = getStaticPageMeta("/manifest");
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/manifest",
@@ -9,7 +13,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.",
   type: "article",
-  publishedTime: "2020-09-01",
+  publishedTime: MANIFEST_META.isoDate,
+  modifiedTime: MANIFEST_META.modifiedIsoDate,
   image: "/images/og-default.png",
   imageAlt: "Manifest dekonstrukce státu (návrh) — Daniel Steigerwald",
 });
@@ -24,7 +29,8 @@ export default function ManifestPage() {
           title: "Manifest dekonstrukce státu (návrh)",
           description:
             "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.",
-          datePublished: "2020-09-01",
+          datePublished: MANIFEST_META.isoDate,
+          dateModified: MANIFEST_META.modifiedIsoDate,
           image: "/images/og-default.png",
           breadcrumbs: [
             { name: "Domů", path: "/" },
@@ -327,6 +333,8 @@ export default function ManifestPage() {
             <li>Co patří do manifestu a co ne (vyžaduje další výzkum).</li>
           </ul>
         </div>
+
+        <DocRevisions url={MANIFEST_META.url} filePath="app/manifest/page.tsx" />
 
         <BottomNav
           prev={{ href: "/", label: "Zpět na úvod" }}

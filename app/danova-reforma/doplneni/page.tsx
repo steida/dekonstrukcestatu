@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
 import { BottomNav } from "@/components/BottomNav";
+import { DocRevisions } from "@/components/DocRevisions";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { DOPLNENI_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
+import { getRevisionsForUrl } from "@/lib/revisions";
 
 export const metadata: Metadata = buildDocMetadata(DOPLNENI_DOC);
 
@@ -20,6 +22,7 @@ export default async function DoplneniPage() {
   });
 
   const supplements = toc.filter((item) => item.level === 2 && /^\d+$/.test(item.id));
+  const hasRevisions = getRevisionsForUrl(DOPLNENI_DOC.url).length > 0;
 
   return (
     <div className="ds-page">
@@ -41,6 +44,7 @@ export default async function DoplneniPage() {
           title={DOPLNENI_DOC.title}
           isoDate={DOPLNENI_DOC.isoDate}
           modifiedIsoDate={DOPLNENI_DOC.modifiedIsoDate}
+          revisionsHref={hasRevisions ? "#zmeny" : undefined}
           readingMinutes={readingMinutes}
         />
 
@@ -62,6 +66,8 @@ export default async function DoplneniPage() {
         )}
 
         <div className="ds-prose" dangerouslySetInnerHTML={{ __html: html }} />
+
+        <DocRevisions url={DOPLNENI_DOC.url} filePath={DOPLNENI_DOC.filePath} />
 
         <BottomNav
           prev={{ href: "/danova-reforma", label: "Zpět na daňovou reformu" }}

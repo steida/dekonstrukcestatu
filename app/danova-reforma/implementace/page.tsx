@@ -4,11 +4,10 @@ import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
 import { Cz } from "@/components/Cz";
 import { DanoveTokyDiagram } from "@/components/DanoveTokyDiagram";
+import { DocRevisions } from "@/components/DocRevisions";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { TaxReformCalculator } from "@/components/TaxReformCalculator";
 import { TaxSubNav } from "@/components/TaxSubNav";
-import { MACRO_2026 } from "@/lib/tax-reform-model";
-import { getModelSourceMeta } from "@/lib/tax-reform-model/source-code";
 import {
   CITATION_HALL_RABUSHKA,
   DANOVA_REFORMA_DOC,
@@ -23,6 +22,9 @@ import {
   type IntroBlock,
 } from "@/lib/implementace-content";
 import { buildStaticPageMetadata } from "@/lib/metadata";
+import { getGithubFileHistoryUrl, getRevisionsForUrl, GITHUB_REPO_URL } from "@/lib/revisions";
+import { MACRO_2026 } from "@/lib/tax-reform-model";
+import { getModelSourceMeta } from "@/lib/tax-reform-model/source-code";
 
 const PAGE_META = getStaticPageMeta("/danova-reforma/implementace");
 
@@ -184,6 +186,7 @@ export default function ImplementacePage() {
             title={PAGE_META.title}
             isoDate={PAGE_META.isoDate}
             modifiedIsoDate={PAGE_META.modifiedIsoDate}
+            revisionsHref={getRevisionsForUrl(PAGE_META.url).length > 0 ? "#zmeny" : undefined}
             readingMinutes={getImplementaceReadingMinutes()}
           />
 
@@ -293,6 +296,28 @@ export default function ImplementacePage() {
               ))}
             </ol>
           </section>
+
+          <DocRevisions
+            url={PAGE_META.url}
+            historyLinks={[
+              {
+                label: "text stránky (od 17. 12.)",
+                href: getGithubFileHistoryUrl("lib/implementace-content.ts"),
+              },
+              {
+                label: "výpočetní model",
+                href: getGithubFileHistoryUrl("lib/tax-reform-model"),
+              },
+              {
+                label: "kalkulačka",
+                href: getGithubFileHistoryUrl("components/TaxReformCalculator.tsx"),
+              },
+              {
+                label: "celý repozitář",
+                href: `${GITHUB_REPO_URL}/commits/main`,
+              },
+            ]}
+          />
 
           {/* Cross-navigation within the tax reform and related essays */}
           <nav aria-label="Pokračujte hlouběji" className="ds-continuation no-print">

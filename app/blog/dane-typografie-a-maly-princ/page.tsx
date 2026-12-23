@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BlogEssayNav } from "@/components/PrevNextNav";
 import { DiagramFigure } from "@/components/DiagramFigure";
+import { DocRevisions } from "@/components/DocRevisions";
 import { GridToggleButton } from "@/components/GridToggleButton";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { TableOfContents } from "@/components/TableOfContents";
 import { DANE_TYPOGRAFIE_DIAGRAMS } from "@/lib/diagram-specs";
 import { readDiagramSvg, splitArticleSegments } from "@/lib/diagrams";
 import { DANE_TYPOGRAFIE_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
+import { getRevisionsForUrl } from "@/lib/revisions";
 
 export const metadata: Metadata = buildDocMetadata(DANE_TYPOGRAFIE_DOC);
 
@@ -54,6 +56,9 @@ export default async function BlogDaneTypografieMalyPrincPage() {
             title={DANE_TYPOGRAFIE_DOC.title}
             isoDate={DANE_TYPOGRAFIE_DOC.isoDate}
             modifiedIsoDate={DANE_TYPOGRAFIE_DOC.modifiedIsoDate}
+            revisionsHref={
+              getRevisionsForUrl(DANE_TYPOGRAFIE_DOC.url).length > 0 ? "#zmeny" : undefined
+            }
             readingMinutes={readingMinutes}
           />
           <TableOfContents items={toc} />
@@ -94,6 +99,8 @@ export default async function BlogDaneTypografieMalyPrincPage() {
         })}
 
         <div className="ds-narrow">
+          <DocRevisions url={DANE_TYPOGRAFIE_DOC.url} filePath={DANE_TYPOGRAFIE_DOC.filePath} />
+
           <BlogEssayNav currentUrl={DANE_TYPOGRAFIE_DOC.url} />
 
           <ArticleFooterCta />

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BlogEssayNav } from "@/components/PrevNextNav";
 import { DiagramFigure } from "@/components/DiagramFigure";
+import { DocRevisions } from "@/components/DocRevisions";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { TableOfContents } from "@/components/TableOfContents";
 import { PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS } from "@/lib/diagram-specs";
 import { splitArticleSegments } from "@/lib/diagrams";
 import { PROC_STAT_DANI_UZ_ZDANENE_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
+import { getRevisionsForUrl } from "@/lib/revisions";
 
 export const metadata: Metadata = buildDocMetadata(PROC_STAT_DANI_UZ_ZDANENE_DOC);
 
@@ -42,6 +44,11 @@ export default async function BlogProcStatDaniUzZdanenePage() {
             title={PROC_STAT_DANI_UZ_ZDANENE_DOC.title}
             isoDate={PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate}
             modifiedIsoDate={PROC_STAT_DANI_UZ_ZDANENE_DOC.modifiedIsoDate}
+            revisionsHref={
+              getRevisionsForUrl(PROC_STAT_DANI_UZ_ZDANENE_DOC.url).length > 0
+                ? "#zmeny"
+                : undefined
+            }
             readingMinutes={readingMinutes}
           />
 
@@ -71,6 +78,11 @@ export default async function BlogProcStatDaniUzZdanenePage() {
         })}
 
         <div className="ds-narrow">
+          <DocRevisions
+            url={PROC_STAT_DANI_UZ_ZDANENE_DOC.url}
+            filePath={PROC_STAT_DANI_UZ_ZDANENE_DOC.filePath}
+          />
+
           <BlogEssayNav currentUrl={PROC_STAT_DANI_UZ_ZDANENE_DOC.url} />
 
           <ArticleFooterCta />
