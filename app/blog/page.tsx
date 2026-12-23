@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BlogStreamItem } from "@/components/BlogStreamItem";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -23,7 +22,6 @@ export default function BlogPage() {
         <p className="ds-eyebrow">Eseje, audity a komentáře</p>
         <div className="ds-page-head__row">
           <h1 className="ds-h1">Blog</h1>
-          {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed in public/, not a Next.js route */}
           <a href="/rss.xml" className="ds-btn-sm">
             RSS kanál
           </a>
@@ -31,9 +29,9 @@ export default function BlogPage() {
         <p className="ds-lead ds-lead--muted">
           Průběžné eseje, forenzní pitvy cizích studií a fact-checky k aktuálním návrhům. Hlavní
           programové a výzkumné texty najdete v sekci{" "}
-          <Link href="/publikace" className="ds-link">
+          <a href="/publikace" className="ds-link">
             Publikace
-          </Link>
+          </a>
           .
         </p>
       </header>
@@ -50,12 +48,12 @@ export default function BlogPage() {
                 <ul className="ds-tile-grid ds-tile-grid--3">
                   {PITVA_PAQ_CHAPTERS.map((chapter) => (
                     <li key={chapter.url}>
-                      <Link href={chapter.url} className="ds-tile">
+                      <a href={chapter.url} className="ds-tile">
                         <div className="ds-tile__title ds-bl">
                           <span className="ds-tile__code">{chapter.code}</span>
                           {chapter.shortTitle}
                         </div>
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>

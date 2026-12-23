@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
@@ -33,9 +32,9 @@ export default function VyzkumIndexPage() {
           případy, zkušenosti ze světa, makroekonomické propočty pro Českou republiku v rámci EU,
           nejsilnější verze kritiky a analýza DPH v mezinárodním obchodě. Živý model pro Česko 2026
           se všemi sedmi čísly a dopady na domácnosti najdete v{" "}
-          <Link href="/danova-reforma/implementace#kalkulacka" className="ds-link">
+          <a href="/danova-reforma/implementace#kalkulacka" className="ds-link">
             interaktivní kalkulačce
-          </Link>
+          </a>
           .
         </p>
       </header>
@@ -48,17 +47,17 @@ export default function VyzkumIndexPage() {
             </div>
             <article className="ds-numbered-item__body">
               <h2 className="ds-h2">
-                <Link href={study.url} className="ds-title-link">
+                <a href={study.url} className="ds-title-link">
                   <Cz>{study.title}</Cz>
-                </Link>
+                </a>
               </h2>
               <p className="ds-body">
                 <Cz>{study.description}</Cz>
               </p>
               <div className="ds-stream__links">
-                <Link href={study.url} className="ds-card__action-primary ds-bl">
+                <a href={study.url} className="ds-card__action-primary ds-bl">
                   Číst studii&#160;<span aria-hidden="true">→</span>
-                </Link>
+                </a>
               </div>
             </article>
           </li>

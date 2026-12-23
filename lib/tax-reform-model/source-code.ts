@@ -75,6 +75,8 @@ export async function loadHighlightedModelSource(
     },
     defaultColor: false,
     colorReplacements: SHIKI_COLOR_REPLACEMENTS,
+    // The default limit of 500 ms per line miscolors code when the build machine is busy.
+    tokenizeTimeLimit: 0,
   });
 
   return {

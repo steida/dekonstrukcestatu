@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { BlogStreamItem } from "@/components/BlogStreamItem";
 import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { Cz } from "@/components/Cz";
@@ -131,9 +130,9 @@ export default function HomePage() {
             <h2 className="ds-h2">Publikace</h2>
             <p className="ds-body">Hlavní programové a výzkumné texty Dekonstrukce státu.</p>
           </div>
-          <Link href="/publikace" className="ds-action-link ds-bl">
+          <a href="/publikace" className="ds-action-link ds-bl">
             Všechny publikace <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </div>
 
         <div className="ds-stack-1">
@@ -145,9 +144,9 @@ export default function HomePage() {
                   <span className="ds-meta__accent">Publikace</span>
                 </div>
                 <h3 className="ds-h2">
-                  <Link href="/danova-reforma" className="ds-title-link">
+                  <a href="/danova-reforma" className="ds-title-link">
                     Daňová reforma podle Dekonstrukce státu
-                  </Link>
+                  </a>
                 </h3>
                 <p className="ds-body">
                   <DanovaReformaLead />
@@ -155,25 +154,20 @@ export default function HomePage() {
               </div>
 
               <div className="ds-card__actions">
-                <Link href="/danova-reforma" className="ds-card__action-primary ds-bl">
+                <a href="/danova-reforma" className="ds-card__action-primary ds-bl">
                   Číst publikaci <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/danova-reforma/doplneni" className="ds-card__action-secondary ds-bl">
+                </a>
+                <a href="/danova-reforma/doplneni" className="ds-card__action-secondary ds-bl">
                   Doplnění #1–#10
-                </Link>
-                <Link href="/danova-reforma/vyzkum" className="ds-card__action-secondary ds-bl">
+                </a>
+                <a href="/danova-reforma/vyzkum" className="ds-card__action-secondary ds-bl">
                   Studie (01–
                   {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
-                </Link>
+                </a>
               </div>
             </div>
 
-            <Link
-              href="/danova-reforma"
-              className="ds-banner-link"
-              aria-hidden="true"
-              tabIndex={-1}
-            >
+            <a href="/danova-reforma" className="ds-banner-link" aria-hidden="true" tabIndex={-1}>
               <Image
                 src="/images/danova-reforma-header.webp"
                 alt="Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici"
@@ -182,7 +176,7 @@ export default function HomePage() {
                 loading="eager"
                 className="ds-banner-img"
               />
-            </Link>
+            </a>
 
             <div className="ds-card__companion">
               <div className="ds-card__companion-copy">
@@ -197,9 +191,9 @@ export default function HomePage() {
                   </Cz>
                 </p>
               </div>
-              <Link href="/danova-reforma/implementace" className="ds-card__action-primary ds-bl">
+              <a href="/danova-reforma/implementace" className="ds-card__action-primary ds-bl">
                 Číst implementaci&#160;<span aria-hidden="true">→</span>
-              </Link>
+              </a>
             </div>
           </article>
 
@@ -212,18 +206,18 @@ export default function HomePage() {
                 <span>Pracovní návrh&#160;·&#160;2020</span>
               </div>
               <h3 className="ds-h2">
-                <Link href="/manifest" className="ds-title-link">
+                <a href="/manifest" className="ds-title-link">
                   Manifest dekonstrukce státu
-                </Link>
+                </a>
               </h3>
               <p className="ds-body">
                 Proč se stát nedá řídit jedním volebním hlasem, komu stát doopravdy patří a jak jeho
                 agendy postupně vrátit občanům.
               </p>
             </div>
-            <Link href="/manifest" className="ds-card__action-primary ds-bl">
+            <a href="/manifest" className="ds-card__action-primary ds-bl">
               Číst manifest <span aria-hidden="true">→</span>
-            </Link>
+            </a>
           </article>
         </div>
       </section>
@@ -238,10 +232,9 @@ export default function HomePage() {
             </p>
           </div>
           <div className="ds-section__head-actions">
-            <Link href="/blog" className="ds-action-link ds-bl">
+            <a href="/blog" className="ds-action-link ds-bl">
               Vše na blogu <span aria-hidden="true">→</span>
-            </Link>
-            {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed in public/, not a Next.js route */}
+            </a>
             <a href="/rss.xml" className="ds-action-link ds-action-link--muted ds-bl">
               RSS
             </a>
@@ -326,7 +319,6 @@ export default function HomePage() {
                 </span>
               </li>
               <li className="ds-links-list__item ds-bl">
-                {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed in public/, not a Next.js route */}
                 <a href="/rss.xml" className="ds-links-list__a">
                   RSS kanál
                 </a>
@@ -351,9 +343,9 @@ export default function HomePage() {
               dobrovolným příspěvkem.
             </p>
           </div>
-          <Link href="/podpora" className="ds-btn">
+          <a href="/podpora" className="ds-btn">
             Podpořit mou práci <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </div>
       </section>
     </div>

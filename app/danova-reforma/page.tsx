@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
 import { DanovaReformaLead } from "@/components/DanovaReformaLead";
@@ -35,12 +34,9 @@ export default async function DanovaReformaPage() {
     { linkifyXHandles: true },
   );
 
-  // Place TwoPostcards right after "Řešení na dvě pohlednice" (before "Ankap okénko"),
-  // replacing the redundant <hr> between those two sections.
-  const splitMatch = html.match(/(?:<hr\s*\/?>\s*)?(?=<h2\b[^>]*id="ankap-ok[eé]nko)/i);
-  const splitIndex = splitMatch?.index ?? -1;
-  const htmlBefore = splitIndex > 0 ? html.slice(0, splitIndex) : html;
-  const htmlAfter = splitIndex > 0 ? html.slice(splitIndex + (splitMatch?.[0].length ?? 0)) : "";
+  const parts = html.split(/<!--\s*TWO_POSTCARDS\s*-->/);
+  if (parts.length !== 2) throw new Error("Expected exactly one TWO_POSTCARDS marker");
+  const [htmlBefore, htmlAfter] = parts;
 
   const page = (
     <div className="ds-page">
@@ -90,9 +86,9 @@ export default async function DanovaReformaPage() {
             <strong>A jak tohle provést v praxi v Česku (uvnitř EU)?</strong> Tento článek drží
             čistý model; živé pohlednice, kalkulačku sedmi čísel pro rok 2026 i zbývající právní a
             technické body najdete na stránce{" "}
-            <Link href="/danova-reforma/implementace" className="ds-link">
+            <a href="/danova-reforma/implementace" className="ds-link">
               Implementace pro Česko <span aria-hidden="true">→</span>
-            </Link>
+            </a>
           </p>
         </aside>
 
@@ -100,21 +96,21 @@ export default async function DanovaReformaPage() {
         <nav aria-label="Pokračujte hlouběji" className="ds-continuation no-print">
           <p className="ds-eyebrow">Pokračujte hlouběji</p>
           <div className="ds-tile-grid ds-tile-grid--2">
-            <Link href="/danova-reforma/doplneni" className="ds-tile">
+            <a href="/danova-reforma/doplneni" className="ds-tile">
               <div className="ds-eyebrow">Doplnění #1–#10</div>
               <div className="ds-tile__title ds-bl">
                 Odpovědi na námitky z diskuse <span aria-hidden="true">→</span>
               </div>
-            </Link>
+            </a>
 
-            <Link href="/danova-reforma/vyzkum" className="ds-tile">
+            <a href="/danova-reforma/vyzkum" className="ds-tile">
               <div className="ds-eyebrow">{VYZKUM_HR_STUDIES.length} podkladových studií</div>
               <div className="ds-tile__title ds-bl">
                 Výzkum Hall–Rabushka (01–
                 {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}){" "}
                 <span aria-hidden="true">→</span>
               </div>
-            </Link>
+            </a>
           </div>
         </nav>
 
@@ -123,12 +119,12 @@ export default async function DanovaReformaPage() {
           <p className="ds-eyebrow">Související na blogu</p>
           <div className="ds-tile-grid ds-tile-grid--2">
             {RELATED_BLOG_DOCS.map((doc) => (
-              <Link key={doc.url} href={doc.url} className="ds-tile">
+              <a key={doc.url} href={doc.url} className="ds-tile">
                 <div className="ds-eyebrow">{doc.category}</div>
                 <div className="ds-tile__title ds-bl">
                   {doc.shortTitle} <span aria-hidden="true">→</span>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </nav>

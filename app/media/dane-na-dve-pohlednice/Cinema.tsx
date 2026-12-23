@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -387,7 +386,7 @@ function Controls({
           <span className="nowSep" aria-hidden="true">
             ·
           </span>
-          <Link
+          <a
             href={current.article.href}
             className="nowRead"
             onClick={(event) => {
@@ -400,7 +399,7 @@ function Controls({
               {current.article.title}
               <span aria-hidden="true">{"\u00a0→"}</span>
             </span>
-          </Link>
+          </a>
         </div>
       </div>
     </>
@@ -585,6 +584,13 @@ export function Cinema({ children, className }: { children: ReactNode; className
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
+  // Safari would resume the film with sound when Back brings the page from memory.
+  useEffect(() => {
+    const onPageHide = () => programRef.current?.pause();
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
+  }, []);
+
   function storeScene(scene?: Scene) {
     setSelected(scene);
     const url = new URL(window.location.href);
@@ -683,7 +689,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 </time>
               </button>
             </div>
-            <Link className="exit" href="/media">
+            <a className="exit" href="/media">
               <svg
                 viewBox="0 0 24 16"
                 fill="none"
@@ -694,7 +700,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 <path d="M23 8H1.5M9 .8L1.5 8 9 15.2" />
               </svg>
               Média
-            </Link>
+            </a>
           </div>
 
           <div className="film" tabIndex={-1} hidden={view !== "film"}>
@@ -832,12 +838,12 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 <button type="button" className="ds-link" onClick={() => changeView("end")}>
                   Zhasnout
                 </button>
-                <Link className="ds-link" href="/danova-reforma#reseni-na-dve-pohlednice">
+                <a className="ds-link" href="/danova-reforma#reseni-na-dve-pohlednice">
                   Návrh reformy →
-                </Link>
-                <Link className="ds-link" href="/danova-reforma/implementace#kalkulacka">
+                </a>
+                <a className="ds-link" href="/danova-reforma/implementace#kalkulacka">
                   Kalkulačka →
-                </Link>
+                </a>
               </div>
             </section>
           )}
@@ -898,7 +904,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 Dvě pohlednice →
               </button>
             ) : (
-              <Link href="/media">Média →</Link>
+              <a href="/media">Média →</a>
             )}
           </div>
         </div>

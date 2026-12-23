@@ -1,5 +1,4 @@
 import "katex/dist/katex.min.css";
-import Link from "next/link";
 import type { FC, ReactNode } from "react";
 import { Cz } from "./Cz";
 import type { DocMeta } from "@/lib/documents";
@@ -36,9 +35,8 @@ const SidebarDocList: FC<{
       const isActive = item.url === currentUrl;
       return (
         <li key={item.url}>
-          <Link
+          <a
             href={item.url}
-            prefetch={false}
             aria-current={isActive ? "page" : undefined}
             className={item.code ? "ds-sidebar__link ds-sidebar__link--coded" : "ds-sidebar__link"}
           >
@@ -46,7 +44,7 @@ const SidebarDocList: FC<{
             <span>
               <Cz>{item.shortTitle}</Cz>
             </span>
-          </Link>
+          </a>
         </li>
       );
     })}
@@ -103,9 +101,9 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                 <Cz>{sidebarTitle}</Cz>
               </span>
               {seriesIndexHref && (
-                <Link href={seriesIndexHref} className="ds-action-link ds-bl">
+                <a href={seriesIndexHref} className="ds-action-link ds-bl">
                   Přehled
-                </Link>
+                </a>
               )}
             </div>
 
@@ -120,14 +118,13 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                   </p>
                   <ul aria-labelledby="sidebar-group-essay" className="ds-sidebar__list">
                     <li>
-                      <Link
+                      <a
                         href={essayItem.url}
-                        prefetch={false}
                         aria-current={essayItem.url === currentDoc.url ? "page" : undefined}
                         className="ds-sidebar__link"
                       >
                         <Cz>{essayItem.shortTitle}</Cz>
-                      </Link>
+                      </a>
                     </li>
                   </ul>
                 </div>
@@ -192,9 +189,8 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
             <nav aria-label={sidebarTitle} className="ds-disclosure__body">
               {essayItem && (
                 <div className="ds-sidebar__group">
-                  <Link
+                  <a
                     href={essayItem.url}
-                    prefetch={false}
                     aria-current={essayItem.url === currentDoc.url ? "page" : undefined}
                     className="ds-sidebar__link ds-sidebar__link--coded"
                   >
@@ -202,7 +198,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
                     <span>
                       <Cz>{essayItem.shortTitle}</Cz>
                     </span>
-                  </Link>
+                  </a>
                 </div>
               )}
               <SidebarDocList items={numberedItems} currentUrl={currentDoc.url} />
@@ -262,7 +258,6 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
             }
             prevLabel="Předchozí"
             nextLabel="Další"
-            nextPrefetch={false}
           />
 
           <ArticleFooterCta />

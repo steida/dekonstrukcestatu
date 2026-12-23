@@ -23,6 +23,18 @@
     }
   },
   "rules": {
+    "nextjs/no-html-link-for-pages": "off",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "next/link",
+            "message": "Use a plain <a>. The browser then restores scroll, open sections and form values on Back; the Next.js router does not."
+          }
+        ]
+      }
+    ],
     "react/react-in-jsx-scope": "off",
     "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
     "jsx-a11y/control-has-associated-label": ["error", { "depth": 3 }],

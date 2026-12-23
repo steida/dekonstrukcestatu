@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { MediaStreamItem } from "@/components/MediaStreamItem";
@@ -35,7 +34,7 @@ export default function MediaPage() {
         <div className="ds-group-head">
           <h2 className="ds-eyebrow">Kino a&nbsp;video</h2>
         </div>
-        <Link href={CINEMA_PATH} className={styles.feature}>
+        <a href={CINEMA_PATH} className={styles.feature}>
           <span className={styles.thumb}>
             <Image
               src={`${CINEMA_ASSETS}/nahledy/koruna.webp`}
@@ -51,7 +50,7 @@ export default function MediaPage() {
               Daně na dvě pohlednice <span aria-hidden="true">→</span>
             </h3>
           </div>
-        </Link>
+        </a>
       </section>
 
       {UPCOMING_TALKS.length > 0 && (
@@ -114,9 +113,9 @@ export default function MediaPage() {
               nebo se podívejte na připravené okruhy a bio v Press Kitu.
             </p>
           </div>
-          <Link href="/o-autorovi#press-kit" className="ds-btn">
+          <a href="/o-autorovi#press-kit" className="ds-btn">
             O autorovi &amp; Press Kit <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </aside>
       </section>
     </div>

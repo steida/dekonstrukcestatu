@@ -151,6 +151,30 @@ html {
   }
 }
 
+/* iOS Safari drops a sticky header for a frame or two when Back restores the
+   scroll position (https://bugs.webkit.org/show_bug.cgi?id=311418). Only there,
+   the header is fixed and body makes room for it. Below 20em the nav wraps and
+   the header grows, so it stays sticky. Remove once the bug is fixed in every
+   iOS version from browserslist. */
+@supports (-webkit-touch-callout: none) {
+  @media screen and (min-width: 20em) {
+    .ds-header {
+      position: fixed;
+      inset: 0 0 auto;
+    }
+
+    body {
+      padding-top: var(--v-3);
+    }
+  }
+
+  @media screen and (min-width: 48em) {
+    body {
+      padding-top: var(--v-2);
+    }
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

@@ -5,7 +5,6 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
-import Link from "next/link";
 import {
   type FC,
   Fragment,
@@ -486,6 +485,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   }, [mobilePickerOpen]);
 
   useEffect(() => {
+    // Back, Forward and reload restore the scroll position, so they must not scroll.
+    const [navigation] = performance.getEntriesByType(
+      "navigation",
+    ) as PerformanceNavigationTiming[];
+    const scrollToCalculator = navigation?.type === "navigate";
     const applyHash = (scrollIfPresent: boolean) => {
       const parsed = parseConfigFromHash(window.location.hash);
       if (parsed.hasParams) {
@@ -493,7 +497,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           initialHydratedHashRef.current = formatConfigToHash(parsed.config);
         }
         setConfig(parsed.config);
-        if (scrollIfPresent) {
+        if (scrollIfPresent && scrollToCalculator) {
           window.requestAnimationFrame(() => {
             document
               .getElementById("kalkulacka")
@@ -1499,12 +1503,12 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               {staticNbsp(
                 "zaplatí přesně tolik jako zaměstnanec se stejným příjmem – to není chyba, ale záměr (viz ",
               )}
-              <Link
+              <a
                 href="/blog/milionarska-dan-chudym-nepomaha-co-tedy#proc-kalkulacka-zvedla-dane-osvc-a-jednoclennym-s-r-o"
                 className="ds-link"
               >
                 {staticNbsp("Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.")}
-              </Link>
+              </a>
               {staticNbsp("). Zisk ponechaný ve firmě tabulka nepočítá – spočítáte si ho v ")}
               <a href="#calc-me-heading" className="ds-link">
                 {staticNbsp("„Jak to vyjde mně?“")}
@@ -2426,9 +2430,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           veřejných dat ČSÚ, MF ČR, Eurostatu, ČSSZ a{NBSP}VZP{NBSP}– žádný skrytý backend.
           Rozklikněte živé vzorce, přesný zdrojový kód níže nebo libovolný řádek v{NBSP}tabulce
           domácností (prameny dat jsou ve{" "}
-          <Link href="/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla" className="ds-link">
+          <a href="/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla" className="ds-link">
             studii 03
-          </Link>
+          </a>
           ).
         </p>
 

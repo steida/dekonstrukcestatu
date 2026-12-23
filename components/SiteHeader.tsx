@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FC } from "react";
 import { LogoMark } from "./LogoMark";
 import { SiteNav } from "./SiteNav";
@@ -8,10 +7,10 @@ export const SiteHeader: FC = () => (
   <header className="ds-header no-print">
     {/* Primary bar – exact 2rlh height */}
     <div className="ds-container ds-header__bar">
-      <Link href="/" data-grid-logo="true" className="ds-brand">
+      <a href="/" data-grid-logo="true" className="ds-brand">
         <LogoMark className="ds-brand__mark" />
         <span className="ds-brand__name">Dekonstrukce státu</span>
-      </Link>
+      </a>
 
       {/* Desktop navigation + theme toggle */}
       <div className="ds-header__right">

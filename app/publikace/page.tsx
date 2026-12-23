@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import {
@@ -47,9 +46,9 @@ export default function PublikacePage() {
         <p className="ds-lead ds-lead--muted">
           Hlavní programové a výzkumné texty Dekonstrukce státu – systematické návrhy, jak ubírat
           složitost státu. Kratší eseje, forenzní pitvy cizích studií a komentáře najdete na{" "}
-          <Link href="/blog" className="ds-link">
+          <a href="/blog" className="ds-link">
             Blogu
-          </Link>
+          </a>
           .
         </p>
       </header>
@@ -67,9 +66,9 @@ export default function PublikacePage() {
           {taxArticles.map((doc) => (
             <article key={doc.url} className="ds-stream__item">
               <h3 className="ds-h3">
-                <Link href={doc.url} className="ds-title-link">
+                <a href={doc.url} className="ds-title-link">
                   {doc.title}
-                </Link>
+                </a>
               </h3>
               <p className="ds-body">{doc.description}</p>
             </article>
@@ -77,21 +76,21 @@ export default function PublikacePage() {
 
           <div className="ds-stream__item">
             <h3 className="ds-h3">
-              <Link href="/danova-reforma/vyzkum" className="ds-title-link">
+              <a href="/danova-reforma/vyzkum" className="ds-title-link">
                 Výzkum Hall–Rabushka (studie 01–
                 {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
                 <span aria-hidden="true">→</span>
-              </Link>
+              </a>
             </h3>
             <ul className="ds-tile-grid ds-tile-grid--2">
               {VYZKUM_HR_STUDIES.map((study) => (
                 <li key={study.url}>
-                  <Link href={study.url} className="ds-tile">
+                  <a href={study.url} className="ds-tile">
                     <div className="ds-tile__title ds-bl">
                       <span className="ds-tile__code">{study.code}</span>
                       {study.shortTitle}
                     </div>
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -109,9 +108,9 @@ export default function PublikacePage() {
         <div className="ds-stream ds-stream--no-top">
           <article className="ds-stream__item">
             <h3 className="ds-h3">
-              <Link href="/manifest" className="ds-title-link">
+              <a href="/manifest" className="ds-title-link">
                 Manifest dekonstrukce státu
-              </Link>
+              </a>
             </h3>
             <p className="ds-body">
               Základní text o složitosti státu a rozdělení agend do menších částí vlastněných

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -19,15 +18,15 @@ export default function NotFound() {
           Požadovaná adresa na webu Dekonstrukce státu neexistuje nebo byla přesunuta.
         </p>
         <div className="ds-btn-row">
-          <Link href="/" className="ds-btn">
+          <a href="/" className="ds-btn">
             Zpět na úvod
-          </Link>
-          <Link href="/publikace" className="ds-btn-outline">
+          </a>
+          <a href="/publikace" className="ds-btn-outline">
             Publikace
-          </Link>
-          <Link href="/blog" className="ds-btn-outline">
+          </a>
+          <a href="/blog" className="ds-btn-outline">
             Blog
-          </Link>
+          </a>
         </div>
       </div>
     </div>

@@ -40,6 +40,8 @@ function prepareForLlmsFull(raw, docUrl) {
       /<!--\s*GRID_TOGGLE\s*-->\s*/g,
       "(Na webu je zde tlačítko pro zapnutí typografické mřížky, zkratka Shift + G.)\n\n",
     )
+    // The postcards replace a divider on the web, so keep the divider here
+    .replace(/<!--\s*TWO_POSTCARDS\s*-->/g, "---")
     // Replace inline diagram placeholders with their full structured descriptions
     .replace(/<!--\s*(DIAGRAM_[A-Z0-9_]+)\s*-->\s*/g, (_match, key) => {
       const spec = ALL_DIAGRAMS_BY_ID[key];

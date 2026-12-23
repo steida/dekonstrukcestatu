@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BottomNav } from "@/components/BottomNav";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -36,9 +35,9 @@ export default function ManifestPage() {
 
       <article className="ds-narrow">
         <nav aria-label="Drobečková navigace" className="ds-breadcrumb ds-meta no-print">
-          <Link href="/" className="ds-title-link">
+          <a href="/" className="ds-title-link">
             Domů
-          </Link>
+          </a>
           <span aria-hidden="true">/</span>
           <span className="ds-meta__muted">Manifest</span>
         </nav>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FC } from "react";
 import { ExternalLink } from "./ExternalLink";
 
@@ -6,9 +5,9 @@ export const SiteFooter: FC = () => (
   <footer className="ds-footer no-print">
     <div className="ds-container ds-footer__inner">
       <div className="ds-footer__brand">
-        <Link href="/o-autorovi" className="ds-footer__link ds-footer__link--author ds-bl">
+        <a href="/o-autorovi" className="ds-footer__link ds-footer__link--author ds-bl">
           Daniel Steigerwald
-        </Link>
+        </a>
         <span aria-hidden="true" data-grid-dot="true" className="ds-footer__dot ds-bl">
           ·
         </span>
@@ -43,7 +42,6 @@ export const SiteFooter: FC = () => (
         >
           Issues
         </ExternalLink>
-        {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- Static XML feed in public/, not a Next.js route */}
         <a href="/rss.xml" className="ds-footer__link ds-footer__link--mono ds-bl">
           RSS
         </a>

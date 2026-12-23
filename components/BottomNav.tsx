@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FC } from "react";
 import { Cz } from "./Cz";
 
@@ -19,13 +18,13 @@ export const BottomNav: FC<BottomNavProps> = ({
   next,
 }) => (
   <nav aria-label={ariaLabel} className="ds-bottom-nav no-print">
-    <Link href={prev.href} className="ds-card__action-primary ds-bl">
+    <a href={prev.href} className="ds-card__action-primary ds-bl">
       <span aria-hidden="true">←&#160;</span>
       <Cz>{prev.label}</Cz>
-    </Link>
-    <Link href={next.href} className="ds-card__action-primary ds-bl">
+    </a>
+    <a href={next.href} className="ds-card__action-primary ds-bl">
       <Cz>{next.label}</Cz>
       <span aria-hidden="true">&#160;→</span>
-    </Link>
+    </a>
   </nav>
 );

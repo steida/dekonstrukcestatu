@@ -27,6 +27,20 @@ const ThemeWatcher: FC = () => {
     };
   }, [theme, resolvedTheme, setTheme]);
 
+  // Back can bring a page from the browser's memory with the theme it had when it
+  // was left. Safari does not deliver the storage event next-themes relies on.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setTheme(window.localStorage.getItem("theme") ?? "system");
+    };
+
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [setTheme]);
+
   return null;
 };
 

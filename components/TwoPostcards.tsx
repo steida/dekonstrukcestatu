@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FC } from "react";
 import { Cz } from "@/components/Cz";
 
@@ -63,9 +62,9 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple" }) => {
                       <>
                         Odpočet ročního nezdanitelného minima <strong>X</strong> (příp. navýšení{" "}
                         <strong>X</strong> za každé dítě, viz{" "}
-                        <Link href="/danova-reforma/doplneni#9" className="ds-link">
+                        <a href="/danova-reforma/doplneni#9" className="ds-link">
                           Doplnění #9
-                        </Link>
+                        </a>
                         )
                       </>
                     ) : (
@@ -131,9 +130,9 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple" }) => {
                     <span>
                       <span className="ds-postcard__row-num">3.</span>
                       <strong>100 % investic</strong> hned první rok (ztráta se přenáší, viz{" "}
-                      <Link href="/danova-reforma/doplneni#1" className="ds-link">
+                      <a href="/danova-reforma/doplneni#1" className="ds-link">
                         Doplnění #1
-                      </Link>
+                      </a>
                       )
                     </span>
                     <span className="ds-postcard__row-op ds-postcard__row-op--ink">−</span>
@@ -142,9 +141,9 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple" }) => {
                     <span>
                       <span className="ds-postcard__row-num">4.</span>
                       Vyplacené mzdy a odměny (vč. vlastní odměny pro X, viz{" "}
-                      <Link href="/danova-reforma/doplneni#2" className="ds-link">
+                      <a href="/danova-reforma/doplneni#2" className="ds-link">
                         Doplnění #2
-                      </Link>
+                      </a>
                       )
                     </span>
                     <span className="ds-postcard__row-op ds-postcard__row-op--ink">−</span>

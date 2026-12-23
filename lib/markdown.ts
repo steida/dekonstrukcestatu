@@ -1074,6 +1074,8 @@ function rehypeShiki() {
           },
           defaultColor: false,
           colorReplacements: SHIKI_COLOR_REPLACEMENTS,
+          // The default limit of 500 ms per line miscolors code when the build machine is busy.
+          tokenizeTimeLimit: 0,
         });
 
         // Shiki's codeToHast always returns a root with a single <pre>.
@@ -1710,6 +1712,7 @@ function prepareMarkdown(
   prepared = escapeCurrencyDollars(prepared);
 
   const plainWords = prepared
+    .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/https?:\/\/\S+/g, " ")

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { FC } from "react";
 
@@ -31,7 +30,7 @@ export const SiteNav: FC<{ variant?: "desktop" | "mobile" }> = ({ variant = "des
           item.match.length > 0 &&
           item.match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
         return (
-          <Link
+          <a
             key={item.href}
             href={item.href}
             aria-current={isExact ? "page" : isActive ? "true" : undefined}
@@ -39,7 +38,7 @@ export const SiteNav: FC<{ variant?: "desktop" | "mobile" }> = ({ variant = "des
             className="ds-nav__link"
           >
             {item.label}
-          </Link>
+          </a>
         );
       })}
     </nav>

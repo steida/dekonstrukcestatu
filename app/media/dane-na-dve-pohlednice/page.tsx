@@ -20,7 +20,7 @@ export const metadata = buildStaticPageMetadata(film);
 export default function FilmPage() {
   return (
     <>
-      <style>{`html,.ds-shell{--cinema-bg:#090909;background:var(--cinema-bg)}.ds-header,.ds-footer{display:none}`}</style>
+      <style>{`html,.ds-shell{--cinema-bg:#090909;background:var(--cinema-bg)}.ds-header,.ds-footer{display:none}body{padding-top:0}`}</style>
       <BreadcrumbJsonLd
         items={[
           { name: "Domů", path: "/" },

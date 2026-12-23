@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { CopyValue } from "@/components/CopyValue";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -137,13 +136,13 @@ export default function OAutoroviPage() {
         <p className="ds-body ds-body--ink">
           Proto místo neškálovatelných utopií i dalších záplat na stovky stran hledám konkrétní,
           civilizované kroky: čím začít a jak složitost státu ubírat vrstvu po vrstvě – od{" "}
-          <Link href="/danova-reforma" className="ds-link">
+          <a href="/danova-reforma" className="ds-link">
             daňové reformy na dvě pohlednice
-          </Link>{" "}
+          </a>{" "}
           přes{" "}
-          <Link href="/blog/zjednodusovaci-a-komplikatori" className="ds-link">
+          <a href="/blog/zjednodusovaci-a-komplikatori" className="ds-link">
             forenzní pitvy komplikátorů
-          </Link>{" "}
+          </a>{" "}
           až po postupnou dekonstrukci státních agend.
         </p>
 
@@ -193,9 +192,9 @@ export default function OAutoroviPage() {
             @steidacz
           </ExternalLink>
           ). Přehled vybraných debat a přednášek najdete v sekci{" "}
-          <Link href="/media" className="ds-link">
+          <a href="/media" className="ds-link">
             Média
-          </Link>
+          </a>
           .
         </p>
 
@@ -325,9 +324,9 @@ export default function OAutoroviPage() {
             </li>
             <li className="ds-small">
               <span className="ds-contacts__label">Podpora výzkumu: </span>
-              <Link href="/podpora" className="ds-links-list__a">
+              <a href="/podpora" className="ds-links-list__a">
                 {BANK_ACCOUNT}
-              </Link>
+              </a>
               <span className="ds-contacts__label" aria-hidden="true">
                 &#160;→
               </span>

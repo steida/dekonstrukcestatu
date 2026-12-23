@@ -84,7 +84,7 @@ Stát v praxi hlídá jen dvě věci: aby si podnikatel na Pohlednici 2 neodeč�
 
 Jádro tohoto systému není můj výmysl – už v 80. letech ho navrhli ekonomové Robert Hall (v říjnu 2026 dostal [Nobelovu cenu za ekonomii](https://www.nobelprize.org/prizes/economic-sciences/2026/hall/facts/)) a Alvin Rabushka ze Stanfordu (Hall–Rabushka Flat Tax); tady ho dovádím do důsledku jako jedinou daň. Je [o dva řády jednodušší](/blog/dekonstrukce-statu-vs-chytrejsi-dane) než dnešní český chaos i než [224stránkový návrh PAQ Research, CVF a IDEA](/blog/zjednodusovaci-a-komplikatori) (na obojí si člověk musí vzít dovolenou, jen aby si to celé přečetl).
 
----
+<!-- TWO_POSTCARDS -->
 
 ## Ankap okénko: Šlo by to ještě jednodušeji?
 

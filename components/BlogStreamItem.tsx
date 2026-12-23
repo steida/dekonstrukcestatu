@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FC, ReactNode } from "react";
 import type { BlogFeedEntry } from "@/lib/blog-feed";
 import { formatCzechDate } from "@/lib/documents";
@@ -32,21 +31,21 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({ entry, variant, childr
         </span>
       </div>
       <Heading className={headingClass}>
-        <Link href={entry.doc.url} className="ds-title-link">
+        <a href={entry.doc.url} className="ds-title-link">
           <Cz>{entry.doc.title}</Cz>
-        </Link>
+        </a>
       </Heading>
       <p className="ds-body">
         <Cz>{description}</Cz>
       </p>
       <div className="ds-stream__links">
-        <Link href={entry.doc.url} className="ds-card__action-primary ds-bl">
+        <a href={entry.doc.url} className="ds-card__action-primary ds-bl">
           <Cz>{entry.primaryLabel}</Cz> <span aria-hidden="true">→</span>
-        </Link>
+        </a>
         {links.map((link) => (
-          <Link key={link.href} href={link.href} className="ds-card__action-secondary ds-bl">
+          <a key={link.href} href={link.href} className="ds-card__action-secondary ds-bl">
             <Cz>{link.label}</Cz>
-          </Link>
+          </a>
         ))}
       </div>
       {children}

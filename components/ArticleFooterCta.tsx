@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FC } from "react";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -49,9 +48,9 @@ export const ArticleFooterCta: FC = () => (
             <wbr />
             dekonstrukcestatu.cz
           </a>
-          <Link href="/o-autorovi#press-kit" className="ds-card__action-primary ds-bl">
+          <a href="/o-autorovi#press-kit" className="ds-card__action-primary ds-bl">
             Press Kit&#160;<span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -65,9 +64,9 @@ export const ArticleFooterCta: FC = () => (
         </div>
         <div className="ds-footer-cta__bar">
           <span className="ds-footer__link--mono ds-body--ink ds-bl">{BANK_ACCOUNT}</span>
-          <Link href="/podpora" className="ds-card__action-primary ds-bl">
+          <a href="/podpora" className="ds-card__action-primary ds-bl">
             QR Platba a údaje&#160;<span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </div>
       </div>
     </aside>

@@ -40,7 +40,7 @@ const typeset = (text: string, english: boolean): ReactNode => {
 /**
  * Applies Czech typography (see typeset) to every text node of hand-written
  * JSX, recursively. Adjacent string children are merged first so
- * Prettier patterns like `a{" "}<Link>` (" a" + " ") stay in one string and
+ * Prettier patterns like `a{" "}<a>` (" a" + " ") stay in one string and
  * get the non-breaking space. Runs on the server, so it ships no JS.
  */
 const cz = (node: ReactNode, english = false): ReactNode => {

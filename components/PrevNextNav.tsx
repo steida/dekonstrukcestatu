@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FC } from "react";
 import { getBlogEssayNeighbors } from "@/lib/blog-feed";
 import { Cz } from "./Cz";
@@ -14,7 +13,6 @@ interface PrevNextNavProps {
   next?: PrevNextItem;
   prevLabel: string;
   nextLabel: string;
-  nextPrefetch?: boolean;
   backLink?: PrevNextItem;
 }
 
@@ -24,7 +22,6 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
   next,
   prevLabel,
   nextLabel,
-  nextPrefetch,
   backLink,
 }) => {
   if (!prev && !next && !backLink) return null;
@@ -34,7 +31,7 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
       {(prev || next) && (
         <div className="ds-prevnext">
           {prev && (
-            <Link href={prev.href} className="ds-prevnext__card">
+            <a href={prev.href} className="ds-prevnext__card">
               <div className="ds-eyebrow ds-eyebrow--muted">
                 <span aria-hidden="true">←&#160;</span>
                 {prevLabel}
@@ -42,15 +39,11 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
               <div className="ds-prevnext__title ds-bl">
                 <Cz>{prev.label}</Cz>
               </div>
-            </Link>
+            </a>
           )}
 
           {next && (
-            <Link
-              href={next.href}
-              prefetch={nextPrefetch}
-              className="ds-prevnext__card ds-prevnext__card--next"
-            >
+            <a href={next.href} className="ds-prevnext__card ds-prevnext__card--next">
               <div className="ds-eyebrow ds-eyebrow--muted">
                 {nextLabel}
                 <span aria-hidden="true">&#160;→</span>
@@ -58,17 +51,17 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
               <div className="ds-prevnext__title ds-bl">
                 <Cz>{next.label}</Cz>
               </div>
-            </Link>
+            </a>
           )}
         </div>
       )}
 
       {backLink && (
         <div className="ds-prevnext__back">
-          <Link href={backLink.href} className="ds-card__action-primary ds-bl">
+          <a href={backLink.href} className="ds-card__action-primary ds-bl">
             <span aria-hidden="true">←&#160;</span>
             <Cz>{backLink.label}</Cz>
-          </Link>
+          </a>
         </div>
       )}
     </nav>

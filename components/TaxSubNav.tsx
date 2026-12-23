@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type FC, useEffect, useRef } from "react";
+import type { FC } from "react";
 
 export type TaxSectionKey = "clanek" | "doplneni" | "implementace" | "vyzkum";
 
@@ -30,39 +29,23 @@ const TABS: {
   },
 ];
 
+const SCROLL_TO_ACTIVE_TAB = `document.currentScript.previousElementSibling
+  .querySelector("[data-active]")
+  .scrollIntoView({ block: "nearest", inline: "nearest" })`;
+
 export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
   const rawPathname = usePathname() || "/";
   const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
-  const listRef = useRef<HTMLUListElement>(null);
-  const tabRefs = useRef<Partial<Record<TaxSectionKey, HTMLAnchorElement | null>>>({});
-
-  useEffect(() => {
-    const list = listRef.current;
-    const item = tabRefs.current[active];
-    if (!list || !item || list.scrollWidth <= list.clientWidth) return;
-
-    const fadePad = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
-    const listRect = list.getBoundingClientRect();
-    const itemRect = item.getBoundingClientRect();
-    if (itemRect.left < listRect.left + fadePad) {
-      list.scrollLeft += itemRect.left - listRect.left - fadePad;
-    } else if (itemRect.right > listRect.right - fadePad) {
-      list.scrollLeft += itemRect.right - listRect.right + fadePad;
-    }
-  }, [active]);
 
   return (
     <nav aria-label="Sekce daňové reformy" className="ds-subnav no-print">
-      <ul ref={listRef} className="ds-subnav__list scroll-fade-x">
+      <ul className="ds-subnav__list scroll-fade-x">
         {TABS.map((tab) => {
           const isActive = tab.key === active;
           const isExact = pathname === tab.href;
           return (
             <li key={tab.key}>
-              <Link
-                ref={(el) => {
-                  tabRefs.current[tab.key] = el;
-                }}
+              <a
                 href={tab.href}
                 aria-current={isExact ? "page" : isActive ? "true" : undefined}
                 data-active={isActive ? "true" : undefined}
@@ -70,11 +53,13 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
               >
                 {tab.label}
                 {tab.badge && <span className="ds-version-tag">{tab.badge}</span>}
-              </Link>
+              </a>
             </li>
           );
         })}
       </ul>
+      {/* Inline, so that a phone shows the active tab from the first paint */}
+      <script dangerouslySetInnerHTML={{ __html: SCROLL_TO_ACTIVE_TAB }} />
     </nav>
   );
 };

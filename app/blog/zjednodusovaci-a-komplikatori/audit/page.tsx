@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Cz } from "@/components/Cz";
 import { DocReaderLayout } from "@/components/DocReaderLayout";
 import { ArticleJsonLd } from "@/components/JsonLd";
@@ -32,10 +31,10 @@ export default async function PitvaPaqAuditPage() {
       >
         <p className="ds-body">
           <strong>{`Hledáte čtivý přehled (cca ${essayReadingMinutes} min)?`}</strong>{" "}
-          <Link href="/blog/zjednodusovaci-a-komplikatori" className="ds-link">
+          <a href="/blog/zjednodusovaci-a-komplikatori" className="ds-link">
             Zjednodušovači, komplikátoři a 224 stran Chytřejších daní{" "}
             <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </p>
         <p className="ds-body">
           <strong>Chcete rovnou důkazy?</strong>{" "}
@@ -45,9 +44,9 @@ export default async function PitvaPaqAuditPage() {
         </p>
         <p className="ds-body">
           <strong>Hledáte fact-check k debatě v DVTV?</strong>{" "}
-          <Link href="/blog/fact-check-danovy-raj-evropy" className="ds-link">
+          <a href="/blog/fact-check-danovy-raj-evropy" className="ds-link">
             Fact-check: Daňový ráj Evropy (PAQ, 11/2026) <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </p>
       </aside>
     </Cz>

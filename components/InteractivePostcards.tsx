@@ -5,7 +5,6 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
-import Link from "next/link";
 import {
   type FC,
   type KeyboardEvent,
@@ -671,9 +670,9 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
 
             <p className="ds-pc-footnote">
               Ztráta se{" "}
-              <Link href="/danova-reforma/doplneni#1" className="ds-link">
+              <a href="/danova-reforma/doplneni#1" className="ds-link">
                 přenáší do dalších let
-              </Link>
+              </a>
               .{" "}
               {isSteadyState
                 ? `Při nulové důchodové dani odpadá i${NBSP}srážka při výplatě zisku z${NBSP}vlastní firmy.`
