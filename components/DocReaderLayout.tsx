@@ -7,6 +7,7 @@ import type { TocItem } from "@/lib/markdown";
 import { ArticleFooterCta } from "./ArticleFooterCta";
 import { ArticleHeader } from "./ArticleHeader";
 import { DisclosureChevron } from "./DisclosureChevron";
+import { PrevNextNav } from "./PrevNextNav";
 import { TableOfContents } from "./TableOfContents";
 import { type TaxSectionKey, TaxSubNav } from "./TaxSubNav";
 
@@ -228,8 +229,8 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
               rubric={`${currentDoc.code ? `${currentDoc.code} · ` : ""}${seriesLabel}`}
               title={currentDoc.title}
               leadingMeta={[currentDoc.pages]}
-              date={currentDoc.date}
               isoDate={currentDoc.isoDate}
+              modifiedIsoDate={currentDoc.modifiedIsoDate}
               readingMinutes={readingMinutes}
             />
 
@@ -241,43 +242,28 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
           </article>
 
           {/* Bottom Prev / Next navigation */}
-          {(prev || next) && (
-            <nav aria-label="Navigace mezi kapitolami" className="ds-prevnext no-print">
-              {prev ? (
-                <Link href={prev.url} className="ds-prevnext__card">
-                  <div className="ds-eyebrow ds-eyebrow--muted">
-                    <span aria-hidden="true">←</span> Předchozí
-                  </div>
-                  <div className="ds-prevnext__title ds-bl">
-                    <Cz>
-                      {prev.code ? `${prev.code} – ` : ""}
-                      {prev.shortTitle}
-                    </Cz>
-                  </div>
-                </Link>
-              ) : (
-                <div />
-              )}
-
-              {next && (
-                <Link
-                  href={next.url}
-                  prefetch={false}
-                  className="ds-prevnext__card ds-prevnext__card--next"
-                >
-                  <div className="ds-eyebrow ds-eyebrow--muted">
-                    Další <span aria-hidden="true">→</span>
-                  </div>
-                  <div className="ds-prevnext__title ds-bl">
-                    <Cz>
-                      {next.code ? `${next.code} – ` : ""}
-                      {next.shortTitle}
-                    </Cz>
-                  </div>
-                </Link>
-              )}
-            </nav>
-          )}
+          <PrevNextNav
+            ariaLabel="Navigace mezi kapitolami"
+            prev={
+              prev
+                ? {
+                    href: prev.url,
+                    label: `${prev.code ? `${prev.code} – ` : ""}${prev.shortTitle}`,
+                  }
+                : undefined
+            }
+            next={
+              next
+                ? {
+                    href: next.url,
+                    label: `${next.code ? `${next.code} – ` : ""}${next.shortTitle}`,
+                  }
+                : undefined
+            }
+            prevLabel="Předchozí"
+            nextLabel="Další"
+            nextPrefetch={false}
+          />
 
           <ArticleFooterCta />
         </div>

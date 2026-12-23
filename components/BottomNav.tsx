@@ -20,10 +20,12 @@ export const BottomNav: FC<BottomNavProps> = ({
 }) => (
   <nav aria-label={ariaLabel} className="ds-bottom-nav no-print">
     <Link href={prev.href} className="ds-card__action-primary ds-bl">
-      <span aria-hidden="true">←</span> <Cz>{prev.label}</Cz>
+      <span aria-hidden="true">←&#160;</span>
+      <Cz>{prev.label}</Cz>
     </Link>
     <Link href={next.href} className="ds-card__action-primary ds-bl">
-      <Cz>{next.label}</Cz> <span aria-hidden="true">→</span>
+      <Cz>{next.label}</Cz>
+      <span aria-hidden="true">&#160;→</span>
     </Link>
   </nav>
 );

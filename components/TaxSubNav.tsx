@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type FC, useEffect, useRef } from "react";
 
-export type TaxSectionKey = "clanek" | "doplneni" | "vyzkum" | "implementace";
+export type TaxSectionKey = "clanek" | "doplneni" | "implementace" | "vyzkum";
 
 const TABS: {
   key: TaxSectionKey;
@@ -19,14 +19,14 @@ const TABS: {
     label: "Doplnění #1–#10",
   },
   {
-    key: "vyzkum",
-    href: "/danova-reforma/vyzkum",
-    label: "Výzkum H–R (5)",
-  },
-  {
     key: "implementace",
     href: "/danova-reforma/implementace",
     label: "Implementace",
+  },
+  {
+    key: "vyzkum",
+    href: "/danova-reforma/vyzkum",
+    label: "Výzkum",
   },
 ];
 

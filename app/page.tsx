@@ -15,10 +15,6 @@ import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/"));
 
 export default function HomePage() {
-  const implementaceMeta = getStaticPageMeta("/danova-reforma/implementace");
-  const implementaceDate = implementaceMeta.modifiedDate ?? implementaceMeta.date;
-  const implementaceIsoDate = implementaceMeta.modifiedIsoDate ?? implementaceMeta.isoDate;
-
   const page = (
     <div className="ds-page">
       <JsonLd
@@ -147,8 +143,6 @@ export default function HomePage() {
               <div>
                 <div className="ds-meta">
                   <span className="ds-meta__accent">Publikace</span>
-                  <span aria-hidden="true">/</span>
-                  <time dateTime="2026-11-24">24.&nbsp;11.&nbsp;2026</time>
                 </div>
                 <h3 className="ds-h2">
                   <Link href="/danova-reforma" className="ds-title-link">
@@ -194,10 +188,6 @@ export default function HomePage() {
               <div className="ds-card__companion-copy">
                 <div className="ds-meta">
                   <span className="ds-meta__accent">Implementace pro Česko</span>
-                  <span aria-hidden="true">/</span>
-                  <time dateTime={implementaceIsoDate}>
-                    <Cz>{implementaceDate}</Cz>
-                  </time>
                 </div>
                 <p className="ds-body">
                   <Cz>
@@ -219,7 +209,7 @@ export default function HomePage() {
               <div className="ds-meta">
                 <span className="ds-meta__muted">Základní program</span>
                 <span aria-hidden="true">/</span>
-                <span>Pracovní návrh</span>
+                <span>Pracovní návrh&#160;·&#160;2020</span>
               </div>
               <h3 className="ds-h2">
                 <Link href="/manifest" className="ds-title-link">

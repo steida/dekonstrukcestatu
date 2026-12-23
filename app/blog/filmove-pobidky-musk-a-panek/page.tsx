@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BottomNav } from "@/components/BottomNav";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
 import { FILMOVE_POBIDKY_MUSK_PANEK_DOC } from "@/lib/documents";
@@ -35,8 +35,8 @@ export default async function BlogFilmovePobidkyMuskPanekPage() {
         <ArticleHeader
           rubric="Blog · Esej"
           title={FILMOVE_POBIDKY_MUSK_PANEK_DOC.title}
-          date={FILMOVE_POBIDKY_MUSK_PANEK_DOC.date}
           isoDate={FILMOVE_POBIDKY_MUSK_PANEK_DOC.isoDate}
+          modifiedIsoDate={FILMOVE_POBIDKY_MUSK_PANEK_DOC.modifiedIsoDate}
           readingMinutes={readingMinutes}
         />
 
@@ -44,10 +44,7 @@ export default async function BlogFilmovePobidkyMuskPanekPage() {
 
         <div className="ds-prose ds-prose--essay" dangerouslySetInnerHTML={{ __html: html }} />
 
-        <BottomNav
-          prev={{ href: "/blog", label: "Zpět na blog" }}
-          next={{ href: "/danova-reforma", label: "Daně na dvě pohlednice" }}
-        />
+        <BlogEssayNav currentUrl={FILMOVE_POBIDKY_MUSK_PANEK_DOC.url} />
 
         <ArticleFooterCta />
       </article>

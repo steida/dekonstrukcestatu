@@ -19,8 +19,11 @@ export interface BlogFeedLink {
   href: string;
 }
 
+export type BlogFeedKind = "essay" | "series";
+
 export interface BlogFeedEntry {
   doc: DocMeta;
+  kind: BlogFeedKind;
   primaryLabel: string;
   links?: BlogFeedLink[];
   /** Optional overrides when rendered on the homepage stream (`/`). */
@@ -34,22 +37,27 @@ export interface BlogFeedEntry {
 export const BLOG_FEED: BlogFeedEntry[] = [
   {
     doc: SPRAVEDLIVE_DANE_DOC,
+    kind: "essay",
     primaryLabel: "Číst esej",
   },
   {
     doc: DANOVA_PASMA_DOC,
+    kind: "essay",
     primaryLabel: "Číst esej",
   },
   {
     doc: FILMOVE_POBIDKY_MUSK_PANEK_DOC,
+    kind: "essay",
     primaryLabel: "Číst esej",
   },
   {
     doc: PROC_STAT_DANI_UZ_ZDANENE_DOC,
+    kind: "essay",
     primaryLabel: "Číst esej",
   },
   {
     doc: DANE_TYPOGRAFIE_DOC,
+    kind: "essay",
     primaryLabel: "Číst esej",
     home: {
       description:
@@ -58,6 +66,7 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: PITVA_PAQ_SVARCSYSTEM,
+    kind: "series",
     primaryLabel: "Číst fact-check",
     home: {
       description:
@@ -66,10 +75,12 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: SROVNANI_REFOREM_DOC,
+    kind: "essay",
     primaryLabel: "Číst srovnání",
   },
   {
     doc: PITVA_PAQ_IROZHLAS,
+    kind: "series",
     primaryLabel: "Číst fact-check",
     home: {
       description:
@@ -78,6 +89,7 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: PITVA_PAQ_ESSAY,
+    kind: "series",
     primaryLabel: "Číst esej",
     links: [{ label: "Hlavní syntéza (00)", href: PITVA_PAQ_MAIN.url }],
     home: {
@@ -94,6 +106,7 @@ export const BLOG_FEED: BlogFeedEntry[] = [
   },
   {
     doc: PITVA_PAQ_DANOVY_RAJ,
+    kind: "series",
     primaryLabel: "Číst fact-check",
     home: {
       description:
@@ -101,3 +114,21 @@ export const BLOG_FEED: BlogFeedEntry[] = [
     },
   },
 ];
+
+export const BLOG_ESSAYS: DocMeta[] = BLOG_FEED.filter((entry) => entry.kind === "essay").map(
+  (entry) => entry.doc,
+);
+
+export function getBlogEssayNeighbors(currentUrl: string): {
+  newer?: DocMeta;
+  older?: DocMeta;
+} {
+  const index = BLOG_ESSAYS.findIndex((doc) => doc.url === currentUrl);
+  if (index === -1) {
+    throw new Error(`Blog essay URL "${currentUrl}" not found in BLOG_FEED (kind: "essay")`);
+  }
+  return {
+    newer: index > 0 ? BLOG_ESSAYS[index - 1] : undefined,
+    older: index < BLOG_ESSAYS.length - 1 ? BLOG_ESSAYS[index + 1] : undefined,
+  };
+}

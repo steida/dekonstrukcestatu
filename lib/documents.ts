@@ -3,6 +3,7 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
+import { PlainDateIso } from "@evolu/common";
 import { CINEMA_ASSETS, CINEMA_PATH } from "./cinema.ts";
 
 export interface SchemaEntityRef {
@@ -42,11 +43,10 @@ export interface DocMeta {
   cardDescription?: string;
   filePath: string;
   url: string;
-  date: string;
   isoDate: string;
   publishedTime?: string;
+  /** Substantive content update date (`YYYY-MM-DD`, strictly later than `isoDate`). */
   modifiedIsoDate?: string;
-  modifiedDate?: string;
   pages?: string;
   ogImage?: string;
   ogImageAlt?: string;
@@ -73,17 +73,26 @@ export interface StaticSitePageMeta {
   type?: "website" | "article";
   ogImage: string;
   ogImageAlt: string;
-  date?: string;
   isoDate: string;
   publishedTime?: string;
-  modifiedIsoDate: string;
-  modifiedDate?: string;
+  /** Substantive content update date (`YYYY-MM-DD`, strictly later than `isoDate`). */
+  modifiedIsoDate?: string;
   sitemapPriority: number;
   sitemapHub?: SitemapHub;
   llmsSection: LlmsSection;
   includeInRss?: boolean;
   readonly rssGuid?: string;
   category?: string;
+}
+
+/** Formats an ISO calendar date (`YYYY-MM-DD`) as Czech `"D. M. YYYY"` with non-breaking spaces. */
+export function formatCzechDate(isoDate: string): string {
+  const parsed = PlainDateIso.fromUnknown(isoDate);
+  if (!parsed.ok) {
+    throw new Error(PlainDateIso.formatError(parsed.error));
+  }
+  const [year, month, day] = parsed.value.split("-");
+  return `${Number(day)}.\u00A0${Number(month)}.\u00A0${year}`;
 }
 
 export const SITE_URL = "https://www.dekonstrukcestatu.cz";
@@ -265,10 +274,8 @@ export const DANOVA_REFORMA_DOC: DocMeta = {
     "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
   filePath: "content/danova-reforma/index.md",
   url: "/danova-reforma",
-  date: "24. 11. 2026",
   isoDate: "2026-11-24",
   publishedTime: "2026-11-24T14:00:00+01:00",
-  modifiedIsoDate: "2026-12-20",
   ogImage: "/images/og-danova-reforma.png",
   ogImageAlt: OG_ALT_DANOVA_REFORMA,
   category: "Publikace",
@@ -289,11 +296,9 @@ export const DOPLNENI_DOC: DocMeta = {
     "Odpovědi na námitky z diskuse: ztráty, OSVČ, dvě pohlednice, dividendy, jednotná DPH v EU, pojišťovny, 0 % z kapitálových výnosů, děti i progresivní křivka.",
   filePath: "content/danova-reforma/doplneni.md",
   url: "/danova-reforma/doplneni",
-  date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T10:00:00+01:00",
   modifiedIsoDate: "2026-12-21",
-  modifiedDate: "21. 12. 2026",
   ogImage: "/images/og-doplneni.png",
   ogImageAlt: "Doplnění k Daním na dvě pohlednice – odpovědi na klíčové námitky",
   category: "Publikace",
@@ -315,13 +320,14 @@ export const SPRAVEDLIVE_DANE_DOC: DocMeta = {
   title: "„Spravedlivé“ daně",
   seoTitle: "„Spravedlivé“ daně: kronika jedné floskule (1919–2026)",
   description:
-    "Kronika hesla „spravedlivé daně“ (1919–2026): rovná daň ODS, cigarety ve Sněmovně, EET, gratulující kalkulačka ČSSD, pirátský kočkopes i recyklace STAN.",
+    "Kronika hesla „spravedlivé daně“ (1919–2026): rovná daň ODS, cigarety ve Sněmovně, EET, kalkulačka ČSSD, Piráti, recyklace STAN i Kalousek.",
   filePath: "content/blog/spravedlive-dane.md",
   url: "/blog/spravedlive-dane",
-  date: "21. 12. 2026",
-  isoDate: "2026-12-21",
-  publishedTime: "2026-12-21T01:00:00+01:00",
-  modifiedIsoDate: "2026-12-21",
+  isoDate: "2026-12-23",
+  publishedTime: "2026-12-23T10:30:00+01:00",
+  ogImage: "/images/og-spravedlive-dane.png",
+  ogImageAlt:
+    "„Spravedlivé“ daně – kronika jedné politické floskule (1919–2026): rovná daň ODS, cigarety ve Sněmovně, EET, kalkulačka ČSSD, Piráti, STAN i Kalousek",
   category: "Esej",
   llmsSection: "blog-essays",
   sitemapHub: "blog",
@@ -332,6 +338,7 @@ export const SPRAVEDLIVE_DANE_DOC: DocMeta = {
     { "@type": "Thing", name: "Spravedlivé daně" },
     ENTITY_CHYTREJSI_DANE,
   ],
+  citation: [CITATION_CHYTREJSI_DANE],
 };
 
 export const DANOVA_PASMA_DOC: DocMeta = {
@@ -343,7 +350,6 @@ export const DANOVA_PASMA_DOC: DocMeta = {
     "Pásma pro bohaté, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“",
   filePath: "content/blog/milionarska-dan-chudym-nepomaha-co-tedy.md",
   url: "/blog/milionarska-dan-chudym-nepomaha-co-tedy",
-  date: "14. 12. 2026",
   isoDate: "2026-12-14",
   publishedTime: "2026-12-14T08:00:00+01:00",
   modifiedIsoDate: "2026-12-20",
@@ -382,10 +388,8 @@ export const FILMOVE_POBIDKY_MUSK_PANEK_DOC: DocMeta = {
     "O filmových pobídkách, Elonu Muskovi, článku Inlistu i o tom, proč současný stát neumí zjistit, co občané doopravdy chtějí.",
   filePath: "content/blog/filmove-pobidky-musk-a-panek.md",
   url: "/blog/filmove-pobidky-musk-a-panek",
-  date: "7. 12. 2026",
   isoDate: "2026-12-07",
   publishedTime: "2026-12-07T18:48:00+01:00",
-  modifiedIsoDate: "2026-12-07",
   ogImage: "/images/og-filmove-pobidky-musk-a-panek.png",
   ogImageAlt:
     "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí – přitom pravda není ani jedno.",
@@ -420,10 +424,9 @@ export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = {
     "Od výplaty, úspor, nemovitostí a akcií po exit tax a smrt. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak je zjednodušit.",
   filePath: "content/blog/proc-stat-dani-uz-zdanene.md",
   url: "/blog/proc-stat-dani-uz-zdanene",
-  date: "29. 11. 2026",
   isoDate: "2026-11-29",
   publishedTime: "2026-11-29T09:00:00+01:00",
-  modifiedIsoDate: "2026-12-21",
+  modifiedIsoDate: "2026-12-18",
   ogImage: "/images/og-proc-stat-dani-uz-zdanene.png",
   ogImageAlt:
     "Proč stát daní už zdaněné? – fiskální mlha, střet dvou modelů a Daně na dvě pohlednice",
@@ -445,11 +448,9 @@ export const DANE_TYPOGRAFIE_DOC: DocMeta = {
     "Čtyři konstanty v CSS, celočíselná typografická mřížka a breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.",
   filePath: "content/blog/dane-typografie-a-maly-princ.md",
   url: "/blog/dane-typografie-a-maly-princ",
-  date: "28. 11. 2026",
   isoDate: "2026-11-28",
   publishedTime: "2026-11-28T09:00:00+01:00",
   modifiedIsoDate: "2026-12-17",
-  modifiedDate: "17. 12. 2026",
   ogImage: "/images/og-dane-typografie-a-maly-princ.png",
   ogImageAlt:
     "Jak spolu souvisí daně, typografie a Malý princ? – jednoduchost v typografii, v daních i ve státě",
@@ -470,7 +471,6 @@ export const SROVNANI_REFOREM_DOC: DocMeta = {
     "Tříminutové srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i rozdíly.",
   filePath: "content/blog/dekonstrukce-statu-vs-chytrejsi-dane.md",
   url: "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
-  date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T23:00:00+01:00",
   modifiedIsoDate: "2026-12-20",
@@ -495,7 +495,6 @@ export const PITVA_PAQ_ESSAY: DocMeta = {
     "Proč 224stránková studie PAQ Research, CVF a IDEA při CERGE-EI místo zjednodušení lepí přes 30 záplat, kde si protiřečí a v čem mají autoři pravdu.",
   filePath: "content/blog/zjednodusovaci-a-komplikatori/index.md",
   url: "/blog/zjednodusovaci-a-komplikatori",
-  date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T14:00:00+01:00",
   modifiedIsoDate: "2026-12-17",
@@ -521,10 +520,8 @@ export const PITVA_PAQ_MAIN: DocMeta = {
     "Forenzní audit 224 stran Chytřejších daní (PAQ Research, CVF, IDEA při CERGE-EI): výpočty, katalog 12 chyb, citace a srovnání se dvěma pohlednicemi.",
   filePath: "content/blog/zjednodusovaci-a-komplikatori/audit.md",
   url: "/blog/zjednodusovaci-a-komplikatori/audit",
-  date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T12:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
   pages: "224 stran studie",
   ogImage: "/images/og-audit-chytrejsi-dane.png",
   ogImageAlt:
@@ -549,10 +546,8 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
       "Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy.md",
     url: "/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy",
-    date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
     pages: "str. 1–66",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
@@ -574,10 +569,8 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
       "Audit kap. 2 Chytřejších daní (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace.md",
     url: "/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace",
-    date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
     pages: "str. 67–97",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
@@ -599,10 +592,8 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
       "Audit kap. 3 Chytřejších daní (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby.md",
     url: "/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby",
-    date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
     pages: "str. 98–135",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
@@ -624,10 +615,8 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
       "Audit kap. 4 Chytřejších daní (str. 136–182): daň z nemovitostí a cenové mapy pozemků, nelikvidita vlastníků, dědická daň, daň z bohatství a exit tax.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku.md",
     url: "/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku",
-    date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
     pages: "str. 136–182",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
@@ -649,10 +638,8 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
       "Audit kap. 5 Chytřejších daní (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a vybíráním vítězů.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem.md",
     url: "/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem",
-    date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
     pages: "str. 183–202",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
@@ -674,10 +661,8 @@ export const PITVA_PAQ_CHAPTERS: DocMeta[] = [
       "Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.",
     filePath: "content/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus.md",
     url: "/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus",
-    date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
-    modifiedIsoDate: "2026-11-30",
     pages: "str. 203–222",
     ogImage: "/images/og-pitva-paq.png",
     ogImageAlt: OG_ALT_PITVA_PAQ,
@@ -701,10 +686,8 @@ export const PITVA_PAQ_DANOVY_RAJ: DocMeta = {
     "Po započtení firemní daně leží zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax). Ověření podle EK a OECD.",
   filePath: "content/blog/fact-check-danovy-raj-evropy.md",
   url: "/blog/fact-check-danovy-raj-evropy",
-  date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T16:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
   pages: "Studie PAQ 11/2026",
   ogImage: "/images/og-danovy-raj-evropy.png",
   ogImageAlt: "Fact-check studie PAQ Research Daňový ráj Evropy (11/2026)",
@@ -727,10 +710,8 @@ export const PITVA_PAQ_IROZHLAS: DocMeta = {
     "48 záznamů Daniela Prokopa v ČRo za 12 měsíců, týdenní pořad bez oponenta a fact-check titulku i 9 klíčových výroků z rozhovoru na iROZHLASu.",
   filePath: "content/blog/danime-praci-ale-majetek-temer-vubec.md",
   url: "/blog/danime-praci-ale-majetek-temer-vubec",
-  date: "25. 11. 2026",
   isoDate: "2026-11-25",
   publishedTime: "2026-11-25T20:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
   ogImage: "/images/og-irozhlas-prokop.png",
   ogImageAlt: "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
   category: "Fact-check",
@@ -752,10 +733,8 @@ export const PITVA_PAQ_SVARCSYSTEM: DocMeta = {
     "Místo aby lidé pracovali, jak chtějí, řeší stát švarcsystém a hrozí pokutami. Ověření studie PAQ Research proti zákonům, Eurostatu i datům OECD.",
   filePath: "content/blog/fact-check-svarcsystem.md",
   url: "/blog/fact-check-svarcsystem",
-  date: "26. 11. 2026",
   isoDate: "2026-11-26",
   publishedTime: "2026-11-26T21:00:00+01:00",
-  modifiedIsoDate: "2026-11-30",
   pages: "Studie PAQ 9/2026",
   ogImage: "/images/og-svarcsystem.png",
   ogImageAlt:
@@ -789,11 +768,9 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
     filePath: "content/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.md",
     url: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
-    date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-10",
-    modifiedDate: "10. 12. 2026",
+    modifiedIsoDate: "2026-12-14",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -815,11 +792,9 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a administrativních nákladech.",
     filePath: "content/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.md",
     url: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
-    date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-10",
-    modifiedDate: "10. 12. 2026",
+    modifiedIsoDate: "2026-12-14",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -841,11 +816,9 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
     filePath: "content/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla.md",
     url: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
-    date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
     modifiedIsoDate: "2026-12-20",
-    modifiedDate: "20. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -867,11 +840,9 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy – 5 hlavních min a 15 nejtvrdších otázek.",
     filePath: "content/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty.md",
     url: "/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty",
-    date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-20",
-    modifiedDate: "20. 12. 2026",
+    modifiedIsoDate: "2026-12-22",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -892,11 +863,9 @@ export const VYZKUM_HR_STUDIES: DocMeta[] = [
       "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
     filePath: "content/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky.md",
     url: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
-    date: "24. 11. 2026",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
     modifiedIsoDate: "2026-12-17",
-    modifiedDate: "17. 12. 2026",
     ogImage: "/images/og-danova-reforma.png",
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     category: "Výzkum Hall–Rabushka",
@@ -1006,7 +975,6 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImage: `${CINEMA_ASSETS}/plakat.jpg`,
     ogImageAlt: "Daně na dvě pohlednice. Diana drží kocoura v bílých brýlích.",
     isoDate: "2026-12-22",
-    modifiedIsoDate: "2026-12-22",
     sitemapPriority: 0.7,
     llmsSection: "main",
   },
@@ -1034,7 +1002,6 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImageAlt: "Manifest dekonstrukce státu (návrh) – Daniel Steigerwald",
     isoDate: "2020-09-01",
     publishedTime: "2020-09-01T12:00:00+02:00",
-    modifiedIsoDate: "2020-09-01",
     sitemapPriority: 0.8,
     sitemapHub: "publikace",
     llmsSection: "main",
@@ -1050,11 +1017,9 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     type: "article",
     ogImage: "/images/og-implementace.png",
     ogImageAlt: "Daňová reforma: Implementace pro Česko",
-    date: "25. 11. 2026",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T11:00:00+01:00",
     modifiedIsoDate: "2026-12-20",
-    modifiedDate: "20. 12. 2026",
     sitemapPriority: 0.85,
     sitemapHub: "publikace",
     llmsSection: "danova-reforma",
@@ -1072,8 +1037,7 @@ export const STATIC_SITE_PAGES: StaticSitePageMeta[] = [
     ogImageAlt: OG_ALT_DANOVA_REFORMA,
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T12:00:00+01:00",
-    modifiedIsoDate: "2026-12-20",
-    modifiedDate: "20. 12. 2026",
+    modifiedIsoDate: "2026-12-22",
     sitemapPriority: 0.85,
     sitemapHub: "publikace",
     llmsSection: "danova-reforma",

@@ -4,7 +4,7 @@ import { ArticleHeader } from "@/components/ArticleHeader";
 import { BottomNav } from "@/components/BottomNav";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
-import { DOPLNENI_DOC, VYZKUM_HR_STUDIES } from "@/lib/documents";
+import { DOPLNENI_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 
@@ -39,9 +39,8 @@ export default async function DoplneniPage() {
         <ArticleHeader
           rubric="Doplnění #1–#10"
           title={DOPLNENI_DOC.title}
-          datePrefix="Aktualizováno"
-          date={DOPLNENI_DOC.modifiedDate ?? DOPLNENI_DOC.date}
-          isoDate={DOPLNENI_DOC.modifiedIsoDate ?? DOPLNENI_DOC.isoDate}
+          isoDate={DOPLNENI_DOC.isoDate}
+          modifiedIsoDate={DOPLNENI_DOC.modifiedIsoDate}
           readingMinutes={readingMinutes}
         />
 
@@ -65,10 +64,10 @@ export default async function DoplneniPage() {
         <div className="ds-prose" dangerouslySetInnerHTML={{ __html: html }} />
 
         <BottomNav
-          prev={{ href: "/danova-reforma", label: "Zpět na hlavní článek" }}
+          prev={{ href: "/danova-reforma", label: "Zpět na daňovou reformu" }}
           next={{
-            href: "/danova-reforma/vyzkum",
-            label: `Hloubkový výzkum Hall–Rabushka (01–${String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})`,
+            href: "/danova-reforma/implementace",
+            label: "Implementace pro Česko",
           }}
         />
 

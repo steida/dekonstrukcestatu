@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PlainDateIso } from "@evolu/common";
 import { ALL_DOCS, FLAGSHIP_DOCS, SITE_URL, STATIC_SITE_PAGES } from "../lib/documents.ts";
 import { IMPLEMENTACE_CONTENT } from "../lib/implementace-content.ts";
 import { paymentQrSvg } from "../lib/payment.ts";
@@ -83,6 +84,7 @@ const EXPECTED_FILES = [
   "images/og-svarcsystem.png",
   "images/og-dane-typografie-a-maly-princ.png",
   "images/og-milionarska-dan-chudym-nepomaha-co-tedy.png",
+  "images/og-spravedlive-dane.png",
   "images/og-proc-stat-dani-uz-zdanene.png",
   "images/og-filmove-pobidky-musk-a-panek.png",
   "images/og-podpora.png",
@@ -741,6 +743,25 @@ if (fs.existsSync(danovaPath)) {
     )
   ) {
     errors.push(`Duplicate "Dekonstrukce státu" in <title> on out/danova-reforma.html`);
+  }
+}
+
+// 8.0a SSOT date invariants: valid calendar YYYY-MM-DD (via Evolu PlainDateIso),
+// and any modifiedIsoDate strictly later than isoDate.
+for (const entry of [...ALL_DOCS, ...STATIC_SITE_PAGES]) {
+  if (!PlainDateIso.is(entry.isoDate)) {
+    errors.push(`Invalid isoDate "${entry.isoDate}" in lib/documents.ts for ${entry.url}`);
+  }
+  if (entry.modifiedIsoDate !== undefined) {
+    if (!PlainDateIso.is(entry.modifiedIsoDate)) {
+      errors.push(
+        `Invalid modifiedIsoDate "${entry.modifiedIsoDate}" in lib/documents.ts for ${entry.url}`,
+      );
+    } else if (entry.modifiedIsoDate <= entry.isoDate) {
+      errors.push(
+        `modifiedIsoDate (${entry.modifiedIsoDate}) must be strictly later than isoDate (${entry.isoDate}) in lib/documents.ts for ${entry.url}`,
+      );
+    }
   }
 }
 

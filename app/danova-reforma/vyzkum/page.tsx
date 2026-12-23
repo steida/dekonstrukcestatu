@@ -57,11 +57,8 @@ export default function VyzkumIndexPage() {
               </p>
               <div className="ds-stream__links">
                 <Link href={study.url} className="ds-card__action-primary ds-bl">
-                  Číst studii <span aria-hidden="true">→</span>
+                  Číst studii&#160;<span aria-hidden="true">→</span>
                 </Link>
-                <time dateTime={study.modifiedIsoDate ?? study.isoDate} className="ds-meta">
-                  <Cz>{study.modifiedDate ? `Aktualizováno ${study.modifiedDate}` : study.date}</Cz>
-                </time>
               </div>
             </article>
           </li>

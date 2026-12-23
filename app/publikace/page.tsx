@@ -14,31 +14,21 @@ import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/publikace"));
 
 export default function PublikacePage() {
-  const leadTaxDocs = [DANOVA_REFORMA_DOC, DOPLNENI_DOC];
-  const implementaceMeta = getStaticPageMeta("/danova-reforma/implementace");
-  const implementaceDate = implementaceMeta.modifiedDate ?? implementaceMeta.date;
-  const implementaceIsoDate = implementaceMeta.modifiedIsoDate ?? implementaceMeta.isoDate;
   const taxArticles = [
     {
       url: DANOVA_REFORMA_DOC.url,
       title: DANOVA_REFORMA_DOC.title,
-      date: DANOVA_REFORMA_DOC.date,
-      isoDate: DANOVA_REFORMA_DOC.isoDate,
       description: DANOVA_REFORMA_DOC.cardDescription ?? DANOVA_REFORMA_DOC.description,
     },
     {
-      url: implementaceMeta.url,
-      title: implementaceMeta.title,
-      date: implementaceDate,
-      isoDate: implementaceIsoDate,
-      description: `Sedm čísel v mantinelech EU, interaktivní kalkulačka pro ${CANONICAL_HOUSEHOLDS.length}\u00a0domácností i vlastní profil, srovnání daňových toků a otevřené právní a technické body přechodu.`,
+      url: DOPLNENI_DOC.url,
+      title: DOPLNENI_DOC.shortTitle,
+      description: DOPLNENI_DOC.cardDescription ?? DOPLNENI_DOC.description,
     },
     {
-      url: DOPLNENI_DOC.url,
-      title: DOPLNENI_DOC.title,
-      date: DOPLNENI_DOC.date,
-      isoDate: DOPLNENI_DOC.isoDate,
-      description: DOPLNENI_DOC.cardDescription ?? DOPLNENI_DOC.description,
+      url: "/danova-reforma/implementace",
+      title: "Implementace pro Česko",
+      description: `Sedm čísel v mantinelech EU, interaktivní kalkulačka pro ${CANONICAL_HOUSEHOLDS.length}\u00a0domácností i vlastní profil, srovnání daňových toků a otevřené právní a technické body přechodu.`,
     },
   ];
 
@@ -67,35 +57,28 @@ export default function PublikacePage() {
       {/* Publikace 01: Daňová reforma */}
       <section className="ds-section--compact">
         <div className="ds-group-head">
-          <h2 className="ds-eyebrow">01 · Daňová reforma podle Dekonstrukce státu</h2>
+          <h2 className="ds-eyebrow">01 · Daňová reforma</h2>
           <span className="ds-eyebrow ds-eyebrow--muted">
-            {leadTaxDocs.length + 1 + VYZKUM_HR_STUDIES.length} textů
+            {taxArticles.length + VYZKUM_HR_STUDIES.length} textů
           </span>
         </div>
 
         <div className="ds-stream ds-stream--no-top">
           {taxArticles.map((doc) => (
             <article key={doc.url} className="ds-stream__item">
-              <div className="ds-stream__item-head">
-                <h3 className="ds-h3">
-                  <Link href={doc.url} className="ds-title-link">
-                    <Cz>{doc.title}</Cz>
-                  </Link>
-                </h3>
-                <time dateTime={doc.isoDate} className="ds-eyebrow ds-eyebrow--muted">
-                  <Cz>{doc.date}</Cz>
-                </time>
-              </div>
-              <p className="ds-body">
-                <Cz>{doc.description}</Cz>
-              </p>
+              <h3 className="ds-h3">
+                <Link href={doc.url} className="ds-title-link">
+                  {doc.title}
+                </Link>
+              </h3>
+              <p className="ds-body">{doc.description}</p>
             </article>
           ))}
 
           <div className="ds-stream__item">
             <h3 className="ds-h3">
               <Link href="/danova-reforma/vyzkum" className="ds-title-link">
-                Hloubkový výzkum Hall–Rabushka Flat Tax (studie 01–
+                Výzkum Hall–Rabushka (studie 01–
                 {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
                 <span aria-hidden="true">→</span>
               </Link>
@@ -120,7 +103,7 @@ export default function PublikacePage() {
       <section className="ds-section--compact">
         <div className="ds-group-head">
           <h2 className="ds-eyebrow ds-eyebrow--ink-muted">02 · Základní programový text</h2>
-          <span className="ds-eyebrow ds-eyebrow--muted">Pracovní návrh</span>
+          <span className="ds-eyebrow ds-eyebrow--muted">Pracovní návrh&#160;·&#160;2020</span>
         </div>
 
         <div className="ds-stream ds-stream--no-top">
@@ -142,7 +125,7 @@ export default function PublikacePage() {
       {/* Na čem pracuji dál */}
       <section id="pripravuji">
         <div className="ds-group-head">
-          <h2 className="ds-eyebrow ds-eyebrow--ink-muted">Připravuji (rozpracované okruhy)</h2>
+          <h2 className="ds-eyebrow ds-eyebrow--ink-muted">Připravuji</h2>
           <span className="ds-eyebrow ds-eyebrow--muted">4 témata</span>
         </div>
 

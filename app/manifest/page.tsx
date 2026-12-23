@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BottomNav } from "@/components/BottomNav";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -43,7 +44,7 @@ export default function ManifestPage() {
         </nav>
 
         <header className="ds-page-head">
-          <p className="ds-eyebrow">Programový text · Návrh</p>
+          <p className="ds-eyebrow">Programový text · Návrh&#160;·&#160;2020</p>
           <h1 className="ds-h1">Manifest dekonstrukce státu (návrh)</h1>
           <p className="ds-body ds-page-head__quote">
             „První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny 🙃.“
@@ -328,14 +329,13 @@ export default function ManifestPage() {
           </ul>
         </div>
 
-        <nav aria-label="Navigace mezi sekcemi" className="ds-bottom-nav no-print">
-          <Link href="/" className="ds-card__action-primary ds-bl">
-            ← Zpět na úvod
-          </Link>
-          <Link href="/danova-reforma" className="ds-card__action-primary ds-bl">
-            Daňová reforma podle Dekonstrukce státu →
-          </Link>
-        </nav>
+        <BottomNav
+          prev={{ href: "/", label: "Zpět na úvod" }}
+          next={{
+            href: "/danova-reforma",
+            label: "Daňová reforma podle Dekonstrukce státu",
+          }}
+        />
       </article>
     </div>
   );

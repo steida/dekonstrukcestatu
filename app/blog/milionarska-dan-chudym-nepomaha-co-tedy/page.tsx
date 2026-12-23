@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BottomNav } from "@/components/BottomNav";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { DiagramFigure } from "@/components/DiagramFigure";
 import { HristeProgreseDiagram } from "@/components/HristeProgreseDiagram";
 import { ArticleJsonLd } from "@/components/JsonLd";
@@ -49,8 +49,8 @@ export default async function BlogDanovaPasmaPage() {
           <ArticleHeader
             rubric="Blog · Esej"
             title={DANOVA_PASMA_DOC.title}
-            date={DANOVA_PASMA_DOC.date}
             isoDate={DANOVA_PASMA_DOC.isoDate}
+            modifiedIsoDate={DANOVA_PASMA_DOC.modifiedIsoDate}
             readingMinutes={readingMinutes}
           />
 
@@ -105,10 +105,7 @@ export default async function BlogDanovaPasmaPage() {
         })}
 
         <div className="ds-narrow">
-          <BottomNav
-            prev={{ href: "/blog", label: "Zpět na blog" }}
-            next={{ href: "/danova-reforma", label: "Daně na dvě pohlednice" }}
-          />
+          <BlogEssayNav currentUrl={DANOVA_PASMA_DOC.url} />
 
           <ArticleFooterCta />
         </div>

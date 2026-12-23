@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BottomNav } from "@/components/BottomNav";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { SROVNANI_REFOREM_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
@@ -34,20 +34,14 @@ export default async function BlogSrovnaniReforemPage() {
         <ArticleHeader
           rubric="Blog · Srovnání"
           title={SROVNANI_REFOREM_DOC.title}
-          date={SROVNANI_REFOREM_DOC.date}
           isoDate={SROVNANI_REFOREM_DOC.isoDate}
+          modifiedIsoDate={SROVNANI_REFOREM_DOC.modifiedIsoDate}
           readingMinutes={readingMinutes}
         />
 
         <div className="ds-prose" dangerouslySetInnerHTML={{ __html: html }} />
 
-        <BottomNav
-          prev={{ href: "/blog", label: "Zpět na blog" }}
-          next={{
-            href: "/danova-reforma",
-            label: "Daňová reforma podle Dekonstrukce státu",
-          }}
-        />
+        <BlogEssayNav currentUrl={SROVNANI_REFOREM_DOC.url} />
 
         <ArticleFooterCta />
       </article>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BottomNav } from "@/components/BottomNav";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { DiagramFigure } from "@/components/DiagramFigure";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TableOfContents } from "@/components/TableOfContents";
@@ -40,8 +40,8 @@ export default async function BlogProcStatDaniUzZdanenePage() {
           <ArticleHeader
             rubric="Blog · Esej"
             title={PROC_STAT_DANI_UZ_ZDANENE_DOC.title}
-            date={PROC_STAT_DANI_UZ_ZDANENE_DOC.date}
             isoDate={PROC_STAT_DANI_UZ_ZDANENE_DOC.isoDate}
+            modifiedIsoDate={PROC_STAT_DANI_UZ_ZDANENE_DOC.modifiedIsoDate}
             readingMinutes={readingMinutes}
           />
 
@@ -71,10 +71,7 @@ export default async function BlogProcStatDaniUzZdanenePage() {
         })}
 
         <div className="ds-narrow">
-          <BottomNav
-            prev={{ href: "/blog", label: "Zpět na blog" }}
-            next={{ href: "/danova-reforma", label: "Daně na dvě pohlednice" }}
-          />
+          <BlogEssayNav currentUrl={PROC_STAT_DANI_UZ_ZDANENE_DOC.url} />
 
           <ArticleFooterCta />
         </div>

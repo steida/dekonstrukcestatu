@@ -14,9 +14,7 @@ function docLastModified(doc: { isoDate: string; modifiedIsoDate?: string }) {
 function hubDates(hub: SitemapHub): string[] {
   return [
     ...ALL_DOCS.filter((doc) => doc.sitemapHub === hub).map(docLastModified),
-    ...STATIC_SITE_PAGES.filter((page) => page.sitemapHub === hub).map(
-      (page) => page.modifiedIsoDate,
-    ),
+    ...STATIC_SITE_PAGES.filter((page) => page.sitemapHub === hub).map(docLastModified),
   ];
 }
 
@@ -25,10 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogDates = hubDates("blog");
   const publikaceDates = [...hubDates("publikace"), ...vyzkumDates];
 
-  const allDates = [
-    ...ALL_DOCS.map(docLastModified),
-    ...STATIC_SITE_PAGES.map((page) => page.modifiedIsoDate),
-  ];
+  const allDates = [...ALL_DOCS.map(docLastModified), ...STATIC_SITE_PAGES.map(docLastModified)];
   const siteLastModified = maxIsoDate(allDates);
 
   const resolvedLastModified = (url: string, fallback: string): string => {
@@ -46,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...STATIC_SITE_PAGES.map((page) => ({
       url: page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`,
-      lastModified: resolvedLastModified(page.url, page.modifiedIsoDate),
+      lastModified: resolvedLastModified(page.url, docLastModified(page)),
       priority: page.sitemapPriority,
     })),
     ...ALL_DOCS.map((doc) => ({

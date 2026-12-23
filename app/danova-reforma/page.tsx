@@ -72,8 +72,8 @@ export default async function DanovaReformaPage() {
           rubric="Čistý model"
           title={DANOVA_REFORMA_DOC.title}
           lead={<DanovaReformaLead />}
-          date={DANOVA_REFORMA_DOC.date}
           isoDate={DANOVA_REFORMA_DOC.isoDate}
+          modifiedIsoDate={DANOVA_REFORMA_DOC.modifiedIsoDate}
           readingMinutes={readingMinutes}
         />
 

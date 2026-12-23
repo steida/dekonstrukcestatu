@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BottomNav } from "@/components/BottomNav";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { DiagramFigure } from "@/components/DiagramFigure";
 import { GridToggleButton } from "@/components/GridToggleButton";
 import { ArticleJsonLd } from "@/components/JsonLd";
@@ -52,8 +52,8 @@ export default async function BlogDaneTypografieMalyPrincPage() {
           <ArticleHeader
             rubric="Blog · Design & stát"
             title={DANE_TYPOGRAFIE_DOC.title}
-            date={DANE_TYPOGRAFIE_DOC.date}
             isoDate={DANE_TYPOGRAFIE_DOC.isoDate}
+            modifiedIsoDate={DANE_TYPOGRAFIE_DOC.modifiedIsoDate}
             readingMinutes={readingMinutes}
           />
           <TableOfContents items={toc} />
@@ -94,10 +94,7 @@ export default async function BlogDaneTypografieMalyPrincPage() {
         })}
 
         <div className="ds-narrow">
-          <BottomNav
-            prev={{ href: "/blog", label: "Zpět na blog" }}
-            next={{ href: "/danova-reforma", label: "Daně na dvě pohlednice" }}
-          />
+          <BlogEssayNav currentUrl={DANE_TYPOGRAFIE_DOC.url} />
 
           <ArticleFooterCta />
         </div>

@@ -2061,26 +2061,6 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   font-size: var(--ds-step-1);
 }
 
-.ds-stream__item-head {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  column-gap: 1rem;
-}
-
-@media (min-width: 40em) {
-  .ds-stream__item-head {
-    flex-direction: row;
-    align-items: baseline;
-  }
-
-  @supports (text-box-trim: trim-both) {
-    .ds-stream__item-head {
-      align-items: flex-start;
-    }
-  }
-}
-
 .ds-stream__links {
   display: flex;
   flex-wrap: wrap;
@@ -2386,7 +2366,7 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   max-width: 66ch;
 }
 
-/* Bottom Prev / Next inline bar (Doplnění, Srovnání, eseje, Manifest) */
+/* Bottom Prev / Next inline bar (Doplnění, Manifest) */
 .ds-bottom-nav {
   display: flex;
   flex-wrap: wrap;
@@ -3999,19 +3979,27 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   transition-duration: 0s;
 }
 
-/* Prev / Next chapter navigation */
+/* Prev / Next chapter & essay navigation */
+.ds-prevnext-wrap {
+  margin-block-start: var(--v-2);
+}
+
 .ds-prevnext {
   display: grid;
   grid-template-columns: 1fr;
   column-gap: var(--ds-gutter);
   row-gap: var(--v-1);
-  margin-block-start: var(--v-2);
 }
 
 @media (min-width: 40em) {
   .ds-prevnext {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.ds-prevnext__back {
+  display: flex;
+  margin-block-start: var(--v-1);
 }
 
 .ds-prevnext__card {
@@ -4042,6 +4030,7 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
 
 @media (min-width: 40em) {
   .ds-prevnext__card--next {
+    grid-column: 2;
     text-align: right;
   }
 }

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
-import { BottomNav } from "@/components/BottomNav";
+import { BlogEssayNav } from "@/components/PrevNextNav";
 import { ArticleJsonLd } from "@/components/JsonLd";
-import { TableOfContents } from "@/components/TableOfContents";
 import { SPRAVEDLIVE_DANE_DOC } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
@@ -11,7 +10,7 @@ import { buildDocMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildDocMetadata(SPRAVEDLIVE_DANE_DOC);
 
 export default async function BlogSpravedliveDanePage() {
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
+  const { html, wordCount, readingMinutes } = await renderMarkdownFile(
     SPRAVEDLIVE_DANE_DOC.filePath,
     { linkifyXHandles: true },
   );
@@ -35,19 +34,14 @@ export default async function BlogSpravedliveDanePage() {
         <ArticleHeader
           rubric="Blog · Esej"
           title={SPRAVEDLIVE_DANE_DOC.title}
-          date={SPRAVEDLIVE_DANE_DOC.date}
           isoDate={SPRAVEDLIVE_DANE_DOC.isoDate}
+          modifiedIsoDate={SPRAVEDLIVE_DANE_DOC.modifiedIsoDate}
           readingMinutes={readingMinutes}
         />
 
-        <TableOfContents items={toc} />
-
         <div className="ds-prose ds-prose--essay" dangerouslySetInnerHTML={{ __html: html }} />
 
-        <BottomNav
-          prev={{ href: "/blog", label: "Zpět na blog" }}
-          next={{ href: "/danova-reforma/implementace#kalkulacka", label: "Kalkulačka pro Česko" }}
-        />
+        <BlogEssayNav currentUrl={SPRAVEDLIVE_DANE_DOC.url} />
 
         <ArticleFooterCta />
       </article>

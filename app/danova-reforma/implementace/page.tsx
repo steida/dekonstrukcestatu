@@ -15,6 +15,7 @@ import {
   DANOVA_REFORMA_DOC,
   ENTITY_HALL_RABUSHKA,
   getStaticPageMeta,
+  VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
 import {
   getImplementaceReadingMinutes,
@@ -203,9 +204,8 @@ export default function ImplementacePage() {
           <ArticleHeader
             rubric={rubric}
             title={PAGE_META.title}
-            datePrefix="Aktualizováno"
-            date={PAGE_META.modifiedDate ?? PAGE_META.date ?? PAGE_META.isoDate}
-            isoDate={PAGE_META.modifiedIsoDate ?? PAGE_META.isoDate}
+            isoDate={PAGE_META.isoDate}
+            modifiedIsoDate={PAGE_META.modifiedIsoDate}
             readingMinutes={getImplementaceReadingMinutes()}
           />
 
@@ -316,49 +316,53 @@ export default function ImplementacePage() {
             </ol>
           </section>
 
-          {/* Cross-navigation back to existing materials */}
+          {/* Cross-navigation within the tax reform and related essays */}
           <nav aria-label="Pokračujte hlouběji" className="ds-continuation no-print">
             <p className="ds-eyebrow ds-eyebrow--muted">Pokračujte hlouběji</p>
             <div className="ds-tile-grid ds-tile-grid--2">
-              <Link href="/danova-reforma" className="ds-tile">
-                <div className="ds-eyebrow">První principy</div>
-                <div className="ds-tile__title ds-bl">
-                  <span aria-hidden="true">←</span> Daňová reforma (dvě pohlednice)
-                </div>
-              </Link>
-
               <Link href="/danova-reforma/doplneni" className="ds-tile">
                 <div className="ds-eyebrow">Doplnění #1–#10</div>
                 <div className="ds-tile__title ds-bl">
-                  Zpřesnění a odpovědi z diskuse <span aria-hidden="true">→</span>
+                  <span aria-hidden="true">←</span>&#160;Zpřesnění a odpovědi z diskuse
+                </div>
+              </Link>
+
+              <Link href="/danova-reforma/vyzkum" className="ds-tile">
+                <div className="ds-eyebrow">
+                  {VYZKUM_HR_STUDIES.length}&#160;podkladových studií
+                </div>
+                <div className="ds-tile__title ds-bl">
+                  Výzkum Hall–Rabushka (01–
+                  {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
+                  <span aria-hidden="true">→</span>
                 </div>
               </Link>
 
               <Link href="/blog/proc-stat-dani-uz-zdanene" className="ds-tile">
                 <div className="ds-eyebrow">Esej · Princip Jednou</div>
                 <div className="ds-tile__title ds-bl">
-                  Proč stát daní už zdaněné? <span aria-hidden="true">→</span>
+                  Proč stát daní už zdaněné?&#160;<span aria-hidden="true">→</span>
                 </div>
               </Link>
 
               <Link href="/blog/milionarska-dan-chudym-nepomaha-co-tedy" className="ds-tile">
                 <div className="ds-eyebrow">Esej · Pětadvacítky</div>
                 <div className="ds-tile__title ds-bl">
-                  Milionářská daň chudým nepomáhá. Co tedy? <span aria-hidden="true">→</span>
+                  Milionářská daň chudým nepomáhá. Co tedy?&#160;<span aria-hidden="true">→</span>
                 </div>
               </Link>
 
               <Link href="/blog/dane-typografie-a-maly-princ" className="ds-tile">
                 <div className="ds-eyebrow">Esej · Design &amp; stát</div>
                 <div className="ds-tile__title ds-bl">
-                  Daně, typografie a Malý princ <span aria-hidden="true">→</span>
+                  Daně, typografie a Malý princ&#160;<span aria-hidden="true">→</span>
                 </div>
               </Link>
 
               <Link href="/blog/dekonstrukce-statu-vs-chytrejsi-dane" className="ds-tile">
                 <div className="ds-eyebrow">Srovnání</div>
                 <div className="ds-tile__title ds-bl">
-                  Dekonstrukce státu vs. Chytřejší daně <span aria-hidden="true">→</span>
+                  Dekonstrukce státu vs. Chytřejší daně&#160;<span aria-hidden="true">→</span>
                 </div>
               </Link>
             </div>

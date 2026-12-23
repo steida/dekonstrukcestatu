@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { FC, ReactNode } from "react";
 import type { BlogFeedEntry } from "@/lib/blog-feed";
+import { formatCzechDate } from "@/lib/documents";
 import { Cz } from "./Cz";
 
 interface BlogStreamItemProps {
@@ -24,9 +25,7 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({ entry, variant, childr
   return (
     <Tag className="ds-stream__item">
       <div className="ds-meta">
-        <time dateTime={entry.doc.isoDate}>
-          <Cz>{entry.doc.date}</Cz>
-        </time>
+        <time dateTime={entry.doc.isoDate}>{formatCzechDate(entry.doc.isoDate)}</time>
         <span aria-hidden="true">/</span>
         <span className="ds-meta__accent">
           <Cz>{category}</Cz>

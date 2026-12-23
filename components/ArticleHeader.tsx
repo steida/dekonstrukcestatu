@@ -1,4 +1,5 @@
 import { Fragment, type FC, type ReactNode } from "react";
+import { formatCzechDate } from "@/lib/documents";
 import { Cz } from "./Cz";
 
 interface ArticleHeaderProps {
@@ -8,10 +9,9 @@ interface ArticleHeaderProps {
   lead?: ReactNode;
   /** Optional items rendered before the date (e.g. author name or page count). */
   leadingMeta?: readonly (string | false | null | undefined)[];
-  date: string;
   isoDate: string;
-  /** Optional prefix before `<time>`, e.g. `"Aktualizováno"`. */
-  datePrefix?: string;
+  /** Optional substantive update date (`YYYY-MM-DD`, rendered when later than `isoDate`). */
+  modifiedIsoDate?: string;
   readingMinutes?: number;
 }
 
@@ -22,29 +22,33 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
   title,
   lead,
   leadingMeta = EMPTY_LEADING_META,
-  date,
   isoDate,
-  datePrefix,
+  modifiedIsoDate,
   readingMinutes,
 }) => {
-  const timeEl = (
-    <time dateTime={isoDate}>
-      <Cz>{date}</Cz>
-    </time>
-  );
-  const dateEl = datePrefix ? (
-    <span>
-      {datePrefix} {timeEl}
-    </span>
-  ) : (
-    timeEl
-  );
+  const showUpdated = Boolean(modifiedIsoDate && modifiedIsoDate > isoDate);
 
   const restItems: { key: string; node: ReactNode }[] = [
     ...leadingMeta
       .filter((item): item is string => Boolean(item))
       .map((item) => ({ key: `meta-${item}`, node: <span>{item}</span> })),
-    { key: "date", node: dateEl },
+    {
+      key: "date",
+      node: <time dateTime={isoDate}>{formatCzechDate(isoDate)}</time>,
+    },
+    ...(showUpdated && modifiedIsoDate
+      ? [
+          {
+            key: "updated",
+            node: (
+              <span>
+                aktualizováno{" "}
+                <time dateTime={modifiedIsoDate}>{formatCzechDate(modifiedIsoDate)}</time>
+              </span>
+            ),
+          },
+        ]
+      : []),
     ...(readingMinutes !== undefined
       ? [
           {
