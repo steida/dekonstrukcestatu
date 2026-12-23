@@ -1347,6 +1347,45 @@ body[data-grid-enabled] .ds-footer__inner {
   color: var(--accent);
 }
 
+/* Lock footer open text onto the 1rlh baseline grid and shift the 1rlh hit
+   box 0.25rlh downward so descenders and taps just below the baseline stay
+   inside the target while outer row height remains exactly 1rlh. */
+@supports (text-box-trim: trim-both) {
+  .ds-footer__inner {
+    padding-block: var(--v-1) var(--v-2);
+  }
+
+  @media (min-width: 48em) {
+    .ds-footer__inner {
+      align-items: flex-start;
+      padding-block: 0 var(--v-1);
+    }
+  }
+
+  .ds-footer__brand,
+  .ds-footer__nav {
+    align-items: flex-start;
+    row-gap: 0;
+  }
+
+  .ds-footer__link,
+  .ds-footer__dot {
+    --bl-pad: -0.25rlh;
+    display: block;
+    height: var(--v-1);
+    margin-block: 0.25rlh -0.25rlh;
+    padding-block-end: 0.25rlh;
+  }
+
+  .ds-footer__link.ds-bl:focus-visible::after {
+    inset-block: calc(var(--bl-lock) - 0.25rlh - 0.25em) calc(0.25rlh - 0.3em);
+  }
+
+  .ds-footer__link--compact.ds-bl:focus-visible::after {
+    inset-inline: calc(0.5rem - 4px);
+  }
+}
+
 /* TaxSubNav */
 .ds-subnav {
   margin-block-end: var(--v-1);
