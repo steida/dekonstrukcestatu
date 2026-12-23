@@ -1,7 +1,7 @@
 # Dekonstrukce státu – Výběr hlavních textů v plném znění (14 z 26 článků)
 
 - Zdroj: https://www.dekonstrukcestatu.cz
-- Kompletní rozcestník všech 34 stránek webu (včetně 6 kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a 5 výzkumných studií Hall–Rabushka Flat Tax): https://www.dekonstrukcestatu.cz/llms.txt
+- Kompletní rozcestník všech 35 stránek webu (včetně 6 kapitol forenzního auditu studie Chytřejší daně od PAQ Research, Centra veřejných financí [CVF] a IDEA při CERGE-EI a 5 výzkumných studií Hall–Rabushka Flat Tax): https://www.dekonstrukcestatu.cz/llms.txt
 - X (Dekonstrukce státu): https://x.com/dekonstrukcecz
 - Autor: Daniel Steigerwald (https://www.dekonstrukcestatu.cz/o-autorovi · https://x.com/steidacz)
 - Licence: CC BY 4.0 (texty – uveďte autora Daniel Steigerwald, Dekonstrukce státu a odkaz) / MIT (kód a výpočty)
@@ -128,7 +128,7 @@ Proč o tom vůbec píšu? Doména `spravedlivedane.cz` byla kupodivu volná, ta
 
 URL: https://www.dekonstrukcestatu.cz/blog/milionarska-dan-chudym-nepomaha-co-tedy
 Datum: 2026-12-14
-Aktualizováno: 2026-12-20
+Aktualizováno: 2026-12-14
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Milionářská daň chudým nepomáhá. Co tedy?
@@ -689,7 +689,7 @@ Filmové pobídky nejsou kapitalismus, jen hraní si na něj. Musk není „maso
 
 URL: https://www.dekonstrukcestatu.cz/blog/proc-stat-dani-uz-zdanene
 Datum: 2026-11-29
-Aktualizováno: 2026-12-18
+Aktualizováno: 2026-11-29
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Proč stát daní už zdaněné?
@@ -846,7 +846,7 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 
 URL: https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ
 Datum: 2026-11-28
-Aktualizováno: 2026-12-17
+Aktualizováno: 2026-11-28
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Jak spolu souvisí daně, typografie a Malý princ?
@@ -1286,7 +1286,7 @@ Na straně daní pak přestat lepit záplaty (viz [audit Kapitoly 2 *Chytřejš�
 
 URL: https://www.dekonstrukcestatu.cz/blog/dekonstrukce-statu-vs-chytrejsi-dane
 Datum: 2026-11-25
-Aktualizováno: 2026-12-20
+Aktualizováno: 2026-11-25
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty
@@ -1536,7 +1536,7 @@ Desítka „menších“ daní neslouží chudým – slouží hlavně k tomu, a
 
 URL: https://www.dekonstrukcestatu.cz/blog/zjednodusovaci-a-komplikatori
 Datum: 2026-11-25
-Aktualizováno: 2026-12-17
+Aktualizováno: 2026-11-25
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Zjednodušovači, komplikátoři a 224 stran Chytřejších daní
@@ -1822,7 +1822,7 @@ Všechno ostatní – dnešní český slepenec, ale i 224stránkové návrhy na
 
 URL: https://www.dekonstrukcestatu.cz/danova-reforma/doplneni
 Datum: 2026-11-25
-Aktualizováno: 2026-12-21
+Aktualizováno: 2026-11-25
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Doplnění k článku „Daňová reforma podle Dekonstrukce státu“
@@ -2006,7 +2006,7 @@ Nejde o spor „progrese vs. žádná progrese“, ale o volbu mezi hladkou efek
 
 URL: https://www.dekonstrukcestatu.cz/danova-reforma/implementace
 Datum: 2026-11-25
-Aktualizováno: 2026-12-20
+Aktualizováno: 2026-11-25
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Daňová reforma: Implementace pro Česko

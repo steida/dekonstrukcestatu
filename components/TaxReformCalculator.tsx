@@ -29,9 +29,10 @@ import {
   fmtPct,
 } from "@/components/InteractivePostcards";
 import { NBSP, czechNbsp } from "@/lib/czech-typography";
-import { replaceUrlHash } from "@/lib/history";
+import { replaceUrl } from "@/lib/history";
 import {
   BALANCE_NEUTRAL_BAND_MLD,
+  CALCULATOR_URL_PARAM_KEYS,
   DEFAULT_PETADVACITKY_CONFIG,
   DEMOGRAPHY_2026,
   EU_TAX_QUOTA_2025,
@@ -47,8 +48,8 @@ import {
   XWorkerYearly,
   YRate,
   evaluateCustomProfile,
-  formatConfigToHash,
-  parseConfigFromHash,
+  formatConfigToQuery,
+  parseConfigFromQuery,
   runTaxReformCalculator,
   type CustomProfileInput,
   type EuTaxQuotaCountry,
@@ -273,11 +274,11 @@ LazyModelSourceDetails.displayName = "LazyModelSourceDetails";
 interface KpiLiveAnnouncerProps {
   announcement: string;
   config: SevenNumberConfig;
-  initialHydratedHashRef: RefObject<string | null>;
+  initialHydratedQueryRef: RefObject<string | null>;
 }
 
 const KpiLiveAnnouncer: FC<KpiLiveAnnouncerProps> = memo(
-  ({ announcement, config, initialHydratedHashRef }) => {
+  ({ announcement, config, initialHydratedQueryRef }) => {
     const [liveSummary, setLiveSummary] = useState("");
     const hasMountedRef = useRef(false);
 
@@ -287,20 +288,20 @@ const KpiLiveAnnouncer: FC<KpiLiveAnnouncerProps> = memo(
         return;
       }
       if (
-        initialHydratedHashRef.current !== null &&
-        initialHydratedHashRef.current === formatConfigToHash(config)
+        initialHydratedQueryRef.current !== null &&
+        initialHydratedQueryRef.current === formatConfigToQuery(config)
       ) {
-        initialHydratedHashRef.current = null;
+        initialHydratedQueryRef.current = null;
         return;
       }
-      initialHydratedHashRef.current = null;
+      initialHydratedQueryRef.current = null;
       const timer = window.setTimeout(() => {
         setLiveSummary(announcement);
       }, 350);
       return () => {
         window.clearTimeout(timer);
       };
-    }, [announcement, config, initialHydratedHashRef]);
+    }, [announcement, config, initialHydratedQueryRef]);
 
     return (
       <output className="sr-only" aria-live="polite" aria-atomic="true">
@@ -421,6 +422,20 @@ interface SliderDef {
   onChange: (rawValue: number) => void;
 }
 
+function mergeCalculatorSearch(currentSearch: string, configQuery: string): string {
+  const params = new URLSearchParams(currentSearch);
+  for (const key of CALCULATOR_URL_PARAM_KEYS) {
+    params.delete(key);
+  }
+  if (configQuery) {
+    for (const [key, value] of new URLSearchParams(configQuery)) {
+      params.set(key, value);
+    }
+  }
+  const serialized = params.toString();
+  return serialized ? `?${serialized}` : "";
+}
+
 function isSameConfig(a: SevenNumberConfig, b: SevenNumberConfig): boolean {
   return (
     a.yRate === b.yRate &&
@@ -448,9 +463,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   const [includePrivateSaving, setIncludePrivateSaving] = useState<boolean>(false);
   const [expandedRows, setExpandedRows] = useState<ReadonlySet<string>>(() => new Set());
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
-  const configRef = useRef<SevenNumberConfig>(config);
-  const hasHydratedHashRef = useRef<boolean>(false);
-  const initialHydratedHashRef = useRef<string | null>(null);
+  const hasHydratedUrlRef = useRef<boolean>(false);
+  const initialHydratedQueryRef = useRef<string | null>(null);
+  const lastSearchRef = useRef<string>("");
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const mobileParamBtnRef = useRef<HTMLButtonElement>(null);
@@ -490,14 +505,15 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       "navigation",
     ) as PerformanceNavigationTiming[];
     const scrollToCalculator = navigation?.type === "navigate";
-    const applyHash = (scrollIfPresent: boolean) => {
-      const parsed = parseConfigFromHash(window.location.hash);
+
+    const applyFromSearch = (isInitial: boolean) => {
+      const parsed = parseConfigFromQuery(window.location.search);
       if (parsed.hasParams) {
-        if (scrollIfPresent) {
-          initialHydratedHashRef.current = formatConfigToHash(parsed.config);
+        if (isInitial && !isSameConfig(DEFAULT_PETADVACITKY_CONFIG, parsed.config)) {
+          initialHydratedQueryRef.current = formatConfigToQuery(parsed.config);
         }
-        setConfig(parsed.config);
-        if (scrollIfPresent && scrollToCalculator) {
+        setConfig((prev) => (isSameConfig(prev, parsed.config) ? prev : parsed.config));
+        if (isInitial && scrollToCalculator && !window.location.hash) {
           window.requestAnimationFrame(() => {
             document
               .getElementById("kalkulacka")
@@ -506,21 +522,27 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         }
         return;
       }
-      if (!scrollIfPresent) {
-        const savedHash = formatConfigToHash(configRef.current);
-        if (savedHash) {
-          replaceUrlHash(savedHash);
-        }
+
+      if (!isInitial) {
+        setConfig((prev) =>
+          isSameConfig(prev, DEFAULT_PETADVACITKY_CONFIG) ? prev : DEFAULT_PETADVACITKY_CONFIG,
+        );
       }
     };
 
-    applyHash(true);
-    hasHydratedHashRef.current = true;
+    applyFromSearch(true);
+    lastSearchRef.current = window.location.search;
+    hasHydratedUrlRef.current = true;
 
-    const onHashChange = () => applyHash(false);
-    window.addEventListener("hashchange", onHashChange);
+    const onPopState = () => {
+      if (window.location.search === lastSearchRef.current) return;
+      lastSearchRef.current = window.location.search;
+      applyFromSearch(false);
+    };
+
+    window.addEventListener("popstate", onPopState);
     return () => {
-      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("popstate", onPopState);
       if (copiedTimerRef.current !== null) {
         clearTimeout(copiedTimerRef.current);
       }
@@ -528,17 +550,12 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   }, []);
 
   useEffect(() => {
-    configRef.current = config;
-    if (!hasHydratedHashRef.current) return;
+    if (!hasHydratedUrlRef.current) return;
     const timer = window.setTimeout(() => {
-      const nextHash = formatConfigToHash(config);
-      const currentHash = window.location.hash;
-      if (nextHash) {
-        if (currentHash !== nextHash) {
-          replaceUrlHash(nextHash);
-        }
-      } else if (currentHash.includes("=")) {
-        replaceUrlHash("#kalkulacka");
+      const nextSearch = mergeCalculatorSearch(window.location.search, formatConfigToQuery(config));
+      if (nextSearch !== window.location.search) {
+        replaceUrl(`${window.location.pathname}${nextSearch}${window.location.hash}`);
+        lastSearchRef.current = nextSearch;
       }
     }, 250);
     return () => {
@@ -547,8 +564,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   }, [config]);
 
   const handleCopyShareUrl = async () => {
-    const hash = formatConfigToHash(config) || "#kalkulacka";
-    const shareUrl = `${window.location.origin}${window.location.pathname}${hash}`;
+    const query = formatConfigToQuery(config);
+    const shareUrl = `${window.location.origin}${window.location.pathname}${query}#kalkulacka`;
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {
@@ -1083,7 +1100,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           <KpiLiveAnnouncer
             announcement={nextKpiAnnouncement}
             config={config}
-            initialHydratedHashRef={initialHydratedHashRef}
+            initialHydratedQueryRef={initialHydratedQueryRef}
           />
           <output className="sr-only" aria-live="polite" aria-atomic="true">
             {copiedShareUrl ? "Odkaz s nastavením kalkulačky byl zkopírován do schránky." : ""}

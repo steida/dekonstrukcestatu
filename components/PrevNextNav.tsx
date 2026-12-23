@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import { getBlogEssayNeighbors } from "@/lib/blog-feed";
+import type { SitePath } from "@/lib/types";
 import { Cz } from "./Cz";
 
 export interface PrevNextItem {
@@ -68,7 +69,7 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
   );
 };
 
-export const BlogEssayNav: FC<{ currentUrl: string }> = ({ currentUrl }) => {
+export const BlogEssayNav: FC<{ currentUrl: SitePath }> = ({ currentUrl }) => {
   const { newer, older } = getBlogEssayNeighbors(currentUrl);
   return (
     <PrevNextNav

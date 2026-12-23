@@ -16,6 +16,10 @@ import {
   VYZKUM_HR_STUDIES,
 } from "../lib/documents.ts";
 import { renderImplementaceMarkdown } from "../lib/implementace-content.ts";
+import { CURATED_MEDIA } from "../lib/media.ts";
+import { SITE_LAUNCH_END_DATE } from "../lib/news.ts";
+import { getRevisionTargets, REVISIONS } from "../lib/revisions.ts";
+import { toIsoTimestamp } from "../lib/types.ts";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -233,30 +237,46 @@ const RFC822_MONTHS = [
   "Dec",
 ];
 
-function normalizeIsoTimestamp(isoString) {
-  return isoString.includes("T") ? isoString : `${isoString}T12:00:00+01:00`;
-}
-
-function isoToRfc822(isoString) {
-  const normalized = normalizeIsoTimestamp(isoString);
-  const match = normalized.match(
-    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-])(\d{2}):(\d{2})$/,
-  );
-  if (!match) {
-    console.error(`ERROR: Unsupported ISO date format for RSS: "${isoString}"`);
-    process.exit(1);
-  }
-  const [, yyyy, mm, dd, hh, min, ss, sign, tzH, tzM] = match;
+// Formátové invarianty (kalendářní datum, rozsah hodin/minut/sekund a časový posun)
+// garantují Evolu Type schémata (`PlainDateIso`, `IsoTimestamp`) už při importu modulů v `lib/`.
+function isoToRfc822(isoOrDate) {
+  const normalized = toIsoTimestamp(isoOrDate);
+  const yyyy = normalized.slice(0, 4);
+  const mm = normalized.slice(5, 7);
+  const dd = normalized.slice(8, 10);
+  const time = normalized.slice(11, 19);
+  const tz = `${normalized.slice(19, 22)}${normalized.slice(23, 25)}`;
   const weekday =
     RFC822_DAYS[new Date(Date.UTC(Number(yyyy), Number(mm) - 1, Number(dd))).getUTCDay()];
   const month = RFC822_MONTHS[Number(mm) - 1];
-  return `${weekday}, ${dd} ${month} ${yyyy} ${hh}:${min}:${ss} ${sign}${tzH}${tzM}`;
+  return `${weekday}, ${dd} ${month} ${yyyy} ${time} ${tz}`;
+}
+
+const latestRevisionTimeByUrl = new Map();
+for (const rev of REVISIONS) {
+  const publishedTime = rev.publishedTime;
+  const timestamp = Date.parse(publishedTime);
+  for (const target of getRevisionTargets(rev)) {
+    const current = latestRevisionTimeByUrl.get(target.url);
+    if (!current || timestamp > current.timestamp) {
+      latestRevisionTimeByUrl.set(target.url, {
+        isoDate: rev.isoDate,
+        publishedTime,
+        timestamp,
+      });
+    }
+  }
 }
 
 function toRssItem(entry, fallbackCategory) {
-  const pubIso = normalizeIsoTimestamp(entry.publishedTime ?? entry.isoDate);
+  const pubIso = toIsoTimestamp(entry.publishedTime ?? entry.isoDate);
   const pubTimestamp = Date.parse(pubIso);
-  const modIso = entry.modifiedIsoDate ? normalizeIsoTimestamp(entry.modifiedIsoDate) : null;
+  const latestRev = latestRevisionTimeByUrl.get(entry.url);
+  const modIso = entry.modifiedIsoDate
+    ? latestRev && latestRev.isoDate === entry.modifiedIsoDate
+      ? latestRev.publishedTime
+      : toIsoTimestamp(entry.modifiedIsoDate)
+    : null;
   const modTimestamp = modIso ? Date.parse(modIso) : Number.NEGATIVE_INFINITY;
   const latestIso = modTimestamp > pubTimestamp ? modIso : pubIso;
 
@@ -265,7 +285,6 @@ function toRssItem(entry, fallbackCategory) {
     url: absUrl(entry.url),
     rssGuid: entry.rssGuid,
     pubDate: isoToRfc822(pubIso),
-    timestamp: pubTimestamp,
     latestIso,
     latestTimestamp: Math.max(pubTimestamp, modTimestamp),
     category: entry.category ?? fallbackCategory,
@@ -276,14 +295,55 @@ function toRssItem(entry, fallbackCategory) {
 const RSS_IMAGE_PATH = "/images/rss-icon-144.png";
 const RSS_IMAGE_SIZE = 144;
 
+const mediaRssItems = CURATED_MEDIA.filter(
+  (item) =>
+    item.addedIsoDate && item.addedIsoDate > SITE_LAUNCH_END_DATE && item.includeInRss !== false,
+).map((item) => {
+  const pubIso = toIsoTimestamp(item.addedTime ?? item.addedIsoDate);
+  const pubTimestamp = Date.parse(pubIso);
+  return {
+    title: `${item.outlet}: ${item.title}`,
+    url: item.href,
+    rssGuid: item.rssGuid ?? item.href,
+    pubDate: isoToRfc822(pubIso),
+    latestIso: pubIso,
+    latestTimestamp: pubTimestamp,
+    category: "Média",
+    description: item.note ?? item.title,
+  };
+});
+
+const revisionRssItems = REVISIONS.filter((rev) => rev.includeInRss).map((rev) => {
+  const pubIso = rev.publishedTime;
+  const pubTimestamp = Date.parse(pubIso);
+  const permalink = `${SITE_URL}/novinky#${rev.id}`;
+  return {
+    title: `${rev.kind}: ${rev.title}`,
+    url: permalink,
+    rssGuid: permalink,
+    pubDate: isoToRfc822(pubIso),
+    latestIso: pubIso,
+    latestTimestamp: pubTimestamp,
+    category: rev.kind,
+    description: rev.summary,
+  };
+});
+
 const rssItems = [
   ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map((page) =>
     toRssItem(page, "Publikace"),
   ),
   ...ALL_DOCS.map((doc) => toRssItem(doc, "Publikace")),
+  ...mediaRssItems,
+  ...revisionRssItems,
 ].toSorted((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
 
-const latestBuildItem = rssItems.reduce((latest, current) =>
+const revisionTimestamps = REVISIONS.map((rev) => ({
+  latestIso: rev.publishedTime,
+  latestTimestamp: Date.parse(rev.publishedTime),
+}));
+
+const latestBuildItem = [...rssItems, ...revisionTimestamps].reduce((latest, current) =>
   current.latestTimestamp > latest.latestTimestamp ? current : latest,
 );
 const rssLastBuildDate = isoToRfc822(latestBuildItem.latestIso);
@@ -308,8 +368,8 @@ ${rssItems
   .map(
     (item) => `    <item>
       <title>${escapeXml(item.title)}</title>
-      <link>${item.url}</link>
-      <guid isPermaLink="true">${item.rssGuid ?? item.url}</guid>
+      <link>${escapeXml(item.url)}</link>
+      <guid isPermaLink="true">${escapeXml(item.rssGuid ?? item.url)}</guid>
       <pubDate>${item.pubDate}</pubDate>
       <dc:creator>${escapeXml("Daniel Steigerwald")}</dc:creator>
       <category>${escapeXml(item.category)}</category>

@@ -21,6 +21,7 @@
 ## Hlavní stránky
 
 - [Úvod](https://www.dekonstrukcestatu.cz): Nezávislý think-tank zaměřený na zjednodušování státu, daňovou reformu na dvě pohlednice, forenzní pitvy a fact-checky.
+- [Co je nového](https://www.dekonstrukcestatu.cz/novinky): Chronologický přehled nových textů, videí, aktualizací a věcných oprav napříč webem Dekonstrukce státu.
 - [Publikace](https://www.dekonstrukcestatu.cz/publikace): Daňová reforma na dvě pohlednice, implementace a kalkulačka pro Česko, 5 výzkumných studií a Manifest dekonstrukce státu.
 - [Blog](https://www.dekonstrukcestatu.cz/blog): Eseje, forenzní pitvy studií a fact-checky o daních, dotacích, regulacích a složitosti státu.
 - [O autorovi & Press Kit](https://www.dekonstrukcestatu.cz/o-autorovi): Zakladatel think-tanku Dekonstrukce státu, ekonom, programátor a tvůrce local-first platformy Evolu. Bio, kontakty a podklady pro média a debaty.

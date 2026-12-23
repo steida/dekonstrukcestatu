@@ -38,7 +38,7 @@ export default function BlogPage() {
 
       <div className="ds-stream ds-stream--no-top">
         {BLOG_FEED.map((entry) => (
-          <BlogStreamItem key={entry.doc.url} entry={entry} variant="blog">
+          <BlogStreamItem key={entry.doc.url} entry={entry}>
             {entry.doc === PITVA_PAQ_ESSAY && (
               <div className="ds-subblock">
                 <p className="ds-eyebrow ds-eyebrow--muted">

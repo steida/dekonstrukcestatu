@@ -1,0 +1,147 @@
+// Copyright (c) 2026 Daniel Steigerwald – Dekonstrukce státu
+// https://www.dekonstrukcestatu.cz
+// https://github.com/steida/dekonstrukcestatu
+// SPDX-License-Identifier: MIT
+
+/**
+ * Kurátorovaná evidence věcných aktualizací a oprav živých dokumentů.
+ *
+ * Pravidlo: kdo změní zveřejněné číslo, tvrzení, závěr, metodiku nebo přidá
+ * novou sekci či nástroj, zapíše ve stejném commitu 1 záznam sem a sladí
+ * `modifiedIsoDate` u dotčených dokumentů v `lib/documents.ts`.
+ * U změny citovatelného čísla vždy uveďte starou hodnotu, novou hodnotu a důvod.
+ * Překlepy, stylistika, CSS a refaktoring sem nepatří.
+ */
+
+import {
+  Boolean,
+  NonEmptyTrimmedString1000,
+  PositiveInt,
+  array,
+  brand,
+  err,
+  nonEmptyArray,
+  object,
+  ok,
+  optional,
+  union,
+  type TypeError,
+} from "@evolu/common";
+import {
+  AnchorId,
+  HttpsUrl,
+  IsoTimestamp,
+  NonEmptyTrimmedString160,
+  PlainDateIso,
+  RevisionId,
+  SiteAnchorPath,
+  SitePath,
+  parseOrThrow,
+  type SiteHref,
+} from "./types.ts";
+
+export const REVISIONS_LAUNCH_DATE: PlainDateIso = PlainDateIso.orThrow("2026-12-23");
+export const GITHUB_REPO_URL: HttpsUrl = HttpsUrl.orThrow(
+  "https://github.com/steida/dekonstrukcestatu",
+);
+
+export const RevisionKind = union("Aktualizace", "Oprava");
+export type RevisionKind = typeof RevisionKind.Output;
+
+export const RevisionTarget = object({
+  /** Cesta stránky bez fragmentu (např. `"/danova-reforma/doplneni"`). */
+  url: SitePath,
+  /** Volitelné HTML `id` prvku na cílové stránce (bez `"#"`). */
+  anchor: optional(AnchorId),
+});
+export type RevisionTarget = typeof RevisionTarget.Output;
+
+const RevisionFields = object({
+  /** Stabilní ASCII ID (`#id` na `/novinky` a RSS `<guid>`). Po zveřejnění neměnit. */
+  id: RevisionId,
+  /** Kalendářní datum změny (`YYYY-MM-DD`). */
+  isoDate: PlainDateIso,
+  /** Explicitní ISO časové razítko s časovou zónou (pro RSS `<pubDate>` a řazení v rámci dne). */
+  publishedTime: IsoTimestamp,
+  kind: RevisionKind,
+  /** Primární cíl odkazovaný z `/novinky` a úvodní stránky. */
+  target: RevisionTarget,
+  /** Další stránky, které tuto změnu vypíší ve své sekci `#zmeny`. */
+  alsoAffects: optional(nonEmptyArray(array(RevisionTarget))),
+  /** Krátký titulek zobrazovaný na `/novinky`, úvodní stránce a v RSS `<title>`. */
+  title: NonEmptyTrimmedString160,
+  /** Věcné shrnutí (u čísel: staré → nové + důvod; u oprav: co se změnilo). */
+  summary: NonEmptyTrimmedString1000,
+  /** Zda je `Oprava` dostatečně zásadní pro výběr na úvodní stránce (výchozí: `Aktualizace` = true, `Oprava` = false). */
+  major: optional(Boolean),
+  /** Publikovat záznam do `/rss.xml` (povinné pro `Aktualizace` a `major` `Oprava` od `REVISIONS_LAUNCH_DATE`). */
+  includeInRss: Boolean,
+  /** Volitelné číslo GitHub issue, pokud chybu nahlásil čtenář. */
+  issue: optional(PositiveInt),
+});
+
+export interface RevisionError extends TypeError<"Revision"> {
+  readonly id: RevisionId;
+  readonly reason: "PublishedTimeDateMismatch" | "DuplicateTargetUrl";
+  readonly detail: string;
+}
+
+export const Revision = brand(
+  "Revision",
+  RevisionFields,
+  (rev) => {
+    if (!rev.publishedTime.startsWith(`${rev.isoDate}T`)) {
+      return err<RevisionError>({
+        type: "Revision",
+        id: rev.id,
+        reason: "PublishedTimeDateMismatch",
+        detail: `${rev.publishedTime} vs ${rev.isoDate}`,
+      });
+    }
+    if (rev.alsoAffects !== undefined) {
+      const seenUrls = new Set<SitePath>([rev.target.url]);
+      for (const extra of rev.alsoAffects) {
+        if (seenUrls.has(extra.url)) {
+          return err<RevisionError>({
+            type: "Revision",
+            id: rev.id,
+            reason: "DuplicateTargetUrl",
+            detail: extra.url,
+          });
+        }
+        seenUrls.add(extra.url);
+      }
+    }
+    return ok();
+  },
+  (error) =>
+    error.reason === "PublishedTimeDateMismatch"
+      ? `Revize "${error.id}" má publishedTime s jiným datem než isoDate (${error.detail}).`
+      : `Revize "${error.id}" má duplicitní cílovou URL "${error.detail}" mezi target a alsoAffects.`,
+);
+export type Revision = typeof Revision.Output;
+
+/** Kurátorovaný seznam věcných aktualizací a oprav seřazený od nejnovějších (evidováno od 23. 12. 2026). */
+export const REVISIONS: readonly Revision[] = parseOrThrow(array(Revision), [], "REVISIONS");
+
+export function formatRevisionTargetHref(target: RevisionTarget): SiteHref {
+  return target.anchor ? SiteAnchorPath.orThrow(`${target.url}#${target.anchor}`) : target.url;
+}
+
+export function getRevisionTargets(revision: Revision): readonly RevisionTarget[] {
+  return revision.alsoAffects ? [revision.target, ...revision.alsoAffects] : [revision.target];
+}
+
+export function getRevisionsForUrl(url: SitePath): readonly Revision[] {
+  return REVISIONS.filter((revision) =>
+    getRevisionTargets(revision).some((target) => target.url === url),
+  );
+}
+
+export function getRevisionAnchorForUrl(revision: Revision, url: SitePath): AnchorId | undefined {
+  return getRevisionTargets(revision).find((target) => target.url === url)?.anchor;
+}
+
+export function getGithubFileHistoryUrl(repoRelativePath: string): HttpsUrl {
+  return HttpsUrl.orThrow(`${GITHUB_REPO_URL}/commits/main/${repoRelativePath}`);
+}

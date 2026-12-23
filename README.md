@@ -62,7 +62,7 @@ content/
         └── 06-metodika-a-obskurantismus.md
 ```
 
-Přehledové a speciální stránky (úvod, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/podpora`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace`) jsou přímo v [`app/`](app).
+Přehledové a speciální stránky (úvod, `/novinky`, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/podpora`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace`) jsou přímo v [`app/`](app).
 
 ## Lokální vývoj a ověření
 

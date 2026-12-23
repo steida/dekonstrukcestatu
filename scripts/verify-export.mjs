@@ -1,10 +1,14 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PlainDateIso } from "@evolu/common";
+import { CINEMA_PATH } from "../lib/cinema.ts";
 import { ALL_DOCS, FLAGSHIP_DOCS, SITE_URL, STATIC_SITE_PAGES } from "../lib/documents.ts";
 import { IMPLEMENTACE_CONTENT } from "../lib/implementace-content.ts";
+import { CURATED_MEDIA } from "../lib/media.ts";
+import { getNewsFeed, SITE_LAUNCH_END_DATE } from "../lib/news.ts";
 import { paymentQrSvg } from "../lib/payment.ts";
+import { getRevisionTargets, REVISIONS, REVISIONS_LAUNCH_DATE } from "../lib/revisions.ts";
 import {
   BALANCE_NEUTRAL_BAND_MLD,
   CANONICAL_HOUSEHOLDS,
@@ -15,8 +19,8 @@ import {
   estimateXExhaustion,
   evaluateCustomProfile,
   evaluateMacroBudget,
-  formatConfigToHash,
-  parseConfigFromHash,
+  formatConfigToQuery,
+  parseConfigFromQuery,
   runTaxReformCalculator,
 } from "../lib/tax-reform-model/index.ts";
 
@@ -190,13 +194,31 @@ function isExistingFile(filePath) {
   }
 }
 
+const NAMED_HTML_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+};
+
 function decodeHtmlEntities(str) {
-  return str
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#(?:39|x27);/gi, "'");
+  return str.replace(
+    /&(?:(amp|lt|gt|quot|apos)|#(\d+)|#[xX]([0-9a-fA-F]+));/g,
+    (match, named, dec, hex) => {
+      if (named) return NAMED_HTML_ENTITIES[named];
+      const codePoint = dec ? Number.parseInt(dec, 10) : Number.parseInt(hex, 16);
+      if (
+        !Number.isInteger(codePoint) ||
+        codePoint <= 0 ||
+        codePoint > 0x10ffff ||
+        (codePoint >= 0xd800 && codePoint <= 0xdfff)
+      ) {
+        return match;
+      }
+      return String.fromCodePoint(codePoint);
+    },
+  );
 }
 
 function resolveInternalFile(href) {
@@ -360,8 +382,13 @@ for (const filePath of textFiles) {
     }
   }
 
-  // Generic guard: zero local relative .md link targets in rendered HTML/TXT/XML
-  if (/(?:href="[^"]*\.md(?:#[^"]*)?"|\]\([^)\s]*\.md(?:#[^)\s]*)?\))/i.test(content)) {
+  // Generic guard: zero local/relative .md link targets in rendered HTML/TXT/XML.
+  // Explicit GitHub commit-history URLs for this repo's source Markdown files are allowed.
+  if (
+    /(?:href="(?!https:\/\/github\.com\/steida\/dekonstrukcestatu\/commits\/)[^"]*\.md(?:#[^"]*)?"|\]\((?!https:\/\/github\.com\/steida\/dekonstrukcestatu\/commits\/)[^)\s]*\.md(?:#[^)\s]*)?\))/i.test(
+      content,
+    )
+  ) {
     errors.push(`Raw .md link leaked into out/${rel}`);
   }
 
@@ -746,22 +773,148 @@ if (fs.existsSync(danovaPath)) {
   }
 }
 
-// 8.0a SSOT date invariants: valid calendar YYYY-MM-DD (via Evolu PlainDateIso),
-// and any modifiedIsoDate strictly later than isoDate.
-for (const entry of [...ALL_DOCS, ...STATIC_SITE_PAGES]) {
-  if (!PlainDateIso.is(entry.isoDate)) {
-    errors.push(`Invalid isoDate "${entry.isoDate}" in lib/documents.ts for ${entry.url}`);
+// 8.0a Cross-entry, cross-module & exported-HTML invariants for SSOT, revisions,
+// media and news. Per-record format & date invariants (PlainDateIso, IsoTimestamp,
+// RevisionId, SitePath, AnchorId, HttpsUrl, publishedTime/isoDate alignment,
+// modifiedIsoDate > isoDate, addedTime/addedIsoDate alignment) are guaranteed by
+// Evolu Type schemas in `lib/` at module import time.
+const allSsotEntries = [...ALL_DOCS, ...STATIC_SITE_PAGES];
+const ssotByUrl = new Map(allSsotEntries.map((entry) => [entry.url, entry]));
+const trackedContentEntries = [
+  ...ALL_DOCS,
+  ...STATIC_SITE_PAGES.filter((page) => page.type === "article" || page.url === CINEMA_PATH),
+];
+const trackedContentUrls = new Set(trackedContentEntries.map((entry) => entry.url));
+
+const novinkyHtmlPath = path.join(OUT_DIR, "novinky.html");
+const novinkyIds = htmlIds.get(novinkyHtmlPath);
+const seenRevisionIds = new Set();
+let prevRevisionTs = Infinity;
+const latestPostPublishRevisionByUrl = new Map();
+
+for (const rev of REVISIONS) {
+  if (seenRevisionIds.has(rev.id)) {
+    errors.push(`Duplicate revision id "${rev.id}" in lib/revisions.ts`);
+  } else {
+    seenRevisionIds.add(rev.id);
   }
-  if (entry.modifiedIsoDate !== undefined) {
-    if (!PlainDateIso.is(entry.modifiedIsoDate)) {
+
+  const ts = Date.parse(rev.publishedTime);
+  if (ts > prevRevisionTs) {
+    errors.push(
+      `REVISIONS out of newest-first order at "${rev.id}" (${rev.publishedTime}) in lib/revisions.ts`,
+    );
+  }
+  prevRevisionTs = ts;
+
+  if (
+    rev.isoDate >= REVISIONS_LAUNCH_DATE &&
+    !rev.includeInRss &&
+    (rev.kind === "Aktualizace" || rev.major === true)
+  ) {
+    errors.push(`Post-launch ${rev.kind} "${rev.id}" (${rev.isoDate}) must set includeInRss: true`);
+  }
+  if (novinkyIds && !novinkyIds.has(rev.id)) {
+    errors.push(`Revision "${rev.id}" missing id="${rev.id}" in out/novinky.html`);
+  }
+
+  for (const target of getRevisionTargets(rev)) {
+    const entry = ssotByUrl.get(target.url);
+    if (!entry) {
       errors.push(
-        `Invalid modifiedIsoDate "${entry.modifiedIsoDate}" in lib/documents.ts for ${entry.url}`,
+        `Revision "${rev.id}" targets unknown URL "${target.url}" (not in lib/documents.ts)`,
       );
-    } else if (entry.modifiedIsoDate <= entry.isoDate) {
+      continue;
+    }
+    if (rev.isoDate < entry.isoDate) {
       errors.push(
-        `modifiedIsoDate (${entry.modifiedIsoDate}) must be strictly later than isoDate (${entry.isoDate}) in lib/documents.ts for ${entry.url}`,
+        `Revision "${rev.id}" (${rev.isoDate}) predates target ${target.url} isoDate (${entry.isoDate})`,
+      );
+    } else if (
+      entry.publishedTime !== undefined &&
+      Date.parse(rev.publishedTime) < Date.parse(entry.publishedTime)
+    ) {
+      errors.push(
+        `Revision "${rev.id}" (${rev.publishedTime}) predates target ${target.url} publishedTime (${entry.publishedTime})`,
+      );
+    } else if (rev.isoDate > entry.isoDate) {
+      const current = latestPostPublishRevisionByUrl.get(target.url);
+      if (!current || rev.isoDate > current) {
+        latestPostPublishRevisionByUrl.set(target.url, rev.isoDate);
+      }
+    }
+    const targetHtmlPath = resolveInternalFile(target.url);
+    if (!targetHtmlPath) {
+      errors.push(`Revision "${rev.id}" target HTML missing for "${target.url}"`);
+    } else {
+      const targetIds = htmlIds.get(targetHtmlPath);
+      if (
+        trackedContentUrls.has(target.url) &&
+        target.url !== CINEMA_PATH &&
+        (!targetIds || !targetIds.has("zmeny"))
+      ) {
+        errors.push(
+          `Revision "${rev.id}" targets ${target.url}, which did not render id="zmeny" (<DocRevisions />)`,
+        );
+      }
+      if (target.anchor) {
+        verifyFragment(
+          target.anchor,
+          targetIds,
+          `lib/revisions.ts "${rev.id}" (${target.url}#${target.anchor})`,
+          `out/${path.relative(OUT_DIR, targetHtmlPath)}`,
+        );
+      }
+    }
+  }
+}
+
+for (const [url, latestRevDate] of latestPostPublishRevisionByUrl) {
+  const entry = ssotByUrl.get(url);
+  if (!entry) continue;
+  if (trackedContentUrls.has(url)) {
+    if (entry.modifiedIsoDate !== latestRevDate) {
+      errors.push(
+        `modifiedIsoDate mismatch for ${url}: lib/documents.ts has "${String(entry.modifiedIsoDate)}", expected "${latestRevDate}" from latest revision in lib/revisions.ts`,
       );
     }
+  } else if (!entry.modifiedIsoDate || entry.modifiedIsoDate < latestRevDate) {
+    errors.push(
+      `modifiedIsoDate mismatch for hub page ${url}: lib/documents.ts has "${String(entry.modifiedIsoDate)}", expected >= "${latestRevDate}" from latest revision in lib/revisions.ts`,
+    );
+  }
+}
+
+// Reverse check: every tracked content page's modifiedIsoDate must match its
+// latest post-publish revision in lib/revisions.ts (1:1 without exceptions).
+for (const entry of trackedContentEntries) {
+  if (entry.modifiedIsoDate !== undefined) {
+    const latestRevDate = latestPostPublishRevisionByUrl.get(entry.url);
+    if (latestRevDate !== entry.modifiedIsoDate) {
+      errors.push(
+        `Content page ${entry.url} has modifiedIsoDate "${entry.modifiedIsoDate}" without a matching revision in lib/revisions.ts (latest revision: "${String(latestRevDate)}")`,
+      );
+    }
+  }
+}
+
+for (const item of CURATED_MEDIA) {
+  if (item.addedIsoDate !== undefined && item.addedIsoDate <= SITE_LAUNCH_END_DATE) {
+    errors.push(
+      `addedIsoDate "${item.addedIsoDate}" in lib/media.ts for ${item.outlet} must be after SITE_LAUNCH_END_DATE (${SITE_LAUNCH_END_DATE})`,
+    );
+  }
+}
+
+const seenNewsIds = new Set();
+for (const newsItem of getNewsFeed()) {
+  if (seenNewsIds.has(newsItem.id)) {
+    errors.push(`Duplicate news item id "${newsItem.id}" from lib/news.ts`);
+  } else {
+    seenNewsIds.add(newsItem.id);
+  }
+  if (novinkyIds && !novinkyIds.has(newsItem.id)) {
+    errors.push(`News item "${newsItem.id}" missing id="${newsItem.id}" in out/novinky.html`);
   }
 }
 
@@ -1145,11 +1298,25 @@ if (fs.existsSync(rssPath)) {
     );
   }
 
+  const expectedRssMediaItems = CURATED_MEDIA.filter(
+    (item) =>
+      item.addedIsoDate && item.addedIsoDate > SITE_LAUNCH_END_DATE && item.includeInRss !== false,
+  );
   const expectedRssUrls = new Set([
     ...ALL_DOCS.map((doc) => normalizeUrl(`${SITE_URL}${doc.url}`)),
     ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map((page) =>
       normalizeUrl(page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`),
     ),
+    ...expectedRssMediaItems.map((item) => normalizeUrl(item.href)),
+    ...REVISIONS.filter((rev) => rev.includeInRss).map((rev) => `${SITE_URL}/novinky#${rev.id}`),
+  ]);
+  const expectedRssGuids = new Set([
+    ...ALL_DOCS.map((doc) => doc.rssGuid ?? `${SITE_URL}${doc.url}`),
+    ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map(
+      (page) => page.rssGuid ?? (page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`),
+    ),
+    ...expectedRssMediaItems.map((item) => item.rssGuid ?? item.href),
+    ...REVISIONS.filter((rev) => rev.includeInRss).map((rev) => `${SITE_URL}/novinky#${rev.id}`),
   ]);
 
   const rssItems = rssXml.match(/<item>[\s\S]*?<\/item>/g) || [];
@@ -1193,6 +1360,7 @@ if (fs.existsSync(rssPath)) {
   }
 
   const actualRssUrls = new Set();
+  const actualRssGuids = new Map();
   let prevTimestamp = Infinity;
   let maxPubDateMs = -Infinity;
 
@@ -1212,9 +1380,18 @@ if (fs.existsSync(rssPath)) {
     }
     const linkMatch = itemXml.match(/<link>([^<]+)<\/link>/);
     if (linkMatch) {
-      actualRssUrls.add(normalizeUrl(linkMatch[1].trim()));
+      actualRssUrls.add(normalizeUrl(decodeHtmlEntities(linkMatch[1].trim())));
     }
+    const guidMatch = itemXml.match(/<guid\b[^>]*>([^<]+)<\/guid>/);
     const pubDateMatch = itemXml.match(/<pubDate>([^<]+)<\/pubDate>/);
+    if (guidMatch) {
+      const guid = decodeHtmlEntities(guidMatch[1].trim());
+      if (actualRssGuids.has(guid)) {
+        errors.push(`Duplicate <guid> "${guid}" in out/rss.xml`);
+      } else if (pubDateMatch) {
+        actualRssGuids.set(guid, pubDateMatch[1].trim());
+      }
+    }
     if (pubDateMatch) {
       const pubDate = pubDateMatch[1].trim();
       const ts = parseRfc822(pubDate, "<pubDate>");
@@ -1226,6 +1403,44 @@ if (fs.existsSync(rssPath)) {
           );
         }
         prevTimestamp = ts;
+      }
+    }
+  }
+
+  // Publication-date & GUID freeze guard against origin/main:public/rss.xml.
+  // Runs locally before push (in CI on a push directly to main, origin/main
+  // equals HEAD so this comparison is a no-op there).
+  // Use ALLOW_DATE_CHANGE=1 only for intentional overrides.
+  if (process.env.ALLOW_DATE_CHANGE !== "1") {
+    let baselineRss = null;
+    try {
+      baselineRss = execFileSync("git", ["show", "origin/main:public/rss.xml"], {
+        cwd: WEB_ROOT,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      });
+    } catch {
+      console.warn(
+        "WARN: origin/main:public/rss.xml not available — skipping local RSS date/GUID freeze guard.",
+      );
+    }
+    if (baselineRss) {
+      const baselineItems = baselineRss.match(/<item>[\s\S]*?<\/item>/g) || [];
+      for (const baseItem of baselineItems) {
+        const rawGuid = baseItem.match(/<guid\b[^>]*>([^<]+)<\/guid>/)?.[1].trim();
+        const g = rawGuid ? decodeHtmlEntities(rawGuid) : null;
+        const p = baseItem.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1].trim();
+        if (!g || !p) continue;
+        const currentPubDate = actualRssGuids.get(g);
+        if (!currentPubDate) {
+          errors.push(
+            `Published RSS <guid> removed or renamed since origin/main: ${g} (keep <guid> permanent or override with ALLOW_DATE_CHANGE=1)`,
+          );
+        } else if (currentPubDate !== p) {
+          errors.push(
+            `Published <pubDate> changed for existing RSS item ${g}: "${p}" -> "${currentPubDate}" (freeze isoDate/publishedTime and log a revision in lib/revisions.ts, or override with ALLOW_DATE_CHANGE=1)`,
+          );
+        }
       }
     }
   }
@@ -1249,6 +1464,16 @@ if (fs.existsSync(rssPath)) {
   for (const actualUrl of actualRssUrls) {
     if (!expectedRssUrls.has(actualUrl)) {
       errors.push(`Unexpected extra item URL in out/rss.xml: ${actualUrl}`);
+    }
+  }
+  for (const expectedGuid of expectedRssGuids) {
+    if (!actualRssGuids.has(expectedGuid)) {
+      errors.push(`Missing item <guid> in out/rss.xml: ${expectedGuid}`);
+    }
+  }
+  for (const actualGuid of actualRssGuids.keys()) {
+    if (!expectedRssGuids.has(actualGuid)) {
+      errors.push(`Unexpected extra item <guid> in out/rss.xml: ${actualGuid}`);
     }
   }
 }
@@ -1390,6 +1615,13 @@ if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
     "bez-duchodu": (c) => c.pensionTaxRate === 0 && Math.round((c.yRate - D.yRate) * 100) === 1,
   };
 
+  if (formatConfigToQuery(D) !== "") {
+    errors.push("Default config must serialize to an empty query string");
+  }
+  if (parseConfigFromQuery("").hasParams || parseConfigFromQuery("?grid=1").hasParams) {
+    errors.push("Empty or non-calculator query string must parse with hasParams=false");
+  }
+
   for (const scenario of POLITICIAN_GUIDE_SCENARIOS) {
     for (const [k, step] of Object.entries(GRID)) {
       const n = scenario.config[k] / step;
@@ -1399,10 +1631,16 @@ if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
         );
       }
     }
-    const back = parseConfigFromHash(formatConfigToHash(scenario.config)).config;
+    const queryStr = formatConfigToQuery(scenario.config);
+    const backQuery = parseConfigFromQuery(queryStr);
+    if (!queryStr.startsWith("?") || !backQuery.hasParams) {
+      errors.push(
+        `Preset "${scenario.id}": query share link failed to encode/parse ("${queryStr}")`,
+      );
+    }
     for (const k of [...Object.keys(GRID), "exciseMode"]) {
-      if (back[k] !== scenario.config[k]) {
-        errors.push(`Preset "${scenario.id}": share link round-trip changes ${k}`);
+      if (backQuery.config[k] !== scenario.config[k]) {
+        errors.push(`Preset "${scenario.id}": query share link round-trip changes ${k}`);
       }
     }
     if (!TEXT_DIRECTION[scenario.id]?.(scenario.config)) {

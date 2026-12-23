@@ -433,7 +433,6 @@
   font-size: min(var(--ds-step-5), 15.8cqi);
   font-weight: 700;
   letter-spacing: -0.025em;
-  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -441,7 +440,6 @@
   font-size: var(--ds-step-4);
   font-weight: 700;
   letter-spacing: -0.025em;
-  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -449,7 +447,6 @@
   font-size: var(--ds-step-2);
   font-weight: 700;
   letter-spacing: -0.02em;
-  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -457,20 +454,17 @@
   font-size: var(--ds-step-1);
   font-weight: 700;
   letter-spacing: -0.015em;
-  text-wrap: balance;
   color: var(--ink);
 }
 
 .ds-h4 {
   font-size: var(--ds-step-0);
   font-weight: 700;
-  text-wrap: balance;
   color: var(--ink);
 }
 
 .ds-lead {
   font-size: var(--ds-step-1);
-  text-wrap: pretty;
   color: var(--ink);
 }
 
@@ -480,7 +474,6 @@
 
 .ds-body {
   font-size: var(--ds-step-0);
-  text-wrap: pretty;
   color: var(--ink-muted);
 }
 
@@ -491,6 +484,28 @@
 .ds-small {
   font-size: var(--ds-step--1);
   color: var(--ink-muted);
+}
+
+.ds-lead,
+.ds-body,
+.ds-small,
+.ds-figure__caption,
+.ds-prose :is(p, li) {
+  text-wrap: pretty;
+}
+
+.ds-h1-hero,
+.ds-h1,
+.ds-h2,
+.ds-h3,
+.ds-h4,
+.ds-eyebrow,
+.ds-latest__title,
+.ds-news-item__title,
+.ds-tile__title,
+.ds-prevnext__title,
+.ds-prose :is(h2, h3, h4, h5) {
+  text-wrap: balance;
 }
 
 .ds-mono {
@@ -536,6 +551,29 @@
 .ds-meta__muted {
   font-weight: 600;
   color: var(--ink-muted);
+}
+
+.ds-meta__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition:
+    color 150ms ease,
+    text-decoration-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .ds-meta__link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
+
+.ds-meta__link:active {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+  transition-duration: 0s;
 }
 
 .ds-disclosure__summary .ds-meta {
@@ -1548,10 +1586,6 @@ body[data-grid-enabled] .ds-footer__inner {
   outline-offset: 2px;
 }
 
-.ds-hero__def-list > li {
-  text-wrap: pretty;
-}
-
 .ds-hero__def-list strong {
   font-weight: 600;
   color: var(--ink);
@@ -1740,6 +1774,119 @@ body[data-grid-enabled] .ds-footer__inner {
   }
 }
 
+/* Compact 3-row latest-news strip directly below .ds-hero */
+.ds-latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  padding-block: 0 var(--v-1);
+  box-shadow: var(--rule-under);
+}
+
+@supports not (text-box-trim: trim-both) {
+  .ds-latest {
+    padding-block: 0.5rlh;
+  }
+}
+
+.ds-latest__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  min-width: 0;
+}
+
+.ds-latest__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.ds-latest__meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--ds-step--2);
+  line-height: var(--v-1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+
+.ds-latest__title {
+  display: block;
+  justify-self: start;
+  min-width: 0;
+  font-size: var(--ds-step-0);
+  color: var(--ink);
+}
+
+.ds-latest__all {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+/* Give homepage news links a full 1rlh+ hit box shifted 0.25rlh downward so
+   descenders and taps just below the baseline stay inside the target while
+   baselines stay locked to 1rlh and wrapped multi-line titles grow naturally. */
+@media screen {
+  @supports (text-box-trim: trim-both) {
+    .ds-latest__title,
+    .ds-latest__all {
+      --bl-pad: -0.25rlh;
+      margin-block: 0.25rlh -0.25rlh;
+      padding-block-end: 0.25rlh;
+    }
+
+    .ds-latest__title.ds-bl:focus-visible::after,
+    .ds-latest__all.ds-bl:focus-visible::after {
+      inset-block: calc(var(--bl-lock) - 0.25rlh - 0.25em) calc(0.25rlh - 0.3em);
+    }
+  }
+}
+
+@media (min-width: 48em) {
+  .ds-latest__row {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    column-gap: var(--ds-gutter);
+    align-items: start;
+  }
+}
+
+@media (min-width: 64em) {
+  .ds-latest {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--ds-gutter);
+    align-items: start;
+  }
+
+  .ds-latest__all {
+    justify-self: end;
+  }
+}
+
+@media print {
+  .ds-latest {
+    row-gap: 0.35rem;
+    padding-block: 0.75rem;
+  }
+
+  .ds-latest__list {
+    row-gap: 0.35rem;
+  }
+
+  .ds-latest__row {
+    align-items: baseline;
+  }
+
+  .ds-latest__meta,
+  .ds-latest__all {
+    line-height: 1.25;
+    text-box: normal;
+    padding-block-start: 0;
+  }
+}
+
 /* Sections */
 .ds-section {
   padding-block: var(--v-2);
@@ -1755,19 +1902,9 @@ body[data-grid-enabled] .ds-footer__inner {
   padding-block-start: var(--v-2);
 }
 
-/* A list that ends its section hands the closing rule to the next section,
-   so the two rules do not stack. */
-.ds-section:has(+ :is(.ds-section--ruled, .ds-section--strong)):has(> .ds-stream:last-child) {
-  padding-block-end: 0;
-}
-
-.ds-section:has(+ :is(.ds-section--ruled, .ds-section--strong)) > .ds-stream:last-child {
-  border-bottom: 0;
-  --stream-under: var(--no-rule);
-}
-
-/* The same when the next section opens with its own ruled group head: the
-   list ends in white space, so the head's label is not framed by two rules. */
+/* When a section's list is followed by a section opening with its own ruled
+   group head, the list ends in white space so the head's label is not framed
+   by two rules. */
 section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   border-bottom: 0;
   --stream-under: var(--no-rule);
@@ -1817,8 +1954,20 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 
 .ds-section__head-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 1rem;
+  column-gap: 1rem;
+  row-gap: 0;
+}
+
+@supports (text-box-trim: trim-both) {
+  .ds-section__head-actions {
+    align-items: flex-start;
+  }
+}
+
+.ds-home-blog__head {
+  padding-block-end: 0;
 }
 
 /* Cards */
@@ -2072,6 +2221,54 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
   .ds-stream__links {
     align-items: flex-start;
   }
+}
+
+/* Chronological news & per-document revision lists (/novinky, #zmeny) */
+.ds-news-note {
+  margin-block-start: var(--v-1);
+  max-width: var(--ds-measure);
+}
+
+.ds-news-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--v-1);
+}
+
+.ds-news-item + .ds-news-item {
+  box-shadow: var(--rule-top);
+}
+
+.ds-news-item__body {
+  min-width: 0;
+}
+
+.ds-news-item__title {
+  max-width: 72ch;
+  font-size: var(--ds-step-0);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ds-news-item__summary {
+  max-width: var(--ds-measure);
+}
+
+@media (min-width: 48em) {
+  .ds-news-item {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    column-gap: var(--ds-gutter);
+    align-items: start;
+  }
+}
+
+.ds-revisions {
+  margin-block-start: var(--v-2);
+}
+
+.ds-revisions__foot {
+  margin-block-start: var(--v-1);
+  max-width: var(--ds-measure);
 }
 
 /* Numbered index list (/media, /o-autorovi topics, /vyzkum index, /implementace) */
@@ -3278,7 +3475,6 @@ section:has(+ section > .ds-group-head:first-child) > .ds-stream:last-child {
 .ds-figure__caption {
   font-size: var(--ds-step--2);
   color: var(--ink-muted);
-  text-wrap: pretty;
 }
 
 .ds-figure__credit {
@@ -4143,7 +4339,6 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   max-width: var(--ds-measure);
   margin-block: var(--v-1);
   line-height: var(--v-1);
-  text-wrap: pretty;
 }
 
 .ds-prose h2 {
@@ -4152,7 +4347,6 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: var(--v-1);
-  text-wrap: balance;
   color: var(--ink);
   /* 1rlh above the rule, 2rlh from the rule to the heading, 1rlh to the text:
      the heading belongs to its text, the rule closes the previous section */
@@ -4178,7 +4372,6 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   font-weight: 650;
   letter-spacing: -0.015em;
   line-height: var(--v-1);
-  text-wrap: balance;
   color: var(--ink);
   margin-block: var(--v-2) var(--v-1);
 }
@@ -4189,7 +4382,6 @@ details[open] > .ds-disclosure__summary .ds-disclosure__chevron {
   font-size: var(--ds-step-0);
   font-weight: 650;
   line-height: var(--v-1);
-  text-wrap: balance;
   color: var(--ink);
   margin-block: var(--v-1);
 }
@@ -4571,7 +4763,6 @@ article.ds-article--essay
 
 .ds-prose li {
   margin-block: 0;
-  text-wrap: pretty;
 }
 
 .ds-prose li:has(> :is(p, ul, ol, blockquote)) {
@@ -5097,7 +5288,7 @@ article.ds-article--essay
     border-top: 1px solid var(--border-strong);
   }
 
-  :is(.ds-header, .ds-subnav, .ds-section__head--ruled, .ds-stream, .ds-postcard__top) {
+  :is(.ds-header, .ds-subnav, .ds-latest, .ds-section__head--ruled, .ds-stream, .ds-postcard__top) {
     box-shadow: none;
     border-bottom: 1px solid var(--border);
   }
@@ -5141,6 +5332,7 @@ article.ds-article--essay
   .ds-section--ruled,
   .ds-stream:not(.ds-stream--no-top),
   .ds-stream__item + .ds-stream__item,
+  .ds-news-item + .ds-news-item,
   .ds-numbered-item + .ds-numbered-item,
   .ds-links-col,
   .ds-disclosure__body,

@@ -10,7 +10,6 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { CINEMA_ASSETS } from "@/lib/cinema";
 import {
   chapters,
   FPS,
@@ -406,7 +405,15 @@ function Controls({
   );
 }
 
-export function Cinema({ children, className }: { children: ReactNode; className?: string }) {
+export function Cinema({
+  children,
+  className,
+  assetsBaseUrl,
+}: {
+  children: ReactNode;
+  className?: string;
+  assetsBaseUrl: string;
+}) {
   const [view, setView] = useState<View>("poster");
   const [selected, setSelected] = useState<Scene>();
   const [playing, setPlaying] = useState<Scene>();
@@ -658,7 +665,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
               className="photo"
               width={1600}
               height={800}
-              src={CINEMA_ASSETS + "/cover.webp"}
+              src={assetsBaseUrl + "/cover.webp"}
               alt="Diana drží v náručí kocoura s bílými brýlemi."
             />
             <div className="credit">
@@ -713,7 +720,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
               height={800}
               crossOrigin="anonymous"
               aria-label="Daně na dvě pohlednice"
-              src={CINEMA_ASSETS + "/program.mp4"}
+              src={assetsBaseUrl + "/program.mp4"}
               onLoadedMetadata={(e) => {
                 const pending = pendingSeekRef.current;
                 if (pending === null) return;
@@ -748,7 +755,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 key={trackKey}
                 ref={trackRef}
                 kind="captions"
-                src={CINEMA_ASSETS + "/program.vtt"}
+                src={assetsBaseUrl + "/program.vtt"}
                 srcLang="cs"
                 label="Česky"
               />
@@ -760,7 +767,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 className="startCover"
                 width={1600}
                 height={800}
-                src={CINEMA_ASSETS + "/cover.webp"}
+                src={assetsBaseUrl + "/cover.webp"}
                 alt=""
               />
             )}
@@ -805,14 +812,14 @@ export function Cinema({ children, className }: { children: ReactNode; className
                   width={1120}
                   height={560}
                   alt="Člověk. Z roční mzdy odečti nezdanitelné minimum."
-                  src={CINEMA_ASSETS + "/clovek.webp"}
+                  src={assetsBaseUrl + "/clovek.webp"}
                 />
                 <Image
                   unoptimized
                   width={1120}
                   height={560}
                   alt="Podnikání. Od tržeb odečti nákupy pro firmu, investice a vyplacené mzdy."
-                  src={CINEMA_ASSETS + "/podnikani.webp"}
+                  src={assetsBaseUrl + "/podnikani.webp"}
                 />
               </div>
               <p>Kolik? To si odhlasujte.</p>
@@ -877,7 +884,7 @@ export function Cinema({ children, className }: { children: ReactNode; className
                 <span className="still">
                   <Image
                     unoptimized
-                    src={CINEMA_ASSETS + "/nahledy/" + item.id + ".webp"}
+                    src={assetsBaseUrl + "/nahledy/" + item.id + ".webp"}
                     alt=""
                     width={600}
                     height={300}

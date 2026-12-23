@@ -5,38 +5,28 @@ import { Cz } from "./Cz";
 
 interface BlogStreamItemProps {
   entry: BlogFeedEntry;
-  variant: "home" | "blog";
   children?: ReactNode;
 }
 
-export const BlogStreamItem: FC<BlogStreamItemProps> = ({ entry, variant, children }) => {
-  const isHome = variant === "home";
-  const Tag = isHome ? "li" : "article";
-  const Heading = isHome ? "h3" : "h2";
-  const headingClass = isHome ? "ds-h3" : "ds-h2";
-
-  const category = isHome ? (entry.home?.category ?? entry.doc.category) : entry.doc.category;
-  const description = isHome
-    ? (entry.home?.description ?? entry.doc.description)
-    : entry.doc.description;
-  const links = isHome ? (entry.home?.links ?? entry.links ?? []) : (entry.links ?? []);
+export const BlogStreamItem: FC<BlogStreamItemProps> = ({ entry, children }) => {
+  const links = entry.links ?? [];
 
   return (
-    <Tag className="ds-stream__item">
+    <article className="ds-stream__item">
       <div className="ds-meta">
         <time dateTime={entry.doc.isoDate}>{formatCzechDate(entry.doc.isoDate)}</time>
         <span aria-hidden="true">/</span>
         <span className="ds-meta__accent">
-          <Cz>{category}</Cz>
+          <Cz>{entry.doc.category}</Cz>
         </span>
       </div>
-      <Heading className={headingClass}>
+      <h2 className="ds-h2">
         <a href={entry.doc.url} className="ds-title-link">
           <Cz>{entry.doc.title}</Cz>
         </a>
-      </Heading>
+      </h2>
       <p className="ds-body">
-        <Cz>{description}</Cz>
+        <Cz>{entry.doc.description}</Cz>
       </p>
       <div className="ds-stream__links">
         <a href={entry.doc.url} className="ds-card__action-primary ds-bl">
@@ -49,6 +39,6 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({ entry, variant, childr
         ))}
       </div>
       {children}
-    </Tag>
+    </article>
   );
 };

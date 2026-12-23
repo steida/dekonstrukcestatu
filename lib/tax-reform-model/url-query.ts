@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * Typově bezpečný obousměrný codec mezi SevenNumberConfig a hash URL (#y=30&dph=19&duchod=28000).
+ * Typově bezpečný obousměrný codec mezi SevenNumberConfig a query parametry URL
+ * (`?y=30&dph=19`).
  *
  * Všechny parametry validují a formátují Evolu Types (IntFromString, between, brand, union, transform).
  * Do URL se promítají jen hodnoty odlišné od výchozích pětadvacítek, takže odkazy zůstávají krátké
@@ -36,7 +37,7 @@ import {
 } from "./types.ts";
 
 // ============================================================================
-// EVOLU TYPE KODEKY PRO JEDNOTLIVÉ PARAMETRY V HASH URL
+// EVOLU TYPE KODEKY PRO JEDNOTLIVÉ QUERY PARAMETRY URL
 // ============================================================================
 
 const YPercent = brand("YPercent", between(0, 60)(NonNegativeInt));
@@ -90,9 +91,21 @@ const PensionTaxPercentFromString = transform(
   { from: ok, to: identity },
 );
 
-const ExciseHashValue = union("current", "eu");
+const ExciseQueryValue = union("current", "eu");
 
-export interface ParsedHashConfig {
+/** Klíče URL query parametrů patřících kalkulačce (slouží k aktualizaci `location.search` bez přepsání cizích parametrů, např. `?grid=1`). */
+export const CALCULATOR_URL_PARAM_KEYS = [
+  "y",
+  "dph",
+  "x",
+  "xd",
+  "zp",
+  "zpd",
+  "duchodova",
+  "spotrebni",
+] as const;
+
+export interface ParsedQueryConfig {
   readonly config: SevenNumberConfig;
   readonly hasParams: boolean;
 }
@@ -113,12 +126,13 @@ export function isDefaultConfig(config: SevenNumberConfig): boolean {
 }
 
 /**
- * Načte a zvaliduje nastavení kalkulačky z `window.location.hash`.
- * Podporuje formáty `#y=30&dph=19&duchod=28000` i `y=30&dph=19`.
- * Prostou kotvu `#kalkulacka` vrací s `hasParams: false` a výchozími pětadvacítkami.
+ * Načte a zvaliduje nastavení kalkulačky z `window.location.search`.
+ * Podporuje formáty `?y=30&dph=19` i `y=30&dph=19`.
+ * Prázdný query string nebo cizí parametry (např. `?grid=1`) vrací s `hasParams: false`
+ * a výchozími pětadvacítkami.
  */
-export function parseConfigFromHash(rawHash: string): ParsedHashConfig {
-  const cleaned = rawHash.replace(/^#/, "").trim();
+export function parseConfigFromQuery(rawSearch: string): ParsedQueryConfig {
+  const cleaned = rawSearch.replace(/^\?/, "").trim();
   if (!cleaned || !cleaned.includes("=")) {
     return { config: DEFAULT_PETADVACITKY_CONFIG, hasParams: false };
   }
@@ -218,7 +232,7 @@ export function parseConfigFromHash(rawHash: string): ParsedHashConfig {
 
   const rawSpotrebni = params.get("spotrebni");
   if (rawSpotrebni !== null) {
-    const parsed = ExciseHashValue.fromUnknown(rawSpotrebni);
+    const parsed = ExciseQueryValue.fromUnknown(rawSpotrebni);
     if (parsed.ok) {
       exciseMode = ExciseMode.orThrow(parsed.value === "eu" ? "eu_min" : "current");
       hasParams = true;
@@ -240,10 +254,10 @@ export function parseConfigFromHash(rawHash: string): ParsedHashConfig {
 }
 
 /**
- * Zakóduje nastavení kalkulačky do kompaktního hash řetězce (`#y=30&dph=19&duchod=28000`).
+ * Zakóduje nastavení kalkulačky do kompaktního query řetězce (`?y=30&dph=19`).
  * Pokud všechny parametry odpovídají výchozím pětadvacítkám, vrátí prázdný řetězec `""`.
  */
-export function formatConfigToHash(config: SevenNumberConfig): string {
+export function formatConfigToQuery(config: SevenNumberConfig): string {
   const def = DEFAULT_PETADVACITKY_CONFIG;
   const parts: string[] = [];
 
@@ -290,9 +304,9 @@ export function formatConfigToHash(config: SevenNumberConfig): string {
   }
 
   if (config.exciseMode !== def.exciseMode) {
-    const token = ExciseHashValue.orThrow(config.exciseMode === "eu_min" ? "eu" : "current");
+    const token = ExciseQueryValue.orThrow(config.exciseMode === "eu_min" ? "eu" : "current");
     parts.push(`spotrebni=${token}`);
   }
 
-  return parts.length > 0 ? `#${parts.join("&")}` : "";
+  return parts.length > 0 ? `?${parts.join("&")}` : "";
 }

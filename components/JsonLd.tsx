@@ -113,9 +113,9 @@ export function buildArticleJsonLd({
   dateModified?: string;
   image?: string;
   wordCount?: number;
-  about?: SchemaEntityRef[];
-  citation?: SchemaCitation[];
-  isPartOf?: { name: string; url: string };
+  about?: readonly SchemaEntityRef[];
+  citation?: readonly SchemaCitation[];
+  isPartOf?: { readonly name: string; readonly url: string };
   breadcrumbs: BreadcrumbItem[];
 }) {
   return {
@@ -132,7 +132,7 @@ export function buildArticleJsonLd({
         license: CC_BY_4_URL,
         image: {
           "@type": "ImageObject",
-          url: `${SITE_URL}${image}`,
+          url: image.startsWith("https://") ? image : `${SITE_URL}${image}`,
           width: 1200,
           height: 630,
         },

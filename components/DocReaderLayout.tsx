@@ -3,9 +3,12 @@ import type { FC, ReactNode } from "react";
 import { Cz } from "./Cz";
 import type { DocMeta } from "@/lib/documents";
 import type { TocItem } from "@/lib/markdown";
+import { getRevisionsForUrl } from "@/lib/revisions";
+import type { SitePath } from "@/lib/types";
 import { ArticleFooterCta } from "./ArticleFooterCta";
 import { ArticleHeader } from "./ArticleHeader";
 import { DisclosureChevron } from "./DisclosureChevron";
+import { DocRevisions } from "./DocRevisions";
 import { PrevNextNav } from "./PrevNextNav";
 import { TableOfContents } from "./TableOfContents";
 import { type TaxSectionKey, TaxSubNav } from "./TaxSubNav";
@@ -15,7 +18,7 @@ interface DocReaderLayoutProps {
   seriesLabel: string;
   seriesIndexHref?: string;
   sidebarTitle: string;
-  sidebarItems: DocMeta[];
+  sidebarItems: readonly DocMeta[];
   currentDoc: DocMeta;
   html: string;
   toc: TocItem[];
@@ -26,8 +29,8 @@ interface DocReaderLayoutProps {
 }
 
 const SidebarDocList: FC<{
-  items: DocMeta[];
-  currentUrl: string;
+  items: readonly DocMeta[];
+  currentUrl: SitePath;
   labelledBy?: string;
 }> = ({ items, currentUrl, labelledBy }) => (
   <ul aria-labelledby={labelledBy} className="ds-sidebar__list">
@@ -84,6 +87,8 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
     numberedItems.length > 0
       ? `${numberedItems[0].code ?? "00"}–${numberedItems[numberedItems.length - 1].code ?? String(numberedItems.length - 1).padStart(2, "0")}`
       : "";
+
+  const hasRevisions = getRevisionsForUrl(currentDoc.url).length > 0;
 
   return (
     <div className="ds-page">
@@ -227,6 +232,7 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
               leadingMeta={[currentDoc.pages]}
               isoDate={currentDoc.isoDate}
               modifiedIsoDate={currentDoc.modifiedIsoDate}
+              revisionsHref={hasRevisions ? "#zmeny" : undefined}
               readingMinutes={readingMinutes}
             />
 
@@ -235,6 +241,8 @@ export const DocReaderLayout: FC<DocReaderLayoutProps> = ({
             <TableOfContents items={toc} />
 
             <div className="ds-prose" dangerouslySetInnerHTML={{ __html: html }} />
+
+            <DocRevisions url={currentDoc.url} filePath={currentDoc.filePath} />
           </article>
 
           {/* Bottom Prev / Next navigation */}

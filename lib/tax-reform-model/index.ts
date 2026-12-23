@@ -6,4 +6,4 @@
 export * from "./data.ts";
 export * from "./engine.ts";
 export * from "./types.ts";
-export * from "./url-hash.ts";
+export * from "./url-query.ts";

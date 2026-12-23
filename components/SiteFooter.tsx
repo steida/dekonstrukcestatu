@@ -21,6 +21,9 @@ export const SiteFooter: FC = () => (
       </div>
 
       <nav aria-label="Odkazy v patičce" className="ds-footer__nav">
+        <a href="/novinky" className="ds-footer__link ds-bl">
+          Novinky
+        </a>
         <ExternalLink
           href="https://x.com/dekonstrukcecz"
           className="ds-footer__link ds-footer__link--compact ds-bl"

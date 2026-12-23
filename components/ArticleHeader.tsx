@@ -1,5 +1,6 @@
 import { Fragment, type FC, type ReactNode } from "react";
 import { formatCzechDate } from "@/lib/documents";
+import type { PlainDateIso } from "@/lib/types";
 import { Cz } from "./Cz";
 
 interface ArticleHeaderProps {
@@ -9,9 +10,11 @@ interface ArticleHeaderProps {
   lead?: ReactNode;
   /** Optional items rendered before the date (e.g. author name or page count). */
   leadingMeta?: readonly (string | false | null | undefined)[];
-  isoDate: string;
+  isoDate: PlainDateIso;
   /** Optional substantive update date (`YYYY-MM-DD`, rendered when later than `isoDate`). */
-  modifiedIsoDate?: string;
+  modifiedIsoDate?: PlainDateIso;
+  /** Optional anchor href (e.g. `"#zmeny"`) linking to the document's revision history. */
+  revisionsHref?: string;
   readingMinutes?: number;
 }
 
@@ -24,6 +27,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
   leadingMeta = EMPTY_LEADING_META,
   isoDate,
   modifiedIsoDate,
+  revisionsHref,
   readingMinutes,
 }) => {
   const showUpdated = Boolean(modifiedIsoDate && modifiedIsoDate > isoDate);
@@ -40,7 +44,12 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
       ? [
           {
             key: "updated",
-            node: (
+            node: revisionsHref ? (
+              <a href={revisionsHref} className="ds-meta__link">
+                aktualizováno{" "}
+                <time dateTime={modifiedIsoDate}>{formatCzechDate(modifiedIsoDate)}</time>
+              </a>
+            ) : (
               <span>
                 aktualizováno{" "}
                 <time dateTime={modifiedIsoDate}>{formatCzechDate(modifiedIsoDate)}</time>
@@ -48,7 +57,18 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
             ),
           },
         ]
-      : []),
+      : revisionsHref
+        ? [
+            {
+              key: "revisions",
+              node: (
+                <a href={revisionsHref} className="ds-meta__link">
+                  změny
+                </a>
+              ),
+            },
+          ]
+        : []),
     ...(readingMinutes !== undefined
       ? [
           {

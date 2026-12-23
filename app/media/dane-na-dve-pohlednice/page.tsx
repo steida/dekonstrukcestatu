@@ -1,7 +1,7 @@
 import { Baskervville } from "next/font/google";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { TwoPostcards } from "@/components/TwoPostcards";
-import { CINEMA_PATH } from "@/lib/cinema";
+import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { Cinema } from "./Cinema";
@@ -28,7 +28,7 @@ export default function FilmPage() {
           { name: film.title, path: film.url },
         ]}
       />
-      <Cinema className={baskervville.variable}>
+      <Cinema className={baskervville.variable} assetsBaseUrl={CINEMA_ASSETS}>
         <TwoPostcards />
       </Cinema>
     </>

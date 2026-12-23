@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BlogStreamItem } from "@/components/BlogStreamItem";
-import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { Cz } from "@/components/Cz";
+import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { ExternalLink } from "@/components/ExternalLink";
 import { HeroHeading } from "@/components/HeroHeading";
 import { AUTHOR_PERSON_LD, JsonLd, ORGANIZATION_LD, WEBSITE_LD } from "@/components/JsonLd";
 import { BLOG_FEED } from "@/lib/blog-feed";
-import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
+import { CINEMA_PATH } from "@/lib/cinema";
+import { formatCzechDate, getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
+import { getHomepageLatestNews } from "@/lib/news";
 import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
 
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/"));
 
 export default function HomePage() {
+  const latestNews = getHomepageLatestNews(3);
   const page = (
     <div className="ds-page">
       <JsonLd
@@ -123,6 +125,38 @@ export default function HomePage() {
         </p>
       </section>
 
+      {/* Latest news – compact 3-row strip above Publikace */}
+      <aside aria-label="Co je nového" className="ds-latest">
+        {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none */}
+        <ol role="list" className="ds-latest__list">
+          {latestNews.map((item) => (
+            <li key={item.id} className="ds-latest__row">
+              <span className="ds-latest__meta ds-bl">
+                <time dateTime={item.isoDate}>{formatCzechDate(item.isoDate)}</time>
+                <span aria-hidden="true">&#160;/ </span>
+                <span className={item.isCorrection ? "ds-meta__accent" : "ds-meta__muted"}>
+                  {item.kind}
+                </span>
+              </span>
+              {item.isExternal ? (
+                <ExternalLink href={item.href} className="ds-title-link ds-latest__title ds-bl">
+                  {item.titlePrefix && <>{item.titlePrefix}: </>}
+                  {item.titleLang ? <span lang={item.titleLang}>{item.title}</span> : item.title}
+                </ExternalLink>
+              ) : (
+                <a href={item.href} className="ds-title-link ds-latest__title ds-bl">
+                  {item.titlePrefix && <>{item.titlePrefix}: </>}
+                  {item.titleLang ? <span lang={item.titleLang}>{item.title}</span> : item.title}
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+        <a href="/novinky" className="ds-action-link ds-latest__all ds-bl">
+          Všechny novinky&#160;<span aria-hidden="true">→</span>
+        </a>
+      </aside>
+
       {/* Publikace – flagship pillars of Dekonstrukce státu */}
       <section id="publikace" className="ds-section">
         <div className="ds-section__head ds-section__head--ruled">
@@ -163,6 +197,9 @@ export default function HomePage() {
                 <a href="/danova-reforma/vyzkum" className="ds-card__action-secondary ds-bl">
                   Studie (01–
                   {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
+                </a>
+                <a href={CINEMA_PATH} className="ds-card__action-secondary ds-bl">
+                  Film (2:48)
                 </a>
               </div>
             </div>
@@ -222,30 +259,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Blog – editorial stream for essays, audits & commentaries */}
+      {/* Blog – compact pointer to essays, forensic audits & fact-checks */}
       <section id="blog" className="ds-section ds-section--ruled">
-        <div className="ds-section__head">
+        <div className="ds-section__head ds-home-blog__head">
           <div>
             <h2 className="ds-h2">Blog</h2>
             <p className="ds-body">
-              Eseje, forenzní pitvy cizích studií a komentáře k aktuálním návrhům.
+              Eseje, forenzní pitvy cizích studií a fact-checky k aktuálním návrhům.
             </p>
           </div>
           <div className="ds-section__head-actions">
             <a href="/blog" className="ds-action-link ds-bl">
-              Vše na blogu <span aria-hidden="true">→</span>
+              Vše na blogu ({BLOG_FEED.length}) <span aria-hidden="true">→</span>
             </a>
             <a href="/rss.xml" className="ds-action-link ds-action-link--muted ds-bl">
               RSS
             </a>
           </div>
         </div>
-
-        <ul className="ds-stream">
-          {BLOG_FEED.map((entry) => (
-            <BlogStreamItem key={entry.doc.url} entry={entry} variant="home" />
-          ))}
-        </ul>
       </section>
 
       {/* Kniha & odkazy – 12-column grid split (7 + 5 cols) */}
@@ -323,7 +354,7 @@ export default function HomePage() {
                   RSS kanál
                 </a>
                 <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;odběr</span> nových textů
+                  <span className="ds-nowrap">–&#160;odběr</span> novinek
                 </span>
               </li>
             </ul>
