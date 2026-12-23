@@ -581,9 +581,18 @@ for (const filePath of htmlFiles) {
           .replace(/<[^>]+>/g, " ")
           .replace(/\s+/g, " ")
           .trim();
-        if (!footerXText.includes("X") || !footerXText.includes("@dekonstrukcecz")) {
+        if (footerXText !== "X") {
           errors.push(
-            `Institutional X footer link in out/${rel} must include "X" and "@dekonstrukcecz" (got "${footerXText}")`,
+            `Institutional X footer link visible text in out/${rel} must be "X" (got "${footerXText}")`,
+          );
+        }
+        const footerXAccessibleText = footerXMatch[1]
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!footerXAccessibleText.includes("@dekonstrukcecz")) {
+          errors.push(
+            `Institutional X footer link accessible text in out/${rel} must include "@dekonstrukcecz" (got "${footerXAccessibleText}")`,
           );
         }
       }

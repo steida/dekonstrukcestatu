@@ -1328,6 +1328,11 @@ body[data-grid-enabled] .ds-footer__inner {
   font-size: var(--ds-step--2);
 }
 
+.ds-footer__link--compact {
+  padding-inline: 0.5rem;
+  margin-inline: -0.5rem;
+}
+
 .ds-footer__dot {
   display: inline-flex;
   align-items: center;
