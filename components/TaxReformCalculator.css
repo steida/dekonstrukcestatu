@@ -1271,32 +1271,12 @@
 
 @media screen {
   @supports (animation-timeline: scroll()) {
-    .ds-calc__table-wrap {
-      background-image: none;
-      container-type: inline-size;
-    }
-
-    .ds-calc__table-wrap > table {
-      mask-image: linear-gradient(
-        to right,
-        transparent,
-        #000 var(--ds-fade-l),
-        #000 calc(100% - var(--ds-fade-r)),
-        transparent
-      );
-      mask-size: 100cqw 100%;
-      mask-repeat: no-repeat;
-      animation: ds-scroll-fade-table linear both;
-      animation-timeline: scroll(nearest inline);
-    }
-
     .ds-calc__group-heading-text {
       animation: ds-calc-group-sticky linear both;
       animation-timeline: scroll(nearest inline);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ds-calc__table-wrap > table,
       .ds-calc__group-heading-text {
         animation-duration: auto !important;
       }
@@ -1309,9 +1289,7 @@
     background-image: none;
   }
 
-  .ds-calc__table-wrap > table,
   .ds-calc__group-heading-text {
-    mask-image: none;
     animation: none;
   }
 }
@@ -2280,13 +2258,37 @@
 
   @media screen and (forced-colors: none) {
     @supports (animation-timeline: scroll()) {
-      .ds-calc__table-wrap:has(.ds-calc__table--households) > table {
-        mask-image: linear-gradient(
-          to right,
-          #000,
-          #000 calc(100% - var(--ds-fade-r)),
-          transparent
-        );
+      /* The first column is sticky, so the text fades next to it, not at the
+         left edge. */
+      .ds-calc .ds-calc__table--households tr::before {
+        content: none;
+      }
+
+      /* On narrower phones a rate such as "45,1 % → 25,0 %" fills all the space
+         next to the first column, so the fade would always cover some digits. */
+      @media (min-width: 22.5em) {
+        .ds-calc__table--households
+          tr:not(.ds-calc__row-detail):not(.ds-calc__group-row)
+          > :first-child::after {
+          content: "";
+          position: absolute;
+          inset-block: 3px;
+          left: 100%;
+          width: 1.5rem;
+          background: linear-gradient(to right, var(--row-bg), transparent);
+          opacity: 0;
+          pointer-events: none;
+          animation: ds-table-fade-l linear;
+          animation-timeline: scroll(nearest inline);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .ds-calc__table--households
+            tr:not(.ds-calc__row-detail):not(.ds-calc__group-row)
+            > :first-child::after {
+            animation-duration: auto !important;
+          }
+        }
       }
 
       .ds-calc__table--households .ds-calc__group-heading-text {

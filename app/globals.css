@@ -324,22 +324,41 @@ details > summary:focus-visible {
   }
 }
 
-@keyframes ds-scroll-fade-table {
-  0% {
-    mask-position: 0% 0;
-    --ds-fade-l: 0px;
-    --ds-fade-r: 1.5rem;
-  }
-  5% {
-    --ds-fade-l: 1.5rem;
-  }
-  95% {
-    --ds-fade-r: 1.5rem;
-  }
+/* The opaque color of each table row, for what has to blend in with it */
+:is(.ds-prose .table-wrap, .ds-calc__table-wrap) {
+  --row-bg: var(--surface-elevated);
+}
+
+.ds-prose .table-wrap thead {
+  --row-bg: color-mix(in srgb, var(--surface) 88%, var(--surface-elevated));
+}
+
+.ds-prose .table-wrap tbody tr:nth-child(even) {
+  --row-bg: color-mix(in srgb, var(--surface) 45%, var(--surface-elevated));
+}
+
+.ds-calc__table
+  :is(
+    thead,
+    .ds-calc__subhead-row,
+    .ds-calc__group-row,
+    .ds-calc__row-total,
+    .ds-calc__row-detail
+  ) {
+  --row-bg: var(--surface);
+}
+
+@keyframes ds-table-fade-l {
+  5%,
   100% {
-    mask-position: 100% 0;
-    --ds-fade-l: 1.5rem;
-    --ds-fade-r: 0px;
+    opacity: 1;
+  }
+}
+
+@keyframes ds-table-fade-r {
+  0%,
+  95% {
+    opacity: 1;
   }
 }
 
@@ -359,23 +378,48 @@ details > summary:focus-visible {
       animation-timeline: scroll(self inline);
     }
 
-    .ds-prose .table-wrap {
-      background-image: none;
-      container-type: inline-size;
-    }
+    /* In tables only the text fades, each row into its own color, so the frame,
+       the header and the rules stay whole. The fades are shadows of empty
+       sticky cells, clipped to 1.5rem of the row without its rules. A mask
+       would move with the table, and iOS Safari corrects its position too
+       late. */
+    @media (forced-colors: none) {
+      :is(.ds-prose .table-wrap, .ds-calc__table-wrap) {
+        background-image: none;
+        isolation: isolate;
 
-    .ds-prose .table-wrap > table {
-      mask-image: linear-gradient(
-        to right,
-        transparent,
-        #000 var(--ds-fade-l),
-        #000 calc(100% - var(--ds-fade-r)),
-        transparent
-      );
-      mask-size: 100cqw 100%;
-      mask-repeat: no-repeat;
-      animation: ds-scroll-fade-table linear both;
-      animation-timeline: scroll(nearest inline);
+        /* Cells of a collapsed table cannot have shadows */
+        > table {
+          border-collapse: separate;
+          border-spacing: 0;
+        }
+
+        tr::before,
+        tr::after {
+          content: "";
+          display: table-cell;
+          position: sticky;
+          z-index: 1;
+          padding: 0;
+          opacity: 0;
+          pointer-events: none;
+          animation: ds-table-fade-l linear;
+          animation-timeline: scroll(nearest inline);
+        }
+
+        tr::before {
+          left: 0;
+          box-shadow: -1.25rem 0 1rem 2rem var(--row-bg);
+          clip-path: inset(3px -1.5rem 3px 0);
+        }
+
+        tr::after {
+          right: 0;
+          box-shadow: 1.25rem 0 1rem 2rem var(--row-bg);
+          clip-path: inset(3px 0 3px -1.5rem);
+          animation-name: ds-table-fade-r;
+        }
+      }
     }
 
     /* Scroll-driven fade masks are static position indicators, not timed motion.
@@ -383,8 +427,62 @@ details > summary:focus-visible {
        override never risks collapsing scroll timelines across engines. */
     @media (prefers-reduced-motion: reduce) {
       .scroll-fade-x,
-      .ds-prose .table-wrap > table {
+      :is(.ds-prose .table-wrap, .ds-calc__table-wrap) tr::before,
+      :is(.ds-prose .table-wrap, .ds-calc__table-wrap) tr::after {
         animation-duration: auto !important;
+      }
+    }
+  }
+}
+
+/* A bounce in iOS reveals empty space next to the table, where the rows would
+   end. The outer cells continue their backgrounds and rules there. Layout
+   containment keeps that from widening the table, and the table has its own
+   layer because the scrolled one ends at its edge. */
+@supports (-webkit-touch-callout: none) {
+  @media screen {
+    :is(.ds-prose .table-wrap, .ds-calc__table-wrap) > table {
+      will-change: transform;
+
+      tr > :is(:first-child, :last-child) {
+        contain: layout;
+      }
+
+      tr > :first-child::before,
+      tr > :last-child::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        right: 100%;
+        width: 50vw;
+        background: inherit;
+        background-color: var(--row-bg);
+      }
+
+      tr > :last-child::after {
+        right: auto;
+        left: 100%;
+      }
+    }
+  }
+}
+
+/* The page bounces too, so the footer continues its background below the end
+   of the page. As above, containment keeps the page from getting longer and
+   the extension needs its own layer. */
+@supports (-webkit-touch-callout: none) {
+  @media screen {
+    .ds-footer {
+      contain: layout;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        height: 100vh;
+        background: inherit;
+        will-change: transform;
       }
     }
   }
@@ -403,8 +501,7 @@ details > summary:focus-visible {
     background-image: none !important;
   }
 
-  .scroll-fade-x,
-  .ds-prose .table-wrap > table {
+  .scroll-fade-x {
     mask-image: none !important;
     animation: none !important;
   }
