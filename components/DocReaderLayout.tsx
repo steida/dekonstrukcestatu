@@ -203,10 +203,6 @@ const docs = stylex.create({
         ":active": colors["--border-strong"],
       },
     },
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   linkCurrent: {
     color: colors["--ink"],

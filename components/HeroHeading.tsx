@@ -26,10 +26,6 @@ const styles = stylex.create({
     textDecorationThickness: "2px",
     textUnderlineOffset: "0.14em",
     transition: "color 150ms ease, text-decoration-color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   triggerOpen: {
     textDecorationColor: colors["--accent"],

@@ -25,10 +25,9 @@ const thumb = {
   forcedColorAdjust: { default: null, [media.forcedColors]: "none" },
   transform: { default: null, [MOTION_OK]: { ":active": "scale(1.16)" } },
   transition: {
-    default: "transform 120ms ease, background-color 120ms ease",
+    default: "transform 120ms ease",
     [media.reducedMotion]: "none",
   },
-  transitionDuration: { default: null, ":active": "0s" },
 } as const;
 // Only over the thumb itself. A pressed thumb wins, `:active` has a higher priority.
 const thumbHover = {
@@ -246,7 +245,6 @@ export const tabs = stylex.create({
       },
     },
     backgroundColor: { default: null, ":active": colors["--b-blue-tint"] },
-    transitionDuration: { default: null, ":active": "0s" },
   },
   tabActive: {
     boxShadow: {

@@ -37,10 +37,6 @@ const styles = stylex.create({
         ":active": colors["--border"],
       },
     },
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   icon: {
     width: "1.125rem",

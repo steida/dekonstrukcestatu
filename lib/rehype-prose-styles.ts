@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { Element, Root, RootContent } from "hast";
 import { ruled } from "@/styles/layout";
-import { link } from "@/styles/link";
+import { hover, link } from "@/styles/link";
 import { codeBlock, prose, table } from "@/styles/prose";
 import { headingMarker } from "@/styles/prose.stylex";
 import { scrollTable } from "@/styles/table";
@@ -149,7 +149,7 @@ const linkStyles = (node: Element, { inHeading }: Context): Styles => {
     link.base,
     prose.link,
     inHeading && prose.linkInHeading,
-    hasRole(node, "footnoteRef") && prose.footnoteRef,
+    hasRole(node, "footnoteRef") && [hover.underline, prose.footnoteRef],
     hasRole(node, "footnoteBack") && prose.footnoteBack,
   ];
 };

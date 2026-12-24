@@ -15,7 +15,7 @@ const styles = stylex.create({
         [stylex.when.ancestor(":active")]: colors["--accent"],
       },
     },
-    transition: "transform 150ms ease",
+    transition: "transform 150ms ease, color 150ms ease",
     transform: {
       default: null,
       [stylex.when.ancestor(":is([open] > *)")]: "rotate(180deg)",

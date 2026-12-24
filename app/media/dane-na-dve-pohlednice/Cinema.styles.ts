@@ -75,21 +75,10 @@ export const styles = stylex.create({
       default: null,
       ":active": "0.7",
     },
+    transition: "opacity 150ms ease, text-decoration-color 150ms ease",
   },
-  underlineOnHover: {
-    textDecoration: {
-      default: null,
-      [media.hover]: {
-        ":hover": "underline",
-      },
-    },
-    textUnderlineOffset: {
-      default: null,
-      [media.hover]: {
-        ":hover": "0.2em",
-      },
-    },
-  },
+  // The film scales its text, so the line keeps its distance in em.
+  underlineOffset: { textUnderlineOffset: "0.2em" },
   goldFocus,
 
   // Poster
@@ -847,18 +836,7 @@ export const styles = stylex.create({
         [stylex.when.ancestor(":hover")]: "var(--zlato)",
       },
     },
-    textDecoration: {
-      default: null,
-      [media.hover]: {
-        [stylex.when.ancestor(":hover")]: "underline",
-      },
-    },
-    textUnderlineOffset: {
-      default: null,
-      [media.hover]: {
-        [stylex.when.ancestor(":hover")]: "0.2em",
-      },
-    },
+    transition: "color 150ms ease, text-decoration-color 150ms ease",
   },
   captionCurrent: {
     color: "var(--zlato)",

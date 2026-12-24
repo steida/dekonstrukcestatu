@@ -28,11 +28,6 @@ const base = {
   cursor: "pointer",
 } as const;
 
-/** A press shows at once. Goes after `transition`, which would reset it. */
-const instantPress = {
-  transitionDuration: { default: null, ":active": "0s" },
-} as const;
-
 /** An inset ring instead of a border, which would take layout height. */
 const ringed = {
   ...base,
@@ -63,7 +58,6 @@ const ringed = {
     },
   },
   transition: "color 150ms ease, box-shadow 150ms ease, background-color 150ms ease",
-  ...instantPress,
 } as const;
 
 const largePadding = {
@@ -155,7 +149,6 @@ export const button = stylex.create({
     color: colors["--bg"],
     ...large,
     transition: "background-color 150ms ease",
-    ...instantPress,
     ...selection,
   },
   primaryCta: {
@@ -188,7 +181,6 @@ export const button = stylex.create({
     fontWeight: 500,
   },
   smallActive: {
-    transitionDuration: null,
     boxShadow: {
       default: null,
       [media.screenColors]: {

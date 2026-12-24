@@ -64,10 +64,6 @@ export const tile = stylex.create({
       default: null,
       ":active": colors["--surface"],
     },
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   solo: {
     paddingBlock: "0.5rlh",
@@ -91,10 +87,6 @@ export const tile = stylex.create({
         [stylex.when.ancestor(":hover")]: colors["--accent"],
         [stylex.when.ancestor(":active")]: colors["--accent"],
       },
-    },
-    transitionDuration: {
-      default: null,
-      [stylex.when.ancestor(":active")]: "0s",
     },
   },
   // Alone in a tile the title is a label, not running text: shifted so that its x-height

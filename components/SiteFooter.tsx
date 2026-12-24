@@ -112,10 +112,6 @@ const styles = stylex.create({
     textDecoration: "none",
     whiteSpace: "nowrap",
     transition: "color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
     ...quarterDown,
     "::after": {
       insetBlock: {
@@ -154,6 +150,7 @@ const styles = stylex.create({
       default: colors["--ink-faint"],
       ":active": colors["--accent"],
     },
+    transition: "color 150ms ease",
     userSelect: "none",
     ...quarterDown,
   },

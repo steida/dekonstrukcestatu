@@ -113,7 +113,6 @@ const styles = stylex.create({
     },
     backgroundColor: { default: null, ":active": colors["--b-blue-tint"] },
     color: { default: colors["--ink"], ":active": colors["--b-blue"] },
-    transitionDuration: { default: null, ":active": "0s" },
   },
   presetActive: {
     borderColor: { default: colors["--b-blue"], [media.forcedColors]: "Highlight" },

@@ -356,7 +356,7 @@ export default function HomePage() {
                 text.blLink,
                 link.action,
                 hover.mutedToAccent,
-                section.mutedAction,
+                hover.underlineOnPress,
               )}
             >
               RSS

@@ -35,10 +35,6 @@ const styles = stylex.create({
     fontWeight: 500,
     textDecoration: "none",
     transition: "color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   linkSub: {
     fontWeight: 400,

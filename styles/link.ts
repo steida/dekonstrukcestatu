@@ -32,8 +32,55 @@ const inheritToAccent = {
   },
 } as const;
 
-/** What the color of a link or a button changes to under the pointer. */
+const thickerOnPress = {
+  textDecorationThickness: { default: "1px", ":active": "2px" },
+} as const;
+
+// The line is always there, only its color fades in. Forced colors would show it all the time.
+const underlineOnPress = {
+  textDecoration: {
+    default: "underline",
+    [media.forcedColors]: { default: "none", ":active": "underline" },
+  },
+  textDecorationColor: { default: "transparent", ":active": "currentColor" },
+  textUnderlineOffset: "3px",
+} as const;
+const underlineOnHover = {
+  textDecoration: {
+    default: "underline",
+    [media.forcedColors]: {
+      default: "none",
+      ":active": "underline",
+      [media.hover]: { ":hover": "underline" },
+    },
+  },
+  textDecorationColor: {
+    default: "transparent",
+    ":active": "currentColor",
+    [media.hover]: { ":hover": "currentColor" },
+  },
+  textUnderlineOffset: "3px",
+} as const;
+
+/** What a link or a button changes to under the pointer. */
 export const hover = stylex.create({
+  underline: { ...underlineOnHover },
+  underlineOnPress: { ...underlineOnPress },
+  // Needs stylex.defaultMarker() on the link.
+  underlineInLink: {
+    textDecoration: {
+      default: "underline",
+      [media.forcedColors]: {
+        default: "none",
+        [media.hover]: { [stylex.when.ancestor(":hover")]: "underline" },
+      },
+    },
+    textDecorationColor: {
+      default: "transparent",
+      [media.hover]: { [stylex.when.ancestor(":hover")]: "currentColor" },
+    },
+    textUnderlineOffset: "3px",
+  },
   inkToAccent: { ...inkToAccent },
   mutedToAccent: { ...mutedToAccent },
   mutedToInk: {
@@ -45,24 +92,6 @@ export const hover = stylex.create({
   },
   inheritToAccent: { ...inheritToAccent },
 });
-
-const underlineOnHover = {
-  textDecoration: {
-    default: "none",
-    ":active": "underline",
-    [media.hover]: { ":hover": "underline", ":active": "underline" },
-  },
-  textUnderlineOffset: {
-    default: null,
-    ":active": "3px",
-    [media.hover]: { ":hover": "3px", ":active": "3px" },
-  },
-};
-
-/** A press shows at once. Goes after `transition`, which would reset it. */
-const instantPress = {
-  transitionDuration: { default: null, ":active": "0s" },
-};
 
 /** Inline and stand-alone links. */
 export const link = stylex.create({
@@ -86,16 +115,13 @@ export const link = stylex.create({
       },
     },
     textUnderlineOffset: "3px",
-    textDecorationThickness: {
-      default: "1px",
-      ":active": "2px",
-    },
-    transition: "color 150ms ease, text-decoration-color 150ms ease",
+    ...thickerOnPress,
+    transition:
+      "color 150ms ease, background-color 150ms ease, text-decoration-color 150ms ease, text-decoration-thickness 150ms ease",
     backgroundColor: {
       default: null,
       ":active": colors["--accent-soft"],
     },
-    ...instantPress,
   },
   mono: {
     color: {
@@ -120,21 +146,16 @@ export const link = stylex.create({
   ink: {
     ...inkToAccent,
     ...underlineToAccent,
-    textDecorationThickness: {
-      default: "1px",
-      ":active": "2px",
-    },
+    ...thickerOnPress,
     backgroundColor: {
       default: null,
       ":active": colors["--accent-soft"],
     },
-    ...instantPress,
   },
   title: {
     ...inheritToAccent,
     textDecoration: "none",
     transition: "color 150ms ease",
-    ...instantPress,
   },
   action: {
     display: "block",
@@ -147,8 +168,7 @@ export const link = stylex.create({
     color: colors["--accent"],
     ...underlineOnHover,
     whiteSpace: "nowrap",
-    transition: "color 150ms ease",
-    ...instantPress,
+    transition: "color 150ms ease, text-decoration-color 150ms ease",
   },
   primary: {
     fontSize: fonts["--ds-step--1"],
@@ -157,7 +177,7 @@ export const link = stylex.create({
     color: colors["--accent"],
     ...underlineOnHover,
     whiteSpace: "nowrap",
-    ...instantPress,
+    transition: "text-decoration-color 150ms ease",
   },
   primaryBottomNav: {
     whiteSpace: "normal",
@@ -166,16 +186,8 @@ export const link = stylex.create({
     fontSize: fonts["--ds-step--1"],
     lineHeight: sizes["--v-1"],
     ...mutedToAccent,
-    textDecoration: {
-      default: "none",
-      ":active": "underline",
-    },
-    transition: "color 150ms ease",
-    textUnderlineOffset: {
-      default: null,
-      ":active": "3px",
-    },
-    ...instantPress,
+    ...underlineOnPress,
+    transition: "color 150ms ease, text-decoration-color 150ms ease",
   },
   listItem: {
     ...inkToAccent,
@@ -184,12 +196,9 @@ export const link = stylex.create({
     ...underlineToAccent,
     textUnderlineOffset: "3px",
     overflowWrap: "anywhere",
-    transition: "color 150ms ease, text-decoration-color 150ms ease",
-    textDecorationThickness: {
-      default: null,
-      ":active": "2px",
-    },
-    ...instantPress,
+    ...thickerOnPress,
+    transition:
+      "color 150ms ease, text-decoration-color 150ms ease, text-decoration-thickness 150ms ease",
   },
   listItemSpaced: {
     marginInlineEnd: "0.5rem",

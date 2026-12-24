@@ -38,10 +38,6 @@ const styles = stylex.create({
     fontSize: fonts["--ds-step-0"],
     textDecoration: "none",
     transition: "color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   indexNumber: {
     display: "inline-block",

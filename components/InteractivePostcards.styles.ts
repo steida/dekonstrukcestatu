@@ -268,6 +268,7 @@ export const styles = stylex.create({
         },
       },
     },
+    transition: "box-shadow 150ms ease",
     outline: {
       default: null,
       ":focus": "2px solid transparent",
@@ -382,6 +383,7 @@ export const styles = stylex.create({
         ":hover": colors["--ink"],
       },
     },
+    transition: "background-color 150ms ease, color 150ms ease",
     cursor: "pointer",
   },
   stepButtonOff: {

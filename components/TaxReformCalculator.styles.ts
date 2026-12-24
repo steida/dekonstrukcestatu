@@ -30,11 +30,6 @@ const framed = {
   borderColor: colors["--border-strong"],
 } as const;
 
-/** A press shows at once. Goes after `transition`, which would reset it. */
-const instantPress = {
-  transitionDuration: { default: null, ":active": "0s" },
-} as const;
-
 /** The focus outline inside, above the neighbours. */
 const focusInside = {
   outlineOffset: {
@@ -157,7 +152,6 @@ const smallButton = {
   lineHeight: sizes["--v-1"],
   cursor: "pointer",
   transition: "box-shadow 140ms ease, background-color 140ms ease, color 140ms ease",
-  ...instantPress,
 } as const;
 
 /** The buttons of the sticky panel. */
@@ -166,7 +160,6 @@ const dockControl = {
   background: colors["--surface-elevated"],
   cursor: "pointer",
   transition: "background-color 140ms ease, color 140ms ease",
-  ...instantPress,
   ...focusInside,
 } as const;
 
@@ -377,7 +370,6 @@ export const guide = stylex.create({
     },
     background: colors["--b-blue-tint"],
     color: colors["--b-blue"],
-    transitionDuration: null,
     outline: {
       default: null,
       [media.forcedColors]: "2px solid Highlight",
@@ -938,10 +930,6 @@ export const mobileDeck = stylex.create({
       default: colors["--ink-muted"],
       [stylex.when.ancestor(":active")]: colors["--accent"],
     },
-    transitionDuration: {
-      default: null,
-      [stylex.when.ancestor(":active")]: "0s",
-    },
   },
   chipValue: {
     display: "block",
@@ -957,10 +945,6 @@ export const mobileDeck = stylex.create({
     color: {
       default: colors["--ink"],
       [stylex.when.ancestor(":active")]: colors["--accent"],
-    },
-    transitionDuration: {
-      default: null,
-      [stylex.when.ancestor(":active")]: "0s",
     },
   },
 });
@@ -1044,7 +1028,6 @@ export const segments = stylex.create({
       default: null,
       [media.printOrForcedColors]: "2px",
     },
-    transitionDuration: null,
     outline: {
       default: null,
       [media.forcedColors]: "2px solid Highlight",
@@ -1192,6 +1175,7 @@ export const personal = stylex.create({
       ":active": `inset 0 0 0 1px ${colors["--b-blue"]}`,
       [media.printOrForcedColors]: "none",
     },
+    transition: "box-shadow 140ms ease",
     background: colors["--bg"],
     fontFamily: fonts["--font-mono"],
     fontSize: `max(1rem, ${fonts["--ds-step--1"]})`,
@@ -1199,7 +1183,6 @@ export const personal = stylex.create({
     lineHeight: sizes["--v-1"],
     color: colors["--ink"],
     fontVariantNumeric: "tabular-nums",
-    ...instantPress,
     outlineColor: {
       default: null,
       [media.screenColors]: {
@@ -1644,6 +1627,7 @@ export const table = stylex.create({
         ":hover": colors["--b-blue"],
       },
     },
+    transition: "color 140ms ease",
     fontWeight: 600,
     lineHeight: {
       default: sizes["--v-1"],
@@ -1651,7 +1635,6 @@ export const table = stylex.create({
         [supports.calcSize]: "1.4",
       },
     },
-    ...instantPress,
     scrollMarginTop: "var(--calc-dock-h)",
   },
   rowButtonIcon: {
@@ -1782,16 +1765,12 @@ export const details = stylex.create({
       },
     },
     letterSpacing: "0.04em",
-    transition: "background-color 150ms ease, color 150ms ease",
-    ...instantPress,
+    transition: "background-color 150ms ease",
     backgroundColor: {
       default: null,
       ":is([open] > *)": colors["--surface"],
-      ":active": `color-mix(in srgb, ${colors["--ink"]} 10%, ${colors["--surface"]})`,
-      [media.hover]: {
-        ":hover": colors["--surface"],
-        ":active": `color-mix(in srgb, ${colors["--ink"]} 10%, ${colors["--surface"]})`,
-      },
+      ":active": colors["--surface"],
+      [media.hover]: { ":hover": colors["--surface"] },
     },
     boxShadow: {
       default: null,

@@ -33,10 +33,6 @@ const styles = stylex.create({
     lineHeight: 0,
     cursor: "copy",
     transition: "color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
     // Invisible hit area. It starts at 0 inline so it never covers the last digit
     // (Firefox would cut off a drag selection) and ends inside the card padding at 320px.
     "::after": {

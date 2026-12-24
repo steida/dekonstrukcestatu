@@ -348,13 +348,6 @@ export const section = stylex.create({
     columnGap: "1rem",
     rowGap: 0,
   },
-  // On top of link.action.
-  mutedAction: {
-    textDecoration: {
-      default: "none",
-      ":active": "underline",
-    },
-  },
 });
 
 export const card = stylex.create({
@@ -538,10 +531,6 @@ export const card = stylex.create({
         [stylex.when.ancestor(":active")]: "0.84",
       },
     },
-    transitionDuration: {
-      default: null,
-      [stylex.when.ancestor(":active")]: "0s",
-    },
     // The light raster cover glares on the dark background.
     filter: {
       default: null,
@@ -608,10 +597,6 @@ export const book = stylex.create({
         ":hover": "0.9",
         ":active": "0.8",
       },
-    },
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
     },
   },
 });

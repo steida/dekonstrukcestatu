@@ -122,11 +122,7 @@ const styles = stylex.create({
       default: null,
       ":focus-visible": "-2px",
     },
-    transition: "color 150ms ease, box-shadow 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
+    transition: "color 150ms ease",
   },
   linkActive: {
     color: colors["--ink"],

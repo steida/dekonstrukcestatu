@@ -242,10 +242,6 @@ export const prose = stylex.create({
       },
     },
     transition: "opacity 150ms ease, color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   // The last word of a heading with its "#", which must never wrap onto its own line.
   headingTail: {
@@ -267,18 +263,9 @@ export const prose = stylex.create({
     whiteSpace: "nowrap",
     overflowWrap: "normal",
     scrollMarginTop: sizes["--v-1"],
-    textDecoration: {
-      default: "none",
-      ":active": "underline",
-      [media.hover]: {
-        ":hover": "underline",
-        ":active": "underline",
-      },
-      [media.print]: "none !important",
-    },
-    textDecorationThickness: {
+    textDecorationLine: {
       default: null,
-      ":active": "2px",
+      [media.print]: "none !important",
     },
     backgroundColor: {
       default: null,

@@ -23,14 +23,15 @@ import {
   timecode,
 } from "./programme";
 import { button } from "@/styles/button";
-import { link } from "@/styles/link";
+import { hover, link } from "@/styles/link";
 import { text } from "@/styles/text";
 
 type View = "poster" | "film" | "end" | "paper";
 const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 
 const bareButton = [button.reset, styles.bareButton];
-const barButton = [bareButton, styles.barButton, styles.underlineOnHover, styles.pressable];
+const filmUnderline = [hover.underline, styles.underlineOffset];
+const barButton = [bareButton, styles.barButton, filmUnderline, styles.pressable];
 
 const SEEK_STEP = 5;
 const SEEK_PAGE_STEP = 15;
@@ -415,12 +416,7 @@ function Controls({
           </span>
           <a
             href={current.article.href}
-            {...stylex.props(
-              styles.article,
-              styles.underlineOnHover,
-              styles.pressable,
-              styles.goldFocus,
-            )}
+            {...stylex.props(styles.article, filmUnderline, styles.pressable, styles.goldFocus)}
             onClick={(event) => {
               if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
                 void leaveFullscreen(movieRef.current);
@@ -739,12 +735,7 @@ export function Cinema({
             </div>
             <a
               href="/media"
-              {...stylex.props(
-                styles.exit,
-                styles.underlineOnHover,
-                styles.pressable,
-                styles.goldFocus,
-              )}
+              {...stylex.props(styles.exit, filmUnderline, styles.pressable, styles.goldFocus)}
             >
               <svg
                 viewBox="0 0 24 16"
@@ -980,7 +971,14 @@ export function Cinema({
                       {...stylex.props(styles.stillImage, styles.stillFocus(item.focus + "%"))}
                     />
                   </span>
-                  <span {...stylex.props(styles.caption, isCurrent && styles.captionCurrent)}>
+                  <span
+                    {...stylex.props(
+                      styles.caption,
+                      hover.underlineInLink,
+                      styles.underlineOffset,
+                      isCurrent && styles.captionCurrent,
+                    )}
+                  >
                     <em aria-hidden="true" {...stylex.props(styles.numeral)}>
                       {numerals[index]}.
                     </em>
@@ -1005,12 +1003,7 @@ export function Cinema({
                 type="button"
                 data-player-skip
                 onClick={() => finish(false)}
-                {...stylex.props(
-                  bareButton,
-                  styles.noteAction,
-                  styles.underlineOnHover,
-                  styles.pressable,
-                )}
+                {...stylex.props(bareButton, styles.noteAction, filmUnderline, styles.pressable)}
               >
                 Dvě pohlednice →
               </button>
@@ -1019,7 +1012,7 @@ export function Cinema({
                 href="/media"
                 {...stylex.props(
                   styles.noteAction,
-                  styles.underlineOnHover,
+                  filmUnderline,
                   styles.pressable,
                   styles.goldFocus,
                 )}

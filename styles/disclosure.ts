@@ -37,17 +37,11 @@ export const disclosure = stylex.create({
     lineHeight: sizes["--v-1"],
     fontWeight: 600,
     transition: "background-color 150ms ease",
+    // No darker press: the box opens under the pointer, so the bar would only blink.
     backgroundColor: {
       default: null,
-      ":active": `color-mix(in srgb, ${colors["--ink"]} 10%, ${colors["--surface"]})`,
-      [media.hover]: {
-        ":hover": colors["--surface"],
-        ":active": `color-mix(in srgb, ${colors["--ink"]} 10%, ${colors["--surface"]})`,
-      },
-    },
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
+      ":active": colors["--surface"],
+      [media.hover]: { ":hover": colors["--surface"] },
     },
   },
   // One line, centered in the summary. Goes with `text.metaPlain`.

@@ -132,10 +132,6 @@ const styles = stylex.create({
     cursor: "pointer",
     fontWeight: 500,
     transition: "color 150ms ease, background-color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   buttonMuted: {
     color: {

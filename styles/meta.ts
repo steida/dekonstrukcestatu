@@ -33,9 +33,5 @@ export const meta = stylex.create({
     },
     textUnderlineOffset: "3px",
     transition: "color 150ms ease, text-decoration-color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
 });

@@ -82,10 +82,6 @@ const styles = stylex.create({
     minWidth: 0,
     textDecoration: "none",
     transition: "color 150ms ease",
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
   mark: {
     width: "1.375rem",

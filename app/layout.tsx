@@ -98,10 +98,6 @@ const styles = stylex.create({
       default: null,
       ":active": colors["--accent"],
     },
-    transitionDuration: {
-      default: null,
-      ":active": "0s",
-    },
   },
 });
 

@@ -12,12 +12,12 @@ import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { button } from "@/styles/button";
 import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
+import { hover, link } from "@/styles/link";
 import { list } from "@/styles/list";
 import { meta } from "@/styles/meta";
 import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
-import { colors, media, sizes } from "@/styles/tokens.stylex";
+import { colors, sizes } from "@/styles/tokens.stylex";
 
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/media"));
 
@@ -43,22 +43,7 @@ const styles = stylex.create({
       default: colors["--accent"],
       [stylex.when.ancestor(":active")]: colors["--accent-hover"],
     },
-    textDecoration: {
-      default: null,
-      [media.hover]: {
-        [stylex.when.ancestor(":hover")]: "underline",
-      },
-    },
-    textUnderlineOffset: {
-      default: null,
-      [media.hover]: {
-        [stylex.when.ancestor(":hover")]: "0.15em",
-      },
-    },
-    transitionDuration: {
-      default: null,
-      [stylex.when.ancestor(":active")]: "0s",
-    },
+    transition: "color 150ms ease, text-decoration-color 150ms ease",
   },
 });
 
@@ -95,7 +80,14 @@ export default function MediaPage() {
             <p data-grid="meta" {...stylex.props(text.meta)}>
               Filmová satira · 9 scén · 2:48
             </p>
-            <h3 {...stylex.props(text.h3, text.headingAfterMeta, styles.filmTitle)}>
+            <h3
+              {...stylex.props(
+                text.h3,
+                text.headingAfterMeta,
+                hover.underlineInLink,
+                styles.filmTitle,
+              )}
+            >
               Daně na dvě pohlednice <span aria-hidden="true">→</span>
             </h3>
           </div>
