@@ -5,6 +5,7 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
+import * as stylex from "@stylexjs/stylex";
 import {
   type FC,
   Fragment,
@@ -62,6 +63,28 @@ import type {
   HighlightedModelSourceFile,
   ModelSourceMeta,
 } from "@/lib/tax-reform-model/source-code";
+import {
+  deck,
+  details,
+  guide,
+  kpi,
+  kpiStatus,
+  mobileDeck,
+  personal,
+  section,
+  segments,
+  table,
+  tone,
+} from "./TaxReformCalculator.styles";
+import { button, selected } from "@/styles/button";
+import { calcSection } from "@/styles/calcSection";
+import { disclosure } from "@/styles/disclosure";
+import { figure } from "@/styles/figure";
+import { layout, ruled } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { scrollTable } from "@/styles/table";
+import { text } from "@/styles/text";
+import type { Styles } from "@/styles/types";
 
 export interface TaxReformCalculatorProps {
   modelMeta: ModelSourceMeta;
@@ -74,12 +97,12 @@ export interface TaxReformCalculatorProps {
 const staticNbspCache = new Map<string, string>();
 
 /** Memoized Czech typography pass for static / finite-set UI strings. */
-function staticNbsp(text: string): string {
-  const cached = staticNbspCache.get(text);
+function staticNbsp(str: string): string {
+  const cached = staticNbspCache.get(str);
   if (cached !== undefined) return cached;
-  const formatted = czechNbsp(text);
+  const formatted = czechNbsp(str);
   if (staticNbspCache.size < 256) {
-    staticNbspCache.set(text, formatted);
+    staticNbspCache.set(str, formatted);
   }
   return formatted;
 }
@@ -141,18 +164,152 @@ function fmtUnsignedRangeMld(cons: number, hr: number): string {
   return `${fmtInt(cons)}–${fmtInt(hr)}${NBSP}mld.`;
 }
 
-function signedCardTone(
+type ValueTone = "pos" | "neg" | "blue";
+
+const valueTones: Record<ValueTone, Styles> = { pos: tone.pos, neg: tone.neg, blue: tone.blue };
+
+const kpiTones: Record<ValueTone, Styles> = {
+  pos: kpiStatus.pos,
+  neg: kpiStatus.neg,
+  blue: kpiStatus.blue,
+};
+
+function signedValueTone(
   val: number | null | undefined,
   nonComparable = false,
-): { card: string; val: string } {
-  if (nonComparable || val == null) {
-    return { card: "", val: "ds-calc__blue" };
-  }
+): ValueTone | undefined {
+  if (nonComparable || val == null) return "blue";
   const rounded = Math.round(val);
-  if (rounded > 0) return { card: "ds-calc__me-card--highlight-pos", val: "ds-calc__pos" };
-  if (rounded < 0) return { card: "ds-calc__me-card--highlight-neg", val: "ds-calc__neg" };
-  return { card: "", val: "" };
+  if (rounded > 0) return "pos";
+  if (rounded < 0) return "neg";
+  return undefined;
 }
+
+interface SegmentButtonProps {
+  isActive: boolean;
+  isBlue?: boolean;
+  isAboveTable?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}
+
+const SegmentButton: FC<SegmentButtonProps> = ({
+  isActive,
+  isBlue = false,
+  isAboveTable = false,
+  onClick,
+  children,
+}) => (
+  <button
+    type="button"
+    aria-pressed={isActive}
+    onClick={onClick}
+    data-grid={isActive ? "calc__seg-btn calc__seg-btn--active" : "calc__seg-btn"}
+    {...stylex.props(
+      segments.button,
+      isAboveTable && segments.buttonAboveTable,
+      isBlue && segments.buttonBlue,
+      isActive && segments.buttonActive,
+      isActive && isBlue && segments.buttonActiveBlue,
+    )}
+  >
+    {children}
+  </button>
+);
+
+interface KpiPartProps {
+  valueTone?: ValueTone | undefined;
+  children: ReactNode;
+}
+
+// scripts/verify-export.mjs reads the exported values by `data-calc`.
+const KpiLabel: FC<{ children: ReactNode }> = ({ children }) => (
+  <span data-calc="kpi-label" data-grid="calc__kpi-label" {...stylex.props(text.bl, kpi.label)}>
+    {children}
+  </span>
+);
+
+const KpiValue: FC<KpiPartProps> = ({ valueTone, children }) => (
+  <span
+    data-calc="kpi-val"
+    {...stylex.props(text.bl, kpi.value, valueTone && valueTones[valueTone])}
+  >
+    {children}
+  </span>
+);
+
+const KpiDetail: FC<KpiPartProps> = ({ valueTone, children }) => (
+  <span
+    data-grid="calc__kpi-sub"
+    {...stylex.props(text.bl, kpi.detail, valueTone === "pos" && tone.muted)}
+  >
+    {children}
+  </span>
+);
+
+interface ListRowProps {
+  value: ReactNode;
+  isMuted?: boolean;
+  isCzechia?: boolean | undefined;
+  /** The current setting of the calculator. */
+  isLive?: boolean;
+  children: ReactNode;
+}
+
+const ListTitle: FC<{ children: ReactNode }> = ({ children }) => (
+  <p
+    data-grid="eyebrow calc__quota-head"
+    {...stylex.props(text.eyebrow, text.eyebrowMuted, ruled.bottomMed, details.listTitle)}
+  >
+    {children}
+  </p>
+);
+
+const ListRow: FC<ListRowProps> = ({
+  value,
+  isMuted = false,
+  isCzechia = false,
+  isLive = false,
+  children,
+}) => (
+  <div
+    data-grid="calc__kv"
+    {...stylex.props(
+      details.listRow,
+      isCzechia && details.listRowCzechia,
+      isLive && details.listRowLive,
+    )}
+  >
+    <span {...stylex.props(details.listLabel)}>{children}</span>
+    <span {...stylex.props(details.listValue, isMuted && tone.muted, isLive && tone.blue)}>
+      {value}
+    </span>
+  </div>
+);
+
+interface ResultCardProps {
+  valueTone?: ValueTone | undefined;
+  isThird?: boolean;
+  children: ReactNode;
+}
+
+const ResultCard: FC<ResultCardProps> = ({ valueTone, isThird = false, children }) => (
+  <div
+    data-grid={
+      valueTone === "pos" || valueTone === "neg"
+        ? `calc__me-card calc__me-card--highlight-${valueTone}`
+        : "calc__me-card"
+    }
+    {...stylex.props(
+      personal.card,
+      valueTone === "pos" && personal.cardPos,
+      valueTone === "neg" && personal.cardNeg,
+      isThird && personal.cardThird,
+    )}
+  >
+    {children}
+  </div>
+);
 
 const Chevron: FC = () => (
   <svg
@@ -160,12 +317,22 @@ const Chevron: FC = () => (
     fill="none"
     stroke="currentColor"
     strokeWidth="1.75"
-    className="ds-calc__chev"
+    {...stylex.props(details.chevron)}
     aria-hidden="true"
   >
     <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+const SOURCE_PRE_CLASS = stylex.props(details.sourcePre).className ?? "";
+const SOURCE_CODE_CLASS = stylex.props(details.sourceCode).className ?? "";
+
+/** Styles the `<pre class="shiki …"><code>` that Shiki rendered into the JSON files. */
+function styleSourceHtml(html: string): string {
+  return html
+    .replace('<pre class="', `<pre class="${SOURCE_PRE_CLASS} `)
+    .replace("<code>", `<code class="${SOURCE_CODE_CLASS}">`);
+}
 
 const modelSourceHtmlCache = new Map<string, string>();
 
@@ -199,8 +366,9 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
           if (!res.ok) throw new Error(`HTTP ${String(res.status)}`);
           const payload = (await res.json()) as HighlightedModelSourceFile;
           if (typeof payload.html !== "string") throw new Error("Invalid source payload");
-          modelSourceHtmlCache.set(src, payload.html);
-          setHtml(payload.html);
+          const styledHtml = styleSourceHtml(payload.html);
+          modelSourceHtmlCache.set(src, styledHtml);
+          setHtml(styledHtml);
           setStatus("idle");
         } catch (err: unknown) {
           if (err instanceof DOMException && err.name === "AbortError") return;
@@ -228,26 +396,34 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
     };
 
     return (
-      <details ref={detailsRef} className="ds-calc__details" onToggle={handleToggle}>
-        <summary className="ds-calc__summary">
+      <details
+        ref={detailsRef}
+        onToggle={handleToggle}
+        data-grid="calc__details"
+        {...stylex.props(details.root, details.rootNext)}
+      >
+        <summary
+          data-grid="calc__summary"
+          {...stylex.props(disclosure.toggle, details.summary, details.summaryNext)}
+        >
           <span>{summary}</span>
           <Chevron />
         </summary>
         {html !== null ? (
           <section
-            className="ds-calc__code-scroll"
+            {...stylex.props(details.source)}
             // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard scrolling for overflow code container (WCAG 2.1.1)
             tabIndex={0}
             aria-label={ariaLabel}
             dangerouslySetInnerHTML={{ __html: html }}
           />
         ) : (
-          <div className="ds-calc__details-body">
-            <p className="ds-calc__me-note">
+          <div {...stylex.props(details.body, details.bodyText)}>
+            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
               {status === "error" ? (
                 <>
                   Zdrojový kód se nepodařilo načíst. Otevřete jej přímo na{" "}
-                  <ExternalLink href={githubHref} className="ds-link">
+                  <ExternalLink href={githubHref} style={link.base}>
                     GitHubu
                   </ExternalLink>
                   .
@@ -255,7 +431,7 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
               ) : (
                 <>
                   Načítám zdrojový kód… (nebo zobrazit přímo na{" "}
-                  <ExternalLink href={githubHref} className="ds-link">
+                  <ExternalLink href={githubHref} style={link.base}>
                     GitHubu
                   </ExternalLink>
                   )
@@ -303,7 +479,7 @@ const KpiLiveAnnouncer: FC<KpiLiveAnnouncerProps> = memo(
     }, [announcement, config, initialHydratedQueryRef]);
 
     return (
-      <output className="sr-only" aria-live="polite" aria-atomic="true">
+      <output {...stylex.props(text.srOnly)} aria-live="polite" aria-atomic="true">
         {liveSummary}
       </output>
     );
@@ -627,7 +803,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {staticNbsp(
               `nahoru X${NBSP}na dítě i Y, Zdravotnictví dětí na nulu a dospělých o ${fmtInt(rodinyAdultHealthUp)} Kč nahoru – zaplatí hlavně bezdětní se středními a vyššími příjmy, část i důchodci. Rodiny s minimální mzdou ale přijdou o dnešní daňový bonus a s více dětmi vycházejí níž než dnes (`,
             )}
-            <a href="#proc-se-nevyplaci-danovy-bonus" className="ds-link">
+            <a
+              href="#proc-se-nevyplaci-danovy-bonus"
+              {...stylex.props(link.base, calcSection.belowDock)}
+            >
               {staticNbsp("proč se nevyplácí daňový bonus")}
             </a>
             ).
@@ -652,7 +831,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {staticNbsp(
               `Důchodová daň na 0 %, Y${NBSP}o bod nahoru – zaměstnancům zbydou tisíce až desetitisíce měsíčně na vlastní spoření s nulovou daní z výnosů, OSVČ s paušálem ale zaplatí víc než dnes. Až doběhnou nároky dnešních důchodců, senioři žijí z úspor a pro nouzi model počítá s `,
             )}
-            <a href="#proc-duchodova-dan-k-nule" className="ds-link">
+            <a
+              href="#proc-duchodova-dan-k-nule"
+              {...stylex.props(link.base, calcSection.belowDock)}
+            >
               {staticNbsp(
                 `orientační záchrannou sítí ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard`,
               )}
@@ -939,13 +1121,6 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   const activeMobileSliderDef =
     sliderDefs.find((s) => s.key === activeMobileSlider) ?? sliderDefs[0];
 
-  const balanceStatusClass =
-    combinedRow1Row2Status === "pos"
-      ? "ds-calc__pos"
-      : combinedRow1Row2Status === "blue"
-        ? "ds-calc__blue"
-        : "ds-calc__neg";
-
   const handleRoleChange = (kind: HouseholdGroup) => {
     setCustom((prev) => {
       let nextAmount = prev.monthlyAmount;
@@ -987,24 +1162,36 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   const pensionerRealLabel = isEuMin ? "po DPH a spotř." : "po DPH";
   const nextKpiAnnouncement = `Rozpočet proti dnešku ${fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}${combinedRow1Row2Status === "blue" ? " (zhruba jako dnes)" : ""}, od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, důchod ${isSteadyState ? "z úspor" : `na účet ${fmtKc(macro.pensionerNetLivingMonthly)}${pensionerRealDiffMonthly !== null ? ` (${pensionerRealLabel} ${fmtSignedKc(pensionerRealDiffMonthly)})` : ""}`}.`;
 
-  const meNominalTone = signedCardTone(
+  const hasThreeResults =
+    custom.kind === "sro_owner" && custom.sroRetainInFirm && custom.sroAnnualInvestment <= 0;
+  const meNominalTone = signedValueTone(
     customResult.diffNominalMonthly,
     customResult.isNonComparableSteadyStatePensioner,
   );
-  const meYear1Tone = signedCardTone(
+  const meYear1Tone = signedValueTone(
     customResult.sroYear1DiffMonthly ?? customResult.diffNominalMonthly ?? 0,
   );
-  const meRealTone = signedCardTone(
+  const meRealTone = signedValueTone(
     customResult.diffRealMonthly,
     customResult.isNonComparableSteadyStatePensioner,
   );
 
   const householdColumnHeaders = (
     <>
-      <th scope="col">Domácnost / profese</th>
       <th
         scope="col"
-        className="num"
+        {...stylex.props(
+          table.columnHeading,
+          scrollTable.firstCell,
+          table.cellSticky,
+          table.columnHeadingSticky,
+        )}
+      >
+        Domácnost / profese
+      </th>
+      <th
+        scope="col"
+        {...stylex.props(table.columnHeading, table.columnHeadingNumber)}
         title={`${
           showRealAfterVat
             ? isEuMin
@@ -1019,15 +1206,15 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             : "Rozdíl po DPH"
           : "Rozdíl na účet"}
       </th>
-      <th scope="col" className="num">
+      <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
         Dnes čistě
       </th>
-      <th scope="col" className="num">
+      <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
         Nově na účet
       </th>
       <th
         scope="col"
-        className="num"
+        {...stylex.props(table.columnHeading, table.columnHeadingNumber)}
         title={
           showRealAfterVat
             ? isEuMin
@@ -1042,7 +1229,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       </th>
       <th
         scope="col"
-        className="num"
+        {...stylex.props(table.columnHeading, table.columnHeadingNumber, scrollTable.lastCell)}
         title="Kolik procent z každé další vydělané koruny (ceny práce / zisku) si vezme stát: dnes → nově."
       >
         Mezní sazba
@@ -1051,20 +1238,20 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   );
 
   return (
-    <section id="kalkulacka" aria-labelledby="kalkulacka-nadpis" className="ds-calc">
-      <span id="okruh-07" className="ds-section-anchor" aria-hidden="true" />
-      <div className="ds-impl-section-head">
-        <h2 id="kalkulacka-nadpis" className="ds-h2">
+    <section id="kalkulacka" aria-labelledby="kalkulacka-nadpis" {...stylex.props(section.root)}>
+      <span id="okruh-07" aria-hidden="true" {...stylex.props(section.anchor, layout.anchorSpan)} />
+      <div {...stylex.props(ruled.top, calcSection.implHead)}>
+        <h2 id="kalkulacka-nadpis" {...stylex.props(text.h2, section.title)}>
           Kalkulačka daňové reformy
         </h2>
-        <span className="ds-meta">
+        <span data-grid="meta" {...stylex.props(text.meta)}>
           {staticNbsp(`ČR${NBSP}2026 · stav k ${modelMeta.modelDate}`)}
         </span>
       </div>
-      <div className="ds-calc__guide">
-        <p className="ds-body ds-calc__guide-p">
+      <div {...stylex.props(guide.root)}>
+        <p {...stylex.props(text.body)}>
           {staticNbsp("A nyní si můžete zahrát na politiky a nastavit všech ")}
-          <a href="#sedm-cisel" className="ds-link">
+          <a href="#sedm-cisel" {...stylex.props(link.base)}>
             {staticNbsp("sedm čísel")}
           </a>
           {staticNbsp(
@@ -1072,13 +1259,16 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           )}
           <em>{staticNbsp("Dekonstrukce státu")}</em>
           {staticNbsp(" – jsou to prostě jen ")}
-          <strong>{staticNbsp("vtipná, snadno zapamatovatelná")}</strong>
+          <strong {...stylex.props(section.strong)}>
+            {staticNbsp("vtipná, snadno zapamatovatelná")}
+          </strong>
           {staticNbsp(" čísla.")}
         </p>
-        <div className="ds-calc__guide-actions no-print">
+        <div data-print="none" {...stylex.props(guide.actions)}>
           <button
             type="button"
-            className="ds-btn-sm ds-btn-sm--elevated"
+            data-grid="btn-sm"
+            {...stylex.props(button.small, guide.copyButton)}
             onClick={() => {
               void handleCopyShareUrl();
             }}
@@ -1089,53 +1279,56 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       </div>
 
       {/* Živá zóna kalkulačky: jediný přichycený ovládací panel jede až po Problém politické reality */}
-      <div className="ds-calc__live-scope">
+      <div {...stylex.props(section.liveScope)}>
         <div
           ref={deckRef}
-          className={`ds-calc__deck${mobilePickerOpen ? " ds-calc__deck--open" : ""}`}
           role="region"
           aria-label="Nastavení sedmi čísel daňové reformy"
+          data-grid="calc__deck"
+          {...stylex.props(deck.root, mobilePickerOpen && deck.rootOpen)}
         >
           <KpiLiveAnnouncer
             announcement={nextKpiAnnouncement}
             config={config}
             initialHydratedQueryRef={initialHydratedQueryRef}
           />
-          <output className="sr-only" aria-live="polite" aria-atomic="true">
+          <output {...stylex.props(text.srOnly)} aria-live="polite" aria-atomic="true">
             {copiedShareUrl ? "Odkaz s nastavením kalkulačky byl zkopírován do schránky." : ""}
           </output>
           {/* Řádek 1: živá bilance rozpočtu, důchod a daňová kvóta */}
-          <div className="ds-calc__dock-status">
-            <div className="ds-calc__dock-metrics">
+          <div {...stylex.props(deck.status)}>
+            <div {...stylex.props(deck.metrics)}>
               <span
-                className="ds-calc__dock-metric"
+                {...stylex.props(deck.metric)}
                 title="Rozdíl proti dnešnímu rozpočtu (stát + zdravotnictví)"
               >
                 <span>Rozpočet</span>{" "}
-                <strong className={balanceStatusClass}>
+                <strong {...stylex.props(deck.metricValue, valueTones[combinedRow1Row2Status])}>
                   {fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}
                   {combinedRow1Row2Status === "blue" && (
-                    <span className="sr-only"> (zhruba jako dnes)</span>
+                    <span {...stylex.props(text.srOnly)}> (zhruba jako dnes)</span>
                   )}
                 </strong>
               </span>
-              <span className="ds-calc__dock-sep ds-calc__dock-private-sep" aria-hidden="true">
+              <span {...stylex.props(deck.separator, deck.separatorPeople)} aria-hidden="true">
                 ·
               </span>
               <span
-                className="ds-calc__dock-metric ds-calc__dock-private"
+                {...stylex.props(deck.metric, deck.metricPeople)}
                 title={czechNbsp(
                   `Změna výběru daní a odvodů od lidí a firem proti dnešku bez DPH veřejných nákupů (střed ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, rozptyl ${fmtSignedRangeMld(macro.privateTaxExtractionDeltaConsMld, macro.privateTaxExtractionDeltaHrMld, 0)}).`,
                 )}
               >
                 <span>{`Od lidí a${NBSP}firem`}</span>{" "}
-                <strong>{fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}</strong>
+                <strong {...stylex.props(deck.metricValue)}>
+                  {fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}
+                </strong>
               </span>
-              <span className="ds-calc__dock-sep" aria-hidden="true">
+              <span {...stylex.props(deck.separator)} aria-hidden="true">
                 ·
               </span>
               <span
-                className="ds-calc__dock-metric"
+                {...stylex.props(deck.metric)}
                 title={
                   isSteadyState
                     ? "Cílový stav: senioři žijí z vlastních úspor"
@@ -1146,41 +1339,42 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               >
                 <span>
                   Důchod
-                  <span className="ds-calc__dock-long">
+                  <span data-calc="dock-long" {...stylex.props(deck.metricLong)}>
                     {isSteadyState ? ` na${NBSP}život` : ` na${NBSP}účet`}
                   </span>
                 </span>{" "}
-                <strong>
+                <strong {...stylex.props(deck.metricValue)}>
                   {isSteadyState ? `z${NBSP}úspor` : fmtKc(macro.pensionerNetLivingMonthly)}
                 </strong>
               </span>
             </div>
             <span
-              className="ds-calc__dock-marginal"
+              {...stylex.props(deck.marginalRate)}
               title={czechNbsp(
                 `Z každé další koruny nad X jde ${Math.round(directMarginalRate * 100)} % přímo státu a ze zbytku při plně zdaněné spotřebě ${vatPct} % DPH – celkem ${fmtCleanDec(totalMarginalWithVatPct)} % (ne naivní součet ${naiveTaxSumPct} %).`,
               )}
             >
               {staticNbsp("mezní nad X s DPH: ")}
-              <strong>{marginalWithVatLabel}</strong>
+              <strong {...stylex.props(deck.metricValue)}>{marginalWithVatLabel}</strong>
               {` (ne${NBSP}${naiveTaxSumPct}${NBSP}%)`}
             </span>
           </div>
 
           {/* Desktop (>= 48em): 4 × 2 kompaktní mřížka (7 táhel + akce) */}
-          <div className="ds-calc__deck-desktop">
+          <div {...stylex.props(deck.sliders)}>
             {sliderDefs.map((s) => (
-              <div key={s.key} className="ds-calc__slider">
-                <div className="ds-calc__slider-head">
-                  <label htmlFor={s.id} className="ds-calc__slider-title" title={s.ariaLabel}>
+              <div key={s.key} {...stylex.props(deck.slider)}>
+                <div {...stylex.props(deck.sliderHead)}>
+                  <label htmlFor={s.id} {...stylex.props(deck.sliderTitle)} title={s.ariaLabel}>
                     {s.label}
                   </label>
-                  <span className="ds-calc__slider-val">{s.valueText}</span>
+                  <span {...stylex.props(deck.sliderValue)}>{s.valueText}</span>
                 </div>
                 <input
                   id={s.id}
                   type="range"
-                  className="ds-range"
+                  data-grid="range"
+                  {...stylex.props(figure.range, deck.sliderRange)}
                   min={s.min}
                   max={s.max}
                   step={s.step}
@@ -1193,17 +1387,19 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               </div>
             ))}
 
-            <div className="ds-calc__deck-actions no-print">
+            <div data-print="none" {...stylex.props(deck.actions)}>
               <button
                 type="button"
-                className="ds-calc__deck-btn"
+                data-grid="calc__deck-btn"
+                {...stylex.props(deck.actionButton)}
                 onClick={() => setConfig(DEFAULT_PETADVACITKY_CONFIG)}
               >
                 Obnovit pětadvacítky
               </button>
               <button
                 type="button"
-                className="ds-calc__deck-btn"
+                data-grid="calc__deck-btn"
+                {...stylex.props(deck.actionButton)}
                 onClick={() => {
                   void handleCopyShareUrl();
                 }}
@@ -1214,33 +1410,38 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           {/* Mobil (< 48em): kompaktní lišta 2rlh (přepínač aktivního parametru + táhlo) s rozbalovacím výběrem 4 × 2 */}
-          <div className="ds-calc__deck-mobile no-print">
-            <div className="ds-calc__mobile-slider">
+          <div data-print="none" {...stylex.props(mobileDeck.root)}>
+            <div {...stylex.props(mobileDeck.slider, mobilePickerOpen && mobileDeck.sliderOpen)}>
               <button
                 ref={mobileParamBtnRef}
                 type="button"
-                className="ds-calc__mobile-param-btn"
+                data-grid="calc__mobile-param-btn"
+                {...stylex.props(mobileDeck.param, mobilePickerOpen && mobileDeck.paramOpen)}
                 aria-expanded={mobilePickerOpen}
                 aria-controls="calc-mobile-picker"
                 onClick={() => setMobilePickerOpen((open) => !open)}
               >
-                <span className="ds-calc__mobile-param-label">{activeMobileSliderDef.label}</span>
-                <span className="ds-calc__mobile-param-sep" aria-hidden="true">
+                <span {...stylex.props(text.strong)}>{activeMobileSliderDef.label}</span>
+                <span {...stylex.props(mobileDeck.paramSeparator)} aria-hidden="true">
                   ·
                 </span>
                 <span
-                  className={`ds-calc__mobile-param-val ds-calc__mobile-param-val--${activeMobileSliderDef.valueUnit}`}
+                  {...stylex.props(
+                    mobileDeck.paramValue,
+                    activeMobileSliderDef.valueUnit === "pct" && mobileDeck.paramValuePct,
+                  )}
                 >
                   {activeMobileSliderDef.valueText}
                 </span>
-                <span className="ds-calc__mobile-param-chev" aria-hidden="true">
+                <span {...stylex.props(mobileDeck.paramChevron)} aria-hidden="true">
                   {mobilePickerOpen ? "▴" : "▾"}
                 </span>
               </button>
               <input
                 id="calc-mobile-range"
                 type="range"
-                className="ds-range"
+                data-grid="range"
+                {...stylex.props(figure.range, mobileDeck.range)}
                 min={activeMobileSliderDef.min}
                 max={activeMobileSliderDef.max}
                 step={activeMobileSliderDef.step}
@@ -1254,7 +1455,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
             <div
               id="calc-mobile-picker"
-              className="ds-calc__mobile-chips"
+              {...stylex.props(mobileDeck.chips)}
               role="group"
               aria-label="Výběr parametru"
               hidden={!mobilePickerOpen}
@@ -1265,7 +1466,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   <button
                     key={s.key}
                     type="button"
-                    className={`ds-calc__mobile-chip${isActive ? " ds-calc__mobile-chip--active" : ""}`}
+                    data-grid="calc__mobile-chip"
+                    {...stylex.props(mobileDeck.chip, isActive && mobileDeck.chipActive)}
                     aria-pressed={isActive}
                     onClick={() => {
                       setActiveMobileSlider(s.key);
@@ -1275,14 +1477,24 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       });
                     }}
                   >
-                    <span className="ds-calc__mobile-chip-label">{s.chipLabel}</span>
-                    <span className="ds-calc__mobile-chip-val">{s.chipValue}</span>
+                    <span
+                      {...stylex.props(
+                        mobileDeck.chipLabel,
+                        isActive && mobileDeck.chipLabelActive,
+                      )}
+                    >
+                      {s.chipLabel}
+                    </span>
+                    <span {...stylex.props(mobileDeck.chipValue, isActive && tone.blue)}>
+                      {s.chipValue}
+                    </span>
                   </button>
                 );
               })}
               <button
                 type="button"
-                className="ds-calc__mobile-chip ds-calc__mobile-chip--reset"
+                data-grid="calc__mobile-chip"
+                {...stylex.props(mobileDeck.chip, mobileDeck.chipReset, stylex.defaultMarker())}
                 aria-label="Obnovit výchozí pětadvacítky"
                 title="Obnovit výchozí pětadvacítky"
                 onClick={() => {
@@ -1290,22 +1502,26 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   setMobilePickerOpen(false);
                 }}
               >
-                <span className="ds-calc__mobile-chip-label">Obnovit</span>
-                <span className="ds-calc__mobile-chip-val">25</span>
+                <span {...stylex.props(mobileDeck.chipLabel, mobileDeck.chipLabelReset)}>
+                  Obnovit
+                </span>
+                <span {...stylex.props(mobileDeck.chipValue, mobileDeck.chipValueReset)}>25</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* 4 klíčové KPI dlaždice */}
-        <div className="ds-calc__kpis">
-          <div className="ds-calc__kpi ds-calc__kpi--blue">
-            <span className="ds-calc__kpi-label">{staticNbsp("Od lidí a firem")}</span>
-            <span className="ds-calc__kpi-val">
+        <div {...stylex.props(kpi.grid)}>
+          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiStatus.blue)}>
+            <KpiLabel>{staticNbsp("Od lidí a firem")}</KpiLabel>
+            <KpiValue>
               {fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}
-              <span className="sr-only"> (rozdíl proti dnešku bez DPH veřejných nákupů)</span>
-            </span>
-            <span className="ds-calc__kpi-sub">
+              <span {...stylex.props(text.srOnly)}>
+                {" (rozdíl proti dnešku bez DPH veřejných nákupů)"}
+              </span>
+            </KpiValue>
+            <KpiDetail>
               {czechNbsp(
                 isSteadyState
                   ? `${returnedToPeopleRounded < 0 ? `o ${fmtMld(Math.abs(returnedToPeopleMld), 0)} méně lidem` : `${fmtSignedMld(returnedToPeopleMld, 0)} lidem`} (důchody ${fmtSignedShort(pensionsNetChangeMld)}, síť ${fmtSignedShort(macro.row1SteadySeniorSafetyNetMld)}, dávky ${fmtSignedShort(benefitsVatMld)}) · rozptyl ${fmtSignedRangeMld(macro.privateTaxExtractionDeltaConsMld, macro.privateTaxExtractionDeltaHrMld, 0).replace(`${NBSP}mld.`, "")} · výběr ${fmtMld(macro.totalConsolidatedMidMld, 0)} (${fmtSignedShort(totalDeltaMid)}; DPH státu ${fmtSignedShort(vatSelfMld)}; vč. až ${fmtMld(macro.healthcare.oldAgePensionersDirectRow2Mld)} zdrav. z úspor)`
@@ -1319,47 +1535,43 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                           : "0 mld. změna lidem"
                     } (důchody ${fmtSignedShort(pensionsNetChangeMld)}, dávky ${fmtSignedShort(benefitsVatMld)}) · rozptyl ${fmtSignedRangeMld(macro.privateTaxExtractionDeltaConsMld, macro.privateTaxExtractionDeltaHrMld, 0).replace(`${NBSP}mld.`, "")} · výběr ${fmtMld(macro.totalConsolidatedMidMld, 0)} (${fmtSignedShort(totalDeltaMid)}; DPH státu ${fmtSignedShort(vatSelfMld)})${hasPensionHealthShortfall ? ` · z úspor až ${fmtMld(macro.healthcare.oldAgePensionersDirectRow2Mld)}` : ""}`,
               )}
-            </span>
+            </KpiDetail>
           </div>
 
-          <div className={`ds-calc__kpi ds-calc__kpi--${combinedRow1Row2Status}`}>
-            <span className="ds-calc__kpi-label">Rozpočet</span>
-            <span
-              className={`ds-calc__kpi-val ${combinedRow1Row2Status === "pos" ? "ds-calc__pos" : combinedRow1Row2Status === "blue" ? "ds-calc__blue" : "ds-calc__neg"}`}
-            >
+          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiTones[combinedRow1Row2Status])}>
+            <KpiLabel>Rozpočet</KpiLabel>
+            <KpiValue valueTone={combinedRow1Row2Status}>
               {fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}
               {combinedRow1Row2Status === "blue" && (
-                <span className="sr-only"> (zhruba jako dnes)</span>
+                <span {...stylex.props(text.srOnly)}> (zhruba jako dnes)</span>
               )}
-            </span>
-            <span className="ds-calc__kpi-sub">
+            </KpiValue>
+            <KpiDetail valueTone={combinedRow1Row2Status}>
               {czechNbsp(
                 `${combinedRow1Row2Status === "blue" ? `zhruba jako dnes (±15 mld.)${NBSP}· ` : `proti dnešku${NBSP}· `}stát + zdravotnictví${NBSP}· rozptyl ${fmtSignedRangeMld(macro.combinedRow1Row2RealBalanceConsMld, macro.combinedRow1Row2RealBalanceHrMld, 0)}`,
               )}
-            </span>
+            </KpiDetail>
           </div>
 
-          <div className={`ds-calc__kpi ds-calc__kpi--${zpStatus}`}>
-            <span className="ds-calc__kpi-label">Zdravotnictví</span>
-            <span
-              className={`ds-calc__kpi-val ${zpStatus === "pos" ? "ds-calc__pos" : zpStatus === "blue" ? "ds-calc__blue" : "ds-calc__neg"}`}
-            >
+          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiTones[zpStatus])}>
+            <KpiLabel>Zdravotnictví</KpiLabel>
+            <KpiValue valueTone={zpStatus}>
               {fmtSignedMld(macro.healthcare.systemBalanceVsTodayVatAdjustedMld, 0)}
-              <span className="sr-only"> (rozdíl proti dnešku)</span>
-            </span>
-            <span className="ds-calc__kpi-sub">
+              <span {...stylex.props(text.srOnly)}> (rozdíl proti dnešku)</span>
+            </KpiValue>
+            <KpiDetail valueTone={zpStatus}>
               {czechNbsp(
                 `vybere ${fmtNumDec(macro.healthcare.totalSystemFundingMld, 1)} z ${fmtMld(macro.healthcare.todaySystemFundingVatAdjustedMld, 1)} (dnes ${fmtNumDec(macro.healthcare.todaySystemFundingMld, 1)}${NBSP}${vatDeltaSign}${NBSP}${vatDeltaAbs} za DPH)${hasSeniorDirectZpUpperBound ? `${NBSP}· horní odhad` : ""}${NBSP}· už započteno v Rozpočtu`,
               )}
-            </span>
+            </KpiDetail>
           </div>
 
-          <div className="ds-calc__kpi ds-calc__kpi--blue">
-            <span className="ds-calc__kpi-label">Důchod na život</span>
-            <span className="ds-calc__kpi-val">
+          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiStatus.blue)}>
+            <KpiLabel>Důchod na život</KpiLabel>
+            <KpiValue>
               {isSteadyState ? `0${NBSP}Kč` : fmtKc(macro.pensionerNetLivingMonthly)}
-            </span>
-            <span className="ds-calc__kpi-sub">
+            </KpiValue>
+            <KpiDetail>
               {isSteadyState
                 ? `cílový stav po doběhu průběžných důchodů${NBSP}· vlastní úspory`
                 : hasPensionHealthShortfall
@@ -1369,25 +1581,34 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   : czechNbsp(
                       `${pensionerRealDiffMonthly !== null ? `${pensionerRealLabel} ${fmtSignedKc(pensionerRealDiffMonthly)} vs. dnes · ` : ""}hrubě ${fmtKc(macro.pensionMonthlyGross)} (−${fmtKc(config.healthAdultMonthly)} zdrav.) · srážka s.${NBSP}r.${NBSP}o. ${fmtPct(macro.sroNeutralWithholdingRate * 100)}`,
                     )}
-            </span>
+            </KpiDetail>
           </div>
         </div>
 
         {/* Srovnání daňové kvóty (% HDP) napříč EU27 – bez čísel v zavřené hlavičce */}
-        <details id="danova-kvota" className="ds-calc__details ds-calc__quota">
-          <summary className="ds-calc__summary">
+        <details
+          id="danova-kvota"
+          data-grid="calc__details"
+          {...stylex.props(details.root, details.rootQuota, calcSection.belowDock)}
+        >
+          <summary
+            data-grid="calc__summary"
+            {...stylex.props(disclosure.toggle, details.summary, calcSection.belowDock)}
+          >
             <span>{staticNbsp("Daňová kvóta a srovnání s EU (metodika Eurostat ESA 2010)")}</span>
             <Chevron />
           </summary>
-          <div className="ds-calc__details-body">
-            <p className="ds-calc__quota-lead">
-              <strong>{staticNbsp("Evropská daňová kvóta je jen orientační srovnání.")}</strong>{" "}
+          <div {...stylex.props(details.body, details.bodyText)}>
+            <p {...stylex.props(text.small, details.lead)}>
+              <strong {...stylex.props(section.strong)}>
+                {staticNbsp("Evropská daňová kvóta je jen orientační srovnání.")}
+              </strong>{" "}
               {staticNbsp(
                 `Eurostat (ESA 2010) do ní počítá i peníze, které stát platí sám sobě nebo hned vrací lidem – v Česku platbu státu za státní pojištěnce (${fmtMld(MACRO_2026.zpStateTransferTodayMld, 1)}, ${fmtNumDec(todayZpTransferPct, 1)} % HDP) i DPH z nákupů státu a nemocnic (${fmtMld(MACRO_2026.todayPublicPurchasesVatMld, 0)}, ${fmtNumDec(todayPubVatPct, 1)} % HDP), v Německu a Rakousku zdravotní odvody strhávané přímo z důchodů.`,
               )}
             </p>
-            <p className="ds-calc__quota-lead">
-              <strong>{staticNbsp("Při vašem nastavení")}</strong>{" "}
+            <p {...stylex.props(text.small, details.lead)}>
+              <strong {...stylex.props(section.strong)}>{staticNbsp("Při vašem nastavení")}</strong>{" "}
               {czechNbsp(
                 `vychází kvóta podle pravidel Eurostatu na ${liveQuotaLabel} proti dnešním ${fmtPct(MACRO_2026.todayTaxToGdpEsaPct, 1)}. Rozdíl tvoří tři položky: změna celkového výběru ${fmtSignedMld(totalDeltaMid, 0)} (od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, DPH veřejných nákupů ${fmtSignedMld(vatSelfMld, 0)} → ${fmtSignedPp(totalDeltaQuotaPp)}), ${
                   esaInternalZpDeltaMld > 0.5
@@ -1402,73 +1623,66 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 }`,
               )}
             </p>
-            <p className="ds-calc__quota-lead">
+            <p {...stylex.props(text.small, details.lead)}>
               {staticNbsp(
                 `Srovnávejme srovnatelné: průměr 11${NBSP}postkomunistických zemí EU je `,
               )}
-              <strong>
+              <strong {...stylex.props(section.strong)}>
                 {staticNbsp(`${fmtPct(EU_TAX_QUOTA_2025.postCommunistAvgPct, 1)}${NBSP}HDP`)}
               </strong>
               {" a "}
-              <strong>{staticNbsp(`Česko (${fmtPct(CZ_QUOTA_2025.pct, 1)})`)}</strong>
+              <strong {...stylex.props(section.strong)}>
+                {staticNbsp(`Česko (${fmtPct(CZ_QUOTA_2025.pct, 1)})`)}
+              </strong>
               {staticNbsp(` ${CZ_VS_POST_COMM_TEXT}. Vážený průměr celé EU (`)}
-              <strong>
+              <strong {...stylex.props(section.strong)}>
                 {staticNbsp(`${fmtPct(EU_TAX_QUOTA_2025.eu27WeightedPct, 1)}${NBSP}HDP`)}
               </strong>
               {staticNbsp(
                 ") táhnou západní země bez 40 let komunismu a s generacemi nahromaděného bohatství.",
               )}
             </p>
-            <div className="ds-calc__breakdown-grid">
+            <div {...stylex.props(details.columns)}>
               <div>
-                <p className="ds-eyebrow ds-eyebrow--muted ds-calc__quota-head">
-                  {staticNbsp("Postkomunistické země EU (11)")}
-                </p>
-                <div className="ds-calc__kv-list">
+                <ListTitle>{staticNbsp("Postkomunistické země EU (11)")}</ListTitle>
+                <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
                   {quotaPostCommunistRows.map((row) =>
                     row.kind === "live" ? (
-                      <div key="live-postcomm" className="ds-calc__kv ds-calc__quota-live">
-                        <span>Vaše nastavení</span>
-                        <span className="ds-calc__kv-val ds-calc__blue">~{fmtPct(row.pct, 1)}</span>
-                      </div>
+                      <ListRow key="live-postcomm" value={<>~{fmtPct(row.pct, 1)}</>} isLive>
+                        Vaše nastavení
+                      </ListRow>
                     ) : (
-                      <div
+                      <ListRow
                         key={row.country.code}
-                        className={`ds-calc__kv${row.country.isCzechia ? " ds-calc__quota-cz" : ""}`}
+                        value={fmtPct(row.country.pct, 1)}
+                        isCzechia={row.country.isCzechia}
                       >
-                        <span>{staticNbsp(row.country.name)}</span>
-                        <span className="ds-calc__kv-val">{fmtPct(row.country.pct, 1)}</span>
-                      </div>
+                        {staticNbsp(row.country.name)}
+                      </ListRow>
                     ),
                   )}
                 </div>
               </div>
 
               <div>
-                <p className="ds-eyebrow ds-eyebrow--muted ds-calc__quota-head">
-                  {staticNbsp("Západní a jižní země EU (16)")}
-                </p>
-                <div className="ds-calc__kv-list">
+                <ListTitle>{staticNbsp("Západní a jižní země EU (16)")}</ListTitle>
+                <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
                   {quotaWesternRows.map((row) =>
                     row.kind === "live" ? (
-                      <div key="live-west" className="ds-calc__kv ds-calc__quota-live">
-                        <span>Vaše nastavení</span>
-                        <span className="ds-calc__kv-val ds-calc__blue">~{fmtPct(row.pct, 1)}</span>
-                      </div>
+                      <ListRow key="live-west" value={<>~{fmtPct(row.pct, 1)}</>} isLive>
+                        Vaše nastavení
+                      </ListRow>
                     ) : (
-                      <div key={row.country.code} className="ds-calc__kv">
-                        <span>
-                          {row.country.name}
-                          {row.country.note ?? ""}
-                        </span>
-                        <span className="ds-calc__kv-val">{fmtPct(row.country.pct, 1)}</span>
-                      </div>
+                      <ListRow key={row.country.code} value={fmtPct(row.country.pct, 1)}>
+                        {row.country.name}
+                        {row.country.note ?? ""}
+                      </ListRow>
                     ),
                   )}
                 </div>
               </div>
             </div>
-            <p className="ds-calc__me-note">
+            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
               {czechNbsp(
                 `Zdroj srovnání EU: Eurostat gov_10a_taxag (${EU_TAX_QUOTA_2025.year}, metodika ESA 2010: celkové daně a povinné sociální a zdravotní odvody vč. plateb státu za státní pojištěnce v${NBSP}%${NBSP}HDP); výchozí Česko 2026 bez reformy (${fmtPct(MACRO_2026.todayTaxToGdpEsaPct, 1)}${NBSP}HDP) vychází z Fiskálního výhledu MF${NBSP}ČR XI/2026, HDP ${fmtInt(MACRO_2026.gdpNominalMld)} mld. Kč z predikce VIII/2026 (upraveno o změnu DPH a spotřebních daní ${fmtSignedMld(indirectGdpDeltaMld, 0)}).${hasPensionHealthShortfall ? " Odhad ESA je horní hranicí: počítá s tím, že důchodci doplatí z úspor zdravotnictví, které jim důchod nepokryje." : ""} *${NBSP}Irsku (${fmtPct(IE_QUOTA_2025.pct, 1)}) nafukují HDP zisky, které tam účetně přesouvají nadnárodní firmy, takže kvóta vychází uměle nízko.`,
               )}
@@ -1492,47 +1706,53 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         />
 
         {/* Tabulka 15 typických případů */}
-        <div className="ds-calc__block">
-          <div className="ds-calc__block-head">
-            <h3 className="ds-h3">Dopad na konkrétní domácnosti</h3>
+        <div {...stylex.props(calcSection.block)}>
+          <div {...stylex.props(calcSection.blockHead)}>
+            <h3 {...stylex.props(text.h3, section.title)}>Dopad na konkrétní domácnosti</h3>
           </div>
 
-          <p className="ds-body ds-calc__intro">
+          <p {...stylex.props(text.body, calcSection.intro)}>
             {staticNbsp("Až budete koukat na čísla, mějte na paměti:")}
           </p>
 
-          <ul className="ds-body ds-calc__guide-list ds-calc__guide-list--table">
-            <li>
-              <strong>{staticNbsp("Výpočet je statický:")}</strong>{" "}
+          <ul {...stylex.props(guide.list)}>
+            <li {...stylex.props(text.bl, guide.listItem)}>
+              <strong {...stylex.props(section.strong)}>
+                {staticNbsp("Výpočet je statický:")}
+              </strong>{" "}
               {staticNbsp(
                 "v režimu „Reálně po DPH“ hned promítne změnu DPH do cen, ale nepočítá reakce ekonomiky (například růst mezd díky okamžitému 100% odpisu investic). Při výchozích pětadvacítkách tak po DPH zčervenají i domácnosti, kterým na účtu zbude víc – samoživitelka, rodina s 1 dítětem i starobní důchodce.",
               )}
             </li>
-            <li>
-              <strong>{staticNbsp("Tabulka nepočítá zrušené daně")}</strong>
+            <li {...stylex.props(text.bl, guide.listItem)}>
+              <strong {...stylex.props(section.strong)}>
+                {staticNbsp("Tabulka nepočítá zrušené daně")}
+              </strong>
               {staticNbsp(
                 ", například daň z nemovitostí (asi 24 miliard ročně) ani z úroků a akcií (včetně dividend drobných akcionářů) – a nepočítá ani dávky. Superdávka s testem příjmu i majetku zůstává a stát ji zvedne o dopad DPH.",
               )}
             </li>
-            <li>
-              <strong>{staticNbsp("OSVČ ze zisku i majitel s. r. o. při výplatě")}</strong>{" "}
+            <li {...stylex.props(text.bl, guide.listItem)}>
+              <strong {...stylex.props(section.strong)}>
+                {staticNbsp("OSVČ ze zisku i majitel s. r. o. při výplatě")}
+              </strong>{" "}
               {staticNbsp(
                 "zaplatí přesně tolik jako zaměstnanec se stejným příjmem – to není chyba, ale záměr (viz ",
               )}
               <a
                 href="/blog/milionarska-dan-chudym-nepomaha-co-tedy#proc-kalkulacka-zvedla-dane-osvc-a-jednoclennym-s-r-o"
-                className="ds-link"
+                {...stylex.props(link.base, calcSection.belowDock)}
               >
                 {staticNbsp("Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.")}
               </a>
               {staticNbsp("). Zisk ponechaný ve firmě tabulka nepočítá – spočítáte si ho v ")}
-              <a href="#calc-me-heading" className="ds-link">
+              <a href="#calc-me-heading" {...stylex.props(link.base, calcSection.belowDock)}>
                 {staticNbsp("„Jak to vyjde mně?“")}
               </a>
               .
             </li>
-            <li>
-              <strong>
+            <li {...stylex.props(text.bl, guide.listItem)}>
+              <strong {...stylex.props(section.strong)}>
                 {staticNbsp(
                   "Při výchozích pětadvacítkách jsou mzdy od mediánu výš červené i bez DPH.",
                 )}
@@ -1543,26 +1763,37 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </li>
           </ul>
 
-          <div className="ds-calc__politician-guide">
-            <h4 className="ds-eyebrow ds-eyebrow--muted">Scénáře podle politických priorit</h4>
-            <p className="ds-calc__guide-intro">
+          <div data-grid="calc__politician-guide" {...stylex.props(guide.scenarios)}>
+            <h4
+              data-grid="eyebrow"
+              {...stylex.props(text.eyebrow, text.eyebrowMuted, text.eyebrowHeading)}
+            >
+              Scénáře podle politických priorit
+            </h4>
+            <p data-grid="calc__guide-intro" {...stylex.props(guide.scenariosIntro)}>
               {staticNbsp(
                 "Každý scénář vychází z pětadvacítek a popisuje posun od nich – ostatní táhla i spotřební daně vrátí na výchozí hodnoty. Tabulka pod ním dál ukazuje rozdíl proti dnešku.",
               )}
             </p>
-            <ul className="ds-calc__guide-scenarios">
+            <ul {...stylex.props(guide.scenarioList)}>
               {politicianGuideItems.map((item) => {
                 const isActive = isSameConfig(config, item.scenario.config);
                 const scenarioName = item.title.replace(/:$/, "");
                 return (
-                  <li key={item.scenario.id} className="ds-calc__guide-scenario">
-                    <span className="ds-calc__guide-scenario-text">
-                      <strong>{staticNbsp(item.title)}</strong>{" "}
+                  <li key={item.scenario.id} {...stylex.props(guide.scenario)}>
+                    <span
+                      data-grid="calc__guide-scenario-text"
+                      {...stylex.props(guide.scenarioText)}
+                    >
+                      <strong {...stylex.props(section.strong)}>{staticNbsp(item.title)}</strong>{" "}
                       {typeof item.body === "string" ? staticNbsp(item.body) : item.body}
                     </span>
                     <button
                       type="button"
-                      className={`ds-calc__scenario-btn${isActive ? " ds-calc__scenario-btn--active" : ""}`}
+                      {...stylex.props(
+                        guide.scenarioButton,
+                        isActive && [selected.underline, guide.scenarioButtonActive],
+                      )}
                       aria-pressed={isActive}
                       aria-label={
                         isActive ? `Nastaveno – ${scenarioName}` : `Ukázat scénář: ${scenarioName}`
@@ -1587,107 +1818,148 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           <div
             ref={tableSegRef}
-            className="ds-calc__seg ds-calc__table-seg"
+            {...stylex.props(segments.root, segments.rootAboveTable)}
             role="group"
             aria-label="Zobrazení rozdílu"
           >
-            <button
-              type="button"
-              className={`ds-calc__seg-btn${showRealAfterVat ? " ds-calc__seg-btn--active" : ""}`}
-              aria-pressed={showRealAfterVat}
+            <SegmentButton
+              isActive={showRealAfterVat}
+              isAboveTable
               onClick={() => setShowRealAfterVat(true)}
             >
               {isEuMin ? staticNbsp("Reálně po DPH a spotř.") : "Reálně po DPH"}
-            </button>
-            <button
-              type="button"
-              className={`ds-calc__seg-btn${!showRealAfterVat ? " ds-calc__seg-btn--active" : ""}`}
-              aria-pressed={!showRealAfterVat}
+            </SegmentButton>
+            <SegmentButton
+              isActive={!showRealAfterVat}
+              isAboveTable
               onClick={() => setShowRealAfterVat(false)}
             >
               Nominálně na účet
-            </button>
+            </SegmentButton>
             {isSteadyState && (
-              <button
-                type="button"
-                className={`ds-calc__seg-btn ds-calc__seg-btn--blue${includePrivateSaving ? " ds-calc__seg-btn--active" : ""}`}
-                aria-pressed={includePrivateSaving}
+              <SegmentButton
+                isActive={includePrivateSaving}
+                isBlue
+                isAboveTable
                 onClick={() => setIncludePrivateSaving((v) => !v)}
               >
                 −10{NBSP}% vlastní spoření
-              </button>
+              </SegmentButton>
             )}
           </div>
 
-          <div className="ds-calc__table-wrap">
-            <table className="ds-calc__table ds-calc__table--households">
-              <caption className="sr-only">
+          <div
+            data-grid="calc__table-wrap"
+            {...stylex.props(scrollTable.wrap, table.wrap, table.wrapSticky)}
+          >
+            <table {...stylex.props(table.root)}>
+              <caption {...stylex.props(text.srOnly)}>
                 Dopad nastavených sedmi čísel na {households.length} typových domácností měsíčně
               </caption>
-              <thead>
-                <tr>{householdColumnHeaders}</tr>
+              <thead {...stylex.props(table.rowSurface, table.head)}>
+                <tr {...stylex.props(scrollTable.row, table.row, table.rowSticky)}>
+                  {householdColumnHeaders}
+                </tr>
               </thead>
               {householdGroups.map((group, groupIdx) => (
                 <tbody key={group.key}>
-                  <tr className="ds-calc__group-row">
-                    <th colSpan={6} scope="rowgroup" className="ds-calc__group-heading">
-                      <span className="ds-calc__group-heading-text">{staticNbsp(group.label)}</span>
+                  <tr
+                    {...stylex.props(
+                      scrollTable.row,
+                      table.row,
+                      table.rowSticky,
+                      table.rowGroup,
+                      groupIdx > 0 && table.rowGroupNext,
+                    )}
+                  >
+                    <th
+                      colSpan={6}
+                      scope="rowgroup"
+                      {...stylex.props(
+                        table.groupHeading,
+                        groupIdx > 0 && table.groupHeadingNext,
+                        scrollTable.firstCell,
+                        scrollTable.lastCell,
+                      )}
+                    >
+                      <span {...stylex.props(table.groupHeadingText)}>
+                        {staticNbsp(group.label)}
+                      </span>
                     </th>
                   </tr>
                   {groupIdx > 0 && (
-                    <tr className="ds-calc__subhead-row">{householdColumnHeaders}</tr>
+                    <tr
+                      {...stylex.props(
+                        scrollTable.row,
+                        table.head,
+                        table.rowSticky,
+                        table.rowSurface,
+                      )}
+                    >
+                      {householdColumnHeaders}
+                    </tr>
                   )}
                   {group.items.map((h) => {
                     const isOpen = expandedRows.has(h.id);
                     const isNonComparable = h.isNonComparableSteadyStatePensioner;
                     const diff = getDisplayDiff(h);
                     const roundedDiff = diff !== null ? Math.round(diff) : null;
-                    const diffPillClass =
+                    const diffStyle =
                       roundedDiff === null || roundedDiff === 0
-                        ? "ds-calc__diff-pill--neutral"
+                        ? table.diffNeutral
                         : roundedDiff > 0
-                          ? "ds-calc__diff-pill--pos"
-                          : "ds-calc__diff-pill--neg";
+                          ? table.diffPos
+                          : table.diffNeg;
                     return (
                       <Fragment key={h.id}>
-                        <tr>
-                          <th scope="row">
+                        <tr {...stylex.props(scrollTable.row, table.row, table.rowSticky)}>
+                          <th
+                            scope="row"
+                            {...stylex.props(
+                              table.cell,
+                              scrollTable.firstCell,
+                              table.cellMinWidth,
+                              table.cellSticky,
+                            )}
+                          >
                             <button
                               type="button"
-                              className="ds-calc__row-btn"
+                              {...stylex.props(table.rowButton)}
                               aria-expanded={isOpen}
                               onClick={() => toggleRow(h.id)}
                             >
-                              <span className="ds-calc__row-expand-icon" aria-hidden="true">
+                              <span {...stylex.props(table.rowButtonIcon)} aria-hidden="true">
                                 {isOpen ? "−" : "+"}
                               </span>
                               <span>
                                 {staticNbsp(h.label)}
-                                <span className="ds-calc__row-note">{staticNbsp(h.shortNote)}</span>
+                                <span {...stylex.props(table.note)}>{staticNbsp(h.shortNote)}</span>
                               </span>
                             </button>
                           </th>
-                          <td className="num">
+                          <td {...stylex.props(table.cell, table.cellNumber)}>
                             {isNonComparable || diff === null ? (
                               <>
-                                <span className="ds-calc__diff-pill ds-calc__diff-pill--neutral">
+                                <span {...stylex.props(table.diff, table.diffNeutral)}>
                                   nelze určit
                                 </span>{" "}
-                                <span className="ds-calc__row-note">bez znalosti úspor</span>
+                                <span {...stylex.props(table.note)}>bez znalosti úspor</span>
                               </>
                             ) : (
-                              <span className={`ds-calc__diff-pill ${diffPillClass}`}>
+                              <span {...stylex.props(table.diff, diffStyle)}>
                                 {fmtSignedKc(diff)}
                               </span>
                             )}
                           </td>
-                          <td className="num">{fmtKc(h.todayNetMonthly)}</td>
-                          <td className="num">
+                          <td {...stylex.props(table.cell, table.cellNumber)}>
+                            {fmtKc(h.todayNetMonthly)}
+                          </td>
+                          <td {...stylex.props(table.cell, table.cellNumber)}>
                             {isNonComparable || h.newNetNominalMonthly === null
                               ? `z${NBSP}úspor`
                               : fmtKc(h.newNetNominalMonthly)}
                           </td>
-                          <td className="num">
+                          <td {...stylex.props(table.cell, table.cellNumber)}>
                             {isNonComparable ||
                             h.group === "pensioner" ||
                             h.newEffectiveDirectPct === null ? (
@@ -1699,7 +1971,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                               </>
                             )}
                           </td>
-                          <td className="num">
+                          <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
                             {h.group === "pensioner" ? (
                               "—"
                             ) : (
@@ -1711,9 +1983,33 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                           </td>
                         </tr>
                         {isOpen && (
-                          <tr className="ds-calc__row-detail">
-                            <td colSpan={6}>
-                              <div className="ds-calc__steps">
+                          <tr
+                            data-grid="calc__row-detail"
+                            {...stylex.props(
+                              scrollTable.row,
+                              table.row,
+                              table.rowSticky,
+                              table.rowSurface,
+                            )}
+                          >
+                            <td
+                              colSpan={6}
+                              {...stylex.props(
+                                table.cell,
+                                scrollTable.firstCell,
+                                scrollTable.lastCell,
+                                table.cellMinWidth,
+                                table.cellDetail,
+                              )}
+                            >
+                              <div
+                                data-grid="calc__steps"
+                                {...stylex.props(
+                                  details.steps,
+                                  table.detailSteps,
+                                  table.detailStepsSticky,
+                                )}
+                              >
                                 {h.formulaSteps.map((step, stepIdx) => (
                                   <div key={`${h.id}-step-${String(stepIdx)}`}>
                                     {czechNbsp(step)}
@@ -1731,7 +2027,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </table>
           </div>
 
-          <p className="ds-body ds-calc__table-note">
+          <p {...stylex.props(text.body, text.paragraphBelow)}>
             {staticNbsp(
               "Tabulka je seřazená podle principu, na kterém se (aspoň slovně) shodne naprostá většina: pokud už tu stát máme, má nejvíc pomáhat těm, kdo to nejvíc potřebují. Proto začíná rodinami s dětmi a důchodci. Dnešní pravidla to často obracejí: ředitel s milionem měsíčně odvede státu menší díl než mediánová mzda, dokonce menší než skladník s minimální mzdou. OSVČ s paušálem odvede ani ne polovinu toho, co mediánová mzda – viz sloupec „Státu bez DPH“.",
             )}
@@ -1739,30 +2035,36 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         </div>
 
         {/* Osobní kalkulačka: Jak to vyjde mně – hned pod 15 případy */}
-        <div className="ds-calc__me" aria-labelledby="calc-me-heading">
-          <div className="ds-calc__block-head">
-            <h3 id="calc-me-heading" className="ds-h3">
+        <div
+          data-grid="calc__me"
+          {...stylex.props(personal.root)}
+          aria-labelledby="calc-me-heading"
+        >
+          <div {...stylex.props(calcSection.blockHead)}>
+            <h3
+              id="calc-me-heading"
+              {...stylex.props(text.h3, section.title, calcSection.belowDock)}
+            >
               Jak to vyjde mně?
             </h3>
           </div>
 
-          <div className="ds-calc__seg" role="group" aria-label="Typ vašeho příjmu">
+          <div {...stylex.props(segments.root)} role="group" aria-label="Typ vašeho příjmu">
             {ROLE_OPTIONS.map((r) => (
-              <button
+              <SegmentButton
                 key={r.kind}
-                type="button"
-                className={`ds-calc__seg-btn ds-calc__seg-btn--blue${custom.kind === r.kind ? " ds-calc__seg-btn--active" : ""}`}
-                aria-pressed={custom.kind === r.kind}
+                isActive={custom.kind === r.kind}
+                isBlue
                 onClick={() => handleRoleChange(r.kind)}
               >
                 {r.label}
-              </button>
+              </SegmentButton>
             ))}
           </div>
 
-          <div className="ds-calc__me-inputs">
-            <div className="ds-calc__field">
-              <label htmlFor="me-amount" className="ds-calc__field-label">
+          <div {...stylex.props(personal.inputs)}>
+            <div {...stylex.props(personal.field)}>
+              <label htmlFor="me-amount" {...stylex.props(personal.fieldLabel)}>
                 {custom.kind === "employee"
                   ? "Hrubá měsíční mzda (Kč)"
                   : custom.kind === "osvc_pausal" || custom.kind === "osvc_expenses"
@@ -1775,7 +2077,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               </label>
               <MoneyInput
                 id="me-amount"
-                className="ds-calc__input"
+                style={personal.input}
                 max={5_000_000}
                 step={1_000}
                 value={custom.monthlyAmount}
@@ -1789,13 +2091,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </div>
 
             {custom.kind === "employee" && (
-              <div className="ds-calc__field">
-                <label htmlFor="me-second" className="ds-calc__field-label">
+              <div {...stylex.props(personal.field)}>
+                <label htmlFor="me-second" {...stylex.props(personal.fieldLabel)}>
                   Mzda partnera (0 = sám)
                 </label>
                 <MoneyInput
                   id="me-second"
-                  className="ds-calc__input"
+                  style={personal.input}
                   max={5_000_000}
                   step={1_000}
                   value={custom.secondEarnerGrossMonthly}
@@ -1810,13 +2112,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             )}
 
             {(custom.kind === "osvc_pausal" || custom.kind === "osvc_expenses") && (
-              <div className="ds-calc__field">
-                <label htmlFor="me-real-exp" className="ds-calc__field-label">
+              <div {...stylex.props(personal.field)}>
+                <label htmlFor="me-real-exp" {...stylex.props(personal.fieldLabel)}>
                   Reálné náklady (% z{NBSP}tržeb)
                 </label>
                 <MoneyInput
                   id="me-real-exp"
-                  className="ds-calc__input"
+                  style={personal.input}
                   max={85}
                   step={5}
                   value={Math.round(custom.realExpenseRatio * 100)}
@@ -1831,10 +2133,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             )}
 
             {(custom.kind === "osvc_expenses" || custom.kind === "osvc_pausal") && (
-              <div className="ds-calc__field">
+              <div {...stylex.props(personal.field)}>
                 <label
                   htmlFor="me-stat-exp"
-                  className="ds-calc__field-label"
+                  {...stylex.props(personal.fieldLabel)}
                   title={
                     custom.kind === "osvc_pausal"
                       ? "Do 1 mil. Kč tržeb platí vždy 1. pásmo; nad 1 mil. rozhoduje podíl ≥ 75 % příjmů v dané skupině (§ 2a odst. 5 ZDP, 60% a 80% příjmy se sčítají)."
@@ -1847,7 +2149,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </label>
                 <select
                   id="me-stat-exp"
-                  className="ds-calc__input"
+                  data-grid="input"
+                  {...stylex.props(personal.input)}
                   value={
                     custom.kind === "osvc_pausal"
                       ? String(pausalActivityRate)
@@ -1890,37 +2193,33 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             )}
 
             {custom.kind === "sro_owner" && (
-              <div className="ds-calc__field">
-                <span className="ds-calc__field-label">Co děláte se ziskem?</span>
-                <div className="ds-calc__seg">
-                  <button
-                    type="button"
-                    className={`ds-calc__seg-btn${!custom.sroRetainInFirm ? " ds-calc__seg-btn--active" : ""}`}
-                    aria-pressed={!custom.sroRetainInFirm}
+              <div {...stylex.props(personal.field)}>
+                <span {...stylex.props(personal.fieldLabel)}>Co děláte se ziskem?</span>
+                <div {...stylex.props(segments.root)}>
+                  <SegmentButton
+                    isActive={!custom.sroRetainInFirm}
                     onClick={() => setCustom((p) => ({ ...p, sroRetainInFirm: false }))}
                   >
                     Vyplácím si
-                  </button>
-                  <button
-                    type="button"
-                    className={`ds-calc__seg-btn${custom.sroRetainInFirm ? " ds-calc__seg-btn--active" : ""}`}
-                    aria-pressed={custom.sroRetainInFirm}
+                  </SegmentButton>
+                  <SegmentButton
+                    isActive={custom.sroRetainInFirm}
                     onClick={() => setCustom((p) => ({ ...p, sroRetainInFirm: true }))}
                   >
                     Nechávám ve firmě
-                  </button>
+                  </SegmentButton>
                 </div>
               </div>
             )}
 
             {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
-              <div className="ds-calc__field">
-                <label htmlFor="me-sro-inv" className="ds-calc__field-label">
+              <div {...stylex.props(personal.field)}>
+                <label htmlFor="me-sro-inv" {...stylex.props(personal.fieldLabel)}>
                   {staticNbsp("Investuji ročně (Kč)")}
                 </label>
                 <MoneyInput
                   id="me-sro-inv"
-                  className="ds-calc__input"
+                  style={personal.input}
                   max={50_000_000}
                   step={50_000}
                   value={custom.sroAnnualInvestment}
@@ -1936,25 +2235,23 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
             {custom.kind !== "pensioner" &&
               !(custom.kind === "sro_owner" && custom.sroRetainInFirm) && (
-                <div className="ds-calc__field">
-                  <span className="ds-calc__field-label">
+                <div {...stylex.props(personal.field)}>
+                  <span {...stylex.props(personal.fieldLabel)}>
                     {staticNbsp("Vyživované děti (do 18 let)")}
                   </span>
                   <div
-                    className="ds-calc__seg"
+                    {...stylex.props(segments.root)}
                     role="group"
                     aria-label="Počet vyživovaných dětí do 18 let"
                   >
                     {CHILDREN_OPTIONS.map((n) => (
-                      <button
+                      <SegmentButton
                         key={n}
-                        type="button"
-                        className={`ds-calc__seg-btn${custom.children === n ? " ds-calc__seg-btn--active" : ""}`}
-                        aria-pressed={custom.children === n}
+                        isActive={custom.children === n}
                         onClick={() => setCustom((p) => ({ ...p, children: n }))}
                       >
                         {n}
-                      </button>
+                      </SegmentButton>
                     ))}
                   </div>
                 </div>
@@ -1962,7 +2259,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           {custom.kind === "employee" && (
-            <p className="ds-calc__me-note">
+            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
               {czechNbsp(
                 custom.secondEarnerGrossMonthly > 0
                   ? `Počítá se z celé ceny práce obou – hrubé mzdy i skryté odvody firem (${fmtKc(custom.monthlyAmount + custom.secondEarnerGrossMonthly)} → ${fmtKc(customResult.laborCostMonthly)}).`
@@ -1972,7 +2269,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           )}
 
           {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
-            <p className="ds-calc__me-note">
+            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
               {czechNbsp(
                 custom.sroAnnualInvestment > 0
                   ? `Srovnává čistě firemní daň ze zisku před odpisy: dnes 21 % DPPO s odpisem rozloženým do 5 let (2.${NBSP}odpisová skupina, nový stroj v 1.${NBSP}roce 30 % zrychleně) vs. ${yPct} % na Pohlednici 02 se 100% odpisem hned. Počítá s majetkem nad 80 000 Kč – levnější věci jdou do nákladů už dnes. Bez platby majitele za zdravotnictví.${isSteadyState ? "" : " Důchodovou daň z ponechaného zisku zaplatí majitel až při výplatě zisku, prodeji podílu nebo likvidaci firmy."} Úroky z úvěrů si firma dnes odečte, na Pohlednici 02 ne. Kalkulačka bere zadaný zisk už po úrocích a na Pohlednici 02 je nepřičítá, takže skutečný rozdíl vyjde firmě s úvěrem o ${yPct} % zaplacených úroků horší než zobrazený.`
@@ -1982,7 +2279,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           )}
 
           {custom.kind === "osvc_pausal" && custom.monthlyAmount * 12 > 2_000_000 && (
-            <p className="ds-calc__me-note">
+            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
               Roční tržby ({fmtKc(custom.monthlyAmount * 12)}) přesahují limit 2{NBSP}mil.{NBSP}Kč
               pro paušální daň{NBSP}– dnešní základna je proto spočítána s{NBSP}
               {Math.round(pausalActivityRate * 100)}% výdajovým paušálem.
@@ -1991,29 +2288,33 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           {/* Výsledné dlaždice osobního výpočtu */}
           <div
-            className={`ds-calc__me-results${custom.kind === "sro_owner" && custom.sroRetainInFirm && custom.sroAnnualInvestment <= 0 ? " ds-calc__me-results--3" : ""}`}
+            {...stylex.props(
+              ruled.topMed,
+              personal.results,
+              hasThreeResults && personal.resultsThree,
+            )}
           >
-            <div className="ds-calc__me-card">
-              <span className="ds-calc__kpi-label">Dnes čistě (2026)</span>
-              <span className="ds-calc__kpi-val">{fmtKc(customResult.todayNetMonthly)}</span>
-              <span className="ds-calc__kpi-sub">
+            <ResultCard>
+              <KpiLabel>Dnes čistě (2026)</KpiLabel>
+              <KpiValue>{fmtKc(customResult.todayNetMonthly)}</KpiValue>
+              <KpiDetail>
                 {custom.kind === "employee"
                   ? czechNbsp(
                       `státu ${fmtKc(customResult.todayTotalTaxMonthly)} (${fmtPct(customResult.todayEffectivePct)} z ceny práce ${fmtKc(customResult.laborCostMonthly)})`,
                     )
                   : `státu ${fmtKc(customResult.todayTotalTaxMonthly)} (${fmtPct(customResult.todayEffectivePct)})`}
-              </span>
-            </div>
+              </KpiDetail>
+            </ResultCard>
 
-            <div className="ds-calc__me-card">
-              <span className="ds-calc__kpi-label">Dvě pohlednice čistě</span>
-              <span className="ds-calc__kpi-val">
+            <ResultCard>
+              <KpiLabel>Dvě pohlednice čistě</KpiLabel>
+              <KpiValue>
                 {customResult.isNonComparableSteadyStatePensioner ||
                 customResult.newNetNominalMonthly === null
                   ? `z${NBSP}úspor`
                   : fmtKc(customResult.newNetNominalMonthly)}
-              </span>
-              <span className="ds-calc__kpi-sub">
+              </KpiValue>
+              <KpiDetail>
                 {customResult.isNonComparableSteadyStatePensioner
                   ? isSteadyState
                     ? `průběžný důchod 0${NBSP}Kč${NBSP}· vlastní úspory`
@@ -2027,22 +2328,22 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     : custom.kind === "employee"
                       ? `z${NBSP}ceny práce ${fmtKc(customResult.laborCostMonthly)}: Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`
                       : `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`}
-              </span>
-            </div>
+              </KpiDetail>
+            </ResultCard>
 
-            <div className={`ds-calc__me-card ${meNominalTone.card}`}>
-              <span className="ds-calc__kpi-label">
+            <ResultCard valueTone={meNominalTone} isThird={hasThreeResults}>
+              <KpiLabel>
                 {custom.kind === "sro_owner" && custom.sroRetainInFirm
                   ? staticNbsp("Rozdíl ve firmě / měs.")
                   : "Rozdíl na účet / měs."}
-              </span>
-              <span className={`ds-calc__kpi-val ${meNominalTone.val}`}>
+              </KpiLabel>
+              <KpiValue valueTone={meNominalTone}>
                 {customResult.isNonComparableSteadyStatePensioner ||
                 customResult.diffNominalMonthly === null
                   ? "nelze určit"
                   : fmtSignedKc(customResult.diffNominalMonthly)}
-              </span>{" "}
-              <span className="ds-calc__kpi-sub">
+              </KpiValue>{" "}
+              <KpiDetail valueTone={meNominalTone}>
                 {customResult.isNonComparableSteadyStatePensioner ||
                 customResult.diffNominalMonthly === null
                   ? isSteadyState
@@ -2059,37 +2360,37 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                           ? " (před vlastním spořením na stáří)"
                           : ""
                       }`}
-              </span>
-            </div>
+              </KpiDetail>
+            </ResultCard>
 
             {custom.kind === "sro_owner" && custom.sroRetainInFirm ? (
               custom.sroAnnualInvestment > 0 ? (
-                <div className={`ds-calc__me-card ${meYear1Tone.card}`}>
-                  <span className="ds-calc__kpi-label">{`1.${NBSP}rok investice${NBSP}/ měs.`}</span>
-                  <span className={`ds-calc__kpi-val ${meYear1Tone.val}`}>
+                <ResultCard valueTone={meYear1Tone}>
+                  <KpiLabel>{`1.${NBSP}rok investice${NBSP}/ měs.`}</KpiLabel>
+                  <KpiValue valueTone={meYear1Tone}>
                     {fmtSignedKc(
                       customResult.sroYear1DiffMonthly ?? customResult.diffNominalMonthly ?? 0,
                     )}
-                  </span>{" "}
-                  <span className="ds-calc__kpi-sub">
+                  </KpiValue>{" "}
+                  <KpiDetail valueTone={meYear1Tone}>
                     {`ročně ${fmtSignedKc((customResult.sroYear1DiffMonthly ?? 0) * 12)}${NBSP}· 1.${NBSP}rok: zrychlený odpis 30${NBSP}% vs. 100${NBSP}%`}
-                  </span>
-                </div>
+                  </KpiDetail>
+                </ResultCard>
               ) : null
             ) : (
-              <div className={`ds-calc__me-card ${meRealTone.card}`}>
-                <span className="ds-calc__kpi-label">
+              <ResultCard valueTone={meRealTone}>
+                <KpiLabel>
                   {isEuMin
                     ? staticNbsp("Reálně po DPH a spotř.")
                     : staticNbsp("Reálně po DPH / měs.")}
-                </span>
-                <span className={`ds-calc__kpi-val ${meRealTone.val}`}>
+                </KpiLabel>
+                <KpiValue valueTone={meRealTone}>
                   {customResult.isNonComparableSteadyStatePensioner ||
                   customResult.diffRealMonthly === null
                     ? "nelze určit"
                     : fmtSignedKc(customResult.diffRealMonthly)}
-                </span>{" "}
-                <span className="ds-calc__kpi-sub">
+                </KpiValue>{" "}
+                <KpiDetail valueTone={meRealTone}>
                   {customResult.isNonComparableSteadyStatePensioner ||
                   customResult.vatHitMonthly === null ? (
                     czechNbsp(
@@ -2109,18 +2410,21 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                         : ""}
                     </>
                   )}
-                </span>
-              </div>
+                </KpiDetail>
+              </ResultCard>
             )}
           </div>
 
-          <details className="ds-calc__details">
-            <summary className="ds-calc__summary">
+          <details data-grid="calc__details" {...stylex.props(details.root)}>
+            <summary
+              data-grid="calc__summary"
+              {...stylex.props(disclosure.toggle, details.summary, calcSection.belowDock)}
+            >
               <span>Rozpis vašeho výpočtu krok za krokem</span>
               <Chevron />
             </summary>
-            <div className="ds-calc__details-body">
-              <div className="ds-calc__steps">
+            <div {...stylex.props(details.body)}>
+              <div data-grid="calc__steps" {...stylex.props(details.steps)}>
                 {customResult.formulaSteps.map((step, stepIdx) => (
                   <div key={`custom-step-${String(stepIdx)}`}>{czechNbsp(step)}</div>
                 ))}
@@ -2130,96 +2434,115 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         </div>
 
         {/* Makro-tabulka (1:1 s tabulkou v článku) */}
-        <div className="ds-calc__block">
-          <div className="ds-calc__block-head">
-            <h3 className="ds-h3">Tři řádky veřejných financí</h3>
+        <div {...stylex.props(calcSection.block)}>
+          <div {...stylex.props(calcSection.blockHead)}>
+            <h3 {...stylex.props(text.h3, section.title)}>Tři řádky veřejných financí</h3>
           </div>
 
-          <p className="ds-body ds-calc__intro">
+          <p {...stylex.props(text.body, calcSection.intro)}>
             {staticNbsp(
               `Kalkulačka nemodeluje jen příjmy státního rozpočtu (~2,0 bil. Kč bez dotací z EU), ale celý výběr daní veřejných financí (${fmtMld(MACRO_2026.totalCashGfsMld, 0)} Kč pro stát, obce, kraje i zdravotní pojišťovny; bez dotací z EU a bez schodku).`,
             )}
           </p>
 
-          <div className="ds-calc__seg ds-calc__table-seg" role="group" aria-label="Spotřební daně">
-            <button
-              type="button"
-              className={`ds-calc__seg-btn${config.exciseMode === "current" ? " ds-calc__seg-btn--active" : ""}`}
-              aria-pressed={config.exciseMode === "current"}
+          <div
+            {...stylex.props(segments.root, segments.rootAboveTable)}
+            role="group"
+            aria-label="Spotřební daně"
+          >
+            <SegmentButton
+              isActive={config.exciseMode === "current"}
+              isAboveTable
               onClick={() => updateConfig({ exciseMode: "current" })}
             >
               {staticNbsp(`Dnešní spotřební (${fmtMld(MACRO_2026.exciseCurrentMld, 1)})`)}
-            </button>
-            <button
-              type="button"
-              className={`ds-calc__seg-btn${config.exciseMode === "eu_min" ? " ds-calc__seg-btn--active" : ""}`}
-              aria-pressed={config.exciseMode === "eu_min"}
+            </SegmentButton>
+            <SegmentButton
+              isActive={config.exciseMode === "eu_min"}
+              isAboveTable
               onClick={() => updateConfig({ exciseMode: "eu_min" })}
             >
               {staticNbsp(`Minimum EU (${fmtMld(MACRO_2026.exciseEuMinMld, 0)})`)}
-            </button>
+            </SegmentButton>
           </div>
 
-          <div className="ds-calc__table-wrap">
-            <table className="ds-calc__table">
-              <caption className="sr-only">
+          <div data-grid="calc__table-wrap" {...stylex.props(scrollTable.wrap, table.wrap)}>
+            <table {...stylex.props(table.root)}>
+              <caption {...stylex.props(text.srOnly)}>
                 Příjmy a výdaje veřejných rozpočtů v miliardách Kč: dnes (2026) oproti vašemu
                 nastavení
               </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Položka</th>
-                  <th scope="col" className="num">
+              <thead {...stylex.props(table.rowSurface, table.head)}>
+                <tr {...stylex.props(scrollTable.row, table.row)}>
+                  <th scope="col" {...stylex.props(table.columnHeading, scrollTable.firstCell)}>
+                    Položka
+                  </th>
+                  <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
                     Dnes (2026)
                   </th>
-                  <th scope="col" className="num">
+                  <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
                     Vaše nastavení
                   </th>
-                  <th scope="col" className="num">
+                  <th
+                    scope="col"
+                    {...stylex.props(
+                      table.columnHeading,
+                      table.columnHeadingNumber,
+                      scrollTable.lastCell,
+                    )}
+                  >
                     Poznámka / bilance
                   </th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <th scope="row">
+                <tr {...stylex.props(scrollTable.row, table.row)}>
+                  <th
+                    scope="row"
+                    {...stylex.props(table.cell, scrollTable.firstCell, table.cellMinWidth)}
+                  >
                     <strong>Daně do rozpočtu</strong>
-                    <span className="ds-calc__row-note">
+                    <span {...stylex.props(table.note)}>
                       {czechNbsp(
                         `stát, obce a kraje: Y${NBSP}${yPct} %, DPH ${effectiveVatDisplay}, spotřební ${fmtCleanDec(macro.exciseMld)} a poplatky ${fmtInt(macro.otherFeesMld)} mld.`,
                       )}
                     </span>
                   </th>
-                  <td className="num">{fmtMld(macro.todayRow1Mld)}</td>
-                  <td className="num">
+                  <td {...stylex.props(table.cell, table.cellNumber)}>
+                    {fmtMld(macro.todayRow1Mld)}
+                  </td>
+                  <td {...stylex.props(table.cell, table.cellNumber)}>
                     <strong>
                       {fmtUnsignedRangeMld(macro.row1RevenueConsMld, macro.row1RevenueHrMld)}
                     </strong>
                   </td>
-                  <td className="num">
+                  <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
                     potřeba {fmtMld(macro.row1NeedTotalMld)} (
                     <span
-                      className={
+                      {...stylex.props(
                         macro.row1BalanceMidMld > 25
-                          ? "ds-calc__pos"
+                          ? tone.pos
                           : macro.row1BalanceMidMld >= -25
-                            ? "ds-calc__blue"
-                            : "ds-calc__neg"
-                      }
+                            ? tone.blue
+                            : tone.neg,
+                      )}
                     >
                       {fmtSignedMld(macro.row1BalanceMidMld)}
                     </span>
                     )
-                    <span className="ds-calc__row-note">
+                    <span {...stylex.props(table.note)}>
                       opatrně {fmtSignedMld(macro.row1BalanceConsMld, 1)} (vč. DPH státu{" "}
                       {fmtSignedMld(macro.row1VatPublicPurchasesMld, 1)})
                     </span>
                   </td>
                 </tr>
-                <tr>
-                  <th scope="row">
+                <tr {...stylex.props(scrollTable.row, table.row)}>
+                  <th
+                    scope="row"
+                    {...stylex.props(table.cell, scrollTable.firstCell, table.cellMinWidth)}
+                  >
                     <strong>Zdravotnictví (přímo)</strong>
-                    <span className="ds-calc__row-note">
+                    <span {...stylex.props(table.note)}>
                       {czechNbsp(
                         isSteadyState
                           ? `horní odhad: pracující (${fmtMld(macro.healthcare.activeAdultsMld)}) + děti (${fmtMld(macro.healthcare.childrenDirectMld)}) + až ${fmtMld(macro.healthcare.oldAgePensionersDirectRow2Mld)} důchodci z úspor (část za nemajetné kryje záchranná síť 50 mld. v řádku 1); stát z rozpočtu (${fmtMld(macro.healthcare.stateNonOldAgeFromRow1Mld)})`
@@ -2229,62 +2552,80 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       )}
                     </span>
                   </th>
-                  <td className="num">{fmtMld(macro.todayRow2Mld)}</td>
-                  <td className="num">
+                  <td {...stylex.props(table.cell, table.cellNumber)}>
+                    {fmtMld(macro.todayRow2Mld)}
+                  </td>
+                  <td {...stylex.props(table.cell, table.cellNumber)}>
                     <strong>{fmtMld(macro.healthcare.directHouseholdRow2Mld)}</strong>
                     {hasSeniorDirectZpUpperBound && (
-                      <span className="ds-calc__row-note">horní odhad</span>
+                      <span {...stylex.props(table.note)}>horní odhad</span>
                     )}
                   </td>
-                  <td className="num">
+                  <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
                     celkem {fmtMld(macro.healthcare.totalSystemFundingMld, 1)} vs.{" "}
                     {fmtMld(macro.healthcare.todaySystemFundingVatAdjustedMld, 1)}
-                    <span className="ds-calc__row-note">
+                    <span {...stylex.props(table.note)}>
                       {fmtNumDec(MACRO_2026.zpPublicFundedTodayMld, 1)}{" "}
                       {fmtSignedMld(macro.healthcare.vatPurchasesDeltaMld, 1)} DPH ·{" "}
-                      <span
-                        className={
-                          zpStatus === "pos"
-                            ? "ds-calc__pos"
-                            : zpStatus === "blue"
-                              ? "ds-calc__blue"
-                              : "ds-calc__neg"
-                        }
-                      >
+                      <span {...stylex.props(valueTones[zpStatus])}>
                         {fmtSignedMld(macro.healthcare.systemBalanceVsTodayVatAdjustedMld, 1)}
                       </span>
                     </span>
                   </td>
                 </tr>
-                <tr>
-                  <th scope="row">
+                <tr {...stylex.props(scrollTable.row, table.row)}>
+                  <th
+                    scope="row"
+                    {...stylex.props(table.cell, scrollTable.firstCell, table.cellMinWidth)}
+                  >
                     <strong>Starobní důchody</strong>
-                    <span className="ds-calc__row-note">
+                    <span {...stylex.props(table.note)}>
                       {isSteadyState
                         ? `cílový stav: důchodová daň 0${NBSP}%, záchranná síť 50${NBSP}mld. v${NBSP}rozpočtu`
                         : `důchodová daň ${Math.round(config.pensionTaxRate * 100)}${NBSP}% nad X → 2,396${NBSP}mil. důchodců × ${fmtKc(macro.pensionMonthlyGross)}/měs.`}
                     </span>
                   </th>
-                  <td className="num">{fmtMld(macro.todayRow3Mld)}</td>
-                  <td className="num">
+                  <td {...stylex.props(table.cell, table.cellNumber)}>
+                    {fmtMld(macro.todayRow3Mld)}
+                  </td>
+                  <td {...stylex.props(table.cell, table.cellNumber)}>
                     <strong>{fmtMld(macro.oldAgePensionsTotalMld)}</strong>
                   </td>
-                  <td className="num">základna {fmtMld(macro.pensionTaxBaseMld)}</td>
+                  <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
+                    základna {fmtMld(macro.pensionTaxBaseMld)}
+                  </td>
                 </tr>
-                <tr className="ds-calc__row-total">
-                  <th scope="row">
+                <tr {...stylex.props(scrollTable.row, table.row, table.rowSurface, table.rowTotal)}>
+                  <th
+                    scope="row"
+                    {...stylex.props(
+                      table.cell,
+                      scrollTable.firstCell,
+                      table.cellMinWidth,
+                      table.cellTotal,
+                    )}
+                  >
                     {hasSeniorDirectZpUpperBound
                       ? "Celkem (horní odhad, bez dvojího započtení)"
                       : "Celkem (bez dvojího započtení)"}
                   </th>
-                  <td className="num">{fmtMld(macro.todayConsolidatedMld)}</td>
-                  <td className="num">
+                  <td {...stylex.props(table.cell, table.cellNumber, table.cellTotal)}>
+                    {fmtMld(macro.todayConsolidatedMld)}
+                  </td>
+                  <td {...stylex.props(table.cell, table.cellNumber, table.cellTotal)}>
                     {fmtUnsignedRangeMld(
                       macro.totalConsolidatedConsMld,
                       macro.totalConsolidatedHrMld,
                     )}
                   </td>
-                  <td className="num">
+                  <td
+                    {...stylex.props(
+                      table.cell,
+                      table.cellNumber,
+                      scrollTable.lastCell,
+                      table.cellTotal,
+                    )}
+                  >
                     střed {fmtSignedMld(macro.totalConsolidatedMidMld - macro.todayConsolidatedMld)}
                   </td>
                 </tr>
@@ -2292,131 +2633,88 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </table>
           </div>
 
-          <p className="ds-body ds-calc__intro">
+          <p {...stylex.props(text.body, calcSection.intro)}>
             {staticNbsp(
               "Kalkulačka počítá náhradu dnešního výběru daní při dnešním schodku (MF ČR: 2,8 % HDP), ne vyrovnaný rozpočet.",
             )}
           </p>
 
           {/* Detailní rozpad příjmů a výdajů */}
-          <details className="ds-calc__details">
-            <summary className="ds-calc__summary">
+          <details data-grid="calc__details" {...stylex.props(details.root)}>
+            <summary
+              data-grid="calc__summary"
+              {...stylex.props(disclosure.toggle, details.summary, calcSection.belowDock)}
+            >
               <span>Detailní rozpad miliard (základna Y, DPH, výdaje obecného rozpočtu)</span>
               <Chevron />
             </summary>
-            <div className="ds-calc__details-body">
-              <div className="ds-calc__breakdown-grid">
+            <div {...stylex.props(details.body)}>
+              <div {...stylex.props(details.columns)}>
                 <div>
-                  <p className="ds-eyebrow ds-eyebrow--muted ds-calc__quota-head">
-                    Příjmy obecného rozpočtu
-                  </p>
-                  <div className="ds-calc__kv-list">
-                    <div className="ds-calc__kv">
-                      <span>Daň Y (konzervativní základna)</span>
-                      <span className="ds-calc__kv-val">{fmtMld(macro.yRevenueConsMld, 1)}</span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>
-                        {staticNbsp(
-                          `Daň Y (rozšířená domácí základna Hall–Rabushka, horní odhad +${fmtInt(MACRO_2026.exactHrBaseAddonMld)} mld., bez čistého exportu NX ≈ +436 mld.)`,
-                        )}
-                      </span>
-                      <span className="ds-calc__kv-val">{fmtMld(macro.yRevenueHrMld, 1)}</span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>
-                        {staticNbsp(
-                          "Odpočet X ze základny Y (už odečten v řádcích daně Y výše · mimo součet)",
-                        )}
-                      </span>
-                      <span className="ds-calc__kv-val ds-calc__muted">
-                        {fmtMld(macro.xDeductedMacroMld, 1)}
-                      </span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>Výnos DPH (základ {fmtMld(macro.vatBaseEffectiveMld, 1)})</span>
-                      <span className="ds-calc__kv-val">{fmtMld(macro.vatRevenueMld, 1)}</span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>Spotřební daně + ostatní poplatky</span>
-                      <span className="ds-calc__kv-val">
-                        {fmtMld(macro.exciseMld + macro.otherFeesMld, 1)}
-                      </span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>
-                        Rezerva z{NBSP}nevyčerpaného X{NBSP}na{NBSP}děti (mimo součet ·
-                        konzervativní rezerva)
-                      </span>
-                      <span className="ds-calc__kv-val ds-calc__muted">
-                        {fmtSignedMld(macro.nonRefundableChildXBufferMld, 1)}
-                      </span>
-                    </div>
+                  <ListTitle>Příjmy obecného rozpočtu</ListTitle>
+                  <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
+                    <ListRow value={fmtMld(macro.yRevenueConsMld, 1)}>
+                      Daň Y (konzervativní základna)
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.yRevenueHrMld, 1)}>
+                      {staticNbsp(
+                        `Daň Y (rozšířená domácí základna Hall–Rabushka, horní odhad +${fmtInt(MACRO_2026.exactHrBaseAddonMld)} mld., bez čistého exportu NX ≈ +436 mld.)`,
+                      )}
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.xDeductedMacroMld, 1)} isMuted>
+                      {staticNbsp(
+                        "Odpočet X ze základny Y (už odečten v řádcích daně Y výše · mimo součet)",
+                      )}
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.vatRevenueMld, 1)}>
+                      Výnos DPH (základ {fmtMld(macro.vatBaseEffectiveMld, 1)})
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.exciseMld + macro.otherFeesMld, 1)}>
+                      Spotřební daně + ostatní poplatky
+                    </ListRow>
+                    <ListRow value={fmtSignedMld(macro.nonRefundableChildXBufferMld, 1)} isMuted>
+                      Rezerva z{NBSP}nevyčerpaného X{NBSP}na{NBSP}děti (mimo součet · konzervativní
+                      rezerva)
+                    </ListRow>
                   </div>
                 </div>
 
                 <div>
-                  <p className="ds-eyebrow ds-eyebrow--muted ds-calc__quota-head">
-                    Výdajová potřeba obecného rozpočtu
-                  </p>
-                  <div className="ds-calc__kv-list">
-                    <div className="ds-calc__kv">
-                      <span>Jádro státu (obrana, školy, obce, dluh, dávky)</span>
-                      <span className="ds-calc__kv-val">{fmtMld(macro.row1CoreStateMld, 1)}</span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>Nemocenská, mateřská a{NBSP}politika zaměstnanosti</span>
-                      <span className="ds-calc__kv-val">{fmtMld(macro.row1SicknessSpzMld, 1)}</span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>Invalidní a{NBSP}pozůstalostní důchody</span>
-                      <span className="ds-calc__kv-val">
-                        {fmtMld(macro.row1DisabilitySurvivorMld, 1)}
-                      </span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>
-                        Stát za zdravotnictví (studenti, rodičovská, nezaměstnaní, invalidní
-                        důchodci, OBZP)
-                      </span>
-                      <span className="ds-calc__kv-val">
-                        {fmtMld(macro.row1StateZpNonOldAgeMld, 1)}
-                      </span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>Navýšení invalidních důchodů a{NBSP}dávek kvůli DPH</span>
-                      <span className="ds-calc__kv-val">
-                        {fmtMld(macro.row1VatDisabilitySocialValorizationMld, 1)}
-                      </span>
-                    </div>
-                    <div className="ds-calc__kv">
-                      <span>{staticNbsp("Neodečitatelná DPH nákupů státu a obcí (S.13)")}</span>
-                      <span className="ds-calc__kv-val">
-                        {fmtSignedMld(macro.row1VatPublicPurchasesMld, 1)}
-                      </span>
-                    </div>
+                  <ListTitle>Výdajová potřeba obecného rozpočtu</ListTitle>
+                  <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
+                    <ListRow value={fmtMld(macro.row1CoreStateMld, 1)}>
+                      Jádro státu (obrana, školy, obce, dluh, dávky)
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.row1SicknessSpzMld, 1)}>
+                      Nemocenská, mateřská a{NBSP}politika zaměstnanosti
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.row1DisabilitySurvivorMld, 1)}>
+                      Invalidní a{NBSP}pozůstalostní důchody
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.row1StateZpNonOldAgeMld, 1)}>
+                      Stát za zdravotnictví (studenti, rodičovská, nezaměstnaní, invalidní důchodci,
+                      OBZP)
+                    </ListRow>
+                    <ListRow value={fmtMld(macro.row1VatDisabilitySocialValorizationMld, 1)}>
+                      Navýšení invalidních důchodů a{NBSP}dávek kvůli DPH
+                    </ListRow>
+                    <ListRow value={fmtSignedMld(macro.row1VatPublicPurchasesMld, 1)}>
+                      {staticNbsp("Neodečitatelná DPH nákupů státu a obcí (S.13)")}
+                    </ListRow>
                     {macro.row1SteadySeniorSafetyNetMld > 0 && (
-                      <div className="ds-calc__kv">
-                        <span>Záchranná síť pro seniory (cílový stav)</span>
-                        <span className="ds-calc__kv-val">
-                          {fmtMld(macro.row1SteadySeniorSafetyNetMld, 1)}
-                        </span>
-                      </div>
+                      <ListRow value={fmtMld(macro.row1SteadySeniorSafetyNetMld, 1)}>
+                        Záchranná síť pro seniory (cílový stav)
+                      </ListRow>
                     )}
-                    <div className="ds-calc__kv">
-                      <span>
-                        {staticNbsp(
-                          "Mimo obecný rozpočet: neodečitatelná DPH nákupů zdravotnictví (7 zdravotních pojišťoven)",
-                        )}
-                      </span>
-                      <span className="ds-calc__kv-val ds-calc__muted">
-                        {fmtSignedMld(macro.healthcare.vatPurchasesDeltaMld, 1)}
-                      </span>
-                    </div>
+                    <ListRow value={fmtSignedMld(macro.healthcare.vatPurchasesDeltaMld, 1)} isMuted>
+                      {staticNbsp(
+                        "Mimo obecný rozpočet: neodečitatelná DPH nákupů zdravotnictví (7 zdravotních pojišťoven)",
+                      )}
+                    </ListRow>
                   </div>
                 </div>
               </div>
-              <p className="ds-calc__me-note">
+              <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
                 {czechNbsp(
                   `Rozklad změny celkového výběru (${fmtSignedMld(totalDeltaMid, 0)}): od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, změna DPH veřejných nákupů ${fmtSignedMld(vatSelfMld, 0)} → starobní důchody ${fmtSignedMld(pensionsNetChangeMld, 0)}, valorizace dávek a invalidních důchodů ${fmtSignedMld(benefitsVatMld, 0)}${isSteadyState ? `, záchranná síť ${fmtSignedMld(macro.row1SteadySeniorSafetyNetMld, 0)}` : ""}, bilance stát${NBSP}+${NBSP}zdravotnictví ${fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 1)} (rozptyl ${fmtSignedRangeMld(macro.combinedRow1Row2RealBalanceConsMld, macro.combinedRow1Row2RealBalanceHrMld, 1)}).`,
                 )}
@@ -2427,41 +2725,52 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       </div>
 
       {politicalRealityNote && (
-        <div id="politicka-realita" className="ds-calc__block ds-section-anchor">
-          <span id="okruh-06" className="ds-section-anchor" aria-hidden="true" />
-          <div className="ds-calc__block-head">
-            <h3 className="ds-h3">{politicalRealityHeading ?? "Problém politické reality"}</h3>
+        <div id="politicka-realita" {...stylex.props(calcSection.block, section.anchor)}>
+          <span
+            id="okruh-06"
+            aria-hidden="true"
+            {...stylex.props(section.anchor, layout.anchorSpan)}
+          />
+          <div {...stylex.props(calcSection.blockHead)}>
+            <h3 {...stylex.props(text.h3, section.title)}>
+              {politicalRealityHeading ?? "Problém politické reality"}
+            </h3>
           </div>
-          <div className="ds-calc__reality">{politicalRealityNote}</div>
+          <div>{politicalRealityNote}</div>
         </div>
       )}
 
       {/* Úplná průhlednost: živé vzorce + reálný TypeScript kód */}
-      <div id="overeni-vypoctu" className="ds-calc__block ds-section-anchor">
-        <div className="ds-calc__block-head">
-          <h3 className="ds-h3">Nevěřte mi, přepočítejte si to</h3>
+      <div id="overeni-vypoctu" {...stylex.props(calcSection.block, section.anchor)}>
+        <div {...stylex.props(calcSection.blockHead)}>
+          <h3 {...stylex.props(text.h3, section.title)}>Nevěřte mi, přepočítejte si to</h3>
         </div>
-        <p className="ds-body ds-calc__intro">
+        <p {...stylex.props(text.body, calcSection.intro)}>
           Každé číslo v{NBSP}kalkulačce běží přímo ve vašem prohlížeči z{NBSP}
           veřejných dat ČSÚ, MF ČR, Eurostatu, ČSSZ a{NBSP}VZP{NBSP}– žádný skrytý backend.
           Rozklikněte živé vzorce, přesný zdrojový kód níže nebo libovolný řádek v{NBSP}tabulce
           domácností (prameny dat jsou ve{" "}
-          <a href="/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla" className="ds-link">
+          <a
+            href="/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla"
+            {...stylex.props(link.base)}
+          >
             studii 03
           </a>
           ).
         </p>
 
-        <details className="ds-calc__details">
-          <summary className="ds-calc__summary">
+        <details data-grid="calc__details" {...stylex.props(details.root)}>
+          <summary data-grid="calc__summary" {...stylex.props(disclosure.toggle, details.summary)}>
             <span>Živé vzorce s{NBSP}právě dosazenými čísly</span>
             <Chevron />
           </summary>
-          <div className="ds-calc__details-body">
-            <div className="ds-calc__formula-list">
-              <div className="ds-calc__formula-item">
-                <span className="ds-calc__formula-title">1. Daň Y na obou pohlednicích</span>
-                <span className="ds-calc__formula-expr">
+          <div {...stylex.props(details.body)}>
+            <div {...stylex.props(details.formulas)}>
+              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
+                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
+                  1. Daň Y na obou pohlednicích
+                </span>
+                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
                   {czechNbsp(
                     `Předdaňová základna konzervativní = ${fmtInt(MACRO_2026.conservativeBasePreIndirectMld)} − dnešní DPH (${fmtNumDec(MACRO_2026.revenuesCash.vatMld, 1)}) − dnešní spotřební (${fmtNumDec(MACRO_2026.revenuesCash.exciseMld, 1)}) = ${fmtMld(macro.preIndirectFactorBaseConsMld, 1)} (invariantní vůči sazbě DPH i spotřebním daním). Po odečtu X${NBSP}(${fmtMld(macro.xDeductedMacroMld, 1)}) × ${yPct} % = `,
                   )}
@@ -2474,11 +2783,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </span>
               </div>
 
-              <div className="ds-calc__formula-item">
-                <span className="ds-calc__formula-title">
+              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
+                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
                   {staticNbsp("2. Výnos DPH a neodečitatelná DPH veřejného sektoru")}
                 </span>
-                <span className="ds-calc__formula-expr">
+                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
                   {czechNbsp(
                     isEuMin
                       ? `Základ DPH = ${fmtNumDec(MACRO_2026.vatTaxableBaseNetMld, 1)} − ${fmtNumDec(Math.abs(macro.vatExciseDeltaMld), 1)} mld. (§ 36 odst. 1 a odst. 3 písm. a) ZDPH, empirický B2C podíl ${b2cExciseSharePct} % z poklesu spotřebních daní ${fmtSignedMld(euMinExciseDropMld, 1)}) = ${fmtMld(macro.vatBaseEffectiveMld, 1)} × ${vatPct} % = ${fmtMld(macro.vatRevenueMld, 1)} `
@@ -2490,13 +2799,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </span>
               </div>
 
-              <div className="ds-calc__formula-item">
-                <span className="ds-calc__formula-title">
+              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
+                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
                   {staticNbsp(
                     "3. Zdravotnictví (rozpad 10,804 mil. pojištěnců s dopočtem aktivních dospělých do celku)",
                   )}
                 </span>
-                <span className="ds-calc__formula-expr">
+                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
                   Pracující ({fmtInt(HEALTH_DISJOINT_GROUPS_2026.activeAdultsNonOldAge)} ×{" "}
                   {fmtKc(config.healthAdultMonthly)} × 12 ={" "}
                   {fmtMld(macro.healthcare.activeAdultsMld, 1)}) + děti (
@@ -2533,11 +2842,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </span>
               </div>
 
-              <div className="ds-calc__formula-item">
-                <span className="ds-calc__formula-title">
+              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
+                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
                   4. Důchodová daň a{NBSP}vyrovnávací srážka na dividendy vlastních firem
                 </span>
-                <span className="ds-calc__formula-expr">
+                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
                   {czechNbsp(
                     isSteadyState
                       ? "Cílový stav: důchodová daň = 0 %, srážka na dividendy = 0 %, v rozpočtu zůstává záchranná síť 50 mld."
@@ -2550,11 +2859,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </span>
               </div>
 
-              <div className="ds-calc__formula-item">
-                <span className="ds-calc__formula-title">
+              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
+                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
                   {staticNbsp("5. Metodické poznámky a datové kotvy")}
                 </span>
-                <span className="ds-calc__formula-expr">
+                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
                   {czechNbsp(
                     `Zákonná průměrná mzda 2026 je 48 967 Kč (NV č. 365/2025 Sb., určuje prahy 23 % DPFO a strop SP; skutečná mzda ČSÚ Q1–Q3 2026 byla 50 383 Kč). Průměrný sólo starobní důchod je 21 803 Kč (ČSSZ VI/2026; k IX/2026 21 814 Kč). Výpočet mezd používá plynulý roční model (§ 16 ZDP bez měsíčního zaokrouhlování záloh § 38h). ${
                       isSteadyState
@@ -2582,18 +2891,18 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           summary={`Vstupní data a${NBSP}modelové předpoklady ČR${NBSP}2026 · TypeScript (data.ts · ${modelMeta.dataLineCount}${NBSP}řádků)`}
         />
 
-        <div className="ds-calc__audit-copy">
-          <p className="ds-body ds-calc__audit-copy-text">
+        <div {...stylex.props(section.auditNotes)}>
+          <p {...stylex.props(text.body, section.auditNote)}>
             {staticNbsp(
               "Výpočet je statický: nepočítá, jak lidé a firmy změní chování – kolik utratí, kolik nakoupí v zahraničí, kolik investují nebo kolik se přesune do šedé ekonomiky. Některé změny by výběr zvýšily, jiné snížily.",
             )}
           </p>
-          <p className="ds-body ds-calc__audit-copy-text">
+          <p {...stylex.props(text.body, section.auditNote)}>
             {staticNbsp("Celý zdrojový kód modelu je veřejný na")}
             {NBSP}
             <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu/tree/main/lib/tax-reform-model"
-              className="ds-link"
+              style={link.base}
             >
               GitHubu
             </ExternalLink>

@@ -1,35 +1,56 @@
+import * as stylex from "@stylexjs/stylex";
 import { Fragment, type FC, type ReactNode } from "react";
-import { formatCzechDate } from "@/lib/documents";
-import type { PlainDateIso } from "@/lib/types";
+import { type DocMeta, formatCzechDate } from "@/lib/documents";
+import { getRevisionsForUrl } from "@/lib/revisions";
 import { Cz } from "./Cz";
+import { ruled } from "@/styles/layout";
+import { meta } from "@/styles/meta";
+import { text } from "@/styles/text";
+import { sizes } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  // Its rule ends where the text ends; code, CTA cards and figures are the only wider elements.
+  root: {
+    maxWidth: sizes["--ds-measure"],
+    paddingBlockEnd: sizes["--v-1"],
+    marginBlockEnd: {
+      default: sizes["--v-1"],
+      // The table of contents follows.
+      ":has(+ details)": "0.5rlh",
+    },
+  },
+  rootEssay: {
+    marginInline: "auto",
+  },
+  lead: {
+    marginBlockStart: sizes["--v-1"],
+  },
+});
 
 interface ArticleHeaderProps {
+  doc: Pick<DocMeta, "url" | "title" | "isoDate" | "modifiedIsoDate">;
   rubric: string;
-  title: string;
   /** Optional short lead/perex rendered below the title inside the header. */
   lead?: ReactNode;
   /** Optional items rendered before the date (e.g. author name or page count). */
   leadingMeta?: readonly (string | false | null | undefined)[];
-  isoDate: PlainDateIso;
-  /** Optional substantive update date (`YYYY-MM-DD`, rendered when later than `isoDate`). */
-  modifiedIsoDate?: PlainDateIso;
-  /** Optional anchor href (e.g. `"#zmeny"`) linking to the document's revision history. */
-  revisionsHref?: string;
   readingMinutes?: number;
+  /** Standalone essay: the header is centered like the reading measure of its text. */
+  essay?: boolean;
 }
 
 const EMPTY_LEADING_META: readonly (string | false | null | undefined)[] = [];
 
 export const ArticleHeader: FC<ArticleHeaderProps> = ({
+  doc: { url, title, isoDate, modifiedIsoDate },
   rubric,
-  title,
   lead,
   leadingMeta = EMPTY_LEADING_META,
-  isoDate,
-  modifiedIsoDate,
-  revisionsHref,
   readingMinutes,
+  essay = false,
 }) => {
+  // `DocRevisions` below the text.
+  const revisionsHref = getRevisionsForUrl(url).length > 0 ? "#zmeny" : undefined;
   const showUpdated = Boolean(modifiedIsoDate && modifiedIsoDate > isoDate);
 
   const restItems: { key: string; node: ReactNode }[] = [
@@ -45,7 +66,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
           {
             key: "updated",
             node: revisionsHref ? (
-              <a href={revisionsHref} className="ds-meta__link">
+              <a href={revisionsHref} {...stylex.props(meta.link)}>
                 aktualizováno{" "}
                 <time dateTime={modifiedIsoDate}>{formatCzechDate(modifiedIsoDate)}</time>
               </a>
@@ -62,7 +83,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
             {
               key: "revisions",
               node: (
-                <a href={revisionsHref} className="ds-meta__link">
+                <a href={revisionsHref} {...stylex.props(meta.link)}>
                   změny
                 </a>
               ),
@@ -86,23 +107,25 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
   ];
 
   return (
-    <header className="ds-article-head">
-      <div className="ds-meta">
-        <span className="ds-meta__accent">
+    <header {...stylex.props(ruled.underStrong, styles.root, essay && styles.rootEssay)}>
+      <div data-grid="meta" {...stylex.props(text.meta, text.metaSplit)}>
+        <span {...stylex.props(text.metaPart, text.metaAccent)}>
           <Cz>{rubric}</Cz>
         </span>
         {/* A real space keeps the rubric apart where the flex gap does not
-            apply (no :has() support, reader modes, plain text); white space
-            between flex items is not rendered. */}{" "}
-        <span className="ds-meta__rest">
+            apply (reader modes, plain text); white space between flex items
+            is not rendered. */}{" "}
+        <span {...stylex.props(text.metaPart)}>
           {restItems.map((item, index) => (
             <Fragment key={item.key}>
               {index > 0 && (
                 <>
                   {/* The visual "/" is hidden from screen readers, so they
                       get a comma instead of words running together. */}
-                  <span className="sr-only">, </span>
-                  <span aria-hidden="true">/</span>
+                  <span {...stylex.props(text.srOnly, meta.spokenComma)}>, </span>
+                  <span aria-hidden="true" {...stylex.props(meta.separator)}>
+                    /
+                  </span>
                 </>
               )}
               {item.node}
@@ -110,11 +133,11 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
           ))}
         </span>
       </div>
-      <h1 className="ds-h1">
+      <h1 data-grid="h1" {...stylex.props(text.h1, text.headingAfterMeta)}>
         <Cz>{title}</Cz>
       </h1>
       {lead && (
-        <p className="ds-body">
+        <p {...stylex.props(text.body, styles.lead)}>
           <Cz>{lead}</Cz>
         </p>
       )}

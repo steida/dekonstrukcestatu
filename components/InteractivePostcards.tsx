@@ -5,6 +5,7 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
+import * as stylex from "@stylexjs/stylex";
 import {
   type FC,
   type KeyboardEvent,
@@ -16,6 +17,14 @@ import {
 } from "react";
 import { NBSP, czechNbsp } from "@/lib/czech-typography";
 import type { MacroBudgetResult, SevenNumberConfig } from "@/lib/tax-reform-model/types";
+import { styles } from "./InteractivePostcards.styles";
+import { PostcardHead } from "./PostcardHead";
+import { calcSection } from "@/styles/calcSection";
+import { layout } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { postcard } from "@/styles/postcard";
+import { text } from "@/styles/text";
+import type { Styles } from "@/styles/types";
 
 interface InteractivePostcardsProps {
   config: SevenNumberConfig;
@@ -60,7 +69,7 @@ export function fmtCleanDec(v: number, decimals = 1): string {
 interface MoneyInputProps {
   id: string;
   label?: string;
-  className?: string;
+  style?: Styles;
   value: number;
   step?: number;
   max?: number;
@@ -110,7 +119,7 @@ function caretOffsetForDigits(formatted: string, digitCount: number): number {
 export const MoneyInput: FC<MoneyInputProps> = ({
   id,
   label,
-  className = "ds-pc-input",
+  style = styles.input,
   value,
   step = 50_000,
   max = 999_000_000,
@@ -231,7 +240,7 @@ export const MoneyInput: FC<MoneyInputProps> = ({
       autoComplete="off"
       readOnly={readOnly}
       aria-label={label}
-      className={className}
+      data-grid="input"
       value={displayValue}
       onBlur={() => {
         setEditDraft(null);
@@ -258,6 +267,7 @@ export const MoneyInput: FC<MoneyInputProps> = ({
         const digits = raw.replace(/[^\d]/g, "");
         applyDigits(digits, digitsBeforeCaret);
       }}
+      {...stylex.props(style)}
     />
   );
 };
@@ -265,6 +275,83 @@ export const MoneyInput: FC<MoneyInputProps> = ({
 const emptySubscribe = () => () => {};
 const getClientHydrated = () => true;
 const getServerHydrated = () => false;
+
+/** One line of a postcard. */
+const Row: FC<{
+  /** The label. */
+  children: ReactNode;
+  number?: string;
+  sign?: "+" | "−" | "=";
+  amount?: string;
+  /** An input in place of the amount. */
+  field?: ReactNode;
+  /** The input that the label belongs to. */
+  inputId?: string;
+  labelId?: string;
+  total?: boolean;
+  /** Counts for nothing now. */
+  inactive?: boolean;
+  gapTop?: boolean;
+  labelStyle?: Styles;
+  amountStyle?: Styles;
+}> = ({
+  children,
+  number,
+  sign,
+  amount,
+  field,
+  inputId,
+  labelId,
+  total = false,
+  inactive = false,
+  gapTop = false,
+  labelStyle,
+  amountStyle,
+}) => {
+  const Label = inputId ? "label" : "span";
+  return (
+    <li {...stylex.props(styles.row, gapTop && styles.rowGapTop)}>
+      <span
+        {...stylex.props(styles.cell, styles.number)}
+        aria-hidden={number === undefined ? true : undefined}
+      >
+        {number}
+      </span>
+      <Label
+        id={labelId}
+        htmlFor={inputId}
+        {...stylex.props(
+          styles.cell,
+          styles.label,
+          total && styles.labelTotal,
+          inactive && styles.inactive,
+          labelStyle,
+        )}
+      >
+        {children}
+      </Label>
+      <span
+        {...stylex.props(styles.cell, styles.sign, inactive && styles.inactive)}
+        aria-hidden="true"
+      >
+        {sign}
+      </span>
+      {field ?? (
+        <span
+          {...stylex.props(
+            styles.cell,
+            styles.value,
+            total && styles.valueTotal,
+            amountStyle,
+            inactive && styles.inactive,
+          )}
+        >
+          {amount}
+        </span>
+      )}
+    </li>
+  );
+};
 
 export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   config,
@@ -288,6 +375,8 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
 
   // Pohlednice 01 — Člověk (shodné vzorce jako engine.ts)
   const clampedChildren = Math.min(MAX_CHILDREN, Math.max(0, Math.round(childrenCount)));
+  const canRemoveChild = hydrated && clampedChildren > 0;
+  const canAddChild = hydrated && clampedChildren < MAX_CHILDREN;
   const workerXYearly = config.xWorkerYearly;
   const childrenXYearly = clampedChildren * config.xChildYearly;
   const totalXForY = workerXYearly + childrenXYearly;
@@ -313,221 +402,193 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   const childrenLabel = `${clampedChildren}${NBSP}${childrenWord}`;
 
   return (
-    <div className="ds-live-postcards-wrap ds-calc__block">
+    <div {...stylex.props(calcSection.block)}>
       <section
         id="pohlednice"
         aria-labelledby="pohlednice-priznani-nadpis"
-        className="ds-postcards ds-postcards--live ds-section-anchor"
+        {...stylex.props(calcSection.belowDock, styles.root)}
       >
-        <span id="okruh-03" className="ds-section-anchor" aria-hidden="true" />
-        <div className="ds-calc__block-head">
-          <h3 id="pohlednice-priznani-nadpis" className="ds-h3">
+        <span
+          id="okruh-03"
+          {...stylex.props(layout.anchorSpan, calcSection.belowDock)}
+          aria-hidden="true"
+        />
+        <div {...stylex.props(calcSection.blockHead)}>
+          <h3
+            id="pohlednice-priznani-nadpis"
+            {...stylex.props(text.h3, styles.heading, calcSection.belowDock)}
+          >
             Daňové přiznání na dvě pohlednice
           </h3>
-          <span className="ds-meta">{czechNbsp("Roční čísla v Kč podle táhel výše")}</span>
+          <span data-grid="meta" {...stylex.props(text.meta)}>
+            {czechNbsp("Roční čísla v Kč podle táhel výše")}
+          </span>
         </div>
 
-        {introContent && <p className="ds-body ds-calc__intro">{introContent}</p>}
+        {introContent && <p {...stylex.props(text.body, calcSection.intro)}>{introContent}</p>}
 
-        <div className="ds-postcards__grid ds-pc-grid">
+        <div {...stylex.props(postcard.grid, styles.grid)}>
           {/* Sloupec 1: Pohlednice 01 — Člověk + řádek pod pohlednicí */}
-          <div className="ds-pc-col">
-            <div className="ds-postcard postcard-card">
+          <div {...stylex.props(styles.column)}>
+            <div data-grid="postcard" {...stylex.props(postcard.card, styles.card)}>
               <div>
-                <div className="ds-postcard__top">
-                  <div>
-                    <p className="ds-eyebrow">Pohlednice 01 · Člověk</p>
-                    <h4 className="ds-h3">Mzdy a{NBSP}odměny</h4>
-                  </div>
-                  <div className="ds-postcard__stamp">
-                    Finanční úřad
-                    <br />
-                    ČR
-                  </div>
-                </div>
+                <PostcardHead
+                  eyebrow="Pohlednice 01 · Člověk"
+                  title={<>Mzdy a{NBSP}odměny</>}
+                  headingAs="h4"
+                />
 
-                <ol className="ds-pc-rows">
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num">1.</span>
-                    <label htmlFor="pc-person-wage" className="ds-pc-row__label">
-                      Mzdy a{NBSP}odměny
-                    </label>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      +
-                    </span>
-                    <MoneyInput
-                      id="pc-person-wage"
-                      label="Mzdy a odměny za rok v korunách"
-                      value={personWage}
-                      step={50_000}
-                      readOnly={!hydrated}
-                      onChange={setPersonWage}
-                    />
-                  </li>
-
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num">2.</span>
-                    <span className="ds-pc-row__label" id="pc-children-label">
-                      Počet dětí
-                    </span>
-                    <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <div className="ds-pc-stepper" role="group" aria-labelledby="pc-children-label">
-                      <button
-                        type="button"
-                        className="ds-pc-step-btn"
-                        aria-label="Odebrat dítě"
-                        disabled={!hydrated}
-                        aria-disabled={!hydrated || clampedChildren <= 0}
-                        onClick={() => {
-                          if (!hydrated || clampedChildren <= 0) return;
-                          onChildrenChange(Math.max(0, clampedChildren - 1));
-                        }}
-                      >
-                        −
-                      </button>
-                      <span
-                        className={
-                          clampedChildren === 0
-                            ? "ds-pc-step-val ds-pc-step-val--zero"
-                            : "ds-pc-step-val"
-                        }
-                        aria-live="polite"
-                        aria-atomic="true"
-                      >
-                        <span aria-hidden="true">{clampedChildren}</span>
-                        <span className="sr-only">{childrenLabel}</span>
-                      </span>
-                      <button
-                        type="button"
-                        className="ds-pc-step-btn"
-                        aria-label="Přidat dítě"
-                        disabled={!hydrated}
-                        aria-disabled={!hydrated || clampedChildren >= MAX_CHILDREN}
-                        onClick={() => {
-                          if (!hydrated || clampedChildren >= MAX_CHILDREN) return;
-                          onChildrenChange(Math.min(MAX_CHILDREN, clampedChildren + 1));
-                        }}
-                      >
-                        +
-                      </button>
-                    </div>
-                  </li>
-
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label">Minimum X</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      −
-                    </span>
-                    <span className="ds-pc-row__val ds-pc-row__val--muted">
-                      {fmtInt(workerXYearly)}
-                    </span>
-                  </li>
-
-                  <li
-                    className={
-                      childrenXYearly === 0 ? "ds-pc-row ds-pc-row--inactive" : "ds-pc-row"
+                <ol {...stylex.props(postcard.rows, styles.rows)}>
+                  <Row
+                    number="1."
+                    sign="+"
+                    inputId="pc-person-wage"
+                    field={
+                      <MoneyInput
+                        id="pc-person-wage"
+                        label="Mzdy a odměny za rok v korunách"
+                        value={personWage}
+                        step={50_000}
+                        readOnly={!hydrated}
+                        onChange={setPersonWage}
+                      />
                     }
                   >
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label">Odpočet na děti</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      −
-                    </span>
-                    <span className="ds-pc-row__val ds-pc-row__val--muted">
-                      {fmtInt(childrenXYearly)}
-                    </span>
-                  </li>
+                    Mzdy a{NBSP}odměny
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label">Základ daně{NBSP}Y</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      =
-                    </span>
-                    <span className="ds-pc-row__val ds-pc-row__val--muted">
-                      {fmtInt(personBaseY)}
-                    </span>
-                  </li>
+                  <Row
+                    number="2."
+                    labelId="pc-children-label"
+                    labelStyle={calcSection.belowDock}
+                    field={
+                      <div
+                        data-grid="pc-stepper"
+                        {...stylex.props(styles.stepper)}
+                        role="group"
+                        aria-labelledby="pc-children-label"
+                      >
+                        <button
+                          type="button"
+                          {...stylex.props(
+                            styles.stepButton,
+                            canRemoveChild ? styles.stepButtonOn : styles.stepButtonOff,
+                          )}
+                          aria-label="Odebrat dítě"
+                          disabled={!hydrated}
+                          aria-disabled={!canRemoveChild}
+                          onClick={() => {
+                            if (!canRemoveChild) return;
+                            onChildrenChange(Math.max(0, clampedChildren - 1));
+                          }}
+                        >
+                          −
+                        </button>
+                        <span
+                          {...stylex.props(
+                            styles.cell,
+                            styles.stepValue,
+                            clampedChildren === 0 && styles.inactive,
+                          )}
+                          aria-live="polite"
+                          aria-atomic="true"
+                        >
+                          <span aria-hidden="true">{clampedChildren}</span>
+                          <span {...stylex.props(text.srOnly)}>{childrenLabel}</span>
+                        </span>
+                        <button
+                          type="button"
+                          {...stylex.props(
+                            styles.stepButton,
+                            canAddChild ? styles.stepButtonOn : styles.stepButtonOff,
+                          )}
+                          aria-label="Přidat dítě"
+                          disabled={!hydrated}
+                          aria-disabled={!canAddChild}
+                          onClick={() => {
+                            if (!canAddChild) return;
+                            onChildrenChange(Math.min(MAX_CHILDREN, clampedChildren + 1));
+                          }}
+                        >
+                          +
+                        </button>
+                      </div>
+                    }
+                  >
+                    Počet dětí
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label">
-                      Daň{NBSP}Y {yPct}
-                      {NBSP}%
-                    </span>
-                    <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <span className="ds-pc-row__val">{fmtInt(personTaxY)}</span>
-                  </li>
+                  <Row sign="−" amountStyle={styles.muted} amount={fmtInt(workerXYearly)}>
+                    Minimum X
+                  </Row>
 
-                  <li className={isSteadyState ? "ds-pc-row ds-pc-row--inactive" : "ds-pc-row"}>
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label">
-                      Důchodová {penPct}
-                      {NBSP}%
-                    </span>
-                    <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <span className="ds-pc-row__val">{fmtInt(personTaxPen)}</span>
-                  </li>
+                  <Row
+                    sign="−"
+                    inactive={childrenXYearly === 0}
+                    amountStyle={styles.muted}
+                    amount={fmtInt(childrenXYearly)}
+                  >
+                    Odpočet na děti
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--total">Daň celkem</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <span className="ds-pc-row__val ds-pc-row__val--total ds-pc-row__val--accent ds-pc-row__val--double">
-                      {fmtInt(personTotalTax)}
-                    </span>
-                  </li>
+                  <Row sign="=" amountStyle={styles.muted} amount={fmtInt(personBaseY)}>
+                    Základ daně{NBSP}Y
+                  </Row>
 
-                  <li className="ds-pc-row ds-pc-row--gap-top">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label">Zdravotnictví</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      −
-                    </span>
-                    <span className="ds-pc-row__val ds-pc-row__val--muted">
-                      {fmtInt(personHealthYearly)}
-                    </span>
-                  </li>
+                  <Row amount={fmtInt(personTaxY)}>
+                    Daň{NBSP}Y {yPct}
+                    {NBSP}%
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--total">Zbude vám</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      =
-                    </span>
-                    <span
-                      className={
-                        personNetYearly > 0
-                          ? "ds-pc-row__val ds-pc-row__val--total ds-pc-row__val--pos"
-                          : personNetYearly < 0
-                            ? "ds-pc-row__val ds-pc-row__val--total ds-pc-row__val--accent"
-                            : "ds-pc-row__val ds-pc-row__val--total ds-pc-row__val--muted"
-                      }
-                    >
-                      {fmtInt(personNetYearly)}
-                    </span>
-                  </li>
+                  <Row inactive={isSteadyState} amount={fmtInt(personTaxPen)}>
+                    Důchodová {penPct}
+                    {NBSP}%
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--muted">Měsíčně</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <span
-                      className={
-                        personNetMonthly < 0
-                          ? "ds-pc-row__val ds-pc-row__val--accent"
-                          : "ds-pc-row__val ds-pc-row__val--muted"
-                      }
-                    >
-                      {fmtInt(personNetMonthly)}
-                    </span>
-                  </li>
+                  <Row
+                    total
+                    amountStyle={[styles.accent, styles.valueDouble]}
+                    amount={fmtInt(personTotalTax)}
+                  >
+                    Daň celkem
+                  </Row>
+
+                  <Row
+                    sign="−"
+                    gapTop
+                    amountStyle={styles.muted}
+                    amount={fmtInt(personHealthYearly)}
+                  >
+                    Zdravotnictví
+                  </Row>
+
+                  <Row
+                    sign="="
+                    total
+                    amountStyle={
+                      personNetYearly > 0
+                        ? styles.positive
+                        : personNetYearly < 0
+                          ? styles.accent
+                          : styles.muted
+                    }
+                    amount={fmtInt(personNetYearly)}
+                  >
+                    Zbude vám
+                  </Row>
+
+                  <Row
+                    amountStyle={personNetMonthly < 0 ? styles.accent : styles.muted}
+                    labelStyle={styles.muted}
+                    amount={fmtInt(personNetMonthly)}
+                  >
+                    Měsíčně
+                  </Row>
                 </ol>
               </div>
             </div>
 
-            <p className="ds-pc-footnote">
+            <p data-grid="pc-footnote" {...stylex.props(styles.footnote)}>
               Zbude vám ={NBSP}mzdy −{NBSP}daň celkem −{NBSP}zdravotnictví. Zdravotnictví se platí
               přímo pojišťovně ({fmtKc(config.healthAdultMonthly)}/měs. dospělý,{" "}
               {fmtKc(Math.round(macro.healthcare.childMonthlyCzk))}/měs. dítě).
@@ -535,142 +596,123 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
           </div>
 
           {/* Sloupec 2: Pohlednice 02 — Podnikání + poznámka pod pohlednicí */}
-          <div className="ds-pc-col">
-            <div className="ds-postcard ds-postcard--biz postcard-card">
+          <div {...stylex.props(styles.column)}>
+            <div
+              data-grid="postcard"
+              {...stylex.props(postcard.card, postcard.cardBiz, styles.card)}
+            >
               <div>
-                <div className="ds-postcard__top">
-                  <div>
-                    <p className="ds-eyebrow ds-eyebrow--ink-muted">
-                      Pohlednice 02 · Firmy a{NBSP}OSVČ
-                    </p>
-                    <h4 className="ds-h3">Podnikání (cash flow)</h4>
-                  </div>
-                  <div className="ds-postcard__stamp">
-                    Finanční úřad
-                    <br />
-                    ČR
-                  </div>
-                </div>
+                <PostcardHead
+                  eyebrow={<>Pohlednice 02 · Firmy a{NBSP}OSVČ</>}
+                  title="Podnikání (cash flow)"
+                  headingAs="h4"
+                  biz
+                />
 
-                <ol className="ds-pc-rows">
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num">1.</span>
-                    <label htmlFor="pc-biz-rev" className="ds-pc-row__label">
-                      Tržby
-                    </label>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      +
-                    </span>
-                    <MoneyInput
-                      id="pc-biz-rev"
-                      label="Tržby za rok v korunách"
-                      value={bizRevenue}
-                      step={250_000}
-                      readOnly={!hydrated}
-                      onChange={setBizRevenue}
-                    />
-                  </li>
+                <ol {...stylex.props(postcard.rows, styles.rows)}>
+                  <Row
+                    number="1."
+                    sign="+"
+                    inputId="pc-biz-rev"
+                    field={
+                      <MoneyInput
+                        id="pc-biz-rev"
+                        label="Tržby za rok v korunách"
+                        value={bizRevenue}
+                        step={250_000}
+                        readOnly={!hydrated}
+                        onChange={setBizRevenue}
+                      />
+                    }
+                  >
+                    Tržby
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num">2.</span>
-                    <label htmlFor="pc-biz-sup" className="ds-pc-row__label">
-                      Nákupy od dodavatelů
-                    </label>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      −
-                    </span>
-                    <MoneyInput
-                      id="pc-biz-sup"
-                      label="Nákupy od dodavatelů za rok v korunách"
-                      value={bizSuppliers}
-                      step={100_000}
-                      readOnly={!hydrated}
-                      onChange={setBizSuppliers}
-                    />
-                  </li>
+                  <Row
+                    number="2."
+                    sign="−"
+                    inputId="pc-biz-sup"
+                    field={
+                      <MoneyInput
+                        id="pc-biz-sup"
+                        label="Nákupy od dodavatelů za rok v korunách"
+                        value={bizSuppliers}
+                        step={100_000}
+                        readOnly={!hydrated}
+                        onChange={setBizSuppliers}
+                      />
+                    }
+                  >
+                    Nákupy od dodavatelů
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num">3.</span>
-                    <label htmlFor="pc-biz-inv" className="ds-pc-row__label">
-                      Investice (100{NBSP}% hned)
-                    </label>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      −
-                    </span>
-                    <MoneyInput
-                      id="pc-biz-inv"
-                      label="Investice (100 % hned) za rok v korunách"
-                      value={bizInvestments}
-                      step={100_000}
-                      readOnly={!hydrated}
-                      onChange={setBizInvestments}
-                    />
-                  </li>
+                  <Row
+                    number="3."
+                    sign="−"
+                    inputId="pc-biz-inv"
+                    field={
+                      <MoneyInput
+                        id="pc-biz-inv"
+                        label="Investice (100 % hned) za rok v korunách"
+                        value={bizInvestments}
+                        step={100_000}
+                        readOnly={!hydrated}
+                        onChange={setBizInvestments}
+                      />
+                    }
+                  >
+                    Investice (100{NBSP}% hned)
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num">4.</span>
-                    <label htmlFor="pc-biz-wages" className="ds-pc-row__label">
-                      Vyplacené mzdy a{NBSP}odměny
-                    </label>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      −
-                    </span>
-                    <MoneyInput
-                      id="pc-biz-wages"
-                      label="Vyplacené mzdy a odměny v korunách"
-                      value={bizWages}
-                      step={100_000}
-                      readOnly={!hydrated}
-                      onChange={setBizWages}
-                    />
-                  </li>
+                  <Row
+                    number="4."
+                    sign="−"
+                    inputId="pc-biz-wages"
+                    field={
+                      <MoneyInput
+                        id="pc-biz-wages"
+                        label="Vyplacené mzdy a odměny v korunách"
+                        value={bizWages}
+                        step={100_000}
+                        readOnly={!hydrated}
+                        onChange={setBizWages}
+                      />
+                    }
+                  >
+                    Vyplacené mzdy a{NBSP}odměny
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label">Základ daně</span>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      =
-                    </span>
-                    <span className="ds-pc-row__val ds-pc-row__val--muted">
-                      {fmtInt(bizNetBeforeTax)}
-                    </span>
-                  </li>
+                  <Row sign="=" amountStyle={styles.muted} amount={fmtInt(bizNetBeforeTax)}>
+                    Základ daně
+                  </Row>
 
-                  <li className="ds-pc-row">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--total">
-                      Daň Y {yPct}
-                      {NBSP}%
-                    </span>
-                    <span className="ds-pc-row__sign" aria-hidden="true" />
-                    <span className="ds-pc-row__val ds-pc-row__val--total">{fmtInt(bizTax)}</span>
-                  </li>
+                  <Row total amount={fmtInt(bizTax)}>
+                    Daň Y {yPct}
+                    {NBSP}%
+                  </Row>
 
-                  <li className="ds-pc-row ds-pc-row--gap-top">
-                    <span className="ds-pc-row__num" aria-hidden="true" />
-                    <span className="ds-pc-row__label ds-pc-row__label--total">
-                      Zbude po dani{NBSP}Y
-                    </span>
-                    <span className="ds-pc-row__sign" aria-hidden="true">
-                      =
-                    </span>
-                    <span
-                      className={
-                        bizAfterTax > 0
-                          ? "ds-pc-row__val ds-pc-row__val--total ds-pc-row__val--pos ds-pc-row__val--double"
-                          : "ds-pc-row__val ds-pc-row__val--total ds-pc-row__val--muted ds-pc-row__val--double"
-                      }
-                    >
-                      {fmtInt(bizAfterTax)}
-                    </span>
-                  </li>
+                  <Row
+                    sign="="
+                    total
+                    gapTop
+                    amountStyle={[
+                      bizAfterTax > 0 ? styles.positive : styles.muted,
+                      styles.valueDouble,
+                    ]}
+                    amount={fmtInt(bizAfterTax)}
+                  >
+                    Zbude po dani{NBSP}Y
+                  </Row>
                 </ol>
               </div>
             </div>
 
-            <p className="ds-pc-footnote">
+            <p data-grid="pc-footnote" {...stylex.props(styles.footnote)}>
               Ztráta se{" "}
-              <a href="/danova-reforma/doplneni#1" className="ds-link">
+              <a
+                href="/danova-reforma/doplneni#1"
+                {...stylex.props(link.base, calcSection.belowDock)}
+              >
                 přenáší do dalších let
               </a>
               .{" "}
@@ -683,7 +725,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
       </section>
 
       <noscript>
-        <p className="ds-body ds-calc__intro">
+        <p {...stylex.props(text.body, calcSection.intro)}>
           {czechNbsp(
             "Zobrazené pohlednice jsou statická ukázka – pro živý přepočet vlastních čísel zapněte JavaScript.",
           )}
@@ -691,8 +733,8 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
       </noscript>
 
       {/* Pointa pod pohlednicemi */}
-      <div className="ds-postcards-after">
-        <p className="ds-body ds-postcards-punchline">{bridgeContent}</p>
+      <div {...stylex.props(styles.after)}>
+        <p {...stylex.props(text.body, styles.punchline)}>{bridgeContent}</p>
       </div>
     </div>
   );

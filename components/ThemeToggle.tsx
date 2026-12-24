@@ -1,7 +1,54 @@
 "use client";
 
+import * as stylex from "@stylexjs/stylex";
 import { useTheme } from "next-themes";
 import { type FC, useSyncExternalStore } from "react";
+import { hover } from "@/styles/link";
+import { colors, media, sizes } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  toggle: {
+    display: {
+      default: "inline-flex",
+      "@media (scripting: none)": "none",
+    },
+    alignItems: "center",
+    justifyContent: "center",
+    width: sizes["--v-1"],
+    height: sizes["--v-1"],
+    borderWidth: "1px",
+    borderStyle: "solid",
+    background: "transparent",
+    cursor: "pointer",
+    transition: "background-color 150ms ease, color 150ms ease, border-color 150ms ease",
+    backgroundColor: {
+      default: null,
+      ":active": colors["--surface"],
+      [media.hover]: {
+        ":hover": colors["--surface"],
+        ":active": colors["--surface"],
+      },
+    },
+    borderColor: {
+      default: "transparent",
+      ":active": colors["--border"],
+      [media.hover]: {
+        ":hover": colors["--border"],
+        ":active": colors["--border"],
+      },
+    },
+    transitionDuration: {
+      default: null,
+      ":active": "0s",
+    },
+  },
+  icon: {
+    width: "1.125rem",
+    height: "1.125rem",
+  },
+  sun: { display: { default: "block", ":is(.dark *)": "none" } },
+  moon: { display: { default: "none", ":is(.dark *)": "block" } },
+});
 
 const emptySubscribe = () => () => {};
 const getClientMounted = () => true;
@@ -26,7 +73,9 @@ export const ThemeToggle: FC = () => {
       aria-label="Tmavý režim"
       aria-pressed={mounted ? isDark : undefined}
       title={tooltip}
-      className="ds-theme-toggle no-print"
+      data-grid="theme-toggle"
+      data-print="none"
+      {...stylex.props(hover.mutedToInk, styles.toggle)}
     >
       <svg
         viewBox="0 0 24 24"
@@ -35,7 +84,7 @@ export const ThemeToggle: FC = () => {
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="ds-theme-toggle__icon ds-theme-toggle__icon--sun"
+        {...stylex.props(styles.icon, styles.sun)}
         aria-hidden="true"
       >
         <circle cx="12" cy="12" r="4" />
@@ -55,7 +104,7 @@ export const ThemeToggle: FC = () => {
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="ds-theme-toggle__icon ds-theme-toggle__icon--moon"
+        {...stylex.props(styles.icon, styles.moon)}
         aria-hidden="true"
       >
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />

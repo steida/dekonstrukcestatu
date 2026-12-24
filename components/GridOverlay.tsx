@@ -1,6 +1,160 @@
 "use client";
 
+import * as stylex from "@stylexjs/stylex";
 import { type FC, useEffect, useState, useSyncExternalStore } from "react";
+import { layout } from "@/styles/layout";
+import { colors, fonts, media, sizes } from "@/styles/tokens.stylex";
+import "./GridOverlay.css";
+
+const styles = stylex.create({
+  layer: {
+    position: "absolute",
+    inset: 0,
+    pointerEvents: "none",
+    overflow: "hidden",
+  },
+  rows: {
+    zIndex: 10,
+    backgroundImage: `linear-gradient(to bottom, color-mix(in srgb, ${colors["--ink"]} 12%, transparent) 1px, transparent 1px)`,
+    backgroundSize: "100% 1rlh",
+  },
+  halfRows: {
+    backgroundImage: `linear-gradient(to bottom, color-mix(in srgb, ${colors["--ink"]} 14%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, ${colors["--ink"]} 6%, transparent) 1px, transparent 1px)`,
+    backgroundSize: "100% 1rlh, 100% 0.5rlh",
+  },
+  columns: {
+    zIndex: 9998,
+  },
+  container: {
+    position: "relative",
+    width: "100%",
+    maxWidth: sizes["--ds-container"],
+    height: "100%",
+    marginInline: "auto",
+    paddingInline: sizes["--ds-pad-x"],
+    boxSizing: "border-box",
+  },
+  edge: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    width: 0,
+  },
+  edgeLeft: {
+    left: 0,
+    borderLeftWidth: "1px",
+    borderLeftStyle: "dashed",
+    borderLeftColor: `color-mix(in srgb, ${colors["--ink"]} 20%, transparent)`,
+  },
+  edgeRight: {
+    right: 0,
+    borderRightWidth: "1px",
+    borderRightStyle: "dashed",
+    borderRightColor: `color-mix(in srgb, ${colors["--ink"]} 20%, transparent)`,
+  },
+  columnGrid: {
+    height: "100%",
+    rowGap: 0,
+    boxShadow: `inset 1px 0 0 color-mix(in srgb, ${colors["--ink"]} 24%, transparent), inset -1px 0 0 color-mix(in srgb, ${colors["--ink"]} 24%, transparent)`,
+  },
+  column: {
+    height: "100%",
+    background: `color-mix(in srgb, ${colors["--ink"]} 4.5%, transparent)`,
+  },
+  // The grid has 4 columns on phones and 12 from the md breakpoint up.
+  columnFromMd: {
+    display: {
+      default: "none",
+      [media.md]: "block",
+    },
+  },
+  labelBelowMd: {
+    display: {
+      default: null,
+      [media.md]: "none",
+    },
+  },
+  labelFromMd: {
+    display: {
+      default: "none",
+      [media.md]: "inline",
+    },
+  },
+  toolbar: {
+    position: "fixed",
+    right: "1rem",
+    bottom: "1rem",
+    zIndex: 9999,
+    display: "flex",
+    flexWrap: "wrap",
+    maxWidth: "calc(100vw - 2rem)",
+    alignItems: "center",
+    gap: "0.25rem",
+    padding: "0.25rem",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: colors["--border-strong"],
+    background: `color-mix(in srgb, ${colors["--surface-elevated"]} 95%, transparent)`,
+    backdropFilter: "blur(6px)",
+    fontFamily: fonts["--font-mono"],
+    fontSize: "0.75rem",
+    lineHeight: "1rem",
+    color: colors["--ink"],
+  },
+  viewport: {
+    paddingInline: "0.375rem",
+    color: colors["--ink-faint"],
+    fontVariantNumeric: "tabular-nums",
+  },
+  separator: {
+    width: 1,
+    height: "1rem",
+    background: colors["--border"],
+  },
+  button: {
+    height: "1.5rem",
+    paddingInline: "0.5rem",
+    borderWidth: 0,
+    backgroundColor: {
+      default: "transparent",
+      ":active": colors["--surface"],
+      [media.hover]: {
+        ":hover": colors["--surface"],
+      },
+    },
+    color: {
+      default: "inherit",
+      ":active": colors["--ink"],
+      [media.hover]: {
+        ":hover": colors["--ink"],
+      },
+    },
+    cursor: "pointer",
+    fontWeight: 500,
+    transition: "color 150ms ease, background-color 150ms ease",
+    transitionDuration: {
+      default: null,
+      ":active": "0s",
+    },
+  },
+  buttonMuted: {
+    color: {
+      default: colors["--ink-muted"],
+      ":active": colors["--ink"],
+      [media.hover]: {
+        ":hover": colors["--ink"],
+      },
+    },
+  },
+  buttonPressed: {
+    color: colors["--accent"],
+  },
+  buttonClose: {
+    width: "1.5rem",
+    paddingInline: 0,
+    fontWeight: 400,
+  },
+});
 
 const STORAGE_KEY = "ds-grid-overlay";
 
@@ -232,144 +386,42 @@ export const GridOverlay: FC = () => {
 
   if (!state.enabled) return null;
 
-  const baselineBg =
-    state.mode === "half"
-      ? {
-          backgroundImage: [
-            "linear-gradient(to bottom, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1px)",
-            "linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px)",
-          ].join(", "),
-          backgroundSize: "100% 1rlh, 100% 0.5rlh",
-        }
-      : {
-          backgroundImage:
-            "linear-gradient(to bottom, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px)",
-          backgroundSize: "100% 1rlh",
-        };
-
   return (
     <>
       <div
         aria-hidden="true"
         data-grid-overlay-root="true"
-        className="no-print"
-        style={{
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          zIndex: 10,
-          overflow: "hidden",
-          ...baselineBg,
-        }}
+        data-print="none"
+        {...stylex.props(styles.layer, styles.rows, state.mode === "half" && styles.halfRows)}
       />
 
       {state.columns && (
         <div
           aria-hidden="true"
           data-grid-overlay-columns="true"
-          className="no-print"
-          style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            zIndex: 9998,
-            overflow: "hidden",
-          }}
+          data-print="none"
+          {...stylex.props(styles.layer, styles.columns)}
         >
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              maxWidth: "var(--ds-container)",
-              height: "100%",
-              marginInline: "auto",
-              paddingInline: "var(--ds-pad-x)",
-              boxSizing: "border-box",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                top: 0,
-                bottom: 0,
-                left: 0,
-                width: 0,
-                borderLeft: "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                top: 0,
-                bottom: 0,
-                right: 0,
-                width: 0,
-                borderRight: "1px dashed color-mix(in srgb, var(--ink) 20%, transparent)",
-              }}
-            />
-            <div
-              className="ds-grid"
-              style={{
-                height: "100%",
-                rowGap: 0,
-                boxShadow:
-                  "inset 1px 0 0 color-mix(in srgb, var(--ink) 24%, transparent), inset -1px 0 0 color-mix(in srgb, var(--ink) 24%, transparent)",
-              }}
-            >
+          <div {...stylex.props(styles.container)}>
+            <div {...stylex.props(styles.edge, styles.edgeLeft)} />
+            <div {...stylex.props(styles.edge, styles.edgeRight)} />
+            <div {...stylex.props(layout.grid, styles.columnGrid)}>
               {GRID_COLUMNS.map((col) => (
-                <div
-                  key={col}
-                  className={col > 4 ? "ds-grid-overlay__col--desktop" : undefined}
-                  style={{
-                    height: "100%",
-                    background: "color-mix(in srgb, var(--ink) 4.5%, transparent)",
-                  }}
-                />
+                <div key={col} {...stylex.props(styles.column, col > 4 && styles.columnFromMd)} />
               ))}
             </div>
           </div>
         </div>
       )}
 
-      <section
-        aria-label="Ovládání mřížky"
-        className="no-print"
-        style={{
-          position: "fixed",
-          right: "1rem",
-          bottom: "1rem",
-          zIndex: 9999,
-          display: "flex",
-          flexWrap: "wrap",
-          maxWidth: "calc(100vw - 2rem)",
-          alignItems: "center",
-          gap: "0.25rem",
-          padding: "0.25rem",
-          border: "1px solid var(--border-strong)",
-          background: "color-mix(in srgb, var(--surface-elevated) 95%, transparent)",
-          backdropFilter: "blur(6px)",
-          fontFamily: "var(--font-mono)",
-          fontSize: "0.75rem",
-          lineHeight: "1rem",
-          color: "var(--ink)",
-        }}
-      >
-        <span
-          style={{
-            paddingInline: "0.375rem",
-            color: "var(--ink-faint)",
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
+      <section aria-label="Ovládání mřížky" data-print="none" {...stylex.props(styles.toolbar)}>
+        <span {...stylex.props(styles.viewport)}>
           {viewportWidth}px · 1rlh={rlhPx}px
         </span>
-        <span
-          aria-hidden="true"
-          style={{ width: 1, height: "1rem", background: "var(--border)" }}
-        />
+        <span aria-hidden="true" {...stylex.props(styles.separator)} />
         <button
           type="button"
-          className="ds-grid-overlay__btn"
+          {...stylex.props(styles.button)}
           onClick={() =>
             updateGridState((prev) => ({
               ...prev,
@@ -382,21 +434,21 @@ export const GridOverlay: FC = () => {
         </button>
         <button
           type="button"
-          className="ds-grid-overlay__btn ds-grid-overlay__btn--muted"
+          {...stylex.props(
+            styles.button,
+            state.columns ? styles.buttonPressed : styles.buttonMuted,
+          )}
           aria-pressed={state.columns}
           onClick={() => updateGridState((prev) => ({ ...prev, columns: !prev.columns }))}
           title="Zapnout/vypnout sloupcovou mřížku"
         >
-          <span className="ds-grid-overlay__label--mobile">4 col</span>
-          <span className="ds-grid-overlay__label--desktop">12 col</span>
+          <span {...stylex.props(styles.labelBelowMd)}>4 col</span>
+          <span {...stylex.props(styles.labelFromMd)}>12 col</span>
         </button>
-        <span
-          aria-hidden="true"
-          style={{ width: 1, height: "1rem", background: "var(--border)" }}
-        />
+        <span aria-hidden="true" {...stylex.props(styles.separator)} />
         <button
           type="button"
-          className="ds-grid-overlay__btn ds-grid-overlay__btn--close"
+          {...stylex.props(styles.button, styles.buttonMuted, styles.buttonClose)}
           onClick={() => updateGridState((prev) => ({ ...prev, enabled: false }))}
           aria-label="Zavřít mřížku (Esc)"
           title="Zavřít mřížku (Esc)"

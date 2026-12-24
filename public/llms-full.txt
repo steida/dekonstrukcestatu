@@ -858,7 +858,7 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 
 URL: https://www.dekonstrukcestatu.cz/blog/dane-typografie-a-maly-princ
 Datum: 2026-11-28
-Aktualizováno: 2026-11-28
+Aktualizováno: 2026-12-24
 Autor: Daniel Steigerwald (Dekonstrukce státu)
 
 # Jak spolu souvisí daně, typografie a Malý princ?
@@ -915,9 +915,9 @@ Stejně fungují **Daně na dvě pohlednice**. Mají dva viditelné parametry �
 
 Každý arbitrární skok v zákoně totiž funguje stejně ničivě jako ruční skok v layoutu. Vezměme si magické konstanty typu **1,5 milionu Kč** u pásem paušální daně OSVČ nebo **2 miliony Kč** pro povinnou registraci k DPH. Jakmile stát nakreslí umělý práh, lidé začnou ohýbat práci kolem vymyšleného čísla – v prosinci odmítají zakázky, dělí firmy napůl nebo brzdí růst. Plynulá škála žádné takové skoky nemá.
 
-Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (*whitespace*, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS zhruba z jedenácti kilobajtů klidně na **224 kilobajtů** (stejně jako mají *Chytřejší daně* 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
+Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (*whitespace*, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS zhruba z třiadvaceti kilobajtů klidně na **224 kilobajtů** (stejně jako mají *Chytřejší daně* 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
 
-> **Diagram – Schody arbitrárních prahů oproti jediné plynulé funkci.** Vlevo schody složitosti: oddělené CSS zlomy 640, 768 a 1024 px a daňové prahy 1,5 a 2 mil. Kč, kde každý skok znamená tření; 224 stran výjimek a 224 KB CSS (brotli). Vpravo jedna plynulá křivka základ × poměrⁿ od 320 do 1152 px se čtyřmi konstantami pro plynulý růst bez skoků a Daně na dvě pohlednice s minimem X a sazbou Y %; 2 pohlednice, zhruba 11 KB CSS (brotli).
+> **Diagram – Schody arbitrárních prahů oproti jediné plynulé funkci.** Vlevo schody složitosti: oddělené CSS zlomy 640, 768 a 1024 px a daňové prahy 1,5 a 2 mil. Kč, kde každý skok znamená tření; 224 stran výjimek a 224 KB CSS (brotli). Vpravo jedna plynulá křivka základ × poměrⁿ od 320 do 1152 px se čtyřmi konstantami pro plynulý růst bez skoků a Daně na dvě pohlednice s minimem X a sazbou Y %; 2 pohlednice, zhruba 23 KB CSS (brotli).
 
 ---
 
@@ -943,11 +943,13 @@ Vraťte se očima k linkám mřížky, které přes tuhle stránku možná poř�
 
 ## Pod kapotou pro webdesignery
 
-A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře *Vzhůru dolů*. Celý web Dekonstrukce státu běží na vlastním stylopisu `design.css` (plus `globals.css` s resetem, barvami a tiskem), bez Tailwindu a bez CSS frameworku. Vlastní CSS včetně resetu má zhruba 11 KB brotli (s pravidly `@font-face` přes 12 KB) a stojí na pěti stavebních kamenech.
+A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře *Vzhůru dolů*. Když tenhle článek vyšel, běžel celý web na vlastním ručně psaném stylopisu, bez Tailwindu a bez CSS frameworku. Chtěl jsem si vyzkoušet, co dnes zvládne samotné CSS. Zvládne skoro všechno, jen mi za necelý měsíc nakynulo z 9 na 22 KB (brotli), z větší části kvůli [kalkulačce](https://www.dekonstrukcestatu.cz/danova-reforma/implementace) a [filmu](https://www.dekonstrukcestatu.cz/media/dane-na-dve-pohlednice).
+
+A protože jsem stejně vždycky věděl, že nejlepší je [StyleX](https://stylexjs.com), koncem prosince jsem do něj web přepsal. Styly teď píšu v TypeScriptu, většinou hned u komponent, a StyleX z nich při buildu vyrobí obyčejné CSS. Překlep v názvu barvy i nepoužitý styl odhalí kontrola ještě před nasazením a opakované deklarace se sloučí. Menší to CSS zatím není, má zhruba 23 KB (s pravidly `@font-face` necelých 25 KB). Ukázky kódu níže nechávám v běžném CSS, jsou to zjednodušené výňatky z [poslední ručně psané verze](https://github.com/steida/dekonstrukcestatu/blob/4348a15/app/design.css). Web dál stojí na pěti stavebních kamenech.
 
 ### 1. Čtyři konstanty a živá geometrická škála
 
-Místo desítek ručně laděných velikostí definuji v `:root` jen meze viewportu `320 → 1152 px` a **čtyři typografické konstanty**: rozsah základního písma `18 → 20 px` a poměr modulární škály `1.15 → 1.22`. Díky běžné funkci `pow()` a nové `progress()` (Baseline 2026: Chrome 138+, Safari 26+, Firefox 155+) se celá osmistupňová škála počítá živě přímo v prohlížeči:
+Místo desítek ručně laděných velikostí definuji jen meze viewportu `320 → 1152 px` a **čtyři typografické konstanty** (v souboru [`tokens.stylex.ts`](https://github.com/steida/dekonstrukcestatu/blob/main/styles/tokens.stylex.ts)): rozsah základního písma `18 → 20 px` a poměr modulární škály `1.15 → 1.22`. Díky běžné funkci `pow()` a nové `progress()` (Baseline 2026: Chrome 138+, Safari 26+, Firefox 155+) se celá osmistupňová škála počítá živě přímo v prohlížeči:
 
 ```css
 :root {
@@ -1042,12 +1044,6 @@ Pokud máte rozsvícenou mřížku, všimněte si, že písmena neplavou „něk
     text-box: trim-both cap alphabetic;
     padding-block-start: calc(var(--bl-pad, 0rlh) + var(--bl-lock));
   }
-
-  .ds-h1,
-  .ds-h1-hero {
-    text-box: trim-both cap alphabetic;
-    padding-block-start: calc(var(--bl-pad, 0rlh) + 1rlh + var(--bl-lock));
-  }
 }
 ```
 
@@ -1058,6 +1054,7 @@ V knižní typografii přitom na základní mřížce sedí hlavně běžný tex
   @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
     .ds-h1,
     .ds-h1-hero {
+      text-box: trim-both cap alphabetic;
       line-height: 1.15;
       padding-block-start: calc(var(--bl-pad, 0rlh) + 0.5rlh);
       height: calc-size(auto, round(up, size - 0.5px, 1rlh));
@@ -1082,7 +1079,7 @@ Funkci `calc-size()` dnes podporují jen prohlížeče na jádru Chromium (Chrom
 
 ### 4. Okraje bez driftu, obrázky na mřížce a em breakpointy
 
-I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i linky v hlavičce a tabulkách proto kreslím přes `box-shadow` (**0 px** výšky). Kde zůstal skutečný `border` (mezi položkami seznamů, nad nadpisy článku a u bloků kódu), odečítám jeho pixel z odsazení přes `calc(var(--v-1) - 1px)`.
+I striktní `1rlh` přitom v praxi naráží na vlastní Saint-Exupéryho zeď: obyčejný `border-bottom: 1px solid` vám během deseti oddělovačů rozhází vertikální rytmus o deset pixelů. Rámečky karet a boxů i vodorovné linky v hlavičce, v tabulkách, v seznamech a nad nadpisy článku proto kreslím přes `box-shadow` (**0 px** výšky). Skutečný `border` zůstal tam, kde rytmus nerozhodí: třeba po stranách tabulek nebo pod lištou s názvem jazyka u ukázek kódu, jejíž pevná výška s ním počítá.
 
 A protože zamknutý text z bodu 3 už má nad verzálkami odsazení `1rlh - 1cap` a pod účařím nic, stačí všem textovým boxům jediné pravidlo `padding-block: 0 var(--v-1)`. Fotky i diagramy sedí v kontejnerech `container-type: inline-size` s výškou zaokrouhlenou na celé řádky přes `round()`, boční okraje stránky držím v pixelech (`clamp(16px, 3vi, 24px)`), rozvržení přepínají typografické breakpointy `40em`, `48em` a `64em` a vodorovné rámečky diagramů vlastní kontejnerový dotaz `@container (min-width: 60rem)`:
 
@@ -1120,17 +1117,13 @@ Knižní typografie ale nezná tlačítka ani interaktivní grafy – a právě 
 
 ### 5. Kód na řádcích 1rlh, light-dark() bez JS a živá mřížka
 
-Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna v prohlížeči. Zvýraznění probíhá jednou při buildu statického webu přes **Shiki** (stejný přístup používám v [Evolu](https://www.evolu.dev/)) s **0 B klientského JS**. I kód sedí na stejných řádcích `1rlh` jako text, takže ho v mřížce zkontrolujete stejně: každý blok zná z buildu svůj počet řádků (`--lines`) a drží pevnou výšku, aby ji případný vodorovný posuvník nenafoukl. A díky nativní funkci `light-dark()` (Baseline 2024: Chrome 123+, Safari 17.5+, Firefox 120+) funguje tmavý režim celého webu – včetně kódu i SVG diagramů – i bez JavaScriptu:
+Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna v prohlížeči. Zvýraznění probíhá jednou při buildu statického webu přes **Shiki** (stejný přístup používám v [Evolu](https://www.evolu.dev/)) s **0 B klientského JS**. Každé slovo kódu má světlou i tmavou barvu zapsanou rovnou v HTML, třeba `light-dark(#023B95, #FFC799)`. I kód sedí na stejných řádcích `1rlh` jako text, takže ho v mřížce zkontrolujete stejně: každý blok zná z buildu svůj počet řádků (`--lines`) a drží pevnou výšku, aby ji případný vodorovný posuvník nenafoukl. A díky nativní funkci `light-dark()` (Baseline 2024: Chrome 123+, Safari 17.5+, Firefox 120+) funguje tmavý režim celého webu – včetně kódu i SVG diagramů – i bez JavaScriptu:
 
 ```css
 :root {
   color-scheme: light dark;
   --bg: light-dark(#f7f4ed, #141312);
   --ink: light-dark(#171614, #ebe5da);
-}
-
-.shiki span {
-  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 @supports (text-box-trim: trim-both) {
@@ -1142,7 +1135,7 @@ Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna 
 }
 ```
 
-Bez JavaScriptu ale web není: Next.js a React v prohlížeči obsluhují navigaci, ruční přepínač motivu a samotnou mřížku `GridOverlay` (kromě `Shift + G` a `Esc` ji přepnete také kliknutím na tečku `·` v patičce nebo `Shift + klikem` na logo vlevo nahoře; sloupce zapíná tlačítko `4 col` / `12 col` v liště vpravo dole).
+Bez JavaScriptu ale web není: React v prohlížeči obsluhuje třeba kalkulačku, film, ruční přepínač motivu a samotnou mřížku `GridOverlay` (kromě `Shift + G` ji přepnete také kliknutím na tečku `·` v patičce nebo `Shift + klikem` na logo vlevo nahoře a vypnete klávesou `Esc`; sloupce zapíná tlačítko `4 col` / `12 col` v liště vpravo dole).
 
 Za tímhle webem stojí čtveřice inspirací: **mezinárodní švýcarský typografický styl** Josefa Müller-Brockmanna, fluidní typografie **Utopia**, přístup *Intrinsic Web Design* **Jen Simmons** z týmu WebKitu (včetně `text-wrap: balance` a `pretty`) a tip **Namana Goela** na spojení jednotky `lh` s `text-box-trim`. Celý zdrojový kód webu je otevřený na [GitHubu](https://github.com/steida/dekonstrukcestatu) – můžete si ho prohlédnout, rozebrat nebo klidně převzít. Dobrý web i dobrý zákon totiž mají jednu věc společnou: má jít otevřít jejich zdroják a pochopit ho za jedno odpoledne.
 

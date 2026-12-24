@@ -320,5 +320,5 @@
 
   <!-- Right summary -->
   <line x1="856" y1="560" x2="1536" y2="560" stroke="var(--border-strong)" stroke-width="1.5" />
-  <text x="856" y="598" class="a-footer-strong">2 pohlednice · ~11 KB CSS (brotli)</text>
+  <text x="856" y="598" class="a-footer-strong">2 pohlednice · ~23 KB CSS (brotli)</text>
 </svg>

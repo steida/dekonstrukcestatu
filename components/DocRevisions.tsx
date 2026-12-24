@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import { Fragment, type FC } from "react";
 import { formatCzechDate } from "@/lib/documents";
 import {
@@ -9,7 +10,20 @@ import {
 } from "@/lib/revisions";
 import type { SitePath } from "@/lib/types";
 import { Cz } from "./Cz";
+import { SectionHead } from "./SectionHead";
 import { ExternalLink } from "./ExternalLink";
+import { layout } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { list } from "@/styles/list";
+import { meta } from "@/styles/meta";
+import { text } from "@/styles/text";
+import { sizes } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  root: {
+    marginBlockStart: sizes["--v-2"],
+  },
+});
 
 export interface DocHistoryLink {
   readonly label: string;
@@ -38,18 +52,19 @@ export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLink
 
   return (
     <Cz>
-      <section id="zmeny" aria-labelledby="zmeny-nadpis" className="ds-revisions ds-section-anchor">
-        <div className="ds-group-head">
-          <h2 id="zmeny-nadpis" className="ds-eyebrow">
-            Změny
-          </h2>
-          <a href="/novinky" className="ds-action-link ds-bl">
+      <section
+        id="zmeny"
+        aria-labelledby="zmeny-nadpis"
+        {...stylex.props(layout.sectionAnchor, styles.root)}
+      >
+        <SectionHead id="zmeny-nadpis" title="Změny">
+          <a href="/novinky" {...stylex.props(text.bl, text.blLink, link.action)}>
             Všechny novinky <span aria-hidden="true">→</span>
           </a>
-        </div>
+        </SectionHead>
 
         {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none */}
-        <ol role="list" className="ds-stream ds-stream--no-top">
+        <ol role="list" {...stylex.props(list.stream, list.streamNoTop)}>
           {revisions.map((rev) => {
             const localAnchor = getRevisionAnchorForUrl(rev, url);
             const titleHref = localAnchor
@@ -58,32 +73,34 @@ export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLink
                 ? formatRevisionTargetHref(rev.target)
                 : undefined;
             return (
-              <li key={rev.id} className="ds-news-item">
-                <div className="ds-meta">
+              <li key={rev.id} {...stylex.props(list.newsItem)}>
+                <div data-grid="meta" {...stylex.props(text.meta)}>
                   <time dateTime={rev.isoDate}>{formatCzechDate(rev.isoDate)}</time>
-                  <span aria-hidden="true">/</span>
-                  <span className={rev.kind === "Oprava" ? "ds-meta__accent" : "ds-meta__muted"}>
+                  <span aria-hidden="true" {...stylex.props(meta.separator)}>
+                    /
+                  </span>
+                  <span {...stylex.props(rev.kind === "Oprava" ? text.metaAccent : text.metaMuted)}>
                     {rev.kind}
                   </span>
                 </div>
-                <div className="ds-news-item__body">
-                  <p className="ds-news-item__title ds-bl">
+                <div {...stylex.props(list.newsItemBody)}>
+                  <p {...stylex.props(text.bl, list.newsItemTitle)}>
                     {titleHref ? (
-                      <a href={titleHref} className="ds-title-link">
+                      <a href={titleHref} {...stylex.props(link.title)}>
                         {rev.title}
                       </a>
                     ) : (
                       rev.title
                     )}
                   </p>
-                  <p className="ds-small ds-news-item__summary">
+                  <p {...stylex.props(text.small, list.newsItemSummary)}>
                     {rev.summary}
                     {rev.issue !== undefined && (
                       <>
                         {" "}
                         <ExternalLink
                           href={`${GITHUB_REPO_URL}/issues/${rev.issue}`}
-                          className="ds-link"
+                          style={link.base}
                         >
                           Issue #{rev.issue}
                         </ExternalLink>
@@ -96,13 +113,13 @@ export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLink
           })}
         </ol>
 
-        <p className="ds-small ds-revisions__foot">
+        <p {...stylex.props(text.small, text.paragraphBelow)}>
           {resolvedHistoryLinks.length === 1 ? (
             <>
               {hasExplicitFileHistory
                 ? "Historii úprav souboru najdete na "
                 : "Historii úprav najdete na "}
-              <ExternalLink href={resolvedHistoryLinks[0].href} className="ds-link">
+              <ExternalLink href={resolvedHistoryLinks[0].href} style={link.base}>
                 {resolvedHistoryLinks[0].label}
               </ExternalLink>
               .
@@ -110,11 +127,11 @@ export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLink
           ) : (
             <>
               Historie na GitHubu:{" "}
-              {resolvedHistoryLinks.map((link, index) => (
-                <Fragment key={link.href}>
+              {resolvedHistoryLinks.map((historyLink, index) => (
+                <Fragment key={historyLink.href}>
                   {index > 0 && <span aria-hidden="true"> · </span>}
-                  <ExternalLink href={link.href} className="ds-link">
-                    {link.label}
+                  <ExternalLink href={historyLink.href} style={link.base}>
+                    {historyLink.label}
                   </ExternalLink>
                 </Fragment>
               ))}

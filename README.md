@@ -66,7 +66,7 @@ Přehledové a speciální stránky (úvod, `/novinky`, `/publikace`, `/blog`, `
 
 ## Lokální vývoj a ověření
 
-Požadavky: **Node.js 24** a **pnpm** (`packageManager`: `pnpm@11.27.1`).
+Požadavky: **Node.js 26** a **pnpm** (`packageManager`: `pnpm@11.27.1`).
 
 ```bash
 pnpm install       # instalace závislostí
@@ -80,7 +80,7 @@ pnpm verify:export  # samostatná kontrola vyexportovaného webu v out/
 pnpm verify         # kompletní předcommitová kontrola (lint + format + feedy + build + verify:export)
 ```
 
-- `pnpm verify` je jediný příkaz před commitem i v CI: spustí `oxlint`, `oxfmt`, přegeneruje [`public/llms.txt`](public/llms.txt), [`public/llms-full.txt`](public/llms-full.txt) a [`public/rss.xml`](public/rss.xml) ([`scripts/generate-feeds.mjs`](scripts/generate-feeds.mjs)), provede čerstvý `next build` (včetně typové kontroly) a nakonec spustí `verify:export` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)), který ověří přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML, textových i zdrojových souborů (`content/`, `app/`, `components/`, `lib/`). Pro samotné přegenerování feedů existuje `pnpm generate-feeds` (spouští ho i `prebuild` při samostatném `pnpm build`) a pro rychlý re-run export checku bez nového buildu `pnpm verify:export`.
+- `pnpm verify` je jediný příkaz před commitem i v CI: spustí `oxlint`, `oxfmt`, přegeneruje [`public/llms.txt`](public/llms.txt), [`public/llms-full.txt`](public/llms-full.txt) a [`public/rss.xml`](public/rss.xml) ([`scripts/generate-feeds.mjs`](scripts/generate-feeds.mjs)), provede čerstvý `next build` (včetně typové kontroly) a nakonec spustí `verify:export` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)), který ověří přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML, textových i zdrojových souborů (`content/`, `app/`, `components/`, `lib/`, `styles/`). Pro samotné přegenerování feedů existuje `pnpm generate-feeds` (spouští ho i `prebuild` při samostatném `pnpm build`) a pro rychlý re-run export checku bez nového buildu `pnpm verify:export`.
 - Cílové prohlížeče (`browserslist` v [`package.json`](package.json)): Chrome/Edge 125+, Firefox 121+, Safari a iOS 17.5+. CSS spoléhá na nativní `light-dark()` a `:has()` bez náhrad, takže ve starších prohlížečích (např. iOS 16) se rozpadne barevná paleta.
 
 ## Nasazení

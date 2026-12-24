@@ -1,5 +1,9 @@
+import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/metadata";
+import { button } from "@/styles/button";
+import { layout } from "@/styles/layout";
+import { text } from "@/styles/text";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/404",
@@ -10,21 +14,25 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function NotFound() {
   return (
-    <div className="ds-page">
-      <div className="ds-narrow ds-narrow--left">
-        <p className="ds-eyebrow">Chyba 404</p>
-        <h1 className="ds-h1">Stránka nenalezena</h1>
-        <p className="ds-lead ds-lead--muted">
+    <div {...stylex.props(layout.page)}>
+      <div {...stylex.props(layout.narrow, layout.narrowLeft)}>
+        <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
+          Chyba 404
+        </p>
+        <h1 data-grid="h1" {...stylex.props(text.h1, text.headingAfterMeta)}>
+          Stránka nenalezena
+        </h1>
+        <p {...stylex.props(text.lead, text.leadMuted)}>
           Požadovaná adresa na webu Dekonstrukce státu neexistuje nebo byla přesunuta.
         </p>
-        <div className="ds-btn-row">
-          <a href="/" className="ds-btn">
+        <div {...stylex.props(button.row)}>
+          <a href="/" data-grid="btn" {...stylex.props(button.primary)}>
             Zpět na úvod
           </a>
-          <a href="/publikace" className="ds-btn-outline">
+          <a href="/publikace" data-grid="btn-outline" {...stylex.props(button.outline)}>
             Publikace
           </a>
-          <a href="/blog" className="ds-btn-outline">
+          <a href="/blog" data-grid="btn-outline" {...stylex.props(button.outline)}>
             Blog
           </a>
         </div>

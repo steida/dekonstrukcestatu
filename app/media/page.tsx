@@ -1,18 +1,70 @@
+import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { MediaStreamItem } from "@/components/MediaStreamItem";
+import { PageHeader } from "@/components/PageHeader";
+import { SectionHead } from "@/components/SectionHead";
 import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
+import { button } from "@/styles/button";
+import { layout } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { list } from "@/styles/list";
+import { meta } from "@/styles/meta";
+import { text } from "@/styles/text";
+import { tile } from "@/styles/tile";
+import { colors, media, sizes } from "@/styles/tokens.stylex";
 
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/media"));
 
+const styles = stylex.create({
+  film: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "1fr",
+      "@media (width > 34em)": "min(27%, 10rlh) minmax(0, 1fr)",
+    },
+    alignItems: "start",
+    columnGap: sizes["--ds-card-pad"],
+    paddingBlock: sizes["--v-1"],
+  },
+  filmThumb: {
+    display: "block",
+    width: "100%",
+    height: sizes["--v-4"],
+    overflow: "hidden",
+  },
+  filmTitle: {
+    color: {
+      default: colors["--accent"],
+      [stylex.when.ancestor(":active")]: colors["--accent-hover"],
+    },
+    textDecoration: {
+      default: null,
+      [media.hover]: {
+        [stylex.when.ancestor(":hover")]: "underline",
+      },
+    },
+    textUnderlineOffset: {
+      default: null,
+      [media.hover]: {
+        [stylex.when.ancestor(":hover")]: "0.15em",
+      },
+    },
+    transitionDuration: {
+      default: null,
+      [stylex.when.ancestor(":active")]: "0s",
+    },
+  },
+});
+
 export default function MediaPage() {
   const page = (
-    <div className="ds-page">
+    <div {...stylex.props(layout.page)}>
       <BreadcrumbJsonLd
         items={[
           { name: "Domů", path: "/" },
@@ -20,32 +72,30 @@ export default function MediaPage() {
         ]}
       />
 
-      <header className="ds-page-head">
-        <p className="ds-eyebrow">Vybraná vystoupení</p>
-        <h1 className="ds-h1">Média, rozhovory a&nbsp;přednášky</h1>
-        <p className="ds-lead ds-lead--muted">
-          Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu – složitost státu, daňová
-          jednoduchost, demonopolizace a zdravé peníze.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="Vybraná vystoupení"
+        title={<>Média, rozhovory a&nbsp;přednášky</>}
+        lead="Výběr debat, rozhovorů a přednášek k tématům Dekonstrukce státu – složitost státu, daňová jednoduchost, demonopolizace a zdravé peníze."
+      />
 
-      <section id="kino" className="ds-section--compact">
-        <div className="ds-group-head">
-          <h2 className="ds-eyebrow">Kino a&nbsp;video</h2>
-        </div>
-        <a href={CINEMA_PATH} className="ds-media-feature">
-          <span className="ds-media-thumb">
+      <section id="kino" {...stylex.props(layout.sectionCompact)}>
+        <SectionHead title={<>Kino a&nbsp;video</>} />
+        <a href={CINEMA_PATH} {...stylex.props(styles.film, stylex.defaultMarker())}>
+          <span data-grid="media-thumb" {...stylex.props(styles.filmThumb)}>
             <Image
               src={`${CINEMA_ASSETS}/nahledy/koruna.webp`}
               width={600}
               height={300}
               unoptimized
               alt=""
+              {...stylex.props(layout.fillImage)}
             />
           </span>
           <div>
-            <p className="ds-meta">Filmová satira · 9 scén · 2:48</p>
-            <h3 className="ds-h3">
+            <p data-grid="meta" {...stylex.props(text.meta)}>
+              Filmová satira · 9 scén · 2:48
+            </p>
+            <h3 {...stylex.props(text.h3, text.headingAfterMeta, styles.filmTitle)}>
               Daně na dvě pohlednice <span aria-hidden="true">→</span>
             </h3>
           </div>
@@ -53,30 +103,30 @@ export default function MediaPage() {
       </section>
 
       {UPCOMING_TALKS.length > 0 && (
-        <section id="nadchazejici" className="ds-section--compact">
-          <div className="ds-group-head">
-            <h2 className="ds-eyebrow">Nadcházející přednášky</h2>
-            <span className="ds-eyebrow ds-eyebrow--muted">
-              {UPCOMING_TALKS.length} v&nbsp;přípravě
-            </span>
-          </div>
+        <section id="nadchazejici" {...stylex.props(layout.sectionCompact)}>
+          <SectionHead
+            title="Nadcházející přednášky"
+            note={<>{UPCOMING_TALKS.length} v&nbsp;přípravě</>}
+          />
 
-          <div className="ds-stream ds-stream--no-top">
+          <div {...stylex.props(list.stream, list.streamNoTop, list.streamPlainEnd)}>
             {UPCOMING_TALKS.map((talk) => (
-              <article key={talk.id} id={talk.id} className="ds-stream__item">
-                <div className="ds-meta">
-                  <span className="ds-meta__accent">
+              <article key={talk.id} id={talk.id} {...stylex.props(list.streamItem)}>
+                <div data-grid="meta" {...stylex.props(text.meta)}>
+                  <span {...stylex.props(text.metaAccent)}>
                     <Cz>{talk.label}</Cz>
                   </span>
-                  <span aria-hidden="true">/</span>
+                  <span aria-hidden="true" {...stylex.props(meta.separator)}>
+                    /
+                  </span>
                   <span>
                     <Cz>{talk.whenWhere}</Cz>
                   </span>
                 </div>
-                <h3 className="ds-h3">
+                <h3 {...stylex.props(text.h3, text.headingAfterMeta, list.streamItemH3)}>
                   <Cz>{talk.title}</Cz>
                 </h3>
-                <p className="ds-body">
+                <p {...stylex.props(text.body, list.streamItemBody)}>
                   <Cz>{talk.annotation}</Cz>
                 </p>
               </article>
@@ -86,25 +136,31 @@ export default function MediaPage() {
       )}
 
       <section>
-        <div className="ds-group-head">
-          <h2 className="ds-eyebrow">Záznamy a&nbsp;rozhovory</h2>
-          <span className="ds-eyebrow ds-eyebrow--muted">{CURATED_MEDIA.length} záznamů</span>
-        </div>
+        <SectionHead
+          title={<>Záznamy a&nbsp;rozhovory</>}
+          note={<>{CURATED_MEDIA.length} záznamů</>}
+        />
 
-        <ol className="ds-stream ds-stream--no-top">
+        <ol {...stylex.props(list.stream, list.streamNoTop)}>
           {CURATED_MEDIA.map((item, index) => (
             <MediaStreamItem key={item.href} item={item} index={index} headingAs="h3" />
           ))}
         </ol>
       </section>
 
-      <section className="ds-section">
-        <aside aria-label="Pozvání do médií a na přednášky" className="ds-cta-box">
-          <div className="ds-cta-box__copy">
-            <p className="ds-eyebrow">Pozvání do médií a na přednášky</p>
-            <p className="ds-body">
+      <section {...stylex.props(layout.section)}>
+        <aside
+          aria-label="Pozvání do médií a na přednášky"
+          data-grid="cta-box"
+          {...stylex.props(tile.cta)}
+        >
+          <div {...stylex.props(tile.ctaCopy)}>
+            <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
+              Pozvání do médií a na přednášky
+            </p>
+            <p {...stylex.props(text.body)}>
               Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište mi na{" "}
-              <a href="mailto:info@dekonstrukcestatu.cz" className="ds-link ds-link--mono">
+              <a href="mailto:info@dekonstrukcestatu.cz" {...stylex.props(link.base, link.mono)}>
                 info@
                 <wbr />
                 dekonstrukcestatu.cz
@@ -112,8 +168,15 @@ export default function MediaPage() {
               nebo se podívejte na připravené okruhy a bio v Press Kitu.
             </p>
           </div>
-          <a href="/o-autorovi#press-kit" className="ds-btn">
-            O autorovi &amp; Press Kit <span aria-hidden="true">→</span>
+          <a
+            href="/o-autorovi#press-kit"
+            data-grid="btn"
+            {...stylex.props(button.primary, button.primaryCta)}
+          >
+            O autorovi &amp; Press Kit{" "}
+            <span aria-hidden="true" {...stylex.props(button.arrow)}>
+              →
+            </span>
           </a>
         </aside>
       </section>

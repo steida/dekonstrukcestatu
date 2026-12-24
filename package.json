@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@evolu/common": "^8.30.0",
+    "@stylexjs/stylex": "0.19.2",
     "hast-util-to-string": "^3.0.1",
     "katex": "^0.19.1",
     "next": "^16.5.3",
@@ -25,23 +26,27 @@
     "rehype-autolink-headings": "^7.1.0",
     "rehype-katex": "^7.0.1",
     "rehype-raw": "^7.0.0",
-    "rehype-stringify": "^10.0.0",
+    "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
-    "remark-rehype": "^11.1.1",
+    "remark-rehype": "^11.1.2",
     "unified": "^11.0.5",
-    "unist-util-visit": "^5.0.0"
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@types/hast": "^3.0.4",
-    "@types/node": "^24.19.5",
+    "@babel/core": "^7.29.21",
+    "@stylexjs/babel-plugin": "0.19.2",
+    "@stylexjs/eslint-plugin": "0.19.2",
+    "@stylexjs/postcss-plugin": "0.19.2",
+    "@types/hast": "^3.0.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "qr": "0.7.2",
-    "shiki": "^4.7.0",
+    "shiki": "^4.8.2",
     "typescript": "~7.1.2"
   },
   "browserslist": [

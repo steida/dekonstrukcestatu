@@ -1,6 +1,60 @@
 "use client";
 
+import * as stylex from "@stylexjs/stylex";
 import { Children, type FC, type ReactNode, useEffect, useRef, useState } from "react";
+import { text as textStyles } from "@/styles/text";
+import { colors, media } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  tail: {
+    whiteSpace: "nowrap",
+  },
+  button: {
+    position: "relative",
+    display: {
+      default: "inline-flex",
+      "@media (scripting: none)": "none",
+    },
+    alignItems: "center",
+    justifyContent: "center",
+    verticalAlign: "-0.125em",
+    marginInlineStart: "0.35em",
+    padding: 0,
+    borderWidth: 0,
+    background: "none",
+    color: {
+      default: colors["--ink-faint"],
+      ":active": colors["--accent"],
+      [media.hover]: {
+        ":hover": colors["--accent"],
+        ":active": colors["--accent"],
+      },
+    },
+    lineHeight: 0,
+    cursor: "copy",
+    transition: "color 150ms ease",
+    transitionDuration: {
+      default: null,
+      ":active": "0s",
+    },
+    // Invisible hit area. It starts at 0 inline so it never covers the last digit
+    // (Firefox would cut off a drag selection) and ends inside the card padding at 320px.
+    "::after": {
+      content: '""',
+      position: "absolute",
+      insetBlock: "-0.875rem",
+      insetInline: "0 -1rem",
+    },
+  },
+  buttonDone: {
+    color: colors["--accent"],
+  },
+  icon: {
+    display: "block",
+    width: "1rem",
+    height: "1rem",
+  },
+});
 
 type CopyStatus = "idle" | "copied" | "error";
 
@@ -59,7 +113,7 @@ const MAX_COPY_TAIL_CHARS = 16;
 
 /**
  * Splits off the final short word or digit group from `children` so it can be
- * wrapped together with the copy button in `.ds-copy-tail` (`white-space: nowrap`),
+ * wrapped together with the copy button in one `white-space: nowrap` span,
  * preventing the icon from wrapping alone onto an indented line on narrow screens.
  */
 const splitTrailingToken = (children: ReactNode): { head: ReactNode; tail: string | null } => {
@@ -106,8 +160,7 @@ export const CopyValue: FC<{
     <button
       type="button"
       onClick={copy}
-      className="ds-copy-btn no-print"
-      data-status={status}
+      data-print="none"
       aria-label={`Zkopírovat: ${label}`}
       title={
         status === "copied"
@@ -116,16 +169,17 @@ export const CopyValue: FC<{
             ? "Kopírování se nezdařilo – označte text ručně"
             : undefined
       }
+      {...stylex.props(styles.button, status !== "idle" && styles.buttonDone)}
     >
       <svg
         aria-hidden="true"
-        className="ds-copy-btn__icon"
         viewBox="0 0 16 16"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        {...stylex.props(styles.icon)}
       >
         {status === "copied" ? (
           <path d="M3 8.5 6.5 12 13 4.5" />
@@ -145,14 +199,14 @@ export const CopyValue: FC<{
     <>
       {head}
       {tail !== null ? (
-        <span className="ds-copy-tail">
+        <span {...stylex.props(styles.tail)}>
           {tail}
           {copyButton}
         </span>
       ) : (
         copyButton
       )}
-      <output className="sr-only" aria-live="polite">
+      <output aria-live="polite" {...stylex.props(textStyles.srOnly)}>
         {statusAnnouncement}
       </output>
     </>

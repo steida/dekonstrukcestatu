@@ -1,6 +1,8 @@
 "use client";
 
+import * as stylex from "@stylexjs/stylex";
 import { type FC, useSyncExternalStore } from "react";
+import { button } from "@/styles/button";
 import { getGridEnabledSnapshot, subscribeGridState } from "./GridOverlay";
 
 const getServerGridEnabled = () => false;
@@ -19,7 +21,9 @@ export const GridToggleButton: FC<{
     <button
       type="button"
       data-grid-toggle="true"
-      className={enabled ? "ds-btn-sm ds-btn-sm--active no-print" : "ds-btn-sm no-print"}
+      data-grid={enabled ? "btn-sm btn-sm--active" : "btn-sm"}
+      data-print="none"
+      {...stylex.props(button.small, enabled && button.smallActive)}
     >
       {enabled ? hideLabel : showLabel}
     </button>

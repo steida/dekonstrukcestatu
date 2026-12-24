@@ -5,14 +5,20 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
-import { type FC, type KeyboardEvent, useCallback, useMemo, useRef, useState } from "react";
+import * as stylex from "@stylexjs/stylex";
+import { type FC, useMemo, useState } from "react";
 import {
   DEFAULT_PETADVACITKY_CONFIG,
   evaluateMacroBudget,
   MACRO_2026,
   POLITICIAN_GUIDE_SCENARIOS,
 } from "@/lib/tax-reform-model";
-import { Cz } from "./Cz";
+import { type DiagramTab, DiagramTabs, getDiagramTabId } from "./DiagramTabs";
+import { DiagramRules } from "./ProgressionPlot";
+import { figure } from "@/styles/figure";
+import { layout } from "@/styles/layout";
+import { text } from "@/styles/text";
+import { colors, fonts } from "@/styles/tokens.stylex";
 
 interface DanoveTokyDiagramProps {
   id: string;
@@ -22,14 +28,7 @@ interface DanoveTokyDiagramProps {
 
 type FlowMode = "transition" | "steady";
 
-interface ModeTab {
-  key: FlowMode;
-  shortNum: string;
-  tabLabel: string;
-  tabMetaA: string;
-  tabMetaB: string;
-  ariaMeta: string;
-}
+type ModeTab = DiagramTab & { readonly key: FlowMode };
 
 const STEADY_SCENARIO = POLITICIAN_GUIDE_SCENARIOS.find((s) => s.id === "bez-duchodu");
 if (!STEADY_SCENARIO) {
@@ -65,16 +64,20 @@ const MODE_TABS: readonly ModeTab[] = [
     key: "transition",
     shortNum: "01",
     tabLabel: "Přechod",
-    tabMetaA: `Y\u00A0${TRANSITION_Y_PCT}\u00A0% · DPH\u00A0${TRANSITION_VAT_PCT}\u00A0%`,
-    tabMetaB: `Důch. daň\u00A0${TRANSITION_PEN_PCT}\u00A0%`,
+    tabMeta: [
+      `Y\u00A0${TRANSITION_Y_PCT}\u00A0% · DPH\u00A0${TRANSITION_VAT_PCT}\u00A0%`,
+      `Důch. daň\u00A0${TRANSITION_PEN_PCT}\u00A0%`,
+    ],
     ariaMeta: `Přechod s důchodovou daní ${TRANSITION_PEN_PCT} % nad X, celkem ${fmtMld(TRANSITION_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${fmtMld(TRANSITION_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč`,
   },
   {
     key: "steady",
     shortNum: "02",
     tabLabel: "Cílový stav",
-    tabMetaA: `Y\u00A0${STEADY_Y_PCT}\u00A0% · DPH\u00A0${STEADY_VAT_PCT}\u00A0%`,
-    tabMetaB: "Důch. daň\u00A00\u00A0%",
+    tabMeta: [
+      `Y\u00A0${STEADY_Y_PCT}\u00A0% · DPH\u00A0${STEADY_VAT_PCT}\u00A0%`,
+      "Důch. daň\u00A00\u00A0%",
+    ],
     ariaMeta: `Cílový stav bez důchodové daně (Y ${STEADY_Y_PCT} %), horní odhad ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč, celkový výběr klesá o ${fmtMld(SAVED_TOTAL_MLD_PREVIEW)} mld. Kč`,
   },
 ];
@@ -163,6 +166,48 @@ function stackNodes(
   });
 }
 
+/** Ribbons between two columns. The ones of a node stack up from its top in the order they come. */
+function createLinks(
+  sources: readonly { id: string; y: number }[],
+  dests: readonly { id: string; y: number }[],
+  srcX: number,
+  dstX: number,
+) {
+  const srcCursor = Object.fromEntries(sources.map((n) => [n.id, n.y]));
+  const dstCursor = Object.fromEntries(dests.map((n) => [n.id, n.y]));
+  const links: RibbonLink[] = [];
+
+  const pushLink = (
+    id: string,
+    fromId: string,
+    toId: string,
+    amount: number,
+    ribbonClass: string,
+  ) => {
+    const dh = amount * PX_PER_MLD;
+    const y0Top = srcCursor[fromId];
+    const y0Bot = y0Top + dh;
+    srcCursor[fromId] = y0Bot;
+
+    const y1Top = dstCursor[toId];
+    const y1Bot = y1Top + dh;
+    dstCursor[toId] = y1Bot;
+
+    links.push({
+      id,
+      x0: srcX + BAR_W,
+      x1: dstX,
+      y0Top,
+      y0Bot,
+      y1Top,
+      y1Bot,
+      ribbonClass,
+    });
+  };
+
+  return { links, pushLink };
+}
+
 function buildLeftToday() {
   const rev = MACRO_2026.revenuesCash;
   const generalTotal = rev.vatMld + rev.citMld + rev.pitMld + rev.exciseMld + rev.otherTaxesMld;
@@ -247,37 +292,7 @@ function buildLeftToday() {
     27.5,
   );
 
-  const srcCursor = Object.fromEntries(sources.map((n) => [n.id, n.y]));
-  const dstCursor = Object.fromEntries(dests.map((n) => [n.id, n.y]));
-  const links: RibbonLink[] = [];
-
-  const pushLink = (
-    id: string,
-    fromId: string,
-    toId: string,
-    amount: number,
-    ribbonClass: string,
-  ) => {
-    const dh = amount * PX_PER_MLD;
-    const y0Top = srcCursor[fromId];
-    const y0Bot = y0Top + dh;
-    srcCursor[fromId] = y0Bot;
-
-    const y1Top = dstCursor[toId];
-    const y1Bot = y1Top + dh;
-    dstCursor[toId] = y1Bot;
-
-    links.push({
-      id,
-      x0: L_SRC_X + BAR_W,
-      x1: L_DST_X,
-      y0Top,
-      y0Bot,
-      y1Top,
-      y1Bot,
-      ribbonClass,
-    });
-  };
+  const { links, pushLink } = createLinks(sources, dests, L_SRC_X, L_DST_X);
 
   // General taxes: top slice stays in Ostatní stát, bottom slice bleeds into Zdravotnictví
   const generalIds = ["dph", "dppo", "dpfo", "spotr"] as const;
@@ -426,37 +441,7 @@ function buildRightReform(mode: FlowMode) {
 
   const dests = stackNodes(destSpecs, 27);
 
-  const srcCursor = Object.fromEntries(sources.map((n) => [n.id, n.y]));
-  const dstCursor = Object.fromEntries(dests.map((n) => [n.id, n.y]));
-  const links: RibbonLink[] = [];
-
-  const pushLink = (
-    id: string,
-    fromId: string,
-    toId: string,
-    amount: number,
-    ribbonClass: string,
-  ) => {
-    const dh = amount * PX_PER_MLD;
-    const y0Top = srcCursor[fromId];
-    const y0Bot = y0Top + dh;
-    srcCursor[fromId] = y0Bot;
-
-    const y1Top = dstCursor[toId];
-    const y1Bot = y1Top + dh;
-    dstCursor[toId] = y1Bot;
-
-    links.push({
-      id,
-      x0: R_SRC_X + BAR_W,
-      x1: R_DST_X,
-      y0Top,
-      y0Bot,
-      y1Top,
-      y1Bot,
-      ribbonClass,
-    });
-  };
+  const { links, pushLink } = createLinks(sources, dests, R_SRC_X, R_DST_X);
 
   // Layer 1 -> Ostatní stát + clean state transfer for non-working adults to Zdravotnictví
   // Draw state ribbons from Y and VAT cleanly, and take the state ZP transfer off the bottom of Layer 1
@@ -508,7 +493,6 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
   const descId = `${id}-popis`;
   const panelId = `${id}-panel`;
   const [mode, setMode] = useState<FlowMode>("transition");
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const leftData = useMemo(() => buildLeftToday(), []);
   const rightData = useMemo(() => buildRightReform(mode), [mode]);
@@ -516,79 +500,31 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
   const activeIndex = mode === "transition" ? 0 : 1;
   const activeTab = MODE_TABS[activeIndex];
 
-  const handleTabKeyDown = useCallback((e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    let nextIdx: number | null = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      nextIdx = (idx + 1) % MODE_TABS.length;
-    } else if (e.key === "Home") {
-      nextIdx = 0;
-    } else if (e.key === "End") {
-      nextIdx = MODE_TABS.length - 1;
-    }
-    if (nextIdx !== null) {
-      e.preventDefault();
-      setMode(MODE_TABS[nextIdx].key);
-      tabRefs.current[nextIdx]?.focus();
-    }
-  }, []);
-
   return (
-    <figure id={anchorId} className="ds-figure" aria-describedby={descId}>
-      <div className="ds-diagram-controls ds-narrow">
-        <p id={`${id}-tabs-label`} className="ds-diagram-tabs-label">
-          <Cz>{"Fáze reformy (v mld.\u00A0Kč)"}</Cz>
-        </p>
-        <div
-          className="ds-diagram-tabs ds-diagram-tabs--2"
-          role="tablist"
-          aria-labelledby={`${id}-tabs-label`}
-        >
-          {MODE_TABS.map((tab, idx) => {
-            const isActive = idx === activeIndex;
-            const tabId = `${id}-tab-${tab.key}`;
-            return (
-              <button
-                key={tab.key}
-                ref={(el) => {
-                  tabRefs.current[idx] = el;
-                }}
-                id={tabId}
-                type="button"
-                role="tab"
-                tabIndex={isActive ? 0 : -1}
-                aria-selected={isActive}
-                aria-controls={panelId}
-                aria-label={`${tab.shortNum} ${tab.tabLabel}, ${tab.ariaMeta}`}
-                className={isActive ? "ds-diagram-tab ds-diagram-tab--active" : "ds-diagram-tab"}
-                onClick={() => setMode(tab.key)}
-                onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              >
-                <span className="ds-diagram-tab__num" aria-hidden="true">
-                  {tab.shortNum}
-                </span>
-                <span className="ds-diagram-tab__body" aria-hidden="true">
-                  <span className="ds-diagram-tab__label">
-                    <Cz>{tab.tabLabel}</Cz>
-                  </span>
-                  <span className="ds-diagram-tab__meta">
-                    <span className="ds-nowrap">{tab.tabMetaA}</span>
-                    <span className="ds-nowrap">{tab.tabMetaB}</span>
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+    <figure
+      id={anchorId}
+      data-grid="figure"
+      {...stylex.props(figure.root)}
+      aria-describedby={descId}
+    >
+      <DiagramTabs
+        id={id}
+        panelId={panelId}
+        label={"Fáze reformy (v mld.\u00A0Kč)"}
+        tabs={MODE_TABS}
+        activeIndex={activeIndex}
+        onSelect={(index) => setMode(MODE_TABS[index].key)}
+      />
 
       <div
         id={panelId}
         role="tabpanel"
-        aria-labelledby={`${id}-tab-${activeTab.key}`}
-        className="ds-figure__frame"
+        aria-labelledby={getDiagramTabId(id, activeTab)}
+        data-grid="figure__frame"
+        {...stylex.props(figure.frame)}
       >
         <svg
-          className="svg-dt"
+          className={`svg-dt ${stylex.props(figure.svg).className}`}
           viewBox="0 0 1600 640"
           role="img"
           aria-label={
@@ -600,186 +536,177 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
         >
           <style>{`
             .svg-dt {
-              font-family: var(--font-sans);
-              color: var(--ink);
+              font-family: ${fonts["--font-sans"]};
+              color: ${colors["--ink"]};
             }
             .svg-dt text {
-              font-family: var(--font-sans);
-              fill: var(--ink);
+              font-family: ${fonts["--font-sans"]};
+              fill: ${colors["--ink"]};
             }
             .svg-dt .dt-eyebrow {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 23px;
               font-weight: 600;
               letter-spacing: 0.04em;
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
             }
             .svg-dt .dt-tag {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 20px;
               font-weight: 500;
               letter-spacing: 0.04em;
-              fill: var(--ink-muted);
+              fill: ${colors["--ink-muted"]};
             }
             .svg-dt .dt-panel-title-red {
               font-size: 22px;
               font-weight: 700;
-              fill: var(--accent);
+              fill: ${colors["--accent"]};
             }
             .svg-dt .dt-panel-val-red {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 22px;
               font-weight: 700;
-              fill: var(--accent);
+              fill: ${colors["--accent"]};
             }
             .svg-dt .dt-panel-title-blue {
               font-size: 22px;
               font-weight: 700;
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
             }
             .svg-dt .dt-panel-val-blue {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 22px;
               font-weight: 700;
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
             }
             .svg-dt .dt-col-head {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 18px;
               font-weight: 600;
               letter-spacing: 0.04em;
-              fill: var(--ink-faint);
+              fill: ${colors["--ink-faint"]};
             }
             .svg-dt .dt-src-label {
               font-size: 19px;
               font-weight: 600;
-              fill: var(--ink);
+              fill: ${colors["--ink"]};
             }
             .svg-dt .dt-src-val {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 19px;
               font-weight: 700;
-              fill: var(--ink-muted);
+              fill: ${colors["--ink-muted"]};
             }
             .svg-dt .dt-src-sub {
               font-size: 18px;
-              fill: var(--ink-faint);
+              fill: ${colors["--ink-faint"]};
             }
             .svg-dt .dt-dst-label {
               font-size: 20px;
               font-weight: 700;
-              fill: var(--ink);
+              fill: ${colors["--ink"]};
             }
             .svg-dt .dt-dst-val {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 20px;
               font-weight: 700;
-              fill: var(--ink);
+              fill: ${colors["--ink"]};
             }
             .svg-dt .dt-dst-sub {
               font-size: 18px;
-              fill: var(--ink-muted);
+              fill: ${colors["--ink-muted"]};
             }
             .svg-dt .dt-foot {
               font-size: 18px;
-              fill: var(--ink-muted);
+              fill: ${colors["--ink-muted"]};
             }
             .svg-dt .dt-foot-accent {
               font-weight: 700;
-              fill: var(--accent);
+              fill: ${colors["--accent"]};
             }
             .svg-dt .dt-foot-blue {
               font-weight: 700;
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
             }
             .svg-dt .dt-zero-box {
-              fill: var(--b-blue-tint);
-              stroke: var(--b-blue);
+              fill: ${colors["--b-blue-tint"]};
+              stroke: ${colors["--b-blue"]};
               stroke-width: 1.5;
               stroke-dasharray: 8 5;
             }
             .svg-dt .dt-zero-title {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 20px;
               font-weight: 700;
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
             }
             .svg-dt .dt-zero-sub {
               font-size: 19px;
-              fill: var(--ink);
+              fill: ${colors["--ink"]};
             }
             .svg-dt .dt-bar-muted {
-              fill: var(--ink-muted);
+              fill: ${colors["--ink-muted"]};
             }
             .svg-dt .dt-bar-red {
-              fill: var(--accent);
+              fill: ${colors["--accent"]};
             }
             .svg-dt .dt-bar-ochre {
-              fill: var(--b-ochre);
+              fill: ${colors["--b-ochre"]};
             }
             .svg-dt .dt-bar-blue {
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
             }
             .svg-dt .dt-bar-yellow {
-              fill: var(--b-yellow);
-              stroke: var(--b-ochre);
+              fill: ${colors["--b-yellow"]};
+              stroke: ${colors["--b-ochre"]};
               stroke-width: 1;
             }
             .svg-dt .dt-rib-muted {
-              fill: var(--ink-muted);
+              fill: ${colors["--ink-muted"]};
               fill-opacity: 0.16;
             }
             .svg-dt .dt-rib-red {
-              fill: var(--accent);
+              fill: ${colors["--accent"]};
               fill-opacity: 0.22;
             }
             .svg-dt .dt-rib-cross-down {
-              fill: var(--accent);
+              fill: ${colors["--accent"]};
               fill-opacity: 0.3;
-              stroke: var(--accent);
+              stroke: ${colors["--accent"]};
               stroke-width: 0.8;
               stroke-opacity: 0.5;
             }
             .svg-dt .dt-rib-cross-up {
-              fill: var(--accent);
+              fill: ${colors["--accent"]};
               fill-opacity: 0.34;
-              stroke: var(--accent);
+              stroke: ${colors["--accent"]};
               stroke-width: 1.4;
               stroke-dasharray: 6 4;
             }
             .svg-dt .dt-rib-ochre {
-              fill: var(--b-ochre);
+              fill: ${colors["--b-ochre"]};
               fill-opacity: 0.24;
             }
             .svg-dt .dt-rib-ochre-soft {
-              fill: var(--b-ochre);
+              fill: ${colors["--b-ochre"]};
               fill-opacity: 0.18;
             }
             .svg-dt .dt-rib-blue {
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
               fill-opacity: 0.2;
             }
             .svg-dt .dt-rib-blue-accent {
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
               fill-opacity: 0.34;
             }
             .svg-dt .dt-rib-yellow {
-              fill: var(--b-yellow);
+              fill: ${colors["--b-yellow"]};
               fill-opacity: 0.36;
             }
           `}</style>
 
           {/* Structural Swiss rules */}
-          <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" strokeWidth="1.5" />
-          <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" strokeWidth="1.5" />
-          <line
-            x1="800"
-            y1="64"
-            x2="800"
-            y2="622"
-            stroke="var(--border-strong)"
-            strokeWidth="1.5"
-          />
+          <DiagramRules divider={800} strong />
 
           {/* Header */}
           <text x="28" y="44" className="dt-eyebrow">
@@ -998,17 +925,17 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
         </svg>
       </div>
 
-      <p className="ds-figure__hint ds-bl ds-narrow" aria-hidden="true">
+      <p {...stylex.props(text.bl, layout.narrow, figure.hint)} aria-hidden="true">
         ← posuňte diagram do strany →
       </p>
 
-      <div className="sr-only" aria-live="polite">
+      <div {...stylex.props(text.srOnly)} aria-live="polite">
         {mode === "transition"
           ? `Aktivní režim: Přechod. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard, Starobní důchody na život ${fmtMld(rightData.pensionsNetLivingMld)} miliard.`
           : `Aktivní režim: Cílový stav bez důchodové daně (daň Y ${rightData.yPct} %). Horní odhad celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard včetně orientačních ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard na záchrannou síť, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard (z toho ${fmtMld(rightData.directZpMld)} miliard přímá platba domácností jako horní odhad), důchodová daň 0 procent (celkový výběr klesá o ${fmtMld(rightData.savedMld)} miliard).`}
       </div>
 
-      <p id={descId} className="sr-only">
+      <p id={descId} {...stylex.props(text.srOnly)}>
         {description}
       </p>
     </figure>

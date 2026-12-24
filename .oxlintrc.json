@@ -12,6 +12,7 @@
     "promise",
     "node"
   ],
+  "jsPlugins": [{ "name": "stylex", "specifier": "@stylexjs/eslint-plugin" }],
   "categories": {
     "correctness": "error",
     "suspicious": "warn",
@@ -36,6 +37,27 @@
       }
     ],
     "react/react-in-jsx-scope": "off",
+    "stylex/enforce-extension": "error",
+    "stylex/no-conflicting-props": "error",
+    "stylex/no-legacy-contextual-styles": "error",
+    "stylex/no-lookahead-selectors": "error",
+    "stylex/no-nonstandard-styles": "error",
+    "stylex/no-unused": "error",
+    "stylex/valid-styles": [
+      "error",
+      {
+        "propLimits": {
+          "backgroundAttachment": {
+            "limit": ["local, local, scroll, scroll", "local, scroll"],
+            "reason": "Add a new list of values here."
+          },
+          "textBox": {
+            "limit": ["trim-both cap alphabetic", "normal"],
+            "reason": "Add a new value here, the plugin does not know this property."
+          }
+        }
+      }
+    ],
     "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
     "jsx-a11y/control-has-associated-label": ["error", { "depth": 3 }],
     "jsx-a11y/prefer-tag-over-role": "off"

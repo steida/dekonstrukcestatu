@@ -1,5 +1,7 @@
+import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { book, card, hero, latest, links, section } from "./page.styles";
 import { Cz } from "@/components/Cz";
 import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -11,13 +13,19 @@ import { formatCzechDate, getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/doc
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { getHomepageLatestNews } from "@/lib/news";
 import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
+import { button } from "@/styles/button";
+import { layout, ruled } from "@/styles/layout";
+import { hover, link } from "@/styles/link";
+import { meta } from "@/styles/meta";
+import { text } from "@/styles/text";
+import { tile } from "@/styles/tile";
 
 export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/"));
 
 export default function HomePage() {
   const latestNews = getHomepageLatestNews(3);
   const page = (
-    <div className="ds-page">
+    <div {...stylex.props(layout.page)}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -26,35 +34,47 @@ export default function HomePage() {
       />
 
       {/* Editorial hero – 12-column typographic grid (8 cols copy + 4 cols portrait) */}
-      <section className="ds-grid ds-hero">
-        <p className="ds-eyebrow ds-hero__eyebrow">Nezávislý think&#8209;tank</p>
+      <section
+        data-hero="root"
+        {...stylex.props(layout.grid, ruled.underStrong, hero.root, stylex.defaultMarker())}
+      >
+        <p data-grid="eyebrow" {...stylex.props(text.eyebrow, hero.eyebrow)}>
+          Nezávislý think&#8209;tank
+        </p>
 
-        <div className="ds-hero__statement">
+        <div data-hero="statement" {...stylex.props(hero.statement)}>
           <HeroHeading>
-            <li className="ds-small">
-              <strong>V běžné řeči:</strong> Rozebrat složitý celek na části, aby bylo vidět, jak
-              funguje.
+            <li {...stylex.props(text.small)}>
+              <strong {...stylex.props(text.strong)}>V běžné řeči:</strong> Rozebrat složitý celek
+              na části, aby bylo vidět, jak funguje.
             </li>
-            <li className="ds-small">
-              <strong>Ve filozofii:</strong> Odhalit skryté předpoklady a rozpory v tom, co se tváří
-              jako samozřejmost.
+            <li {...stylex.props(text.small)}>
+              <strong {...stylex.props(text.strong)}>Ve filozofii:</strong> Odhalit skryté
+              předpoklady a rozpory v tom, co se tváří jako samozřejmost.
             </li>
-            <li className="ds-small">
-              <strong>V architektuře:</strong> Narušit zažitý řád a tvary, na které si všichni
-              zvykli jen ze setrvačnosti.
+            <li {...stylex.props(text.small)}>
+              <strong {...stylex.props(text.strong)}>V architektuře:</strong> Narušit zažitý řád a
+              tvary, na které si všichni zvykli jen ze setrvačnosti.
             </li>
           </HeroHeading>
-          <p className="ds-lead">
+          <p {...stylex.props(text.lead, hero.lead)}>
             Máme problém. Ten problém je složitost státu. Stát se stal tak složitým, že je téměř
             nemožné jej chápat, diskutovat, řídit. Když jeden hlas rozhoduje o všem, nerozhoduje
             skoro o ničem.
           </p>
-          <p className="ds-lead">Cílem Dekonstrukce státu je stát&nbsp;zjednodušit.</p>
+          <p {...stylex.props(text.lead, hero.lead)}>
+            Cílem Dekonstrukce státu je stát&nbsp;zjednodušit.
+          </p>
         </div>
 
-        <div className="ds-hero__portrait-wrap" aria-hidden="true">
-          <span className="ds-hero__portrait-frame">
-            <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--light">
+        <div
+          aria-hidden="true"
+          data-grid="hero__portrait-wrap"
+          data-hero="portrait"
+          {...stylex.props(hero.portrait)}
+        >
+          <span {...stylex.props(hero.portraitFrame)}>
+            <picture {...stylex.props(hero.portraitPicture, hero.lightOnly)}>
               <source
                 media="(width < 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -66,10 +86,10 @@ export default function HomePage() {
                 width={544}
                 height={340}
                 loading="lazy"
-                className="ds-hero__portrait"
+                {...stylex.props(hero.image)}
               />
             </picture>
-            <picture className="ds-picture ds-hero__portrait-picture ds-hero__portrait-picture--dark">
+            <picture {...stylex.props(hero.portraitPicture, hero.darkOnly)}>
               <source
                 media="(width < 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -82,15 +102,15 @@ export default function HomePage() {
                 width={544}
                 height={340}
                 loading="lazy"
-                className="ds-hero__portrait"
+                {...stylex.props(hero.image)}
               />
             </picture>
           </span>
         </div>
 
-        <p className="ds-body ds-hero__byline">
-          <span className="ds-hero__avatar-wrap" aria-hidden="true">
-            <picture className="ds-picture ds-hero__avatar-picture ds-hero__avatar-picture--light">
+        <p data-hero="byline" {...stylex.props(text.body, hero.byline)}>
+          <span aria-hidden="true" data-grid="hero__avatar-wrap" {...stylex.props(hero.avatar)}>
+            <picture {...stylex.props(hero.avatarPicture, hero.lightOnly)}>
               <source
                 media="(min-width: 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -101,10 +121,10 @@ export default function HomePage() {
                 width={320}
                 height={160}
                 loading="lazy"
-                className="ds-hero__avatar"
+                {...stylex.props(hero.image)}
               />
             </picture>
-            <picture className="ds-picture ds-hero__avatar-picture ds-hero__avatar-picture--dark">
+            <picture {...stylex.props(hero.avatarPicture, hero.darkOnly)}>
               <source
                 media="(min-width: 64em)"
                 srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -115,36 +135,58 @@ export default function HomePage() {
                 width={320}
                 height={160}
                 loading="lazy"
-                className="ds-hero__avatar"
+                {...stylex.props(hero.image)}
               />
             </picture>
           </span>
-          <span className="ds-hero__byline-text">
-            Založil a píše <strong className="ds-body--ink">Daniel Steigerwald</strong>
+          <span {...stylex.props(hero.bylineText)}>
+            Založil a píše <strong {...stylex.props(text.bodyInk)}>Daniel Steigerwald</strong>
           </span>
         </p>
       </section>
 
       {/* Latest news – compact 3-row strip above Publikace */}
-      <aside aria-label="Co je nového" className="ds-latest">
+      <aside aria-label="Co je nového" {...stylex.props(ruled.under, latest.root)}>
         {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none */}
-        <ol role="list" className="ds-latest__list">
+        <ol role="list" {...stylex.props(latest.list)}>
           {latestNews.map((item) => (
-            <li key={item.id} className="ds-latest__row">
-              <span className="ds-latest__meta ds-bl">
+            <li key={item.id} {...stylex.props(latest.row)}>
+              <span {...stylex.props(text.bl, text.metaPlain, latest.printUntrimmed)}>
                 <time dateTime={item.isoDate}>{formatCzechDate(item.isoDate)}</time>
                 <span aria-hidden="true">&#160;/ </span>
-                <span className={item.isCorrection ? "ds-meta__accent" : "ds-meta__muted"}>
+                <span {...stylex.props(item.isCorrection ? text.metaAccent : text.metaMuted)}>
                   {item.kind}
                 </span>
               </span>
               {item.isExternal ? (
-                <ExternalLink href={item.href} className="ds-title-link ds-latest__title ds-bl">
+                <ExternalLink
+                  href={item.href}
+                  style={[
+                    text.bl,
+                    text.blLink,
+                    link.title,
+                    hover.inkToAccent,
+                    latest.title,
+                    latest.hitBox,
+                    latest.printUntrimmed,
+                  ]}
+                >
                   {item.titlePrefix && <>{item.titlePrefix}: </>}
                   {item.titleLang ? <span lang={item.titleLang}>{item.title}</span> : item.title}
                 </ExternalLink>
               ) : (
-                <a href={item.href} className="ds-title-link ds-latest__title ds-bl">
+                <a
+                  href={item.href}
+                  {...stylex.props(
+                    text.bl,
+                    text.blLink,
+                    link.title,
+                    hover.inkToAccent,
+                    latest.title,
+                    latest.hitBox,
+                    latest.printUntrimmed,
+                  )}
+                >
                   {item.titlePrefix && <>{item.titlePrefix}: </>}
                   {item.titleLang ? <span lang={item.titleLang}>{item.title}</span> : item.title}
                 </a>
@@ -152,75 +194,102 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-        <a href="/novinky" className="ds-action-link ds-latest__all ds-bl">
+        <a
+          href="/novinky"
+          {...stylex.props(
+            text.bl,
+            text.blLink,
+            link.action,
+            latest.all,
+            latest.hitBox,
+            latest.printUntrimmed,
+          )}
+        >
           Všechny novinky&#160;<span aria-hidden="true">→</span>
         </a>
       </aside>
 
       {/* Publikace – flagship pillars of Dekonstrukce státu */}
-      <section id="publikace" className="ds-section">
-        <div className="ds-section__head ds-section__head--ruled">
+      <section id="publikace" {...stylex.props(layout.section)}>
+        <div {...stylex.props(section.head, ruled.under, section.headRuled)}>
           <div>
-            <h2 className="ds-h2">Publikace</h2>
-            <p className="ds-body">Hlavní programové a výzkumné texty Dekonstrukce státu.</p>
+            <h2 {...stylex.props(text.h2)}>Publikace</h2>
+            <p {...stylex.props(text.body)}>
+              Hlavní programové a výzkumné texty Dekonstrukce státu.
+            </p>
           </div>
-          <a href="/publikace" className="ds-action-link ds-bl">
+          <a href="/publikace" {...stylex.props(text.bl, text.blLink, link.action)}>
             Všechny publikace <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div className="ds-stack-1">
+        <div {...stylex.props(card.stack)}>
           {/* Flagship 1: Daňová reforma – side-by-side 6+6 grid columns on desktop */}
-          <article className="ds-card ds-card--flagship">
-            <div className="ds-card__body">
+          <article
+            data-grid="card card--flagship"
+            {...stylex.props(tile.framed, card.root, card.flagship)}
+          >
+            <div {...stylex.props(card.body, tile.padded)}>
               <div>
-                <div className="ds-meta">
-                  <span className="ds-meta__accent">Publikace</span>
+                <div data-grid="meta" {...stylex.props(text.meta)}>
+                  <span {...stylex.props(text.metaAccent)}>Publikace</span>
                 </div>
-                <h3 className="ds-h2">
-                  <a href="/danova-reforma" className="ds-title-link">
+                <h3 {...stylex.props(text.h2, text.headingAfterMeta)}>
+                  <a href="/danova-reforma" {...stylex.props(link.title)}>
                     Daňová reforma podle Dekonstrukce státu
                   </a>
                 </h3>
-                <p className="ds-body">
+                <p {...stylex.props(text.body, text.paragraphBelow)}>
                   <DanovaReformaLead />
                 </p>
               </div>
 
-              <div className="ds-card__actions">
-                <a href="/danova-reforma" className="ds-card__action-primary ds-bl">
+              <div {...stylex.props(ruled.top, card.actions)}>
+                <a href="/danova-reforma" {...stylex.props(text.bl, text.blLink, link.primary)}>
                   Číst publikaci <span aria-hidden="true">→</span>
                 </a>
-                <a href="/danova-reforma/doplneni" className="ds-card__action-secondary ds-bl">
+                <a
+                  href="/danova-reforma/doplneni"
+                  {...stylex.props(text.bl, text.blLink, link.secondary)}
+                >
                   Doplnění #1–#10
                 </a>
-                <a href="/danova-reforma/vyzkum" className="ds-card__action-secondary ds-bl">
+                <a
+                  href="/danova-reforma/vyzkum"
+                  {...stylex.props(text.bl, text.blLink, link.secondary)}
+                >
                   Studie (01–
                   {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
                 </a>
-                <a href={CINEMA_PATH} className="ds-card__action-secondary ds-bl">
+                <a href={CINEMA_PATH} {...stylex.props(text.bl, text.blLink, link.secondary)}>
                   Film (2:48)
                 </a>
               </div>
             </div>
 
-            <a href="/danova-reforma" className="ds-banner-link" aria-hidden="true" tabIndex={-1}>
+            <a
+              href="/danova-reforma"
+              aria-hidden="true"
+              tabIndex={-1}
+              data-grid="banner-link"
+              {...stylex.props(card.banner, stylex.defaultMarker())}
+            >
               <Image
                 src="/images/danova-reforma-header.webp"
                 alt="Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici"
                 width={1600}
                 height={640}
                 loading="eager"
-                className="ds-banner-img"
+                {...stylex.props(card.bannerImage)}
               />
             </a>
 
-            <div className="ds-card__companion">
-              <div className="ds-card__companion-copy">
-                <div className="ds-meta">
-                  <span className="ds-meta__accent">Implementace pro Česko</span>
+            <div data-grid="card__companion" {...stylex.props(card.companion, tile.padded)}>
+              <div {...stylex.props(card.companionCopy)}>
+                <div data-grid="meta" {...stylex.props(text.meta)}>
+                  <span {...stylex.props(text.metaAccent)}>Implementace pro Česko</span>
                 </div>
-                <p className="ds-body">
+                <p {...stylex.props(text.body)}>
                   <Cz>
                     Jak čistý model přenést do Česka: sedm čísel a kalkulačka na datech MF&#160;ČR a
                     ČSÚ, která spočítá dopad na rozpočet, {CANONICAL_HOUSEHOLDS.length}
@@ -228,31 +297,39 @@ export default function HomePage() {
                   </Cz>
                 </p>
               </div>
-              <a href="/danova-reforma/implementace" className="ds-card__action-primary ds-bl">
+              <a
+                href="/danova-reforma/implementace"
+                {...stylex.props(text.bl, text.blLink, link.primary)}
+              >
                 Číst implementaci&#160;<span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
 
           {/* Flagship 2: Manifest (understated draft status) */}
-          <article className="ds-card ds-card--row">
-            <div className="ds-card--row__copy">
-              <div className="ds-meta">
-                <span className="ds-meta__muted">Základní program</span>
-                <span aria-hidden="true">/</span>
+          <article
+            data-grid="card"
+            {...stylex.props(tile.framed, card.root, card.row, tile.padded)}
+          >
+            <div {...stylex.props(card.rowCopy)}>
+              <div data-grid="meta" {...stylex.props(text.meta)}>
+                <span {...stylex.props(text.metaMuted)}>Základní program</span>
+                <span aria-hidden="true" {...stylex.props(meta.separator)}>
+                  /
+                </span>
                 <span>Pracovní návrh&#160;·&#160;2020</span>
               </div>
-              <h3 className="ds-h2">
-                <a href="/manifest" className="ds-title-link">
+              <h3 {...stylex.props(text.h2, text.headingAfterMeta)}>
+                <a href="/manifest" {...stylex.props(link.title)}>
                   Manifest dekonstrukce státu
                 </a>
               </h3>
-              <p className="ds-body">
+              <p {...stylex.props(text.body)}>
                 Proč se stát nedá řídit jedním volebním hlasem, komu stát doopravdy patří a jak jeho
                 agendy postupně vrátit občanům.
               </p>
             </div>
-            <a href="/manifest" className="ds-card__action-primary ds-bl">
+            <a href="/manifest" {...stylex.props(text.bl, text.blLink, link.primary)}>
               Číst manifest <span aria-hidden="true">→</span>
             </a>
           </article>
@@ -260,19 +337,28 @@ export default function HomePage() {
       </section>
 
       {/* Blog – compact pointer to essays, forensic audits & fact-checks */}
-      <section id="blog" className="ds-section ds-section--ruled">
-        <div className="ds-section__head ds-home-blog__head">
+      <section id="blog" {...stylex.props(layout.section, ruled.top)}>
+        <div {...stylex.props(section.head)}>
           <div>
-            <h2 className="ds-h2">Blog</h2>
-            <p className="ds-body">
+            <h2 {...stylex.props(text.h2)}>Blog</h2>
+            <p {...stylex.props(text.body)}>
               Eseje, forenzní pitvy cizích studií a fact-checky k aktuálním návrhům.
             </p>
           </div>
-          <div className="ds-section__head-actions">
-            <a href="/blog" className="ds-action-link ds-bl">
+          <div {...stylex.props(section.headActions)}>
+            <a href="/blog" {...stylex.props(text.bl, text.blLink, link.action)}>
               Vše na blogu ({BLOG_FEED.length}) <span aria-hidden="true">→</span>
             </a>
-            <a href="/rss.xml" className="ds-action-link ds-action-link--muted ds-bl">
+            <a
+              href="/rss.xml"
+              {...stylex.props(
+                text.bl,
+                text.blLink,
+                link.action,
+                hover.mutedToAccent,
+                section.mutedAction,
+              )}
+            >
               RSS
             </a>
           </div>
@@ -280,21 +366,23 @@ export default function HomePage() {
       </section>
 
       {/* Kniha & odkazy – 12-column grid split (7 + 5 cols) */}
-      <section className="ds-section ds-section--ruled">
-        <div className="ds-grid">
-          <div className="ds-book-col">
-            <div className="ds-book-copy">
-              <p className="ds-eyebrow">Kniha</p>
-              <h2 className="ds-h2">Kniha Dekonstrukce státu</h2>
-              <p className="ds-body">
+      <section {...stylex.props(layout.section, ruled.top)}>
+        <div {...stylex.props(layout.grid)}>
+          <div {...stylex.props(book.column)}>
+            <div {...stylex.props(book.copy)}>
+              <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
+                Kniha
+              </p>
+              <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>Kniha Dekonstrukce státu</h2>
+              <p {...stylex.props(text.body)}>
                 Rozpracovaný knižní projekt o složitosti státu a možnostech jeho postupné
                 dekonstrukce – jednotlivé kapitoly a výzkumné podklady průběžně vycházejí otevřeně
                 přímo tady na webu.
               </p>
-              <p className="ds-body">
+              <p {...stylex.props(text.body, book.nextParagraph)}>
                 <ExternalLink
                   href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
-                  className="ds-link"
+                  style={link.base}
                 >
                   startovac.cz/projekty/kniha-dekonstrukce-statu
                 </ExternalLink>
@@ -306,55 +394,64 @@ export default function HomePage() {
               rel="noopener noreferrer"
               aria-hidden="true"
               tabIndex={-1}
-              className="ds-book-cover-link"
+              data-grid="book-cover-link"
+              {...stylex.props(book.cover)}
             >
               <Image
                 src="/kniha.webp"
                 alt="Obálka knihy Dekonstrukce státu – Daniel Steigerwald"
                 width={400}
                 height={400}
-                className="ds-book-cover"
+                {...stylex.props(layout.fillImage)}
               />
             </a>
           </div>
 
-          <div className="ds-links-col">
-            <p className="ds-eyebrow ds-eyebrow--muted">Odkazy</p>
-            <h2 className="ds-h2">Sledovat a číst zdroje</h2>
-            <ul className="ds-links-list">
-              <li className="ds-links-list__item ds-bl">
-                <ExternalLink href="https://x.com/dekonstrukcecz" className="ds-links-list__a">
+          <div {...stylex.props(links.column)}>
+            <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+              Odkazy
+            </p>
+            <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>Sledovat a číst zdroje</h2>
+            <ul>
+              <li {...stylex.props(text.bl, links.item)}>
+                <ExternalLink
+                  href="https://x.com/dekonstrukcecz"
+                  style={[link.listItem, link.listItemSpaced]}
+                >
                   x.com/dekonstrukcecz
                 </ExternalLink>
-                <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;think&#8209;tank</span> (nové texty)
+                <span {...stylex.props(links.note)}>
+                  <span {...stylex.props(text.nowrap)}>–&#160;think&#8209;tank</span> (nové texty)
                 </span>
               </li>
-              <li className="ds-links-list__item ds-bl">
-                <ExternalLink href="https://x.com/steidacz" className="ds-links-list__a">
+              <li {...stylex.props(text.bl, links.item)}>
+                <ExternalLink
+                  href="https://x.com/steidacz"
+                  style={[link.listItem, link.listItemSpaced]}
+                >
                   x.com/steidacz
                 </ExternalLink>
-                <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;autor</span> (komentáře a diskuse)
+                <span {...stylex.props(links.note)}>
+                  <span {...stylex.props(text.nowrap)}>–&#160;autor</span> (komentáře a diskuse)
                 </span>
               </li>
-              <li className="ds-links-list__item ds-bl">
+              <li {...stylex.props(text.bl, links.item)}>
                 <ExternalLink
                   href="https://github.com/steida/dekonstrukcestatu"
-                  className="ds-links-list__a"
+                  style={[link.listItem, link.listItemSpaced]}
                 >
                   github.com/steida/dekonstrukcestatu
                 </ExternalLink>
-                <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;otevřené</span> zdrojové texty
+                <span {...stylex.props(links.note)}>
+                  <span {...stylex.props(text.nowrap)}>–&#160;otevřené</span> zdrojové texty
                 </span>
               </li>
-              <li className="ds-links-list__item ds-bl">
-                <a href="/rss.xml" className="ds-links-list__a">
+              <li {...stylex.props(text.bl, links.item)}>
+                <a href="/rss.xml" {...stylex.props(link.listItem, link.listItemSpaced)}>
                   RSS kanál
                 </a>
-                <span className="ds-links-list__note">
-                  <span className="ds-nowrap">–&#160;odběr</span> novinek
+                <span {...stylex.props(links.note)}>
+                  <span {...stylex.props(text.nowrap)}>–&#160;odběr</span> novinek
                 </span>
               </li>
             </ul>
@@ -363,19 +460,24 @@ export default function HomePage() {
       </section>
 
       {/* Podpora – compact CTA linking to dedicated /podpora page */}
-      <section id="podpora" className="ds-section ds-section--strong">
-        <div className="ds-cta-box">
-          <div className="ds-cta-box__copy">
-            <p className="ds-eyebrow">Dobrovolná podpora</p>
-            <h2 className="ds-h2">Podpořte nezávislý výzkum</h2>
-            <p className="ds-body">
+      <section id="podpora" {...stylex.props(layout.section, layout.sectionStrong)}>
+        <div data-grid="cta-box" {...stylex.props(tile.cta)}>
+          <div {...stylex.props(tile.ctaCopy)}>
+            <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
+              Dobrovolná podpora
+            </p>
+            <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>Podpořte nezávislý výzkum</h2>
+            <p {...stylex.props(text.body)}>
               Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací, grantů ani státních
               zakázek). Pokud vám texty a analýzy dávají smysl, můžete mou práci podpořit
               dobrovolným příspěvkem.
             </p>
           </div>
-          <a href="/podpora" className="ds-btn">
-            Podpořit mou práci <span aria-hidden="true">→</span>
+          <a href="/podpora" data-grid="btn" {...stylex.props(button.primary, button.primaryCta)}>
+            Podpořit mou práci{" "}
+            <span aria-hidden="true" {...stylex.props(button.arrow)}>
+              →
+            </span>
           </a>
         </div>
       </section>

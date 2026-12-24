@@ -1,0 +1,841 @@
+/* --------------------------------------------------------------------------
+   Typographic grid visualization (screen only, forced-colors: none)
+      The rules find their elements by the names in data-grid. They stay outside layers,
+      so they win over StyleX. Activates automatically whenever GridOverlay toggles body[data-grid-enabled].
+      - Gray (z-index: 10): global 1rlh / 0.5rlh rhythm.
+      - Blue 1lh (z-index: 20): local non-1rlh rhythm, anchored to each rule's
+        exact baseline, suppressing the global gray lines inside the block.
+      - Blue dashed frame: outer 1rlh snap envelope for local-rhythm blocks & plates.
+      - Blue side center ticks: optical midpoint of closed controls without crossing text.
+      Zero layout shift, zero extra JS, zero diagnostic output in print.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --ds-grid-mask-bg: var(--bg);
+  --ds-grid-local: color-mix(in srgb, var(--b-blue) 30%, transparent);
+  --ds-grid-frame: color-mix(in srgb, var(--b-blue) 54%, transparent);
+  --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 24%, transparent);
+  --ds-grid-tick: color-mix(in srgb, var(--b-blue) 82%, transparent);
+  --ds-grid-tick-len: 6px;
+  /* Exact offset from vertical midpoint of an untrimmed line box down to the
+     alphabetic baseline for IBM Plex Sans & Mono: (ascent - |descent|) / 2 =
+     (1025 - 275) / 2000 = 0.375em (identical in both hhea and OS/2 sTypo). */
+  --ds-grid-bl-off: 0.375em;
+}
+
+/* The buttons that switch the grid on need JS */
+@media (scripting: none) {
+  [data-grid-toggle] {
+    display: none;
+  }
+}
+
+/* Keep footer links clear of the fixed grid toolbar */
+body[data-grid-enabled] [data-grid~="footer__inner"] {
+  padding-block-end: var(--v-3);
+}
+
+@media screen and (forced-colors: none) {
+  /* Match surface token so local-rhythm masks attenuate global gray lines cleanly */
+  body[data-grid-enabled]
+    :is(
+      [data-grid~="card"],
+      [data-grid~="prevnext__card"],
+      [data-grid~="tile"],
+      [data-grid~="footer-cta__card"],
+      [data-grid~="press-card"],
+      [data-grid~="press-photo"],
+      [data-grid~="payment"],
+      [data-grid~="cta-box"],
+      [data-grid~="postcard"],
+      [data-grid~="callout--elevated"],
+      [data-grid~="diagram-slider"],
+      [data-grid~="calc__kpi"],
+      [data-grid~="calc__me"],
+      [data-grid~="calc__details"]
+    ) {
+    --ds-grid-mask-bg: var(--surface-elevated);
+  }
+
+  body[data-grid-enabled]
+    :is(
+      [data-grid~="callout"]:not([data-grid~="callout--elevated"]),
+      [data-grid~="card__companion"],
+      [data-grid~="quickjump"],
+      [data-grid~="contacts"],
+      [data-grid~="toc"],
+      [data-grid~="mobile-switcher"],
+      [data-grid~="postcard__foot--muted"],
+      [data-grid~="calc__me-card"],
+      [data-grid~="calc__deck"]
+    ) {
+    --ds-grid-mask-bg: var(--surface);
+  }
+
+  body[data-grid-enabled] [data-grid~="postcard__foot"]:not([data-grid~="postcard__foot--muted"]) {
+    --ds-grid-mask-bg: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
+  }
+
+  /* 8A. Local 1lh rhythm — H1 & Hero H1 (line-height: 1.15)
+     Regime 1: @supports (text-box-trim) and (calc-size) — last baseline pinned to bottom: 0 */
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    body[data-grid-enabled] :is([data-grid~="h1"], [data-grid~="h1-hero"]) {
+      position: relative;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+    }
+
+    body[data-grid-enabled] :is([data-grid~="h1"], [data-grid~="h1-hero"])::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-size: 100% 1lh;
+      background-position: left bottom;
+    }
+
+    body[data-grid-enabled] :is([data-grid~="h1"], [data-grid~="h1-hero"])::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 -1px 0;
+      pointer-events: none;
+      z-index: 2;
+      border: 1px dashed var(--ds-grid-frame-side);
+      border-block-color: var(--ds-grid-frame);
+    }
+  }
+
+  /* Regime 2 & 3: @supports not (calc-size) — h1 everywhere and h1-hero
+     under 64em use 1.15; desktop h1-hero stays on the global 2rlh gray grid. */
+  @supports not (height: calc-size(auto, size)) {
+    body[data-grid-enabled] [data-grid~="h1"] {
+      position: relative;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+    }
+
+    body[data-grid-enabled] [data-grid~="h1"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-size: 100% 1lh;
+      background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
+    }
+
+    body[data-grid-enabled] [data-grid~="h1"]::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 -1px 0;
+      pointer-events: none;
+      z-index: 2;
+      border: 1px dashed var(--ds-grid-frame-side);
+      border-block-color: var(--ds-grid-frame);
+    }
+
+    @supports (text-box-trim: trim-both) {
+      body[data-grid-enabled] [data-grid~="h1"]::before {
+        inset: 0;
+        background-position: left bottom;
+      }
+    }
+
+    @media (width < 64em) {
+      body[data-grid-enabled] [data-grid~="h1-hero"] {
+        position: relative;
+        z-index: 20;
+        background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+      }
+
+      body[data-grid-enabled] [data-grid~="h1-hero"]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-size: 100% 1lh;
+        background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
+      }
+
+      body[data-grid-enabled] [data-grid~="h1-hero"]::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 -1px 0;
+        pointer-events: none;
+        z-index: 2;
+        border: 1px dashed var(--ds-grid-frame-side);
+        border-block-color: var(--ds-grid-frame);
+      }
+
+      @supports (text-box-trim: trim-both) {
+        body[data-grid-enabled] [data-grid~="h1-hero"]::before {
+          inset: 0;
+          background-position: left bottom;
+        }
+      }
+    }
+  }
+
+  /* 8B. Local 1lh rhythm — metadata, eyebrows & figure captions
+     (1.4 under @supports (text-box-trim) and (calc-size); without them all stay on global 1rlh). */
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="figure__caption"],
+        [data-grid~="meta"]:not([data-grid~="disclosure__summary"] *),
+        [data-grid~="eyebrow"]:not(
+          [data-grid~="calc__quota-head"],
+          [data-grid~="sidebar__group-label"]
+        )
+      ) {
+      position: relative;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+    }
+
+    /* Top-anchored (first baseline = var(--bl-lock) + 1cap = 1rlh, then +1lh per line) */
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="figure__caption"],
+        [data-grid~="meta"]:not([data-grid~="disclosure__summary"] *),
+        [data-grid~="eyebrow"]:not(
+          [data-grid~="calc__quota-head"],
+          [data-grid~="sidebar__group-label"]
+        )
+      )::before {
+      content: "";
+      position: absolute;
+      inset: var(--bl-lock) 0 0 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-size: 100% 1lh;
+      background-position: left 1cap;
+    }
+
+    /* Heading-introducing metadata/eyebrows (align-content: unsafe end): last baseline = bottom: 0,
+       including a split text.meta whose row-gap = 1lh - 1cap keeps all
+       wrapped lines on exact 1lh steps upward from bottom: 0. */
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="meta"]:not([data-grid~="disclosure__summary"] *),
+        [data-grid~="eyebrow"]:not(
+          [data-grid~="calc__quota-head"],
+          [data-grid~="sidebar__group-label"]
+        )
+      ):has(+ :is(h1, h2, h3, h4))::before {
+      inset: 0;
+      background-position: left bottom;
+    }
+
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="figure__caption"],
+        [data-grid~="meta"]:not([data-grid~="disclosure__summary"] *),
+        [data-grid~="eyebrow"]:not(
+          [data-grid~="calc__quota-head"],
+          [data-grid~="sidebar__group-label"]
+        )
+      )::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 -1px 0;
+      pointer-events: none;
+      z-index: 2;
+      border: 1px dashed var(--ds-grid-frame-side);
+      border-block-color: var(--ds-grid-frame);
+    }
+  }
+
+  /* 8C. Local 1lh rhythm — compact prose tables (tbody td 1.45 top-aligned,
+     thead th 1.35 bottom-aligned; active under @supports (calc-size), plus all
+     tables on mobile < 48em). Clip to content-box so repeating tiles never leak
+     into cell padding. */
+  @supports (height: calc-size(auto, size)) {
+    body[data-grid-enabled] [data-grid~="prose"] [data-grid~="table-wrap"][data-prose="true"] {
+      z-index: 20;
+    }
+
+    body[data-grid-enabled]
+      [data-grid~="prose"]
+      [data-grid~="table-wrap"][data-prose="true"]
+      thead
+      th {
+      background-origin: content-box;
+      background-clip: content-box;
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-size: 100% 1lh;
+      background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
+      background-repeat: repeat-y;
+    }
+
+    body[data-grid-enabled]
+      [data-grid~="prose"]
+      [data-grid~="table-wrap"][data-prose="true"]
+      tbody
+      td {
+      background-origin: content-box;
+      background-clip: content-box;
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-size: 100% 1lh;
+      background-position: left calc(0.5lh + var(--ds-grid-bl-off));
+      background-repeat: repeat-y;
+    }
+
+    @media (width < 48em) {
+      body[data-grid-enabled] [data-grid~="prose"] [data-grid~="table-wrap"] {
+        z-index: 20;
+      }
+
+      body[data-grid-enabled] [data-grid~="prose"] [data-grid~="table-wrap"] thead th {
+        background-origin: content-box;
+        background-clip: content-box;
+        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-size: 100% 1lh;
+        background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
+        background-repeat: repeat-y;
+      }
+
+      body[data-grid-enabled] [data-grid~="prose"] [data-grid~="table-wrap"] tbody td {
+        background-origin: content-box;
+        background-clip: content-box;
+        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-size: 100% 1lh;
+        background-position: left calc(0.5lh + var(--ds-grid-bl-off));
+        background-repeat: repeat-y;
+      }
+    }
+  }
+
+  /* 8D. Local 1lh rhythm — intentionally off-grid desktop sticky sidebar (1.35 / 1.4) */
+  body[data-grid-enabled] [data-grid~="sidebar__sticky"] {
+    z-index: 20;
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+  }
+
+  body[data-grid-enabled] [data-grid~="sidebar__sticky"]:not(:focus-visible) {
+    outline: 1px dashed var(--ds-grid-frame);
+    outline-offset: -1px;
+  }
+
+  body[data-grid-enabled] [data-grid~="sidebar__sticky"] [data-grid~="sidebar__group-label"] {
+    background-origin: content-box;
+    background-clip: content-box;
+    background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+    background-size: 100% 1lh;
+    background-position: left calc(0.5lh + var(--ds-grid-bl-off));
+    background-repeat: repeat-y;
+  }
+
+  /* Two-layer background clips the blue 1lh guide lines strictly to content-box
+     (no stray lines in padding) while letting background-color on :hover and
+     [aria-current="page"] keep painting the full border-box. */
+  body[data-grid-enabled] [data-grid~="sidebar__sticky"] [data-grid~="sidebar__link"] {
+    background-image:
+      linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px),
+      linear-gradient(transparent, transparent);
+    background-origin: content-box, border-box;
+    background-clip: content-box, border-box;
+    background-size:
+      100% 1lh,
+      auto;
+    background-position:
+      left calc(0.5lh + var(--ds-grid-bl-off)),
+      0 0;
+    background-repeat: repeat-y, no-repeat;
+  }
+
+  /* 8E. Return to global 1rlh grid — embedded plates (SVGs, photos, math, tables, QR).
+     No text grid inside SVGs or photos; only the outer snapped boundary.
+     figure has container-type: inline-size (its own stacking context), so lift
+     the transparent figure container to z-index: 20 while GridOverlay is active:
+     opaque plates/sliders/tabs mask gray grid lines while transparent margins and
+     the scroll hint (`figure.hint`) keep showing them. */
+  body[data-grid-enabled] [data-grid~="figure"] {
+    position: relative;
+    z-index: 20;
+  }
+
+  body[data-grid-enabled] [data-grid~="figure__frame"] {
+    position: relative;
+    z-index: 20;
+    background-color: var(--bg);
+  }
+
+  body[data-grid-enabled] [data-grid~="prose"] .katex-display {
+    position: relative;
+    z-index: 20;
+  }
+
+  /* Scrollers use inset dashed outline so the frame stays pinned during horizontal scroll */
+  body[data-grid-enabled]
+    :is(
+      [data-grid~="figure__frame"],
+      [data-grid~="prose"] [data-grid~="table-wrap"],
+      [data-grid~="prose"] .katex-display
+    ):not(:focus-visible) {
+    outline: 1px dashed var(--ds-grid-frame);
+    outline-offset: -1px;
+  }
+
+  /* Diagram control strip outer 1rlh snap envelope (keeps inner 1rlh label visible) */
+  body[data-grid-enabled] [data-grid~="diagram-controls"] {
+    position: relative;
+  }
+
+  body[data-grid-enabled] [data-grid~="diagram-controls"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    border: 1px dashed var(--ds-grid-frame-side);
+    border-block-color: var(--ds-grid-frame);
+  }
+
+  /* Photographic & artwork plates (keep flagship top rule above its banner) */
+  body[data-grid-enabled]
+    :is(
+      [data-grid~="article-banner"],
+      [data-grid~="banner-link"],
+      [data-grid~="triptych__item"],
+      [data-grid~="hero__avatar-wrap"],
+      [data-grid~="book-cover-link"],
+      [data-grid~="press-photo__picture"]
+    ) {
+    position: relative;
+    z-index: 20;
+  }
+
+  body[data-grid-enabled]
+    :is([data-grid~="hero__portrait-wrap"], [data-grid~="payment__qr-frame"]) {
+    z-index: 20;
+  }
+
+  body[data-grid-enabled]
+    :is([data-grid~="hero__portrait-wrap"], [data-grid~="hero__avatar-wrap"]) {
+    background-color: var(--ds-grid-mask-bg);
+  }
+
+  body[data-grid-enabled] [data-grid~="card--flagship"]::after {
+    z-index: 21;
+  }
+
+  body[data-grid-enabled]
+    :is(
+      [data-grid~="article-banner"],
+      [data-grid~="banner-link"],
+      [data-grid~="triptych__item"],
+      [data-grid~="hero__portrait-wrap"],
+      [data-grid~="hero__avatar-wrap"],
+      [data-grid~="book-cover-link"],
+      [data-grid~="press-photo__picture"],
+      [data-grid~="payment__qr-frame"]
+    )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    border: 1px dashed var(--ds-grid-frame-side);
+    border-block-color: var(--ds-grid-frame);
+  }
+
+  /* QR frame stays pure white in every theme; deepen --b-blue so the dashed frame
+     stays legible on #fff in dark mode too. */
+  body[data-grid-enabled] [data-grid~="payment__qr-frame"]::after {
+    --ds-grid-frame: color-mix(in srgb, var(--b-blue) 78%, #000);
+    --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 52%, transparent);
+  }
+
+  /* 8F. Closed controls — outer edges + two short side center ticks.
+     Targeted strictly by their data-grid names (never raw button, so open-text
+     triggers like the one in HeroHeading.tsx stay on open-text rhythm). */
+  body[data-grid-enabled]
+    :where(
+      [data-grid~="btn"],
+      [data-grid~="btn-outline"],
+      [data-grid~="btn-sm"],
+      [data-grid~="tile"]:has(> [data-grid~="tile__title"]:only-child),
+      [data-grid~="disclosure__summary"],
+      [data-grid~="diagram-tab"],
+      [data-grid~="diagram-preset"],
+      [data-grid~="subnav__link"],
+      [data-grid~="theme-toggle"],
+      [data-grid~="postcard__stamp"]
+    ) {
+    position: relative;
+    z-index: 20;
+  }
+
+  /* Transparent closed controls (2rlh centered over a 1rlh line) mask the global
+     gray hairline behind their label while keeping hover/active background-image
+     underlines and focus rings intact. */
+  body[data-grid-enabled] :is([data-grid~="subnav__link"], [data-grid~="btn-outline"]) {
+    background-color: var(--ds-grid-mask-bg);
+  }
+
+  body[data-grid-enabled]
+    :where(
+      [data-grid~="btn"],
+      [data-grid~="btn-outline"],
+      [data-grid~="btn-sm"],
+      [data-grid~="tile"]:has(> [data-grid~="tile__title"]:only-child),
+      [data-grid~="disclosure__summary"],
+      [data-grid~="diagram-tab"],
+      [data-grid~="diagram-preset"],
+      [data-grid~="subnav__link"],
+      [data-grid~="theme-toggle"]
+    )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    border: 1px dashed var(--ds-grid-frame-side);
+    border-block-color: var(--ds-grid-frame);
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  /* On non-clipping, borderless 1rlh-snapped controls, keep ::after at inset: 0
+     (so center ticks never shift by 1px on odd heights like 135px) and draw the
+     bottom guide separately at top: 100% directly on the global 1rlh hairline.
+     Clipping/bordered controls (diagram-tab, subnav__link, diagram-preset,
+     disclosure__summary, theme-toggle) keep their bottom edge inside ::after. */
+  body[data-grid-enabled]
+    :where(
+      [data-grid~="btn"],
+      [data-grid~="btn-outline"],
+      [data-grid~="btn-sm"],
+      [data-grid~="tile"]:has(> [data-grid~="tile__title"]:only-child)
+    )::after {
+    border-bottom-color: transparent;
+  }
+
+  body[data-grid-enabled]
+    :where(
+      [data-grid~="btn"],
+      [data-grid~="btn-outline"],
+      [data-grid~="btn-sm"],
+      [data-grid~="tile"]:has(> [data-grid~="tile__title"]:only-child)
+    )::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2;
+    border-top: 1px dashed var(--ds-grid-frame);
+  }
+
+  /* Compact preset pills have tight horizontal padding on mobile: keep ticks short (3px) */
+  body[data-grid-enabled] [data-grid~="diagram-preset"] {
+    --ds-grid-tick-len: 3px;
+  }
+
+  /* Stamp already carries its own dashed border; add only the optical center ticks */
+  body[data-grid-enabled] [data-grid~="postcard__stamp"]::after {
+    --ds-grid-tick-len: 5px;
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  /* Keep center ticks & frame legible on inverted dark/light filled buttons */
+  body[data-grid-enabled] :is([data-grid~="btn"], [data-grid~="btn-sm--active"]) {
+    --ds-grid-frame: color-mix(in srgb, var(--b-blue) 70%, var(--bg));
+    --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 45%, var(--bg));
+    --ds-grid-tick: color-mix(in srgb, var(--b-blue) 62%, var(--bg));
+  }
+
+  /* Range slider (replaced element cannot render ::after): outline + side center ticks */
+  body[data-grid-enabled] [data-grid~="range"] {
+    position: relative;
+    z-index: 20;
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  body[data-grid-enabled] [data-grid~="range"]:not(:focus-visible) {
+    outline: 1px dashed var(--ds-grid-frame-side);
+    outline-offset: -1px;
+  }
+
+  /* Interactive diagram slider cards sit above gray lines so compact 1.25 labels stay legible */
+  body[data-grid-enabled] [data-grid~="diagram-slider"] {
+    position: relative;
+    z-index: 20;
+  }
+
+  body[data-grid-enabled] [data-grid~="media-thumb"] {
+    position: relative;
+    z-index: 20;
+  }
+
+  body[data-grid-enabled] [data-grid~="media-thumb"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    border: 1px dashed var(--ds-grid-frame-side);
+    border-block-color: var(--ds-grid-frame);
+  }
+
+  /* The calculator and its postcards */
+  body[data-grid-enabled] [data-grid~="calc__me-card--highlight-pos"] {
+    --ds-grid-mask-bg: var(--calc-pos-bg);
+  }
+
+  body[data-grid-enabled] [data-grid~="calc__me-card--highlight-neg"] {
+    --ds-grid-mask-bg: var(--calc-neg-bg);
+  }
+
+  body[data-grid-enabled] [data-grid~="calc__row-detail"] {
+    --ds-grid-mask-bg: var(--surface);
+  }
+
+  body[data-grid-enabled] [data-grid~="calc__deck"] {
+    z-index: 25;
+    outline: 1px dashed var(--ds-grid-frame);
+    outline-offset: -1px;
+  }
+
+  body[data-grid-enabled]
+    :where(
+      [data-grid~="calc__deck-btn"],
+      [data-grid~="calc__mobile-chip"],
+      [data-grid~="calc__mobile-param-btn"]
+    ) {
+    position: relative;
+    z-index: 20;
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  body[data-grid-enabled]
+    :where([data-grid~="calc__seg-btn"], [data-grid~="calc__summary"], [data-grid~="pc-stepper"]) {
+    position: relative;
+    z-index: 20;
+  }
+
+  body[data-grid-enabled]
+    :where(
+      [data-grid~="calc__seg-btn"],
+      [data-grid~="calc__summary"],
+      [data-grid~="pc-stepper"]
+    )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    border: 1px dashed var(--ds-grid-frame-side);
+    border-block-color: var(--ds-grid-frame);
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  body[data-grid-enabled] :where([data-grid~="calc__seg-btn"], [data-grid~="pc-stepper"])::after {
+    border-bottom-color: transparent;
+  }
+
+  body[data-grid-enabled] :where([data-grid~="calc__seg-btn"], [data-grid~="pc-stepper"])::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2;
+    border-top: 1px dashed var(--ds-grid-frame);
+  }
+
+  body[data-grid-enabled] [data-grid~="calc__seg-btn--active"] {
+    --ds-grid-frame: color-mix(in srgb, var(--b-blue) 70%, var(--bg));
+    --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 45%, var(--bg));
+    --ds-grid-tick: color-mix(in srgb, var(--b-blue) 62%, var(--bg));
+  }
+
+  /* Local 1lh rhythm — trimmed 1.4 secondary blocks (postcard footnotes, KPI
+     labels/subtitles, source notes; matching figure__caption). */
+  @supports (text-box-trim: trim-both) and (height: calc-size(auto, size)) {
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="pc-footnote"],
+        [data-grid~="calc__kpi-label"],
+        [data-grid~="calc__kpi-sub"],
+        [data-grid~="calc__me-note"]
+      ) {
+      position: relative;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+    }
+
+    body[data-grid-enabled] [data-grid~="calc__kpi"] > [data-grid~="calc__kpi-label"] {
+      background-color: transparent;
+      background-image: linear-gradient(
+        to bottom,
+        transparent 3px,
+        color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent) 3px
+      );
+    }
+
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="pc-footnote"],
+        [data-grid~="calc__kpi-label"],
+        [data-grid~="calc__kpi-sub"],
+        [data-grid~="calc__me-note"]
+      )::before {
+      content: "";
+      position: absolute;
+      inset: var(--bl-lock) 0 0 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-size: 100% 1lh;
+      background-position: left 1cap;
+    }
+
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="pc-footnote"],
+        [data-grid~="calc__kpi-label"],
+        [data-grid~="calc__kpi-sub"],
+        [data-grid~="calc__me-note"]
+      )::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 -1px 0;
+      pointer-events: none;
+      z-index: 2;
+      border: 1px dashed var(--ds-grid-frame-side);
+      border-block-color: var(--ds-grid-frame);
+    }
+  }
+
+  /* Local 1lh rhythm — untrimmed 1.4 calculator tables, breakdown lists, steps & formulas */
+  @supports (height: calc-size(auto, size)) {
+    body[data-grid-enabled] [data-grid~="calc__table-wrap"] {
+      z-index: 20;
+    }
+
+    body[data-grid-enabled] [data-grid~="eyebrow"][data-grid~="calc__quota-head"],
+    body[data-grid-enabled] [data-grid~="calc__politician-guide"],
+    body[data-grid-enabled] [data-grid~="calc__kv-list"],
+    body[data-grid-enabled] [data-grid~="calc__steps"] {
+      position: relative;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+    }
+
+    body[data-grid-enabled] [data-grid~="calc__politician-guide"] {
+      --ds-grid-mask-bg: var(--surface);
+      outline: 1px dashed var(--ds-grid-frame);
+      outline-offset: -1px;
+    }
+
+    body[data-grid-enabled] [data-grid~="calc__formula-item"] {
+      position: relative;
+      z-index: 20;
+      outline: 1px dashed var(--ds-grid-frame);
+      outline-offset: -1px;
+    }
+
+    body[data-grid-enabled]
+      :is(
+        [data-grid~="calc__kv"] > span,
+        [data-grid~="calc__steps"] > div,
+        [data-grid~="calc__guide-intro"],
+        [data-grid~="calc__guide-scenario-text"],
+        [data-grid~="calc__formula-title"],
+        [data-grid~="calc__formula-expr"]
+      ) {
+      background-origin: content-box;
+      background-clip: content-box;
+      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-size: 100% 1lh;
+      background-position: left calc(0.5lh + var(--ds-grid-bl-off));
+      background-repeat: repeat-y;
+    }
+  }
+
+  /* Replaced <input>/<select> controls: inset outline + side center ticks */
+  body[data-grid-enabled] :where([data-grid~="input"]) {
+    position: relative;
+    z-index: 20;
+    background-image:
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
+      linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
+    background-size:
+      var(--ds-grid-tick-len) 1px,
+      var(--ds-grid-tick-len) 1px;
+    background-position:
+      left center,
+      right center;
+    background-repeat: no-repeat;
+  }
+
+  body[data-grid-enabled] :where([data-grid~="input"]):not(:focus-visible) {
+    outline: 1px dashed var(--ds-grid-frame);
+    outline-offset: -1px;
+  }
+
+  /* Calculator tables: outer dashed boundary while keeping compact rows snapped to 1rlh */
+  body[data-grid-enabled] [data-grid~="calc__table-wrap"]:not(:focus-visible) {
+    outline: 1px dashed var(--ds-grid-frame);
+    outline-offset: -1px;
+  }
+}

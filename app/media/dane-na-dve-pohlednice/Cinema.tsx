@@ -1,5 +1,6 @@
 "use client";
 
+import * as stylex from "@stylexjs/stylex";
 import Image from "next/image";
 import {
   useCallback,
@@ -10,6 +11,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { styles } from "./Cinema.styles";
 import {
   chapters,
   FPS,
@@ -20,9 +22,15 @@ import {
   sceneAt,
   timecode,
 } from "./programme";
+import { button } from "@/styles/button";
+import { link } from "@/styles/link";
+import { text } from "@/styles/text";
 
 type View = "poster" | "film" | "end" | "paper";
 const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+
+const bareButton = [button.reset, styles.bareButton];
+const barButton = [bareButton, styles.barButton, styles.underlineOnHover, styles.pressable];
 
 const SEEK_STEP = 5;
 const SEEK_PAGE_STEP = 15;
@@ -46,7 +54,7 @@ function leaveFullscreen(movie?: HTMLVideoElement | null): Promise<void> {
       // Ignore if Safari already closed native fullscreen.
     }
   }
-  if (document.fullscreenElement?.matches(".ds-cinema .film")) {
+  if (document.fullscreenElement?.matches("[data-player]")) {
     return document.exitFullscreen().catch(() => {});
   }
   return Promise.resolve();
@@ -260,11 +268,12 @@ function Controls({
 
   return (
     <>
-      <div className="rail" role="group" aria-label="Ovládání projekce">
+      <div role="group" aria-label="Ovládání projekce" {...stylex.props(styles.controls)}>
         <button
           type="button"
-          className="pause"
+          data-primary
           aria-label={paused ? "Pokračovat" : "Pozastavit"}
+          {...stylex.props(bareButton, styles.control, styles.pressable)}
           onClick={() => {
             const movie = movieRef.current;
             if (!movie) return;
@@ -278,7 +287,12 @@ function Controls({
             keepFocusInPlayer();
           }}
         >
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+            {...stylex.props(styles.controlIcon)}
+          >
             <path d={paused ? "M4 2L18 10L4 18Z" : "M4 3H8V17H4ZM12 3H16V17H12Z"} />
           </svg>
         </button>
@@ -290,7 +304,11 @@ function Controls({
           value={elapsed}
           aria-label="Čas ve filmu"
           aria-valuetext={timecode(elapsed) + " z " + timecode(duration)}
-          style={{ backgroundSize: (elapsed / duration) * 100 + "% 2px, 100% 2px" }}
+          {...stylex.props(
+            styles.seek,
+            styles.seekProgress((elapsed / duration) * 100 + "%"),
+            styles.goldFocus,
+          )}
           onPointerDown={onScrubStart}
           onPointerUp={onScrubEnd}
           onPointerCancel={onScrubEnd}
@@ -320,13 +338,19 @@ function Controls({
             }
           }}
         />
-        <output aria-live="off">
+        <output aria-live="off" {...stylex.props(styles.clock)}>
           {timecode(elapsed)} / {timecode(duration)}
         </output>
         <button
           type="button"
           aria-label="České titulky"
           aria-pressed={captions && !captionError}
+          {...stylex.props(
+            bareButton,
+            styles.control,
+            captions && !captionError && styles.controlPressed,
+            styles.pressable,
+          )}
           onClick={() => {
             onToggleCaptions();
             keepFocusInPlayer();
@@ -337,6 +361,7 @@ function Controls({
         <button
           type="button"
           aria-label={muted ? "Zapnout zvuk" : "Vypnout zvuk"}
+          {...stylex.props(bareButton, styles.control, styles.pressable)}
           onClick={() => {
             const movie = movieRef.current;
             if (movie) movie.muted = !movie.muted;
@@ -349,6 +374,7 @@ function Controls({
             stroke="currentColor"
             strokeWidth="1.65"
             aria-hidden="true"
+            {...stylex.props(styles.controlIcon)}
           >
             <path d="M3 9H7L12 5V19L7 15H3Z" />
             <path d={muted ? "M16 9L22 15M16 15L22 9" : "M15 8Q19 12 15 16M18 5Q25 12 18 19"} />
@@ -357,6 +383,7 @@ function Controls({
         <button
           type="button"
           aria-label="Přepnout celou obrazovku"
+          {...stylex.props(bareButton, styles.control, styles.pressable)}
           onClick={() => {
             const movie = movieRef.current;
             if (movie) void toggleFullscreen(movie);
@@ -369,32 +396,38 @@ function Controls({
             stroke="currentColor"
             strokeWidth="1.7"
             aria-hidden="true"
+            {...stylex.props(styles.controlIcon)}
           >
             <path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15" />
           </svg>
         </button>
       </div>
-      <div className="now">
-        <button type="button" onClick={onFinish}>
+      <div {...stylex.props(styles.bar, styles.barFilm)}>
+        <button type="button" onClick={onFinish} {...stylex.props(barButton)}>
           ← Na plakát
         </button>
-        <div className="nowScene">
-          <span className="nowTitle" aria-live="polite">
+        <div {...stylex.props(styles.now)}>
+          <span aria-live="polite" {...stylex.props(styles.nowTitle)}>
             {current.title}
           </span>
-          <span className="nowSep" aria-hidden="true">
+          <span aria-hidden="true" {...stylex.props(styles.nowSeparator)}>
             ·
           </span>
           <a
             href={current.article.href}
-            className="nowRead"
+            {...stylex.props(
+              styles.article,
+              styles.underlineOnHover,
+              styles.pressable,
+              styles.goldFocus,
+            )}
             onClick={(event) => {
               if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
                 void leaveFullscreen(movieRef.current);
               }
             }}
           >
-            <span>
+            <span {...stylex.props(styles.articleTitle)}>
               {current.article.title}
               <span aria-hidden="true">{"\u00a0→"}</span>
             </span>
@@ -451,7 +484,7 @@ export function Cinema({
         !fromEnded ||
         active === null ||
         active === document.body ||
-        Boolean(active.closest(".ds-cinema .film, .ds-cinema .note button"));
+        Boolean(active.closest("[data-player], [data-player-skip]"));
       changeView("end", { focus: focusInsidePlayer });
     },
     [changeView],
@@ -555,7 +588,7 @@ export function Cinema({
       const area = stage.current;
       if (!area) return;
       if (area.getBoundingClientRect().top < 0) area.scrollIntoView({ block: "start" });
-      const target = area.querySelector<HTMLElement>("[data-primary], .pause");
+      const target = area.querySelector<HTMLElement>("[data-primary]");
       if (!target) return;
       target.focus({ preventScroll: true });
       const rect = target.getBoundingClientRect();
@@ -652,57 +685,74 @@ export function Cinema({
   }
 
   return (
-    <div className={className ? `ds-cinema ${className}` : "ds-cinema"}>
-      <article className={view === "film" ? "hall playing" : "hall"}>
-        <div className="stage" ref={stage}>
+    <div className={`${stylex.props(styles.root).className} ${className ?? ""}`}>
+      <article {...stylex.props(styles.hall)}>
+        <div ref={stage} {...stylex.props(styles.stage)}>
           {chapters.map((item) => (
-            <span className="cue" key={item.id} id={item.id} />
+            <span key={item.id} id={item.id} {...stylex.props(styles.cue)} />
           ))}
-          <div className="art" hidden={view !== "poster"}>
+          <div
+            hidden={view !== "poster"}
+            {...stylex.props(styles.poster, view !== "poster" && styles.hidden)}
+          >
             <Image
               unoptimized
               loading="eager"
-              className="photo"
               width={1600}
               height={800}
               src={assetsBaseUrl + "/cover.webp"}
               alt="Diana drží v náručí kocoura s bílými brýlemi."
+              {...stylex.props(styles.photo)}
             />
-            <div className="credit">
-              <div className="stud">Dekonstrukce státu</div>
-              <div className="ins">uvádí</div>
-              <h1>
-                Daně <i>na dvě pohlednice</i>
+            <div {...stylex.props(styles.credit)}>
+              <div {...stylex.props(styles.studio)}>Dekonstrukce státu</div>
+              <div {...stylex.props(styles.presents)}>uvádí</div>
+              <h1 {...stylex.props(styles.title)}>
+                Daně <i {...stylex.props(styles.titleSub)}>na dvě pohlednice</i>
               </h1>
               <button
                 type="button"
-                className="launch"
                 data-primary={view === "poster" ? true : undefined}
                 onClick={() => play(selected)}
+                {...stylex.props(bareButton, styles.play, styles.pressable, stylex.defaultMarker())}
               >
-                <span className="circle">
-                  <svg viewBox="0 0 18 22" fill="currentColor" aria-hidden="true">
+                <span {...stylex.props(styles.playCircle)}>
+                  <svg
+                    viewBox="0 0 18 22"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    {...stylex.props(styles.playIcon)}
+                  >
                     <path d="M1 1L17 11L1 21Z" />
                   </svg>
                 </span>
                 <span>
-                  <span className="sr-only">
+                  <span {...stylex.props(text.srOnly)}>
                     {muted ? "Přehrát ztlumeně. " : "Přehrát se zvukem. "}
                   </span>
                   {selected?.title ?? "Sundat brýle"}
                 </span>
-                <time>
+                <time {...stylex.props(styles.time, styles.playTime)}>
                   {selected ? "od " + timecode(selected.frame / FPS) : timecode(programSeconds)}
                 </time>
               </button>
             </div>
-            <a className="exit" href="/media">
+            <a
+              href="/media"
+              {...stylex.props(
+                styles.exit,
+                styles.underlineOnHover,
+                styles.pressable,
+                styles.goldFocus,
+              )}
+            >
               <svg
                 viewBox="0 0 24 16"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.4"
                 aria-hidden="true"
+                {...stylex.props(styles.exitIcon)}
               >
                 <path d="M23 8H1.5M9 .8L1.5 8 9 15.2" />
               </svg>
@@ -710,7 +760,12 @@ export function Cinema({
             </a>
           </div>
 
-          <div className="film" tabIndex={-1} hidden={view !== "film"}>
+          <div
+            data-player
+            tabIndex={-1}
+            hidden={view !== "film"}
+            {...stylex.props(styles.film, view !== "film" && styles.hidden, stylex.defaultMarker())}
+          >
             <video
               ref={programRef}
               tabIndex={0}
@@ -721,6 +776,7 @@ export function Cinema({
               crossOrigin="anonymous"
               aria-label="Daně na dvě pohlednice"
               src={assetsBaseUrl + "/program.mp4"}
+              {...stylex.props(styles.video)}
               onLoadedMetadata={(e) => {
                 const pending = pendingSeekRef.current;
                 if (pending === null) return;
@@ -764,11 +820,11 @@ export function Cinema({
               <Image
                 unoptimized
                 loading="eager"
-                className="startCover"
                 width={1600}
                 height={800}
                 src={assetsBaseUrl + "/cover.webp"}
                 alt=""
+                {...stylex.props(styles.filmCover)}
               />
             )}
             {view === "film" && (
@@ -786,16 +842,17 @@ export function Cinema({
               />
             )}
             {captionError && (
-              <p className="captionError" role="status">
+              <p role="status" {...stylex.props(styles.captionError)}>
                 Titulky se nepodařilo načíst. Zkuste CC znovu.
               </p>
             )}
             {error && (
-              <p className="error" role="alert">
+              <p role="alert" {...stylex.props(styles.error)}>
                 Video se nepodařilo spustit.{" "}
                 <button
                   type="button"
                   onClick={() => play(sceneAt(lastKnownTimeRef.current), lastKnownTimeRef.current)}
+                  {...stylex.props(bareButton, styles.retry)}
                 >
                   Zkusit znovu
                 </button>
@@ -804,15 +861,21 @@ export function Cinema({
           </div>
 
           {view === "end" && (
-            <section className="end" tabIndex={-1} data-primary aria-label="Dvě filmové pohlednice">
-              <h2>Ze zbytku stejná sazba.</h2>
-              <div className="cards">
+            <section
+              tabIndex={-1}
+              data-primary
+              aria-label="Dvě filmové pohlednice"
+              {...stylex.props(styles.end)}
+            >
+              <h2 {...stylex.props(styles.endTitle)}>Ze zbytku stejná sazba.</h2>
+              <div {...stylex.props(styles.cards)}>
                 <Image
                   unoptimized
                   width={1120}
                   height={560}
                   alt="Člověk. Z roční mzdy odečti nezdanitelné minimum."
                   src={assetsBaseUrl + "/clovek.webp"}
+                  {...stylex.props(styles.card)}
                 />
                 <Image
                   unoptimized
@@ -820,16 +883,22 @@ export function Cinema({
                   height={560}
                   alt="Podnikání. Od tržeb odečti nákupy pro firmu, investice a vyplacené mzdy."
                   src={assetsBaseUrl + "/podnikani.webp"}
+                  {...stylex.props(styles.card)}
                 />
               </div>
-              <p>Kolik? To si odhlasujte.</p>
-              <button type="button" className="turn" onClick={() => changeView("paper")}>
+              <p {...stylex.props(styles.endText)}>Kolik? To si odhlasujte.</p>
+              <button
+                type="button"
+                onClick={() => changeView("paper")}
+                {...stylex.props(bareButton, styles.lightsOn, styles.pressable)}
+              >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.4"
                   aria-hidden="true"
+                  {...stylex.props(styles.lightsOnIcon)}
                 >
                   <circle cx="12" cy="12" r="5" />
                   <path d="M12 1V5M12 19V23M1 12H5M19 12H23M4 4L7 7M17 17L20 20M4 20L7 17M17 7L20 4" />
@@ -839,16 +908,25 @@ export function Cinema({
             </section>
           )}
           {view === "paper" && (
-            <section className="paper" tabIndex={-1} data-primary aria-label="Daňový model">
+            <section
+              tabIndex={-1}
+              data-primary
+              aria-label="Daňový model"
+              {...stylex.props(styles.paper)}
+            >
               {children}
-              <div className="paperActions">
-                <button type="button" className="ds-link" onClick={() => changeView("end")}>
+              <div {...stylex.props(styles.paperActions)}>
+                <button
+                  type="button"
+                  onClick={() => changeView("end")}
+                  {...stylex.props(styles.paperButton, link.base)}
+                >
                   Zhasnout
                 </button>
-                <a className="ds-link" href="/danova-reforma#reseni-na-dve-pohlednice">
+                <a href="/danova-reforma#reseni-na-dve-pohlednice" {...stylex.props(link.base)}>
                   Návrh reformy →
                 </a>
-                <a className="ds-link" href="/danova-reforma/implementace#kalkulacka">
+                <a href="/danova-reforma/implementace#kalkulacka" {...stylex.props(link.base)}>
                   Kalkulačka →
                 </a>
               </div>
@@ -857,61 +935,97 @@ export function Cinema({
         </div>
 
         {(view === "end" || view === "paper") && (
-          <div className="now">
-            <button type="button" onClick={poster}>
+          <div {...stylex.props(styles.bar)}>
+            <button type="button" onClick={poster} {...stylex.props(barButton)}>
               ← Na plakát
             </button>
-            <button type="button" onClick={() => play()}>
+            <button type="button" onClick={() => play()} {...stylex.props(barButton)}>
               Přehrát znovu ↻
             </button>
           </div>
         )}
 
-        <div className="programme">
-          <nav className="picks" aria-label="Přehrát od vybrané scény">
-            {chapters.map((item, index) => (
-              <a
-                key={item.id}
-                href={"#" + item.id}
-                className="reel"
-                aria-current={view === "film" && playing === item ? "true" : undefined}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-                  e.preventDefault();
-                  play(item);
-                }}
-              >
-                <span className="still">
-                  <Image
-                    unoptimized
-                    src={assetsBaseUrl + "/nahledy/" + item.id + ".webp"}
-                    alt=""
-                    width={600}
-                    height={300}
-                    style={{ objectPosition: "50% " + item.focus + "%" }}
-                  />
-                </span>
-                <span className="caption">
-                  <em aria-hidden="true">{numerals[index]}.</em>
-                  <span>
-                    <span className="sr-only">Přehrát od scény </span>
-                    {item.title}
+        <div {...stylex.props(styles.programme)}>
+          <nav
+            aria-label="Přehrát od vybrané scény"
+            {...stylex.props(styles.scenes, view === "film" && styles.scenesDuringFilm)}
+          >
+            {chapters.map((item, index) => {
+              const isCurrent = view === "film" && playing === item;
+              return (
+                <a
+                  key={item.id}
+                  href={"#" + item.id}
+                  aria-current={isCurrent ? "true" : undefined}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+                    e.preventDefault();
+                    play(item);
+                  }}
+                  {...stylex.props(
+                    styles.scene,
+                    isCurrent && styles.sceneCurrent,
+                    styles.pressable,
+                    styles.goldFocus,
+                    stylex.defaultMarker(),
+                  )}
+                >
+                  <span {...stylex.props(styles.still, isCurrent && styles.stillCurrent)}>
+                    <Image
+                      unoptimized
+                      src={assetsBaseUrl + "/nahledy/" + item.id + ".webp"}
+                      alt=""
+                      width={600}
+                      height={300}
+                      {...stylex.props(styles.stillImage, styles.stillFocus(item.focus + "%"))}
+                    />
                   </span>
-                  <time>{timecode(lengthOf(item))}</time>
-                </span>
-              </a>
-            ))}
+                  <span {...stylex.props(styles.caption, isCurrent && styles.captionCurrent)}>
+                    <em aria-hidden="true" {...stylex.props(styles.numeral)}>
+                      {numerals[index]}.
+                    </em>
+                    <span {...stylex.props(styles.sceneTitle)}>
+                      <span {...stylex.props(text.srOnly)}>Přehrát od scény </span>
+                      {item.title}
+                    </span>
+                    <time {...stylex.props(styles.time, styles.sceneLength)}>
+                      {timecode(lengthOf(item))}
+                    </time>
+                  </span>
+                </a>
+              );
+            })}
           </nav>
-          <div className="note">
-            <span>
+          <div {...stylex.props(styles.note)}>
+            <span {...stylex.props(styles.noteText)}>
               Satirický sestřih ze záběrů a&nbsp;hudby filmu <i>Až přijde kocour</i> (1963)
             </span>
             {view === "film" || view === "poster" ? (
-              <button type="button" onClick={() => finish(false)}>
+              <button
+                type="button"
+                data-player-skip
+                onClick={() => finish(false)}
+                {...stylex.props(
+                  bareButton,
+                  styles.noteAction,
+                  styles.underlineOnHover,
+                  styles.pressable,
+                )}
+              >
                 Dvě pohlednice →
               </button>
             ) : (
-              <a href="/media">Média →</a>
+              <a
+                href="/media"
+                {...stylex.props(
+                  styles.noteAction,
+                  styles.underlineOnHover,
+                  styles.pressable,
+                  styles.goldFocus,
+                )}
+              >
+                Média →
+              </a>
             )}
           </div>
         </div>

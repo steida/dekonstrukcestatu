@@ -1,0 +1,23 @@
+/* In a layer, so that StyleX can override it. */
+@import "katex/dist/katex.min.css" layer(base);
+
+/* KaTeX's own HTML gets no StyleX classes. The wrapper of display math does, see `prose.math`. */
+[data-grid~="prose"] .katex {
+  position: relative;
+  font-size: 1.02em;
+  line-height: 1;
+}
+
+/* Inline math: KaTeX struts for fractions and sub/superscripts reach past the
+   1rlh line box and would make that line taller, pushing everything after it
+   off the grid. Negative block margins on the (already inline-block, still
+   breakable) .base boxes keep them out of the line height; the glyphs only
+   use a little of the leading. */
+[data-grid~="prose"] :not(.katex-display) > .katex :is(.base, .katex-base) {
+  margin-block: -0.5em;
+}
+
+.katex-display > .katex {
+  flex-shrink: 0;
+  margin-inline: auto;
+}

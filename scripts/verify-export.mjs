@@ -273,12 +273,12 @@ function verifyFragment(rawFrag, targetIds, contextLabel, targetFileLabel) {
 }
 
 /**
- * Extract full inner HTML of every `<div class="ds-prose"...>...</div>`
- * using balanced div depth counting so nested `.table-wrap` or `.ds-code` divs never truncate the scan.
+ * Extract full inner HTML of every prose wrapper (`<div data-grid="prose"...>...</div>`)
+ * using balanced div depth counting so nested table or code divs never truncate the scan.
  */
 function extractProseBlocks(html) {
   const blocks = [];
-  const openRe = /<div\b[^>]*\bclass="[^"]*\bds-prose\b[^"]*"[^>]*>/g;
+  const openRe = /<div\b[^>]*\bdata-grid="(?:[^"]* )?prose(?: [^"]*)?"[^>]*>/g;
   const tagRe = /<\/?div\b[^>]*>/gi;
   let openMatch;
   while ((openMatch = openRe.exec(html)) !== null) {
@@ -322,6 +322,16 @@ const htmlFiles = walkFiles(OUT_DIR, [".html"]);
 const textFiles = walkFiles(OUT_DIR, [".html", ".txt", ".xml"]);
 const nextStaticDir = path.join(OUT_DIR, "_next", "static");
 const jsFiles = fs.existsSync(nextStaticDir) ? walkFiles(nextStaticDir, [".js"]) : [];
+const cssFiles = fs.existsSync(nextStaticDir) ? walkFiles(nextStaticDir, [".css"]) : [];
+// StyleX gives every declaration its own class: the one that clips marks visually hidden text.
+const hiddenClass = cssFiles
+  .map((filePath) => fs.readFileSync(filePath, "utf8").match(/\.([\w-]+)\{clip:rect\(0,0,0,0\)\}/))
+  .find(Boolean)?.[1];
+if (!hiddenClass) errors.push("Class of visually hidden text not found in the exported CSS");
+const hiddenSpanRe = new RegExp(
+  `<span\\b[^>]*\\bclass="[^"]*\\b${hiddenClass}\\b[^"]*"[^>]*>[\\s\\S]*?<\\/span>`,
+  "gi",
+);
 let checkedLinkCount = 0;
 let checkedFragmentCount = 0;
 let checkedLlmsFullFragmentCount = 0;
@@ -336,6 +346,10 @@ for (const filePath of htmlFiles) {
   const rel = path.relative(OUT_DIR, filePath);
   const content = readText(filePath);
   htmlContents.set(filePath, content);
+  // Markdown comments in capitals mark where a page inserts a component.
+  for (const [marker] of content.matchAll(/<!--\s*[A-Z][A-Z0-9_]*\s*-->/g)) {
+    errors.push(`${marker} in out/${rel} was not replaced by its page`);
+  }
   const ids = new Set();
   const duplicateIds = new Set();
   // Strip script/style bodies (keeping opening tags such as <script id="_R_">)
@@ -473,6 +487,13 @@ for (const filePath of htmlFiles) {
   if (content.includes("katex-accent")) {
     errors.push(`Rozložená diakritika v KaTeX HTML (katex-accent) v out/${rel}`);
   }
+  // Only pages that import styles/katex.css have the styles of formulas.
+  if (/class="katex\b/.test(content)) {
+    const hasStyles = [...content.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].some(
+      ([, href]) => fs.readFileSync(path.join(OUT_DIR, href), "utf8").includes(".katex-html"),
+    );
+    if (!hasStyles) errors.push(`Formulas without styles/katex.css in out/${rel}`);
+  }
 
   // 3c. Validate every JSON-LD script block parses cleanly and enforces entity invariants
   const jsonLdRe = /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
@@ -606,7 +627,7 @@ for (const filePath of htmlFiles) {
         );
       } else {
         const footerXText = footerXMatch[1]
-          .replace(/<span\b[^>]*\bclass="sr-only"[^>]*>[\s\S]*?<\/span>/gi, "")
+          .replace(hiddenSpanRe, "")
           .replace(/<[^>]+>/g, " ")
           .replace(/\s+/g, " ")
           .trim();
@@ -678,13 +699,13 @@ if (fs.existsSync(path.join(OUT_DIR, "pitva-paq.html"))) {
 const pitvaPath = path.join(OUT_DIR, "blog/zjednodusovaci-a-komplikatori/audit.html");
 if (fs.existsSync(pitvaPath)) {
   const pitva = htmlContents.get(pitvaPath);
-  if (!pitva.includes('class="table-wrap"')) {
+  if (!pitva.includes('data-grid="table-wrap"')) {
     errors.push(
-      `Expected class="table-wrap" missing in out/blog/zjednodusovaci-a-komplikatori/audit.html`,
+      `Expected data-grid="table-wrap" missing in out/blog/zjednodusovaci-a-komplikatori/audit.html`,
     );
   }
   const tableCount = (pitva.match(/<table[\s>]/g) || []).length;
-  const wrapCount = (pitva.match(/class="table-wrap"/g) || []).length;
+  const wrapCount = (pitva.match(/data-grid="table-wrap"/g) || []).length;
   if (tableCount === 0 || tableCount !== wrapCount) {
     errors.push(
       `Table wrap mismatch in out/blog/zjednodusovaci-a-komplikatori/audit.html: ${tableCount} tables vs ${wrapCount} wrappers`,
@@ -1519,8 +1540,9 @@ const sourceFiles = [
   ...walkFiles(path.join(WEB_ROOT, "content"), [".md"]),
   ...walkFiles(path.join(WEB_ROOT, "content"), [".svg"]),
   ...walkFiles(path.join(WEB_ROOT, "app"), [".tsx", ".ts"]),
-  ...walkFiles(path.join(WEB_ROOT, "components"), [".tsx"]),
+  ...walkFiles(path.join(WEB_ROOT, "components"), [".tsx", ".ts"]),
   ...walkFiles(path.join(WEB_ROOT, "lib"), [".ts"]),
+  ...walkFiles(path.join(WEB_ROOT, "styles"), [".ts"]),
 ];
 for (const filePath of sourceFiles) {
   const rel = path.relative(WEB_ROOT, filePath);
@@ -1537,7 +1559,10 @@ for (const filePath of sourceFiles) {
 const podporaHtmlPath = path.join(OUT_DIR, "podpora.html");
 if (
   fs.existsSync(podporaHtmlPath) &&
-  !fs.readFileSync(podporaHtmlPath, "utf8").includes(paymentQrSvg())
+  !fs
+    .readFileSync(podporaHtmlPath, "utf8")
+    .replace(/<svg class="[^"]*" /g, "<svg ")
+    .includes(paymentQrSvg())
 ) {
   errors.push("QR Platba SVG in out/podpora.html does not match lib/payment.ts");
 }
@@ -1872,7 +1897,7 @@ const singleParentMinWage = (children, config, macro) =>
   const implHtml = htmlContents.get(path.join(OUT_DIR, "danova-reforma/implementace.html")) ?? "";
   const expectedNetPension = String(Math.round(defaultMacro.pensionerNetLivingMonthly));
   const dockMatch = implHtml.match(
-    /<span>Důchod<span class="ds-calc__dock-long">[^<]*<\/span><\/span>(?:\s|<!-- -->)*<strong>([^<]+)<\/strong>/,
+    /<span>Důchod<span data-calc="dock-long"[^>]*>[^<]*<\/span><\/span>(?:\s|<!-- -->)*<strong[^>]*>([^<]+)<\/strong>/,
   );
   if (!dockMatch) {
     errors.push("Could not find dock pension value in out/danova-reforma/implementace.html");
@@ -1882,7 +1907,7 @@ const singleParentMinWage = (children, config, macro) =>
     );
   }
   const kpiMatch = implHtml.match(
-    /<span class="ds-calc__kpi-label">Důchod na život<\/span>(?:\s|<!-- -->)*<span class="ds-calc__kpi-val">([^<]+)<\/span>/,
+    /<span data-calc="kpi-label"[^>]*>Důchod na život<\/span>(?:\s|<!-- -->)*<span data-calc="kpi-val"[^>]*>([^<]+)<\/span>/,
   );
   if (!kpiMatch) {
     errors.push(
@@ -1996,6 +2021,44 @@ for (const rel of [
   }
 }
 
+// 19. Every style is used by its name. StyleX writes the CSS of unused styles too, and its
+// lint rule skips exported styles. To pick a style by a variable, name them all in a map.
+const codeFiles = sourceFiles
+  .filter((filePath) => /\.tsx?$/.test(filePath))
+  .map((filePath) => ({
+    filePath,
+    code: fs.readFileSync(filePath, "utf8").replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""),
+  }));
+/** What a file calls the `name` it imports from `source`. */
+const importedAs = ({ filePath, code }, source, name) => {
+  for (const [, names, from] of code.matchAll(/^import \{([^}]*)\} from "([^"]+)";/gm)) {
+    const base = from.startsWith("@/") ? WEB_ROOT : path.dirname(filePath);
+    if (path.resolve(base, from.replace(/^@\//, "")) !== source.replace(/\.tsx?$/, "")) continue;
+    const match = new RegExp(`(?:^|[\\s,])${name}(?:\\s+as\\s+(\\w+))?\\s*(?:,|$)`).exec(names);
+    if (match) return match[1] ?? name;
+  }
+  return null;
+};
+for (const file of codeFiles) {
+  for (const [, group, body] of file.code.matchAll(
+    /^(?:export )?const (\w+) = stylex\.create\(\{\n(.*?)^\}\);/gms,
+  )) {
+    const users = codeFiles
+      .map((user) => ({
+        code: user.code,
+        local: user === file ? group : importedAs(user, file.filePath, group),
+      }))
+      .filter(({ local }) => local);
+    const isUsed = (name) =>
+      users.some(({ code, local }) => new RegExp(`(?<![\\w.])${local}\\.${name}\\b`).test(code));
+    for (const [, name] of body.matchAll(/^ {2}(\w+)(?=[:,])/gm)) {
+      if (!isUsed(name)) {
+        errors.push(`Unused style ${group}.${name} in ${path.relative(WEB_ROOT, file.filePath)}`);
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error("VERIFY FAILED:");
   for (const err of errors) {
@@ -2005,5 +2068,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} HTML + ${checkedLlmsFullFragmentCount} llms-full fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} .ds-prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free, ${POLITICIAN_GUIDE_SCENARIOS.length} guide presets + s.r.o. + A20 parity invariants checked.`,
+  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} HTML + ${checkedLlmsFullFragmentCount} llms-full fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free, ${POLITICIAN_GUIDE_SCENARIOS.length} guide presets + s.r.o. + A20 parity invariants checked.`,
 );

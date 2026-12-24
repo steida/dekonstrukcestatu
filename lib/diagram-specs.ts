@@ -127,7 +127,7 @@ export const DANE_TYPOGRAFIE_DIAGRAMS: Record<DaneTypografieDiagramKey, DiagramS
     file: "schody-vs-krivka.svg",
     caption: "Schody arbitrárních prahů oproti jediné plynulé funkci.",
     description:
-      "Vlevo schody složitosti: oddělené CSS zlomy 640, 768 a 1024 px a daňové prahy 1,5 a 2 mil. Kč, kde každý skok znamená tření; 224 stran výjimek a 224 KB CSS (brotli). Vpravo jedna plynulá křivka základ × poměrⁿ od 320 do 1152 px se čtyřmi konstantami pro plynulý růst bez skoků a Daně na dvě pohlednice s minimem X a sazbou Y %; 2 pohlednice, zhruba 11 KB CSS (brotli).",
+      "Vlevo schody složitosti: oddělené CSS zlomy 640, 768 a 1024 px a daňové prahy 1,5 a 2 mil. Kč, kde každý skok znamená tření; 224 stran výjimek a 224 KB CSS (brotli). Vpravo jedna plynulá křivka základ × poměrⁿ od 320 do 1152 px se čtyřmi konstantami pro plynulý růst bez skoků a Daně na dvě pohlednice s minimem X a sazbou Y %; 2 pohlednice, zhruba 23 KB CSS (brotli).",
   },
   DIAGRAM_VYKRES: {
     file: "technicky-vykres.svg",

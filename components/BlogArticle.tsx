@@ -1,0 +1,105 @@
+import * as stylex from "@stylexjs/stylex";
+import { Fragment, type ReactNode } from "react";
+import type { DiagramSpec } from "@/lib/diagram-specs";
+import { splitArticleSegments } from "@/lib/diagrams";
+import type { DocMeta } from "@/lib/documents";
+import { renderMarkdownFile } from "@/lib/markdown";
+import { ArticleFooterCta } from "./ArticleFooterCta";
+import { ArticleHeader } from "./ArticleHeader";
+import { DiagramFigure } from "./DiagramFigure";
+import { DocRevisions } from "./DocRevisions";
+import { ArticleJsonLd } from "./JsonLd";
+import { BlogEssayNav } from "./PrevNextNav";
+import { TableOfContents } from "./TableOfContents";
+import { layout } from "@/styles/layout";
+import { prose } from "@/styles/prose";
+
+const NO_DIAGRAMS: Record<string, DiagramSpec> = {};
+const NO_EXTRAS: Readonly<Record<string, ReactNode>> = {};
+
+/** A stand-alone article of the blog, rendered from its Markdown file. */
+export async function BlogArticle({
+  doc,
+  rubric,
+  essay = true,
+  contents = true,
+  hero,
+  diagrams = NO_DIAGRAMS,
+  extras = NO_EXTRAS,
+}: {
+  doc: DocMeta;
+  rubric: string;
+  /** An essay is centered and has pull quotes. */
+  essay?: boolean;
+  /** A table of contents, if there are enough headings. */
+  contents?: boolean;
+  /** Artwork above the title. */
+  hero?: ReactNode;
+  /** Drawings by their markers in the Markdown, such as `<!-- DIAGRAM_SCHODY -->`. */
+  diagrams?: Record<string, DiagramSpec>;
+  /** Anything else by its marker. */
+  extras?: Readonly<Record<string, ReactNode>>;
+}) {
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(doc.filePath, {
+    linkifyXHandles: true,
+    essay,
+  });
+  const segments = splitArticleSegments(html, diagrams, Object.keys(extras));
+
+  return (
+    <div {...stylex.props(layout.page)}>
+      <ArticleJsonLd
+        doc={doc}
+        wordCount={wordCount}
+        breadcrumbs={[
+          { name: "Domů", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: doc.shortTitle, path: doc.url },
+        ]}
+      />
+
+      <article>
+        {hero}
+
+        <div {...stylex.props(layout.narrow)}>
+          <ArticleHeader doc={doc} rubric={rubric} readingMinutes={readingMinutes} essay={essay} />
+          {contents && <TableOfContents items={toc} essay={essay} />}
+        </div>
+
+        {segments.map((segment) => {
+          if (segment.type === "extra") {
+            return <Fragment key={segment.key}>{extras[segment.key]}</Fragment>;
+          }
+
+          if (segment.type === "diagram") {
+            return (
+              <DiagramFigure
+                key={segment.key}
+                id={segment.key}
+                anchorId={segment.anchorId}
+                svg={segment.svg}
+                description={segment.description}
+                caption={segment.caption}
+              />
+            );
+          }
+
+          return (
+            <div
+              key={segment.key}
+              data-grid="prose"
+              {...stylex.props(prose.root, layout.narrow)}
+              dangerouslySetInnerHTML={{ __html: segment.html }}
+            />
+          );
+        })}
+
+        <div {...stylex.props(layout.narrow)}>
+          <DocRevisions url={doc.url} filePath={doc.filePath} />
+          <BlogEssayNav currentUrl={doc.url} />
+          <ArticleFooterCta />
+        </div>
+      </article>
+    </div>
+  );
+}

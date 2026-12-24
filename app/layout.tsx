@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import type { ReactNode } from "react";
@@ -5,7 +6,104 @@ import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DEFAULT_OG_ALT, DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_URL } from "@/lib/documents";
-import "./design.css";
+import "./global.css";
+import { colors, fonts, sizes } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  shell: {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    minHeight: "100dvh",
+    background: colors["--bg"],
+    color: colors["--ink"],
+    fontFamily: fonts["--font-sans"],
+  },
+  main: {
+    width: "100%",
+    minWidth: 0,
+    flex: "1 1 0%",
+    outline: {
+      default: null,
+      ":focus": "none",
+    },
+  },
+  skipLink: {
+    position: {
+      default: "absolute",
+      ":focus": "fixed",
+    },
+    width: {
+      default: "1px",
+      ":focus": "auto",
+    },
+    height: {
+      default: "1px",
+      ":focus": "auto",
+    },
+    padding: {
+      default: 0,
+      ":focus": "0.5rem 1rem",
+    },
+    margin: {
+      default: "-1px",
+      ":focus": 0,
+    },
+    overflow: {
+      default: "hidden",
+      ":focus": "visible",
+    },
+    clip: {
+      default: "rect(0, 0, 0, 0)",
+      ":focus": "auto",
+    },
+    whiteSpace: {
+      default: "nowrap",
+      ":focus": "normal",
+    },
+    borderWidth: 0,
+    top: {
+      default: null,
+      ":focus": "0.5rem",
+    },
+    left: {
+      default: null,
+      ":focus": "0.5rem",
+    },
+    zIndex: {
+      default: null,
+      ":focus": 50,
+    },
+    background: {
+      default: null,
+      ":focus": colors["--ink"],
+    },
+    color: {
+      default: null,
+      ":focus": colors["--bg"],
+    },
+    fontSize: {
+      default: null,
+      ":focus": fonts["--ds-step--1"],
+    },
+    lineHeight: {
+      default: null,
+      ":focus": sizes["--v-1"],
+    },
+    fontWeight: {
+      default: null,
+      ":focus": 600,
+    },
+    backgroundColor: {
+      default: null,
+      ":active": colors["--accent"],
+    },
+    transitionDuration: {
+      default: null,
+      ":active": "0s",
+    },
+  },
+});
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"],
@@ -94,13 +192,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="ds-shell">
-        <a href="#main-content" className="skip-link">
+      <body {...stylex.props(styles.shell)}>
+        <a href="#main-content" {...stylex.props(styles.skipLink)}>
           Přeskočit na obsah
         </a>
         <Providers>
           <SiteHeader />
-          <main id="main-content" tabIndex={-1} className="ds-main">
+          <main id="main-content" tabIndex={-1} {...stylex.props(styles.main)}>
             {children}
           </main>
           <SiteFooter />

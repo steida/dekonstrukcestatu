@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DocReaderLayout } from "@/components/DocReaderLayout";
-import { ArticleJsonLd } from "@/components/JsonLd";
+import { PitvaReader } from "@/components/PitvaReader";
 import {
   getPitvaChapter,
-  getPrevNext,
-  PITVA_PAQ_ALL,
   PITVA_PAQ_CHAPTERS,
   PITVA_PAQ_ESSAY,
   PITVA_PAQ_MAIN,
 } from "@/lib/documents";
-import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -39,35 +35,16 @@ export default async function PitvaPaqChapterPage({
   const doc = getPitvaChapter(slug);
   if (!doc) notFound();
 
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(doc.filePath);
-  const { prev, next } = getPrevNext(PITVA_PAQ_ALL, doc.url);
-
   return (
-    <>
-      <ArticleJsonLd
-        doc={doc}
-        type="ScholarlyArticle"
-        wordCount={wordCount}
-        breadcrumbs={[
-          { name: "Domů", path: "/" },
-          { name: "Blog", path: "/blog" },
-          { name: PITVA_PAQ_ESSAY.shortTitle, path: PITVA_PAQ_ESSAY.url },
-          { name: "Hlavní forenzní syntéza", path: PITVA_PAQ_MAIN.url },
-          { name: `${doc.code} – ${doc.shortTitle}`, path: doc.url },
-        ]}
-      />
-      <DocReaderLayout
-        sectionKey="pitva"
-        seriesLabel="Blog · Chytřejší daně (PAQ, CVF a IDEA)"
-        sidebarTitle="Fact-checky & pitvy"
-        sidebarItems={PITVA_PAQ_ALL}
-        currentDoc={doc}
-        html={html}
-        toc={toc}
-        readingMinutes={readingMinutes}
-        prev={prev}
-        next={next}
-      />
-    </>
+    <PitvaReader
+      doc={doc}
+      type="ScholarlyArticle"
+      parents={[
+        { name: PITVA_PAQ_ESSAY.shortTitle, path: PITVA_PAQ_ESSAY.url },
+        { name: "Hlavní forenzní syntéza", path: PITVA_PAQ_MAIN.url },
+      ]}
+      name={`${doc.code} – ${doc.shortTitle}`}
+      seriesLabel="Blog · Chytřejší daně (PAQ, CVF a IDEA)"
+    />
   );
 }

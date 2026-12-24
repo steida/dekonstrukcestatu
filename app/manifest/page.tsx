@@ -1,9 +1,29 @@
+import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { BottomNav } from "@/components/BottomNav";
 import { DocRevisions } from "@/components/DocRevisions";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { PageHeader } from "@/components/PageHeader";
 import { getStaticPageMeta } from "@/lib/documents";
 import { buildPageMetadata } from "@/lib/metadata";
+import { layout, ruled } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { meta } from "@/styles/meta";
+import { prose } from "@/styles/prose";
+import { text } from "@/styles/text";
+import { tile } from "@/styles/tile";
+import { colors, sizes } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  breadcrumb: { marginBlockEnd: sizes["--v-1"] },
+  quote: {
+    paddingInlineStart: "1rem",
+    borderLeftWidth: "2px",
+    borderLeftStyle: "solid",
+    borderLeftColor: colors["--accent"],
+    fontStyle: "italic",
+  },
+});
 
 const MANIFEST_META = getStaticPageMeta("/manifest");
 
@@ -21,7 +41,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ManifestPage() {
   return (
-    <div className="ds-page">
+    <div {...stylex.props(layout.page)}>
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
@@ -39,42 +59,54 @@ export default function ManifestPage() {
         })}
       />
 
-      <article className="ds-narrow">
-        <nav aria-label="Drobečková navigace" className="ds-breadcrumb ds-meta no-print">
-          <a href="/" className="ds-title-link">
+      <article {...stylex.props(layout.narrow)}>
+        <nav
+          aria-label="Drobečková navigace"
+          data-grid="meta"
+          data-print="none"
+          {...stylex.props(text.meta, styles.breadcrumb)}
+        >
+          <a href="/" {...stylex.props(link.title)}>
             Domů
           </a>
-          <span aria-hidden="true">/</span>
-          <span className="ds-meta__muted">Manifest</span>
+          <span aria-hidden="true" {...stylex.props(meta.separator)}>
+            /
+          </span>
+          <span {...stylex.props(text.metaMuted)}>Manifest</span>
         </nav>
 
-        <header className="ds-page-head">
-          <p className="ds-eyebrow">Programový text · Návrh&#160;·&#160;2020</p>
-          <h1 className="ds-h1">Manifest dekonstrukce státu (návrh)</h1>
-          <p className="ds-body ds-page-head__quote">
+        <PageHeader
+          eyebrow={<>Programový text · Návrh&#160;·&#160;2020</>}
+          title="Manifest dekonstrukce státu (návrh)"
+        >
+          <p {...stylex.props(text.body, text.bodyPageHead, styles.quote)}>
             „První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny 🙃.“
           </p>
-        </header>
+        </PageHeader>
 
         {/* Subtle editorial draft notice */}
-        <aside aria-label="Poznámka k verzi textu" className="ds-callout">
-          <p className="ds-small">
-            <strong>Pracovní návrh:</strong> Toto je původní verze Manifestu napsaná na první
-            dobrou. Momentálně je zmrazená, protože ji chci upravit celou najednou na základě
-            poznámek a debat z posledních let.
+        <aside
+          aria-label="Poznámka k verzi textu"
+          data-grid="callout"
+          {...stylex.props(tile.callout)}
+        >
+          <p {...stylex.props(text.small)}>
+            <strong {...stylex.props(text.strong)}>Pracovní návrh:</strong> Toto je původní verze
+            Manifestu napsaná na první dobrou. Momentálně je zmrazená, protože ji chci upravit celou
+            najednou na základě poznámek a debat z posledních let.
           </p>
         </aside>
 
-        <div className="ds-prose">
-          <h2>Problém</h2>
-          <p>
+        <div data-grid="prose" {...stylex.props(prose.root)}>
+          <h2 {...stylex.props(ruled.top, prose.h2, prose.first, prose.h2First)}>Problém</h2>
+          <p {...stylex.props(prose.p)}>
             Máme problém. Ten problém je složitost státu. Stát se stal postupem času tak složitým,
             že je prakticky nemožné jej řídit prostřednictvím voleb. Jeden hlas nemůže rozhodnout o
             téměř nekonečném množství otázek týkajících se státu. Občané mají různé představy o tom,
             co by stát měl dělat a jak, ale v současném uspořádání státu neexistuje způsob, jak tyto
             představy převést do skutečných rozhodnutí.
           </p>
-          <p>
+          <p {...stylex.props(prose.p)}>
             Teorie říká, že politické strany nabízí řešení, a občané si dle toho vybírají, koho
             volit. Praxe je taková, že řešení - volební programy - nikdo pořádně nepíše, protože to
             je vzhledem k složitosti státu sisyfovská práce. A je to ještě horší. Politici, kteří
@@ -89,8 +121,8 @@ export default function ManifestPage() {
             jak volí, na stát jako by to nemělo žádný vliv.
           </p>
 
-          <h3>Čí je to vina</h3>
-          <p>
+          <h3 {...stylex.props(prose.h3)}>Čí je to vina</h3>
+          <p {...stylex.props(prose.p)}>
             Je snadné vinit politiky, a skoro vždy je i za co, ale politici nejsou primární příčinou
             nefunkčnosti státu. Tou je politika, ne politici. Politici jsou jen produkty politiky.
             Výroba politiků začíná už na samotném začátku, při rozhodnutí každého jednoho člověka,
@@ -105,8 +137,8 @@ export default function ManifestPage() {
             - nemají problém kdykoliv se vyjádřit k čemukoli.
           </p>
 
-          <h3>Co (vše) stát je</h3>
-          <p>
+          <h3 {...stylex.props(prose.h3)}>Co (vše) stát je</h3>
+          <p {...stylex.props(prose.p)}>
             Jeden slovenský básník kdysi napsal: &quot;Ještě nemáš tolik tužeb, kolik stát připravil
             ti služeb.&quot; Byla to óda na komunismus, který se dle básníka dokázal postarat o
             všechny lidské potřeby, čímž si básník ospravedlňoval právo komunistického státu o všem
@@ -126,8 +158,8 @@ export default function ManifestPage() {
             mohou zakládat další firmy (aby bylo hodně míst), a nikdo v Česku nemá jejich seznam.
           </p>
 
-          <h3>Komu stát patří</h3>
-          <p>
+          <h3 {...stylex.props(prose.h3)}>Komu stát patří</h3>
+          <p {...stylex.props(prose.p)}>
             Vlastnictví je definováno jako tzv. &quot;panství nad věcí&quot;, tedy možnost s danou
             věcí nějak nakládat. Proto třeba Měsíc nepatří nikomu, protože s ním nikdo nemůže
             nakládat (zatím). Než jsem začal zkoumat stát, žil jsem v domění, že stát patří občanům,
@@ -138,7 +170,7 @@ export default function ManifestPage() {
             jedním hlasem hozeným do urny. Připomínám, že na tom hlasu (volebním lístku) je seznam
             lidí, které většinou volič vůbec nezná. Lidí, kteří mají za voliče rozhodovat o všem.
           </p>
-          <p>
+          <p {...stylex.props(prose.p)}>
             Pokud tedy stát nepatří občanům, komu patří? Stát patří těm lidem, kteří s ním
             nakládají. To jsou politici, úředníci, a další tzv. &quot;členové státu&quot;. Na tomto
             místě bych rád zdůraznil, že politici, ač teoreticky stojící na vrcholu pyramidy moci,
@@ -150,8 +182,8 @@ export default function ManifestPage() {
             nepřineslo a zkrácení také ne.
           </p>
 
-          <h3>Kdo státu vládne</h3>
-          <p>
+          <h3 {...stylex.props(prose.h3)}>Kdo státu vládne</h3>
+          <p {...stylex.props(prose.p)}>
             Pokud státu nevládnou občané ani politici, kdo státu vládne? Zjednodušeně řečeno, stát
             si vládne sám. Konkrétně státu vládnou ti jeho členové, kteří jsou ve svých funkcích
             zpravidla déle než politici, a díky tomu doopravdy vědí, protože vědět mohou, jak stát
@@ -161,8 +193,8 @@ export default function ManifestPage() {
             státu doopravdy vládnou, se kontrolují sami.
           </p>
 
-          <h3>Proč se stát nevyvíjí</h3>
-          <p>
+          <h3 {...stylex.props(prose.h3)}>Proč se stát nevyvíjí</h3>
+          <p {...stylex.props(prose.p)}>
             Zatímco počet agend státu stále narůstá, agendy samotné se nevyvíjí. Vládci státu nemají
             motivaci cokoliv měnit, protože proč? Byla by to obtížná a riziková práce, za kterou je
             nikdo finančně nepochválí (platové tabulky), a kde naopak hrozí, že se něco udělá
@@ -170,7 +202,7 @@ export default function ManifestPage() {
             podruhé. Projde to posté, a nikoho už ani nenapadne, že by to šlo dělat jinak, čímž se
             riziko pracné a nebezpečné změny sníží skoro až k nule.
           </p>
-          <p>
+          <p {...stylex.props(prose.p)}>
             Že stát nefunguje, nebo funguje nějak podezřele divně, je dnes zřejmé už skoro každému,
             avšak každý si to vysvětluje jinak. Etatisté chtějí stát posílit, aby fungoval (pomáhal)
             lépe, anarchisté naopak oslabit, aby fungoval (škodil) méně. Jak jsme si však ukázali,
@@ -178,7 +210,7 @@ export default function ManifestPage() {
             vnějších podnětů - reality. Co nereaguje na podněty, to se nevyvíjí. Stát je zmrazená
             evoluce. Ani to hloupé střídání času není EU parlament schopen zrušit.
           </p>
-          <p>
+          <p {...stylex.props(prose.p)}>
             Někdo by mohl namítnout, že stát se vyvíjí, protože počet agend státu stále narůstá, ale
             to je omyl. Roste kvantita, ne kvalita státu, ta naopak stále upadá, protože způsob,
             jakým občané stát ovládají, se nemění. Jeden volební hlas na stále větší počet
@@ -190,11 +222,13 @@ export default function ManifestPage() {
             tento text píšu, že lze zvrátit.
           </p>
 
-          <h2>Řešení</h2>
-          <blockquote>
-            <p>Existuje vize, která by dokázala lidi sjednotit?</p>
+          <h2 {...stylex.props(ruled.top, prose.h2)}>Řešení</h2>
+          <blockquote {...stylex.props(prose.quote)}>
+            <p {...stylex.props(prose.p, prose.first, prose.last)}>
+              Existuje vize, která by dokázala lidi sjednotit?
+            </p>
           </blockquote>
-          <p>
+          <p {...stylex.props(prose.p, prose.afterQuote)}>
             Na první pohled to vypadá jako nemožný cíl. Levice proti pravici. Kolektivisté proti
             individualistům. Etatisté proti anarchistům. Dva nesmiřitelné tábory držící se navzájem
             v klinči. Co jeden prosadí, druhý zruší. Nikdy se navzájem nepochopí. Mojí hypotézou je,
@@ -203,7 +237,7 @@ export default function ManifestPage() {
             jiném politika není, ale mohla by být, kdyby kormidlo nebylo jedno, ale bylo bych jich
             mnoho.
           </p>
-          <p>
+          <p {...stylex.props(prose.p)}>
             Dekonstrukce státu si neklade za cíl odpověď na otázku, co by stát měl či neměl dělat,
             ani jak vysoké by měly být daně, protože shoda není v daném systému možná. Stát se stal
             příliš složitým, tak složitým, že to skoro vylučuje diskuzi. Píšu skoro, protože věřím,
@@ -211,7 +245,7 @@ export default function ManifestPage() {
             který nám přerostl přes hlavy. Dekonstrukce státu se snaží popsat problém, a navrhnout
             řešení, na kterém by se shodli i ti, kteří se jinak neshodnou skoro na ničem.
           </p>
-          <p>
+          <p {...stylex.props(prose.p)}>
             Řešením je dekonstrukce státu do menších částí, z nichž každá se transformuje na
             akciovou společnost, od které každý občan dostane jednu akcii, aby mohl vykonávat svá
             akcionářská práva. Jinými slovy, aby občané stát mohli skutečně vlastnit, a aby občané
@@ -220,7 +254,7 @@ export default function ManifestPage() {
             tématech, které se mohou konat kdykoliv se občané (akcionáři konkrétní části státu)
             usnesou.
           </p>
-          <p>
+          <p {...stylex.props(prose.p)}>
             Budoucí politici již nebudou muset předstírat, že rozumí všemu. Bude úplně stačit, pokud
             budou rozumět tomu, do čeho kandidují. Schopní lidé se nebudou politice už (tolik)
             vyhýbat, protože ta bude nabízet daleko lepší uplatnění. Představte si akciové
@@ -230,8 +264,8 @@ export default function ManifestPage() {
             akcie lesů s voliči myslivci za akcie silnic, aby každého hlas měl větší váhu v těch
             tématech, kterým konkrétní člověk rozumí.
           </p>
-          <p>Je to ambiciózní myšlenka, avšak zcela realizovatelná.</p>
-          <p>
+          <p {...stylex.props(prose.p)}>Je to ambiciózní myšlenka, avšak zcela realizovatelná.</p>
+          <p {...stylex.props(prose.p)}>
             Stát nelze dekonstruovat celý hned, to ani náhodou, na to jde o příliš velkou změnu.
             Nejlepší by bylo začít s něčím malým, na čem by si občané vlastnictví a vládnutí státu
             vyzkoušeli a osvojili. Třeba Pražský hrad. Komu Pražský hrad patří, a komu by měl
@@ -244,14 +278,16 @@ export default function ManifestPage() {
             akciové společnosti Pražský hrad hlasovat.
           </p>
 
-          <h2 id="listarna">Listárna</h2>
-          <blockquote>
-            <p>
+          <h2 id="listarna" {...stylex.props(ruled.top, prose.h2)}>
+            Listárna
+          </h2>
+          <blockquote {...stylex.props(prose.quote)}>
+            <p {...stylex.props(prose.p, prose.first, prose.last)}>
               Myšlenka je to nádherná, ale aby to fungovalo, musela by být většina populace
               inteligentní.
             </p>
           </blockquote>
-          <p>
+          <p {...stylex.props(prose.p, prose.afterQuote)}>
             Dekonstrukce státu volby zjednodušuje. Místo rozhodování jedním hlasem o všem, občané by
             rozhodovali jen o těch tématech, která je zajímají, a pokud člověka něco zajímá, tak
             tomu zpravidla i lépe rozumí. V těch případech, kdy občana dané téma (akciovka)
@@ -259,10 +295,12 @@ export default function ManifestPage() {
             politickou stranu.
           </p>
 
-          <blockquote>
-            <p>Bylo by možné „akcii“ prodat a co děti narození po rozdělení?</p>
+          <blockquote {...stylex.props(prose.quote)}>
+            <p {...stylex.props(prose.p, prose.first, prose.last)}>
+              Bylo by možné „akcii“ prodat a co děti narození po rozdělení?
+            </p>
           </blockquote>
-          <p>
+          <p {...stylex.props(prose.p, prose.afterQuote)}>
             Děti narození po rozdělení dědí od rodičů. Děti bez rodičů by dostaly akcie státu až po
             dosažení plnoletosti. Co se týká prodeje akcií, ano, ale ne hned. Jako první je třeba,
             aby se občané s dekonstrukcí státu sžili. Aby si to vyzkoušeli a ošahali. Prostě aby
@@ -273,13 +311,13 @@ export default function ManifestPage() {
             státu však zárukou nemoudrého nakládání se státem je.
           </p>
 
-          <blockquote>
-            <p>
+          <blockquote {...stylex.props(prose.quote)}>
+            <p {...stylex.props(prose.p, prose.first, prose.last)}>
               Copak volit, to umíme. A jak by to dopadlo? Stejně jako to dopadá teď. Volení zástupci
               jsou obrázkem svých voličů.
             </p>
           </blockquote>
-          <p>
+          <p {...stylex.props(prose.p, prose.afterQuote)}>
             Je rozdíl volit univerzální politiky (brouky Pytlíky) a volit jedince s konkrétním
             programem. Lépe se to i kontroluje. A pokud akcionáři zvolí špatně, členy představenstva
             lze odvolat. Nemusí se kvůli tomu svolávat volby celého státu. Dekonstrukce státu je
@@ -287,10 +325,10 @@ export default function ManifestPage() {
             x let.
           </p>
 
-          <blockquote>
-            <p>Tohle je privatizace státu!</p>
+          <blockquote {...stylex.props(prose.quote)}>
+            <p {...stylex.props(prose.p, prose.first, prose.last)}>Tohle je privatizace státu!</p>
           </blockquote>
-          <p>
+          <p {...stylex.props(prose.p, prose.afterQuote)}>
             No to záleží, jak definujete slovo &quot;privatizace&quot;. Pokud to slovo ve vás
             vzbuzuje odpor, patrně proto, že nějaký darebák ukradl kus státu lidem, rád bych
             zdůraznil, že dekonstrukce státu je vracení &quot;ukradeného&quot; lidem zpět, protože
@@ -298,13 +336,13 @@ export default function ManifestPage() {
             i &quot;restituce&quot; mají negativní konotace, a ani to by nebylo přesné.
           </p>
 
-          <blockquote>
-            <p>
+          <blockquote {...stylex.props(prose.quote)}>
+            <p {...stylex.props(prose.p, prose.first, prose.last)}>
               Zpřesním - kuponová privatizace :) Podle manifestu by tam docházelo ke směně
               vlastnictví mezi občany. Ten model je velmi obdobný.
             </p>
           </blockquote>
-          <p>
+          <p {...stylex.props(prose.p, prose.afterQuote)}>
             Kuponovka byla speciální formou privatizace, při které se stát musel co nejrychleji
             zbavit státního majetku, protože jakmile se povolilo soukromé vlastnictví, tak si
             babišové a další agenti STB začali okamžitě stát rozkrádat pro sebe. Připomínám, že
@@ -319,18 +357,22 @@ export default function ManifestPage() {
             zjistí, co stát vlastně je, co ze státu vlastně mají, a co s tím vším vlastně dělat.
           </p>
 
-          <hr />
+          <hr {...stylex.props(prose.hr)} />
 
-          <p>
-            <strong>TODO:</strong>
+          <p {...stylex.props(prose.p)}>
+            <strong {...stylex.props(prose.strong)}>TODO:</strong>
           </p>
-          <ul>
-            <li>Problémy, které můžeme předvídat.</li>
-            <li>Institucionální ukotvení.</li>
-            <li>Priority dekonstrukce.</li>
-            <li>Je dekonstrukce vždy nutná? (alternativy dekonstrukce)</li>
-            <li>Software a gamifikace.</li>
-            <li>Co patří do manifestu a co ne (vyžaduje další výzkum).</li>
+          <ul {...stylex.props(prose.ul, prose.last)}>
+            <li {...stylex.props(prose.li, prose.ulItem)}>Problémy, které můžeme předvídat.</li>
+            <li {...stylex.props(prose.li, prose.ulItem)}>Institucionální ukotvení.</li>
+            <li {...stylex.props(prose.li, prose.ulItem)}>Priority dekonstrukce.</li>
+            <li {...stylex.props(prose.li, prose.ulItem)}>
+              Je dekonstrukce vždy nutná? (alternativy dekonstrukce)
+            </li>
+            <li {...stylex.props(prose.li, prose.ulItem)}>Software a gamifikace.</li>
+            <li {...stylex.props(prose.li, prose.ulItem)}>
+              Co patří do manifestu a co ne (vyžaduje další výzkum).
+            </li>
           </ul>
         </div>
 

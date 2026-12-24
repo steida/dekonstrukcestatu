@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { Fragment, type ReactNode } from "react";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
@@ -6,6 +7,7 @@ import { Cz } from "@/components/Cz";
 import { DanoveTokyDiagram } from "@/components/DanoveTokyDiagram";
 import { DocRevisions } from "@/components/DocRevisions";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
+import { NavTile } from "@/components/NavTile";
 import { TaxReformCalculator } from "@/components/TaxReformCalculator";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import {
@@ -25,6 +27,45 @@ import { buildStaticPageMetadata } from "@/lib/metadata";
 import { getGithubFileHistoryUrl, getRevisionsForUrl, GITHUB_REPO_URL } from "@/lib/revisions";
 import { MACRO_2026 } from "@/lib/tax-reform-model";
 import { getModelSourceMeta } from "@/lib/tax-reform-model/source-code";
+import { calcSection } from "@/styles/calcSection";
+import { layout, ruled } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { list } from "@/styles/list";
+import { prose } from "@/styles/prose";
+import { text } from "@/styles/text";
+import { tile } from "@/styles/tile";
+import { colors, fonts, media, sizes } from "@/styles/tokens.stylex";
+import type { Styles } from "@/styles/types";
+
+const styles = stylex.create({
+  lead: {
+    maxWidth: sizes["--ds-measure"],
+    fontSize: fonts["--ds-step-0"],
+    color: colors["--ink"],
+    marginBlock: sizes["--v-1"],
+  },
+  // The sticky header is taller on phones.
+  paragraphAnchor: {
+    scrollMarginTop: {
+      default: sizes["--v-2"],
+      [media.belowMd]: sizes["--v-3"],
+    },
+  },
+  section: { marginBlockStart: sizes["--v-2"] },
+  sectionTitle: { minWidth: 0 },
+  roadmapItem: {
+    paddingBlockStart: {
+      default: null,
+      ":first-child": 0,
+    },
+  },
+  roadmapItemBeforeNav: {
+    paddingBlockEnd: {
+      default: null,
+      ":last-child": 0,
+    },
+  },
+});
 
 const PAGE_META = getStaticPageMeta("/danova-reforma/implementace");
 
@@ -63,7 +104,14 @@ function isSpacedIntroList(items: readonly (readonly InlineNode[])[]): boolean {
   return totalChars / items.length > SPACED_LIST_MIN_AVG_CHARS;
 }
 
-function renderInlineJsx(nodes: readonly InlineNode[], inProse = false): ReactNode[] {
+interface InlineStyles {
+  strong?: Styles;
+  link?: Styles;
+}
+
+const PROSE_INLINE: InlineStyles = { strong: prose.strong, link: prose.link };
+
+function renderInlineJsx(nodes: readonly InlineNode[], inline: InlineStyles = {}): ReactNode[] {
   let offset = 0;
   return nodes.map((node) => {
     const pos = offset;
@@ -74,7 +122,7 @@ function renderInlineJsx(nodes: readonly InlineNode[], inProse = false): ReactNo
     offset += node.text.length;
     if (node.type === "strong") {
       return (
-        <strong key={`strong-${pos}`} className={node.mono ? "ds-mono" : undefined}>
+        <strong key={`strong-${pos}`} {...stylex.props(inline.strong, node.mono && text.mono)}>
           {node.text}
         </strong>
       );
@@ -89,7 +137,7 @@ function renderInlineJsx(nodes: readonly InlineNode[], inProse = false): ReactNo
         href={node.href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        className={inProse ? undefined : "ds-link"}
+        {...stylex.props(link.base, inline.link)}
       >
         {node.text}
       </a>
@@ -97,11 +145,21 @@ function renderInlineJsx(nodes: readonly InlineNode[], inProse = false): ReactNo
   });
 }
 
-function renderIntroBlockJsx(block: IntroBlock): ReactNode {
+const renderIntroBlockJsx = (
+  block: IntroBlock,
+  index: number,
+  blocks: readonly IntroBlock[],
+): ReactNode => {
+  const isFirst = index === 0;
+  const edges = [isFirst && prose.first, index === blocks.length - 1 && prose.last];
   if (block.type === "h2") {
     return (
-      <h2 key={block.id} id={block.id}>
-        {renderInlineJsx(block.nodes, true)}
+      <h2
+        key={block.id}
+        id={block.id}
+        {...stylex.props(ruled.top, prose.h2, edges, isFirst && prose.h2First)}
+      >
+        {renderInlineJsx(block.nodes, PROSE_INLINE)}
       </h2>
     );
   }
@@ -110,33 +168,38 @@ function renderIntroBlockJsx(block: IntroBlock): ReactNode {
       <p
         key={block.id ?? `p-${inlineNodesText(block.nodes)}`}
         id={block.id}
-        className={block.id ? "ds-section-anchor" : undefined}
+        {...stylex.props(prose.p, edges, block.id !== undefined && styles.paragraphAnchor)}
       >
-        {renderInlineJsx(block.nodes, true)}
+        {renderInlineJsx(block.nodes, PROSE_INLINE)}
       </p>
     );
   }
-  const listClassName = isSpacedIntroList(block.items) ? "ds-list--spaced" : undefined;
-  if (block.type === "ul") {
-    return (
-      <ul key={`ul-${inlineNodesText(block.items[0] ?? [])}`} className={listClassName}>
-        {block.items.map((item) => (
-          <li key={inlineNodesText(item)}>{renderInlineJsx(item, true)}</li>
-        ))}
-      </ul>
-    );
-  }
+  const List = block.type;
+  const isSpaced = isSpacedIntroList(block.items);
   return (
-    <ol key={`ol-${inlineNodesText(block.items[0] ?? [])}`} className={listClassName}>
-      {block.items.map((item) => (
-        <li key={inlineNodesText(item)}>{renderInlineJsx(item, true)}</li>
+    <List
+      key={`${block.type}-${inlineNodesText(block.items[0] ?? [])}`}
+      {...stylex.props(block.type === "ul" ? prose.ul : prose.ol, edges)}
+    >
+      {block.items.map((item, itemIndex) => (
+        <li
+          key={inlineNodesText(item)}
+          {...stylex.props(
+            prose.li,
+            block.type === "ul" ? prose.ulItem : prose.olItem,
+            isSpaced && itemIndex > 0 && prose.lineBefore,
+          )}
+        >
+          {renderInlineJsx(item, PROSE_INLINE)}
+        </li>
       ))}
-    </ol>
+    </List>
   );
-}
+};
 
 export default function ImplementacePage() {
   const modelMeta = getModelSourceMeta();
+  const hasRevisions = getRevisionsForUrl(PAGE_META.url).length > 0;
   const {
     rubric,
     lead,
@@ -153,7 +216,7 @@ export default function ImplementacePage() {
   const roadmapRange = `01–${String(roadmapItems.length).padStart(2, "0")}`;
 
   const page = (
-    <div className="ds-page">
+    <div {...stylex.props(layout.page)}>
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
@@ -180,29 +243,35 @@ export default function ImplementacePage() {
       <TaxSubNav active="implementace" />
 
       <article>
-        <div className="ds-narrow">
+        <div {...stylex.props(layout.narrow)}>
           <ArticleHeader
             rubric={rubric}
-            title={PAGE_META.title}
-            isoDate={PAGE_META.isoDate}
-            modifiedIsoDate={PAGE_META.modifiedIsoDate}
-            revisionsHref={getRevisionsForUrl(PAGE_META.url).length > 0 ? "#zmeny" : undefined}
+            doc={PAGE_META}
             readingMinutes={getImplementaceReadingMinutes()}
           />
 
-          <p className="ds-spec-lead ds-bl">{renderInlineJsx(lead)}</p>
+          <p {...stylex.props(text.bl, styles.lead)}>{renderInlineJsx(lead)}</p>
 
-          <div className="ds-prose">{leadBlocks.map((block) => renderIntroBlockJsx(block))}</div>
+          <div data-grid="prose" {...stylex.props(prose.root)}>
+            {leadBlocks.map(renderIntroBlockJsx)}
+          </div>
 
           <TaxReformCalculator
             modelMeta={modelMeta}
-            postcardsIntro={<Cz>{renderInlineJsx(postcardsIntro)}</Cz>}
-            postcardsBridge={<Cz>{renderInlineJsx(postcardsBridge)}</Cz>}
+            postcardsIntro={
+              <Cz>{renderInlineJsx(postcardsIntro, { link: calcSection.belowDock })}</Cz>
+            }
+            postcardsBridge={
+              <Cz>{renderInlineJsx(postcardsBridge, { link: calcSection.belowDock })}</Cz>
+            }
             politicalRealityHeading={politicalRealityHeading}
             politicalRealityNote={
               <Cz>
                 {politicalRealityParagraphs.map((para) => (
-                  <p key={inlineNodesText(para)} className="ds-body ds-calc__reality-p">
+                  <p
+                    key={inlineNodesText(para)}
+                    {...stylex.props(text.body, text.bodyInk, text.paragraph)}
+                  >
                     {renderInlineJsx(para)}
                   </p>
                 ))}
@@ -211,16 +280,18 @@ export default function ImplementacePage() {
           />
         </div>
 
-        <section id="srovnani-toku" className="ds-section ds-impl-section ds-section-anchor">
-          <div className="ds-narrow">
-            <div className="ds-impl-section-head">
-              <h2 className="ds-h2">Kam tečou daně</h2>
-              <span className="ds-meta">{TODAY_TOTAL_MLD_LABEL}</span>
+        <section id="srovnani-toku" {...stylex.props(layout.sectionAnchor, styles.section)}>
+          <div {...stylex.props(layout.narrow)}>
+            <div {...stylex.props(ruled.top, calcSection.implHead)}>
+              <h2 {...stylex.props(text.h2, styles.sectionTitle)}>Kam tečou daně</h2>
+              <span data-grid="meta" {...stylex.props(text.meta)}>
+                {TODAY_TOTAL_MLD_LABEL}
+              </span>
             </div>
-            <p className="ds-body">
+            <p {...stylex.props(text.body)}>
               Diagram ukazuje výchozí pětadvacítky (v cílovém stavu bez důchodové daně
               Y&nbsp;26&nbsp;% kvůli orientační 50mld.{" "}
-              <a href="#proc-duchodova-dan-k-nule" className="ds-link">
+              <a href="#proc-duchodova-dan-k-nule" {...stylex.props(link.base)}>
                 záchranné síti
               </a>
               ) – táhla výše ho nemění.
@@ -233,26 +304,43 @@ export default function ImplementacePage() {
           />
         </section>
 
-        <div className="ds-narrow">
+        <div {...stylex.props(layout.narrow)}>
           <section
             id="otazky"
             aria-labelledby="otazky-heading"
-            className="ds-section ds-impl-section ds-section-anchor"
+            {...stylex.props(layout.sectionAnchor, styles.section)}
           >
-            <div className="ds-impl-section-head">
-              <h2 id="otazky-heading" className="ds-h2">
+            <div {...stylex.props(ruled.top, calcSection.implHead)}>
+              <h2 id="otazky-heading" {...stylex.props(text.h2, styles.sectionTitle)}>
                 {faqHeading}
               </h2>
             </div>
 
-            <div className="ds-prose">
-              {faqItems.map((item) => (
+            <div data-grid="prose" {...stylex.props(prose.root)}>
+              {faqItems.map((item, itemIndex) => (
                 <Fragment key={item.id}>
-                  <h3 id={item.id} className="ds-section-anchor">
+                  <h3
+                    id={item.id}
+                    {...stylex.props(
+                      prose.h3,
+                      itemIndex === 0 && prose.first,
+                      layout.sectionAnchor,
+                    )}
+                  >
                     {item.question}
                   </h3>
-                  {item.paragraphs.map((para) => (
-                    <p key={inlineNodesText(para)}>{renderInlineJsx(para, true)}</p>
+                  {item.paragraphs.map((para, paraIndex) => (
+                    <p
+                      key={inlineNodesText(para)}
+                      {...stylex.props(
+                        prose.p,
+                        itemIndex === faqItems.length - 1 &&
+                          paraIndex === item.paragraphs.length - 1 &&
+                          prose.last,
+                      )}
+                    >
+                      {renderInlineJsx(para, PROSE_INLINE)}
+                    </p>
                   ))}
                 </Fragment>
               ))}
@@ -262,33 +350,46 @@ export default function ImplementacePage() {
           <section
             id="co-zbyva-doresit"
             aria-labelledby="co-zbyva-doresit-heading"
-            className="ds-section ds-impl-section ds-section-anchor"
+            {...stylex.props(layout.sectionAnchor, styles.section)}
           >
-            <div className="ds-impl-section-head">
-              <h2 id="co-zbyva-doresit-heading" className="ds-h2">
+            <div {...stylex.props(ruled.top, calcSection.implHead)}>
+              <h2 id="co-zbyva-doresit-heading" {...stylex.props(text.h2, styles.sectionTitle)}>
                 {roadmapHeading}
               </h2>
-              <span className="ds-meta">{roadmapRange}</span>
+              <span data-grid="meta" {...stylex.props(text.meta)}>
+                {roadmapRange}
+              </span>
             </div>
 
             {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none */}
-            <ol role="list" className="ds-stream ds-stream--no-top">
+            <ol role="list" {...stylex.props(list.stream, list.streamNoTop, list.streamPlainEnd)}>
               {roadmapItems.map((item) => (
-                <li key={item.code} id={item.id} className="ds-numbered-item">
-                  <span className="ds-numbered-item__num ds-bl">{item.code}</span>
-                  <div className="ds-numbered-item__body">
+                <li
+                  key={item.code}
+                  id={item.id}
+                  {...stylex.props(
+                    list.numberedItem,
+                    styles.roadmapItem,
+                    !hasRevisions && styles.roadmapItemBeforeNav,
+                  )}
+                >
+                  <span {...stylex.props(text.bl, list.numberedItemNum)}>{item.code}</span>
+                  <div {...stylex.props(list.numberedItemBody)}>
                     {ROADMAP_LEGACY_ANCHORS[item.id]?.map((legacyId) => (
                       <span
                         key={legacyId}
                         id={legacyId}
-                        className="ds-section-anchor"
+                        {...stylex.props(layout.sectionAnchor, layout.anchorSpan)}
                         aria-hidden="true"
                       />
                     ))}
-                    <h3 className="ds-h3">{item.title}</h3>
+                    <h3 {...stylex.props(text.h3)}>{item.title}</h3>
                     {item.paragraphs.map((para) => (
-                      <p key={inlineNodesText(para)} className="ds-body">
-                        {renderInlineJsx(para)}
+                      <p
+                        key={inlineNodesText(para)}
+                        {...stylex.props(text.body, list.numberedItemText)}
+                      >
+                        {renderInlineJsx(para, { strong: text.strong })}
                       </p>
                     ))}
                   </div>
@@ -320,54 +421,49 @@ export default function ImplementacePage() {
           />
 
           {/* Cross-navigation within the tax reform and related essays */}
-          <nav aria-label="Pokračujte hlouběji" className="ds-continuation no-print">
-            <p className="ds-eyebrow ds-eyebrow--muted">Pokračujte hlouběji</p>
-            <div className="ds-tile-grid ds-tile-grid--2">
-              <a href="/danova-reforma/doplneni" className="ds-tile">
-                <div className="ds-eyebrow">Doplnění #1–#10</div>
-                <div className="ds-tile__title ds-bl">
-                  <span aria-hidden="true">←</span>&#160;Zpřesnění a odpovědi z diskuse
-                </div>
-              </a>
+          <nav
+            aria-label="Pokračujte hlouběji"
+            data-print="none"
+            {...stylex.props(layout.continuation)}
+          >
+            <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+              Pokračujte hlouběji
+            </p>
+            <div {...stylex.props(tile.grid, tile.grid2)}>
+              <NavTile href="/danova-reforma/doplneni" eyebrow="Doplnění #1–#10">
+                <span aria-hidden="true">←</span>&#160;Zpřesnění a odpovědi z diskuse
+              </NavTile>
 
-              <a href="/danova-reforma/vyzkum" className="ds-tile">
-                <div className="ds-eyebrow">
-                  {VYZKUM_HR_STUDIES.length}&#160;podkladových studií
-                </div>
-                <div className="ds-tile__title ds-bl">
-                  Výzkum Hall–Rabushka (01–
-                  {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
-                  <span aria-hidden="true">→</span>
-                </div>
-              </a>
+              <NavTile
+                href="/danova-reforma/vyzkum"
+                eyebrow={<>{VYZKUM_HR_STUDIES.length}&#160;podkladových studií</>}
+              >
+                Výzkum Hall–Rabushka (01–
+                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
+                <span aria-hidden="true">→</span>
+              </NavTile>
 
-              <a href="/blog/proc-stat-dani-uz-zdanene" className="ds-tile">
-                <div className="ds-eyebrow">Esej · Princip Jednou</div>
-                <div className="ds-tile__title ds-bl">
-                  Proč stát daní už zdaněné?&#160;<span aria-hidden="true">→</span>
-                </div>
-              </a>
+              <NavTile href="/blog/proc-stat-dani-uz-zdanene" eyebrow="Esej · Princip Jednou">
+                Proč stát daní už zdaněné?&#160;<span aria-hidden="true">→</span>
+              </NavTile>
 
-              <a href="/blog/milionarska-dan-chudym-nepomaha-co-tedy" className="ds-tile">
-                <div className="ds-eyebrow">Esej · Pětadvacítky</div>
-                <div className="ds-tile__title ds-bl">
-                  Milionářská daň chudým nepomáhá. Co tedy?&#160;<span aria-hidden="true">→</span>
-                </div>
-              </a>
+              <NavTile
+                href="/blog/milionarska-dan-chudym-nepomaha-co-tedy"
+                eyebrow="Esej · Pětadvacítky"
+              >
+                Milionářská daň chudým nepomáhá. Co tedy?&#160;<span aria-hidden="true">→</span>
+              </NavTile>
 
-              <a href="/blog/dane-typografie-a-maly-princ" className="ds-tile">
-                <div className="ds-eyebrow">Esej · Design &amp; stát</div>
-                <div className="ds-tile__title ds-bl">
-                  Daně, typografie a Malý princ&#160;<span aria-hidden="true">→</span>
-                </div>
-              </a>
+              <NavTile
+                href="/blog/dane-typografie-a-maly-princ"
+                eyebrow={<>Esej · Design &amp; stát</>}
+              >
+                Daně, typografie a Malý princ&#160;<span aria-hidden="true">→</span>
+              </NavTile>
 
-              <a href="/blog/dekonstrukce-statu-vs-chytrejsi-dane" className="ds-tile">
-                <div className="ds-eyebrow">Srovnání</div>
-                <div className="ds-tile__title ds-bl">
-                  Dekonstrukce státu vs. Chytřejší daně&#160;<span aria-hidden="true">→</span>
-                </div>
-              </a>
+              <NavTile href="/blog/dekonstrukce-statu-vs-chytrejsi-dane" eyebrow="Srovnání">
+                Dekonstrukce státu vs. Chytřejší daně&#160;<span aria-hidden="true">→</span>
+              </NavTile>
             </div>
           </nav>
 

@@ -5,6 +5,7 @@ import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { Cinema } from "./Cinema";
+import { styles } from "./Cinema.styles";
 
 const baskervville = Baskervville({
   subsets: ["latin", "latin-ext"],
@@ -19,7 +20,7 @@ export const metadata = buildStaticPageMetadata(film);
 export default function FilmPage() {
   return (
     <>
-      <style>{`html,.ds-shell{--cinema-bg:#090909;background:var(--cinema-bg)}.ds-header,.ds-footer{display:none}body{padding-top:0}`}</style>
+      <style>{`html,body{--cinema-bg:#090909;background:var(--cinema-bg)}body>header,body>footer{display:none}body{padding-top:0}`}</style>
       <BreadcrumbJsonLd
         items={[
           { name: "Domů", path: "/" },
@@ -28,7 +29,7 @@ export default function FilmPage() {
         ]}
       />
       <Cinema className={baskervville.variable} assetsBaseUrl={CINEMA_ASSETS}>
-        <TwoPostcards />
+        <TwoPostcards style={styles.paperPostcards} />
       </Cinema>
     </>
   );

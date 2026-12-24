@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import {
   cloneElement,
   createElement,
@@ -7,17 +8,18 @@ import {
   type ReactNode,
 } from "react";
 import { czechNbsp, hyphenWordParts } from "@/lib/czech-typography";
+import { text } from "@/styles/text";
 
 // Text inside these elements is kept verbatim.
 const VERBATIM = new Set(["code", "pre", "kbd", "samp", "script", "style", "svg"]);
 
 /**
  * Czech non-breaking spaces and dashes, and hyphenated words kept whole in a
- * .ds-nowrap span (see hyphenWordParts). English parts (lang="en") keep
+ * nowrap span (see hyphenWordParts). English parts (lang="en") keep
  * their hyphens breakable.
  */
-const typeset = (text: string, english: boolean): ReactNode => {
-  const spaced = czechNbsp(text);
+const typeset = (value: string, english: boolean): ReactNode => {
+  const spaced = czechNbsp(value);
   if (english) return spaced;
   const parts = hyphenWordParts(spaced);
   if (parts.length === 1 && typeof parts[0] === "string") return parts[0];
@@ -31,17 +33,22 @@ const typeset = (text: string, english: boolean): ReactNode => {
     offset += part.word.length;
     return createElement(
       "span",
-      { key: `${pos}-${part.word}`, className: part.className },
+      {
+        key: `${pos}-${part.word}`,
+        ...stylex.props(part.isLong ? text.nowrapMd : text.nowrap),
+      },
       part.word,
     );
   });
 };
 
+const NOWRAP = new Set([text.nowrap, text.nowrapMd].map((style) => stylex.props(style).className));
+
 /**
  * Applies Czech typography (see typeset) to every text node of hand-written
  * JSX, recursively. Adjacent string children are merged first so
  * Prettier patterns like `a{" "}<a>` (" a" + " ") stay in one string and
- * get the non-breaking space. Runs on the server, so it ships no JS.
+ * get the non-breaking space. Ships no JS, except in client components.
  */
 const cz = (node: ReactNode, english = false): ReactNode => {
   if (typeof node === "string") return typeset(node, english);
@@ -65,11 +72,11 @@ const cz = (node: ReactNode, english = false): ReactNode => {
     flush();
     return out;
   }
-  // A nested <Cz> typesets its own children, and a .ds-nowrap span is done;
+  // A nested <Cz> typesets its own children, and a nowrap span is done;
   // going into either would wrap the same word twice.
   if (
     isValidElement<{ className?: string }>(node) &&
-    (node.type === Cz || String(node.props.className ?? "").startsWith("ds-nowrap"))
+    (node.type === Cz || (node.props.className && NOWRAP.has(node.props.className)))
   ) {
     return node;
   }

@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
@@ -6,6 +7,7 @@ import { Cz } from "@/components/Cz";
 import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { DocRevisions } from "@/components/DocRevisions";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { NavTile } from "@/components/NavTile";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { TwoPostcards } from "@/components/TwoPostcards";
@@ -19,7 +21,40 @@ import {
 } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
-import { getRevisionsForUrl } from "@/lib/revisions";
+import { layout } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { prose } from "@/styles/prose";
+import { text } from "@/styles/text";
+import { tile } from "@/styles/tile";
+import { colors, media, sizes } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  // The image height follows the banner width in whole grid lines.
+  banner: {
+    containerType: "inline-size",
+    marginBlockEnd: sizes["--v-1"],
+    background: colors["--cover-bg"],
+    overflow: "hidden",
+  },
+  bannerImage: {
+    width: "100%",
+    height: "round(nearest, 40cqi, 1rlh)",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: colors["--border-strong"],
+    objectFit: "cover",
+    objectPosition: "center",
+    // The light raster cover glares on the dark background.
+    filter: {
+      default: null,
+      ":is(.dark *)": "brightness(0.85)",
+      "@media (prefers-color-scheme: dark)": {
+        ":is(:root:not(.light) *)": "brightness(0.85)",
+      },
+      [media.print]: "none !important",
+    },
+  },
+});
 
 const RELATED_BLOG_DOCS = [
   DANOVA_PASMA_DOC,
@@ -40,10 +75,8 @@ export default async function DanovaReformaPage() {
   if (parts.length !== 2) throw new Error("Expected exactly one TWO_POSTCARDS marker");
   const [htmlBefore, htmlAfter] = parts;
 
-  const hasRevisions = getRevisionsForUrl(DANOVA_REFORMA_DOC.url).length > 0;
-
   const page = (
-    <div className="ds-page">
+    <div {...stylex.props(layout.page)}>
       <ArticleJsonLd
         doc={DANOVA_REFORMA_DOC}
         wordCount={wordCount}
@@ -55,8 +88,8 @@ export default async function DanovaReformaPage() {
 
       <TaxSubNav active="clanek" />
 
-      <article className="ds-narrow">
-        <div className="ds-article-banner">
+      <article {...stylex.props(layout.narrow)}>
+        <div data-grid="article-banner" {...stylex.props(styles.banner)}>
           <Image
             src="/images/danova-reforma-header.webp"
             alt="Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici"
@@ -64,72 +97,92 @@ export default async function DanovaReformaPage() {
             height={640}
             loading="eager"
             fetchPriority="high"
-            className="ds-article-banner__img"
+            {...stylex.props(styles.bannerImage)}
           />
         </div>
 
         <ArticleHeader
           rubric="Čistý model"
-          title={DANOVA_REFORMA_DOC.title}
-          lead={<DanovaReformaLead />}
-          isoDate={DANOVA_REFORMA_DOC.isoDate}
-          modifiedIsoDate={DANOVA_REFORMA_DOC.modifiedIsoDate}
-          revisionsHref={hasRevisions ? "#zmeny" : undefined}
+          doc={DANOVA_REFORMA_DOC}
+          lead={<DanovaReformaLead strongStyle={text.bodyInk} />}
           readingMinutes={readingMinutes}
         />
 
         <TableOfContents items={toc} />
 
-        <div className="ds-prose" dangerouslySetInnerHTML={{ __html: htmlBefore }} />
+        <div
+          data-grid="prose"
+          {...stylex.props(prose.root)}
+          dangerouslySetInnerHTML={{ __html: htmlBefore }}
+        />
 
         <TwoPostcards />
 
-        {htmlAfter && <div className="ds-prose" dangerouslySetInnerHTML={{ __html: htmlAfter }} />}
+        {htmlAfter && (
+          <div
+            data-grid="prose"
+            {...stylex.props(prose.root)}
+            dangerouslySetInnerHTML={{ __html: htmlAfter }}
+          />
+        )}
 
-        <aside aria-label="Implementace pro Česko" className="ds-callout no-print">
-          <p className="ds-body">
-            <strong>A jak tohle provést v praxi v Česku (uvnitř EU)?</strong> Tento článek drží
-            čistý model; živé pohlednice, kalkulačku sedmi čísel pro rok 2026 i zbývající právní a
-            technické body najdete na stránce{" "}
-            <a href="/danova-reforma/implementace" className="ds-link">
+        <aside
+          aria-label="Implementace pro Česko"
+          data-grid="callout"
+          data-print="none"
+          {...stylex.props(tile.callout)}
+        >
+          <p {...stylex.props(text.body)}>
+            <strong {...stylex.props(text.strong)}>
+              A jak tohle provést v praxi v Česku (uvnitř EU)?
+            </strong>{" "}
+            Tento článek drží čistý model; živé pohlednice, kalkulačku sedmi čísel pro rok 2026 i
+            zbývající právní a technické body najdete na stránce{" "}
+            <a href="/danova-reforma/implementace" {...stylex.props(link.base)}>
               Implementace pro Česko <span aria-hidden="true">→</span>
             </a>
           </p>
         </aside>
 
         {/* Continuation links */}
-        <nav aria-label="Pokračujte hlouběji" className="ds-continuation no-print">
-          <p className="ds-eyebrow">Pokračujte hlouběji</p>
-          <div className="ds-tile-grid ds-tile-grid--2">
-            <a href="/danova-reforma/doplneni" className="ds-tile">
-              <div className="ds-eyebrow">Doplnění #1–#10</div>
-              <div className="ds-tile__title ds-bl">
-                Odpovědi na námitky z diskuse&#160;<span aria-hidden="true">→</span>
-              </div>
-            </a>
+        <nav
+          aria-label="Pokračujte hlouběji"
+          data-print="none"
+          {...stylex.props(layout.continuation)}
+        >
+          <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
+            Pokračujte hlouběji
+          </p>
+          <div {...stylex.props(tile.grid, tile.grid2)}>
+            <NavTile href="/danova-reforma/doplneni" eyebrow="Doplnění #1–#10">
+              Odpovědi na námitky z diskuse&#160;<span aria-hidden="true">→</span>
+            </NavTile>
 
-            <a href="/danova-reforma/vyzkum" className="ds-tile">
-              <div className="ds-eyebrow">{VYZKUM_HR_STUDIES.length} podkladových studií</div>
-              <div className="ds-tile__title ds-bl">
-                Výzkum Hall–Rabushka (01–
-                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
-                <span aria-hidden="true">→</span>
-              </div>
-            </a>
+            <NavTile
+              href="/danova-reforma/vyzkum"
+              eyebrow={<>{VYZKUM_HR_STUDIES.length} podkladových studií</>}
+            >
+              Výzkum Hall–Rabushka (01–
+              {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
+              <span aria-hidden="true">→</span>
+            </NavTile>
           </div>
         </nav>
 
         {/* Related blog essays */}
-        <nav aria-label="Související na blogu" className="ds-continuation no-print">
-          <p className="ds-eyebrow">Související na blogu</p>
-          <div className="ds-tile-grid ds-tile-grid--2">
+        <nav
+          aria-label="Související na blogu"
+          data-print="none"
+          {...stylex.props(layout.continuation)}
+        >
+          <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
+            Související na blogu
+          </p>
+          <div {...stylex.props(tile.grid, tile.grid2)}>
             {RELATED_BLOG_DOCS.map((doc) => (
-              <a key={doc.url} href={doc.url} className="ds-tile">
-                <div className="ds-eyebrow">{doc.category}</div>
-                <div className="ds-tile__title ds-bl">
-                  {doc.shortTitle}&#160;<span aria-hidden="true">→</span>
-                </div>
-              </a>
+              <NavTile key={doc.url} href={doc.url} eyebrow={doc.category}>
+                {doc.shortTitle}&#160;<span aria-hidden="true">→</span>
+              </NavTile>
             ))}
           </div>
         </nav>

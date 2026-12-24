@@ -1,15 +1,126 @@
 "use client";
 
-import {
-  type ChangeEvent,
-  type FC,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import * as stylex from "@stylexjs/stylex";
+import { type FC, useCallback, useEffect, useRef, useState } from "react";
+import { createProgressionPlot, fmtPct, type Proposal, r2 } from "@/lib/progression";
 import { Cz } from "./Cz";
+import { DiagramNotes } from "./DiagramNotes";
+import { Bead, DiagramRules, PercentGrid, plotCss, PlotWash, ZeroFloor } from "./ProgressionPlot";
+import { useProgressionCurve } from "./useProgressionCurve";
+import { selected } from "@/styles/button";
+import { figure } from "@/styles/figure";
+import { layout } from "@/styles/layout";
+import { text } from "@/styles/text";
+import { colors, fonts, media, supports } from "@/styles/tokens.stylex";
+
+const NARROW_SLIDER = "@container (inline-size < 21.5rem)";
+
+const styles = stylex.create({
+  // Browsers without calc-size() reserve whole rows here instead of `figure.controls` snapping.
+  controls: {
+    minHeight: {
+      default: null,
+      [supports.noCalcSize]: {
+        "@media (width < 23.4em)": "10rlh",
+        "@media (23.4em <= width < 24.7em)": "8rlh",
+        "@media (24.7em <= width < 40em)": "7rlh",
+        "@media (40em <= width < 49.5em)": "5rlh",
+        "@media (width >= 49.5em)": "4rlh",
+      },
+    },
+  },
+  sliders: {
+    maxWidth: "100%",
+    display: "grid",
+    gridTemplateColumns: { default: "1fr", [media.sm]: "repeat(2, minmax(0, 1fr))" },
+    gap: { default: "0.35rem", [media.sm]: "0.45rem" },
+    marginBottom: { default: "0.35rem", [media.sm]: "0.45rem" },
+  },
+  slider: {
+    containerType: "inline-size",
+    display: "flex",
+    flexDirection: "column",
+    gap: { default: "0.25rem", [media.sm]: "0.35rem" },
+    minWidth: 0,
+    padding: { default: "0.42rem 0.5rem 0.45rem", [media.sm]: "0.5rem 0.65rem 0.55rem" },
+    borderWidth: "1.5px",
+    borderStyle: "solid",
+    borderColor: colors["--border-strong"],
+    background: colors["--surface-elevated"],
+  },
+  sliderHead: {
+    display: "flex",
+    flexDirection: { default: null, [NARROW_SLIDER]: "column" },
+    flexWrap: "wrap",
+    alignItems: { default: "baseline", [NARROW_SLIDER]: "flex-start" },
+    justifyContent: "space-between",
+    gap: { default: "0.15rem 0.5rem", [NARROW_SLIDER]: "0.1rem" },
+  },
+  sliderLabel: {
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 700,
+    letterSpacing: "0.04em",
+    textTransform: "uppercase",
+    lineHeight: 1.25,
+    color: colors["--ink-muted"],
+  },
+  sliderValue: {
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 700,
+    lineHeight: 1.25,
+    color: colors["--b-blue"],
+    whiteSpace: "nowrap",
+    fontVariantNumeric: "tabular-nums",
+  },
+  sliderBounds: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: "0.5rem",
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: 1.2,
+    color: colors["--ink-faint"],
+  },
+  presets: {
+    maxWidth: "100%",
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "0.4rem",
+  },
+  preset: {
+    flex: { default: null, [media.belowSm]: "1 1 auto" },
+    padding: { default: "0.32rem 0.28rem", [media.sm]: "0.3rem 0.6rem" },
+    borderWidth: "1.5px",
+    borderStyle: "solid",
+    background: colors["--surface-elevated"],
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 600,
+    lineHeight: 1.25,
+    textAlign: "center",
+    cursor: "pointer",
+    transition: "border-color 160ms ease, background-color 160ms ease, color 160ms ease",
+  },
+  presetIdle: {
+    borderColor: {
+      default: colors["--border-strong"],
+      ":active": colors["--b-blue"],
+      [media.hover]: { ":hover": colors["--ink"], ":active": colors["--b-blue"] },
+    },
+    backgroundColor: { default: null, ":active": colors["--b-blue-tint"] },
+    color: { default: colors["--ink"], ":active": colors["--b-blue"] },
+    transitionDuration: { default: null, ":active": "0s" },
+  },
+  presetActive: {
+    borderColor: { default: colors["--b-blue"], [media.forcedColors]: "Highlight" },
+    background: colors["--surface"],
+    color: colors["--b-blue"],
+  },
+});
 
 export interface HristeProgreseDiagramProps {
   id: string;
@@ -32,16 +143,16 @@ const PRESETS: readonly Preset[] = [
 ];
 
 // Plot geometry (viewBox 1600×640, matching all other Bauhaus diagrams)
-const X0 = 118.0;
-const X1 = 1056.0;
-const Y0 = 532.0;
-const Y_TOP = 128.0; // 70 %
-const Y_MAX_PCT = 70.0;
-const INC_MAX = 2_000_000.0; // 2 mil. Kč / rok
-const LOG_SHIFT = 200_000.0;
-const LOG_DENOM = Math.log(1 + INC_MAX / LOG_SHIFT);
+const INC_MAX = 2_000_000; // 2 mil. Kč / rok
 
-const Y_GRID_TICKS = [0, 10, 20, 30, 40, 50, 60, 70] as const;
+const PLOT = createProgressionPlot({
+  y0: 532,
+  maxIncome: INC_MAX,
+  logShift: 200_000,
+  periodsPerYear: 1,
+  incomes: [100_000, 200_000, 400_000, 800_000],
+});
+const { x0: X0, x1: X1, y0: Y0, yTop: Y_TOP, sx, sy, pctOf } = PLOT;
 
 const X_TICKS = [
   { inc: 100_000, label: "100 tis.", key: false },
@@ -60,63 +171,8 @@ const STORY_POINTS = [
 
 const MORPH_MS = 550;
 
-function r2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
-function sx(inc: number): number {
-  return r2(X0 + ((X1 - X0) * Math.log(1 + inc / LOG_SHIFT)) / LOG_DENOM);
-}
-
-function sy(pct: number): number {
-  return r2(Y0 - (pct / Y_MAX_PCT) * (Y0 - Y_TOP));
-}
-
-function effPct(inc: number, xYear: number, yRate: number): number {
-  if (xYear <= 0) return yRate;
-  if (inc <= xYear) return 0;
-  return yRate * (1 - xYear / inc);
-}
-
 function taxCzk(inc: number, xYear: number, yRate: number): number {
   return Math.max(0, ((inc - xYear) * yRate) / 100);
-}
-
-function buildCurvePath(
-  xYear: number,
-  yRate: number,
-): {
-  line: string;
-  area: string;
-} {
-  const samples = new Set<number>([0, 100_000, 200_000, 400_000, 800_000, INC_MAX]);
-  if (xYear > 0) {
-    samples.add(xYear);
-    for (let k = 1; k <= 16; k++) {
-      const v = xYear * (1 + (k / 16) * 1.4);
-      if (v <= INC_MAX) samples.add(v);
-    }
-  }
-  for (let i = 1; i <= 96; i++) {
-    const t = i / 96;
-    const inc = LOG_SHIFT * (Math.exp(t * LOG_DENOM) - 1);
-    samples.add(inc);
-  }
-  const sorted = Array.from(samples).toSorted((a, b) => a - b);
-  const pts = sorted.map((inc) => ({
-    x: sx(inc),
-    y: sy(effPct(inc, xYear, yRate)),
-  }));
-  const line = pts
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-    .join(" ");
-  const area = `${line} L ${X1.toFixed(1)},${Y0.toFixed(1)} L ${X0.toFixed(1)},${Y0.toFixed(1)} Z`;
-  return { line, area };
-}
-
-function fmtPct(v: number): string {
-  const tenths = Math.round(Number((v * 10).toFixed(8)));
-  return `${(tenths / 10).toFixed(1).replace(".", ",")} %`;
 }
 
 function fmtIntSpace(n: number): string {
@@ -134,9 +190,8 @@ function fmtXValue(xYear: number): string {
   return `${Math.round(xYear / 1000)} tis. Kč/rok`;
 }
 
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
+/** The article's concrete example. */
+const INITIAL: Proposal = { xYear: 200_000, yRate: 50 };
 
 export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
   id,
@@ -148,44 +203,24 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
   const rangeYId = `${id}-range-y`;
   const washId = `${id}-blue-wash`;
 
-  // Default to the article's concrete example: X = 200 000 Kč/rok, Y = 50 %
-  const [targetParams, setTargetParams] = useState<{
-    xYear: number;
-    yRate: number;
-  }>({ xYear: 200_000, yRate: 50 });
-  const [animParams, setAnimParams] = useState<{
-    xYear: number;
-    yRate: number;
-  }>({ xYear: 200_000, yRate: 50 });
-  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
-  const [isMorphing, setIsMorphing] = useState<boolean>(false);
+  const [targetParams, setTargetParams] = useState(INITIAL);
+  const targetParamsRef = useRef(targetParams);
+  const {
+    proposal: animParams,
+    geometry: curveGeometry,
+    isMorphing,
+    figureRef,
+    beadRef,
+    jumpTo,
+    morphTo,
+  } = useProgressionCurve(PLOT, INITIAL, MORPH_MS);
 
-  const figureRef = useRef<HTMLElement | null>(null);
-  const beadRef = useRef<SVGGElement | null>(null);
   const rangeXRef = useRef<HTMLInputElement | null>(null);
   const rangeYRef = useRef<HTMLInputElement | null>(null);
-  const targetParamsRef = useRef(targetParams);
-  const currentParamsRef = useRef(animParams);
-  const rafRef = useRef<number | null>(null);
 
-  const curveGeometry = useMemo(
-    () => buildCurvePath(animParams.xYear, animParams.yRate),
-    [animParams.xYear, animParams.yRate],
-  );
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
+  const setTarget = useCallback((next: Proposal) => {
+    targetParamsRef.current = next;
+    setTargetParams(next);
   }, []);
 
   // Range thumbs move natively before hydration or across Firefox reload – adopt DOM values on mount
@@ -196,154 +231,21 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
     const cur = targetParamsRef.current;
     if (x === cur.xYear && y === cur.yRate) return;
     const next = { xYear: x, yRate: y };
-    targetParamsRef.current = next;
-    currentParamsRef.current = next;
-    setTargetParams(next);
-    setAnimParams(next);
-  }, []);
+    setTarget(next);
+    jumpTo(next);
+  }, [jumpTo, setTarget]);
 
-  // Continuous Bauhaus bead gliding smoothly along the live curve (paused off-screen)
-  useEffect(() => {
-    const el = beadRef.current;
-    if (reducedMotion) {
-      if (el) el.style.opacity = "0";
-      return;
-    }
-    let rafId: number | null = null;
-    let inView = true;
-    const BEAD_PERIOD_MS = 7500;
-    const startTs = performance.now();
+  const handleRange = (part: Partial<Proposal>) => {
+    const next = { ...targetParamsRef.current, ...part };
+    setTarget(next);
+    jumpTo(next);
+  };
 
-    const tick = (now: number) => {
-      if (!inView) {
-        rafId = null;
-        return;
-      }
-      const node = beadRef.current;
-      if (node) {
-        const t = ((now - startTs) % BEAD_PERIOD_MS) / BEAD_PERIOD_MS;
-        const { xYear, yRate } = currentParamsRef.current;
-        const inc = LOG_SHIFT * (Math.exp(t * LOG_DENOM) - 1);
-        const x = X0 + t * (X1 - X0);
-        const y = Y0 - (effPct(inc, xYear, yRate) / Y_MAX_PCT) * (Y0 - Y_TOP);
-        const fade = t < 0.06 ? t / 0.06 : t > 0.94 ? (1 - t) / 0.06 : 1;
-        node.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
-        node.style.opacity = fade.toFixed(3);
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const startLoop = () => {
-      if (rafId === null && inView) rafId = requestAnimationFrame(tick);
-    };
-    const stopLoop = () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    };
-
-    let io: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== "undefined" && figureRef.current !== null) {
-      io = new IntersectionObserver(
-        (entries) => {
-          inView = entries.some((entry) => entry.isIntersecting);
-          if (inView) startLoop();
-          else stopLoop();
-        },
-        { rootMargin: "80px" },
-      );
-      io.observe(figureRef.current);
-    }
-
-    startLoop();
-    return () => {
-      io?.disconnect();
-      stopLoop();
-    };
-  }, [reducedMotion]);
-
-  const stopMorph = useCallback(() => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-      setIsMorphing(false);
-    }
-  }, []);
-
-  const handleRangeX = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      stopMorph();
-      const next = {
-        xYear: Number(e.target.value),
-        yRate: targetParamsRef.current.yRate,
-      };
-      targetParamsRef.current = next;
-      currentParamsRef.current = next;
-      setTargetParams(next);
-      setAnimParams(next);
-    },
-    [stopMorph],
-  );
-
-  const handleRangeY = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      stopMorph();
-      const next = {
-        xYear: targetParamsRef.current.xYear,
-        yRate: Number(e.target.value),
-      };
-      targetParamsRef.current = next;
-      currentParamsRef.current = next;
-      setTargetParams(next);
-      setAnimParams(next);
-    },
-    [stopMorph],
-  );
-
-  const applyPreset = useCallback(
-    (preset: Preset) => {
-      stopMorph();
-      const nextTarget = { xYear: preset.xYear, yRate: preset.yRate };
-      targetParamsRef.current = nextTarget;
-      setTargetParams(nextTarget);
-
-      const start = { ...currentParamsRef.current };
-      if (
-        reducedMotion ||
-        (Math.abs(start.xYear - preset.xYear) < 1 && Math.abs(start.yRate - preset.yRate) < 0.001)
-      ) {
-        currentParamsRef.current = nextTarget;
-        setAnimParams(nextTarget);
-        return;
-      }
-
-      setIsMorphing(true);
-      const t0 = performance.now();
-      const step = (now: number) => {
-        const raw = Math.min(1, (now - t0) / MORPH_MS);
-        const e = easeInOutCubic(raw);
-        const nextFrame =
-          raw < 1
-            ? {
-                xYear: start.xYear + (preset.xYear - start.xYear) * e,
-                yRate: start.yRate + (preset.yRate - start.yRate) * e,
-              }
-            : nextTarget;
-        currentParamsRef.current = nextFrame;
-        setAnimParams(nextFrame);
-        if (raw < 1) {
-          rafRef.current = requestAnimationFrame(step);
-        } else {
-          rafRef.current = null;
-          setIsMorphing(false);
-        }
-      };
-
-      rafRef.current = requestAnimationFrame(step);
-    },
-    [reducedMotion, stopMorph],
-  );
+  const applyPreset = ({ xYear, yRate }: Preset) => {
+    const next = { xYear, yRate };
+    setTarget(next);
+    morphTo(next);
+  };
 
   const xPos = sx(animParams.xYear);
   const yAsym = sy(animParams.yRate);
@@ -360,7 +262,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
   const endDropPct = (animParams.yRate * animParams.xYear) / 6_000_000;
 
   const livePoints = STORY_POINTS.map((pt, idx) => {
-    const pct = effPct(pt.inc, animParams.xYear, animParams.yRate);
+    const pct = pctOf(pt.inc, animParams);
     const tax = taxCzk(pt.inc, animParams.xYear, animParams.yRate);
     const px = sx(pt.inc);
     const py = sy(pct);
@@ -400,70 +302,79 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
   });
 
   // Target values for screen-reader live announcement (1 announcement per change)
-  const targetRates = STORY_POINTS.map((pt) =>
-    effPct(pt.inc, targetParams.xYear, targetParams.yRate),
-  );
+  const targetRates = STORY_POINTS.map((pt) => pctOf(pt.inc, targetParams));
   const targetHeadline =
     targetParams.xYear < 500
       ? `X = 0, Y = ${targetParams.yRate} % (rovná)`
       : `X = ${Math.round(targetParams.xYear / 1000)} tis. Kč/rok, Y = ${targetParams.yRate} %`;
 
   return (
-    <figure ref={figureRef} id={anchorId} className="ds-figure" aria-describedby={descId}>
-      <div className="ds-diagram-controls ds-narrow">
-        <div className="ds-diagram-sliders">
-          <div className="ds-diagram-slider">
-            <div className="ds-diagram-slider__head">
-              <label htmlFor={rangeXId} className="ds-diagram-slider__label">
+    <figure
+      ref={figureRef}
+      id={anchorId}
+      data-grid="figure"
+      {...stylex.props(figure.root)}
+      aria-describedby={descId}
+    >
+      <div
+        data-grid="diagram-controls"
+        {...stylex.props(layout.narrow, figure.controls, styles.controls)}
+      >
+        <div {...stylex.props(styles.sliders)}>
+          <div data-grid="diagram-slider" {...stylex.props(styles.slider)}>
+            <div {...stylex.props(styles.sliderHead)}>
+              <label htmlFor={rangeXId} {...stylex.props(styles.sliderLabel)}>
                 <Cz>{"Nezdanitelné minimum\u00A0X"}</Cz>
               </label>
-              <span className="ds-diagram-slider__value">{fmtXValue(targetParams.xYear)}</span>
+              <span {...stylex.props(styles.sliderValue)}>{fmtXValue(targetParams.xYear)}</span>
             </div>
             <input
               ref={rangeXRef}
               id={rangeXId}
               type="range"
-              className="ds-range"
+              data-grid="range"
+              {...stylex.props(figure.range)}
               min={0}
               max={400_000}
               step={10_000}
               value={targetParams.xYear}
-              onChange={handleRangeX}
+              onChange={(e) => handleRange({ xYear: Number(e.target.value) })}
               aria-valuetext={fmtXValue(targetParams.xYear)}
             />
-            <div className="ds-diagram-slider__bounds" aria-hidden="true">
+            <div {...stylex.props(styles.sliderBounds)} aria-hidden="true">
               <span>0 Kč</span>
               <span>400 tis. Kč</span>
             </div>
           </div>
 
-          <div className="ds-diagram-slider">
-            <div className="ds-diagram-slider__head">
-              <label htmlFor={rangeYId} className="ds-diagram-slider__label">
+          <div data-grid="diagram-slider" {...stylex.props(styles.slider)}>
+            <div {...stylex.props(styles.sliderHead)}>
+              <label htmlFor={rangeYId} {...stylex.props(styles.sliderLabel)}>
                 Y
               </label>
-              <span className="ds-diagram-slider__value">{targetParams.yRate} %</span>
+              <span {...stylex.props(styles.sliderValue)}>{targetParams.yRate} %</span>
             </div>
             <input
               ref={rangeYRef}
               id={rangeYId}
               type="range"
-              className="ds-range"
+              data-grid="range"
+              {...stylex.props(figure.range)}
               min={10}
               max={60}
               step={1}
               value={targetParams.yRate}
-              onChange={handleRangeY}
+              onChange={(e) => handleRange({ yRate: Number(e.target.value) })}
               aria-valuetext={`${targetParams.yRate} procent`}
             />
-            <div className="ds-diagram-slider__bounds" aria-hidden="true">
+            <div {...stylex.props(styles.sliderBounds)} aria-hidden="true">
               <span>10 %</span>
               <span>60 %</span>
             </div>
           </div>
         </div>
 
-        <div className="ds-diagram-presets" role="group" aria-label="Rychlé příklady">
+        <div {...stylex.props(styles.presets)} role="group" aria-label="Rychlé příklady">
           {PRESETS.map((preset) => {
             const isActive =
               targetParams.xYear === preset.xYear && targetParams.yRate === preset.yRate;
@@ -472,9 +383,13 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                 key={preset.key}
                 type="button"
                 aria-pressed={isActive}
-                className={
-                  isActive ? "ds-diagram-preset ds-diagram-preset--active" : "ds-diagram-preset"
-                }
+                data-grid="diagram-preset"
+                {...stylex.props(
+                  styles.preset,
+                  isActive
+                    ? [selected.ring, selected.underline, styles.presetActive]
+                    : styles.presetIdle,
+                )}
                 onClick={() => applyPreset(preset)}
               >
                 <Cz>{preset.label}</Cz>
@@ -484,141 +399,64 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
         </div>
       </div>
 
-      <div className="ds-figure__frame">
+      <div data-grid="figure__frame" {...stylex.props(figure.frame)}>
         <svg
-          className="svg-hp"
+          className={`svg-plot svg-hp ${stylex.props(figure.svg).className}`}
           viewBox="0 0 1600 640"
           role="img"
           aria-label="Interaktivní hřiště progrese rovné daně s nezdanitelným minimem X a sazbou Y procent: křivka efektivní sazby podle vzorce Y krát závorka jedna minus X děleno roční příjem pro roční příjmy od nuly do dvou milionů korun"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <style>{`
-            .svg-hp {
-              font-family: var(--font-sans);
-              color: var(--ink);
-            }
-            .svg-hp text {
-              font-family: var(--font-sans);
-              fill: var(--ink);
-            }
-            .svg-hp .hp-eyebrow {
-              font-family: var(--font-mono);
-              font-size: 23px;
-              font-weight: 600;
-              letter-spacing: 0.05em;
-              fill: var(--b-blue);
-            }
-            .svg-hp .hp-tag {
-              font-family: var(--font-mono);
-              font-size: 20px;
-              font-weight: 500;
-              letter-spacing: 0.04em;
-              fill: var(--ink-muted);
-            }
+          <style>{`${plotCss}
             .svg-hp .hp-legend {
               font-size: 20px;
               font-weight: 600;
-              fill: var(--ink-muted);
+              fill: ${colors["--ink-muted"]};
             }
             .svg-hp .hp-legend-primary {
               font-weight: 700;
-              fill: var(--b-blue);
-            }
-            .svg-hp .hp-tick {
-              font-family: var(--font-mono);
-              font-size: 20px;
-              font-weight: 500;
-              fill: var(--ink-muted);
+              fill: ${colors["--b-blue"]};
             }
             .svg-hp .hp-tick-key {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 20px;
               font-weight: 700;
-              fill: var(--ink);
-            }
-            .svg-hp .hp-axis-label {
-              font-family: var(--font-mono);
-              font-size: 20px;
-              font-weight: 600;
-              fill: var(--ink-muted);
-            }
-            .svg-hp .hp-plot-val {
-              font-family: var(--font-mono);
-              font-size: 20px;
-              font-weight: 700;
-              fill: var(--b-blue);
-            }
-            .svg-hp .hp-card-title {
-              font-family: var(--font-mono);
-              font-size: 23px;
-              font-weight: 700;
-            }
-            .svg-hp .hp-table-head {
-              font-size: 18px;
-              font-weight: 700;
-              letter-spacing: 0.04em;
-              fill: var(--ink-faint);
-            }
-            .svg-hp .hp-table-head-rate {
-              fill: var(--b-blue);
+              fill: ${colors["--ink"]};
             }
             .svg-hp .hp-table-income {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 20px;
             }
             .svg-hp .hp-table-rate {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 20px;
               font-weight: 700;
-              fill: var(--b-blue);
+              fill: ${colors["--b-blue"]};
             }
             .svg-hp .hp-table-tax {
-              font-family: var(--font-mono);
+              font-family: ${fonts["--font-mono"]};
               font-size: 20px;
               font-weight: 600;
-              fill: var(--ink-muted);
-            }
-            .svg-hp .hp-halo {
-              paint-order: stroke;
-              stroke: var(--bg);
-              stroke-width: 5px;
-              stroke-opacity: 0.88;
-              stroke-linejoin: round;
-            }
-            .svg-hp .hp-anim-dot {
-              pointer-events: none;
-              opacity: 0;
-            }
-            @media print, (prefers-reduced-motion: reduce) {
-              .svg-hp .hp-anim-dot {
-                display: none;
-              }
+              fill: ${colors["--ink-muted"]};
             }
           `}</style>
 
-          <defs>
-            <linearGradient id={washId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--b-blue)" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="var(--b-blue)" stopOpacity="0.02" />
-            </linearGradient>
-          </defs>
+          <PlotWash id={washId} />
 
           {/* Structural Swiss rules */}
-          <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" strokeWidth="1.5" />
-          <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" strokeWidth="1.5" />
-          <line x1="1086" y1="64" x2="1086" y2="622" stroke="var(--border)" strokeWidth="1.2" />
+          <DiagramRules divider={1086} />
 
           {/* Header */}
-          <text x="28" y="44" className="hp-eyebrow">
+          <text x="28" y="44" className="plot-eyebrow">
             JAK ROVNÁ SAZBA S MINIMEM X VYTVÁŘÍ PROGRESI
           </text>
-          <text x="1572" y="44" textAnchor="end" className="hp-tag">
+          <text x="1572" y="44" textAnchor="end" className="plot-tag">
             Y × (1 − X / PŘÍJEM)
           </text>
 
           {/* Chart Legend strip (IBM Plex Sans, 20 px) */}
           <g>
-            <line x1="118" y1="93" x2="150" y2="93" stroke="var(--b-blue)" strokeWidth="4.5" />
+            <line x1="118" y1="93" x2="150" y2="93" stroke={colors["--b-blue"]} strokeWidth="4.5" />
             <text x="160" y="99" className="hp-legend hp-legend-primary">
               Kolik % z příjmu stát bere
             </text>
@@ -628,7 +466,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               y1="93"
               x2="508"
               y2="93"
-              stroke="var(--b-blue)"
+              stroke={colors["--b-blue"]}
               strokeWidth="2.2"
               strokeDasharray="6 4"
               strokeOpacity="0.75"
@@ -637,7 +475,14 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               Y
             </text>
 
-            <rect x="580" y="86" width="24" height="14" fill="var(--b-yellow)" fillOpacity="0.88" />
+            <rect
+              x="580"
+              y="86"
+              width="24"
+              height="14"
+              fill={colors["--b-yellow"]}
+              fillOpacity="0.88"
+            />
             <text x="614" y="99" className="hp-legend">
               Nezdanitelné minimum X
             </text>
@@ -645,27 +490,10 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
 
           {/* Plot Grid (0 % .. 70 %) */}
           <g>
-            {Y_GRID_TICKS.map((pct) => {
-              const y = sy(pct);
-              return (
-                <g key={pct}>
-                  <line
-                    x1={X0}
-                    y1={y}
-                    x2="1060"
-                    y2={y}
-                    stroke={pct === 0 ? "var(--ink)" : "var(--border)"}
-                    strokeWidth={pct === 0 ? 2 : 1}
-                  />
-                  <text x="104" y={y + 7} textAnchor="end" className="hp-tick">
-                    {pct} %
-                  </text>
-                </g>
-              );
-            })}
+            <PercentGrid plot={PLOT} />
 
-            <line x1={X0} y1={Y0} x2={X0} y2="540" stroke="var(--ink)" strokeWidth="1.5" />
-            <text x={X0} y="566" textAnchor="middle" className="hp-tick">
+            <line x1={X0} y1={Y0} x2={X0} y2="540" stroke={colors["--ink"]} strokeWidth="1.5" />
+            <text x={X0} y="566" textAnchor="middle" className="plot-tick">
               0
             </text>
 
@@ -675,12 +503,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               const anchor = isEnd ? "end" : "middle";
               return (
                 <g key={tk.label}>
-                  <line x1={x} y1={Y0} x2={x} y2="540" stroke="var(--ink)" strokeWidth="1.5" />
+                  <line x1={x} y1={Y0} x2={x} y2="540" stroke={colors["--ink"]} strokeWidth="1.5" />
                   <text
                     x={x}
                     y="566"
                     textAnchor={anchor}
-                    className={tk.key ? "hp-tick-key" : "hp-tick"}
+                    className={tk.key ? "hp-tick-key" : "plot-tick"}
                   >
                     {tk.label}
                   </text>
@@ -688,32 +516,23 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               );
             })}
 
-            <line x1={X0} y1={Y_TOP} x2={X0} y2={Y0} stroke="var(--ink)" strokeWidth="2" />
+            <line x1={X0} y1={Y_TOP} x2={X0} y2={Y0} stroke={colors["--ink"]} strokeWidth="2" />
             <text
               x="30"
               y="330"
               textAnchor="middle"
               transform="rotate(-90 30 330)"
-              className="hp-axis-label"
+              className="plot-axis-label"
             >
               STÁT BERE Z PŘÍJMU (%)
             </text>
-            <text x="587" y="606" textAnchor="middle" className="hp-axis-label">
+            <text x="587" y="606" textAnchor="middle" className="plot-axis-label">
               ROČNÍ PŘÍJEM (KČ)
             </text>
           </g>
 
           {/* Yellow zero-tax floor highlight (0..X) */}
-          {zeroSpan > 2 && (
-            <rect
-              x={X0}
-              y={Y0 - 14}
-              width={zeroSpan}
-              height="14"
-              fill="var(--b-yellow)"
-              fillOpacity="0.88"
-            />
-          )}
+          <ZeroFloor plot={PLOT} width={zeroSpan} />
 
           {/* Dashed horizontal marginal rate line Y (starts where Y applies: xPos) */}
           <line
@@ -721,12 +540,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
             y1={yAsym}
             x2={X1}
             y2={yAsym}
-            stroke="var(--b-blue)"
+            stroke={colors["--b-blue"]}
             strokeWidth="1.8"
             strokeDasharray="6 5"
             strokeOpacity="0.65"
           />
-          <text x={X1} y={r2(yAsym - 19)} textAnchor="end" className="hp-plot-val hp-halo">
+          <text x={X1} y={r2(yAsym - 19)} textAnchor="end" className="plot-val plot-halo">
             Y = {roundedY} %
           </text>
 
@@ -737,7 +556,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
           <path
             d={curveGeometry.line}
             fill="none"
-            stroke="var(--b-blue)"
+            stroke={colors["--b-blue"]}
             strokeWidth="4.5"
             strokeLinejoin="round"
           />
@@ -749,15 +568,15 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                 cx={pt.px}
                 cy={pt.py}
                 r="6"
-                fill="var(--b-blue)"
-                stroke="var(--surface-elevated)"
+                fill={colors["--b-blue"]}
+                stroke={colors["--surface-elevated"]}
                 strokeWidth="2"
               />
               <text
                 x={pt.labelX}
                 y={pt.labelY}
                 textAnchor={pt.anchor}
-                className="hp-plot-val hp-halo"
+                className="plot-val plot-halo"
               >
                 {fmtPct(pt.pct)}
               </text>
@@ -765,10 +584,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
           ))}
 
           {/* Continuous Bauhaus bead gliding along the live blue curve */}
-          <g ref={beadRef} className="hp-anim-dot">
-            <circle r="10.5" fill="var(--b-blue)" fillOpacity="0.16" />
-            <circle r="5.6" fill="var(--b-yellow)" stroke="var(--b-blue)" strokeWidth="2.4" />
-          </g>
+          <Bead ref={beadRef} />
 
           {/* RIGHT SPECIFICATION COLUMN: single unified Swiss card (x=1108..1572) */}
           <g>
@@ -777,12 +593,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               y="84"
               width="464"
               height="518"
-              fill="var(--surface-elevated)"
-              stroke="var(--ink)"
+              fill={colors["--surface-elevated"]}
+              stroke={colors["--ink"]}
               strokeWidth="2"
             />
-            <rect x="1108" y="84" width="464" height="8" fill="var(--b-blue)" />
-            <text x="1128" y="138" className="hp-card-title">
+            <rect x="1108" y="84" width="464" height="8" fill={colors["--b-blue"]} />
+            <text x="1128" y="138" className="plot-card-title">
               {cardHeadline}
             </text>
             <line
@@ -790,21 +606,33 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               y1="164"
               x2="1552"
               y2="164"
-              stroke="var(--border-strong)"
+              stroke={colors["--border-strong"]}
               strokeWidth="1.2"
             />
 
             {/* Column headers (IBM Plex Sans bold, 18 px) */}
-            <text x="1128" y="200" className="hp-table-head">
+            <text x="1128" y="200" className="plot-table-head">
               PŘÍJEM
             </text>
-            <text x="1372" y="200" textAnchor="end" className="hp-table-head hp-table-head-rate">
+            <text
+              x="1372"
+              y="200"
+              textAnchor="end"
+              className="plot-table-head plot-table-head-blue"
+            >
               STÁT BERE
             </text>
-            <text x="1552" y="200" textAnchor="end" className="hp-table-head">
+            <text x="1552" y="200" textAnchor="end" className="plot-table-head">
               KČ / ROK
             </text>
-            <line x1="1128" y1="224" x2="1552" y2="224" stroke="var(--border)" strokeWidth="1" />
+            <line
+              x1="1128"
+              y1="224"
+              x2="1552"
+              y2="224"
+              stroke={colors["--border"]}
+              strokeWidth="1"
+            />
 
             {/* 4 live story rows */}
             {livePoints.map((pt, i) => {
@@ -817,7 +645,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                       y1={ry - 50}
                       x2="1552"
                       y2={ry - 50}
-                      stroke="var(--border)"
+                      stroke={colors["--border"]}
                       strokeWidth="1"
                     />
                   )}
@@ -837,16 +665,11 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
         </svg>
       </div>
 
-      <p className="sr-only" aria-live="polite">
+      <p {...stylex.props(text.srOnly)} aria-live="polite">
         {targetHeadline}: 200 tis. {fmtPct(targetRates[0])}, 400 tis. {fmtPct(targetRates[1])}, 800
         tis. {fmtPct(targetRates[2])}, 2 mil. {fmtPct(targetRates[3])}.
       </p>
-      <p id={descId} hidden>
-        {description}
-      </p>
-      <p className="ds-figure__hint ds-bl" aria-hidden="true">
-        {"Diagram posuňte do strany\u00A0→"}
-      </p>
+      <DiagramNotes descId={descId} description={description} />
     </figure>
   );
 };

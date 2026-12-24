@@ -1,5 +1,9 @@
+import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { Cz } from "./Cz";
+import { DiagramNotes } from "./DiagramNotes";
+import { figure } from "@/styles/figure";
+import { text } from "@/styles/text";
 
 interface DiagramFigureProps {
   id: string;
@@ -21,33 +25,42 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
   variant = "diagram",
   credit,
 }) => {
+  if (!svg.startsWith('<svg class="')) {
+    throw new Error(`Diagram ${id} must start with <svg class="...">`);
+  }
   const descId = `${id}-popis`;
   const isHero = variant === "hero";
+  const svgProps = stylex.props(figure.svg, isHero && figure.svgHero);
 
   return (
     <figure
       id={anchorId}
-      className={isHero ? "ds-figure ds-figure--hero" : "ds-figure"}
       aria-describedby={descId}
+      data-grid="figure"
+      {...stylex.props(figure.root, isHero && figure.rootHero)}
     >
       {/* Browsers make the frame focusable only when it scrolls (narrow screens). */}
-      <div className="ds-figure__frame" dangerouslySetInnerHTML={{ __html: svg }} />
-      {/* Hidden, yet still the region's description */}
-      <p id={descId} hidden>
-        {description}
-      </p>
-      {!isHero && (
-        <p className="ds-figure__hint ds-bl" aria-hidden="true">
-          Diagram posuňte do strany{"\u00A0"}→
+      <div
+        data-grid="figure__frame"
+        {...stylex.props(figure.frame, isHero && figure.frameHero)}
+        dangerouslySetInnerHTML={{
+          __html: svg.replace('<svg class="', `$&${svgProps.className} `),
+        }}
+      />
+      {isHero ? (
+        <p id={descId} hidden>
+          {description}
         </p>
+      ) : (
+        <DiagramNotes descId={descId} description={description} />
       )}
       {isHero && (
-        <figcaption className="ds-figure__caption ds-bl">
+        <figcaption data-grid="figure__caption" {...stylex.props(text.bl, figure.caption)}>
           <Cz>{caption}</Cz>
           {credit && (
             <>
               <br />
-              <span className="ds-figure__credit">
+              <span {...stylex.props(figure.credit)}>
                 <Cz>{credit}</Cz>
               </span>
             </>

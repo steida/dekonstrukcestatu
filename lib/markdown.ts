@@ -14,6 +14,7 @@ import { getSingletonHighlighter, type Highlighter } from "shiki";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { czechNbsp, rehypeCzechNbsp, rehypeHyphenNowrap } from "./czech-typography";
+import { rehypeProseStyles } from "./rehype-prose-styles";
 import { slugifyHeading } from "./slug";
 
 export interface TocItem {
@@ -31,6 +32,8 @@ export interface RenderedMarkdown {
 
 export interface RenderOptions {
   linkifyXHandles?: boolean;
+  /** A standalone essay: a centered text with pull quotes. */
+  essay?: boolean;
   customHeadingId?: (text: string, defaultId: string) => string;
 }
 
@@ -422,8 +425,7 @@ function rehypeWrapTables() {
         !(
           parent.type === "element" &&
           parent.tagName === "div" &&
-          Array.isArray(parent.properties?.className) &&
-          parent.properties.className.includes("table-wrap")
+          parent.properties.dataGrid === "table-wrap"
         )
       ) {
         // Add scope="col" to all column headers inside <thead>, detect long-prose tables,
@@ -482,10 +484,10 @@ function rehypeWrapTables() {
         const wrapper: Element = {
           type: "element",
           tagName: "div",
+          data: { role: "table", narrowFirstColumn: isNarrowFirst },
           properties: {
-            className: ["table-wrap"],
+            dataGrid: "table-wrap",
             ...(isProseTable ? { dataProse: "true" } : {}),
-            ...(isNarrowFirst ? { dataNarrowFirst: "true" } : {}),
             tabIndex: 0,
             role: "region",
             ariaLabel: makeUniqueRegionLabel(baseLabel, usedLabels),
@@ -500,13 +502,12 @@ function rehypeWrapTables() {
 
 /**
  * Binds the trailing word (keeping hyphenated compounds whole so
- * `rehypeHyphenNowrap` still wraps them in `.ds-nowrap`) of a heading
- * together with its appended `.heading-anchor` inside
- * `<span class="ds-heading-tail">` so touch devices never orphan `#` onto a
- * line of its own and desktop `position: absolute` anchors never wrap onto
- * x = 0 after formatted endings (e.g. trailing `<em>...</em>`).
- * Tails > 12 chars get `.ds-heading-tail--md` (nowrap from 24em up) so
- * narrow 320px viewports at enlarged root font sizes never overflow.
+ * `rehypeHyphenNowrap` still keeps them whole) of a heading together with its
+ * appended `#` link inside a `headingTail` span so touch devices never orphan
+ * `#` onto a line of its own and desktop `position: absolute` anchors never
+ * wrap onto x = 0 after formatted endings (e.g. trailing `<em>...</em>`).
+ * Tails > 12 chars are a `headingTailLong` (nowrap from 24em up) so narrow
+ * 320px viewports at enlarged root font sizes never overflow.
  */
 function splitHeadingTailText(value: string): { before: string; tail: string } | null {
   const match = /^([\s\S]*[\s\u00A0–])?([^\s\u00A0–]+)$/.exec(value);
@@ -522,9 +523,8 @@ function makeHeadingTailSpan(
   return {
     type: "element",
     tagName: "span",
-    properties: {
-      className: tailLen <= 12 ? ["ds-heading-tail"] : ["ds-heading-tail", "ds-heading-tail--md"],
-    },
+    data: { role: tailLen <= 12 ? "headingTail" : "headingTailLong" },
+    properties: {},
     children: [tailNode, anchor],
   };
 }
@@ -541,8 +541,7 @@ function rehypeBindHeadingAnchorTail() {
       if (
         last?.type !== "element" ||
         last.tagName !== "a" ||
-        !Array.isArray(last.properties?.className) ||
-        !last.properties.className.includes("heading-anchor")
+        last.properties.ariaHidden !== "true"
       ) {
         return;
       }
@@ -998,9 +997,9 @@ function extractCodeLanguage(codeNode: Element): string {
 }
 
 /**
- * Build-time syntax highlighting via Shiki (zero client JS) with dual light/dark
- * CSS variables (`defaultColor: false`), semantic `.ds-code` container, optional
- * `1rlh` language header bar, and keyboard-accessible scroll regions.
+ * Build-time syntax highlighting via Shiki (zero client JS) with `light-dark()`
+ * colors, a semantic container, optional `1rlh` language header bar, and
+ * keyboard-accessible scroll regions.
  */
 /** Number of rendered lines in a code block (Shiki renders one per "\n"). */
 function countCodeLines(code: string): number {
@@ -1024,7 +1023,7 @@ function rehypeShiki() {
         node.tagName !== "pre" ||
         !parent ||
         typeof index !== "number" ||
-        (parent.type === "element" && hasClass(parent, "ds-code"))
+        (parent.type === "element" && parent.data?.role === "codeBlock")
       ) {
         return;
       }
@@ -1072,7 +1071,9 @@ function rehypeShiki() {
             light: SHIKI_LIGHT_THEME,
             dark: SHIKI_DARK_THEME,
           },
-          defaultColor: false,
+          defaultColor: "light-dark()",
+          // Without two more variables with the same colors on every token.
+          colorsRendering: "none",
           colorReplacements: SHIKI_COLOR_REPLACEMENTS,
           // The default limit of 500 ms per line miscolors code when the build machine is busy.
           tokenizeTimeLimit: 0,
@@ -1086,22 +1087,11 @@ function rehypeShiki() {
           throw new Error(`Shiki returned no <pre> for ${target.rawLang}`);
         }
 
-        const existingClass = shikiPre.properties?.class;
-        const classList =
-          typeof existingClass === "string"
-            ? existingClass.split(/\s+/).filter(Boolean)
-            : ["shiki", "shiki-themes", SHIKI_LIGHT_THEME, SHIKI_DARK_THEME];
-
         // The line count lets CSS round the block height to whole rlh.
-        const shikiStyle =
-          typeof shikiPre.properties?.style === "string"
-            ? shikiPre.properties.style.replace(/;?\s*$/, ";")
-            : "";
         preElement = {
           ...shikiPre,
           properties: {
-            className: classList,
-            style: `${shikiStyle}--lines:${countCodeLines(target.codeText)}`,
+            style: `--lines:${countCodeLines(target.codeText)}`,
             tabIndex: 0,
             role: "region",
             ariaLabel,
@@ -1133,15 +1123,12 @@ function rehypeShiki() {
         wrapperChildren.push({
           type: "element",
           tagName: "div",
-          properties: {
-            className: ["ds-code__bar"],
-            ariaHidden: "true",
-          },
+          properties: { ariaHidden: "true" },
           children: [
             {
               type: "element",
               tagName: "span",
-              properties: { className: ["ds-code__lang"] },
+              properties: {},
               children: [{ type: "text", value: displayLabel }],
             },
           ],
@@ -1152,10 +1139,8 @@ function rehypeShiki() {
       const wrapper: Element = {
         type: "element",
         tagName: "div",
-        properties: {
-          className: ["ds-code"],
-          ...(target.rawLang ? { dataLang: shikiLang ?? target.rawLang } : {}),
-        },
+        data: { role: "codeBlock" },
+        properties: target.rawLang ? { dataLang: shikiLang ?? target.rawLang } : {},
         children: wrapperChildren,
       };
 
@@ -1271,21 +1256,13 @@ function listReadsAsParagraphs(list: Element): boolean {
 }
 
 function markSpacedList(list: Element) {
-  const className = list.properties.className;
-  const classes = Array.isArray(className)
-    ? className.map(String)
-    : className
-      ? [String(className)]
-      : [];
-  if (!classes.includes("ds-list--spaced")) {
-    list.properties.className = [...classes, "ds-list--spaced"];
-  }
+  list.data = { ...list.data, role: "spacedList" };
 }
 
 /**
  * Lists of long items read as a run of paragraphs, so they get the paragraph
- * gap between items: `.ds-list--spaced` (see `.ds-prose .ds-list--spaced` in
- * design.css). A list is spaced when it is loose in Markdown (items separated
+ * gap between items: the role `spacedList` (see `rehypeProseStyles`).
+ * A list is spaced when it is loose in Markdown (items separated
  * by a blank line, so they hold <p>) or when its items average more than about
  * one line of text. Short data and definition lists stay tight. The sublists
  * of one list share a single decision (spaced if any of them qualifies), so
@@ -1310,10 +1287,10 @@ function rehypeMarkSpacedLists() {
 
 /**
  * In tight Markdown lists an <li> can mix direct phrasing content with a nested
- * <ul>/<ol>/<blockquote>. CSS drops baseline-lock on such compound <li> elements
- * so the nested block is not trimmed; wrapping any phrasing run in <p> lets
- * `.ds-prose li > p` keep every line on the 1rlh grid (and removes Firefox's
- * 0.5px compound-<li> rounding drift).
+ * <ul>/<ol>/<blockquote>. Such compound <li> elements have no baseline lock
+ * (`liBlocks`) so the nested block is not trimmed; wrapping any phrasing run in
+ * <p> keeps every line on the 1rlh grid (and removes Firefox's 0.5px
+ * compound-<li> rounding drift).
  */
 function rehypeWrapCompoundListText() {
   return () => (tree: Root) => {
@@ -1390,7 +1367,7 @@ function rehypeWrapCompoundListText() {
  * unbroken at all widths (320px+); 19-28 chars from 24em+; 29-46 chars
  * (inline formulas) from 40em+. Inside table cells (`td`/`th`), only short
  * numeric values with units (e.g. `+1,4 %`, `13 310 Kč`, `−7,4 mld. Kč`,
- * `str. 46`) receive `.ds-code-nowrap` so units never orphan without widening
+ * `str. 46`) are kept unbroken so units never orphan without widening
  * prose code chips.
  */
 const TABLE_SHORT_NUMERIC_CODE_RE =
@@ -1406,27 +1383,18 @@ function rehypeInlineCodeNowrap() {
         if (child.tagName === "code") {
           const text = hastToString(child).trim();
           const len = text.length;
-          const cls = inCell
+          const role = inCell
             ? len > 0 && len <= 18 && TABLE_SHORT_NUMERIC_CODE_RE.test(text)
-              ? "ds-code-nowrap"
+              ? "codeNowrap"
               : null
             : len > 0 && len <= 18
-              ? "ds-code-nowrap"
+              ? "codeNowrap"
               : len <= 28
-                ? "ds-code-nowrap--md"
+                ? "codeNowrapMd"
                 : len <= 46
-                  ? "ds-code-nowrap--lg"
+                  ? "codeNowrapLg"
                   : null;
-          if (cls) {
-            const existing = child.properties?.className;
-            const list = Array.isArray(existing)
-              ? [...existing]
-              : typeof existing === "string"
-                ? [existing]
-                : [];
-            if (!list.includes(cls)) list.push(cls);
-            child.properties = { ...child.properties, className: list };
-          }
+          if (role) child.data = { ...child.data, role };
           continue;
         }
         walk(child, inCell || CELL_PARENTS.has(child.tagName));
@@ -1448,13 +1416,14 @@ function rehypeExternalLinks() {
             rel: ["noopener", "noreferrer"],
           };
           const alreadyHasHint = node.children.some(
-            (child) => child.type === "element" && hasClass(child, "sr-only"),
+            (child) => child.type === "element" && child.data?.role === "srOnly",
           );
           if (!alreadyHasHint) {
             node.children.push({
               type: "element",
               tagName: "span",
-              properties: { className: ["sr-only"] },
+              data: { role: "srOnly" },
+              properties: {},
               children: [{ type: "text", value: " (otevře se v novém okně)" }],
             });
           }
@@ -1525,18 +1494,6 @@ function encodeSuperscript(n: number): string {
     .join("");
 }
 
-function addClass(node: Element, cls: string) {
-  const existing = node.properties?.className;
-  const list = Array.isArray(existing)
-    ? existing.map(String)
-    : typeof existing === "string"
-      ? [existing]
-      : [];
-  if (!list.includes(cls)) {
-    node.properties = { ...node.properties, className: [...list, cls] };
-  }
-}
-
 /**
  * Automatically turns plain Unicode superscript footnote markers (`¹`, `²`, …)
  * into bidirectional links whenever a document has a `## Poznámky pod čarou`
@@ -1569,7 +1526,7 @@ function rehypeLinkFootnotes() {
       if (!Number.isFinite(num) || definedNotes.has(num)) continue;
 
       node.properties = { ...node.properties, id: `fn-${num}` };
-      addClass(node, "ds-fn-item");
+      node.data = { ...node.data, role: "footnote" };
       definedNotes.set(num, node);
     }
 
@@ -1631,10 +1588,10 @@ function rehypeLinkFootnotes() {
           nextChildren.push({
             type: "element",
             tagName: "a",
+            data: { role: "footnoteRef" },
             properties: {
               id: refId,
               href: `#fn-${num}`,
-              className: ["ds-fn-ref"],
               ariaLabel: `Poznámka pod čarou ${num}`,
             },
             children: [{ type: "text", value: token }],
@@ -1685,9 +1642,10 @@ function rehypeLinkFootnotes() {
         noteEl.children.push({
           type: "element",
           tagName: "a",
+          data: { role: "footnoteBack" },
           properties: {
             href: `#${targetId}`,
-            className: ["ds-fn-back", "no-print"],
+            dataPrint: "none",
             ariaLabel: label,
           },
           children: [{ type: "text", value: glyph }],
@@ -1764,7 +1722,6 @@ export async function renderMarkdownFile(
     .use(rehypeAutolinkHeadings, {
       behavior: "append",
       properties: {
-        className: ["heading-anchor"],
         ariaHidden: "true",
         tabIndex: -1,
       },
@@ -1777,6 +1734,8 @@ export async function renderMarkdownFile(
     .use(rehypeInlineCodeNowrap())
     // After the English-quote pass, which needs whole text nodes
     .use(rehypeHyphenNowrap)
+    // Last, because it reads the final structure
+    .use(rehypeProseStyles, { essay: options.essay })
     .use(rehypeStringify)
     .process(prepared);
 

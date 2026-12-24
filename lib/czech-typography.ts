@@ -105,14 +105,14 @@ export function czechNbsp(text: string): string {
 /**
  * Czech repeats a hyphen at the start of the next line when a word breaks at
  * it ("Saint-" / "-Exupéry"). Browsers cannot, so such a word must not break
- * there: it goes in an element with white-space: nowrap (.ds-nowrap in
- * design.css), which keeps the text itself intact for copying and search.
+ * there: it goes in an element with white-space: nowrap (`text.nowrap` in
+ * styles/text.ts), which keeps the text itself intact for copying and search.
  * Only plain words qualify: a token with "/", "." or ":" inside (a URL or a
  * domain) is left alone, as are words longer than 28 characters. Words up to
  * 18 characters stay whole from 18em up (all 320px+ phones at 16px, breaking
  * only on enlarged root fonts), longer ones from 24em up, as code chips do.
  */
-export type HyphenWordPart = string | { word: string; className: string };
+export type HyphenWordPart = string | { word: string; isLong: boolean };
 
 const HYPHEN_TOKEN = /^([„‚"'([«]*)(\p{L}+(?:-\p{L}+)+)([“”‘’"'()\].,;:!?…»]*)$/u;
 
@@ -129,10 +129,7 @@ export function hyphenWordParts(text: string): HyphenWordPart[] {
     }
     plain += match[1];
     if (plain) parts.push(plain);
-    parts.push({
-      word,
-      className: word.length <= 18 ? "ds-nowrap" : "ds-nowrap--md",
-    });
+    parts.push({ word, isLong: word.length > 18 });
     plain = match[3];
   }
   if (plain) parts.push(plain);
@@ -225,7 +222,7 @@ export function rehypeCzechNbsp() {
 }
 
 /**
- * Rehype plugin: wraps hyphenated words in .ds-nowrap (see `hyphenWordParts`).
+ * Rehype plugin: wraps hyphenated words in a span (see `hyphenWordParts`).
  * Runs after the English-quote pass, which needs whole text nodes, and skips
  * English parts (the rule is Czech), table cells, code, math and SVG.
  */
@@ -242,7 +239,8 @@ export function rehypeHyphenNowrap() {
                 : {
                     type: "element",
                     tagName: "span",
-                    properties: { className: [part.className] },
+                    data: { role: part.isLong ? "nowrapMd" : "nowrap" },
+                    properties: {},
                     children: [{ type: "text", value: part.word }],
                   },
             );

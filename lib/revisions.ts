@@ -126,6 +126,20 @@ export const REVISIONS: readonly Revision[] = parseOrThrow(
   array(Revision),
   [
     {
+      id: "2026-12-24-dane-typografie-stylex",
+      isoDate: "2026-12-24",
+      publishedTime: "2026-12-24T19:40:00+01:00",
+      kind: "Aktualizace",
+      target: {
+        url: "/blog/dane-typografie-a-maly-princ",
+        anchor: "pod-kapotou-pro-webdesignery",
+      },
+      title: "Typografie a Malý princ: web běží na StyleX",
+      summary:
+        "Technický epilog popisuje přechod z ručně psaného CSS na StyleX. Velikost vlastního CSS se mění ze zhruba 11 KB na zhruba 23 KB (brotli), hlavně kvůli kalkulačce a filmu. Opraven je i popis linek, barev v ukázkách kódu a toho, co na webu potřebuje JavaScript.",
+      includeInRss: false,
+    },
+    {
       id: "2026-12-24-proc-stat-dani-uz-zdanene-malinvestice",
       isoDate: "2026-12-24",
       publishedTime: "2026-12-24T11:25:00+01:00",

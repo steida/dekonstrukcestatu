@@ -1,29 +1,104 @@
+import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
 import { BANK_ACCOUNT } from "@/lib/payment";
+import { ruled } from "@/styles/layout";
+import { link } from "@/styles/link";
+import { text } from "@/styles/text";
+import { tile } from "@/styles/tile";
+import { colors, fonts, media, rules, sizes, supports } from "@/styles/tokens.stylex";
+
+const styles = stylex.create({
+  root: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [media.sm]: "repeat(2, minmax(0, 1fr))",
+    },
+    columnGap: sizes["--ds-gutter"],
+    rowGap: sizes["--v-1"],
+    marginBlockStart: sizes["--v-2"],
+    paddingBlockStart: sizes["--v-2"],
+  },
+  card: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+  },
+  cardWide: {
+    gridColumn: {
+      default: null,
+      [media.sm]: "1 / -1",
+    },
+    flexDirection: {
+      default: "column",
+      [media.sm]: "row",
+    },
+    alignItems: {
+      default: null,
+      [media.sm]: "flex-end",
+    },
+    gap: sizes["--v-1"],
+  },
+  bar: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: {
+      default: "baseline",
+      [supports.textBoxTrim]: "flex-start",
+    },
+    justifyContent: "space-between",
+    columnGap: "0.75rem",
+    marginBlockStart: sizes["--v-1"],
+    fontSize: fonts["--ds-step--1"],
+    lineHeight: sizes["--v-1"],
+  },
+  barInline: {
+    flexShrink: 0,
+    justifyContent: "flex-start",
+    columnGap: "1rem",
+    marginBlockStart: 0,
+    boxShadow: {
+      default: "none",
+      [media.belowSm]: {
+        default: rules["--rule-top"],
+        [media.forcedColors]: "none",
+      },
+    },
+    borderTopWidth: { default: 0, [media.belowSm]: { [media.forcedColors]: "1px" } },
+    borderTopStyle: "solid",
+    borderTopColor: colors["--border"],
+  },
+});
 
 export const ArticleFooterCta: FC = () => (
   <Cz>
-    <aside aria-label="Připomínky, kontakt a podpora výzkumu" className="ds-footer-cta no-print">
-      <div className="ds-footer-cta__card ds-footer-cta__card--wide">
+    <aside
+      aria-label="Připomínky, kontakt a podpora výzkumu"
+      data-print="none"
+      {...stylex.props(ruled.topStrong, styles.root)}
+    >
+      <div data-grid="footer-cta__card" {...stylex.props(tile.box, styles.card, styles.cardWide)}>
         <div>
-          <p className="ds-eyebrow ds-eyebrow--muted">Připomínky, námitky a opravy</p>
-          <p className="ds-body">
+          <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+            Připomínky, námitky a opravy
+          </p>
+          <p {...stylex.props(text.body)}>
             Našli jste chybu nebo máte námitku? Celý obsah webu je na GitHubu&nbsp;– otevřete issue.
           </p>
         </div>
-        <div className="ds-footer-cta__bar ds-footer-cta__bar--inline">
+        <div {...stylex.props(ruled.top, styles.bar, styles.barInline)}>
           <ExternalLink
             href="https://github.com/steida/dekonstrukcestatu/issues/new"
-            className="ds-card__action-primary ds-bl"
+            style={[text.bl, text.blLink, link.primary]}
             icon="→"
           >
             Otevřít GitHub Issue
           </ExternalLink>
           <ExternalLink
             href="https://github.com/steida/dekonstrukcestatu/issues"
-            className="ds-links-list__a ds-bl"
+            style={[text.bl, text.blLink, link.listItem]}
             icon={null}
           >
             Všechny issues
@@ -31,40 +106,44 @@ export const ArticleFooterCta: FC = () => (
         </div>
       </div>
 
-      <div className="ds-footer-cta__card">
+      <div data-grid="footer-cta__card" {...stylex.props(tile.box, styles.card)}>
         <div>
-          <p className="ds-eyebrow">Podcasty, debaty a přednášky</p>
-          <p className="ds-body">
+          <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
+            Podcasty, debaty a přednášky
+          </p>
+          <p {...stylex.props(text.body)}>
             Chcete mě pozvat do podcastu nebo uspořádat přednášku o dekonstrukci státu a&nbsp;daňové
             reformě?
           </p>
         </div>
-        <div className="ds-footer-cta__bar">
+        <div {...stylex.props(ruled.top, styles.bar)}>
           <a
             href="mailto:info@dekonstrukcestatu.cz"
-            className="ds-links-list__a ds-footer__link--mono ds-bl"
+            {...stylex.props(text.bl, text.blLink, text.monoSmall, link.listItem)}
           >
             info@
             <wbr />
             dekonstrukcestatu.cz
           </a>
-          <a href="/o-autorovi#press-kit" className="ds-card__action-primary ds-bl">
+          <a href="/o-autorovi#press-kit" {...stylex.props(text.bl, text.blLink, link.primary)}>
             Press Kit&#160;<span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <div className="ds-footer-cta__card">
+      <div data-grid="footer-cta__card" {...stylex.props(tile.box, styles.card)}>
         <div>
-          <p className="ds-eyebrow ds-eyebrow--muted">Nezávislý výzkum bez peněz od státu</p>
-          <p className="ds-body">
+          <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+            Nezávislý výzkum bez peněz od státu
+          </p>
+          <p {...stylex.props(text.body)}>
             Projekt vzniká bez jakýchkoli peněz od státu (dotací, veřejných grantů i&nbsp;zakázek).
             Podpořit ho můžete dobrovolným bankovním převodem.
           </p>
         </div>
-        <div className="ds-footer-cta__bar">
-          <span className="ds-footer__link--mono ds-body--ink ds-bl">{BANK_ACCOUNT}</span>
-          <a href="/podpora" className="ds-card__action-primary ds-bl">
+        <div {...stylex.props(ruled.top, styles.bar)}>
+          <span {...stylex.props(text.bl, text.bodyInk, text.monoSmall)}>{BANK_ACCOUNT}</span>
+          <a href="/podpora" {...stylex.props(text.bl, text.blLink, link.primary)}>
             QR Platba a údaje&#160;<span aria-hidden="true">→</span>
           </a>
         </div>
