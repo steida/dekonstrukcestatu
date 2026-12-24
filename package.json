@@ -11,6 +11,7 @@
     "format:check": "oxfmt --check",
     "typecheck": "next typegen && tsc --noEmit",
     "generate-feeds": "node scripts/generate-feeds.mjs",
+    "generate:og": "node scripts/generate-og.mjs",
     "verify:export": "node scripts/verify-export.mjs",
     "verify": "node --run lint && oxfmt && node scripts/generate-feeds.mjs && next build && node scripts/verify-export.mjs"
   },

@@ -1655,6 +1655,26 @@ function rehypeLinkFootnotes() {
   };
 }
 
+function countPlainWords(markdown: string): number {
+  return markdown
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+/** Strips reference-only sections (`## Poznámky pod čarou`, `## Zdroje`) for reading-time estimation. */
+function stripReferenceSections(markdown: string): string {
+  return markdown.replace(
+    /(?:^|\n)(?:---\s*\n+)?##\s+(?:Poznámky pod čarou|Zdroje)(?=\s*(?:\r?\n|$))[\s\S]*?(?=\n##\s+|$)/gu,
+    "\n",
+  );
+}
+
 function prepareMarkdown(
   relativeFilePath: string,
   options: Pick<RenderOptions, "linkifyXHandles"> = {},
@@ -1669,20 +1689,13 @@ function prepareMarkdown(
   }
   prepared = escapeCurrencyDollars(prepared);
 
-  const plainWords = prepared
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/https?:\/\/\S+/g, " ")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
+  const wordCount = countPlainWords(prepared);
+  const proseWords = countPlainWords(stripReferenceSections(prepared));
 
   return {
     prepared,
-    wordCount: plainWords,
-    readingMinutes: Math.max(1, Math.round(plainWords / 210)),
+    wordCount,
+    readingMinutes: Math.max(1, Math.round(proseWords / 210)),
   };
 }
 

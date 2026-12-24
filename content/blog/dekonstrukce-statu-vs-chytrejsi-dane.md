@@ -1,6 +1,6 @@
-# Dekonstrukce státu vs. Chytřejší daně: srovnání za tři minuty
+# Dekonstrukce státu vs. Chytřejší daně: rychlé srovnání
 
-Nemáte čas číst 224 stran studie [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) od PAQ Research, Centra veřejných financí (CVF) a IDEA při CERGE-EI – ani můj článek [Daňová reforma podle Dekonstrukce státu](/danova-reforma)? Tady je rychlý přehled obou přístupů za tři minuty.
+Nemáte čas číst 224 stran studie [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) od PAQ Research, Centra veřejných financí (CVF) a IDEA při CERGE-EI – ani můj článek [Daňová reforma podle Dekonstrukce státu](/danova-reforma)? Tady je rychlý přehled obou přístupů.
 
 Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejší daně* detailně přelaďují dnešní systém, kdežto [Implementace pro Česko](/danova-reforma/implementace) staví na čistém principu dvou pohlednic a řídí ji sedm čísel (v kalkulačce si je kdokoli nastaví podle sebe).
 
@@ -11,8 +11,8 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejš�
 - **Chytřejší daně:** Přeladění a přerozdělování pomocí více než 30 nových mechanismů, pásem a záplat.
 
 ### Celkové daně a přerozdělování
-- **Dekonstrukce státu:** Rozpočtově neutrální rámec – kolik má stát přerozdělovat, si občané určí sedmi čísly (v [kalkulačce](/danova-reforma/implementace#kalkulacka) si nastavíte velké i malé přerozdělování; výchozí „pětadvacítky“ – všechny sazby 25 % – pokrývají dnešní stát i zdravotnictví na procento přesně).¹
-- **Chytřejší daně:** Hlavní varianta zvedá daně o **+73 mld. Kč** ročně – uleví zaměstnancům (−43 mld.) a přitíží OSVČ (+24 mld.), takže zdanění práce klesne jen z 18,3 % na 18,2 % HDP.²
+- **Dekonstrukce státu:** Rozpočtově neutrální rámec – kolik má stát přerozdělovat, si občané určí sedmi čísly (v [kalkulačce](/danova-reforma/implementace#kalkulacka) si nastavíte velké i malé přerozdělování; výchozí „pětadvacítky“ – všechny sazby 25 % – pokrývají dnešní stát i zdravotnictví na procento přesně).
+- **Chytřejší daně:** Hlavní varianta zvedá daně o **+73 mld. Kč** ročně – uleví zaměstnancům (−43 mld.) a přitíží OSVČ (+24 mld.), takže zdanění práce klesne jen z 18,3 % na 18,2 % HDP.¹
 
 ### Formuláře a pravidla
 - **Dekonstrukce státu:** Dvě pohlednice (člověk a podnikání), jedna sazba **Y** a jednotná DPH bez snížených sazeb; zaměstnanec řeší pár řádků a mizí celý daňový zákoník plný slev, pásem a výjimek.
@@ -20,11 +20,11 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejš�
 
 ### Práce a OSVČ
 - **Dekonstrukce státu:** Stejné minimum **X**, sazba **Y** i důchodová daň pro zaměstnance, OSVČ i výplatu z vlastní firmy – konec švarcsystému, skrytých odvodů zaměstnavatele i sazbové arbitráže. Nízkým mzdám a rodinám uleví **X** (za sebe i za každé dítě) bez byrokratických bonusů.
-- **Chytřejší daně:** Sleva a vratné bonusy pro nízké mzdy, konec paušální daně mimo 3 obory (limit 1 mil. Kč), oborové paušály a zrušení stropu odvodů („pojistného“) zaměstnavatele – mezní sazba nad 4× průměrné mzdy skočí o **+12,3 p. b.** na 45,8 %.³
+- **Chytřejší daně:** Sleva a vratné bonusy pro nízké mzdy, konec paušální daně mimo 3 obory (limit 1 mil. Kč), oborové paušály a zrušení stropu odvodů („pojistného“) zaměstnavatele – mezní sazba nad 4× průměrné mzdy skočí o **+12,3 p. b.** na 45,8 %.²
 
 ### Firmy a investice
 - **Dekonstrukce státu:** **100% okamžitý odpis** všech reálných investic hned v roce nákupu na Pohlednici 2, ponechaný zisk nese jen **Y**, bez odpisových skupin a bez úředního posuzování. *(Dokud běží důchodová daň, zaplatí ovládající majitel při výplatě zisku, prodeji podílu nebo likvidaci firmy vyrovnávací srážku, která se drobných akcionářů netýká a s koncem průběžných důchodů klesne na 0 %.)*
-- **Chytřejší daně:** 100% odpis jen pro vybraný majetek (bez budov a spalovacích aut), firemní daň stoupne na **22–23 %** (dvojí zdanění dividend roste na 33,7–34,55 %), bonus na výzkum s posuzováním u TAČR.⁴
+- **Chytřejší daně:** 100% odpis jen pro vybraný majetek (bez budov a spalovacích aut), firemní daň stoupne na **22–23 %** (dvojí zdanění dividend roste na 33,7–34,55 %), bonus na výzkum s posuzováním u TAČR.³
 
 ### Spotřeba a DPH
 - **Dekonstrukce státu:** V čistém principu 0% DPH; v české implementaci uvnitř EU **jednotná DPH** bez snížených sazeb (v kalkulačce od unijního minima **15 %**, výchozí **25 %** pro pokrytí dnešního státu při 25% **Y**) a spotřební daně přepínatelné až na unijní minima – bez nových daní z hříchu a bez EET.
@@ -34,7 +34,7 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: *Chytřejš�
 
 ### Majetek, spoření a dědictví
 - **Dekonstrukce státu:** **0% daň** z kapitálových zisků, úroků, akcií, kryptoaktiv, vlastního bydlení, držení nemovitostí, odchodu ze země i dědictví – jakmile koruna projde daní, už se nikdy znovu nedaní a stát nedaní čistou inflaci.
-- **Chytřejší daně:** Cenové mapy daně z nemovitostí (v nejdražších lokalitách skok až **~24×**), omezení časových testů, **23–40% dědická daň** nad vysokým limitem⁵ a v diskusi o dani z bohatství i *exit tax* (daň z odchodu ze země 💀).
+- **Chytřejší daně:** Cenové mapy daně z nemovitostí (v nejdražších lokalitách skok až **~24×**), omezení časových testů, **23–40% dědická daň** nad vysokým limitem⁴ a v diskusi o dani z bohatství i *exit tax* (daň z odchodu ze země 💀).
 
 💀 *Za komunismu bylo také trestné opustit republiku – a exit tax je nápad z podobného soudku.*
 
@@ -48,7 +48,7 @@ Dělicí čára vede mezi zjednodušovači a komplikátory. Autoři *Chytřejš�
 
 Dekonstrukce státu staví na opačném principu: neříká voličům, kolik má stát přerozdělovat – řeší, jak to dělat jednoduše a s průhlednou cenovkou. Každé zbytečné pravidlo navíc totiž neslouží chudým, ale lobbistům a skrývání toho, kolik stát skutečně bere.
 
-## Kam dál, pokud máte víc než tři minuty
+## Kam dál, pokud chcete víc detailů
 
 - **[Daňová reforma podle Dekonstrukce státu](/danova-reforma)** – první principy dvou pohlednic a proč stačí parametry **X** a **Y %**.
 - **[Implementace pro Česko](/danova-reforma/implementace)** – živé pohlednice, kalkulačka sedmi čísel pro rok 2026 a dopad na 15 domácností.
@@ -60,12 +60,10 @@ Dekonstrukce státu staví na opačném principu: neříká voličům, kolik má
 
 ## Poznámky pod čarou
 
-¹ **Přesná pásma sazby Y % a výchozí pětadvacítky:** Výchozí „pětadvacítky“ v kalkulačce – **Y** = 25 %, důchodová daň = 25 % nad **X**, DPH = 25 %, **X** = 250 tis. Kč na pracujícího i každé dítě, zdravotnictví 5 000 / 1 250 Kč – vyberou při dnešních spotřebních daních (176,5 mld. Kč) konsolidovaně **2 906–3 024 mld. Kč**; saldo státu a zdravotnictví po započtení vyšší DPH na jejich nákupech činí **−47 mld. Kč** konzervativně a **+11 mld. Kč** ve středu (při snížení spotřebních daní na minimum EU 115 mld. Kč pak **2 833–2 951 mld. Kč** a saldo **−118 mld.** opatrně a **−59 mld.** ve středu). Při dnešním výběru daní a povinných odvodů (~2,87 bil. Kč hotovostně, ~3 bil. Kč akruálně) a nezdanitelném minimu **X** = 0–250 tis. Kč vychází při sloučení samotných přímých daní a odvodů (DPH, spotřební a ostatní daně beze změny, Scénář 2C) **Y ≈ 43–61 %**, v EU-hybridu s 15% DPH **47–66 %** hotovostně (50–70 % akruálně) a v čistém teritoriálním modelu bez DPH **52–67 %** (konzervativně na domácí spotřebě 56–74 %). Nižší cílová sazba (vedle 15% DPH zhruba **25–28 %** při **X** = 150 tis. Kč, případně méně při dalším zeštíhlení výdajů) předpokládá vyvedení zdravotnictví a průběžných důchodů mimo mzdové odvody – zdravotní pojistku a spoření na stáří si lidé platí ze svého čistého příjmu (s adresnou pomocí dole). V rámci EU zůstává vedle dvou pohlednic vynucená 15% DPH, unijní minima spotřebních daní a pravidlo pro finanční služby – podrobně v [makroekonomické studii](/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla).
+¹ Studie uvádí i fiskálně neutrální variantu: zaměstnancům ulevuje stejně o 43 mld. Kč, ale u OSVČ zvedá zátěž jen o 5 mld. Kč.
 
-² **Fiskálně neutrální varianta PAQ:** Vedle hlavní varianty (+73 mld. Kč) studie uvádí i fiskálně neutrální variantu se snížením odvodů zaměstnanců o −43 mld. Kč a navýšením u OSVČ o +5 mld. Kč.
+² V pásmu 3×–4× průměrné mzdy odpuštění zaměstnaneckého sociálního odvodu mezní sazbu naopak snižuje o 5,3 p. b.; nad čtyřnásobkem zrušení stropu zaměstnavatele zvedá mezní sazbu o +12,3 p. b. na 45,8 % (přepočet dle str. 83 a 88 studie).
 
-³ **Mezní sazba v pásmu 3×–4× průměrné mzdy:** Zrušení stropu odvodů zaměstnavatele v pásmu 3×–4× průměrné mzdy mezní sazbu naopak snižuje o 5,3 p. b., nad 4× průměrné mzdy ji zvedá o +12,3 p. b. na 45,8 % (přepočet dle str. 83 a 88 studie).
+³ Celkový výběr z firem přitom v hlavní variantě přechodně klesá o 15 mld. Kč kvůli okamžitým odpisům; sazba DPPO roste na 22–23 % jako jejich částečná kompenzace.
 
-⁴ **Dopad na firmy v *Chytřejších daních*:** Hlavní varianta zvedá sazbu firemní daně (DPPO) na 22 % (prorozpočtová varianta na 23 %), aby zčásti kompenzovala přechodně nižší inkaso z okamžitých odpisů. Celkový výběr z firem přitom v hlavní variantě mírně klesá (−15 mld. Kč), ale dvojí zdanění dividend stoupá ze 32,85 % na 33,70–34,55 %.
-
-⁵ **Detaily majetkových a dědických návrhů PAQ:** V 8. cenové skupině katastrálních území roste mediánová sazba daně z nemovitostí/m² oproti dnešku až **23,9×** u domů (před slevou na bydlení) a **24,8×** u firemních budov. Dědická daň má v Modelu 1 sazbu 23 % (např. nad 10 mil. Kč v přímé linii) a v Modelu 3 až 40 % nad 50 mil. Kč; pro rodinné firmy studie zvažuje odklady a částečné podmíněné osvobození.
+⁴ V nejvyšší cenové skupině roste mediánová sazba daně z nemovitostí na m² oproti dnešku až 23,9× u domů (před slevou na bydlení) a 24,8× u firemních budov. Dědická daň má v Modelu 1 sazbu 23 % (např. nad 10 mil. Kč v přímé linii) a v Modelu 3 až 40 % nad 50 mil. Kč.
