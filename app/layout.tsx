@@ -65,22 +65,26 @@ export const metadata: Metadata = {
   },
 };
 
-// The browser preloads internal links itself, so plain <a> stays fast.
-// Chrome prerenders the page, Safari only prefetches its HTML.
-const speculationRule = {
-  where: {
-    and: [
-      { href_matches: "/*" },
-      // Paths with a dot are files (rss.xml, images), not pages.
-      { not: { href_matches: "/*.*" } },
-    ],
-  },
-  eagerness: "moderate",
-};
-
+// Chrome prerenders internal links so plain <a> navigation stays fast.
+// No separate prefetch rule for now: Safari 27.3 can show a blank page or
+// stuck navigation with it (https://bugs.webkit.org/show_bug.cgi?id=336802),
+// and Chrome already prefetches HTML as a fallback for prerender rules.
 const speculationRules = JSON.stringify({
-  prefetch: [speculationRule],
-  prerender: [speculationRule],
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          // Paths with a dot are files (rss.xml, images), not pages.
+          { not: { href_matches: "/*.*" } },
+        ],
+      },
+      // "moderate" (200 ms hover / press on desktop, viewport heuristic on
+      // mobile) avoids thrashing Chrome's 2-slot prerender cap on stray hovers
+      // and scroll, unlike "eager".
+      eagerness: "moderate",
+    },
+  ],
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
