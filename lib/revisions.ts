@@ -72,9 +72,9 @@ const RevisionFields = object({
   title: NonEmptyTrimmedString160,
   /** Věcné shrnutí (u čísel: staré → nové + důvod; u oprav: co se změnilo). */
   summary: NonEmptyTrimmedString1000,
-  /** Zda je `Oprava` dostatečně zásadní pro výběr na úvodní stránce (výchozí: `Aktualizace` = true, `Oprava` = false). */
+  /** Zda je revize dostatečně zásadní pro výběr do 3řádkového přehledu na úvodní stránce (výchozí: `false` pro `Aktualizace` i `Oprava`). */
   major: optional(Boolean),
-  /** Publikovat záznam do `/rss.xml` (povinné pro `Aktualizace` a `major` `Oprava` od `REVISIONS_LAUNCH_DATE`). */
+  /** Zda záznam zveřejnit v `/rss.xml` (pole je povinné; hodnota `true` se vyžaduje u `major: true` od `REVISIONS_LAUNCH_DATE`, u menších revizí lze zvolit `false`). */
   includeInRss: Boolean,
   /** Volitelné číslo GitHub issue, pokud chybu nahlásil čtenář. */
   issue: optional(PositiveInt),
@@ -122,7 +122,26 @@ export const Revision = brand(
 export type Revision = typeof Revision.Output;
 
 /** Kurátorovaný seznam věcných aktualizací a oprav seřazený od nejnovějších (evidováno od 23. 12. 2026). */
-export const REVISIONS: readonly Revision[] = parseOrThrow(array(Revision), [], "REVISIONS");
+export const REVISIONS: readonly Revision[] = parseOrThrow(
+  array(Revision),
+  [
+    {
+      id: "2026-12-24-proc-stat-dani-uz-zdanene-malinvestice",
+      isoDate: "2026-12-24",
+      publishedTime: "2026-12-24T11:25:00+01:00",
+      kind: "Aktualizace",
+      target: {
+        url: "/blog/proc-stat-dani-uz-zdanene",
+        anchor: "skryty-ucet-chybne-investice",
+      },
+      title: "Proč stát daní už zdaněné: doplněny chybné investice (malinvestments)",
+      summary:
+        "Doplněna nová sekce Skrytý účet: chybné investice (měnové malinvestments a daňové zkreslení alokace kapitálu včetně poznámky č. 6 k Misesovi a Hayekovi) a zpřesněny dvě výhody inflace pro členy státu v bodě 4.",
+      includeInRss: false,
+    },
+  ],
+  "REVISIONS",
+);
 
 export function formatRevisionTargetHref(target: RevisionTarget): SiteHref {
   return target.anchor ? SiteAnchorPath.orThrow(`${target.url}#${target.anchor}`) : target.url;

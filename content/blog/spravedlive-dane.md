@@ -64,7 +64,7 @@ Představte si, že by v parlamentu byla esteticky založená strana – pak byc
 
 Česko sice Javiera Mileie nemá, ale v upřímnosti kolem slova „spravedlnost“ se mu nejblíž přiblížil Miroslav Kalousek. V dubnu 2026 v nedělní *Partii* na CNN Prima NEWS odmítl stížnost Vladimíra Špidly na „nespravedlivý“ daňový systém slovy: „*V daňovém systému strašně nemám rád slovo spravedlnost, vysloveně ho nesnáším. Vždycky to bude subjektivní pohled.*“ A pojmenoval, o co u daní jde doopravdy: „*Existuje jenom rozumná společenská dohoda, kolik ti, kteří mohou platit, jsou ještě ochotni platit, aby ti, kteří nemají, jim nevytloukli okna a nedošlo k revoluci.*“¹⁷
 
-*Dekonstrukce státu* také používá spojení „spravedlivé daně“, ale na rozdíl od většiny ostatních je i definuje: stejná a jednoduchá pravidla pro všechny bez výjimek – KISS ([keep it simple stupid](/danova-reforma)).
+*Dekonstrukce státu* také používá spojení „spravedlivé daně“, ale na rozdíl od většiny ostatních je i definuje: [stejná a jednoduchá pravidla pro všechny bez výjimek](/danova-reforma).
 
 Proč o tom vůbec píšu? Doména `spravedlivedane.cz` byla kupodivu volná, tak jsem si ji zaregistroval – a když jsem to udělal, chtěl jsem znát historii tohoto artefaktu. Výsledkem je tento článek. Časem tam dám filozoficko-moralistický obsah o spravedlnosti daní (nebo tam prostě jen napíšu, že ~~daně jsou krádež~~ nejsou konsensuální).
 

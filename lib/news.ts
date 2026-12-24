@@ -209,7 +209,7 @@ export function getNewsFeed(): NewsItem[] {
       title: rev.title,
       summary: rev.summary,
       href: formatRevisionTargetHref(rev.target),
-      showOnHomepage: rev.major ?? rev.kind !== "Oprava",
+      showOnHomepage: rev.major ?? false,
       ...(rev.issue !== undefined ? { issue: rev.issue } : {}),
     }),
   );

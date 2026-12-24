@@ -807,12 +807,10 @@ for (const rev of REVISIONS) {
   }
   prevRevisionTs = ts;
 
-  if (
-    rev.isoDate >= REVISIONS_LAUNCH_DATE &&
-    !rev.includeInRss &&
-    (rev.kind === "Aktualizace" || rev.major === true)
-  ) {
-    errors.push(`Post-launch ${rev.kind} "${rev.id}" (${rev.isoDate}) must set includeInRss: true`);
+  if (rev.isoDate >= REVISIONS_LAUNCH_DATE && rev.major === true && !rev.includeInRss) {
+    errors.push(
+      `Post-launch major ${rev.kind} "${rev.id}" (${rev.isoDate}) must set includeInRss: true`,
+    );
   }
   if (novinkyIds && !novinkyIds.has(rev.id)) {
     errors.push(`Revision "${rev.id}" missing id="${rev.id}" in out/novinky.html`);

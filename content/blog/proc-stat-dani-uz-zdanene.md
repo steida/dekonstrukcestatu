@@ -87,11 +87,21 @@ Dům nezvednete a neodnesete přes hranice. Rodinnou firmu budovanou dvacet let 
 
 ### 4. Inflace jako tichý spolupachatel
 
-Dvojí zdanění a **inflace** spoluvytvářená státními schodky a centrální bankou tvoří dokonalou dvojku. V normální ekonomice s technologickým pokrokem by ceny dlouhodobě spíše klesaly (**přirozená deflace**) – počítače, výroba i energie jsou každou dekádu efektivnější.
+**Inflace** spoluvytvářená státními schodky a centrální bankou umí členům státu zvedat daně z úspor a majetku bez jediného hlasování ve sněmovně – a bez politického účtu. V normální ekonomice s technologickým pokrokem by ceny dlouhodobě spíše klesaly (**přirozená deflace**) – počítače, výroba i energie jsou každou dekádu efektivnější.
 
-Místo toho měna ztrácí kupní sílu a nominální ceny bytů, zlata i firem letí vzhůru. Stát pak z tohoto čistě papírového růstu vybere daň, i když člověk nezbohatl ani o haléř. Dokonce i *Chytřejší daně* na straně 154 spočítaly (tentokrát bez chyby – viz [pitvu celé studie](/blog/zjednodusovaci-a-komplikatori)), že při tříprocentním úroku a dvouprocentní inflaci dělá patnáctiprocentní srážková daň ve skutečnosti **45 % z reálného výnosu** – a přesto v téže kapitole navrhují rušit časový test bez závazné inflační indexace.⁵
+Místo toho měna ztrácí kupní sílu a nominální ceny bytů, zlata i firem letí vzhůru. Stát pak z tohoto čistě papírového růstu vybere daň, i když člověk nezbohatl ani o haléř, a nevalorizované limity potichu chytají další lidi. Dokonce i *Chytřejší daně* na straně 154 spočítaly (tentokrát bez chyby – viz [pitvu celé studie](/blog/zjednodusovaci-a-komplikatori)), že při tříprocentním úroku a dvouprocentní inflaci dělá patnáctiprocentní srážková daň ve skutečnosti **45 % z reálného výnosu** – a přesto v téže kapitole navrhují rušit časový test bez závazné inflační indexace.⁵
+
+Pro členy státu má tahle dvojka ještě druhou výhodu: když inflace a daně z výnosu prodražují vlastní zajištění na stáří, lidé snadněji zůstávají odkázaní na státní důchody, dotace a státem schválené daňové výjimky. Politikům, úředníkům i na stát navázaným finančním a dotačním hráčům to rozšiřuje vliv i rozpočet, aniž by kdokoli musel nahlas zvednout daňovou sazbu.
 
 <!-- DIAGRAM_DAN_Z_INFLACE -->
+
+---
+
+## Skrytý účet: chybné investice
+
+Kombinace inflace a dvojího zdanění navíc křiví to, kam peníze v ekonomice tečou. Měnová a úvěrová expanze sama zkresluje ceny aktiv i úrokové signály a vyrábí **chybné investice** (*malinvestments*).⁶ Když k tomu srážková daň a inflace každý rok ukrajují z reálného výnosu úspor, případně je při vyšší inflaci rovnou posílají do ztráty, tlačí obyčejné lidi ven z prostého spoření do nákupů předražených bytů, rizikových firemních dluhopisů nebo drahých fondů, kterým nerozumí. (Spor mezi Hayekem a Keynesem o boomu, krachu a chybných investicích s nadsázkou přibližuje rapové video [*Fear the Boom and Bust* s českými titulky](https://www.youtube.com/watch?v=Rqc1eHS290M).)
+
+Vedle inflace přitom alokaci kapitálu deformuje samotná změť dvojího zdanění, pomalých odpisů a daňových výjimek. Stačí prostá matematika: když produktivní investice vynese 6 %, po 15% dani z výnosu zbyde **5,1 %** – méně než z méně produktivního projektu s 5,5% výnosem, na který stát nalepil daňovou výjimku. Totéž platí ve firmách u dvojího zdanění dividend, dlouhých odpisových tabulek a selektivních pobídek. Místo aby úspory plynuly tam, kde tvoří nejvyšší hodnotu pro zákazníky, část kapitálu končí v projektech, které by při stabilních penězích a jednom zdanění neobstály.
 
 ---
 
@@ -99,7 +109,7 @@ Místo toho měna ztrácí kupní sílu a nominální ceny bytů, zlata i firem 
 
 *Dekonstrukce státu* neříká, jestli má český stát vybírat 20 %, 30 %, nebo 35 % HDP. To je hodnotové a politické rozhodnutí voličů, nikoli vědecký výsledek – jen s jasnou cenovkou: čím víc chce stát přerozdělovat, tím vyšší musí být jediná viditelná sazba **Y %**.
 
-Cílem je systém pouze **zjednodušit** – a vzít politikům mlhu, ve které se ztrácí skutečná cena státu. Přesně proto *Dekonstrukce státu* navrhuje [Daně na dvě pohlednice](/danova-reforma) podle modelu Roberta Halla (laureáta Nobelovy ceny za ekonomii za rok 2026) a Alvina Rabushky.
+Cílem je systém **zjednodušit**, nastavit **stejná pravidla pro všechny** a vzít politikům mlhu, ve které se ztrácí skutečná cena státu. Přesně proto *Dekonstrukce státu* navrhuje [Daně na dvě pohlednice](/danova-reforma) podle modelu Roberta Halla (laureáta Nobelovy ceny za ekonomii za rok 2026) a Alvina Rabushky.
 
 **Čistý model** ukazuje, jak o daních uvažovat od nuly. Stojí na **dvou viditelných knoflících**: nezdanitelném minimu **X** a jednotné sazbě **Y %**. Každá koruna se zdaní **přesně jednou u zdroje** – jako mzda nad hranicí **X** na pohlednici Člověk, nebo jako čistý peněžní zisk na pohlednici Podnikání se 100% okamžitým odpisem investic.
 
@@ -137,6 +147,8 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 
 ⁵ S inflací navíc souvisí dva tiché mechanismy: **Cantillonův efekt** (měnová a úvěrová expanze spojená s deficity zdražuje aktiva dřív než mzdy, a tím škodí chudým a naopak pomáhá bohatým) a **studená progrese u nevalorizovaných prahů**. Hranice 10 milionů Kč u dědické daně v Modelu 1 vypadá na papíře jako „daň pro boháče“, v Praze ale kolem 10 milionů už dnes stojí běžný rodinný byt. Model 2 sice jednu nemovitost k bydlení osvobozuje, nevalorizovaný limit 5 milionů na dědice – stejně jako 40milionový strop u kryptoaktiv (a navrhovaný u akcií) – však inflace postupně stahuje stále níž.
 
+⁶ Pojem *malinvestment* (chybně alokovaná investice) zpopularizoval Ludwig von Mises (*Human Action*, 1949, kap. XX.6); stejný mechanismus zkreslení struktury výroby měnovou a úvěrovou expanzí rozpracoval Friedrich A. Hayek (*Prices and Production*, 1931). Vedle tohoto měnového kanálu ale v praxi běží i daňové zkreslení alokace kapitálu: když stát část výnosů daní podruhé a jinde přidává selektivní výjimky či pomalé odpisy, obrací pořadí výnosnosti projektů a odvádí kapitál od skutečné poptávky zákazníků.
+
 ---
 
 ## Zdroje
@@ -144,5 +156,5 @@ Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nen�
 - **PAQ Research, CVF a IDEA (2025):** [*Chytřejší daně* (PDF)](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) ([archiv v Internet Archive](https://web.archive.org/web/20251105062343/https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf)) – zejména kapitola 4 (*Zdanění majetku*, str. 136–182) a [audit kapitoly 4](/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku).
 - **PAQ Research (16. 11. 2026):** [*Daňový ráj Evropy*](https://www.paqresearch.cz/post/kapital-majetek/) ([archiv v Internet Archive](https://web.archive.org/web/20261129085121/https://www.paqresearch.cz/post/kapital-majetek/)) a [fact-check studie Daňový ráj Evropy](/blog/fact-check-danovy-raj-evropy).
 - **Eurostat / INSEE (2025):** Veřejné finance Francie (daňová kvóta 46,0 % HDP, výdaje 57,2 % HDP, schodek 5,1 % HDP).
-- **Ekonomická literatura k jednomu zdanění a fiskální iluzi:** John Stuart Mill (*Principles of Political Economy*, 1848, Book V, Ch. II, § 4), Anne Robert Jacques Turgot (dopis Davidu Humovi, 1766), Amilcare Puviani (*Teoria della illusione finanziaria*, 1903), James M. Buchanan (*Public Finance in Democratic Process*, 1967), Robert E. Hall & Alvin Rabushka (*The Flat Tax*, 1985/2007; [Nobelova cena za ekonomii 2026](https://www.nobelprize.org/prizes/economic-sciences/2026/hall/facts/)).
+- **Ekonomická literatura k jednomu zdanění, fiskální iluzi a chybným investicím:** John Stuart Mill (*Principles of Political Economy*, 1848, Book V, Ch. II, § 4), Anne Robert Jacques Turgot (dopis Davidu Humovi, 1766), Amilcare Puviani (*Teoria della illusione finanziaria*, 1903), James M. Buchanan (*Public Finance in Democratic Process*, 1967), Robert E. Hall & Alvin Rabushka (*The Flat Tax*, 1985/2007; [Nobelova cena za ekonomii 2026](https://www.nobelprize.org/prizes/economic-sciences/2026/hall/facts/)), Ludwig von Mises (*Human Action*, 1949), Friedrich A. Hayek (*Prices and Production*, 1931).
 - **Návrh Dekonstrukce státu:** [Daně na dvě pohlednice](/danova-reforma) a [srovnání obou reforem za tři minuty](/blog/dekonstrukce-statu-vs-chytrejsi-dane).

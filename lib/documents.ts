@@ -583,6 +583,7 @@ export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = parseOrThrow(
     url: "/blog/proc-stat-dani-uz-zdanene",
     isoDate: "2026-11-29",
     publishedTime: "2026-11-29T09:00:00+01:00",
+    modifiedIsoDate: "2026-12-24",
     ogImage: "/images/og-proc-stat-dani-uz-zdanene.png",
     ogImageAlt:
       "Proč stát daní už zdaněné? – fiskální mlha, střet dvou modelů a Daně na dvě pohlednice",
