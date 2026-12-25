@@ -1642,6 +1642,137 @@ if (fs.existsSync(rssPath)) {
       errors.push(`Unexpected extra item <guid> in out/rss.xml: ${actualGuid}`);
     }
   }
+
+  // Publication-date & redirect guard against live production RSS.
+  // New items are allowed automatically; if an internal published URL
+  // disappears without a redirect rule in public/_redirects, or if an existing
+  // GUID's pubDate changes, verify fails. Network unreachability warns locally
+  // (offline-safe) and fails in CI after retries; invalid or empty production
+  // XML fails always.
+  const prodRssUrl = `${SITE_URL}/rss.xml`;
+  const isCi = Boolean(process.env.CI);
+  const maxAttempts = isCi ? 3 : 1;
+  const timeoutMs = isCi ? 10_000 : 8_000;
+
+  async function fetchProductionRss(attempt = 1) {
+    let fetchError = "";
+    try {
+      const response = await fetch(prodRssUrl, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: {
+          Accept: "application/rss+xml, application/xml, text/xml",
+          "Cache-Control": "no-cache",
+          "User-Agent": "dekonstrukcestatu-verify-export",
+        },
+      });
+      if (response.ok) {
+        return { ok: true, xml: await response.text() };
+      }
+      fetchError = `HTTP ${response.status} ${response.statusText}`.trim();
+    } catch (err) {
+      fetchError = err instanceof Error ? err.message : String(err);
+    }
+    if (attempt < maxAttempts) {
+      await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
+      return fetchProductionRss(attempt + 1);
+    }
+    return { ok: false, error: fetchError };
+  }
+
+  const prodFetch = await fetchProductionRss();
+
+  if (!prodFetch.ok) {
+    if (isCi) {
+      errors.push(
+        `Failed to fetch production RSS (${prodRssUrl}) after ${maxAttempts} attempts: ${prodFetch.error}`,
+      );
+    } else {
+      console.warn(
+        `WARN: could not fetch production RSS (${prodRssUrl}): ${prodFetch.error} — skipping local production RSS freeze guard.`,
+      );
+    }
+  } else {
+    const trimmedProdRss = prodFetch.xml.trim();
+    const prodItems = trimmedProdRss.match(/<item>[\s\S]*?<\/item>/g) || [];
+    const hasValidRoot =
+      trimmedProdRss.includes("<rss") &&
+      trimmedProdRss.includes("</rss>") &&
+      trimmedProdRss.includes("<channel>") &&
+      trimmedProdRss.includes("</channel>");
+
+    if (!trimmedProdRss || !hasValidRoot || prodItems.length === 0) {
+      errors.push(
+        `Invalid or empty production RSS feed from ${prodRssUrl} (expected valid <rss>/<channel> with at least 1 <item>)`,
+      );
+    } else {
+      const prodGuids = new Map();
+      let invalidProdItem = false;
+      for (const prodItem of prodItems) {
+        const rawGuid = prodItem
+          .match(/<guid\b[^>]*>([^<]+)<\/guid>/)?.[1]
+          .trim();
+        const prodGuid = rawGuid ? decodeHtmlEntities(rawGuid) : null;
+        const prodPubDate = prodItem
+          .match(/<pubDate>([^<]+)<\/pubDate>/)?.[1]
+          .trim();
+        if (!prodGuid || !prodPubDate || !rfc822Re.test(prodPubDate)) {
+          invalidProdItem = true;
+          errors.push(
+            `Invalid <item> in production RSS from ${prodRssUrl} (missing or malformed <guid>/<pubDate>)`,
+          );
+          break;
+        }
+        if (prodGuids.has(prodGuid)) {
+          invalidProdItem = true;
+          errors.push(
+            `Duplicate <guid> "${prodGuid}" in production RSS from ${prodRssUrl}`,
+          );
+          break;
+        }
+        prodGuids.set(prodGuid, prodPubDate);
+      }
+
+      if (!invalidProdItem) {
+        const redirectsFile = path.join(OUT_DIR, "_redirects");
+        const redirectSources = new Set(
+          fs.existsSync(redirectsFile)
+            ? readText(redirectsFile)
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line && !line.startsWith("#"))
+                .map((line) => line.split(/\s+/))
+                .filter((parts) => parts.length >= 2)
+                .map((parts) =>
+                  parts[0] === "/" ? "/" : parts[0].replace(/\/+$/, ""),
+                )
+            : [],
+        );
+
+        for (const [prodGuid, prodPubDate] of prodGuids) {
+          const currentPubDate = actualRssGuids.get(prodGuid);
+          if (!currentPubDate) {
+            const { origin, pathname } = new URL(prodGuid);
+            if (origin === SITE_URL) {
+              const normalizedPath =
+                pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+              const pageExists = fs.existsSync(
+                path.join(OUT_DIR, urlToHtmlRel(normalizedPath)),
+              );
+              if (!pageExists && !redirectSources.has(normalizedPath)) {
+                errors.push(
+                  `Published URL ${normalizedPath} disappeared without a redirect (add a 301 to public/_redirects)`,
+                );
+              }
+            }
+          } else if (currentPubDate !== prodPubDate) {
+            errors.push(
+              `Published <pubDate> changed for existing production RSS item ${prodGuid}: "${prodPubDate}" -> "${currentPubDate}" (freeze isoDate/publishedTime and log a revision in lib/revisions.ts)`,
+            );
+          }
+        }
+      }
+    }
+  }
 }
 
 const headersPath = path.join(OUT_DIR, "_headers");
