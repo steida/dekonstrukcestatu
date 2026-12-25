@@ -10,7 +10,11 @@ const easeInOutCubic = (t: number): number =>
  * The curve of a proposal that changes smoothly into another one, with a bead gliding
  * along it. `figureRef` and `beadRef` belong to the figure and to the bead.
  */
-export const useProgressionCurve = (plot: ProgressionPlot, initial: Proposal, morphMs: number) => {
+export const useProgressionCurve = (
+  plot: ProgressionPlot,
+  initial: Proposal,
+  morphMs: number,
+) => {
   const [proposal, setProposal] = useState<Proposal>(initial);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMorphing, setIsMorphing] = useState(false);
@@ -57,7 +61,10 @@ export const useProgressionCurve = (plot: ProgressionPlot, initial: Proposal, mo
         const t = ((now - startTs) % BEAD_PERIOD_MS) / BEAD_PERIOD_MS;
         const { x, y } = plot.pointAt(t, proposalRef.current);
         const fade = t < 0.06 ? t / 0.06 : t > 0.94 ? (1 - t) / 0.06 : 1;
-        node.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+        node.setAttribute(
+          "transform",
+          `translate(${x.toFixed(2)} ${y.toFixed(2)})`,
+        );
         node.style.opacity = fade.toFixed(3);
       }
       rafId = requestAnimationFrame(tick);
@@ -74,7 +81,10 @@ export const useProgressionCurve = (plot: ProgressionPlot, initial: Proposal, mo
     };
 
     let io: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== "undefined" && figureRef.current !== null) {
+    if (
+      typeof IntersectionObserver !== "undefined" &&
+      figureRef.current !== null
+    ) {
       io = new IntersectionObserver(
         (entries) => {
           inView = entries.some((entry) => entry.isIntersecting);
@@ -119,7 +129,8 @@ export const useProgressionCurve = (plot: ProgressionPlot, initial: Proposal, mo
       const start = proposalRef.current;
       if (
         reducedMotion ||
-        (Math.abs(start.xYear - target.xYear) < 1 && Math.abs(start.yRate - target.yRate) < 0.001)
+        (Math.abs(start.xYear - target.xYear) < 1 &&
+          Math.abs(start.yRate - target.yRate) < 0.001)
       ) {
         show(target);
         return;
@@ -148,5 +159,13 @@ export const useProgressionCurve = (plot: ProgressionPlot, initial: Proposal, mo
     [morphMs, reducedMotion, show, stop],
   );
 
-  return { proposal, geometry, isMorphing, figureRef, beadRef, jumpTo, morphTo };
+  return {
+    proposal,
+    geometry,
+    isMorphing,
+    figureRef,
+    beadRef,
+    jumpTo,
+    morphTo,
+  };
 };

@@ -166,7 +166,11 @@ function fmtUnsignedRangeMld(cons: number, hr: number): string {
 
 type ValueTone = "pos" | "neg" | "blue";
 
-const valueTones: Record<ValueTone, Styles> = { pos: tone.pos, neg: tone.neg, blue: tone.blue };
+const valueTones: Record<ValueTone, Styles> = {
+  pos: tone.pos,
+  neg: tone.neg,
+  blue: tone.blue,
+};
 
 const kpiTones: Record<ValueTone, Styles> = {
   pos: kpiStatus.pos,
@@ -204,7 +208,9 @@ const SegmentButton: FC<SegmentButtonProps> = ({
     type="button"
     aria-pressed={isActive}
     onClick={onClick}
-    data-grid={isActive ? "calc__seg-btn calc__seg-btn--active" : "calc__seg-btn"}
+    data-grid={
+      isActive ? "calc__seg-btn calc__seg-btn--active" : "calc__seg-btn"
+    }
     {...stylex.props(
       segments.button,
       isAboveTable && segments.buttonAboveTable,
@@ -224,7 +230,11 @@ interface KpiPartProps {
 
 // scripts/verify-export.mjs reads the exported values by `data-calc`.
 const KpiLabel: FC<{ children: ReactNode }> = ({ children }) => (
-  <span data-calc="kpi-label" data-grid="calc__kpi-label" {...stylex.props(text.bl, kpi.label)}>
+  <span
+    data-calc="kpi-label"
+    data-grid="calc__kpi-label"
+    {...stylex.props(text.bl, kpi.label)}
+  >
     {children}
   </span>
 );
@@ -259,7 +269,12 @@ interface ListRowProps {
 const ListTitle: FC<{ children: ReactNode }> = ({ children }) => (
   <p
     data-grid="eyebrow calc__quota-head"
-    {...stylex.props(text.eyebrow, text.eyebrowMuted, ruled.bottomMed, details.listTitle)}
+    {...stylex.props(
+      text.eyebrow,
+      text.eyebrowMuted,
+      ruled.bottomMed,
+      details.listTitle,
+    )}
   >
     {children}
   </p>
@@ -281,7 +296,13 @@ const ListRow: FC<ListRowProps> = ({
     )}
   >
     <span {...stylex.props(details.listLabel)}>{children}</span>
-    <span {...stylex.props(details.listValue, isMuted && tone.muted, isLive && tone.blue)}>
+    <span
+      {...stylex.props(
+        details.listValue,
+        isMuted && tone.muted,
+        isLive && tone.blue,
+      )}
+    >
       {value}
     </span>
   </div>
@@ -293,7 +314,11 @@ interface ResultCardProps {
   children: ReactNode;
 }
 
-const ResultCard: FC<ResultCardProps> = ({ valueTone, isThird = false, children }) => (
+const ResultCard: FC<ResultCardProps> = ({
+  valueTone,
+  isThird = false,
+  children,
+}) => (
   <div
     data-grid={
       valueTone === "pos" || valueTone === "neg"
@@ -345,7 +370,9 @@ interface LazyModelSourceDetailsProps {
 
 const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
   ({ src, githubHref, ariaLabel, summary }) => {
-    const [html, setHtml] = useState<string | null>(() => modelSourceHtmlCache.get(src) ?? null);
+    const [html, setHtml] = useState<string | null>(
+      () => modelSourceHtmlCache.get(src) ?? null,
+    );
     const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
     const detailsRef = useRef<HTMLDetailsElement>(null);
     const abortRef = useRef<AbortController | null>(null);
@@ -365,7 +392,8 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
           const res = await fetch(src, { signal: controller.signal });
           if (!res.ok) throw new Error(`HTTP ${String(res.status)}`);
           const payload = (await res.json()) as HighlightedModelSourceFile;
-          if (typeof payload.html !== "string") throw new Error("Invalid source payload");
+          if (typeof payload.html !== "string")
+            throw new Error("Invalid source payload");
           const styledHtml = styleSourceHtml(payload.html);
           modelSourceHtmlCache.set(src, styledHtml);
           setHtml(styledHtml);
@@ -404,7 +432,11 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
       >
         <summary
           data-grid="calc__summary"
-          {...stylex.props(disclosure.toggle, details.summary, details.summaryNext)}
+          {...stylex.props(
+            disclosure.toggle,
+            details.summary,
+            details.summaryNext,
+          )}
         >
           <span>{summary}</span>
           <Chevron />
@@ -419,7 +451,10 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
           />
         ) : (
           <div {...stylex.props(details.body, details.bodyText)}>
-            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
+            <p
+              data-grid="calc__me-note"
+              {...stylex.props(text.bl, personal.note)}
+            >
               {status === "error" ? (
                 <>
                   Zdrojový kód se nepodařilo načíst. Otevřete jej přímo na{" "}
@@ -479,7 +514,11 @@ const KpiLiveAnnouncer: FC<KpiLiveAnnouncerProps> = memo(
     }, [announcement, config, initialHydratedQueryRef]);
 
     return (
-      <output {...stylex.props(text.srOnly)} aria-live="polite" aria-atomic="true">
+      <output
+        {...stylex.props(text.srOnly)}
+        aria-live="polite"
+        aria-atomic="true"
+      >
         {liveSummary}
       </output>
     );
@@ -509,7 +548,9 @@ const HOUSEHOLD_TABLE_GROUPS: readonly {
   { key: "entrepreneurs_no_children", label: "Podnikatelé bez dětí" },
 ];
 
-function getHouseholdTableGroup(h: HouseholdImpactResult): HouseholdTableGroupKey {
+function getHouseholdTableGroup(
+  h: HouseholdImpactResult,
+): HouseholdTableGroupKey {
   if (h.children > 0 || h.group === "pensioner") {
     return "families_pensioners";
   }
@@ -525,7 +566,8 @@ function getHouseholdTableGroup(h: HouseholdImpactResult): HouseholdTableGroupKe
 
 function prefersReducedMotion(): boolean {
   return (
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 
@@ -540,7 +582,8 @@ if (!IE_QUOTA_2025) {
   throw new Error("EU_TAX_QUOTA_2025.western is missing Ireland");
 }
 const CZ_VS_POST_COMM_PP =
-  Math.round((CZ_QUOTA_2025.pct - EU_TAX_QUOTA_2025.postCommunistAvgPct) * 10) / 10;
+  Math.round((CZ_QUOTA_2025.pct - EU_TAX_QUOTA_2025.postCommunistAvgPct) * 10) /
+  10;
 const CZ_VS_POST_COMM_TEXT =
   CZ_VS_POST_COMM_PP === 0
     ? "leží přesně na něm"
@@ -549,7 +592,9 @@ const CZ_VS_POST_COMM_TEXT =
       }`;
 const POST_COMMUNIST_WITH_CZ2026: readonly EuTaxQuotaCountry[] = [
   ...EU_TAX_QUOTA_2025.postCommunist.map((c) =>
-    c.isCzechia ? { ...c, name: `Česko ${EU_TAX_QUOTA_2025.year} (Eurostat)` } : c,
+    c.isCzechia
+      ? { ...c, name: `Česko ${EU_TAX_QUOTA_2025.year} (Eurostat)` }
+      : c,
   ),
   {
     code: "CZ2026",
@@ -559,7 +604,9 @@ const POST_COMMUNIST_WITH_CZ2026: readonly EuTaxQuotaCountry[] = [
   },
 ].toSorted((a, b) => b.pct - a.pct);
 
-type QuotaListRow = { kind: "country"; country: EuTaxQuotaCountry } | { kind: "live"; pct: number };
+type QuotaListRow =
+  | { kind: "country"; country: EuTaxQuotaCountry }
+  | { kind: "live"; pct: number };
 
 function withLiveQuotaRow(
   countries: readonly EuTaxQuotaCountry[],
@@ -597,7 +644,10 @@ interface SliderDef {
   onChange: (rawValue: number) => void;
 }
 
-function mergeCalculatorSearch(currentSearch: string, configQuery: string): string {
+function mergeCalculatorSearch(
+  currentSearch: string,
+  configQuery: string,
+): string {
   const params = new URLSearchParams(currentSearch);
   for (const key of CALCULATOR_URL_PARAM_KEYS) {
     params.delete(key);
@@ -631,12 +681,17 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   politicalRealityHeading,
   politicalRealityNote,
 }) => {
-  const [config, setConfig] = useState<SevenNumberConfig>(DEFAULT_PETADVACITKY_CONFIG);
+  const [config, setConfig] = useState<SevenNumberConfig>(
+    DEFAULT_PETADVACITKY_CONFIG,
+  );
   const [activeMobileSlider, setActiveMobileSlider] = useState<SliderKey>("xw");
   const [mobilePickerOpen, setMobilePickerOpen] = useState<boolean>(false);
   const [showRealAfterVat, setShowRealAfterVat] = useState<boolean>(true);
-  const [includePrivateSaving, setIncludePrivateSaving] = useState<boolean>(false);
-  const [expandedRows, setExpandedRows] = useState<ReadonlySet<string>>(() => new Set());
+  const [includePrivateSaving, setIncludePrivateSaving] =
+    useState<boolean>(false);
+  const [expandedRows, setExpandedRows] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
   const hasHydratedUrlRef = useRef<boolean>(false);
   const initialHydratedQueryRef = useRef<string | null>(null);
@@ -660,7 +715,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       }
     };
     const onFocusIn = (e: FocusEvent) => {
-      if (deckRef.current && e.target instanceof Node && !deckRef.current.contains(e.target)) {
+      if (
+        deckRef.current &&
+        e.target instanceof Node &&
+        !deckRef.current.contains(e.target)
+      ) {
         setMobilePickerOpen(false);
       }
     };
@@ -684,15 +743,20 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
     const applyFromSearch = (isInitial: boolean) => {
       const parsed = parseConfigFromQuery(window.location.search);
       if (parsed.hasParams) {
-        if (isInitial && !isSameConfig(DEFAULT_PETADVACITKY_CONFIG, parsed.config)) {
+        if (
+          isInitial &&
+          !isSameConfig(DEFAULT_PETADVACITKY_CONFIG, parsed.config)
+        ) {
           initialHydratedQueryRef.current = formatConfigToQuery(parsed.config);
         }
-        setConfig((prev) => (isSameConfig(prev, parsed.config) ? prev : parsed.config));
+        setConfig((prev) =>
+          isSameConfig(prev, parsed.config) ? prev : parsed.config,
+        );
         if (isInitial && scrollToCalculator && !window.location.hash) {
           window.requestAnimationFrame(() => {
-            document
-              .getElementById("kalkulacka")
-              ?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+            document.getElementById("kalkulacka")?.scrollIntoView({
+              behavior: prefersReducedMotion() ? "auto" : "smooth",
+            });
           });
         }
         return;
@@ -700,7 +764,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
       if (!isInitial) {
         setConfig((prev) =>
-          isSameConfig(prev, DEFAULT_PETADVACITKY_CONFIG) ? prev : DEFAULT_PETADVACITKY_CONFIG,
+          isSameConfig(prev, DEFAULT_PETADVACITKY_CONFIG)
+            ? prev
+            : DEFAULT_PETADVACITKY_CONFIG,
         );
       }
     };
@@ -727,9 +793,14 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   useEffect(() => {
     if (!hasHydratedUrlRef.current) return;
     const timer = window.setTimeout(() => {
-      const nextSearch = mergeCalculatorSearch(window.location.search, formatConfigToQuery(config));
+      const nextSearch = mergeCalculatorSearch(
+        window.location.search,
+        formatConfigToQuery(config),
+      );
       if (nextSearch !== window.location.search) {
-        replaceUrl(`${window.location.pathname}${nextSearch}${window.location.hash}`);
+        replaceUrl(
+          `${window.location.pathname}${nextSearch}${window.location.hash}`,
+        );
         lastSearchRef.current = nextSearch;
       }
     }, 250);
@@ -770,10 +841,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
     sroAnnualInvestment: 600_000,
     children: 0,
   });
-  const [pausalActivityRate, setPausalActivityRate] = useState<OsvcLumpSumRate>(0.6);
+  const [pausalActivityRate, setPausalActivityRate] =
+    useState<OsvcLumpSumRate>(0.6);
 
   const politicianGuideItems = useMemo(() => {
-    const byId = Object.fromEntries(POLITICIAN_GUIDE_SCENARIOS.map((s) => [s.id, s]));
+    const byId = Object.fromEntries(
+      POLITICIAN_GUIDE_SCENARIOS.map((s) => [s.id, s]),
+    );
     const vetsinaScenario = byId["vetsina"];
     const vetsinaRes = runTaxReformCalculator(vetsinaScenario.config);
     const vetsinaGreen = vetsinaRes.households.filter(
@@ -781,13 +855,17 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
     ).length;
     const vetsinaTotal = vetsinaRes.households.length;
     const vetsinaDeficitRounded =
-      Math.round(Math.abs(vetsinaRes.macro.combinedRow1Row2RealBalanceMidMld) / 10) * 10;
+      Math.round(
+        Math.abs(vetsinaRes.macro.combinedRow1Row2RealBalanceMidMld) / 10,
+      ) * 10;
 
     const rodinyCfg = byId["rodiny"].config;
     const rodinyAdultHealthUp =
-      rodinyCfg.healthAdultMonthly - DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
+      rodinyCfg.healthAdultMonthly -
+      DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
     const praviceAdultHealthUp =
-      byId["pravice"].config.healthAdultMonthly - DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
+      byId["pravice"].config.healthAdultMonthly -
+      DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
 
     return [
       {
@@ -871,7 +949,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         {
           ...custom,
           statutoryExpenseRate:
-            custom.kind === "osvc_pausal" ? pausalActivityRate : custom.statutoryExpenseRate,
+            custom.kind === "osvc_pausal"
+              ? pausalActivityRate
+              : custom.statutoryExpenseRate,
         },
         config,
         macro,
@@ -893,29 +973,41 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   };
 
   const isSteadyState = config.pensionTaxRate <= 0;
-  const hasPensionHealthShortfall = !isSteadyState && macro.pensionerHealthShortfallMonthly > 0;
+  const hasPensionHealthShortfall =
+    !isSteadyState && macro.pensionerHealthShortfallMonthly > 0;
   const hasPartialSeniorZpTopUp = hasPensionHealthShortfall;
-  const hasSeniorDirectZpUpperBound = isSteadyState || hasPensionHealthShortfall;
+  const hasSeniorDirectZpUpperBound =
+    isSteadyState || hasPensionHealthShortfall;
   const isEuMin = config.exciseMode === "eu_min";
   const yPct = Math.round(config.yRate * 100);
   const penPct = Math.round(config.pensionTaxRate * 100);
   const vatPct = Math.round(config.vatRate * 100);
-  const sroWithholdingPctText = fmtCleanDec(macro.sroNeutralWithholdingRate * 100);
+  const sroWithholdingPctText = fmtCleanDec(
+    macro.sroNeutralWithholdingRate * 100,
+  );
   const naiveTaxSumPct = yPct + (isSteadyState ? 0 : penPct) + vatPct;
   const directMarginalRate = Math.min(
     1,
     config.yRate + (isSteadyState ? 0 : config.pensionTaxRate),
   );
-  const totalMarginalWithVatPct = (1 - (1 - directMarginalRate) / (1 + config.vatRate)) * 100;
+  const totalMarginalWithVatPct =
+    (1 - (1 - directMarginalRate) / (1 + config.vatRate)) * 100;
   const marginalWithVatLabel =
-    Math.abs(totalMarginalWithVatPct - Math.round(totalMarginalWithVatPct)) < 0.05
+    Math.abs(totalMarginalWithVatPct - Math.round(totalMarginalWithVatPct)) <
+    0.05
       ? `${Math.round(totalMarginalWithVatPct)}${NBSP}%`
       : fmtPct(totalMarginalWithVatPct, 1);
-  const vatDeltaAbs = Math.abs(macro.healthcare.vatPurchasesDeltaMld).toFixed(1).replace(".", ",");
+  const vatDeltaAbs = Math.abs(macro.healthcare.vatPurchasesDeltaMld)
+    .toFixed(1)
+    .replace(".", ",");
   const vatDeltaSign = macro.healthcare.vatPurchasesDeltaMld >= 0 ? "+" : "−";
-  const b2cExciseSharePct = Math.round(MACRO_2026.exciseNonDeductibleShare * 100);
-  const euMinExciseDropMld = MACRO_2026.exciseEuMinMld - MACRO_2026.exciseCurrentMld;
-  const euMinVatBaseDropMld = Math.abs(euMinExciseDropMld) * MACRO_2026.exciseNonDeductibleShare;
+  const b2cExciseSharePct = Math.round(
+    MACRO_2026.exciseNonDeductibleShare * 100,
+  );
+  const euMinExciseDropMld =
+    MACRO_2026.exciseEuMinMld - MACRO_2026.exciseCurrentMld;
+  const euMinVatBaseDropMld =
+    Math.abs(euMinExciseDropMld) * MACRO_2026.exciseNonDeductibleShare;
 
   const getDisplayDiff = (h: HouseholdImpactResult): number | null => {
     if (h.isNonComparableSteadyStatePensioner) return null;
@@ -925,10 +1017,14 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         ? h.diffNominalMonthly - h.privateSavingMonthly
         : h.diffNominalMonthly;
     }
-    return includePrivateSaving && isSteadyState ? h.diffRealAfterSavingMonthly : h.diffRealMonthly;
+    return includePrivateSaving && isSteadyState
+      ? h.diffRealAfterSavingMonthly
+      : h.diffRealMonthly;
   };
 
-  const combinedBalanceDisplayMld = Number(macro.combinedRow1Row2RealBalanceMidMld.toFixed(0));
+  const combinedBalanceDisplayMld = Number(
+    macro.combinedRow1Row2RealBalanceMidMld.toFixed(0),
+  );
   const combinedRow1Row2Status =
     combinedBalanceDisplayMld > BALANCE_NEUTRAL_BAND_MLD
       ? "pos"
@@ -946,8 +1042,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         ? "blue"
         : "neg";
 
-  const totalDeltaMid = macro.totalConsolidatedMidMld - macro.todayConsolidatedMld;
-  const vatSelfMld = macro.row1VatPublicPurchasesMld + macro.healthcare.vatPurchasesDeltaMld;
+  const totalDeltaMid =
+    macro.totalConsolidatedMidMld - macro.todayConsolidatedMld;
+  const vatSelfMld =
+    macro.row1VatPublicPurchasesMld + macro.healthcare.vatPurchasesDeltaMld;
   const benefitsVatMld = macro.row1VatDisabilitySocialValorizationMld;
   const pensionsNetChangeMld =
     macro.oldAgePensionsTotalMld -
@@ -968,17 +1066,22 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
     MACRO_2026.revenuesCash.exciseMld;
   const gdpMarketPriceAdjMld = MACRO_2026.gdpNominalMld + indirectGdpDeltaMld;
   const taxToGdpWithoutNewCircularZpPct =
-    (((MACRO_2026.todayTaxToGdpEsaPct / 100) * MACRO_2026.gdpNominalMld + totalDeltaMid) /
+    (((MACRO_2026.todayTaxToGdpEsaPct / 100) * MACRO_2026.gdpNominalMld +
+      totalDeltaMid) /
       gdpMarketPriceAdjMld) *
     100;
   const totalDeltaQuotaPp = (totalDeltaMid / gdpMarketPriceAdjMld) * 100;
-  const circularZpQuotaPp = (esaInternalZpDeltaMld / gdpMarketPriceAdjMld) * 100;
+  const circularZpQuotaPp =
+    (esaInternalZpDeltaMld / gdpMarketPriceAdjMld) * 100;
   const gdpAdjQuotaPp =
-    (((MACRO_2026.todayTaxToGdpEsaPct / 100) * MACRO_2026.gdpNominalMld) / gdpMarketPriceAdjMld) *
+    (((MACRO_2026.todayTaxToGdpEsaPct / 100) * MACRO_2026.gdpNominalMld) /
+      gdpMarketPriceAdjMld) *
       100 -
     MACRO_2026.todayTaxToGdpEsaPct;
-  const todayPubVatPct = (MACRO_2026.todayPublicPurchasesVatMld / MACRO_2026.gdpNominalMld) * 100;
-  const todayZpTransferPct = (MACRO_2026.zpStateTransferTodayMld / MACRO_2026.gdpNominalMld) * 100;
+  const todayPubVatPct =
+    (MACRO_2026.todayPublicPurchasesVatMld / MACRO_2026.gdpNominalMld) * 100;
+  const todayZpTransferPct =
+    (MACRO_2026.zpStateTransferTodayMld / MACRO_2026.gdpNominalMld) * 100;
 
   const effectiveVatDisplay = `${Math.round(config.vatRate * 100)}${NBSP}%`;
 
@@ -1163,7 +1266,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   const nextKpiAnnouncement = `Rozpočet proti dnešku ${fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}${combinedRow1Row2Status === "blue" ? " (zhruba jako dnes)" : ""}, od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, důchod ${isSteadyState ? "z úspor" : `na účet ${fmtKc(macro.pensionerNetLivingMonthly)}${pensionerRealDiffMonthly !== null ? ` (${pensionerRealLabel} ${fmtSignedKc(pensionerRealDiffMonthly)})` : ""}`}.`;
 
   const hasThreeResults =
-    custom.kind === "sro_owner" && custom.sroRetainInFirm && custom.sroAnnualInvestment <= 0;
+    custom.kind === "sro_owner" &&
+    custom.sroRetainInFirm &&
+    custom.sroAnnualInvestment <= 0;
   const meNominalTone = signedValueTone(
     customResult.diffNominalMonthly,
     customResult.isNonComparableSteadyStatePensioner,
@@ -1206,10 +1311,16 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             : "Rozdíl po DPH"
           : "Rozdíl na účet"}
       </th>
-      <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
+      <th
+        scope="col"
+        {...stylex.props(table.columnHeading, table.columnHeadingNumber)}
+      >
         Dnes čistě
       </th>
-      <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
+      <th
+        scope="col"
+        {...stylex.props(table.columnHeading, table.columnHeadingNumber)}
+      >
         Nově na účet
       </th>
       <th
@@ -1229,7 +1340,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       </th>
       <th
         scope="col"
-        {...stylex.props(table.columnHeading, table.columnHeadingNumber, scrollTable.lastCell)}
+        {...stylex.props(
+          table.columnHeading,
+          table.columnHeadingNumber,
+          scrollTable.lastCell,
+        )}
         title="Kolik procent z každé další vydělané koruny (ceny práce / zisku) si vezme stát: dnes → nově."
       >
         Mezní sazba
@@ -1238,8 +1353,16 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   );
 
   return (
-    <section id="kalkulacka" aria-labelledby="kalkulacka-nadpis" {...stylex.props(section.root)}>
-      <span id="okruh-07" aria-hidden="true" {...stylex.props(section.anchor, layout.anchorSpan)} />
+    <section
+      id="kalkulacka"
+      aria-labelledby="kalkulacka-nadpis"
+      {...stylex.props(section.root)}
+    >
+      <span
+        id="okruh-07"
+        aria-hidden="true"
+        {...stylex.props(section.anchor, layout.anchorSpan)}
+      />
       <div {...stylex.props(ruled.top, calcSection.implHead)}>
         <h2 id="kalkulacka-nadpis" {...stylex.props(text.h2, section.title)}>
           Kalkulačka daňové reformy
@@ -1292,8 +1415,14 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             config={config}
             initialHydratedQueryRef={initialHydratedQueryRef}
           />
-          <output {...stylex.props(text.srOnly)} aria-live="polite" aria-atomic="true">
-            {copiedShareUrl ? "Odkaz s nastavením kalkulačky byl zkopírován do schránky." : ""}
+          <output
+            {...stylex.props(text.srOnly)}
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {copiedShareUrl
+              ? "Odkaz s nastavením kalkulačky byl zkopírován do schránky."
+              : ""}
           </output>
           {/* Řádek 1: živá bilance rozpočtu, důchod a daňová kvóta */}
           <div {...stylex.props(deck.status)}>
@@ -1303,14 +1432,25 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 title="Rozdíl proti dnešnímu rozpočtu (stát + zdravotnictví)"
               >
                 <span>Rozpočet</span>{" "}
-                <strong {...stylex.props(deck.metricValue, valueTones[combinedRow1Row2Status])}>
+                <strong
+                  {...stylex.props(
+                    deck.metricValue,
+                    valueTones[combinedRow1Row2Status],
+                  )}
+                >
                   {fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}
                   {combinedRow1Row2Status === "blue" && (
-                    <span {...stylex.props(text.srOnly)}> (zhruba jako dnes)</span>
+                    <span {...stylex.props(text.srOnly)}>
+                      {" "}
+                      (zhruba jako dnes)
+                    </span>
                   )}
                 </strong>
               </span>
-              <span {...stylex.props(deck.separator, deck.separatorPeople)} aria-hidden="true">
+              <span
+                {...stylex.props(deck.separator, deck.separatorPeople)}
+                aria-hidden="true"
+              >
                 ·
               </span>
               <span
@@ -1339,12 +1479,17 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               >
                 <span>
                   Důchod
-                  <span data-calc="dock-long" {...stylex.props(deck.metricLong)}>
+                  <span
+                    data-calc="dock-long"
+                    {...stylex.props(deck.metricLong)}
+                  >
                     {isSteadyState ? ` na${NBSP}život` : ` na${NBSP}účet`}
                   </span>
                 </span>{" "}
                 <strong {...stylex.props(deck.metricValue)}>
-                  {isSteadyState ? `z${NBSP}úspor` : fmtKc(macro.pensionerNetLivingMonthly)}
+                  {isSteadyState
+                    ? `z${NBSP}úspor`
+                    : fmtKc(macro.pensionerNetLivingMonthly)}
                 </strong>
               </span>
             </div>
@@ -1355,7 +1500,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               )}
             >
               {staticNbsp("mezní nad X s DPH: ")}
-              <strong {...stylex.props(deck.metricValue)}>{marginalWithVatLabel}</strong>
+              <strong {...stylex.props(deck.metricValue)}>
+                {marginalWithVatLabel}
+              </strong>
               {` (ne${NBSP}${naiveTaxSumPct}${NBSP}%)`}
             </span>
           </div>
@@ -1365,7 +1512,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             {sliderDefs.map((s) => (
               <div key={s.key} {...stylex.props(deck.slider)}>
                 <div {...stylex.props(deck.sliderHead)}>
-                  <label htmlFor={s.id} {...stylex.props(deck.sliderTitle)} title={s.ariaLabel}>
+                  <label
+                    htmlFor={s.id}
+                    {...stylex.props(deck.sliderTitle)}
+                    title={s.ariaLabel}
+                  >
                     {s.label}
                   </label>
                   <span {...stylex.props(deck.sliderValue)}>{s.valueText}</span>
@@ -1411,29 +1562,46 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           {/* Mobil (< 48em): kompaktní lišta 2rlh (přepínač aktivního parametru + táhlo) s rozbalovacím výběrem 4 × 2 */}
           <div data-print="none" {...stylex.props(mobileDeck.root)}>
-            <div {...stylex.props(mobileDeck.slider, mobilePickerOpen && mobileDeck.sliderOpen)}>
+            <div
+              {...stylex.props(
+                mobileDeck.slider,
+                mobilePickerOpen && mobileDeck.sliderOpen,
+              )}
+            >
               <button
                 ref={mobileParamBtnRef}
                 type="button"
                 data-grid="calc__mobile-param-btn"
-                {...stylex.props(mobileDeck.param, mobilePickerOpen && mobileDeck.paramOpen)}
+                {...stylex.props(
+                  mobileDeck.param,
+                  mobilePickerOpen && mobileDeck.paramOpen,
+                )}
                 aria-expanded={mobilePickerOpen}
                 aria-controls="calc-mobile-picker"
                 onClick={() => setMobilePickerOpen((open) => !open)}
               >
-                <span {...stylex.props(text.strong)}>{activeMobileSliderDef.label}</span>
-                <span {...stylex.props(mobileDeck.paramSeparator)} aria-hidden="true">
+                <span {...stylex.props(text.strong)}>
+                  {activeMobileSliderDef.label}
+                </span>
+                <span
+                  {...stylex.props(mobileDeck.paramSeparator)}
+                  aria-hidden="true"
+                >
                   ·
                 </span>
                 <span
                   {...stylex.props(
                     mobileDeck.paramValue,
-                    activeMobileSliderDef.valueUnit === "pct" && mobileDeck.paramValuePct,
+                    activeMobileSliderDef.valueUnit === "pct" &&
+                      mobileDeck.paramValuePct,
                   )}
                 >
                   {activeMobileSliderDef.valueText}
                 </span>
-                <span {...stylex.props(mobileDeck.paramChevron)} aria-hidden="true">
+                <span
+                  {...stylex.props(mobileDeck.paramChevron)}
+                  aria-hidden="true"
+                >
                   {mobilePickerOpen ? "▴" : "▾"}
                 </span>
               </button>
@@ -1449,7 +1617,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 value={activeMobileSliderDef.value}
                 aria-label={activeMobileSliderDef.ariaLabel}
                 aria-valuetext={activeMobileSliderDef.ariaValueText}
-                onChange={(e) => activeMobileSliderDef.onChange(Number(e.target.value))}
+                onChange={(e) =>
+                  activeMobileSliderDef.onChange(Number(e.target.value))
+                }
               />
             </div>
 
@@ -1467,7 +1637,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     key={s.key}
                     type="button"
                     data-grid="calc__mobile-chip"
-                    {...stylex.props(mobileDeck.chip, isActive && mobileDeck.chipActive)}
+                    {...stylex.props(
+                      mobileDeck.chip,
+                      isActive && mobileDeck.chipActive,
+                    )}
                     aria-pressed={isActive}
                     onClick={() => {
                       setActiveMobileSlider(s.key);
@@ -1485,7 +1658,12 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     >
                       {s.chipLabel}
                     </span>
-                    <span {...stylex.props(mobileDeck.chipValue, isActive && tone.blue)}>
+                    <span
+                      {...stylex.props(
+                        mobileDeck.chipValue,
+                        isActive && tone.blue,
+                      )}
+                    >
                       {s.chipValue}
                     </span>
                   </button>
@@ -1494,7 +1672,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               <button
                 type="button"
                 data-grid="calc__mobile-chip"
-                {...stylex.props(mobileDeck.chip, mobileDeck.chipReset, stylex.defaultMarker())}
+                {...stylex.props(
+                  mobileDeck.chip,
+                  mobileDeck.chipReset,
+                  stylex.defaultMarker(),
+                )}
                 aria-label="Obnovit výchozí pětadvacítky"
                 title="Obnovit výchozí pětadvacítky"
                 onClick={() => {
@@ -1502,10 +1684,22 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   setMobilePickerOpen(false);
                 }}
               >
-                <span {...stylex.props(mobileDeck.chipLabel, mobileDeck.chipLabelReset)}>
+                <span
+                  {...stylex.props(
+                    mobileDeck.chipLabel,
+                    mobileDeck.chipLabelReset,
+                  )}
+                >
                   Obnovit
                 </span>
-                <span {...stylex.props(mobileDeck.chipValue, mobileDeck.chipValueReset)}>25</span>
+                <span
+                  {...stylex.props(
+                    mobileDeck.chipValue,
+                    mobileDeck.chipValueReset,
+                  )}
+                >
+                  25
+                </span>
               </button>
             </div>
           </div>
@@ -1513,7 +1707,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
         {/* 4 klíčové KPI dlaždice */}
         <div {...stylex.props(kpi.grid)}>
-          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiStatus.blue)}>
+          <div
+            data-grid="calc__kpi"
+            {...stylex.props(kpi.card, kpiStatus.blue)}
+          >
             <KpiLabel>{staticNbsp("Od lidí a firem")}</KpiLabel>
             <KpiValue>
               {fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}
@@ -1538,7 +1735,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </KpiDetail>
           </div>
 
-          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiTones[combinedRow1Row2Status])}>
+          <div
+            data-grid="calc__kpi"
+            {...stylex.props(kpi.card, kpiTones[combinedRow1Row2Status])}
+          >
             <KpiLabel>Rozpočet</KpiLabel>
             <KpiValue valueTone={combinedRow1Row2Status}>
               {fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 0)}
@@ -1553,10 +1753,16 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </KpiDetail>
           </div>
 
-          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiTones[zpStatus])}>
+          <div
+            data-grid="calc__kpi"
+            {...stylex.props(kpi.card, kpiTones[zpStatus])}
+          >
             <KpiLabel>Zdravotnictví</KpiLabel>
             <KpiValue valueTone={zpStatus}>
-              {fmtSignedMld(macro.healthcare.systemBalanceVsTodayVatAdjustedMld, 0)}
+              {fmtSignedMld(
+                macro.healthcare.systemBalanceVsTodayVatAdjustedMld,
+                0,
+              )}
               <span {...stylex.props(text.srOnly)}> (rozdíl proti dnešku)</span>
             </KpiValue>
             <KpiDetail valueTone={zpStatus}>
@@ -1566,10 +1772,15 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </KpiDetail>
           </div>
 
-          <div data-grid="calc__kpi" {...stylex.props(kpi.card, kpiStatus.blue)}>
+          <div
+            data-grid="calc__kpi"
+            {...stylex.props(kpi.card, kpiStatus.blue)}
+          >
             <KpiLabel>Důchod na život</KpiLabel>
             <KpiValue>
-              {isSteadyState ? `0${NBSP}Kč` : fmtKc(macro.pensionerNetLivingMonthly)}
+              {isSteadyState
+                ? `0${NBSP}Kč`
+                : fmtKc(macro.pensionerNetLivingMonthly)}
             </KpiValue>
             <KpiDetail>
               {isSteadyState
@@ -1589,26 +1800,42 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         <details
           id="danova-kvota"
           data-grid="calc__details"
-          {...stylex.props(details.root, details.rootQuota, calcSection.belowDock)}
+          {...stylex.props(
+            details.root,
+            details.rootQuota,
+            calcSection.belowDock,
+          )}
         >
           <summary
             data-grid="calc__summary"
-            {...stylex.props(disclosure.toggle, details.summary, calcSection.belowDock)}
+            {...stylex.props(
+              disclosure.toggle,
+              details.summary,
+              calcSection.belowDock,
+            )}
           >
-            <span>{staticNbsp("Daňová kvóta a srovnání s EU (metodika Eurostat ESA 2010)")}</span>
+            <span>
+              {staticNbsp(
+                "Daňová kvóta a srovnání s EU (metodika Eurostat ESA 2010)",
+              )}
+            </span>
             <Chevron />
           </summary>
           <div {...stylex.props(details.body, details.bodyText)}>
             <p {...stylex.props(text.small, details.lead)}>
               <strong {...stylex.props(section.strong)}>
-                {staticNbsp("Evropská daňová kvóta je jen orientační srovnání.")}
+                {staticNbsp(
+                  "Evropská daňová kvóta je jen orientační srovnání.",
+                )}
               </strong>{" "}
               {staticNbsp(
                 `Eurostat (ESA 2010) do ní počítá i peníze, které stát platí sám sobě nebo hned vrací lidem – v Česku platbu státu za státní pojištěnce (${fmtMld(MACRO_2026.zpStateTransferTodayMld, 1)}, ${fmtNumDec(todayZpTransferPct, 1)} % HDP) i DPH z nákupů státu a nemocnic (${fmtMld(MACRO_2026.todayPublicPurchasesVatMld, 0)}, ${fmtNumDec(todayPubVatPct, 1)} % HDP), v Německu a Rakousku zdravotní odvody strhávané přímo z důchodů.`,
               )}
             </p>
             <p {...stylex.props(text.small, details.lead)}>
-              <strong {...stylex.props(section.strong)}>{staticNbsp("Při vašem nastavení")}</strong>{" "}
+              <strong {...stylex.props(section.strong)}>
+                {staticNbsp("Při vašem nastavení")}
+              </strong>{" "}
               {czechNbsp(
                 `vychází kvóta podle pravidel Eurostatu na ${liveQuotaLabel} proti dnešním ${fmtPct(MACRO_2026.todayTaxToGdpEsaPct, 1)}. Rozdíl tvoří tři položky: změna celkového výběru ${fmtSignedMld(totalDeltaMid, 0)} (od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, DPH veřejných nákupů ${fmtSignedMld(vatSelfMld, 0)} → ${fmtSignedPp(totalDeltaQuotaPp)}), ${
                   esaInternalZpDeltaMld > 0.5
@@ -1628,7 +1855,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 `Srovnávejme srovnatelné: průměr 11${NBSP}postkomunistických zemí EU je `,
               )}
               <strong {...stylex.props(section.strong)}>
-                {staticNbsp(`${fmtPct(EU_TAX_QUOTA_2025.postCommunistAvgPct, 1)}${NBSP}HDP`)}
+                {staticNbsp(
+                  `${fmtPct(EU_TAX_QUOTA_2025.postCommunistAvgPct, 1)}${NBSP}HDP`,
+                )}
               </strong>
               {" a "}
               <strong {...stylex.props(section.strong)}>
@@ -1636,7 +1865,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               </strong>
               {staticNbsp(` ${CZ_VS_POST_COMM_TEXT}. Vážený průměr celé EU (`)}
               <strong {...stylex.props(section.strong)}>
-                {staticNbsp(`${fmtPct(EU_TAX_QUOTA_2025.eu27WeightedPct, 1)}${NBSP}HDP`)}
+                {staticNbsp(
+                  `${fmtPct(EU_TAX_QUOTA_2025.eu27WeightedPct, 1)}${NBSP}HDP`,
+                )}
               </strong>
               {staticNbsp(
                 ") táhnou západní země bez 40 let komunismu a s generacemi nahromaděného bohatství.",
@@ -1644,11 +1875,17 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </p>
             <div {...stylex.props(details.columns)}>
               <div>
-                <ListTitle>{staticNbsp("Postkomunistické země EU (11)")}</ListTitle>
+                <ListTitle>
+                  {staticNbsp("Postkomunistické země EU (11)")}
+                </ListTitle>
                 <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
                   {quotaPostCommunistRows.map((row) =>
                     row.kind === "live" ? (
-                      <ListRow key="live-postcomm" value={<>~{fmtPct(row.pct, 1)}</>} isLive>
+                      <ListRow
+                        key="live-postcomm"
+                        value={<>~{fmtPct(row.pct, 1)}</>}
+                        isLive
+                      >
                         Vaše nastavení
                       </ListRow>
                     ) : (
@@ -1665,15 +1902,24 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               </div>
 
               <div>
-                <ListTitle>{staticNbsp("Západní a jižní země EU (16)")}</ListTitle>
+                <ListTitle>
+                  {staticNbsp("Západní a jižní země EU (16)")}
+                </ListTitle>
                 <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
                   {quotaWesternRows.map((row) =>
                     row.kind === "live" ? (
-                      <ListRow key="live-west" value={<>~{fmtPct(row.pct, 1)}</>} isLive>
+                      <ListRow
+                        key="live-west"
+                        value={<>~{fmtPct(row.pct, 1)}</>}
+                        isLive
+                      >
                         Vaše nastavení
                       </ListRow>
                     ) : (
-                      <ListRow key={row.country.code} value={fmtPct(row.country.pct, 1)}>
+                      <ListRow
+                        key={row.country.code}
+                        value={fmtPct(row.country.pct, 1)}
+                      >
                         {row.country.name}
                         {row.country.note ?? ""}
                       </ListRow>
@@ -1682,7 +1928,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </div>
               </div>
             </div>
-            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
+            <p
+              data-grid="calc__me-note"
+              {...stylex.props(text.bl, personal.note)}
+            >
               {czechNbsp(
                 `Zdroj srovnání EU: Eurostat gov_10a_taxag (${EU_TAX_QUOTA_2025.year}, metodika ESA 2010: celkové daně a povinné sociální a zdravotní odvody vč. plateb státu za státní pojištěnce v${NBSP}%${NBSP}HDP); výchozí Česko 2026 bez reformy (${fmtPct(MACRO_2026.todayTaxToGdpEsaPct, 1)}${NBSP}HDP) vychází z Fiskálního výhledu MF${NBSP}ČR XI/2026, HDP ${fmtInt(MACRO_2026.gdpNominalMld)} mld. Kč z predikce VIII/2026 (upraveno o změnu DPH a spotřebních daní ${fmtSignedMld(indirectGdpDeltaMld, 0)}).${hasPensionHealthShortfall ? " Odhad ESA je horní hranicí: počítá s tím, že důchodci doplatí z úspor zdravotnictví, které jim důchod nepokryje." : ""} *${NBSP}Irsku (${fmtPct(IE_QUOTA_2025.pct, 1)}) nafukují HDP zisky, které tam účetně přesouvají nadnárodní firmy, takže kvóta vychází uměle nízko.`,
               )}
@@ -1698,7 +1947,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           onChildrenChange={(children) =>
             setCustom((prev) => ({
               ...prev,
-              children: Math.min(MAX_CHILDREN, Math.max(0, Math.round(children))),
+              children: Math.min(
+                MAX_CHILDREN,
+                Math.max(0, Math.round(children)),
+              ),
             }))
           }
           introContent={postcardsIntro}
@@ -1708,7 +1960,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         {/* Tabulka 15 typických případů */}
         <div {...stylex.props(calcSection.block)}>
           <div {...stylex.props(calcSection.blockHead)}>
-            <h3 {...stylex.props(text.h3, section.title)}>Dopad na konkrétní domácnosti</h3>
+            <h3 {...stylex.props(text.h3, section.title)}>
+              Dopad na konkrétní domácnosti
+            </h3>
           </div>
 
           <p {...stylex.props(text.body, calcSection.intro)}>
@@ -1743,10 +1997,17 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 href="/blog/milionarska-dan-chudym-nepomaha-co-tedy#proc-kalkulacka-zvedla-dane-osvc-a-jednoclennym-s-r-o"
                 {...stylex.props(link.base, calcSection.belowDock)}
               >
-                {staticNbsp("Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.")}
+                {staticNbsp(
+                  "Proč kalkulačka zvedla daně OSVČ a jednočlenným s. r. o.",
+                )}
               </a>
-              {staticNbsp("). Zisk ponechaný ve firmě tabulka nepočítá – spočítáte si ho v ")}
-              <a href="#calc-me-heading" {...stylex.props(link.base, calcSection.belowDock)}>
+              {staticNbsp(
+                "). Zisk ponechaný ve firmě tabulka nepočítá – spočítáte si ho v ",
+              )}
+              <a
+                href="#calc-me-heading"
+                {...stylex.props(link.base, calcSection.belowDock)}
+              >
                 {staticNbsp("„Jak to vyjde mně?“")}
               </a>
               .
@@ -1763,14 +2024,24 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </li>
           </ul>
 
-          <div data-grid="calc__politician-guide" {...stylex.props(guide.scenarios)}>
+          <div
+            data-grid="calc__politician-guide"
+            {...stylex.props(guide.scenarios)}
+          >
             <h4
               data-grid="eyebrow"
-              {...stylex.props(text.eyebrow, text.eyebrowMuted, text.eyebrowHeading)}
+              {...stylex.props(
+                text.eyebrow,
+                text.eyebrowMuted,
+                text.eyebrowHeading,
+              )}
             >
               Scénáře podle politických priorit
             </h4>
-            <p data-grid="calc__guide-intro" {...stylex.props(guide.scenariosIntro)}>
+            <p
+              data-grid="calc__guide-intro"
+              {...stylex.props(guide.scenariosIntro)}
+            >
               {staticNbsp(
                 "Každý scénář vychází z pětadvacítek a popisuje posun od nich – ostatní táhla i spotřební daně vrátí na výchozí hodnoty. Tabulka pod ním dál ukazuje rozdíl proti dnešku.",
               )}
@@ -1785,25 +2056,36 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       data-grid="calc__guide-scenario-text"
                       {...stylex.props(guide.scenarioText)}
                     >
-                      <strong {...stylex.props(section.strong)}>{staticNbsp(item.title)}</strong>{" "}
-                      {typeof item.body === "string" ? staticNbsp(item.body) : item.body}
+                      <strong {...stylex.props(section.strong)}>
+                        {staticNbsp(item.title)}
+                      </strong>{" "}
+                      {typeof item.body === "string"
+                        ? staticNbsp(item.body)
+                        : item.body}
                     </span>
                     <button
                       type="button"
                       {...stylex.props(
                         guide.scenarioButton,
-                        isActive && [selected.underline, guide.scenarioButtonActive],
+                        isActive && [
+                          selected.underline,
+                          guide.scenarioButtonActive,
+                        ],
                       )}
                       aria-pressed={isActive}
                       aria-label={
-                        isActive ? `Nastaveno – ${scenarioName}` : `Ukázat scénář: ${scenarioName}`
+                        isActive
+                          ? `Nastaveno – ${scenarioName}`
+                          : `Ukázat scénář: ${scenarioName}`
                       }
                       onClick={() => {
                         setConfig(item.scenario.config);
                         window.requestAnimationFrame(() => {
                           tableSegRef.current?.scrollIntoView({
                             block: "start",
-                            behavior: prefersReducedMotion() ? "auto" : "smooth",
+                            behavior: prefersReducedMotion()
+                              ? "auto"
+                              : "smooth",
                           });
                         });
                       }}
@@ -1854,10 +2136,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           >
             <table {...stylex.props(table.root)}>
               <caption {...stylex.props(text.srOnly)}>
-                Dopad nastavených sedmi čísel na {households.length} typových domácností měsíčně
+                Dopad nastavených sedmi čísel na {households.length} typových
+                domácností měsíčně
               </caption>
               <thead {...stylex.props(table.rowSurface, table.head)}>
-                <tr {...stylex.props(scrollTable.row, table.row, table.rowSticky)}>
+                <tr
+                  {...stylex.props(scrollTable.row, table.row, table.rowSticky)}
+                >
                   {householdColumnHeaders}
                 </tr>
               </thead>
@@ -1901,7 +2186,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   )}
                   {group.items.map((h) => {
                     const isOpen = expandedRows.has(h.id);
-                    const isNonComparable = h.isNonComparableSteadyStatePensioner;
+                    const isNonComparable =
+                      h.isNonComparableSteadyStatePensioner;
                     const diff = getDisplayDiff(h);
                     const roundedDiff = diff !== null ? Math.round(diff) : null;
                     const diffStyle =
@@ -1912,7 +2198,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                           : table.diffNeg;
                     return (
                       <Fragment key={h.id}>
-                        <tr {...stylex.props(scrollTable.row, table.row, table.rowSticky)}>
+                        <tr
+                          {...stylex.props(
+                            scrollTable.row,
+                            table.row,
+                            table.rowSticky,
+                          )}
+                        >
                           <th
                             scope="row"
                             {...stylex.props(
@@ -1928,22 +2220,34 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                               aria-expanded={isOpen}
                               onClick={() => toggleRow(h.id)}
                             >
-                              <span {...stylex.props(table.rowButtonIcon)} aria-hidden="true">
+                              <span
+                                {...stylex.props(table.rowButtonIcon)}
+                                aria-hidden="true"
+                              >
                                 {isOpen ? "−" : "+"}
                               </span>
                               <span>
                                 {staticNbsp(h.label)}
-                                <span {...stylex.props(table.note)}>{staticNbsp(h.shortNote)}</span>
+                                <span {...stylex.props(table.note)}>
+                                  {staticNbsp(h.shortNote)}
+                                </span>
                               </span>
                             </button>
                           </th>
                           <td {...stylex.props(table.cell, table.cellNumber)}>
                             {isNonComparable || diff === null ? (
                               <>
-                                <span {...stylex.props(table.diff, table.diffNeutral)}>
+                                <span
+                                  {...stylex.props(
+                                    table.diff,
+                                    table.diffNeutral,
+                                  )}
+                                >
                                   nelze určit
                                 </span>{" "}
-                                <span {...stylex.props(table.note)}>bez znalosti úspor</span>
+                                <span {...stylex.props(table.note)}>
+                                  bez znalosti úspor
+                                </span>
                               </>
                             ) : (
                               <span {...stylex.props(table.diff, diffStyle)}>
@@ -1967,17 +2271,27 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                             ) : (
                               <>
                                 {fmtPct(h.todayEffectivePct)} →{" "}
-                                <strong>{fmtPct(h.newEffectiveDirectPct)}</strong>
+                                <strong>
+                                  {fmtPct(h.newEffectiveDirectPct)}
+                                </strong>
                               </>
                             )}
                           </td>
-                          <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
+                          <td
+                            {...stylex.props(
+                              table.cell,
+                              table.cellNumber,
+                              scrollTable.lastCell,
+                            )}
+                          >
                             {h.group === "pensioner" ? (
                               "—"
                             ) : (
                               <>
                                 {fmtPct(h.todayMarginalRatePct)} →{" "}
-                                <strong>{fmtPct(h.localMarginalRatePct)}</strong>
+                                <strong>
+                                  {fmtPct(h.localMarginalRatePct)}
+                                </strong>
                               </>
                             )}
                           </td>
@@ -2049,7 +2363,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </h3>
           </div>
 
-          <div {...stylex.props(segments.root)} role="group" aria-label="Typ vašeho příjmu">
+          <div
+            {...stylex.props(segments.root)}
+            role="group"
+            aria-label="Typ vašeho příjmu"
+          >
             {ROLE_OPTIONS.map((r) => (
               <SegmentButton
                 key={r.kind}
@@ -2067,7 +2385,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               <label htmlFor="me-amount" {...stylex.props(personal.fieldLabel)}>
                 {custom.kind === "employee"
                   ? "Hrubá měsíční mzda (Kč)"
-                  : custom.kind === "osvc_pausal" || custom.kind === "osvc_expenses"
+                  : custom.kind === "osvc_pausal" ||
+                      custom.kind === "osvc_expenses"
                     ? "Průměrné měsíční tržby (Kč)"
                     : custom.kind === "sro_owner"
                       ? custom.sroRetainInFirm
@@ -2092,7 +2411,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
             {custom.kind === "employee" && (
               <div {...stylex.props(personal.field)}>
-                <label htmlFor="me-second" {...stylex.props(personal.fieldLabel)}>
+                <label
+                  htmlFor="me-second"
+                  {...stylex.props(personal.fieldLabel)}
+                >
                   Mzda partnera (0 = sám)
                 </label>
                 <MoneyInput
@@ -2111,9 +2433,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               </div>
             )}
 
-            {(custom.kind === "osvc_pausal" || custom.kind === "osvc_expenses") && (
+            {(custom.kind === "osvc_pausal" ||
+              custom.kind === "osvc_expenses") && (
               <div {...stylex.props(personal.field)}>
-                <label htmlFor="me-real-exp" {...stylex.props(personal.fieldLabel)}>
+                <label
+                  htmlFor="me-real-exp"
+                  {...stylex.props(personal.fieldLabel)}
+                >
                   Reálné náklady (% z{NBSP}tržeb)
                 </label>
                 <MoneyInput
@@ -2132,7 +2458,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               </div>
             )}
 
-            {(custom.kind === "osvc_expenses" || custom.kind === "osvc_pausal") && (
+            {(custom.kind === "osvc_expenses" ||
+              custom.kind === "osvc_pausal") && (
               <div {...stylex.props(personal.field)}>
                 <label
                   htmlFor="me-stat-exp"
@@ -2167,7 +2494,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       return;
                     }
                     const nextRate: OsvcLumpSumRate | null =
-                      val === "0.4" ? 0.4 : val === "0.6" ? 0.6 : val === "0.8" ? 0.8 : null;
+                      val === "0.4"
+                        ? 0.4
+                        : val === "0.6"
+                          ? 0.6
+                          : val === "0.8"
+                            ? 0.8
+                            : null;
                     setCustom((p) => ({
                       ...p,
                       statutoryExpenseRate: nextRate,
@@ -2176,16 +2509,24 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 >
                   {custom.kind === "osvc_pausal" ? (
                     <>
-                      <option value="0.4">{staticNbsp("40 % svobodné povolání")}</option>
+                      <option value="0.4">
+                        {staticNbsp("40 % svobodné povolání")}
+                      </option>
                       <option value="0.6">{staticNbsp("60 % živnost")}</option>
                       <option value="0.8">{staticNbsp("80 % řemeslo")}</option>
                     </>
                   ) : (
                     <>
                       <option value="actual">Skutečné výdaje (evidence)</option>
-                      <option value="0.4">{staticNbsp("40 % výdajový paušál")}</option>
-                      <option value="0.6">{staticNbsp("60 % výdajový paušál")}</option>
-                      <option value="0.8">{staticNbsp("80 % výdajový paušál")}</option>
+                      <option value="0.4">
+                        {staticNbsp("40 % výdajový paušál")}
+                      </option>
+                      <option value="0.6">
+                        {staticNbsp("60 % výdajový paušál")}
+                      </option>
+                      <option value="0.8">
+                        {staticNbsp("80 % výdajový paušál")}
+                      </option>
                     </>
                   )}
                 </select>
@@ -2194,17 +2535,23 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
             {custom.kind === "sro_owner" && (
               <div {...stylex.props(personal.field)}>
-                <span {...stylex.props(personal.fieldLabel)}>Co děláte se ziskem?</span>
+                <span {...stylex.props(personal.fieldLabel)}>
+                  Co děláte se ziskem?
+                </span>
                 <div {...stylex.props(segments.root)}>
                   <SegmentButton
                     isActive={!custom.sroRetainInFirm}
-                    onClick={() => setCustom((p) => ({ ...p, sroRetainInFirm: false }))}
+                    onClick={() =>
+                      setCustom((p) => ({ ...p, sroRetainInFirm: false }))
+                    }
                   >
                     Vyplácím si
                   </SegmentButton>
                   <SegmentButton
                     isActive={custom.sroRetainInFirm}
-                    onClick={() => setCustom((p) => ({ ...p, sroRetainInFirm: true }))}
+                    onClick={() =>
+                      setCustom((p) => ({ ...p, sroRetainInFirm: true }))
+                    }
                   >
                     Nechávám ve firmě
                   </SegmentButton>
@@ -2214,7 +2561,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
             {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
               <div {...stylex.props(personal.field)}>
-                <label htmlFor="me-sro-inv" {...stylex.props(personal.fieldLabel)}>
+                <label
+                  htmlFor="me-sro-inv"
+                  {...stylex.props(personal.fieldLabel)}
+                >
                   {staticNbsp("Investuji ročně (Kč)")}
                 </label>
                 <MoneyInput
@@ -2248,7 +2598,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       <SegmentButton
                         key={n}
                         isActive={custom.children === n}
-                        onClick={() => setCustom((p) => ({ ...p, children: n }))}
+                        onClick={() =>
+                          setCustom((p) => ({ ...p, children: n }))
+                        }
                       >
                         {n}
                       </SegmentButton>
@@ -2259,7 +2611,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           {custom.kind === "employee" && (
-            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
+            <p
+              data-grid="calc__me-note"
+              {...stylex.props(text.bl, personal.note)}
+            >
               {czechNbsp(
                 custom.secondEarnerGrossMonthly > 0
                   ? `Počítá se z celé ceny práce obou – hrubé mzdy i skryté odvody firem (${fmtKc(custom.monthlyAmount + custom.secondEarnerGrossMonthly)} → ${fmtKc(customResult.laborCostMonthly)}).`
@@ -2269,7 +2624,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           )}
 
           {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
-            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
+            <p
+              data-grid="calc__me-note"
+              {...stylex.props(text.bl, personal.note)}
+            >
               {czechNbsp(
                 custom.sroAnnualInvestment > 0
                   ? `Srovnává čistě firemní daň ze zisku před odpisy: dnes 21 % DPPO s odpisem rozloženým do 5 let (2.${NBSP}odpisová skupina, nový stroj v 1.${NBSP}roce 30 % zrychleně) vs. ${yPct} % na Pohlednici 02 se 100% odpisem hned. Počítá s majetkem nad 80 000 Kč – levnější věci jdou do nákladů už dnes. Bez platby majitele za zdravotnictví.${isSteadyState ? "" : " Důchodovou daň z ponechaného zisku zaplatí majitel až při výplatě zisku, prodeji podílu nebo likvidaci firmy."} Úroky z úvěrů si firma dnes odečte, na Pohlednici 02 ne. Kalkulačka bere zadaný zisk už po úrocích a na Pohlednici 02 je nepřičítá, takže skutečný rozdíl vyjde firmě s úvěrem o ${yPct} % zaplacených úroků horší než zobrazený.`
@@ -2278,13 +2636,18 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </p>
           )}
 
-          {custom.kind === "osvc_pausal" && custom.monthlyAmount * 12 > 2_000_000 && (
-            <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
-              Roční tržby ({fmtKc(custom.monthlyAmount * 12)}) přesahují limit 2{NBSP}mil.{NBSP}Kč
-              pro paušální daň{NBSP}– dnešní základna je proto spočítána s{NBSP}
-              {Math.round(pausalActivityRate * 100)}% výdajovým paušálem.
-            </p>
-          )}
+          {custom.kind === "osvc_pausal" &&
+            custom.monthlyAmount * 12 > 2_000_000 && (
+              <p
+                data-grid="calc__me-note"
+                {...stylex.props(text.bl, personal.note)}
+              >
+                Roční tržby ({fmtKc(custom.monthlyAmount * 12)}) přesahují limit
+                2{NBSP}mil.{NBSP}Kč pro paušální daň{NBSP}– dnešní základna je
+                proto spočítána s{NBSP}
+                {Math.round(pausalActivityRate * 100)}% výdajovým paušálem.
+              </p>
+            )}
 
           {/* Výsledné dlaždice osobního výpočtu */}
           <div
@@ -2347,7 +2710,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 {customResult.isNonComparableSteadyStatePensioner ||
                 customResult.diffNominalMonthly === null
                   ? isSteadyState
-                    ? staticNbsp(`bez znalosti úspor${NBSP}· záchranná síť 50 mld.`)
+                    ? staticNbsp(
+                        `bez znalosti úspor${NBSP}· záchranná síť 50 mld.`,
+                      )
                     : czechNbsp(
                         `bez znalosti úspor${NBSP}· doplatek zdravotnictví ${fmtKc(macro.pensionerHealthShortfallMonthly)}`,
                       )
@@ -2356,7 +2721,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       custom.sroAnnualInvestment > 0
                     ? `stejná investice každý rok${NBSP}· ročně ${fmtSignedKc(customResult.diffNominalMonthly * 12)}`
                     : `ročně ${fmtSignedKc(customResult.diffNominalMonthly * 12)}${
-                        isSteadyState && !(custom.kind === "sro_owner" && custom.sroRetainInFirm)
+                        isSteadyState &&
+                        !(custom.kind === "sro_owner" && custom.sroRetainInFirm)
                           ? " (před vlastním spořením na stáří)"
                           : ""
                       }`}
@@ -2369,7 +2735,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   <KpiLabel>{`1.${NBSP}rok investice${NBSP}/ měs.`}</KpiLabel>
                   <KpiValue valueTone={meYear1Tone}>
                     {fmtSignedKc(
-                      customResult.sroYear1DiffMonthly ?? customResult.diffNominalMonthly ?? 0,
+                      customResult.sroYear1DiffMonthly ??
+                        customResult.diffNominalMonthly ??
+                        0,
                     )}
                   </KpiValue>{" "}
                   <KpiDetail valueTone={meYear1Tone}>
@@ -2418,7 +2786,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           <details data-grid="calc__details" {...stylex.props(details.root)}>
             <summary
               data-grid="calc__summary"
-              {...stylex.props(disclosure.toggle, details.summary, calcSection.belowDock)}
+              {...stylex.props(
+                disclosure.toggle,
+                details.summary,
+                calcSection.belowDock,
+              )}
             >
               <span>Rozpis vašeho výpočtu krok za krokem</span>
               <Chevron />
@@ -2426,7 +2798,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             <div {...stylex.props(details.body)}>
               <div data-grid="calc__steps" {...stylex.props(details.steps)}>
                 {customResult.formulaSteps.map((step, stepIdx) => (
-                  <div key={`custom-step-${String(stepIdx)}`}>{czechNbsp(step)}</div>
+                  <div key={`custom-step-${String(stepIdx)}`}>
+                    {czechNbsp(step)}
+                  </div>
                 ))}
               </div>
             </div>
@@ -2436,7 +2810,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         {/* Makro-tabulka (1:1 s tabulkou v článku) */}
         <div {...stylex.props(calcSection.block)}>
           <div {...stylex.props(calcSection.blockHead)}>
-            <h3 {...stylex.props(text.h3, section.title)}>Tři řádky veřejných financí</h3>
+            <h3 {...stylex.props(text.h3, section.title)}>
+              Tři řádky veřejných financí
+            </h3>
           </div>
 
           <p {...stylex.props(text.body, calcSection.intro)}>
@@ -2455,32 +2831,57 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               isAboveTable
               onClick={() => updateConfig({ exciseMode: "current" })}
             >
-              {staticNbsp(`Dnešní spotřební (${fmtMld(MACRO_2026.exciseCurrentMld, 1)})`)}
+              {staticNbsp(
+                `Dnešní spotřební (${fmtMld(MACRO_2026.exciseCurrentMld, 1)})`,
+              )}
             </SegmentButton>
             <SegmentButton
               isActive={config.exciseMode === "eu_min"}
               isAboveTable
               onClick={() => updateConfig({ exciseMode: "eu_min" })}
             >
-              {staticNbsp(`Minimum EU (${fmtMld(MACRO_2026.exciseEuMinMld, 0)})`)}
+              {staticNbsp(
+                `Minimum EU (${fmtMld(MACRO_2026.exciseEuMinMld, 0)})`,
+              )}
             </SegmentButton>
           </div>
 
-          <div data-grid="calc__table-wrap" {...stylex.props(scrollTable.wrap, table.wrap)}>
+          <div
+            data-grid="calc__table-wrap"
+            {...stylex.props(scrollTable.wrap, table.wrap)}
+          >
             <table {...stylex.props(table.root)}>
               <caption {...stylex.props(text.srOnly)}>
-                Příjmy a výdaje veřejných rozpočtů v miliardách Kč: dnes (2026) oproti vašemu
-                nastavení
+                Příjmy a výdaje veřejných rozpočtů v miliardách Kč: dnes (2026)
+                oproti vašemu nastavení
               </caption>
               <thead {...stylex.props(table.rowSurface, table.head)}>
                 <tr {...stylex.props(scrollTable.row, table.row)}>
-                  <th scope="col" {...stylex.props(table.columnHeading, scrollTable.firstCell)}>
+                  <th
+                    scope="col"
+                    {...stylex.props(
+                      table.columnHeading,
+                      scrollTable.firstCell,
+                    )}
+                  >
                     Položka
                   </th>
-                  <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
+                  <th
+                    scope="col"
+                    {...stylex.props(
+                      table.columnHeading,
+                      table.columnHeadingNumber,
+                    )}
+                  >
                     Dnes (2026)
                   </th>
-                  <th scope="col" {...stylex.props(table.columnHeading, table.columnHeadingNumber)}>
+                  <th
+                    scope="col"
+                    {...stylex.props(
+                      table.columnHeading,
+                      table.columnHeadingNumber,
+                    )}
+                  >
                     Vaše nastavení
                   </th>
                   <th
@@ -2499,7 +2900,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 <tr {...stylex.props(scrollTable.row, table.row)}>
                   <th
                     scope="row"
-                    {...stylex.props(table.cell, scrollTable.firstCell, table.cellMinWidth)}
+                    {...stylex.props(
+                      table.cell,
+                      scrollTable.firstCell,
+                      table.cellMinWidth,
+                    )}
                   >
                     <strong>Daně do rozpočtu</strong>
                     <span {...stylex.props(table.note)}>
@@ -2513,10 +2918,19 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   </td>
                   <td {...stylex.props(table.cell, table.cellNumber)}>
                     <strong>
-                      {fmtUnsignedRangeMld(macro.row1RevenueConsMld, macro.row1RevenueHrMld)}
+                      {fmtUnsignedRangeMld(
+                        macro.row1RevenueConsMld,
+                        macro.row1RevenueHrMld,
+                      )}
                     </strong>
                   </td>
-                  <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
+                  <td
+                    {...stylex.props(
+                      table.cell,
+                      table.cellNumber,
+                      scrollTable.lastCell,
+                    )}
+                  >
                     potřeba {fmtMld(macro.row1NeedTotalMld)} (
                     <span
                       {...stylex.props(
@@ -2531,7 +2945,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     </span>
                     )
                     <span {...stylex.props(table.note)}>
-                      opatrně {fmtSignedMld(macro.row1BalanceConsMld, 1)} (vč. DPH státu{" "}
+                      opatrně {fmtSignedMld(macro.row1BalanceConsMld, 1)} (vč.
+                      DPH státu{" "}
                       {fmtSignedMld(macro.row1VatPublicPurchasesMld, 1)})
                     </span>
                   </td>
@@ -2539,7 +2954,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 <tr {...stylex.props(scrollTable.row, table.row)}>
                   <th
                     scope="row"
-                    {...stylex.props(table.cell, scrollTable.firstCell, table.cellMinWidth)}
+                    {...stylex.props(
+                      table.cell,
+                      scrollTable.firstCell,
+                      table.cellMinWidth,
+                    )}
                   >
                     <strong>Zdravotnictví (přímo)</strong>
                     <span {...stylex.props(table.note)}>
@@ -2556,19 +2975,35 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     {fmtMld(macro.todayRow2Mld)}
                   </td>
                   <td {...stylex.props(table.cell, table.cellNumber)}>
-                    <strong>{fmtMld(macro.healthcare.directHouseholdRow2Mld)}</strong>
+                    <strong>
+                      {fmtMld(macro.healthcare.directHouseholdRow2Mld)}
+                    </strong>
                     {hasSeniorDirectZpUpperBound && (
                       <span {...stylex.props(table.note)}>horní odhad</span>
                     )}
                   </td>
-                  <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
-                    celkem {fmtMld(macro.healthcare.totalSystemFundingMld, 1)} vs.{" "}
-                    {fmtMld(macro.healthcare.todaySystemFundingVatAdjustedMld, 1)}
+                  <td
+                    {...stylex.props(
+                      table.cell,
+                      table.cellNumber,
+                      scrollTable.lastCell,
+                    )}
+                  >
+                    celkem {fmtMld(macro.healthcare.totalSystemFundingMld, 1)}{" "}
+                    vs.{" "}
+                    {fmtMld(
+                      macro.healthcare.todaySystemFundingVatAdjustedMld,
+                      1,
+                    )}
                     <span {...stylex.props(table.note)}>
                       {fmtNumDec(MACRO_2026.zpPublicFundedTodayMld, 1)}{" "}
-                      {fmtSignedMld(macro.healthcare.vatPurchasesDeltaMld, 1)} DPH ·{" "}
+                      {fmtSignedMld(macro.healthcare.vatPurchasesDeltaMld, 1)}{" "}
+                      DPH ·{" "}
                       <span {...stylex.props(valueTones[zpStatus])}>
-                        {fmtSignedMld(macro.healthcare.systemBalanceVsTodayVatAdjustedMld, 1)}
+                        {fmtSignedMld(
+                          macro.healthcare.systemBalanceVsTodayVatAdjustedMld,
+                          1,
+                        )}
                       </span>
                     </span>
                   </td>
@@ -2576,7 +3011,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 <tr {...stylex.props(scrollTable.row, table.row)}>
                   <th
                     scope="row"
-                    {...stylex.props(table.cell, scrollTable.firstCell, table.cellMinWidth)}
+                    {...stylex.props(
+                      table.cell,
+                      scrollTable.firstCell,
+                      table.cellMinWidth,
+                    )}
                   >
                     <strong>Starobní důchody</strong>
                     <span {...stylex.props(table.note)}>
@@ -2591,11 +3030,24 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   <td {...stylex.props(table.cell, table.cellNumber)}>
                     <strong>{fmtMld(macro.oldAgePensionsTotalMld)}</strong>
                   </td>
-                  <td {...stylex.props(table.cell, table.cellNumber, scrollTable.lastCell)}>
+                  <td
+                    {...stylex.props(
+                      table.cell,
+                      table.cellNumber,
+                      scrollTable.lastCell,
+                    )}
+                  >
                     základna {fmtMld(macro.pensionTaxBaseMld)}
                   </td>
                 </tr>
-                <tr {...stylex.props(scrollTable.row, table.row, table.rowSurface, table.rowTotal)}>
+                <tr
+                  {...stylex.props(
+                    scrollTable.row,
+                    table.row,
+                    table.rowSurface,
+                    table.rowTotal,
+                  )}
+                >
                   <th
                     scope="row"
                     {...stylex.props(
@@ -2609,10 +3061,22 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       ? "Celkem (horní odhad, bez dvojího započtení)"
                       : "Celkem (bez dvojího započtení)"}
                   </th>
-                  <td {...stylex.props(table.cell, table.cellNumber, table.cellTotal)}>
+                  <td
+                    {...stylex.props(
+                      table.cell,
+                      table.cellNumber,
+                      table.cellTotal,
+                    )}
+                  >
                     {fmtMld(macro.todayConsolidatedMld)}
                   </td>
-                  <td {...stylex.props(table.cell, table.cellNumber, table.cellTotal)}>
+                  <td
+                    {...stylex.props(
+                      table.cell,
+                      table.cellNumber,
+                      table.cellTotal,
+                    )}
+                  >
                     {fmtUnsignedRangeMld(
                       macro.totalConsolidatedConsMld,
                       macro.totalConsolidatedHrMld,
@@ -2626,7 +3090,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       table.cellTotal,
                     )}
                   >
-                    střed {fmtSignedMld(macro.totalConsolidatedMidMld - macro.todayConsolidatedMld)}
+                    střed{" "}
+                    {fmtSignedMld(
+                      macro.totalConsolidatedMidMld -
+                        macro.todayConsolidatedMld,
+                    )}
                   </td>
                 </tr>
               </tbody>
@@ -2643,16 +3111,26 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           <details data-grid="calc__details" {...stylex.props(details.root)}>
             <summary
               data-grid="calc__summary"
-              {...stylex.props(disclosure.toggle, details.summary, calcSection.belowDock)}
+              {...stylex.props(
+                disclosure.toggle,
+                details.summary,
+                calcSection.belowDock,
+              )}
             >
-              <span>Detailní rozpad miliard (základna Y, DPH, výdaje obecného rozpočtu)</span>
+              <span>
+                Detailní rozpad miliard (základna Y, DPH, výdaje obecného
+                rozpočtu)
+              </span>
               <Chevron />
             </summary>
             <div {...stylex.props(details.body)}>
               <div {...stylex.props(details.columns)}>
                 <div>
                   <ListTitle>Příjmy obecného rozpočtu</ListTitle>
-                  <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
+                  <div
+                    data-grid="calc__kv-list"
+                    {...stylex.props(details.list)}
+                  >
                     <ListRow value={fmtMld(macro.yRevenueConsMld, 1)}>
                       Daň Y (konzervativní základna)
                     </ListRow>
@@ -2669,19 +3147,30 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     <ListRow value={fmtMld(macro.vatRevenueMld, 1)}>
                       Výnos DPH (základ {fmtMld(macro.vatBaseEffectiveMld, 1)})
                     </ListRow>
-                    <ListRow value={fmtMld(macro.exciseMld + macro.otherFeesMld, 1)}>
+                    <ListRow
+                      value={fmtMld(macro.exciseMld + macro.otherFeesMld, 1)}
+                    >
                       Spotřební daně + ostatní poplatky
                     </ListRow>
-                    <ListRow value={fmtSignedMld(macro.nonRefundableChildXBufferMld, 1)} isMuted>
-                      Rezerva z{NBSP}nevyčerpaného X{NBSP}na{NBSP}děti (mimo součet · konzervativní
-                      rezerva)
+                    <ListRow
+                      value={fmtSignedMld(
+                        macro.nonRefundableChildXBufferMld,
+                        1,
+                      )}
+                      isMuted
+                    >
+                      Rezerva z{NBSP}nevyčerpaného X{NBSP}na{NBSP}děti (mimo
+                      součet · konzervativní rezerva)
                     </ListRow>
                   </div>
                 </div>
 
                 <div>
                   <ListTitle>Výdajová potřeba obecného rozpočtu</ListTitle>
-                  <div data-grid="calc__kv-list" {...stylex.props(details.list)}>
+                  <div
+                    data-grid="calc__kv-list"
+                    {...stylex.props(details.list)}
+                  >
                     <ListRow value={fmtMld(macro.row1CoreStateMld, 1)}>
                       Jádro státu (obrana, školy, obce, dluh, dávky)
                     </ListRow>
@@ -2692,21 +3181,38 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       Invalidní a{NBSP}pozůstalostní důchody
                     </ListRow>
                     <ListRow value={fmtMld(macro.row1StateZpNonOldAgeMld, 1)}>
-                      Stát za zdravotnictví (studenti, rodičovská, nezaměstnaní, invalidní důchodci,
-                      OBZP)
+                      Stát za zdravotnictví (studenti, rodičovská, nezaměstnaní,
+                      invalidní důchodci, OBZP)
                     </ListRow>
-                    <ListRow value={fmtMld(macro.row1VatDisabilitySocialValorizationMld, 1)}>
+                    <ListRow
+                      value={fmtMld(
+                        macro.row1VatDisabilitySocialValorizationMld,
+                        1,
+                      )}
+                    >
                       Navýšení invalidních důchodů a{NBSP}dávek kvůli DPH
                     </ListRow>
-                    <ListRow value={fmtSignedMld(macro.row1VatPublicPurchasesMld, 1)}>
-                      {staticNbsp("Neodečitatelná DPH nákupů státu a obcí (S.13)")}
+                    <ListRow
+                      value={fmtSignedMld(macro.row1VatPublicPurchasesMld, 1)}
+                    >
+                      {staticNbsp(
+                        "Neodečitatelná DPH nákupů státu a obcí (S.13)",
+                      )}
                     </ListRow>
                     {macro.row1SteadySeniorSafetyNetMld > 0 && (
-                      <ListRow value={fmtMld(macro.row1SteadySeniorSafetyNetMld, 1)}>
+                      <ListRow
+                        value={fmtMld(macro.row1SteadySeniorSafetyNetMld, 1)}
+                      >
                         Záchranná síť pro seniory (cílový stav)
                       </ListRow>
                     )}
-                    <ListRow value={fmtSignedMld(macro.healthcare.vatPurchasesDeltaMld, 1)} isMuted>
+                    <ListRow
+                      value={fmtSignedMld(
+                        macro.healthcare.vatPurchasesDeltaMld,
+                        1,
+                      )}
+                      isMuted
+                    >
                       {staticNbsp(
                         "Mimo obecný rozpočet: neodečitatelná DPH nákupů zdravotnictví (7 zdravotních pojišťoven)",
                       )}
@@ -2714,7 +3220,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   </div>
                 </div>
               </div>
-              <p data-grid="calc__me-note" {...stylex.props(text.bl, personal.note)}>
+              <p
+                data-grid="calc__me-note"
+                {...stylex.props(text.bl, personal.note)}
+              >
                 {czechNbsp(
                   `Rozklad změny celkového výběru (${fmtSignedMld(totalDeltaMid, 0)}): od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, změna DPH veřejných nákupů ${fmtSignedMld(vatSelfMld, 0)} → starobní důchody ${fmtSignedMld(pensionsNetChangeMld, 0)}, valorizace dávek a invalidních důchodů ${fmtSignedMld(benefitsVatMld, 0)}${isSteadyState ? `, záchranná síť ${fmtSignedMld(macro.row1SteadySeniorSafetyNetMld, 0)}` : ""}, bilance stát${NBSP}+${NBSP}zdravotnictví ${fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 1)} (rozptyl ${fmtSignedRangeMld(macro.combinedRow1Row2RealBalanceConsMld, macro.combinedRow1Row2RealBalanceHrMld, 1)}).`,
                 )}
@@ -2725,7 +3234,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       </div>
 
       {politicalRealityNote && (
-        <div id="politicka-realita" {...stylex.props(calcSection.block, section.anchor)}>
+        <div
+          id="politicka-realita"
+          {...stylex.props(calcSection.block, section.anchor)}
+        >
           <span
             id="okruh-06"
             aria-hidden="true"
@@ -2741,15 +3253,20 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
       )}
 
       {/* Úplná průhlednost: živé vzorce + reálný TypeScript kód */}
-      <div id="overeni-vypoctu" {...stylex.props(calcSection.block, section.anchor)}>
+      <div
+        id="overeni-vypoctu"
+        {...stylex.props(calcSection.block, section.anchor)}
+      >
         <div {...stylex.props(calcSection.blockHead)}>
-          <h3 {...stylex.props(text.h3, section.title)}>Nevěřte mi, přepočítejte si to</h3>
+          <h3 {...stylex.props(text.h3, section.title)}>
+            Nevěřte mi, přepočítejte si to
+          </h3>
         </div>
         <p {...stylex.props(text.body, calcSection.intro)}>
           Každé číslo v{NBSP}kalkulačce běží přímo ve vašem prohlížeči z{NBSP}
-          veřejných dat ČSÚ, MF ČR, Eurostatu, ČSSZ a{NBSP}VZP{NBSP}– žádný skrytý backend.
-          Rozklikněte živé vzorce, přesný zdrojový kód níže nebo libovolný řádek v{NBSP}tabulce
-          domácností (prameny dat jsou ve{" "}
+          veřejných dat ČSÚ, MF ČR, Eurostatu, ČSSZ a{NBSP}VZP{NBSP}– žádný
+          skrytý backend. Rozklikněte živé vzorce, přesný zdrojový kód níže nebo
+          libovolný řádek v{NBSP}tabulce domácností (prameny dat jsou ve{" "}
           <a
             href="/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla"
             {...stylex.props(link.base)}
@@ -2760,17 +3277,29 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         </p>
 
         <details data-grid="calc__details" {...stylex.props(details.root)}>
-          <summary data-grid="calc__summary" {...stylex.props(disclosure.toggle, details.summary)}>
+          <summary
+            data-grid="calc__summary"
+            {...stylex.props(disclosure.toggle, details.summary)}
+          >
             <span>Živé vzorce s{NBSP}právě dosazenými čísly</span>
             <Chevron />
           </summary>
           <div {...stylex.props(details.body)}>
             <div {...stylex.props(details.formulas)}>
-              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
-                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
+              <div
+                data-grid="calc__formula-item"
+                {...stylex.props(details.formula)}
+              >
+                <span
+                  data-grid="calc__formula-title"
+                  {...stylex.props(details.formulaTitle)}
+                >
                   1. Daň Y na obou pohlednicích
                 </span>
-                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
+                <span
+                  data-grid="calc__formula-expr"
+                  {...stylex.props(details.formulaText)}
+                >
                   {czechNbsp(
                     `Předdaňová základna konzervativní = ${fmtInt(MACRO_2026.conservativeBasePreIndirectMld)} − dnešní DPH (${fmtNumDec(MACRO_2026.revenuesCash.vatMld, 1)}) − dnešní spotřební (${fmtNumDec(MACRO_2026.revenuesCash.exciseMld, 1)}) = ${fmtMld(macro.preIndirectFactorBaseConsMld, 1)} (invariantní vůči sazbě DPH i spotřebním daním). Po odečtu X${NBSP}(${fmtMld(macro.xDeductedMacroMld, 1)}) × ${yPct} % = `,
                   )}
@@ -2783,11 +3312,22 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </span>
               </div>
 
-              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
-                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
-                  {staticNbsp("2. Výnos DPH a neodečitatelná DPH veřejného sektoru")}
+              <div
+                data-grid="calc__formula-item"
+                {...stylex.props(details.formula)}
+              >
+                <span
+                  data-grid="calc__formula-title"
+                  {...stylex.props(details.formulaTitle)}
+                >
+                  {staticNbsp(
+                    "2. Výnos DPH a neodečitatelná DPH veřejného sektoru",
+                  )}
                 </span>
-                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
+                <span
+                  data-grid="calc__formula-expr"
+                  {...stylex.props(details.formulaText)}
+                >
                   {czechNbsp(
                     isEuMin
                       ? `Základ DPH = ${fmtNumDec(MACRO_2026.vatTaxableBaseNetMld, 1)} − ${fmtNumDec(Math.abs(macro.vatExciseDeltaMld), 1)} mld. (§ 36 odst. 1 a odst. 3 písm. a) ZDPH, empirický B2C podíl ${b2cExciseSharePct} % z poklesu spotřebních daní ${fmtSignedMld(euMinExciseDropMld, 1)}) = ${fmtMld(macro.vatBaseEffectiveMld, 1)} × ${vatPct} % = ${fmtMld(macro.vatRevenueMld, 1)} `
@@ -2799,14 +3339,24 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </span>
               </div>
 
-              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
-                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
+              <div
+                data-grid="calc__formula-item"
+                {...stylex.props(details.formula)}
+              >
+                <span
+                  data-grid="calc__formula-title"
+                  {...stylex.props(details.formulaTitle)}
+                >
                   {staticNbsp(
                     "3. Zdravotnictví (rozpad 10,804 mil. pojištěnců s dopočtem aktivních dospělých do celku)",
                   )}
                 </span>
-                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
-                  Pracující ({fmtInt(HEALTH_DISJOINT_GROUPS_2026.activeAdultsNonOldAge)} ×{" "}
+                <span
+                  data-grid="calc__formula-expr"
+                  {...stylex.props(details.formulaText)}
+                >
+                  Pracující (
+                  {fmtInt(HEALTH_DISJOINT_GROUPS_2026.activeAdultsNonOldAge)} ×{" "}
                   {fmtKc(config.healthAdultMonthly)} × 12 ={" "}
                   {fmtMld(macro.healthcare.activeAdultsMld, 1)}) + děti (
                   {fmtInt(HEALTH_DISJOINT_GROUPS_2026.children0To17)} ×{" "}
@@ -2816,14 +3366,23 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     <>
                       starobní důchodci z{NBSP}vlastních úspor – horní odhad (
                       {fmtInt(HEALTH_DISJOINT_GROUPS_2026.oldAgePensioners)} →{" "}
-                      {fmtMld(macro.healthcare.oldAgePensionersDirectRow2Mld, 1)})
+                      {fmtMld(
+                        macro.healthcare.oldAgePensionersDirectRow2Mld,
+                        1,
+                      )}
+                      )
                     </>
                   ) : hasPartialSeniorZpTopUp ? (
                     <>
-                      starobní důchodci ({fmtInt(HEALTH_DISJOINT_GROUPS_2026.oldAgePensioners)} →{" "}
-                      {fmtMld(macro.healthcare.oldAgePensionersFromRow3Mld, 1)} z{NBSP}důchodů +
-                      doplatek z{NBSP}úspor{" "}
-                      {fmtMld(macro.healthcare.oldAgePensionersDirectRow2Mld, 1)})
+                      starobní důchodci (
+                      {fmtInt(HEALTH_DISJOINT_GROUPS_2026.oldAgePensioners)} →{" "}
+                      {fmtMld(macro.healthcare.oldAgePensionersFromRow3Mld, 1)}{" "}
+                      z{NBSP}důchodů + doplatek z{NBSP}úspor{" "}
+                      {fmtMld(
+                        macro.healthcare.oldAgePensionersDirectRow2Mld,
+                        1,
+                      )}
+                      )
                     </>
                   ) : (
                     <>
@@ -2835,18 +3394,30 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                   + stát za zbylé nepracující dospělé z{NBSP}rozpočtu (
                   {fmtInt(HEALTH_DISJOINT_GROUPS_2026.stateAdultsNonOldAge)} →{" "}
                   {fmtMld(macro.healthcare.stateNonOldAgeFromRow1Mld, 1)}) ={" "}
-                  <strong>{fmtMld(macro.healthcare.totalSystemFundingMld, 1)}</strong>{" "}
+                  <strong>
+                    {fmtMld(macro.healthcare.totalSystemFundingMld, 1)}
+                  </strong>{" "}
                   {czechNbsp(
                     `(potřeba po DPH ${fmtMld(macro.healthcare.todaySystemFundingVatAdjustedMld, 1)} = dnešní výběr ${fmtMld(MACRO_2026.zpPublicFundedTodayMld, 1)} ${fmtSignedMld(macro.healthcare.vatPurchasesDeltaMld, 1)} DPH; plánované výdaje zdravotních pojišťoven 2026 ~563–571 mld. se schodkem z rezerv).`,
                   )}
                 </span>
               </div>
 
-              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
-                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
-                  4. Důchodová daň a{NBSP}vyrovnávací srážka na dividendy vlastních firem
+              <div
+                data-grid="calc__formula-item"
+                {...stylex.props(details.formula)}
+              >
+                <span
+                  data-grid="calc__formula-title"
+                  {...stylex.props(details.formulaTitle)}
+                >
+                  4. Důchodová daň a{NBSP}vyrovnávací srážka na dividendy
+                  vlastních firem
                 </span>
-                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
+                <span
+                  data-grid="calc__formula-expr"
+                  {...stylex.props(details.formulaText)}
+                >
                   {czechNbsp(
                     isSteadyState
                       ? "Cílový stav: důchodová daň = 0 %, srážka na dividendy = 0 %, v rozpočtu zůstává záchranná síť 50 mld."
@@ -2859,11 +3430,20 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 </span>
               </div>
 
-              <div data-grid="calc__formula-item" {...stylex.props(details.formula)}>
-                <span data-grid="calc__formula-title" {...stylex.props(details.formulaTitle)}>
+              <div
+                data-grid="calc__formula-item"
+                {...stylex.props(details.formula)}
+              >
+                <span
+                  data-grid="calc__formula-title"
+                  {...stylex.props(details.formulaTitle)}
+                >
                   {staticNbsp("5. Metodické poznámky a datové kotvy")}
                 </span>
-                <span data-grid="calc__formula-expr" {...stylex.props(details.formulaText)}>
+                <span
+                  data-grid="calc__formula-expr"
+                  {...stylex.props(details.formulaText)}
+                >
                   {czechNbsp(
                     `Zákonná průměrná mzda 2026 je 48 967 Kč (NV č. 365/2025 Sb., určuje prahy 23 % DPFO a strop SP; skutečná mzda ČSÚ Q1–Q3 2026 byla 50 383 Kč). Průměrný sólo starobní důchod je 21 803 Kč (ČSSZ VI/2026; k IX/2026 21 814 Kč). Výpočet mezd používá plynulý roční model (§ 16 ZDP bez měsíčního zaokrouhlování záloh § 38h). ${
                       isSteadyState
@@ -2906,7 +3486,9 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             >
               GitHubu
             </ExternalLink>
-            {staticNbsp(" – můžete ho kdykoli předat vlastní AI nebo přepočítat ručně.")}
+            {staticNbsp(
+              " – můžete ho kdykoli předat vlastní AI nebo přepočítat ručně.",
+            )}
           </p>
         </div>
       </div>

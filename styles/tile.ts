@@ -18,7 +18,10 @@ const framed = {
  */
 const padded = {
   paddingBlockStart: { default: 0, [supports.noTextBoxTrim]: "0.5rlh" },
-  paddingBlockEnd: { default: sizes["--v-1"], [supports.noTextBoxTrim]: "0.5rlh" },
+  paddingBlockEnd: {
+    default: sizes["--v-1"],
+    [supports.noTextBoxTrim]: "0.5rlh",
+  },
 } as const;
 
 const box = {

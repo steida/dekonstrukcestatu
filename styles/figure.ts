@@ -4,14 +4,18 @@ import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 const WIDE = "@container (width >= 60rem)";
 const COARSE = "@media (pointer: coarse)";
 const MOTION_OK = "@media (prefers-reduced-motion: no-preference)";
-const HOVER_MOTION_OK = "@media (hover: hover) and (prefers-reduced-motion: no-preference)";
+const HOVER_MOTION_OK =
+  "@media (hover: hover) and (prefers-reduced-motion: no-preference)";
 
 const scrollHint = stylex.keyframes({ to: { maskPosition: "0 0" } });
 
 // WebKit and Firefox name the parts of a slider differently.
 const track = {
   height: "3px",
-  background: { default: colors["--ink-faint"], [media.forcedColors]: "CanvasText" },
+  background: {
+    default: colors["--ink-faint"],
+    [media.forcedColors]: "CanvasText",
+  },
   forcedColorAdjust: { default: null, [media.forcedColors]: "none" },
 } as const;
 const thumb = {
@@ -21,7 +25,10 @@ const thumb = {
   borderWidth: "2px",
   borderStyle: "solid",
   borderColor: { default: colors["--ink"], [media.forcedColors]: "CanvasText" },
-  background: { default: colors["--b-blue"], [media.forcedColors]: "Highlight" },
+  background: {
+    default: colors["--b-blue"],
+    [media.forcedColors]: "Highlight",
+  },
   forcedColorAdjust: { default: null, [media.forcedColors]: "none" },
   transform: { default: null, [MOTION_OK]: { ":active": "scale(1.16)" } },
   transition: {
@@ -117,7 +124,11 @@ export const figure = stylex.create({
       [media.print]: "100%",
     },
     maxWidth: { default: "none", [WIDE]: "100%", [media.print]: "100%" },
-    height: { default: "var(--ds-figure-h)", [WIDE]: "auto", [media.print]: "auto" },
+    height: {
+      default: "var(--ds-figure-h)",
+      [WIDE]: "auto",
+      [media.print]: "auto",
+    },
     maxHeight: { default: null, [WIDE]: { [media.screen]: "100%" } },
   },
   svgHero: {
@@ -210,10 +221,16 @@ export const tabs = stylex.create({
     gap: { default: "0.35rem", [media.sm]: "0.45rem" },
   },
   list2: {
-    gridTemplateColumns: { default: "1fr", [media.sm]: "repeat(2, minmax(0, 1fr))" },
+    gridTemplateColumns: {
+      default: "1fr",
+      [media.sm]: "repeat(2, minmax(0, 1fr))",
+    },
   },
   list3: {
-    gridTemplateColumns: { default: "1fr", [media.sm]: "repeat(3, minmax(0, 1fr))" },
+    gridTemplateColumns: {
+      default: "1fr",
+      [media.sm]: "repeat(3, minmax(0, 1fr))",
+    },
   },
   tab: {
     display: "flex",
@@ -251,7 +268,10 @@ export const tabs = stylex.create({
       default: `inset 0 0 0 1.5px ${colors["--b-blue"]}`,
       [media.printOrForcedColors]: "none",
     },
-    borderColor: { default: colors["--border-strong"], [media.forcedColors]: "Highlight" },
+    borderColor: {
+      default: colors["--border-strong"],
+      [media.forcedColors]: "Highlight",
+    },
     background: colors["--surface"],
     outline: { default: null, [media.forcedColors]: "2px solid Highlight" },
     outlineOffset: {

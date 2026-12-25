@@ -55,7 +55,10 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
         <DiagramNotes descId={descId} description={description} />
       )}
       {isHero && (
-        <figcaption data-grid="figure__caption" {...stylex.props(text.bl, figure.caption)}>
+        <figcaption
+          data-grid="figure__caption"
+          {...stylex.props(text.bl, figure.caption)}
+        >
           <Cz>{caption}</Cz>
           {credit && (
             <>

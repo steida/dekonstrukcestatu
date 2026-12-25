@@ -19,7 +19,9 @@ import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
 import { colors, sizes } from "@/styles/tokens.stylex";
 
-export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/media"));
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/media"),
+);
 
 const styles = stylex.create({
   film: {
@@ -65,7 +67,10 @@ export default function MediaPage() {
 
       <section id="kino" {...stylex.props(layout.sectionCompact)}>
         <SectionHead title={<>Kino a&nbsp;video</>} />
-        <a href={CINEMA_PATH} {...stylex.props(styles.film, stylex.defaultMarker())}>
+        <a
+          href={CINEMA_PATH}
+          {...stylex.props(styles.film, stylex.defaultMarker())}
+        >
           <span data-grid="media-thumb" {...stylex.props(styles.filmThumb)}>
             <Image
               src={`${CINEMA_ASSETS}/nahledy/koruna.webp`}
@@ -101,9 +106,19 @@ export default function MediaPage() {
             note={<>{UPCOMING_TALKS.length} v&nbsp;přípravě</>}
           />
 
-          <div {...stylex.props(list.stream, list.streamNoTop, list.streamPlainEnd)}>
+          <div
+            {...stylex.props(
+              list.stream,
+              list.streamNoTop,
+              list.streamPlainEnd,
+            )}
+          >
             {UPCOMING_TALKS.map((talk) => (
-              <article key={talk.id} id={talk.id} {...stylex.props(list.streamItem)}>
+              <article
+                key={talk.id}
+                id={talk.id}
+                {...stylex.props(list.streamItem)}
+              >
                 <div data-grid="meta" {...stylex.props(text.meta)}>
                   <span {...stylex.props(text.metaAccent)}>
                     <Cz>{talk.label}</Cz>
@@ -115,7 +130,13 @@ export default function MediaPage() {
                     <Cz>{talk.whenWhere}</Cz>
                   </span>
                 </div>
-                <h3 {...stylex.props(text.h3, text.headingAfterMeta, list.streamItemH3)}>
+                <h3
+                  {...stylex.props(
+                    text.h3,
+                    text.headingAfterMeta,
+                    list.streamItemH3,
+                  )}
+                >
                   <Cz>{talk.title}</Cz>
                 </h3>
                 <p {...stylex.props(text.body, list.streamItemBody)}>
@@ -135,7 +156,12 @@ export default function MediaPage() {
 
         <ol {...stylex.props(list.stream, list.streamNoTop)}>
           {CURATED_MEDIA.map((item, index) => (
-            <MediaStreamItem key={item.href} item={item} index={index} headingAs="h3" />
+            <MediaStreamItem
+              key={item.href}
+              item={item}
+              index={index}
+              headingAs="h3"
+            />
           ))}
         </ol>
       </section>
@@ -151,8 +177,12 @@ export default function MediaPage() {
               Pozvání do médií a na přednášky
             </p>
             <p {...stylex.props(text.body)}>
-              Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište mi na{" "}
-              <a href="mailto:info@dekonstrukcestatu.cz" {...stylex.props(link.base, link.mono)}>
+              Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište
+              mi na{" "}
+              <a
+                href="mailto:info@dekonstrukcestatu.cz"
+                {...stylex.props(link.base, link.mono)}
+              >
                 info@
                 <wbr />
                 dekonstrukcestatu.cz

@@ -57,7 +57,8 @@ const ringed = {
       ":active": colors["--accent"],
     },
   },
-  transition: "color 150ms ease, box-shadow 150ms ease, background-color 150ms ease",
+  transition:
+    "color 150ms ease, box-shadow 150ms ease, background-color 150ms ease",
 } as const;
 
 const largePadding = {

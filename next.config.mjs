@@ -11,8 +11,12 @@ export default {
       "*.md": { type: "text" },
       "*.svg": { condition: { query: "?raw" }, type: "text" },
       "*.{ts,tsx}": {
-        condition: { all: [{ not: "foreign" }, { content: /@stylexjs\/stylex/ }] },
-        loaders: [{ loader: "./scripts/stylex-loader.mjs", options: stylexOptions }],
+        condition: {
+          all: [{ not: "foreign" }, { content: /@stylexjs\/stylex/ }],
+        },
+        loaders: [
+          { loader: "./scripts/stylex-loader.mjs", options: stylexOptions },
+        ],
       },
     },
   },

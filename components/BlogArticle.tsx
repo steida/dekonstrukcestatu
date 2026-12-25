@@ -41,10 +41,13 @@ export async function BlogArticle({
   extras?: Readonly<Record<string, ReactNode>>;
 }) {
   const docFilePath = getDocFilePath(doc.url);
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, {
-    linkifyXHandles: true,
-    essay,
-  });
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
+    docFilePath,
+    {
+      linkifyXHandles: true,
+      essay,
+    },
+  );
   const segments = splitArticleSegments(html, diagrams, Object.keys(extras));
 
   return (
@@ -63,7 +66,12 @@ export async function BlogArticle({
         {hero}
 
         <div {...stylex.props(layout.narrow)}>
-          <ArticleHeader doc={doc} rubric={rubric} readingMinutes={readingMinutes} essay={essay} />
+          <ArticleHeader
+            doc={doc}
+            rubric={rubric}
+            readingMinutes={readingMinutes}
+            essay={essay}
+          />
           {contents && <TableOfContents items={toc} essay={essay} />}
         </div>
 

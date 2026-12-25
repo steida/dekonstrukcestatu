@@ -35,40 +35,41 @@ export const PROGRESE_POHLEDNICE_DIAGRAM: DiagramMeta = {
     "Interaktivní graf efektivního zdanění v procentech ceny práce (posunuté logaritmické měřítko) v roce 2026 pro stejný daňový výběr jako dnes bez DPH (DPH, spotřební a majetkové daně zůstávají v obou systémech beze změny). Červená křivka ukazuje čistý dnešní zákonný mzdový klín bezdětného zaměstnance bez DPH (daň z příjmu a povinné odvody zaměstnance i zaměstnavatele; pod minimální mzdou lineární model bez minimálního vyměřovacího základu zdravotního odvodu a bez DPP): začíná na 33,9 % od první koruny, na minimální mzdě (22 400 Kč hrubého, cena práce 29 971 Kč) činí 36,6 %, na průměrné (48 967 Kč hrubého, cena práce 65 518 Kč) 41,2 %, vrcholí na 45,7 % u stropu sociálních odvodů (195 868 Kč hrubého, cena práce 262 071 Kč) a při milionu hrubého (cena práce 1 138 575 Kč) klesá na 36,3 % – tedy níž než u minimální mzdy. Okrová vodorovná čára na 32,85 % ukazuje dnešní efektivní zdanění majitele firmy při výplatě zisku (21% daň z příjmu právnických osob + 15% srážková daň ze zbylých 79 %), tedy pod celou křivkou zaměstnance. Modrá křivka Daní na dvě pohlednice na téže bez-DPH bázi při stejném výběru jako dnes nese dnešní přímé daně a povinné odvody včetně firemní daně (daň z příjmu fyzických a právnických osob, sociální a zdravotní odvody celkem 1 920 mld. Kč hotovostně na očištěné základně 4 554 mld. Kč, Scénář 2C) a umožňuje kliknutím přepínat tři polohy pomoci lidem dole (minimum X v Kč/rok z roční ceny práce; na Pohlednici 2 platí firma tutéž sazbu Y): 01 Žádná (X = 0 Kč/rok, Y = 42,2 %: rovná vodorovná čára pro všechny i majitele firmy), 02 Jako dnes (X = 75 tis. Kč/rok, Y = 46,2 %: 0 % do 75 tis. Kč/rok, minimální mzda 36,6 %, průměr 41,8 %, strop sociálních odvodů 45,1 %, milion 45,9 %, majitel firmy 46,2 % – kopíruje střed dnešní křivky a napravuje oba extrémy) a 03 Velká (X = 250 tis. Kč/rok, Y = 59,2 %: 0 % do 250 tis. Kč/rok, minimální mzda 18,0 %, průměr 40,4 %, strop sociálních odvodů 54,5 %, milion 58,1 %, majitel firmy 59,2 %; nejde o návrh sazby, ale o účet za stejný výběr dnešních přímých daní a odvodů).",
 };
 
-export const DANOVA_PASMA_DIAGRAMS: Record<DanovaPasmaDiagramKey, DiagramSpec> = {
-  DIAGRAM_DNESNI_CESKO: {
-    file: "dnesni-cesko-prace-a-firmy.svg",
-    anchorId: "graf-dnesni-cesko",
-    caption:
-      "Dnešní Česko (přímé daně a povinné odvody bez DPH): bezdětný zaměstnanec s hrbem 45,7 % a pádem na 36,3 % vs. majitel firmy na 32,85 %.",
-    description:
-      "Statický graf efektivního zdanění v dnešním Česku v roce 2026 bez DPH (přímé daně a povinné odvody zaměstnance i zaměstnavatele). Červená křivka ukazuje zákonný mzdový klín bezdětného zaměstnance (v procentech celkové ceny práce, posunuté logaritmické měřítko až do milionu hrubého = 1 138 575 Kč ceny práce; pod minimální mzdou lineární model bez minimálního vyměřovacího základu zdravotního odvodu a bez DPP): 33,9 % od první koruny, 36,6 % na minimální mzdě (22 400 Kč hrubého, skladník), 41,2 % na průměrné mzdě (48 967 Kč hrubého), vrchol 45,7 % u stropu sociálních odvodů (195 868 Kč hrubého) a pád na 36,3 % u milionu hrubého – tedy níž než u minimální mzdy. Okrová vodorovná přímka na 32,85 % ukazuje zdanění majitele firmy při výplatě zisku jako dividendy (21% firemní daň + 15% srážková daň ze zbylých 79 %), tedy níž než jakýkoli bod na křivce zaměstnance; OSVČ tvoří třetí oddělený svět.",
-  },
-  DIAGRAM_TENKA_SPICKA: {
-    file: "tenka-spicka-rozpoctu.svg",
-    anchorId: "graf-tenka-spicka",
-    caption:
-      "Tenká špička rozpočtu: kdyby stát žil z příplatku 23% „milionářského“ pásma (~15 mld. Kč = 0,55 %), zhasl by v noci na 3. ledna – zbylých 363 dní platí široká základna.",
-    description:
-      "Dvoupruhové proporcionální srovnání v měřítku 1 : 1 bez zkreslení. Horní pruh (výběr daní a odvodů – roční časomíra 1. ledna až 31. prosince, 1 rok = 2 711 mld. Kč hotovostního výběru MF ČR 2025, v metodice Eurostatu ~3 bil. Kč) staví hned na levý start 1.–2. ledna tenký červený plátek příplatku 23% „milionářského“ pásma (~15 mld. Kč = 0,55 %, zhruba 2 dny provozu státu, bez dividend a osvobozených akcií). Ze zbylých 363 dní (3. 1. – 31. 12.) táhnou 10 měsíců až do 1. listopadu (~83 %) masové plošné odvody z práce a nepřímé daně ze spotřeby – sociální a zdravotní odvody 1 173 mld. (43,3 %), základní 15% daň z příjmu 275 mld. (10,1 %) a nepřímé daně placené všemi spotřebiteli, tedy DPH 623 mld. (23,0 %) a spotřební daně 175 mld. (6,5 %) – a zbylé 2 měsíce firemní a ostatní daně 450 mld. (16,6 %). Spodní pruh stejné šířky (hrubé mzdy zaměstnanců v ČR dle ČSÚ 2025, medián 44 337 Kč/měs., P90 82 422 Kč, P95 106 118 Kč) řadí špičku svisle pod 0,55 % výběru: jen ~0,8–0,9 % zaměstnanců má nad 200 tis. Kč hrubého měsíčně, 5,1 % bere 100–200 tis. Kč měsíčně a 94,1 % má pod 100 tis. Kč hrubého měsíčně (do 23% pásma od ~147 tis. Kč spadá z 5,25 mil. pracujících jen ~1–3 %, v r. 2023 podalo přiznání 62 070 poplatníků a při nižším prahu od roku 2024 odhadem přes 90 tis.).",
-  },
-  DIAGRAM_BUMERANG_DANE: {
-    file: "bumerang-milionarske-dane.svg",
-    anchorId: "graf-bumerang",
-    caption:
-      "Bumerang milionářské daně: tři ekonomické kanály, kterými se trest na špičce a na kapitálu vrací na běžné a chudší lidi.",
-    description:
-      "Schéma zpětné bumerangové smyčky od politického cíle nahoře (milionářská daň a vyšší daně z kapitálu se slibem, že účet zaplatí jen špička a firmy) přes tři ekonomické kanály zpět dolů na běžného a chudšího pracujícího člověka. Kanál 1 (přelití do mezd – při vysokých sazbách kapitál utíká, účet zčásti nesou mzdy doma): u firemních a kapitálových daní utíká mobilní kapitál, méně investic na pracovníka brzdí růst produktivity i reálných výdělků. Kanál 2 (zamčený žebřík, Hayek 1960, kap. 20): starý kapitál a zavedené firmy si najmou daňové poradce a optimalizují základ daně (Feldstein 1995, 1999), zatímco vysoké sazby dusí nové vyzyvatele bez dědictví a odrazují či vyhánějí špičkové mobilní talenty (Kleven a kol. 2020). Kanál 3 (fiskální iluze, Puviani 1903, Buchanan 1967): slib, že účet zaplatí bohatí, zvyšuje toleranci ke schodkům a inflaci, která přes Cantillonův efekt (1755) nafukuje ceny aktiv bohatým a bere kupní sílu i přirozené zlevňování lidem žijícím z výplaty.",
-  },
-  DIAGRAM_POKUTA_KOLISAVY: {
-    file: "pokuta-za-kolisavy-prijem.svg",
-    anchorId: "graf-kolisavy-prijem",
-    caption:
-      "Pokuta za kolísavý příjem – rozbitá vs. rovná váha: při stejném pětiletém příjmu 3,5 mil. Kč zaplatí kolísavý příjem u nerovné daně o +193,6 tis. Kč (+29,5 %) víc, zatímco na dvou pohlednicích oba odvedou shodně 750 tis. Kč (rozdíl 0 Kč).",
-    description:
-      "Srovnání dvou vah pro dva lidi se stejným pětiletým příjmem 3,5 mil. Kč (korporátní manažer se stabilním příjmem 5 × 700 tis. Kč vs. truhlář, vývojářka nebo spisovatel s 4 × 300 tis. Kč a 2 300 tis. Kč v pátém roce). Levá karta (Rozbitá váha · Nerovná daň, příklad hladké křivky rostoucí k 50 %) ukazuje rameno silně převážené doprava: manažer odvede 655,7 tis. Kč (18,7 % z příjmu), zatímco kolísavý příjem 849,3 tis. Kč (24,3 % z příjmu, z toho 719,3 tis. Kč v jediném pátém roce), tedy pokutu +193,6 tis. Kč (+29,5 %) za úplně stejný pětiletý příjem (William Vickrey, 1939). Pravá karta (Rovná váha · Dvě pohlednice, X = 200 tis., Y = 30 %) ukazuje dokonale vodorovné rameno váhy v rovnováze 0°: oba odvedou shodně 750 tis. Kč (21,4 % z pětiletého příjmu), rozdíl činí přesně 0 Kč.",
-  },
-};
+export const DANOVA_PASMA_DIAGRAMS: Record<DanovaPasmaDiagramKey, DiagramSpec> =
+  {
+    DIAGRAM_DNESNI_CESKO: {
+      file: "dnesni-cesko-prace-a-firmy.svg",
+      anchorId: "graf-dnesni-cesko",
+      caption:
+        "Dnešní Česko (přímé daně a povinné odvody bez DPH): bezdětný zaměstnanec s hrbem 45,7 % a pádem na 36,3 % vs. majitel firmy na 32,85 %.",
+      description:
+        "Statický graf efektivního zdanění v dnešním Česku v roce 2026 bez DPH (přímé daně a povinné odvody zaměstnance i zaměstnavatele). Červená křivka ukazuje zákonný mzdový klín bezdětného zaměstnance (v procentech celkové ceny práce, posunuté logaritmické měřítko až do milionu hrubého = 1 138 575 Kč ceny práce; pod minimální mzdou lineární model bez minimálního vyměřovacího základu zdravotního odvodu a bez DPP): 33,9 % od první koruny, 36,6 % na minimální mzdě (22 400 Kč hrubého, skladník), 41,2 % na průměrné mzdě (48 967 Kč hrubého), vrchol 45,7 % u stropu sociálních odvodů (195 868 Kč hrubého) a pád na 36,3 % u milionu hrubého – tedy níž než u minimální mzdy. Okrová vodorovná přímka na 32,85 % ukazuje zdanění majitele firmy při výplatě zisku jako dividendy (21% firemní daň + 15% srážková daň ze zbylých 79 %), tedy níž než jakýkoli bod na křivce zaměstnance; OSVČ tvoří třetí oddělený svět.",
+    },
+    DIAGRAM_TENKA_SPICKA: {
+      file: "tenka-spicka-rozpoctu.svg",
+      anchorId: "graf-tenka-spicka",
+      caption:
+        "Tenká špička rozpočtu: kdyby stát žil z příplatku 23% „milionářského“ pásma (~15 mld. Kč = 0,55 %), zhasl by v noci na 3. ledna – zbylých 363 dní platí široká základna.",
+      description:
+        "Dvoupruhové proporcionální srovnání v měřítku 1 : 1 bez zkreslení. Horní pruh (výběr daní a odvodů – roční časomíra 1. ledna až 31. prosince, 1 rok = 2 711 mld. Kč hotovostního výběru MF ČR 2025, v metodice Eurostatu ~3 bil. Kč) staví hned na levý start 1.–2. ledna tenký červený plátek příplatku 23% „milionářského“ pásma (~15 mld. Kč = 0,55 %, zhruba 2 dny provozu státu, bez dividend a osvobozených akcií). Ze zbylých 363 dní (3. 1. – 31. 12.) táhnou 10 měsíců až do 1. listopadu (~83 %) masové plošné odvody z práce a nepřímé daně ze spotřeby – sociální a zdravotní odvody 1 173 mld. (43,3 %), základní 15% daň z příjmu 275 mld. (10,1 %) a nepřímé daně placené všemi spotřebiteli, tedy DPH 623 mld. (23,0 %) a spotřební daně 175 mld. (6,5 %) – a zbylé 2 měsíce firemní a ostatní daně 450 mld. (16,6 %). Spodní pruh stejné šířky (hrubé mzdy zaměstnanců v ČR dle ČSÚ 2025, medián 44 337 Kč/měs., P90 82 422 Kč, P95 106 118 Kč) řadí špičku svisle pod 0,55 % výběru: jen ~0,8–0,9 % zaměstnanců má nad 200 tis. Kč hrubého měsíčně, 5,1 % bere 100–200 tis. Kč měsíčně a 94,1 % má pod 100 tis. Kč hrubého měsíčně (do 23% pásma od ~147 tis. Kč spadá z 5,25 mil. pracujících jen ~1–3 %, v r. 2023 podalo přiznání 62 070 poplatníků a při nižším prahu od roku 2024 odhadem přes 90 tis.).",
+    },
+    DIAGRAM_BUMERANG_DANE: {
+      file: "bumerang-milionarske-dane.svg",
+      anchorId: "graf-bumerang",
+      caption:
+        "Bumerang milionářské daně: tři ekonomické kanály, kterými se trest na špičce a na kapitálu vrací na běžné a chudší lidi.",
+      description:
+        "Schéma zpětné bumerangové smyčky od politického cíle nahoře (milionářská daň a vyšší daně z kapitálu se slibem, že účet zaplatí jen špička a firmy) přes tři ekonomické kanály zpět dolů na běžného a chudšího pracujícího člověka. Kanál 1 (přelití do mezd – při vysokých sazbách kapitál utíká, účet zčásti nesou mzdy doma): u firemních a kapitálových daní utíká mobilní kapitál, méně investic na pracovníka brzdí růst produktivity i reálných výdělků. Kanál 2 (zamčený žebřík, Hayek 1960, kap. 20): starý kapitál a zavedené firmy si najmou daňové poradce a optimalizují základ daně (Feldstein 1995, 1999), zatímco vysoké sazby dusí nové vyzyvatele bez dědictví a odrazují či vyhánějí špičkové mobilní talenty (Kleven a kol. 2020). Kanál 3 (fiskální iluze, Puviani 1903, Buchanan 1967): slib, že účet zaplatí bohatí, zvyšuje toleranci ke schodkům a inflaci, která přes Cantillonův efekt (1755) nafukuje ceny aktiv bohatým a bere kupní sílu i přirozené zlevňování lidem žijícím z výplaty.",
+    },
+    DIAGRAM_POKUTA_KOLISAVY: {
+      file: "pokuta-za-kolisavy-prijem.svg",
+      anchorId: "graf-kolisavy-prijem",
+      caption:
+        "Pokuta za kolísavý příjem – rozbitá vs. rovná váha: při stejném pětiletém příjmu 3,5 mil. Kč zaplatí kolísavý příjem u nerovné daně o +193,6 tis. Kč (+29,5 %) víc, zatímco na dvou pohlednicích oba odvedou shodně 750 tis. Kč (rozdíl 0 Kč).",
+      description:
+        "Srovnání dvou vah pro dva lidi se stejným pětiletým příjmem 3,5 mil. Kč (korporátní manažer se stabilním příjmem 5 × 700 tis. Kč vs. truhlář, vývojářka nebo spisovatel s 4 × 300 tis. Kč a 2 300 tis. Kč v pátém roce). Levá karta (Rozbitá váha · Nerovná daň, příklad hladké křivky rostoucí k 50 %) ukazuje rameno silně převážené doprava: manažer odvede 655,7 tis. Kč (18,7 % z příjmu), zatímco kolísavý příjem 849,3 tis. Kč (24,3 % z příjmu, z toho 719,3 tis. Kč v jediném pátém roce), tedy pokutu +193,6 tis. Kč (+29,5 %) za úplně stejný pětiletý příjem (William Vickrey, 1939). Pravá karta (Rovná váha · Dvě pohlednice, X = 200 tis., Y = 30 %) ukazuje dokonale vodorovné rameno váhy v rovnováze 0°: oba odvedou shodně 750 tis. Kč (21,4 % z pětiletého příjmu), rozdíl činí přesně 0 Kč.",
+    },
+  };
 
 export type ProcStatDaniDiagramKey =
   | "DIAGRAM_CESTA_KORUNY"
@@ -77,7 +78,10 @@ export type ProcStatDaniDiagramKey =
   | "DIAGRAM_CESTA_POHLEDNICE"
   | "DIAGRAM_FISKALNI_MLHA";
 
-export const PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS: Record<ProcStatDaniDiagramKey, DiagramSpec> = {
+export const PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS: Record<
+  ProcStatDaniDiagramKey,
+  DiagramSpec
+> = {
   DIAGRAM_CESTA_KORUNY: {
     file: "cesta-koruny.svg",
     caption:
@@ -108,15 +112,22 @@ export const PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS: Record<ProcStatDaniDiagramKey, 
   },
   DIAGRAM_FISKALNI_MLHA: {
     file: "fiskalni-mlha.svg",
-    caption: "Fiskální mlha vs. rozsvícená cenovka: stejný rozpočet, ale konečně na jednom řádku.",
+    caption:
+      "Fiskální mlha vs. rozsvícená cenovka: stejný rozpočet, ale konečně na jednom řádku.",
     description:
       "Srovnání fiskální mlhy (dnes + PAQ) a rozsvícené cenovky v čistém modelu Daní na dvě pohlednice. Vlevo (Účet rozsekaný na plátky): nahoře je vidět daň z příjmu (15 / 23 %), pod ní mizí v mlze sedm dalších dnešních vrstev (skryté odvody zaměstnavatele 33,8 %, odvody zaměstnance 11,6 %, DPH 12 / 21 % + spotřební daně, firemní daň 21 % + dividenda 15 %, daň z úroků ze spoření 15 %, každoroční daň z bytu a pozemku, inflace jako skrytá daň ze schodků a ČNB) a tři čárkované vrstvy PAQ (stropy na akcie, zlato, obrazy; exit tax při opuštění republiky; daň z dědictví a darů 23–40 %); vpravo stojí rámeček ? % skutečná cenovka a efekt: rozdělit účet na patnáct daní bolí méně – mlha chrání výdaje. Vpravo (Jediná viditelná cenovka): pohlednice Člověk ((Mzda − X) × Y %, úspory, majetek i dědictví 0 %), pohlednice Podnikání ((Tržby − náklady − mzdy) × Y %, 100% okamžitý odpis investic, vyplacený zisk majiteli 0 %), dva otočné knoflíky X (nezdanitelné minimum, 0 % do hranice X) a Y % (jednotná sazba Y %, celá cenovka na 1 řádku) a efekt: když každý vidí cenu státu, konečně začne debata o plýtvání.",
   },
 };
 
-export type DaneTypografieDiagramKey = "DIAGRAM_REDUKCE" | "DIAGRAM_SCHODY" | "DIAGRAM_VYKRES";
+export type DaneTypografieDiagramKey =
+  | "DIAGRAM_REDUKCE"
+  | "DIAGRAM_SCHODY"
+  | "DIAGRAM_VYKRES";
 
-export const DANE_TYPOGRAFIE_DIAGRAMS: Record<DaneTypografieDiagramKey, DiagramSpec> = {
+export const DANE_TYPOGRAFIE_DIAGRAMS: Record<
+  DaneTypografieDiagramKey,
+  DiagramSpec
+> = {
   DIAGRAM_REDUKCE: {
     file: "redukce-chaosu.svg",
     caption: "Redukce na kostru: dvě pohlednice a čtyři konstanty.",
@@ -137,7 +148,9 @@ export const DANE_TYPOGRAFIE_DIAGRAMS: Record<DaneTypografieDiagramKey, DiagramS
   },
 };
 
-function mergeDiagramSpecs(...groups: Record<string, DiagramMeta>[]): Record<string, DiagramMeta> {
+function mergeDiagramSpecs(
+  ...groups: Record<string, DiagramMeta>[]
+): Record<string, DiagramMeta> {
   const merged: Record<string, DiagramMeta> = {};
   for (const group of groups) {
     for (const [key, spec] of Object.entries(group)) {
@@ -150,12 +163,13 @@ function mergeDiagramSpecs(...groups: Record<string, DiagramMeta>[]): Record<str
   return merged;
 }
 
-export const ALL_DIAGRAMS_BY_ID: Record<string, DiagramMeta> = mergeDiagramSpecs(
-  {
-    DIAGRAM_HRISTE_PROGRESE: HRISTE_PROGRESE_DIAGRAM,
-    DIAGRAM_PROGRESE_POHLEDNICE: PROGRESE_POHLEDNICE_DIAGRAM,
-  },
-  DANOVA_PASMA_DIAGRAMS,
-  PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS,
-  DANE_TYPOGRAFIE_DIAGRAMS,
-);
+export const ALL_DIAGRAMS_BY_ID: Record<string, DiagramMeta> =
+  mergeDiagramSpecs(
+    {
+      DIAGRAM_HRISTE_PROGRESE: HRISTE_PROGRESE_DIAGRAM,
+      DIAGRAM_PROGRESE_POHLEDNICE: PROGRESE_POHLEDNICE_DIAGRAM,
+    },
+    DANOVA_PASMA_DIAGRAMS,
+    PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS,
+    DANE_TYPOGRAFIE_DIAGRAMS,
+  );

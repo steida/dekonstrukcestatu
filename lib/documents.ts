@@ -59,7 +59,13 @@ export const SchemaCitationAuthor = object({
 export type SchemaCitationAuthor = typeof SchemaCitationAuthor.Output;
 
 export const SchemaCitation = object({
-  "@type": union("CreativeWork", "Report", "Article", "NewsArticle", "ScholarlyArticle"),
+  "@type": union(
+    "CreativeWork",
+    "Report",
+    "Article",
+    "NewsArticle",
+    "ScholarlyArticle",
+  ),
   "@id": optional(HttpsUrl),
   name: NonEmptyTrimmedString160,
   author: optional(nonEmptyArray(array(SchemaCitationAuthor))),
@@ -83,7 +89,12 @@ export const LlmsSection = union(
 );
 export type LlmsSection = typeof LlmsSection.Output;
 
-export const DocLlmsSection = union("blog-essays", "fact-checks", "pitva-paq", "danova-reforma");
+export const DocLlmsSection = union(
+  "blog-essays",
+  "fact-checks",
+  "pitva-paq",
+  "danova-reforma",
+);
 export type DocLlmsSection = typeof DocLlmsSection.Output;
 
 export const SitemapHub = union("publikace", "blog", "vyzkum");
@@ -120,21 +131,30 @@ const DocMetaFields = object({
 
 export interface DocMetaError extends TypeError<"DocMeta"> {
   readonly url: SitePath;
-  readonly reason: "PublishedTimeDateMismatch" | "ModifiedNotAfterPublished" | "UrlSlugMismatch";
+  readonly reason:
+    | "PublishedTimeDateMismatch"
+    | "ModifiedNotAfterPublished"
+    | "UrlSlugMismatch";
 }
 
 export const DocMeta = brand(
   "DocMeta",
   DocMetaFields,
   (doc) => {
-    if (doc.publishedTime !== undefined && !doc.publishedTime.startsWith(`${doc.isoDate}T`)) {
+    if (
+      doc.publishedTime !== undefined &&
+      !doc.publishedTime.startsWith(`${doc.isoDate}T`)
+    ) {
       return err<DocMetaError>({
         type: "DocMeta",
         url: doc.url,
         reason: "PublishedTimeDateMismatch",
       });
     }
-    if (doc.modifiedIsoDate !== undefined && doc.modifiedIsoDate <= doc.isoDate) {
+    if (
+      doc.modifiedIsoDate !== undefined &&
+      doc.modifiedIsoDate <= doc.isoDate
+    ) {
       return err<DocMetaError>({
         type: "DocMeta",
         url: doc.url,
@@ -192,14 +212,20 @@ export const StaticSitePageMeta = brand(
   "StaticSitePageMeta",
   StaticSitePageMetaFields,
   (page) => {
-    if (page.publishedTime !== undefined && !page.publishedTime.startsWith(`${page.isoDate}T`)) {
+    if (
+      page.publishedTime !== undefined &&
+      !page.publishedTime.startsWith(`${page.isoDate}T`)
+    ) {
       return err<StaticSitePageMetaError>({
         type: "StaticSitePageMeta",
         url: page.url,
         reason: "PublishedTimeDateMismatch",
       });
     }
-    if (page.modifiedIsoDate !== undefined && page.modifiedIsoDate <= page.isoDate) {
+    if (
+      page.modifiedIsoDate !== undefined &&
+      page.modifiedIsoDate <= page.isoDate
+    ) {
       return err<StaticSitePageMetaError>({
         type: "StaticSitePageMeta",
         url: page.url,
@@ -221,16 +247,22 @@ export function formatCzechDate(isoDate: PlainDateIso): string {
   return `${Number(day)}.\u00A0${Number(month)}.\u00A0${year}`;
 }
 
-export const SITE_URL: HttpsUrl = HttpsUrl.orThrow("https://www.dekonstrukcestatu.cz");
-
-export const SITE_DESCRIPTION: NonEmptyTrimmedString300 = NonEmptyTrimmedString300.orThrow(
-  "Nezávislý think-tank zaměřený na zjednodušování státu, daňovou reformu na dvě pohlednice, forenzní pitvy a fact-checky.",
+export const SITE_URL: HttpsUrl = HttpsUrl.orThrow(
+  "https://www.dekonstrukcestatu.cz",
 );
 
-export const DEFAULT_OG_IMAGE: SiteAssetPath = SiteAssetPath.orThrow("/images/og-default.png");
-export const DEFAULT_OG_ALT: NonEmptyTrimmedString300 = NonEmptyTrimmedString300.orThrow(
-  "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda",
+export const SITE_DESCRIPTION: NonEmptyTrimmedString300 =
+  NonEmptyTrimmedString300.orThrow(
+    "Nezávislý think-tank zaměřený na zjednodušování státu, daňovou reformu na dvě pohlednice, forenzní pitvy a fact-checky.",
+  );
+
+export const DEFAULT_OG_IMAGE: SiteAssetPath = SiteAssetPath.orThrow(
+  "/images/og-default.png",
 );
+export const DEFAULT_OG_ALT: NonEmptyTrimmedString300 =
+  NonEmptyTrimmedString300.orThrow(
+    "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda",
+  );
 
 const CHYTREJSI_DANE_PDF_URL: HttpsUrl = HttpsUrl.orThrow(
   "https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf",
@@ -263,7 +295,10 @@ export const ENTITY_PROKOP: SchemaEntityRef = SchemaEntityRef.orThrow({
     name: "PAQ Research",
     url: "https://www.paqresearch.cz/",
   },
-  sameAs: ["https://x.com/dan_prokop", "https://www.linkedin.com/in/daniel-prokop-819b2035/"],
+  sameAs: [
+    "https://x.com/dan_prokop",
+    "https://www.linkedin.com/in/daniel-prokop-819b2035/",
+  ],
 });
 
 export const ENTITY_HALL_RABUSHKA: SchemaEntityRef = SchemaEntityRef.orThrow({
@@ -328,13 +363,14 @@ export const CITATION_PAQ_DANOVY_RAJ: SchemaCitation = SchemaCitation.orThrow({
   url: "https://www.paqresearch.cz/post/kapital-majetek/",
 });
 
-export const CITATION_EC_TAXATION_TRENDS: SchemaCitation = SchemaCitation.orThrow({
-  "@type": "CreativeWork",
-  name: "Data on Taxation Trends (DG TAXUD, Evropská komise)",
-  author: [{ "@type": "Organization", name: "Evropská komise – DG TAXUD" }],
-  datePublished: "2026",
-  url: "https://taxation-customs.ec.europa.eu/taxation-1/economic-analysis-taxation/data-taxation-trends_en",
-});
+export const CITATION_EC_TAXATION_TRENDS: SchemaCitation =
+  SchemaCitation.orThrow({
+    "@type": "CreativeWork",
+    name: "Data on Taxation Trends (DG TAXUD, Evropská komise)",
+    author: [{ "@type": "Organization", name: "Evropská komise – DG TAXUD" }],
+    datePublished: "2026",
+    url: "https://taxation-customs.ec.europa.eu/taxation-1/economic-analysis-taxation/data-taxation-trends_en",
+  });
 
 export const CITATION_IROZHLAS_PROKOP: SchemaCitation = SchemaCitation.orThrow({
   "@type": "NewsArticle",
@@ -372,12 +408,14 @@ export const CITATION_PAQ_OSVC: SchemaCitation = SchemaCitation.orThrow({
   url: "https://www.paqresearch.cz/content/files/2025/06/PAQ_OSVC_Studie-3.pdf",
 });
 
-const OG_ALT_DANOVA_REFORMA: NonEmptyTrimmedString300 = NonEmptyTrimmedString300.orThrow(
-  "Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici (Hall–Rabushka)",
-);
-const OG_ALT_PITVA_PAQ: NonEmptyTrimmedString300 = NonEmptyTrimmedString300.orThrow(
-  "Forenzní audit studie Chytřejší daně (PAQ Research, CVF a IDEA)",
-);
+const OG_ALT_DANOVA_REFORMA: NonEmptyTrimmedString300 =
+  NonEmptyTrimmedString300.orThrow(
+    "Daňová reforma podle Dekonstrukce státu – Pošlete finančáku pohlednici (Hall–Rabushka)",
+  );
+const OG_ALT_PITVA_PAQ: NonEmptyTrimmedString300 =
+  NonEmptyTrimmedString300.orThrow(
+    "Forenzní audit studie Chytřejší daně (PAQ Research, CVF a IDEA)",
+  );
 
 const PITVA_PAQ_ABOUT: readonly SchemaEntityRef[] = [
   ENTITY_CHYTREJSI_DANE,
@@ -436,7 +474,8 @@ export const DOPLNENI_DOC: DocMeta = parseOrThrow(
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T10:00:00+01:00",
     ogImage: "/images/og-doplneni.png",
-    ogImageAlt: "Doplnění k Daním na dvě pohlednice – odpovědi na klíčové námitky",
+    ogImageAlt:
+      "Doplnění k Daním na dvě pohlednice – odpovědi na klíčové námitky",
     category: "Publikace",
     llmsSection: "danova-reforma",
     sitemapHub: "publikace",
@@ -527,7 +566,8 @@ export const FILMOVE_POBIDKY_MUSK_PANEK_DOC: DocMeta = parseOrThrow(
   {
     slug: "filmove-pobidky-musk-a-panek",
     shortTitle: "Filmové pobídky, Musk a Pánek",
-    title: "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí",
+    title:
+      "Filmové pobídky jsou kapitalismus, Musk je masový vrah a Pánek souloží s ovcí",
     seoTitle: "Filmové pobídky, Musk a Pánek: tři titulky, žádná pravda",
     description:
       "O filmových pobídkách, Elonu Muskovi, článku Inlistu i o tom, proč současný stát neumí zjistit, co občané doopravdy chtějí.",
@@ -701,7 +741,8 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       slug: "01-ramovani-a-alternativy",
       code: "01",
       shortTitle: "Rámování a alternativy",
-      title: "Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ",
+      title:
+        "Kapitola 1: Rámování, „komplikátorství“ a slepé uličky alternativ",
       seoTitle: "Audit Chytřejších daní · Kap. 1: Rámování",
       description:
         "Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.",
@@ -811,7 +852,8 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       slug: "06-metodika-a-obskurantismus",
       code: "06",
       shortTitle: "Metodika a obskurantismus",
-      title: "Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
+      title:
+        "Kapitola 6: Metodika modelování, HDP, časové testy a anatomie obskurantismu",
       seoTitle: "Audit Chytřejších daní · Kap. 6: Metodika",
       description:
         "Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.",
@@ -874,7 +916,8 @@ export const PITVA_PAQ_IROZHLAS: DocMeta = parseOrThrow(
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T20:00:00+01:00",
     ogImage: "/images/og-irozhlas-prokop.png",
-    ogImageAlt: "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
+    ogImageAlt:
+      "„Daníme práci, ale majetek téměř vůbec?“ (fact-check iROZHLASu)",
     category: "Fact-check",
     llmsSection: "fact-checks",
     sitemapHub: "blog",
@@ -892,7 +935,8 @@ export const PITVA_PAQ_SVARCSYSTEM: DocMeta = parseOrThrow(
     slug: "fact-check-svarcsystem",
     code: "09",
     shortTitle: "Fact-check: Švarcsystém (PAQ)",
-    title: "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
+    title:
+      "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ Research o švarcsystému",
     seoTitle: "Švarcsystém: fact-check studie PAQ Research",
     description:
       "Místo aby lidé pracovali, jak chtějí, řeší stát švarcsystém a hrozí pokutami. Ověření studie PAQ Research proti zákonům, Eurostatu i datům OECD.",
@@ -930,7 +974,8 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       slug: "05-hr-mechanika-a-okrajove-pripady",
       code: "01",
       shortTitle: "Mechanika a okrajové případy",
-      title: "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
+      title:
+        "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
       seoTitle: "Hall–Rabushka 01: Mechanika a okrajové případy",
       description:
         "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
@@ -1017,7 +1062,8 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       slug: "09-hr-dph-obchod-a-hacky",
       code: "05",
       shortTitle: "DPH, obchod a 5 hacků",
-      title: "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
+      title:
+        "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
       seoTitle: "Hall–Rabushka 05: DPH, obchod a 5 hacků",
       description:
         "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
@@ -1062,7 +1108,9 @@ export const ALL_DOCS: readonly DocMeta[] = parseOrThrow(
 );
 
 /** Vlajkové Markdown texty v plném znění v `/llms-full.txt` (odvozené z `ALL_DOCS`). */
-export const FLAGSHIP_DOCS: readonly DocMeta[] = ALL_DOCS.filter((doc) => doc.isFlagship);
+export const FLAGSHIP_DOCS: readonly DocMeta[] = ALL_DOCS.filter(
+  (doc) => doc.isFlagship,
+);
 
 const VYZKUM_RANGE = `01–${String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}`;
 
@@ -1073,7 +1121,8 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
     {
       url: "/",
       title: "Úvod",
-      absoluteTitle: "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda",
+      absoluteTitle:
+        "Dekonstrukce státu – Nezávislý think-tank Daniela Steigerwalda",
       description: SITE_DESCRIPTION,
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_ALT,
@@ -1151,7 +1200,8 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
       description:
         "Satirický sestřih ze záběrů a hudby filmu Až přijde kocour (1963). Devět krátkých scén – kdo nakonec zaplatí daň z jachet?",
       ogImage: `${CINEMA_ASSETS}/plakat.jpg`,
-      ogImageAlt: "Daně na dvě pohlednice. Diana drží kocoura v bílých brýlích.",
+      ogImageAlt:
+        "Daně na dvě pohlednice. Diana drží kocoura v bílých brýlích.",
       isoDate: "2026-12-23",
       publishedTime: "2026-12-23T00:04:00+01:00",
       sitemapPriority: 0.7,
@@ -1166,7 +1216,8 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
       description:
         "Bez dotací, grantů a veřejných zakázek. Práci Dekonstrukce státu můžete podpořit dobrovolným bankovním převodem nebo přes QR Platbu.",
       ogImage: "/images/og-podpora.png",
-      ogImageAlt: "Podpořte Dekonstrukci státu – 0 Kč od státu, bankovní převod a QR Platba",
+      ogImageAlt:
+        "Podpořte Dekonstrukci státu – 0 Kč od státu, bankovní převod a QR Platba",
       isoDate: "2026-11-24",
       modifiedIsoDate: "2026-12-20",
       sitemapPriority: 0.8,
@@ -1229,7 +1280,9 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
 
 export function getDocFilePath(url: SitePath): string {
   if (url === "/") {
-    throw new Error('Root path "/" does not map to a colocated Markdown document.');
+    throw new Error(
+      'Root path "/" does not map to a colocated Markdown document.',
+    );
   }
   return `app${url}/content.md`;
 }

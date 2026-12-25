@@ -14,7 +14,11 @@ interface MediaStreamItemProps {
   headingAs?: "h2" | "h3";
 }
 
-export const MediaStreamItem: FC<MediaStreamItemProps> = ({ item, index, headingAs = "h2" }) => {
+export const MediaStreamItem: FC<MediaStreamItemProps> = ({
+  item,
+  index,
+  headingAs = "h2",
+}) => {
   const Heading = headingAs;
   const note = item.note;
   const extras = item.extras ?? [];
@@ -38,7 +42,9 @@ export const MediaStreamItem: FC<MediaStreamItemProps> = ({ item, index, heading
         </div>
         <Heading {...stylex.props(text.h3, text.headingAfterMeta)}>
           <ExternalLink href={item.href} style={link.title}>
-            <span lang={item.titleLang}>{item.titleLang ? item.title : <Cz>{item.title}</Cz>}</span>
+            <span lang={item.titleLang}>
+              {item.titleLang ? item.title : <Cz>{item.title}</Cz>}
+            </span>
           </ExternalLink>
         </Heading>
         {(note || extras.length > 0) && (

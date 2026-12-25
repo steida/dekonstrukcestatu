@@ -89,10 +89,27 @@ export const PlotWash: FC<{ id: string }> = ({ id }) => (
 );
 
 /** The rules around a diagram and the one between its two parts. */
-export const DiagramRules: FC<{ divider: number; strong?: boolean }> = ({ divider, strong }) => (
+export const DiagramRules: FC<{ divider: number; strong?: boolean }> = ({
+  divider,
+  strong,
+}) => (
   <>
-    <line x1="28" y1="64" x2="1572" y2="64" stroke={colors["--border-strong"]} strokeWidth="1.5" />
-    <line x1="28" y1="622" x2="1572" y2="622" stroke={colors["--border"]} strokeWidth="1.5" />
+    <line
+      x1="28"
+      y1="64"
+      x2="1572"
+      y2="64"
+      stroke={colors["--border-strong"]}
+      strokeWidth="1.5"
+    />
+    <line
+      x1="28"
+      y1="622"
+      x2="1572"
+      y2="622"
+      stroke={colors["--border"]}
+      strokeWidth="1.5"
+    />
     <line
       x1={divider}
       y1="64"
@@ -126,7 +143,10 @@ export const PercentGrid: FC<{ plot: ProgressionPlot }> = ({ plot }) =>
   });
 
 /** The yellow part of the axis where a proposal takes nothing. */
-export const ZeroFloor: FC<{ plot: ProgressionPlot; width: number }> = ({ plot, width }) =>
+export const ZeroFloor: FC<{ plot: ProgressionPlot; width: number }> = ({
+  plot,
+  width,
+}) =>
   width > 2 && (
     <rect
       x={plot.x0}
@@ -142,6 +162,11 @@ export const ZeroFloor: FC<{ plot: ProgressionPlot; width: number }> = ({ plot, 
 export const Bead: FC<{ ref: Ref<SVGGElement> }> = ({ ref }) => (
   <g ref={ref} className="plot-bead">
     <circle r="10.5" fill={colors["--b-blue"]} fillOpacity="0.16" />
-    <circle r="5.6" fill={colors["--b-yellow"]} stroke={colors["--b-blue"]} strokeWidth="2.4" />
+    <circle
+      r="5.6"
+      fill={colors["--b-yellow"]}
+      stroke={colors["--b-blue"]}
+      strokeWidth="2.4"
+    />
   </g>
 );

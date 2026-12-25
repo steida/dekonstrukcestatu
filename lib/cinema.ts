@@ -5,7 +5,9 @@
 
 import { HttpsUrl, SitePath } from "./types.ts";
 
-export const CINEMA_PATH: SitePath = SitePath.orThrow("/media/dane-na-dve-pohlednice");
+export const CINEMA_PATH: SitePath = SitePath.orThrow(
+  "/media/dane-na-dve-pohlednice",
+);
 export const CINEMA_ASSETS: HttpsUrl = HttpsUrl.orThrow(
   "https://media.dekonstrukcestatu.cz/dane-na-dve-pohlednice",
 );

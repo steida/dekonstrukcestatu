@@ -23,16 +23,25 @@ export default function NotFound() {
           Stránka nenalezena
         </h1>
         <p {...stylex.props(text.lead, text.leadMuted)}>
-          Požadovaná adresa na webu Dekonstrukce státu neexistuje nebo byla přesunuta.
+          Požadovaná adresa na webu Dekonstrukce státu neexistuje nebo byla
+          přesunuta.
         </p>
         <div {...stylex.props(button.row)}>
           <a href="/" data-grid="btn" {...stylex.props(button.primary)}>
             Zpět na úvod
           </a>
-          <a href="/publikace" data-grid="btn-outline" {...stylex.props(button.outline)}>
+          <a
+            href="/publikace"
+            data-grid="btn-outline"
+            {...stylex.props(button.outline)}
+          >
             Publikace
           </a>
-          <a href="/blog" data-grid="btn-outline" {...stylex.props(button.outline)}>
+          <a
+            href="/blog"
+            data-grid="btn-outline"
+            {...stylex.props(button.outline)}
+          >
             Blog
           </a>
         </div>

@@ -43,7 +43,9 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
 
   useEffect(() => {
     const hero = triggerRef.current?.closest<HTMLElement>('[data-hero="root"]');
-    const statement = triggerRef.current?.closest<HTMLElement>('[data-hero="statement"]');
+    const statement = triggerRef.current?.closest<HTMLElement>(
+      '[data-hero="statement"]',
+    );
     const list = listRef.current;
     if (!hero || !statement || !list) return;
 
@@ -53,7 +55,9 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
     }
 
     const syncPortraitHeight = () => {
-      const portrait = hero.querySelector<HTMLElement>('[data-hero="portrait"]');
+      const portrait = hero.querySelector<HTMLElement>(
+        '[data-hero="portrait"]',
+      );
       if (!portrait || getComputedStyle(portrait).display === "none") {
         hero.style.removeProperty("--ds-portrait-locked-h");
         return;
@@ -65,7 +69,8 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
         parseFloat(listStyle.marginBottom);
       const byline = hero.querySelector<HTMLElement>('[data-hero="byline"]');
       const spanBottom = (byline ?? statement).getBoundingClientRect().bottom;
-      const closedHeight = spanBottom - portrait.getBoundingClientRect().top - listOuterHeight;
+      const closedHeight =
+        spanBottom - portrait.getBoundingClientRect().top - listOuterHeight;
       if (closedHeight > 0) {
         hero.style.setProperty("--ds-portrait-locked-h", `${closedHeight}px`);
       }
@@ -89,7 +94,11 @@ export const HeroHeading: FC<HeroHeadingProps> = ({ children }) => {
           aria-expanded={open}
           aria-controls="dekonstrukce"
           onClick={() => setOpen((prev) => !prev)}
-          {...stylex.props(button.reset, styles.trigger, open && styles.triggerOpen)}
+          {...stylex.props(
+            button.reset,
+            styles.trigger,
+            open && styles.triggerOpen,
+          )}
         >
           Dekonstrukce
         </button>{" "}

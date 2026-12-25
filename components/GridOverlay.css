@@ -72,8 +72,13 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
     --ds-grid-mask-bg: var(--surface);
   }
 
-  body[data-grid-enabled] [data-grid~="postcard__foot"]:not([data-grid~="postcard__foot--muted"]) {
-    --ds-grid-mask-bg: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
+  body[data-grid-enabled]
+    [data-grid~="postcard__foot"]:not([data-grid~="postcard__foot--muted"]) {
+    --ds-grid-mask-bg: color-mix(
+      in srgb,
+      var(--accent) 10%,
+      var(--surface-elevated)
+    );
   }
 
   /* 8A. Local 1lh rhythm — H1 & Hero H1 (line-height: 1.15)
@@ -82,21 +87,31 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
     body[data-grid-enabled] :is([data-grid~="h1"], [data-grid~="h1-hero"]) {
       position: relative;
       z-index: 20;
-      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--ds-grid-mask-bg) 88%,
+        transparent
+      );
     }
 
-    body[data-grid-enabled] :is([data-grid~="h1"], [data-grid~="h1-hero"])::before {
+    body[data-grid-enabled]
+      :is([data-grid~="h1"], [data-grid~="h1-hero"])::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
       background-size: 100% 1lh;
       background-position: left bottom;
     }
 
-    body[data-grid-enabled] :is([data-grid~="h1"], [data-grid~="h1-hero"])::after {
+    body[data-grid-enabled]
+      :is([data-grid~="h1"], [data-grid~="h1-hero"])::after {
       content: "";
       position: absolute;
       inset: 0 0 -1px 0;
@@ -113,7 +128,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
     body[data-grid-enabled] [data-grid~="h1"] {
       position: relative;
       z-index: 20;
-      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--ds-grid-mask-bg) 88%,
+        transparent
+      );
     }
 
     body[data-grid-enabled] [data-grid~="h1"]::before {
@@ -122,7 +141,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
       background-size: 100% 1lh;
       background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
     }
@@ -148,7 +171,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       body[data-grid-enabled] [data-grid~="h1-hero"] {
         position: relative;
         z-index: 20;
-        background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+        background-color: color-mix(
+          in srgb,
+          var(--ds-grid-mask-bg) 88%,
+          transparent
+        );
       }
 
       body[data-grid-enabled] [data-grid~="h1-hero"]::before {
@@ -157,7 +184,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
         inset: 0;
         pointer-events: none;
         z-index: 1;
-        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-image: linear-gradient(
+          to bottom,
+          var(--ds-grid-local) 1px,
+          transparent 1px
+        );
         background-size: 100% 1lh;
         background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
       }
@@ -195,7 +226,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       ) {
       position: relative;
       z-index: 20;
-      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--ds-grid-mask-bg) 88%,
+        transparent
+      );
     }
 
     /* Top-anchored (first baseline = var(--bl-lock) + 1cap = 1rlh, then +1lh per line) */
@@ -213,7 +248,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       inset: var(--bl-lock) 0 0 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
       background-size: 100% 1lh;
       background-position: left 1cap;
     }
@@ -257,7 +296,9 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
      tables on mobile < 48em). Clip to content-box so repeating tiles never leak
      into cell padding. */
   @supports (height: calc-size(auto, size)) {
-    body[data-grid-enabled] [data-grid~="prose"] [data-grid~="table-wrap"][data-prose="true"] {
+    body[data-grid-enabled]
+      [data-grid~="prose"]
+      [data-grid~="table-wrap"][data-prose="true"] {
       z-index: 20;
     }
 
@@ -268,7 +309,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       th {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
       background-size: 100% 1lh;
       background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
       background-repeat: repeat-y;
@@ -281,7 +326,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       td {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
       background-size: 100% 1lh;
       background-position: left calc(0.5lh + var(--ds-grid-bl-off));
       background-repeat: repeat-y;
@@ -292,19 +341,35 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
         z-index: 20;
       }
 
-      body[data-grid-enabled] [data-grid~="prose"] [data-grid~="table-wrap"] thead th {
+      body[data-grid-enabled]
+        [data-grid~="prose"]
+        [data-grid~="table-wrap"]
+        thead
+        th {
         background-origin: content-box;
         background-clip: content-box;
-        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-image: linear-gradient(
+          to bottom,
+          var(--ds-grid-local) 1px,
+          transparent 1px
+        );
         background-size: 100% 1lh;
         background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
         background-repeat: repeat-y;
       }
 
-      body[data-grid-enabled] [data-grid~="prose"] [data-grid~="table-wrap"] tbody td {
+      body[data-grid-enabled]
+        [data-grid~="prose"]
+        [data-grid~="table-wrap"]
+        tbody
+        td {
         background-origin: content-box;
         background-clip: content-box;
-        background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+        background-image: linear-gradient(
+          to bottom,
+          var(--ds-grid-local) 1px,
+          transparent 1px
+        );
         background-size: 100% 1lh;
         background-position: left calc(0.5lh + var(--ds-grid-bl-off));
         background-repeat: repeat-y;
@@ -323,10 +388,16 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
     outline-offset: -1px;
   }
 
-  body[data-grid-enabled] [data-grid~="sidebar__sticky"] [data-grid~="sidebar__group-label"] {
+  body[data-grid-enabled]
+    [data-grid~="sidebar__sticky"]
+    [data-grid~="sidebar__group-label"] {
     background-origin: content-box;
     background-clip: content-box;
-    background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+    background-image: linear-gradient(
+      to bottom,
+      var(--ds-grid-local) 1px,
+      transparent 1px
+    );
     background-size: 100% 1lh;
     background-position: left calc(0.5lh + var(--ds-grid-bl-off));
     background-repeat: repeat-y;
@@ -335,7 +406,9 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
   /* Two-layer background clips the blue 1lh guide lines strictly to content-box
      (no stray lines in padding) while letting background-color on :hover and
      [aria-current="page"] keep painting the full border-box. */
-  body[data-grid-enabled] [data-grid~="sidebar__sticky"] [data-grid~="sidebar__link"] {
+  body[data-grid-enabled]
+    [data-grid~="sidebar__sticky"]
+    [data-grid~="sidebar__link"] {
     background-image:
       linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px),
       linear-gradient(transparent, transparent);
@@ -476,7 +549,8 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
   /* Transparent closed controls (2rlh centered over a 1rlh line) mask the global
      gray hairline behind their label while keeping hover/active background-image
      underlines and focus rings intact. */
-  body[data-grid-enabled] :is([data-grid~="subnav__link"], [data-grid~="btn-outline"]) {
+  body[data-grid-enabled]
+    :is([data-grid~="subnav__link"], [data-grid~="btn-outline"]) {
     background-color: var(--ds-grid-mask-bg);
   }
 
@@ -569,7 +643,8 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
   }
 
   /* Keep center ticks & frame legible on inverted dark/light filled buttons */
-  body[data-grid-enabled] :is([data-grid~="btn"], [data-grid~="btn-sm--active"]) {
+  body[data-grid-enabled]
+    :is([data-grid~="btn"], [data-grid~="btn-sm--active"]) {
     --ds-grid-frame: color-mix(in srgb, var(--b-blue) 70%, var(--bg));
     --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 45%, var(--bg));
     --ds-grid-tick: color-mix(in srgb, var(--b-blue) 62%, var(--bg));
@@ -657,7 +732,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
   }
 
   body[data-grid-enabled]
-    :where([data-grid~="calc__seg-btn"], [data-grid~="calc__summary"], [data-grid~="pc-stepper"]) {
+    :where(
+      [data-grid~="calc__seg-btn"],
+      [data-grid~="calc__summary"],
+      [data-grid~="pc-stepper"]
+    ) {
     position: relative;
     z-index: 20;
   }
@@ -687,11 +766,13 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
     background-repeat: no-repeat;
   }
 
-  body[data-grid-enabled] :where([data-grid~="calc__seg-btn"], [data-grid~="pc-stepper"])::after {
+  body[data-grid-enabled]
+    :where([data-grid~="calc__seg-btn"], [data-grid~="pc-stepper"])::after {
     border-bottom-color: transparent;
   }
 
-  body[data-grid-enabled] :where([data-grid~="calc__seg-btn"], [data-grid~="pc-stepper"])::before {
+  body[data-grid-enabled]
+    :where([data-grid~="calc__seg-btn"], [data-grid~="pc-stepper"])::before {
     content: "";
     position: absolute;
     top: 100%;
@@ -720,10 +801,16 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       ) {
       position: relative;
       z-index: 20;
-      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--ds-grid-mask-bg) 88%,
+        transparent
+      );
     }
 
-    body[data-grid-enabled] [data-grid~="calc__kpi"] > [data-grid~="calc__kpi-label"] {
+    body[data-grid-enabled]
+      [data-grid~="calc__kpi"]
+      > [data-grid~="calc__kpi-label"] {
       background-color: transparent;
       background-image: linear-gradient(
         to bottom,
@@ -744,7 +831,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       inset: var(--bl-lock) 0 0 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
       background-size: 100% 1lh;
       background-position: left 1cap;
     }
@@ -772,13 +863,18 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       z-index: 20;
     }
 
-    body[data-grid-enabled] [data-grid~="eyebrow"][data-grid~="calc__quota-head"],
+    body[data-grid-enabled]
+      [data-grid~="eyebrow"][data-grid~="calc__quota-head"],
     body[data-grid-enabled] [data-grid~="calc__politician-guide"],
     body[data-grid-enabled] [data-grid~="calc__kv-list"],
     body[data-grid-enabled] [data-grid~="calc__steps"] {
       position: relative;
       z-index: 20;
-      background-color: color-mix(in srgb, var(--ds-grid-mask-bg) 88%, transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--ds-grid-mask-bg) 88%,
+        transparent
+      );
     }
 
     body[data-grid-enabled] [data-grid~="calc__politician-guide"] {
@@ -805,7 +901,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       ) {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-grid-local) 1px,
+        transparent 1px
+      );
       background-size: 100% 1lh;
       background-position: left calc(0.5lh + var(--ds-grid-bl-off));
       background-repeat: repeat-y;

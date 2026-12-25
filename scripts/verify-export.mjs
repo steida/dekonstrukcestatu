@@ -2,12 +2,21 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CINEMA_PATH } from "../lib/cinema.ts";
-import { ALL_DOCS, FLAGSHIP_DOCS, SITE_URL, STATIC_SITE_PAGES } from "../lib/documents.ts";
+import {
+  ALL_DOCS,
+  FLAGSHIP_DOCS,
+  SITE_URL,
+  STATIC_SITE_PAGES,
+} from "../lib/documents.ts";
 import { IMPLEMENTACE_CONTENT } from "../lib/implementace-content.ts";
 import { CURATED_MEDIA } from "../lib/media.ts";
 import { getNewsFeed, SITE_LAUNCH_END_DATE } from "../lib/news.ts";
 import { paymentQrSvg } from "../lib/payment.ts";
-import { getRevisionTargets, REVISIONS, REVISIONS_LAUNCH_DATE } from "../lib/revisions.ts";
+import {
+  getRevisionTargets,
+  REVISIONS,
+  REVISIONS_LAUNCH_DATE,
+} from "../lib/revisions.ts";
 import {
   BALANCE_NEUTRAL_BAND_MLD,
   CANONICAL_HOUSEHOLDS,
@@ -50,7 +59,9 @@ function expectedCanonicalForRel(rel) {
 }
 
 function hasNoindexMeta(html) {
-  return /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*noindex)[^>]*>/i.test(html);
+  return /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*noindex)[^>]*>/i.test(
+    html,
+  );
 }
 
 function isErrorHtmlRel(rel) {
@@ -178,7 +189,10 @@ function walkFiles(dir, extensions) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...walkFiles(full, extensions));
-    } else if (entry.isFile() && extensions.some((ext) => entry.name.endsWith(ext))) {
+    } else if (
+      entry.isFile() &&
+      extensions.some((ext) => entry.name.endsWith(ext))
+    ) {
       results.push(full);
     }
   }
@@ -206,7 +220,9 @@ function decodeHtmlEntities(str) {
     /&(?:(amp|lt|gt|quot|apos)|#(\d+)|#[xX]([0-9a-fA-F]+));/g,
     (match, named, dec, hex) => {
       if (named) return NAMED_HTML_ENTITIES[named];
-      const codePoint = dec ? Number.parseInt(dec, 10) : Number.parseInt(hex, 16);
+      const codePoint = dec
+        ? Number.parseInt(dec, 10)
+        : Number.parseInt(hex, 16);
       if (
         !Number.isInteger(codePoint) ||
         codePoint <= 0 ||
@@ -234,7 +250,9 @@ function resolveInternalFile(href) {
     return isExistingFile(idx) ? idx : null;
   }
   const rel = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
-  const outPrefix = OUT_DIR.endsWith(path.sep) ? OUT_DIR : `${OUT_DIR}${path.sep}`;
+  const outPrefix = OUT_DIR.endsWith(path.sep)
+    ? OUT_DIR
+    : `${OUT_DIR}${path.sep}`;
   const candidates = [
     path.resolve(OUT_DIR, rel),
     path.resolve(OUT_DIR, `${rel}.html`),
@@ -251,12 +269,16 @@ function verifyFragment(rawFrag, targetIds, contextLabel, targetFileLabel) {
   if (rawFrag.includes("=")) {
     // Query-style state fragment (e.g. calculator preset #y=30&dph=19) — not a DOM id.
     if (/[^a-zA-Z0-9_=&.-]/.test(rawFrag)) {
-      errors.push(`Invalid state fragment in ${contextLabel} (must match [A-Za-z0-9_=&.-])`);
+      errors.push(
+        `Invalid state fragment in ${contextLabel} (must match [A-Za-z0-9_=&.-])`,
+      );
     }
     return;
   }
   if (/[^a-zA-Z0-9_-]/.test(rawFrag) || rawFrag.includes("--")) {
-    errors.push(`Invalid fragment in ${contextLabel} (must match [A-Za-z0-9_-] without '--')`);
+    errors.push(
+      `Invalid fragment in ${contextLabel} (must match [A-Za-z0-9_-] without '--')`,
+    );
   }
   let frag;
   try {
@@ -266,7 +288,9 @@ function verifyFragment(rawFrag, targetIds, contextLabel, targetFileLabel) {
     return;
   }
   if (!targetIds || !targetIds.has(frag)) {
-    const missingDetail = targetFileLabel ? ` (missing id="${frag}" in ${targetFileLabel})` : "";
+    const missingDetail = targetFileLabel
+      ? ` (missing id="${frag}" in ${targetFileLabel})`
+      : "";
     errors.push(`Broken fragment in ${contextLabel}${missingDetail}`);
   }
 }
@@ -320,13 +344,22 @@ const PERSON_LD_ID = `${SITE_URL}/o-autorovi#daniel-steigerwald`;
 const htmlFiles = walkFiles(OUT_DIR, [".html"]);
 const textFiles = walkFiles(OUT_DIR, [".html", ".txt", ".xml"]);
 const nextStaticDir = path.join(OUT_DIR, "_next", "static");
-const jsFiles = fs.existsSync(nextStaticDir) ? walkFiles(nextStaticDir, [".js"]) : [];
-const cssFiles = fs.existsSync(nextStaticDir) ? walkFiles(nextStaticDir, [".css"]) : [];
+const jsFiles = fs.existsSync(nextStaticDir)
+  ? walkFiles(nextStaticDir, [".js"])
+  : [];
+const cssFiles = fs.existsSync(nextStaticDir)
+  ? walkFiles(nextStaticDir, [".css"])
+  : [];
 // StyleX gives every declaration its own class: the one that clips marks visually hidden text.
 const hiddenClass = cssFiles
-  .map((filePath) => fs.readFileSync(filePath, "utf8").match(/\.([\w-]+)\{clip:rect\(0,0,0,0\)\}/))
+  .map((filePath) =>
+    fs
+      .readFileSync(filePath, "utf8")
+      .match(/\.([\w-]+)\{clip:rect\(0,0,0,0\)\}/),
+  )
   .find(Boolean)?.[1];
-if (!hiddenClass) errors.push("Class of visually hidden text not found in the exported CSS");
+if (!hiddenClass)
+  errors.push("Class of visually hidden text not found in the exported CSS");
 const hiddenSpanRe = new RegExp(
   `<span\\b[^>]*\\bclass="[^"]*\\b${hiddenClass}\\b[^"]*"[^>]*>[\\s\\S]*?<\\/span>`,
   "gi",
@@ -354,10 +387,14 @@ for (const filePath of htmlFiles) {
   // Strip script/style bodies (keeping opening tags such as <script id="_R_">)
   // and HTML comments so prose, code text, and RSC payloads are never parsed as tags.
   const tagsSource = content
-    .replace(/(<(script|style)\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/\2>/gi, "$1")
+    .replace(
+      /(<(script|style)\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/\2>/gi,
+      "$1",
+    )
     .replace(/<!--[\s\S]*?-->/g, "");
   const tagRe = /<[a-zA-Z][a-zA-Z0-9:-]*\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
-  const attrRe = /\s+([a-zA-Z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+)))?/g;
+  const attrRe =
+    /\s+([a-zA-Z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+)))?/g;
   let tagMatch;
   while ((tagMatch = tagRe.exec(tagsSource)) !== null) {
     const attrs = tagMatch[1].replace(/\/$/, "");
@@ -375,7 +412,9 @@ for (const filePath of htmlFiles) {
       } else {
         ids.add(id);
         if (/[^a-zA-Z0-9_-]/.test(id) || id.includes("--")) {
-          errors.push(`Invalid id="${id}" in out/${rel} (must match [A-Za-z0-9_-] without '--')`);
+          errors.push(
+            `Invalid id="${id}" in out/${rel} (must match [A-Za-z0-9_-] without '--')`,
+          );
         }
       }
     }
@@ -415,7 +454,9 @@ for (const filePath of textFiles) {
     if (!PUBLIC_TXT_FILES.has(m[1].toLowerCase())) leakedNames.add(m[1]);
   }
   if (leakedNames.size > 0) {
-    errors.push(`Source file name(s) ${[...leakedNames].join(", ")} leaked into out/${rel}`);
+    errors.push(
+      `Source file name(s) ${[...leakedNames].join(", ")} leaked into out/${rel}`,
+    );
   }
 }
 
@@ -448,7 +489,12 @@ for (const filePath of htmlFiles) {
     if (href.startsWith("#")) {
       const rawFrag = href.slice(1);
       checkedFragmentCount++;
-      verifyFragment(rawFrag, htmlIds.get(filePath), `out/${rel}: href="${href}"`, null);
+      verifyFragment(
+        rawFrag,
+        htmlIds.get(filePath),
+        `out/${rel}: href="${href}"`,
+        null,
+      );
       continue;
     }
 
@@ -484,18 +530,24 @@ for (const filePath of htmlFiles) {
     );
   }
   if (content.includes("katex-accent")) {
-    errors.push(`Rozložená diakritika v KaTeX HTML (katex-accent) v out/${rel}`);
+    errors.push(
+      `Rozložená diakritika v KaTeX HTML (katex-accent) v out/${rel}`,
+    );
   }
   // Only pages that import styles/katex.css have the styles of formulas.
   if (/class="katex\b/.test(content)) {
-    const hasStyles = [...content.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].some(
-      ([, href]) => fs.readFileSync(path.join(OUT_DIR, href), "utf8").includes(".katex-html"),
+    const hasStyles = [
+      ...content.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
+    ].some(([, href]) =>
+      fs.readFileSync(path.join(OUT_DIR, href), "utf8").includes(".katex-html"),
     );
-    if (!hasStyles) errors.push(`Formulas without styles/katex.css in out/${rel}`);
+    if (!hasStyles)
+      errors.push(`Formulas without styles/katex.css in out/${rel}`);
   }
 
   // 3c. Validate every JSON-LD script block parses cleanly and enforces entity invariants
-  const jsonLdRe = /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
+  const jsonLdRe =
+    /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
   let ldMatch;
   let hasOrgLd = false;
   let hasPersonLd = false;
@@ -535,11 +587,15 @@ for (const filePath of htmlFiles) {
         hasPersonLd = true;
         checkedPersonLdCount++;
         if (Object.hasOwn(node, "email")) {
-          errors.push(`JSON-LD Person must not define an "email" property in out/${rel}`);
+          errors.push(
+            `JSON-LD Person must not define an "email" property in out/${rel}`,
+          );
         }
         const sameAs = Array.isArray(node.sameAs) ? node.sameAs : [];
         if (!sameAs.includes("https://x.com/steidacz")) {
-          errors.push(`JSON-LD Person.sameAs missing "https://x.com/steidacz" in out/${rel}`);
+          errors.push(
+            `JSON-LD Person.sameAs missing "https://x.com/steidacz" in out/${rel}`,
+          );
         }
         if (sameAs.includes("https://x.com/dekonstrukcecz")) {
           errors.push(
@@ -564,12 +620,18 @@ for (const filePath of htmlFiles) {
     const expectedUrl = expectedCanonicalForRel(rel);
     if (hasNoindexMeta(content)) {
       if (expectedIndexableUrls.has(normalizeUrl(expectedUrl))) {
-        errors.push(`Unexpected noindex meta tag on indexable SSOT page out/${rel}`);
+        errors.push(
+          `Unexpected noindex meta tag on indexable SSOT page out/${rel}`,
+        );
       }
       continue;
     }
-    const canonicalMatch = content.match(/<link rel="canonical" href="([^"]*)"/);
-    const ogUrlMatch = content.match(/<meta property="og:url" content="([^"]*)"/);
+    const canonicalMatch = content.match(
+      /<link rel="canonical" href="([^"]*)"/,
+    );
+    const ogUrlMatch = content.match(
+      /<meta property="og:url" content="([^"]*)"/,
+    );
     if (!canonicalMatch) {
       errors.push(`Missing <link rel="canonical"> in out/${rel}`);
     } else if (normalizeUrl(canonicalMatch[1]) !== normalizeUrl(expectedUrl)) {
@@ -579,8 +641,13 @@ for (const filePath of htmlFiles) {
     }
     if (!ogUrlMatch) {
       errors.push(`Missing <meta property="og:url"> in out/${rel}`);
-    } else if (canonicalMatch && normalizeUrl(ogUrlMatch[1]) !== normalizeUrl(canonicalMatch[1])) {
-      errors.push(`og:url (${ogUrlMatch[1]}) !== canonical (${canonicalMatch[1]}) in out/${rel}`);
+    } else if (
+      canonicalMatch &&
+      normalizeUrl(ogUrlMatch[1]) !== normalizeUrl(canonicalMatch[1])
+    ) {
+      errors.push(
+        `og:url (${ogUrlMatch[1]}) !== canonical (${canonicalMatch[1]}) in out/${rel}`,
+      );
     }
     const rssAltMatch = content.match(
       /<link\b[^>]*rel="alternate"[^>]*type="application\/rss\+xml"[^>]*href="([^"]*)"/,
@@ -606,7 +673,9 @@ for (const filePath of htmlFiles) {
       );
     }
     if (
-      !/<meta\b(?=[^>]*\bname="twitter:creator")(?=[^>]*\bcontent="@steidacz")[^>]*>/i.test(content)
+      !/<meta\b(?=[^>]*\bname="twitter:creator")(?=[^>]*\bcontent="@steidacz")[^>]*>/i.test(
+        content,
+      )
     ) {
       errors.push(
         `Missing or invalid <meta name="twitter:creator" content="@steidacz"> in out/${rel}`,
@@ -646,11 +715,17 @@ for (const filePath of htmlFiles) {
         }
       }
       if (footerHtml.includes("steidacz")) {
-        errors.push(`Unexpected personal @steidacz reference inside <footer> in out/${rel}`);
+        errors.push(
+          `Unexpected personal @steidacz reference inside <footer> in out/${rel}`,
+        );
       }
     }
-    const twitterTitleMatch = content.match(/<meta name="twitter:title" content="([^"]*)"/);
-    const ogTitleMatch = content.match(/<meta property="og:title" content="([^"]*)"/);
+    const twitterTitleMatch = content.match(
+      /<meta name="twitter:title" content="([^"]*)"/,
+    );
+    const ogTitleMatch = content.match(
+      /<meta property="og:title" content="([^"]*)"/,
+    );
     if (!twitterTitleMatch) {
       errors.push(`Missing <meta name="twitter:title"> in out/${rel}`);
     }
@@ -659,7 +734,9 @@ for (const filePath of htmlFiles) {
     }
     if (rel !== "index.html") {
       if (ogTitleMatch && ogTitleMatch[1] === "Dekonstrukce státu") {
-        errors.push(`Subpage out/${rel} inherited bare homepage og:title "Dekonstrukce státu"`);
+        errors.push(
+          `Subpage out/${rel} inherited bare homepage og:title "Dekonstrukce státu"`,
+        );
       }
       if (twitterTitleMatch && twitterTitleMatch[1] === "Dekonstrukce státu") {
         errors.push(
@@ -677,7 +754,12 @@ const hr05Path = path.join(
 );
 if (fs.existsSync(hr05Path)) {
   const hr05 = htmlContents.get(hr05Path);
-  for (const expectedCurrency of ["6 200 USD", "16 500 USD", "9 500 USD", "25 500 USD"]) {
+  for (const expectedCurrency of [
+    "6 200 USD",
+    "16 500 USD",
+    "9 500 USD",
+    "25 500 USD",
+  ]) {
     if (!hr05.includes(expectedCurrency)) {
       errors.push(
         `Currency value "${expectedCurrency}" missing or mangled in out/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.html`,
@@ -695,7 +777,10 @@ if (fs.existsSync(hr05Path)) {
 if (fs.existsSync(path.join(OUT_DIR, "pitva-paq.html"))) {
   errors.push(`Legacy out/pitva-paq.html should not exist`);
 }
-const pitvaPath = path.join(OUT_DIR, "blog/zjednodusovaci-a-komplikatori/audit.html");
+const pitvaPath = path.join(
+  OUT_DIR,
+  "blog/zjednodusovaci-a-komplikatori/audit.html",
+);
 if (fs.existsSync(pitvaPath)) {
   const pitva = htmlContents.get(pitvaPath);
   if (!pitva.includes('data-grid="table-wrap"')) {
@@ -723,13 +808,18 @@ if (fs.existsSync(doplneniPath)) {
   const doplneni = htmlContents.get(doplneniPath);
   for (let n = 1; n <= 10; n++) {
     if (!doplneni.includes(`id="${n}"`) || !doplneni.includes(`href="#${n}"`)) {
-      errors.push(`Missing Doplnění #${n} anchor/link in out/danova-reforma/doplneni.html`);
+      errors.push(
+        `Missing Doplnění #${n} anchor/link in out/danova-reforma/doplneni.html`,
+      );
     }
   }
 }
 
 // 7. Verify /blog/zjednodusovaci-a-komplikatori links, clean prose & footer contact
-const paqClanekPath = path.join(OUT_DIR, "blog/zjednodusovaci-a-komplikatori.html");
+const paqClanekPath = path.join(
+  OUT_DIR,
+  "blog/zjednodusovaci-a-komplikatori.html",
+);
 if (fs.existsSync(paqClanekPath)) {
   const paqClanek = htmlContents.get(paqClanekPath);
   if (!paqClanek.includes('href="/blog/zjednodusovaci-a-komplikatori/audit"')) {
@@ -738,7 +828,9 @@ if (fs.existsSync(paqClanekPath)) {
     );
   }
   if (!paqClanek.includes('href="/danova-reforma"')) {
-    errors.push(`Missing link to /danova-reforma in out/blog/zjednodusovaci-a-komplikatori.html`);
+    errors.push(
+      `Missing link to /danova-reforma in out/blog/zjednodusovaci-a-komplikatori.html`,
+    );
   }
   if (!paqClanek.includes('href="mailto:info@dekonstrukcestatu.cz"')) {
     errors.push(
@@ -766,7 +858,9 @@ for (const filePath of htmlFiles) {
       /(?<![\w/.])@(?!steidacz\b|dekonstrukcecz\b)[A-Za-z0-9_]{3,15}\b/g,
     );
     if (rawHandles) {
-      errors.push(`Uncleaned raw @handle(s) ${rawHandles.join(", ")} in prose of out/${rel}`);
+      errors.push(
+        `Uncleaned raw @handle(s) ${rawHandles.join(", ")} in prose of out/${rel}`,
+      );
     }
   }
 }
@@ -777,7 +871,9 @@ for (const contactFile of ["o-autorovi.html", "podpora.html", "media.html"]) {
   if (fs.existsSync(contactPath)) {
     const contactHtml = htmlContents.get(contactPath);
     if (!contactHtml.includes('href="mailto:info@dekonstrukcestatu.cz"')) {
-      errors.push(`Missing contact href="mailto:info@dekonstrukcestatu.cz" in out/${contactFile}`);
+      errors.push(
+        `Missing contact href="mailto:info@dekonstrukcestatu.cz" in out/${contactFile}`,
+      );
     }
   }
 }
@@ -789,7 +885,9 @@ if (fs.existsSync(danovaPath)) {
       "<title>Daňová reforma podle Dekonstrukce státu | Dekonstrukce státu</title>",
     )
   ) {
-    errors.push(`Duplicate "Dekonstrukce státu" in <title> on out/danova-reforma.html`);
+    errors.push(
+      `Duplicate "Dekonstrukce státu" in <title> on out/danova-reforma.html`,
+    );
   }
 }
 
@@ -802,9 +900,13 @@ const allSsotEntries = [...ALL_DOCS, ...STATIC_SITE_PAGES];
 const ssotByUrl = new Map(allSsotEntries.map((entry) => [entry.url, entry]));
 const trackedContentEntries = [
   ...ALL_DOCS,
-  ...STATIC_SITE_PAGES.filter((page) => page.type === "article" || page.url === CINEMA_PATH),
+  ...STATIC_SITE_PAGES.filter(
+    (page) => page.type === "article" || page.url === CINEMA_PATH,
+  ),
 ];
-const trackedContentUrls = new Set(trackedContentEntries.map((entry) => entry.url));
+const trackedContentUrls = new Set(
+  trackedContentEntries.map((entry) => entry.url),
+);
 
 const novinkyHtmlPath = path.join(OUT_DIR, "novinky.html");
 const novinkyIds = htmlIds.get(novinkyHtmlPath);
@@ -827,13 +929,19 @@ for (const rev of REVISIONS) {
   }
   prevRevisionTs = ts;
 
-  if (rev.isoDate >= REVISIONS_LAUNCH_DATE && rev.major === true && !rev.includeInRss) {
+  if (
+    rev.isoDate >= REVISIONS_LAUNCH_DATE &&
+    rev.major === true &&
+    !rev.includeInRss
+  ) {
     errors.push(
       `Post-launch major ${rev.kind} "${rev.id}" (${rev.isoDate}) must set includeInRss: true`,
     );
   }
   if (novinkyIds && !novinkyIds.has(rev.id)) {
-    errors.push(`Revision "${rev.id}" missing id="${rev.id}" in out/novinky.html`);
+    errors.push(
+      `Revision "${rev.id}" missing id="${rev.id}" in out/novinky.html`,
+    );
   }
 
   for (const target of getRevisionTargets(rev)) {
@@ -863,7 +971,9 @@ for (const rev of REVISIONS) {
     }
     const targetHtmlPath = resolveInternalFile(target.url);
     if (!targetHtmlPath) {
-      errors.push(`Revision "${rev.id}" target HTML missing for "${target.url}"`);
+      errors.push(
+        `Revision "${rev.id}" target HTML missing for "${target.url}"`,
+      );
     } else {
       const targetIds = htmlIds.get(targetHtmlPath);
       if (
@@ -917,7 +1027,10 @@ for (const entry of trackedContentEntries) {
 }
 
 for (const item of CURATED_MEDIA) {
-  if (item.addedIsoDate !== undefined && item.addedIsoDate <= SITE_LAUNCH_END_DATE) {
+  if (
+    item.addedIsoDate !== undefined &&
+    item.addedIsoDate <= SITE_LAUNCH_END_DATE
+  ) {
     errors.push(
       `addedIsoDate "${item.addedIsoDate}" in lib/media.ts for ${item.outlet} must be after SITE_LAUNCH_END_DATE (${SITE_LAUNCH_END_DATE})`,
     );
@@ -932,7 +1045,9 @@ for (const newsItem of getNewsFeed()) {
     seenNewsIds.add(newsItem.id);
   }
   if (novinkyIds && !novinkyIds.has(newsItem.id)) {
-    errors.push(`News item "${newsItem.id}" missing id="${newsItem.id}" in out/novinky.html`);
+    errors.push(
+      `News item "${newsItem.id}" missing id="${newsItem.id}" in out/novinky.html`,
+    );
   }
 }
 
@@ -954,7 +1069,9 @@ for (const exportedUrl of exportedIndexableUrls) {
 }
 for (const expectedUrl of expectedIndexableUrls) {
   if (!exportedIndexableUrls.has(expectedUrl)) {
-    errors.push(`SSOT URL missing from exported indexable HTML in out/: ${expectedUrl}`);
+    errors.push(
+      `SSOT URL missing from exported indexable HTML in out/: ${expectedUrl}`,
+    );
   }
 }
 
@@ -963,7 +1080,9 @@ const sitemapPath = path.join(OUT_DIR, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
   const sitemapXml = readText(sitemapPath);
   const sitemapUrls = new Set(
-    [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => normalizeUrl(m[1].trim())),
+    [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
+      normalizeUrl(m[1].trim()),
+    ),
   );
   for (const expectedUrl of exportedIndexableUrls) {
     if (!sitemapUrls.has(expectedUrl)) {
@@ -1023,7 +1142,11 @@ if (fs.existsSync(llmsPath)) {
   const llmsTxt = readText(llmsPath);
   const escapedSite = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const llmsUrls = new Set(
-    [...llmsTxt.matchAll(new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"))]
+    [
+      ...llmsTxt.matchAll(
+        new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"),
+      ),
+    ]
       .map((m) => normalizeUrl(m[1]))
       .filter((u) => !/\.(?:xml|txt)$/i.test(u)),
   );
@@ -1057,7 +1180,9 @@ if (fs.existsSync(llmsPath)) {
   }
   // Newspeak guard outside single-line citations/quotes
   if (/pojistn/i.test(stripSingleLineQuotes(llmsTxt))) {
-    errors.push(`Newspeak token "pojistn*" found outside quotes in out/llms.txt`);
+    errors.push(
+      `Newspeak token "pojistn*" found outside quotes in out/llms.txt`,
+    );
   }
 }
 
@@ -1078,7 +1203,9 @@ if (fs.existsSync(llmsFullPath)) {
   }
 
   if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(llmsFullNoCode)) {
-    errors.push(`Unreplaced GRID_TOGGLE / DIAGRAM_* marker leaked into out/llms-full.txt`);
+    errors.push(
+      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker leaked into out/llms-full.txt`,
+    );
   }
   if (/<!--[\s\S]*?-->/.test(llmsFullNoCode)) {
     errors.push(`Raw HTML comment leaked into out/llms-full.txt`);
@@ -1087,13 +1214,16 @@ if (fs.existsSync(llmsFullPath)) {
     errors.push(`Raw <br> HTML tag leaked into out/llms-full.txt`);
   }
   if (/^> \*\*Diagram [—–] [^*\n]+:\*\*/m.test(llmsFullNoCode)) {
-    errors.push(`Diagram caption has colon collision (":**") in out/llms-full.txt`);
+    errors.push(
+      `Diagram caption has colon collision (":**") in out/llms-full.txt`,
+    );
   }
 
   const extraFullStaticPages = STATIC_SITE_PAGES.filter(
     (page) => page.url === "/danova-reforma/implementace",
   );
-  const expectedFullArticles = FLAGSHIP_DOCS.length + extraFullStaticPages.length;
+  const expectedFullArticles =
+    FLAGSHIP_DOCS.length + extraFullStaticPages.length;
   const sectionBlocks = llmsFull.split(/\n---\n\nURL: /).slice(1);
   if (sectionBlocks.length !== expectedFullArticles) {
     errors.push(
@@ -1125,12 +1255,17 @@ if (fs.existsSync(llmsFullPath)) {
   }
 
   // Zero-drift parity check: /danova-reforma/implementace HTML vs llms-full.txt vs IMPLEMENTACE_CONTENT
-  const implementaceHtmlPath = path.join(OUT_DIR, "danova-reforma/implementace.html");
+  const implementaceHtmlPath = path.join(
+    OUT_DIR,
+    "danova-reforma/implementace.html",
+  );
   const implementaceMeta = STATIC_SITE_PAGES.find(
     (page) => page.url === "/danova-reforma/implementace",
   );
   if (!implementaceLlmsBlock) {
-    errors.push(`Missing /danova-reforma/implementace section in out/llms-full.txt`);
+    errors.push(
+      `Missing /danova-reforma/implementace section in out/llms-full.txt`,
+    );
   } else if (fs.existsSync(implementaceHtmlPath) && implementaceMeta) {
     const htmlPlain = htmlToPlainText(htmlContents.get(implementaceHtmlPath));
     const llmsPlain = markdownToPlainText(implementaceLlmsBlock);
@@ -1139,15 +1274,26 @@ if (fs.existsSync(llmsFullPath)) {
       ["lead", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.lead)],
       ...IMPLEMENTACE_CONTENT.leadBlocks.flatMap((block, idx) => {
         if (block.type === "p" || block.type === "h2") {
-          return [[`leadBlocks[${idx}] (${block.type})`, inlineNodesToPlainText(block.nodes)]];
+          return [
+            [
+              `leadBlocks[${idx}] (${block.type})`,
+              inlineNodesToPlainText(block.nodes),
+            ],
+          ];
         }
         return block.items.map((item, itemIdx) => [
           `leadBlocks[${idx}].${block.type}[${itemIdx}]`,
           inlineNodesToPlainText(item),
         ]);
       }),
-      ["postcardsIntro", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsIntro)],
-      ["postcardsBridge", inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsBridge)],
+      [
+        "postcardsIntro",
+        inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsIntro),
+      ],
+      [
+        "postcardsBridge",
+        inlineNodesToPlainText(IMPLEMENTACE_CONTENT.postcardsBridge),
+      ],
       [
         "politicalRealityHeading",
         normalizeWhitespace(IMPLEMENTACE_CONTENT.politicalRealityHeading),
@@ -1164,7 +1310,10 @@ if (fs.existsSync(llmsFullPath)) {
           inlineNodesToPlainText(para),
         ]),
       ]),
-      ["roadmapHeading", normalizeWhitespace(IMPLEMENTACE_CONTENT.roadmapHeading)],
+      [
+        "roadmapHeading",
+        normalizeWhitespace(IMPLEMENTACE_CONTENT.roadmapHeading),
+      ],
       ...IMPLEMENTACE_CONTENT.roadmapItems.flatMap((item) => [
         [`roadmap ${item.code} title`, normalizeWhitespace(item.title)],
         ...item.paragraphs.map((para, idx) => [
@@ -1189,30 +1338,44 @@ if (fs.existsSync(llmsFullPath)) {
     for (const item of IMPLEMENTACE_CONTENT.faqItems) {
       const mdHeading = `### ${item.question}`;
       if (!implementaceLlmsBlock.includes(mdHeading)) {
-        errors.push(`Parity drift: out/llms-full.txt missing heading "${mdHeading}"`);
+        errors.push(
+          `Parity drift: out/llms-full.txt missing heading "${mdHeading}"`,
+        );
       }
     }
     for (const item of IMPLEMENTACE_CONTENT.roadmapItems) {
       const mdHeading = `### ${item.code} – ${item.title}`;
       if (!implementaceLlmsBlock.includes(mdHeading)) {
-        errors.push(`Parity drift: out/llms-full.txt missing heading "${mdHeading}"`);
+        errors.push(
+          `Parity drift: out/llms-full.txt missing heading "${mdHeading}"`,
+        );
       }
     }
     const faqIds = IMPLEMENTACE_CONTENT.faqItems.map((i) => i.id);
-    const faqQs = IMPLEMENTACE_CONTENT.faqItems.map((i) => normalizeWhitespace(i.question));
-    const ls = implementaceLlmsBlock.indexOf(`## ${IMPLEMENTACE_CONTENT.faqHeading}\n`);
+    const faqQs = IMPLEMENTACE_CONTENT.faqItems.map((i) =>
+      normalizeWhitespace(i.question),
+    );
+    const ls = implementaceLlmsBlock.indexOf(
+      `## ${IMPLEMENTACE_CONTENT.faqHeading}\n`,
+    );
     const le = implementaceLlmsBlock.indexOf("\n## ", ls + 3);
     const llmsQs = [
-      ...implementaceLlmsBlock.slice(ls, le < 0 ? undefined : le).matchAll(/^### (.+)$/gm),
+      ...implementaceLlmsBlock
+        .slice(ls, le < 0 ? undefined : le)
+        .matchAll(/^### (.+)$/gm),
     ].map((m) => normalizeWhitespace(m[1]));
     if (ls < 0 || llmsQs.join("\n") !== faqQs.join("\n")) {
-      errors.push(`FAQ list/order drift in out/llms-full.txt: ${llmsQs.length} vs ${faqQs.length}`);
+      errors.push(
+        `FAQ list/order drift in out/llms-full.txt: ${llmsQs.length} vs ${faqQs.length}`,
+      );
     }
     const implHtmlRaw = htmlContents.get(implementaceHtmlPath) ?? "";
     const hs = implHtmlRaw.indexOf(`<h3 id="${faqIds[0]}"`);
     const he = implHtmlRaw.indexOf("<h2", hs);
     const faqHtmlIds = [
-      ...implHtmlRaw.slice(hs, he < 0 ? undefined : he).matchAll(/<h3 id="([^"]+)"/g),
+      ...implHtmlRaw
+        .slice(hs, he < 0 ? undefined : he)
+        .matchAll(/<h3 id="([^"]+)"/g),
     ].map((m) => m[1]);
     if (hs < 0 || faqHtmlIds.join("|") !== faqIds.join("|")) {
       errors.push(
@@ -1269,8 +1432,14 @@ if (fs.existsSync(robotsPath)) {
   if (!/^Allow:\s*\/\s*$/im.test(robotsTxt)) {
     errors.push(`Missing "Allow: /" rule in out/robots.txt`);
   }
-  if (/^Disallow:\s*\/(?:\*?(?:\.txt)?\s*$|_next|llms|rss|sitemap)/im.test(robotsTxt)) {
-    errors.push(`Unexpected Disallow directive blocking site, assets, or feeds in out/robots.txt`);
+  if (
+    /^Disallow:\s*\/(?:\*?(?:\.txt)?\s*$|_next|llms|rss|sitemap)/im.test(
+      robotsTxt,
+    )
+  ) {
+    errors.push(
+      `Unexpected Disallow directive blocking site, assets, or feeds in out/robots.txt`,
+    );
   }
 }
 
@@ -1318,7 +1487,9 @@ if (fs.existsSync(rssPath)) {
 
   const expectedRssMediaItems = CURATED_MEDIA.filter(
     (item) =>
-      item.addedIsoDate && item.addedIsoDate > SITE_LAUNCH_END_DATE && item.includeInRss !== false,
+      item.addedIsoDate &&
+      item.addedIsoDate > SITE_LAUNCH_END_DATE &&
+      item.includeInRss !== false,
   );
   const expectedRssUrls = new Set([
     ...ALL_DOCS.map((doc) => normalizeUrl(`${SITE_URL}${doc.url}`)),
@@ -1326,7 +1497,9 @@ if (fs.existsSync(rssPath)) {
       normalizeUrl(page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`),
     ),
     ...expectedRssMediaItems.map((item) => normalizeUrl(item.href)),
-    ...REVISIONS.filter((rev) => rev.includeInRss).map((rev) => `${SITE_URL}/novinky#${rev.id}`),
+    ...REVISIONS.filter((rev) => rev.includeInRss).map(
+      (rev) => `${SITE_URL}/novinky#${rev.id}`,
+    ),
   ]);
   const expectedRssGuids = new Set([
     ...ALL_DOCS.map((doc) => `${SITE_URL}${doc.url}`),
@@ -1334,7 +1507,9 @@ if (fs.existsSync(rssPath)) {
       page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`,
     ),
     ...expectedRssMediaItems.map((item) => item.href),
-    ...REVISIONS.filter((rev) => rev.includeInRss).map((rev) => `${SITE_URL}/novinky#${rev.id}`),
+    ...REVISIONS.filter((rev) => rev.includeInRss).map(
+      (rev) => `${SITE_URL}/novinky#${rev.id}`,
+    ),
   ]);
 
   const rssItems = rssXml.match(/<item>[\s\S]*?<\/item>/g) || [];
@@ -1370,9 +1545,15 @@ if (fs.existsSync(rssPath)) {
       return null;
     }
     const expectedDow =
-      RFC822_DAYS[new Date(Date.UTC(Number(m[4]), RFC822_MONTHS[m[3]], Number(m[2]))).getUTCDay()];
+      RFC822_DAYS[
+        new Date(
+          Date.UTC(Number(m[4]), RFC822_MONTHS[m[3]], Number(m[2])),
+        ).getUTCDay()
+      ];
     if (expectedDow !== m[1]) {
-      errors.push(`Wrong weekday in ${label} "${value}" (expected ${expectedDow}) in out/rss.xml`);
+      errors.push(
+        `Wrong weekday in ${label} "${value}" (expected ${expectedDow}) in out/rss.xml`,
+      );
     }
     return ts;
   }
@@ -1425,11 +1606,16 @@ if (fs.existsSync(rssPath)) {
     }
   }
 
-  const lastBuildMatch = rssXml.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/);
+  const lastBuildMatch = rssXml.match(
+    /<lastBuildDate>([^<]+)<\/lastBuildDate>/,
+  );
   if (!lastBuildMatch) {
     errors.push(`Missing <lastBuildDate> in out/rss.xml`);
   } else {
-    const lastBuildMs = parseRfc822(lastBuildMatch[1].trim(), "<lastBuildDate>");
+    const lastBuildMs = parseRfc822(
+      lastBuildMatch[1].trim(),
+      "<lastBuildDate>",
+    );
     if (lastBuildMs !== null && lastBuildMs < maxPubDateMs) {
       errors.push(
         `<lastBuildDate> ("${lastBuildMatch[1].trim()}") is older than newest item's <pubDate> in out/rss.xml`,
@@ -1494,8 +1680,14 @@ const SOURCE_LEAK_PATTERNS = [
   ["local macOS path", /\/Users\//],
   ["local Windows path", /C:\\Users/i],
   ["retired personal email", /steigerwald\.cz/i],
-  ["editorial metadata line", /^\s*\*?\s*\*{0,2}(?:Zpracoval|Autor auditu)\s*:/im],
-  ["relative .md link", /\]\((?![a-z][a-z\d+.-]*:|\/|#)[^)\s]*\.md(?:#[^)\s]*)?\)/i],
+  [
+    "editorial metadata line",
+    /^\s*\*?\s*\*{0,2}(?:Zpracoval|Autor auditu)\s*:/im,
+  ],
+  [
+    "relative .md link",
+    /\]\((?![a-z][a-z\d+.-]*:|\/|#)[^)\s]*\.md(?:#[^)\s]*)?\)/i,
+  ],
 ];
 const sourceFiles = [
   ...walkFiles(path.join(WEB_ROOT, "content"), [".svg"]),
@@ -1524,7 +1716,9 @@ if (
     .replace(/<svg class="[^"]*" /g, "<svg ")
     .includes(paymentQrSvg())
 ) {
-  errors.push("QR Platba SVG in out/podpora.html does not match lib/payment.ts");
+  errors.push(
+    "QR Platba SVG in out/podpora.html does not match lib/payment.ts",
+  );
 }
 
 // 11. Article markers on diagram essays were all replaced and expected figures rendered
@@ -1550,7 +1744,9 @@ for (const { rel, minFigures, desc } of DIAGRAM_PAGE_EXPECTATIONS) {
   if (!fs.existsSync(pageHtmlPath)) continue;
   const pageHtml = fs.readFileSync(pageHtmlPath, "utf8");
   if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(pageHtml)) {
-    errors.push(`Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/${rel}`);
+    errors.push(
+      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/${rel}`,
+    );
   }
   const figureCount = (pageHtml.match(/<figure\b/g) ?? []).length;
   if (figureCount < minFigures) {
@@ -1595,14 +1791,20 @@ if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
       c.healthAdultMonthly > D.healthAdultMonthly &&
       c.pensionTaxRate < D.pensionTaxRate,
     vetsina: (c) => c.yRate < D.yRate && c.vatRate < D.vatRate,
-    "bez-duchodu": (c) => c.pensionTaxRate === 0 && Math.round((c.yRate - D.yRate) * 100) === 1,
+    "bez-duchodu": (c) =>
+      c.pensionTaxRate === 0 && Math.round((c.yRate - D.yRate) * 100) === 1,
   };
 
   if (formatConfigToQuery(D) !== "") {
     errors.push("Default config must serialize to an empty query string");
   }
-  if (parseConfigFromQuery("").hasParams || parseConfigFromQuery("?grid=1").hasParams) {
-    errors.push("Empty or non-calculator query string must parse with hasParams=false");
+  if (
+    parseConfigFromQuery("").hasParams ||
+    parseConfigFromQuery("?grid=1").hasParams
+  ) {
+    errors.push(
+      "Empty or non-calculator query string must parse with hasParams=false",
+    );
   }
 
   for (const scenario of POLITICIAN_GUIDE_SCENARIOS) {
@@ -1623,11 +1825,15 @@ if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
     }
     for (const k of [...Object.keys(GRID), "exciseMode"]) {
       if (backQuery.config[k] !== scenario.config[k]) {
-        errors.push(`Preset "${scenario.id}": query share link round-trip changes ${k}`);
+        errors.push(
+          `Preset "${scenario.id}": query share link round-trip changes ${k}`,
+        );
       }
     }
     if (!TEXT_DIRECTION[scenario.id]?.(scenario.config)) {
-      errors.push(`Preset "${scenario.id}" contradicts its politician guide text`);
+      errors.push(
+        `Preset "${scenario.id}" contradicts its politician guide text`,
+      );
     }
 
     const res = runTaxReformCalculator(scenario.config);
@@ -1653,7 +1859,10 @@ if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
       const greenReal = res.households.filter(
         (h) => h.diffRealMonthly !== null && Math.round(h.diffRealMonthly) > 0,
       ).length;
-      if (bal >= -BALANCE_NEUTRAL_BAND_MLD || greenReal * 2 <= res.households.length) {
+      if (
+        bal >= -BALANCE_NEUTRAL_BAND_MLD ||
+        greenReal * 2 <= res.households.length
+      ) {
         errors.push(
           `Politician guide preset "vetsina" lost expected shape (bal=${bal.toFixed(1)} mld., greenReal=${greenReal}/${res.households.length})`,
         );
@@ -1703,7 +1912,9 @@ if (
       errors.push(
         `ESA 2010 tax-to-GDP quota: no golden value for "${id}" (${actual.toFixed(2)} %)`,
       );
-    } else if (!(Number.isFinite(actual) && Math.abs(actual - expected) <= 0.006)) {
+    } else if (!(
+      Number.isFinite(actual) && Math.abs(actual - expected) <= 0.006
+    )) {
       errors.push(
         `ESA 2010 tax-to-GDP quota drifted for "${id}": ${String(actual)} % (expected ${expected.toFixed(2)} ± 0.006 %)`,
       );
@@ -1711,12 +1922,20 @@ if (
   };
   checkQuota("default", defaultMacro.taxToGdpEsaMidPct);
   for (const scenario of POLITICIAN_GUIDE_SCENARIOS) {
-    checkQuota(scenario.id, evaluateMacroBudget(scenario.config).taxToGdpEsaMidPct);
+    checkQuota(
+      scenario.id,
+      evaluateMacroBudget(scenario.config).taxToGdpEsaMidPct,
+    );
   }
-  const checkedQuotaIds = new Set(["default", ...POLITICIAN_GUIDE_SCENARIOS.map((s) => s.id)]);
+  const checkedQuotaIds = new Set([
+    "default",
+    ...POLITICIAN_GUIDE_SCENARIOS.map((s) => s.id),
+  ]);
   for (const id of Object.keys(expectedQuotaById)) {
     if (!checkedQuotaIds.has(id)) {
-      errors.push(`ESA 2010 tax-to-GDP quota: golden preset "${id}" no longer exists`);
+      errors.push(
+        `ESA 2010 tax-to-GDP quota: golden preset "${id}" no longer exists`,
+      );
     }
   }
 
@@ -1741,8 +1960,12 @@ if (
     const expected = expectedPrivatePctById[id];
     const actual = macroObj.privateTaxToTodayGdpMidPct;
     if (expected === undefined) {
-      errors.push(`Private tax % of 2026 GDP: no golden value for "${id}" (${String(actual)} %)`);
-    } else if (!(Number.isFinite(actual) && Math.abs(actual - expected) <= 0.006)) {
+      errors.push(
+        `Private tax % of 2026 GDP: no golden value for "${id}" (${String(actual)} %)`,
+      );
+    } else if (!(
+      Number.isFinite(actual) && Math.abs(actual - expected) <= 0.006
+    )) {
       errors.push(
         `Private tax % of 2026 GDP drifted for "${id}": ${String(actual)} % (expected ${expected.toFixed(2)} ± 0.006 %)`,
       );
@@ -1769,7 +1992,8 @@ if (
 }
 
 // 14. Hard-coded numbers in the implementace FAQ must match the model (default config)
-const fmtFaqInt = (n) => Math.round(n).toLocaleString("cs-CZ").replace(/\s/g, " ");
+const fmtFaqInt = (n) =>
+  Math.round(n).toLocaleString("cs-CZ").replace(/\s/g, " ");
 const singleParentMinWage = (children, config, macro) =>
   evaluateCustomProfile(
     {
@@ -1800,16 +2024,35 @@ const singleParentMinWage = (children, config, macro) =>
     }
   };
   const bonusId = "proc-se-nevyplaci-danovy-bonus";
-  const bonus2 = singleParentMinWage(2, DEFAULT_PETADVACITKY_CONFIG, defaultMacro);
-  const bonus3 = singleParentMinWage(3, DEFAULT_PETADVACITKY_CONFIG, defaultMacro);
+  const bonus2 = singleParentMinWage(
+    2,
+    DEFAULT_PETADVACITKY_CONFIG,
+    defaultMacro,
+  );
+  const bonus3 = singleParentMinWage(
+    3,
+    DEFAULT_PETADVACITKY_CONFIG,
+    defaultMacro,
+  );
   if (bonus2 >= 0 || bonus3 >= 0) {
-    errors.push(`FAQ #${bonusId}: single parent is no longer below today (${bonus2}, ${bonus3})`);
+    errors.push(
+      `FAQ #${bonusId}: single parent is no longer below today (${bonus2}, ${bonus3})`,
+    );
   }
-  expectInFaq(bonusId, `minimální mzdou (${fmtFaqInt(LAW_2026.minWageMonthly)} Kč hrubého)`);
+  expectInFaq(
+    bonusId,
+    `minimální mzdou (${fmtFaqInt(LAW_2026.minWageMonthly)} Kč hrubého)`,
+  );
   expectInFaq(bonusId, `má o ${fmtFaqInt(-bonus2)} Kč měsíčně méně než dnes`);
   expectInFaq(bonusId, `se třemi dětmi o ${fmtFaqInt(-bonus3)} Kč`);
-  const rodinyConfig = POLITICIAN_GUIDE_SCENARIOS.find((s) => s.id === "rodiny").config;
-  const rodiny3 = singleParentMinWage(3, rodinyConfig, evaluateMacroBudget(rodinyConfig));
+  const rodinyConfig = POLITICIAN_GUIDE_SCENARIOS.find(
+    (s) => s.id === "rodiny",
+  ).config;
+  const rodiny3 = singleParentMinWage(
+    3,
+    rodinyConfig,
+    evaluateMacroBudget(rodinyConfig),
+  );
   if (rodiny3 >= 0) {
     errors.push(
       `Guide preset "rodiny" says the single parent has less than today, model gives ${rodiny3}`,
@@ -1819,9 +2062,11 @@ const singleParentMinWage = (children, config, macro) =>
     DEFAULT_PETADVACITKY_CONFIG.xWorkerYearly,
     DEFAULT_PETADVACITKY_CONFIG.xChildYearly,
   );
-  const pensionLossMld = xEx.usedChildXMld * DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate;
+  const pensionLossMld =
+    xEx.usedChildXMld * DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate;
   const pensionNetAfter =
-    (defaultMacro.pensionMonthlyGross * (defaultMacro.oldAgePensionsTotalMld - pensionLossMld)) /
+    (defaultMacro.pensionMonthlyGross *
+      (defaultMacro.oldAgePensionsTotalMld - pensionLossMld)) /
       defaultMacro.oldAgePensionsTotalMld -
     DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
   const pensionRateNeededPct =
@@ -1844,7 +2089,10 @@ const singleParentMinWage = (children, config, macro) =>
   const median = pct("Mediánová mzda");
   const director = pct("Ředitel · milion měsíčně");
   const warehouse = pct("Skladník · minimální mzda");
-  const pausal = Math.max(pct("OSVČ · paušální daň (1. pásmo)"), pct("OSVČ · 60% výdajový paušál"));
+  const pausal = Math.max(
+    pct("OSVČ · paušální daň (1. pásmo)"),
+    pct("OSVČ · 60% výdajový paušál"),
+  );
   if (!(director < median && director < warehouse && pausal * 2 < median)) {
     errors.push(
       `Table note claim drifted: director ${director.toFixed(1)} %, warehouse ${warehouse.toFixed(1)} %, median ${median.toFixed(1)} %, flat-rate OSVČ ${pausal.toFixed(1)} %`,
@@ -1854,13 +2102,19 @@ const singleParentMinWage = (children, config, macro) =>
 
 // 16. Dock and KPI card must show net living pension (A13: 22 667 Kč), not gross pension (27 667 Kč)
 {
-  const implHtml = htmlContents.get(path.join(OUT_DIR, "danova-reforma/implementace.html")) ?? "";
-  const expectedNetPension = String(Math.round(defaultMacro.pensionerNetLivingMonthly));
+  const implHtml =
+    htmlContents.get(path.join(OUT_DIR, "danova-reforma/implementace.html")) ??
+    "";
+  const expectedNetPension = String(
+    Math.round(defaultMacro.pensionerNetLivingMonthly),
+  );
   const dockMatch = implHtml.match(
     /<span>Důchod<span data-calc="dock-long"[^>]*>[^<]*<\/span><\/span>(?:\s|<!-- -->)*<strong[^>]*>([^<]+)<\/strong>/,
   );
   if (!dockMatch) {
-    errors.push("Could not find dock pension value in out/danova-reforma/implementace.html");
+    errors.push(
+      "Could not find dock pension value in out/danova-reforma/implementace.html",
+    );
   } else if (dockMatch[1].replace(/\D/g, "") !== expectedNetPension) {
     errors.push(
       `Dock pension shows "${dockMatch[1]}", expected net living pension ${expectedNetPension} Kč`,
@@ -1892,7 +2146,8 @@ const singleParentMinWage = (children, config, macro) =>
         hh.group === "employee"
           ? {
               kind: "employee",
-              monthlyAmount: hh.grossMonthlyList?.[0] ?? LAW_2026.avgWageMonthly,
+              monthlyAmount:
+                hh.grossMonthlyList?.[0] ?? LAW_2026.avgWageMonthly,
               secondEarnerGrossMonthly: hh.grossMonthlyList?.[1] ?? 0,
               children: hh.children,
               realExpenseRatio: 0.2,
@@ -1919,7 +2174,9 @@ const singleParentMinWage = (children, config, macro) =>
                   children: hh.children,
                   realExpenseRatio: hh.realExpenseRatio ?? 0.25,
                   statutoryExpenseRate:
-                    hh.expenseRegime?.kind === "actual" ? null : (hh.expenseRegime?.rate ?? 0.6),
+                    hh.expenseRegime?.kind === "actual"
+                      ? null
+                      : (hh.expenseRegime?.rate ?? 0.6),
                   sroRetainInFirm: false,
                   sroAnnualInvestment: 0,
                 }
@@ -1936,7 +2193,8 @@ const singleParentMinWage = (children, config, macro) =>
                   }
                 : {
                     kind: "pensioner",
-                    monthlyAmount: hh.monthlyPension ?? LAW_2026.pensionAvgOldAgeMonthly,
+                    monthlyAmount:
+                      hh.monthlyPension ?? LAW_2026.pensionAvgOldAgeMonthly,
                     secondEarnerGrossMonthly: 0,
                     children: 0,
                     realExpenseRatio: 0.2,
@@ -1946,9 +2204,12 @@ const singleParentMinWage = (children, config, macro) =>
                   };
       const customRow = evaluateCustomProfile(customInput, cfg, res.macro);
       const dNom = Math.abs(
-        (tableRow.diffNominalMonthly ?? 0) - (customRow.diffNominalMonthly ?? 0),
+        (tableRow.diffNominalMonthly ?? 0) -
+          (customRow.diffNominalMonthly ?? 0),
       );
-      const dReal = Math.abs((tableRow.diffRealMonthly ?? 0) - (customRow.diffRealMonthly ?? 0));
+      const dReal = Math.abs(
+        (tableRow.diffRealMonthly ?? 0) - (customRow.diffRealMonthly ?? 0),
+      );
       if (!(dNom <= 0.01 && dReal <= 0.01)) {
         errors.push(
           `A20 table/custom mismatch for "${hh.id}" (excise=${exciseMode}): nominal delta ${dNom.toFixed(2)} Kč, real delta ${dReal.toFixed(2)} Kč`,
@@ -1987,14 +2248,24 @@ const codeFiles = sourceFiles
   .filter((filePath) => /\.tsx?$/.test(filePath))
   .map((filePath) => ({
     filePath,
-    code: fs.readFileSync(filePath, "utf8").replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""),
+    code: fs
+      .readFileSync(filePath, "utf8")
+      .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""),
   }));
 /** What a file calls the `name` it imports from `source`. */
 const importedAs = ({ filePath, code }, source, name) => {
-  for (const [, names, from] of code.matchAll(/^import \{([^}]*)\} from "([^"]+)";/gm)) {
+  for (const [, names, from] of code.matchAll(
+    /^import \{([^}]*)\} from "([^"]+)";/gm,
+  )) {
     const base = from.startsWith("@/") ? WEB_ROOT : path.dirname(filePath);
-    if (path.resolve(base, from.replace(/^@\//, "")) !== source.replace(/\.tsx?$/, "")) continue;
-    const match = new RegExp(`(?:^|[\\s,])${name}(?:\\s+as\\s+(\\w+))?\\s*(?:,|$)`).exec(names);
+    if (
+      path.resolve(base, from.replace(/^@\//, "")) !==
+      source.replace(/\.tsx?$/, "")
+    )
+      continue;
+    const match = new RegExp(
+      `(?:^|[\\s,])${name}(?:\\s+as\\s+(\\w+))?\\s*(?:,|$)`,
+    ).exec(names);
     if (match) return match[1] ?? name;
   }
   return null;
@@ -2010,10 +2281,14 @@ for (const file of codeFiles) {
       }))
       .filter(({ local }) => local);
     const isUsed = (name) =>
-      users.some(({ code, local }) => new RegExp(`(?<![\\w.])${local}\\.${name}\\b`).test(code));
+      users.some(({ code, local }) =>
+        new RegExp(`(?<![\\w.])${local}\\.${name}\\b`).test(code),
+      );
     for (const [, name] of body.matchAll(/^ {2}(\w+)(?=[:,])/gm)) {
       if (!isUsed(name)) {
-        errors.push(`Unused style ${group}.${name} in ${path.relative(WEB_ROOT, file.filePath)}`);
+        errors.push(
+          `Unused style ${group}.${name} in ${path.relative(WEB_ROOT, file.filePath)}`,
+        );
       }
     }
   }

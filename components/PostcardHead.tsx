@@ -16,11 +16,19 @@ export const PostcardHead: FC<{
     <div {...stylex.props(postcard.topText)}>
       <p
         data-grid="eyebrow"
-        {...stylex.props(text.eyebrow, biz && text.eyebrowInkMuted, postcard.eyebrow)}
+        {...stylex.props(
+          text.eyebrow,
+          biz && text.eyebrowInkMuted,
+          postcard.eyebrow,
+        )}
       >
         {eyebrow}
       </p>
-      <Heading {...stylex.props(text.h3, text.headingAfterMeta, postcard.title)}>{title}</Heading>
+      <Heading
+        {...stylex.props(text.h3, text.headingAfterMeta, postcard.title)}
+      >
+        {title}
+      </Heading>
     </div>
     <div data-grid="postcard__stamp" {...stylex.props(postcard.stamp)}>
       Finanční úřad

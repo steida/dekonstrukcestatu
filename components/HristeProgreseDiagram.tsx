@@ -2,10 +2,22 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useCallback, useEffect, useRef, useState } from "react";
-import { createProgressionPlot, fmtPct, type Proposal, r2 } from "@/lib/progression";
+import {
+  createProgressionPlot,
+  fmtPct,
+  type Proposal,
+  r2,
+} from "@/lib/progression";
 import { Cz } from "./Cz";
 import { DiagramNotes } from "./DiagramNotes";
-import { Bead, DiagramRules, PercentGrid, plotCss, PlotWash, ZeroFloor } from "./ProgressionPlot";
+import {
+  Bead,
+  DiagramRules,
+  PercentGrid,
+  plotCss,
+  PlotWash,
+  ZeroFloor,
+} from "./ProgressionPlot";
 import { useProgressionCurve } from "./useProgressionCurve";
 import { selected } from "@/styles/button";
 import { figure } from "@/styles/figure";
@@ -32,7 +44,10 @@ const styles = stylex.create({
   sliders: {
     maxWidth: "100%",
     display: "grid",
-    gridTemplateColumns: { default: "1fr", [media.sm]: "repeat(2, minmax(0, 1fr))" },
+    gridTemplateColumns: {
+      default: "1fr",
+      [media.sm]: "repeat(2, minmax(0, 1fr))",
+    },
     gap: { default: "0.35rem", [media.sm]: "0.45rem" },
     marginBottom: { default: "0.35rem", [media.sm]: "0.45rem" },
   },
@@ -42,7 +57,10 @@ const styles = stylex.create({
     flexDirection: "column",
     gap: { default: "0.25rem", [media.sm]: "0.35rem" },
     minWidth: 0,
-    padding: { default: "0.42rem 0.5rem 0.45rem", [media.sm]: "0.5rem 0.65rem 0.55rem" },
+    padding: {
+      default: "0.42rem 0.5rem 0.45rem",
+      [media.sm]: "0.5rem 0.65rem 0.55rem",
+    },
     borderWidth: "1.5px",
     borderStyle: "solid",
     borderColor: colors["--border-strong"],
@@ -103,19 +121,26 @@ const styles = stylex.create({
     lineHeight: 1.25,
     textAlign: "center",
     cursor: "pointer",
-    transition: "border-color 160ms ease, background-color 160ms ease, color 160ms ease",
+    transition:
+      "border-color 160ms ease, background-color 160ms ease, color 160ms ease",
   },
   presetIdle: {
     borderColor: {
       default: colors["--border-strong"],
       ":active": colors["--b-blue"],
-      [media.hover]: { ":hover": colors["--ink"], ":active": colors["--b-blue"] },
+      [media.hover]: {
+        ":hover": colors["--ink"],
+        ":active": colors["--b-blue"],
+      },
     },
     backgroundColor: { default: null, ":active": colors["--b-blue-tint"] },
     color: { default: colors["--ink"], ":active": colors["--b-blue"] },
   },
   presetActive: {
-    borderColor: { default: colors["--b-blue"], [media.forcedColors]: "Highlight" },
+    borderColor: {
+      default: colors["--b-blue"],
+      [media.forcedColors]: "Highlight",
+    },
     background: colors["--surface"],
     color: colors["--b-blue"],
   },
@@ -278,7 +303,10 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
       const aboveY = r2(Math.min(py - 16, Y0 - 26));
       const lineReaches = px - 10 >= xPos - 4;
       const hitsAsym =
-        lineReaches && animParams.xYear > 0 && aboveY - 20 < yAsym && yAsym < aboveY + 9;
+        lineReaches &&
+        animParams.xYear > 0 &&
+        aboveY - 20 < yAsym &&
+        yAsym < aboveY + 9;
       if (hitsAsym) {
         if (!isMorphing && py + 33 <= Y0 - 8) {
           // Flip cleanly below-right of the dot (strictly under the rising curve)
@@ -325,7 +353,9 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               <label htmlFor={rangeXId} {...stylex.props(styles.sliderLabel)}>
                 <Cz>{"Nezdanitelné minimum\u00A0X"}</Cz>
               </label>
-              <span {...stylex.props(styles.sliderValue)}>{fmtXValue(targetParams.xYear)}</span>
+              <span {...stylex.props(styles.sliderValue)}>
+                {fmtXValue(targetParams.xYear)}
+              </span>
             </div>
             <input
               ref={rangeXRef}
@@ -351,7 +381,9 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               <label htmlFor={rangeYId} {...stylex.props(styles.sliderLabel)}>
                 Y
               </label>
-              <span {...stylex.props(styles.sliderValue)}>{targetParams.yRate} %</span>
+              <span {...stylex.props(styles.sliderValue)}>
+                {targetParams.yRate} %
+              </span>
             </div>
             <input
               ref={rangeYRef}
@@ -373,10 +405,15 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
           </div>
         </div>
 
-        <div {...stylex.props(styles.presets)} role="group" aria-label="Rychlé příklady">
+        <div
+          {...stylex.props(styles.presets)}
+          role="group"
+          aria-label="Rychlé příklady"
+        >
           {PRESETS.map((preset) => {
             const isActive =
-              targetParams.xYear === preset.xYear && targetParams.yRate === preset.yRate;
+              targetParams.xYear === preset.xYear &&
+              targetParams.yRate === preset.yRate;
             return (
               <button
                 key={preset.key}
@@ -455,7 +492,14 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
 
           {/* Chart Legend strip (IBM Plex Sans, 20 px) */}
           <g>
-            <line x1="118" y1="93" x2="150" y2="93" stroke={colors["--b-blue"]} strokeWidth="4.5" />
+            <line
+              x1="118"
+              y1="93"
+              x2="150"
+              y2="93"
+              stroke={colors["--b-blue"]}
+              strokeWidth="4.5"
+            />
             <text x="160" y="99" className="hp-legend hp-legend-primary">
               Kolik % z příjmu stát bere
             </text>
@@ -491,7 +535,14 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
           <g>
             <PercentGrid plot={PLOT} />
 
-            <line x1={X0} y1={Y0} x2={X0} y2="540" stroke={colors["--ink"]} strokeWidth="1.5" />
+            <line
+              x1={X0}
+              y1={Y0}
+              x2={X0}
+              y2="540"
+              stroke={colors["--ink"]}
+              strokeWidth="1.5"
+            />
             <text x={X0} y="566" textAnchor="middle" className="plot-tick">
               0
             </text>
@@ -502,7 +553,14 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               const anchor = isEnd ? "end" : "middle";
               return (
                 <g key={tk.label}>
-                  <line x1={x} y1={Y0} x2={x} y2="540" stroke={colors["--ink"]} strokeWidth="1.5" />
+                  <line
+                    x1={x}
+                    y1={Y0}
+                    x2={x}
+                    y2="540"
+                    stroke={colors["--ink"]}
+                    strokeWidth="1.5"
+                  />
                   <text
                     x={x}
                     y="566"
@@ -515,7 +573,14 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               );
             })}
 
-            <line x1={X0} y1={Y_TOP} x2={X0} y2={Y0} stroke={colors["--ink"]} strokeWidth="2" />
+            <line
+              x1={X0}
+              y1={Y_TOP}
+              x2={X0}
+              y2={Y0}
+              stroke={colors["--ink"]}
+              strokeWidth="2"
+            />
             <text
               x="30"
               y="330"
@@ -525,7 +590,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
             >
               STÁT BERE Z PŘÍJMU (%)
             </text>
-            <text x="587" y="606" textAnchor="middle" className="plot-axis-label">
+            <text
+              x="587"
+              y="606"
+              textAnchor="middle"
+              className="plot-axis-label"
+            >
               ROČNÍ PŘÍJEM (KČ)
             </text>
           </g>
@@ -544,7 +614,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
             strokeDasharray="6 5"
             strokeOpacity="0.65"
           />
-          <text x={X1} y={r2(yAsym - 19)} textAnchor="end" className="plot-val plot-halo">
+          <text
+            x={X1}
+            y={r2(yAsym - 19)}
+            textAnchor="end"
+            className="plot-val plot-halo"
+          >
             Y = {roundedY} %
           </text>
 
@@ -596,7 +671,13 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               stroke={colors["--ink"]}
               strokeWidth="2"
             />
-            <rect x="1108" y="84" width="464" height="8" fill={colors["--b-blue"]} />
+            <rect
+              x="1108"
+              y="84"
+              width="464"
+              height="8"
+              fill={colors["--b-blue"]}
+            />
             <text x="1128" y="138" className="plot-card-title">
               {cardHeadline}
             </text>
@@ -651,10 +732,20 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                   <text x="1128" y={ry} className="hp-table-income">
                     {pt.label}
                   </text>
-                  <text x="1372" y={ry} textAnchor="end" className="hp-table-rate">
+                  <text
+                    x="1372"
+                    y={ry}
+                    textAnchor="end"
+                    className="hp-table-rate"
+                  >
                     {fmtPct(pt.pct)}
                   </text>
-                  <text x="1552" y={ry} textAnchor="end" className="hp-table-tax">
+                  <text
+                    x="1552"
+                    y={ry}
+                    textAnchor="end"
+                    className="hp-table-tax"
+                  >
                     {fmtTax(pt.tax)}
                   </text>
                 </g>
@@ -665,8 +756,9 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
       </div>
 
       <p {...stylex.props(text.srOnly)} aria-live="polite">
-        {targetHeadline}: 200 tis. {fmtPct(targetRates[0])}, 400 tis. {fmtPct(targetRates[1])}, 800
-        tis. {fmtPct(targetRates[2])}, 2 mil. {fmtPct(targetRates[3])}.
+        {targetHeadline}: 200 tis. {fmtPct(targetRates[0])}, 400 tis.{" "}
+        {fmtPct(targetRates[1])}, 800 tis. {fmtPct(targetRates[2])}, 2 mil.{" "}
+        {fmtPct(targetRates[3])}.
       </p>
       <DiagramNotes descId={descId} description={description} />
     </figure>

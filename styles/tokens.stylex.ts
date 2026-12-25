@@ -83,12 +83,14 @@ export const colors = stylex.defineVars({
   },
   "--border": {
     default: "light-dark(rgba(23, 22, 20, 0.13), rgba(244, 239, 230, 0.13))",
-    [MORE_CONTRAST]: "light-dark(rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.32))",
+    [MORE_CONTRAST]:
+      "light-dark(rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.32))",
     [media.print]: "rgba(0, 0, 0, 0.25)",
   },
   "--border-strong": {
     default: "light-dark(rgba(23, 22, 20, 0.28), rgba(244, 239, 230, 0.28))",
-    [MORE_CONTRAST]: "light-dark(rgba(0, 0, 0, 0.65), rgba(255, 255, 255, 0.62))",
+    [MORE_CONTRAST]:
+      "light-dark(rgba(0, 0, 0, 0.65), rgba(255, 255, 255, 0.62))",
     [media.print]: "rgba(0, 0, 0, 0.6)",
   },
   // Heavy rules: full ink on paper, softened on the dark background
@@ -112,9 +114,11 @@ export const colors = stylex.defineVars({
     [media.print]: "#f5f5f5",
   },
   "--pos": "light-dark(#146c37, #68d391)",
-  "--pos-soft": "light-dark(rgba(20, 108, 55, 0.08), rgba(104, 211, 145, 0.13))",
+  "--pos-soft":
+    "light-dark(rgba(20, 108, 55, 0.08), rgba(104, 211, 145, 0.13))",
   "--b-blue": "light-dark(#1d63b8, #6aa9f0)",
-  "--b-blue-tint": "light-dark(rgba(29, 99, 184, 0.08), rgba(106, 169, 240, 0.16))",
+  "--b-blue-tint":
+    "light-dark(rgba(29, 99, 184, 0.08), rgba(106, 169, 240, 0.16))",
   "--b-yellow": "light-dark(#d9a11b, #e8bd4a)",
   "--b-ochre": "light-dark(#9e6b06, #d48a3a)",
   "--b-ochre-ink": "light-dark(#8a5d04, #eba75e)",

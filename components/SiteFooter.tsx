@@ -33,7 +33,10 @@ const styles = stylex.create({
     },
     // Continues the background below the page when Safari overscrolls.
     "::after": {
-      content: { default: null, [media.screen]: { [supports.iosSafari]: '""' } },
+      content: {
+        default: null,
+        [media.screen]: { [supports.iosSafari]: '""' },
+      },
       position: "absolute",
       top: "100%",
       insetInline: 0,
@@ -158,20 +161,39 @@ const styles = stylex.create({
 
 export const SiteFooter: FC = () => (
   <footer data-print="none" {...stylex.props(ruled.topMed, styles.root)}>
-    <div data-grid="footer__inner" {...stylex.props(layout.container, styles.inner)}>
+    <div
+      data-grid="footer__inner"
+      {...stylex.props(layout.container, styles.inner)}
+    >
       <div {...stylex.props(styles.brand)}>
         <a
           href="/o-autorovi"
-          {...stylex.props(text.bl, text.blLink, styles.link, hover.inkToAccent, styles.linkAuthor)}
+          {...stylex.props(
+            text.bl,
+            text.blLink,
+            styles.link,
+            hover.inkToAccent,
+            styles.linkAuthor,
+          )}
         >
           Daniel Steigerwald
         </a>
-        <span aria-hidden="true" data-grid-dot="true" {...stylex.props(text.bl, styles.dot)}>
+        <span
+          aria-hidden="true"
+          data-grid-dot="true"
+          {...stylex.props(text.bl, styles.dot)}
+        >
           ·
         </span>
         <ExternalLink
           href="https://creativecommons.org/licenses/by/4.0/deed.cs"
-          style={[text.bl, text.blLink, hover.inheritToAccent, styles.link, text.monoSmall]}
+          style={[
+            text.bl,
+            text.blLink,
+            hover.inheritToAccent,
+            styles.link,
+            text.monoSmall,
+          ]}
           icon={null}
         >
           CC BY 4.0
@@ -181,13 +203,24 @@ export const SiteFooter: FC = () => (
       <nav aria-label="Odkazy v patičce" {...stylex.props(styles.nav)}>
         <a
           href="/novinky"
-          {...stylex.props(text.bl, text.blLink, hover.inheritToAccent, styles.link)}
+          {...stylex.props(
+            text.bl,
+            text.blLink,
+            hover.inheritToAccent,
+            styles.link,
+          )}
         >
           Novinky
         </a>
         <ExternalLink
           href="https://x.com/dekonstrukcecz"
-          style={[text.bl, text.blLink, hover.inheritToAccent, styles.link, styles.linkCompact]}
+          style={[
+            text.bl,
+            text.blLink,
+            hover.inheritToAccent,
+            styles.link,
+            styles.linkCompact,
+          ]}
           icon={null}
         >
           X<span {...stylex.props(text.srOnly)}> (@dekonstrukcecz)</span>

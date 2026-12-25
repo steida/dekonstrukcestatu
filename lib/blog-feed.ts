@@ -30,7 +30,8 @@ export interface BlogFeedEntry {
   readonly links?: readonly BlogFeedLink[];
 }
 
-const label = (value: string): NonEmptyTrimmedString100 => NonEmptyTrimmedString100.orThrow(value);
+const label = (value: string): NonEmptyTrimmedString100 =>
+  NonEmptyTrimmedString100.orThrow(value);
 
 export const BLOG_FEED: readonly BlogFeedEntry[] = [
   {
@@ -96,7 +97,9 @@ export function getBlogEssayNeighbors(currentUrl: SitePath): {
 } {
   const index = BLOG_ESSAYS.findIndex((doc) => doc.url === currentUrl);
   if (index === -1) {
-    throw new Error(`Blog essay URL "${currentUrl}" not found in BLOG_FEED (kind: "essay")`);
+    throw new Error(
+      `Blog essay URL "${currentUrl}" not found in BLOG_FEED (kind: "essay")`,
+    );
   }
   return {
     newer: index > 0 ? BLOG_ESSAYS[index - 1] : undefined,

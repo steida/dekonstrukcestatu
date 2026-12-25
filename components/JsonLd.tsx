@@ -52,7 +52,10 @@ export const ORGANIZATION_LD = {
     height: 512,
   },
   founder: { "@id": `${SITE_URL}/o-autorovi#daniel-steigerwald` },
-  sameAs: ["https://x.com/dekonstrukcecz", "https://github.com/steida/dekonstrukcestatu"],
+  sameAs: [
+    "https://x.com/dekonstrukcecz",
+    "https://github.com/steida/dekonstrukcestatu",
+  ],
 };
 
 export const WEBSITE_LD = {
@@ -82,7 +85,9 @@ export function buildBreadcrumbList(items: BreadcrumbItem[]) {
   };
 }
 
-export const BreadcrumbJsonLd: FC<{ items: BreadcrumbItem[] }> = ({ items }) => (
+export const BreadcrumbJsonLd: FC<{ items: BreadcrumbItem[] }> = ({
+  items,
+}) => (
   <JsonLd
     data={{
       "@context": "https://schema.org",

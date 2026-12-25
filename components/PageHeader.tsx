@@ -32,7 +32,11 @@ export const PageHeader: FC<{
           {title}
         </h1>
       )}
-      {lead && <p {...stylex.props(text.lead, text.leadMuted, text.leadPageHead)}>{lead}</p>}
+      {lead && (
+        <p {...stylex.props(text.lead, text.leadMuted, text.leadPageHead)}>
+          {lead}
+        </p>
+      )}
       {children}
     </header>
   </Cz>

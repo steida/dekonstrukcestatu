@@ -16,7 +16,9 @@ import { list } from "@/styles/list";
 import { meta } from "@/styles/meta";
 import { text } from "@/styles/text";
 
-export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/novinky"));
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/novinky"),
+);
 
 function formatRecordCount(count: number): string {
   if (count === 1) return "1 záznam";
@@ -49,9 +51,13 @@ export default function NovinkyPage() {
       >
         <p {...stylex.props(text.small, text.paragraphBelow)}>
           Věcné aktualizace a opravy existujících textů zde eviduji od{" "}
-          {formatCzechDate(REVISIONS_LAUNCH_DATE)} (dřívější úpravy a opravy probíhaly i před
-          spuštěním této stránky). Úplnou historii všech změn najdete na{" "}
-          <ExternalLink href={`${GITHUB_REPO_URL}/commits/main`} style={link.base}>
+          {formatCzechDate(REVISIONS_LAUNCH_DATE)} (dřívější úpravy a opravy
+          probíhaly i před spuštěním této stránky). Úplnou historii všech změn
+          najdete na{" "}
+          <ExternalLink
+            href={`${GITHUB_REPO_URL}/commits/main`}
+            style={link.base}
+          >
             GitHubu
           </ExternalLink>
           .
@@ -61,9 +67,14 @@ export default function NovinkyPage() {
       {groups.map((group, groupIndex) => (
         <section
           key={group.key}
-          {...stylex.props(groupIndex < groups.length - 1 && layout.sectionCompact)}
+          {...stylex.props(
+            groupIndex < groups.length - 1 && layout.sectionCompact,
+          )}
         >
-          <SectionHead title={group.label} note={formatRecordCount(group.items.length)} />
+          <SectionHead
+            title={group.label}
+            note={formatRecordCount(group.items.length)}
+          />
 
           <ol
             // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none
@@ -75,13 +86,23 @@ export default function NovinkyPage() {
             )}
           >
             {group.items.map((item) => (
-              <li key={item.id} id={item.id} {...stylex.props(list.newsItem, layout.sectionAnchor)}>
+              <li
+                key={item.id}
+                id={item.id}
+                {...stylex.props(list.newsItem, layout.sectionAnchor)}
+              >
                 <div data-grid="meta" {...stylex.props(text.meta)}>
-                  <time dateTime={item.isoDate}>{formatCzechDate(item.isoDate)}</time>
+                  <time dateTime={item.isoDate}>
+                    {formatCzechDate(item.isoDate)}
+                  </time>
                   <span aria-hidden="true" {...stylex.props(meta.separator)}>
                     /
                   </span>
-                  <span {...stylex.props(item.isCorrection ? text.metaAccent : text.metaMuted)}>
+                  <span
+                    {...stylex.props(
+                      item.isCorrection ? text.metaAccent : text.metaMuted,
+                    )}
+                  >
                     {item.kind}
                   </span>
                 </div>

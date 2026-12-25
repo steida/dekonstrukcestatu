@@ -380,5 +380,7 @@ export const text = stylex.create({
     color: colors["--ink"],
   },
   // Printed headings right after an eyebrow or a meta line.
-  headingAfterMeta: { marginBlockStart: { default: null, [media.print]: "0.25em" } },
+  headingAfterMeta: {
+    marginBlockStart: { default: null, [media.print]: "0.25em" },
+  },
 });

@@ -68,12 +68,16 @@ export const metadata: Metadata = buildDocMetadata(DANOVA_REFORMA_DOC);
 
 export default async function DanovaReformaPage() {
   const docFilePath = getDocFilePath(DANOVA_REFORMA_DOC.url);
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, {
-    linkifyXHandles: true,
-  });
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
+    docFilePath,
+    {
+      linkifyXHandles: true,
+    },
+  );
 
   const parts = html.split(/<!--\s*TWO_POSTCARDS\s*-->/);
-  if (parts.length !== 2) throw new Error("Expected exactly one TWO_POSTCARDS marker");
+  if (parts.length !== 2)
+    throw new Error("Expected exactly one TWO_POSTCARDS marker");
   const [htmlBefore, htmlAfter] = parts;
 
   const page = (
@@ -137,8 +141,9 @@ export default async function DanovaReformaPage() {
             <strong {...stylex.props(text.strong)}>
               A jak tohle provést v praxi v Česku (uvnitř EU)?
             </strong>{" "}
-            Tento článek drží čistý model; živé pohlednice, kalkulačku sedmi čísel pro rok 2026 i
-            zbývající právní a technické body najdete na stránce{" "}
+            Tento článek drží čistý model; živé pohlednice, kalkulačku sedmi
+            čísel pro rok 2026 i zbývající právní a technické body najdete na
+            stránce{" "}
             <a href="/danova-reforma/implementace" {...stylex.props(link.base)}>
               Implementace pro Česko <span aria-hidden="true">→</span>
             </a>
@@ -156,7 +161,8 @@ export default async function DanovaReformaPage() {
           </p>
           <div {...stylex.props(tile.grid, tile.grid2)}>
             <NavTile href="/danova-reforma/doplneni" eyebrow="Doplnění #1–#10">
-              Odpovědi na námitky z diskuse&#160;<span aria-hidden="true">→</span>
+              Odpovědi na námitky z diskuse&#160;
+              <span aria-hidden="true">→</span>
             </NavTile>
 
             <NavTile

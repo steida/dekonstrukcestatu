@@ -31,7 +31,8 @@ const ThemeWatcher: FC = () => {
   // was left. Safari does not deliver the storage event next-themes relies on.
   useEffect(() => {
     const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) setTheme(window.localStorage.getItem("theme") ?? "system");
+      if (event.persisted)
+        setTheme(window.localStorage.getItem("theme") ?? "system");
     };
 
     window.addEventListener("pageshow", onPageShow);
@@ -45,7 +46,11 @@ const ThemeWatcher: FC = () => {
 };
 
 export const Providers: FC<{ children: ReactNode }> = ({ children }) => (
-  <ThemeProvider attribute="class" defaultTheme="system" disableTransitionOnChange>
+  <ThemeProvider
+    attribute="class"
+    defaultTheme="system"
+    disableTransitionOnChange
+  >
     <ThemeWatcher />
     <GridOverlay />
     {children}

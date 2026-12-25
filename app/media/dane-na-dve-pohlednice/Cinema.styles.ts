@@ -24,7 +24,8 @@ export const styles = stylex.create({
   root: {
     container: "sala / inline-size",
     "--cinema-bg": "#090909",
-    "--cinema-serif": 'var(--font-cinema), Baskerville, "Baskerville Old Face", Georgia, serif',
+    "--cinema-serif":
+      'var(--font-cinema), Baskerville, "Baskerville Old Face", Georgia, serif',
     fontFamily: "var(--cinema-serif)",
     fontSize: "1rem",
     lineHeight: 1.35,

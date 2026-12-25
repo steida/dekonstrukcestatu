@@ -7,7 +7,14 @@ import { ruled } from "@/styles/layout";
 import { link } from "@/styles/link";
 import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
-import { colors, fonts, media, rules, sizes, supports } from "@/styles/tokens.stylex";
+import {
+  colors,
+  fonts,
+  media,
+  rules,
+  sizes,
+  supports,
+} from "@/styles/tokens.stylex";
 
 const styles = stylex.create({
   root: {
@@ -66,7 +73,10 @@ const styles = stylex.create({
         [media.forcedColors]: "none",
       },
     },
-    borderTopWidth: { default: 0, [media.belowSm]: { [media.forcedColors]: "1px" } },
+    borderTopWidth: {
+      default: 0,
+      [media.belowSm]: { [media.forcedColors]: "1px" },
+    },
     borderTopStyle: "solid",
     borderTopColor: colors["--border"],
   },
@@ -79,13 +89,20 @@ export const ArticleFooterCta: FC = () => (
       data-print="none"
       {...stylex.props(ruled.topStrong, styles.root)}
     >
-      <div data-grid="footer-cta__card" {...stylex.props(tile.box, styles.card, styles.cardWide)}>
+      <div
+        data-grid="footer-cta__card"
+        {...stylex.props(tile.box, styles.card, styles.cardWide)}
+      >
         <div>
-          <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+          <p
+            data-grid="eyebrow"
+            {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+          >
             Připomínky, námitky a opravy
           </p>
           <p {...stylex.props(text.body)}>
-            Našli jste chybu nebo máte námitku? Celý obsah webu je na GitHubu&nbsp;– otevřete issue.
+            Našli jste chybu nebo máte námitku? Celý obsah webu je na
+            GitHubu&nbsp;– otevřete issue.
           </p>
         </div>
         <div {...stylex.props(ruled.top, styles.bar, styles.barInline)}>
@@ -106,44 +123,67 @@ export const ArticleFooterCta: FC = () => (
         </div>
       </div>
 
-      <div data-grid="footer-cta__card" {...stylex.props(tile.box, styles.card)}>
+      <div
+        data-grid="footer-cta__card"
+        {...stylex.props(tile.box, styles.card)}
+      >
         <div>
           <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
             Podcasty, debaty a přednášky
           </p>
           <p {...stylex.props(text.body)}>
-            Chcete mě pozvat do podcastu nebo uspořádat přednášku o dekonstrukci státu a&nbsp;daňové
-            reformě?
+            Chcete mě pozvat do podcastu nebo uspořádat přednášku o dekonstrukci
+            státu a&nbsp;daňové reformě?
           </p>
         </div>
         <div {...stylex.props(ruled.top, styles.bar)}>
           <a
             href="mailto:info@dekonstrukcestatu.cz"
-            {...stylex.props(text.bl, text.blLink, text.monoSmall, link.listItem)}
+            {...stylex.props(
+              text.bl,
+              text.blLink,
+              text.monoSmall,
+              link.listItem,
+            )}
           >
             info@
             <wbr />
             dekonstrukcestatu.cz
           </a>
-          <a href="/o-autorovi#press-kit" {...stylex.props(text.bl, text.blLink, link.primary)}>
+          <a
+            href="/o-autorovi#press-kit"
+            {...stylex.props(text.bl, text.blLink, link.primary)}
+          >
             Press Kit&#160;<span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <div data-grid="footer-cta__card" {...stylex.props(tile.box, styles.card)}>
+      <div
+        data-grid="footer-cta__card"
+        {...stylex.props(tile.box, styles.card)}
+      >
         <div>
-          <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+          <p
+            data-grid="eyebrow"
+            {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+          >
             Nezávislý výzkum bez peněz od státu
           </p>
           <p {...stylex.props(text.body)}>
-            Projekt vzniká bez jakýchkoli peněz od státu (dotací, veřejných grantů i&nbsp;zakázek).
-            Podpořit ho můžete dobrovolným bankovním převodem.
+            Projekt vzniká bez jakýchkoli peněz od státu (dotací, veřejných
+            grantů i&nbsp;zakázek). Podpořit ho můžete dobrovolným bankovním
+            převodem.
           </p>
         </div>
         <div {...stylex.props(ruled.top, styles.bar)}>
-          <span {...stylex.props(text.bl, text.bodyInk, text.monoSmall)}>{BANK_ACCOUNT}</span>
-          <a href="/podpora" {...stylex.props(text.bl, text.blLink, link.primary)}>
+          <span {...stylex.props(text.bl, text.bodyInk, text.monoSmall)}>
+            {BANK_ACCOUNT}
+          </span>
+          <a
+            href="/podpora"
+            {...stylex.props(text.bl, text.blLink, link.primary)}
+          >
             QR Platba a údaje&#160;<span aria-hidden="true">→</span>
           </a>
         </div>

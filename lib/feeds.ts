@@ -29,7 +29,10 @@ function absUrl(relPath: string): string {
   return relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`;
 }
 
-function mapOutsideCode(markdown: string, fn: (segment: string) => string): string {
+function mapOutsideCode(
+  markdown: string,
+  fn: (segment: string) => string,
+): string {
   const codePattern = /(```[\s\S]*?```|`[^`\n]+`)/g;
   return markdown
     .split(codePattern)
@@ -71,7 +74,10 @@ function prepareForLlmsFull(raw: string, docUrl: string): string {
           `](${!relPath || relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`})`,
       )
       // Make internal markdown links and bare #fragment anchors absolute URLs
-      .replace(/\]\((\/[^)\s]*)\)/g, (_m, relPath: string) => `](${absUrl(relPath)})`)
+      .replace(
+        /\]\((\/[^)\s]*)\)/g,
+        (_m, relPath: string) => `](${absUrl(relPath)})`,
+      )
       .replace(/\]\((#[^)\s]+)\)/g, `](${docUrl}$1)`),
   ).trim();
 }
@@ -90,7 +96,12 @@ function formatFullSection({
   return `\n---\n\nURL: ${url}\nDatum: ${isoDate}\nAktualizováno: ${modifiedIsoDate ?? isoDate}\nAutor: Daniel Steigerwald (Dekonstrukce státu)\n\n${body}\n`;
 }
 
-function formatBullet(title: string, url: string, description: string, indent = ""): string {
+function formatBullet(
+  title: string,
+  url: string,
+  description: string,
+  indent = "",
+): string {
   return `${indent}- [${title}](${absUrl(url)}): ${description}`;
 }
 
@@ -98,7 +109,9 @@ function getRequiredStaticPages() {
   const implementacePage = STATIC_SITE_PAGES.find(
     (page) => page.url === "/danova-reforma/implementace",
   );
-  const vyzkumIndexPage = STATIC_SITE_PAGES.find((page) => page.url === "/danova-reforma/vyzkum");
+  const vyzkumIndexPage = STATIC_SITE_PAGES.find(
+    (page) => page.url === "/danova-reforma/vyzkum",
+  );
   if (!implementacePage || !vyzkumIndexPage) {
     throw new Error(
       "Required static pages (/danova-reforma/implementace, /danova-reforma/vyzkum) missing from STATIC_SITE_PAGES.",
@@ -113,7 +126,10 @@ function buildFullArticleSections(): string[] {
 
   for (const doc of FLAGSHIP_DOCS) {
     const docUrl = absUrl(doc.url);
-    const cleaned = prepareForLlmsFull(readRawMarkdownFile(getDocFilePath(doc.url)), docUrl);
+    const cleaned = prepareForLlmsFull(
+      readRawMarkdownFile(getDocFilePath(doc.url)),
+      docUrl,
+    );
     sections.push(
       formatFullSection({
         url: docUrl,
@@ -141,10 +157,18 @@ function buildFullArticleSections(): string[] {
 
 function buildLlmsOutputs(): { llmsTxt: string; llmsFullTxt: string } {
   const { implementacePage, vyzkumIndexPage } = getRequiredStaticPages();
-  const mainPages = STATIC_SITE_PAGES.filter((page) => page.llmsSection === "main");
-  const blogEssays = ALL_DOCS.filter((doc) => doc.llmsSection === "blog-essays");
-  const factChecks = ALL_DOCS.filter((doc) => doc.llmsSection === "fact-checks");
-  const standaloneArticles = STATIC_SITE_PAGES.filter((page) => page.type === "article");
+  const mainPages = STATIC_SITE_PAGES.filter(
+    (page) => page.llmsSection === "main",
+  );
+  const blogEssays = ALL_DOCS.filter(
+    (doc) => doc.llmsSection === "blog-essays",
+  );
+  const factChecks = ALL_DOCS.filter(
+    (doc) => doc.llmsSection === "fact-checks",
+  );
+  const standaloneArticles = STATIC_SITE_PAGES.filter(
+    (page) => page.type === "article",
+  );
 
   const fullArticleSections = buildFullArticleSections();
   const totalArticles = ALL_DOCS.length + standaloneArticles.length;
@@ -199,7 +223,11 @@ ${VYZKUM_HR_STUDIES.map((study) => formatBullet(`${study.code} – ${study.title
 
   const escapedSite = SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const indexedPageCount = new Set(
-    [...llmsTxt.matchAll(new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"))]
+    [
+      ...llmsTxt.matchAll(
+        new RegExp(`\\]\\((${escapedSite}(?:/[^)]*)?)\\)`, "g"),
+      ),
+    ]
       .map((m) => m[1])
       .filter((u) => !/\.(?:xml|txt)$/i.test(u)),
   ).size;
@@ -270,7 +298,9 @@ function isoToRfc822(isoOrDate: PlainDateIso | IsoTimestamp): string {
   const time = normalized.slice(11, 19);
   const tz = `${normalized.slice(19, 22)}${normalized.slice(23, 25)}`;
   const weekday =
-    RFC822_DAYS[new Date(Date.UTC(Number(yyyy), Number(mm) - 1, Number(dd))).getUTCDay()];
+    RFC822_DAYS[
+      new Date(Date.UTC(Number(yyyy), Number(mm) - 1, Number(dd))).getUTCDay()
+    ];
   const month = RFC822_MONTHS[Number(mm) - 1];
   return `${weekday}, ${dd} ${month} ${yyyy} ${time} ${tz}`;
 }
@@ -364,7 +394,9 @@ export function generateRssXml(): string {
     ];
   });
 
-  const revisionRssItems: RssItem[] = REVISIONS.filter((rev) => rev.includeInRss).map((rev) => {
+  const revisionRssItems: RssItem[] = REVISIONS.filter(
+    (rev) => rev.includeInRss,
+  ).map((rev) => {
     const pubIso = rev.publishedTime;
     const pubTimestamp = Date.parse(pubIso);
     const permalink = `${SITE_URL}/novinky#${rev.id}`;
@@ -393,8 +425,9 @@ export function generateRssXml(): string {
     latestTimestamp: Date.parse(rev.publishedTime),
   }));
 
-  const latestBuildItem = [...rssItems, ...revisionTimestamps].reduce((latest, current) =>
-    current.latestTimestamp > latest.latestTimestamp ? current : latest,
+  const latestBuildItem = [...rssItems, ...revisionTimestamps].reduce(
+    (latest, current) =>
+      current.latestTimestamp > latest.latestTimestamp ? current : latest,
   );
   const rssLastBuildDate = isoToRfc822(latestBuildItem.latestIso);
 

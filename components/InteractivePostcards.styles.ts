@@ -87,7 +87,8 @@ export const styles = stylex.create({
   row: {
     display: "grid",
     gridTemplateColumns: {
-      default: "1.2rem minmax(0, 1fr) 0.75rem minmax(var(--pc-col), max-content)",
+      default:
+        "1.2rem minmax(0, 1fr) 0.75rem minmax(var(--pc-col), max-content)",
       [TINY]: "1.2rem 0.75rem minmax(0, 1fr)",
     },
     alignItems: "start",
@@ -191,7 +192,10 @@ export const styles = stylex.create({
       height: "4px",
       borderBlockWidth: "1px",
       borderBlockStyle: "solid",
-      borderBlockColor: { default: colors["--ink"], [media.forcedColors]: "CanvasText" },
+      borderBlockColor: {
+        default: colors["--ink"],
+        [media.forcedColors]: "CanvasText",
+      },
       pointerEvents: "none",
     },
   },

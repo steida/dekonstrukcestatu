@@ -38,7 +38,12 @@ const SOURCE_FILES: Readonly<Record<ModelSourceKey, string>> = {
 };
 
 function readModelSource(key: ModelSourceKey): string {
-  const filePath = path.join(process.cwd(), "lib", "tax-reform-model", SOURCE_FILES[key]);
+  const filePath = path.join(
+    process.cwd(),
+    "lib",
+    "tax-reform-model",
+    SOURCE_FILES[key],
+  );
   return fs.readFileSync(filePath, "utf8").trimEnd();
 }
 

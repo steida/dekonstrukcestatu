@@ -12,12 +12,19 @@ interface NavTileProps {
 
 /** A tile that links to a related page. */
 export const NavTile: FC<NavTileProps> = ({ href, eyebrow, children }) => (
-  <a href={href} data-grid="tile" {...stylex.props(tile.base, stylex.defaultMarker())}>
+  <a
+    href={href}
+    data-grid="tile"
+    {...stylex.props(tile.base, stylex.defaultMarker())}
+  >
     <div data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
       {/* <Cz> around the page reaches children only, not props. */}
       <Cz>{eyebrow}</Cz>
     </div>
-    <div data-grid="tile__title" {...stylex.props(text.bl, tile.title, tile.titleInLink)}>
+    <div
+      data-grid="tile__title"
+      {...stylex.props(text.bl, tile.title, tile.titleInLink)}
+    >
       {children}
     </div>
   </a>

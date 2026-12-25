@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
   "ignorePatterns": [
     ".next/**",
     "out/**",
@@ -8,13 +9,5 @@
     "README.md",
     "AGENTS.md",
     "next-env.d.ts"
-  ],
-  "overrides": [
-    {
-      "files": ["**/*.md"],
-      "options": {
-        "printWidth": 80
-      }
-    }
   ]
 }

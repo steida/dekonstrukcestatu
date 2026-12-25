@@ -21,7 +21,11 @@ export async function generateMetadata({
   return buildDocMetadata(doc);
 }
 
-export default async function VyzkumStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function VyzkumStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const doc = getVyzkumStudy(slug);
   if (!doc) notFound();

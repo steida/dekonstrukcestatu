@@ -19,7 +19,16 @@ export const Disclosure: FC<{
   summaryStyle?: Styles;
   bodyStyle?: Styles;
   children: ReactNode;
-}> = ({ label, summary, grid, defaultOpen, style, summaryStyle, bodyStyle, children }) => (
+}> = ({
+  label,
+  summary,
+  grid,
+  defaultOpen,
+  style,
+  summaryStyle,
+  bodyStyle,
+  children,
+}) => (
   <details
     open={defaultOpen}
     data-grid={grid}
@@ -28,14 +37,24 @@ export const Disclosure: FC<{
   >
     <summary
       data-grid="disclosure__summary"
-      {...stylex.props(disclosure.toggle, disclosure.summary, stylex.defaultMarker())}
+      {...stylex.props(
+        disclosure.toggle,
+        disclosure.summary,
+        stylex.defaultMarker(),
+      )}
     >
-      <span data-grid="meta" {...stylex.props(text.metaPlain, disclosure.label, summaryStyle)}>
+      <span
+        data-grid="meta"
+        {...stylex.props(text.metaPlain, disclosure.label, summaryStyle)}
+      >
         {summary}
       </span>
       <DisclosureChevron />
     </summary>
-    <nav aria-label={label} {...stylex.props(ruled.top, disclosure.body, bodyStyle)}>
+    <nav
+      aria-label={label}
+      {...stylex.props(ruled.top, disclosure.body, bodyStyle)}
+    >
       {children}
     </nav>
   </details>

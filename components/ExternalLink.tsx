@@ -11,8 +11,18 @@ interface ExternalLinkProps {
   children: ReactNode;
 }
 
-export const ExternalLink: FC<ExternalLinkProps> = ({ href, style, icon = "↗", children }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" {...stylex.props(style)}>
+export const ExternalLink: FC<ExternalLinkProps> = ({
+  href,
+  style,
+  icon = "↗",
+  children,
+}) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    {...stylex.props(style)}
+  >
     {children}
     {icon && (
       <>
@@ -20,6 +30,9 @@ export const ExternalLink: FC<ExternalLinkProps> = ({ href, style, icon = "↗",
         <span aria-hidden="true">{icon}</span>
       </>
     )}
-    <span {...stylex.props(text.srOnly)}> (otevře se v{"\u00A0"}novém okně)</span>
+    <span {...stylex.props(text.srOnly)}>
+      {" "}
+      (otevře se v{"\u00A0"}novém okně)
+    </span>
   </a>
 );

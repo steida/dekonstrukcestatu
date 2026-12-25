@@ -29,7 +29,8 @@ export const scrollTable = stylex.create({
     },
     backgroundPosition: "left center, right center, left center, right center",
     backgroundRepeat: "no-repeat",
-    backgroundSize: "20px 100%, 20px 100%, 14px calc(100% - 2px), 14px calc(100% - 2px)",
+    backgroundSize:
+      "20px 100%, 20px 100%, 14px calc(100% - 2px), 14px calc(100% - 2px)",
     backgroundAttachment: "local, local, scroll, scroll",
   },
   // Only the text fades at the edges, each row into its own color, so the frame, the

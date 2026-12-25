@@ -4,7 +4,9 @@ import { PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS } from "@/lib/diagram-specs";
 import { PROC_STAT_DANI_UZ_ZDANENE_DOC } from "@/lib/documents";
 import { buildDocMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildDocMetadata(PROC_STAT_DANI_UZ_ZDANENE_DOC);
+export const metadata: Metadata = buildDocMetadata(
+  PROC_STAT_DANI_UZ_ZDANENE_DOC,
+);
 
 export default function BlogProcStatDaniUzZdanenePage() {
   return (

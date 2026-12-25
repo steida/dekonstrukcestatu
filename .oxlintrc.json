@@ -62,5 +62,12 @@
     "jsx-a11y/control-has-associated-label": ["error", { "depth": 3 }],
     "jsx-a11y/prefer-tag-over-role": "off"
   },
-  "ignorePatterns": [".next/**", "out/**", "public/**", "content/**", "deploy/**", "next-env.d.ts"]
+  "ignorePatterns": [
+    ".next/**",
+    "out/**",
+    "public/**",
+    "content/**",
+    "deploy/**",
+    "next-env.d.ts"
+  ]
 }

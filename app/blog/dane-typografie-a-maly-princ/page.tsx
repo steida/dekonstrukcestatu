@@ -27,7 +27,10 @@ export const metadata: Metadata = buildDocMetadata(DANE_TYPOGRAFIE_DOC);
 
 const EXTRAS = {
   GRID_TOGGLE: (
-    <div data-print="none" {...stylex.props(layout.narrow, button.row, styles.gridToggle)}>
+    <div
+      data-print="none"
+      {...stylex.props(layout.narrow, button.row, styles.gridToggle)}
+    >
       <GridToggleButton />
     </div>
   ),

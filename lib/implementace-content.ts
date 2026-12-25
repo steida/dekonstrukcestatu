@@ -120,7 +120,10 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "Nezdanitelné minimum X" },
           " – do něj se z příjmu neplatí žádná daň.",
         ],
-        [{ type: "strong", text: "Jednotná daň Y" }, " – kolik % si vezme stát."],
+        [
+          { type: "strong", text: "Jednotná daň Y" },
+          " – kolik % si vezme stát.",
+        ],
         [{ type: "strong", text: "Jednotná DPH" }, " – bez snížených sazeb."],
         [
           { type: "strong", text: "Odpočet na každé dítě" },
@@ -130,7 +133,10 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
           { type: "strong", text: "Pevná platba za zdravotnictví" },
           " – místo zdravotního odvodu měsíční cena péče stejná pro každého dospělého (kdo na ni nemá, tomu ji adresně doplatí stát).",
         ],
-        [{ type: "strong", text: "Platba za zdravotnictví dítěte" }, " – zlomek platby dospělého."],
+        [
+          { type: "strong", text: "Platba za zdravotnictví dítěte" },
+          " – zlomek platby dospělého.",
+        ],
         [
           { type: "strong", text: "Důchodová daň" },
           " – místo sociálního odvodu: kolik se vybere nad X, tolik se rovným dílem rozdělí mezi důchodce.",
@@ -321,7 +327,11 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
       "Vize ",
       { type: "em", text: "Dekonstrukce státu" },
       " je, že ",
-      { type: "link", text: "sedm základních čísel státu", href: "#sedm-cisel" },
+      {
+        type: "link",
+        text: "sedm základních čísel státu",
+        href: "#sedm-cisel",
+      },
       " by si občané měli mít možnost nastavit sami – a kdy je lepší příležitost, než když člověk vyplňuje daňové přiznání? Stačí je každý rok dopsat přímo na něj (kdo nic nevydělal, napíše do příjmu nulu) a stát u každého čísla jen vezme medián – prostřední hodnotu, se kterou pár extrémů nepohne (a kolik se tím vybere, tolik stát smí utratit). Kdo čísla nevyplní, prostě nehlasoval, a kdo je nastavovat nechce, deleguje je na politickou stranu, které věří. V tomhle každý nejlépe zastoupí sám sebe. Aby to fungovalo, tahle volba musí být veřejná, ať každý vidí, co ostatní navrhují (name and shame).",
     ],
     [
@@ -332,7 +342,8 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
   faqItems: [
     {
       id: "proc-pevna-platba-za-zdravotnictvi",
-      question: "Proč se zdravotnictví platí pevnou částkou, a ne procentem ze mzdy?",
+      question:
+        "Proč se zdravotnictví platí pevnou částkou, a ne procentem ze mzdy?",
       paragraphs: [
         [
           "Zdravotní péče má konkrétní cenu na člověka, ne podle výše výplaty – stejně jako chleba nebo povinné ručení. Kdo dnes platí procento ze mzdy, netuší, kolik ho péče skutečně stojí, a navíc je to jen další skrytá daň z práce (včetně sporu zaměstnanci vs. OSVČ). Přerozdělování patří na jedno viditelné místo: do nezdanitelného minima ",
@@ -391,7 +402,8 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     },
     {
       id: "proc-se-nevyplaci-danovy-bonus",
-      question: "Proč se nevyužitý odpočet na děti nevyplácí jako dnešní daňový bonus?",
+      question:
+        "Proč se nevyužitý odpočet na děti nevyplácí jako dnešní daňový bonus?",
       paragraphs: [
         [
           "Odpočet ",
@@ -420,7 +432,8 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     },
     {
       id: "proc-rovny-duchod",
-      question: "Proč rovný důchod pro všechny, a ne podle výdělku nebo počtu dětí?",
+      question:
+        "Proč rovný důchod pro všechny, a ne podle výdělku nebo počtu dětí?",
       paragraphs: [
         [
           "Dnešní „zásluhovost“ vyžaduje 40letou evidenci výdělků, vyloučených dob a redukčních hranic, ale výsledkem je stejně silně rovnostářský důchod a prostor pro slibování na dluh. Skutečnou zásluhovost dává 0% daň z úspor a investic – co si člověk s vyšším příjmem našetří, to mu žádná příští vláda nepřeškrtá. Totéž platí pro návrhy vázat důchod na počet dětí: rodina potřebuje peníze při výchově dětí (přes odpočet ",
@@ -468,7 +481,8 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     {
       code: "02",
       id: "pravni-mantinely-eu",
-      title: "Právní mantinely EU, mezinárodní smlouvy a srážka z výplaty zisku",
+      title:
+        "Právní mantinely EU, mezinárodní smlouvy a srážka z výplaty zisku",
       paragraphs: [
         [
           "Unijní mantinely – soulad druhé pohlednice se zákazem druhé DPH (čl. 401 směrnice o DPH), jednotná DPH minimálně 15 % s dobrovolným hotovostním režimem do obratu 2 mil. EUR, 0 % spotřebních daní tam, kde to právo EU dovoluje, koordinace podle nařízení (ES) č. 883/2004 a ochrana mateřských korporací podle směrnice o mateřských a dceřiných společnostech (PSD) – řeší ",
@@ -512,7 +526,10 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
   ],
 };
 
-function renderInlineMarkdown(nodes: readonly InlineNode[], siteUrl: string): string {
+function renderInlineMarkdown(
+  nodes: readonly InlineNode[],
+  siteUrl: string,
+): string {
   const base = siteUrl.replace(/\/+$/, "");
   return nodes
     .map((node) => {
@@ -537,7 +554,9 @@ function renderIntroBlockMarkdown(block: IntroBlock, siteUrl: string): string {
     return renderInlineMarkdown(block.nodes, siteUrl);
   }
   if (block.type === "ul") {
-    return block.items.map((item) => `- ${renderInlineMarkdown(item, siteUrl)}`).join("\n");
+    return block.items
+      .map((item) => `- ${renderInlineMarkdown(item, siteUrl)}`)
+      .join("\n");
   }
   return block.items
     .map((item, idx) => `${idx + 1}. ${renderInlineMarkdown(item, siteUrl)}`)
@@ -545,7 +564,9 @@ function renderIntroBlockMarkdown(block: IntroBlock, siteUrl: string): string {
 }
 
 function inlineNodesToPlain(nodes: readonly InlineNode[]): string {
-  return nodes.map((node) => (typeof node === "string" ? node : node.text)).join("");
+  return nodes
+    .map((node) => (typeof node === "string" ? node : node.text))
+    .join("");
 }
 
 export function getImplementaceReadingMinutes(): number {

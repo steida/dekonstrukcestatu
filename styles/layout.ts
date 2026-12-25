@@ -15,29 +15,44 @@ const bottomBorder = {
 const top = {
   ...topBorder,
   borderTopColor: colors["--border"],
-  boxShadow: { default: rules["--rule-top"], [media.printOrForcedColors]: "none" },
+  boxShadow: {
+    default: rules["--rule-top"],
+    [media.printOrForcedColors]: "none",
+  },
 } as const;
 const topMed = {
   ...topBorder,
   borderTopColor: colors["--border-strong"],
-  boxShadow: { default: rules["--rule-top-med"], [media.printOrForcedColors]: "none" },
+  boxShadow: {
+    default: rules["--rule-top-med"],
+    [media.printOrForcedColors]: "none",
+  },
 } as const;
 const topStrong = {
   borderTopWidth: { default: 0, [media.printOrForcedColors]: "2px" },
   borderTopStyle: "solid",
   borderTopColor: colors["--rule-strong"],
-  boxShadow: { default: rules["--rule-top-strong"], [media.printOrForcedColors]: "none" },
+  boxShadow: {
+    default: rules["--rule-top-strong"],
+    [media.printOrForcedColors]: "none",
+  },
 } as const;
 const underMed = {
   ...bottomBorder,
   borderBottomColor: colors["--border-strong"],
-  boxShadow: { default: rules["--rule-under-med"], [media.printOrForcedColors]: "none" },
+  boxShadow: {
+    default: rules["--rule-under-med"],
+    [media.printOrForcedColors]: "none",
+  },
 } as const;
 const underStrong = {
   borderBottomWidth: { default: 0, [media.printOrForcedColors]: "2px" },
   borderBottomStyle: "solid",
   borderBottomColor: colors["--rule-strong"],
-  boxShadow: { default: rules["--rule-under-strong"], [media.printOrForcedColors]: "none" },
+  boxShadow: {
+    default: rules["--rule-under-strong"],
+    [media.printOrForcedColors]: "none",
+  },
 } as const;
 
 /**
@@ -51,19 +66,28 @@ export const ruled = stylex.create({
   under: {
     ...bottomBorder,
     borderBottomColor: colors["--border"],
-    boxShadow: { default: rules["--rule-under"], [media.printOrForcedColors]: "none" },
+    boxShadow: {
+      default: rules["--rule-under"],
+      [media.printOrForcedColors]: "none",
+    },
   },
   underMed,
   underStrong,
   bottom: {
     ...bottomBorder,
     borderBottomColor: colors["--border"],
-    boxShadow: { default: rules["--rule-bottom"], [media.printOrForcedColors]: "none" },
+    boxShadow: {
+      default: rules["--rule-bottom"],
+      [media.printOrForcedColors]: "none",
+    },
   },
   bottomMed: {
     ...bottomBorder,
     borderBottomColor: colors["--border-strong"],
-    boxShadow: { default: rules["--rule-bottom-med"], [media.printOrForcedColors]: "none" },
+    boxShadow: {
+      default: rules["--rule-bottom-med"],
+      [media.printOrForcedColors]: "none",
+    },
   },
 });
 
@@ -170,5 +194,10 @@ export const layout = stylex.create({
     paddingBlockStart: sizes["--v-1"],
   },
   // An empty <span> that only marks where a link jumps to.
-  anchorSpan: { position: "absolute", width: 0, height: 0, pointerEvents: "none" },
+  anchorSpan: {
+    position: "absolute",
+    width: 0,
+    height: 0,
+    pointerEvents: "none",
+  },
 });

@@ -163,7 +163,8 @@ const docs = stylex.create({
     borderLeftStyle: "solid",
     fontSize: fonts["--ds-step--1"],
     textDecoration: "none",
-    transition: "background-color 150ms ease, color 150ms ease, border-color 150ms ease",
+    transition:
+      "background-color 150ms ease, color 150ms ease, border-color 150ms ease",
   },
   linkInSidebar: {
     padding: "0.45rem 0.75rem",
@@ -247,7 +248,11 @@ interface DocLinkState {
   inSwitcher?: boolean;
 }
 
-const docLinkStyles = ({ isCurrent, isCoded, inSwitcher }: DocLinkState): Styles => [
+const docLinkStyles = ({
+  isCurrent,
+  isCoded,
+  inSwitcher,
+}: DocLinkState): Styles => [
   docs.link,
   inSwitcher ? docs.linkInSwitcher : docs.linkInSidebar,
   isCoded && docs.linkCoded,
@@ -262,7 +267,10 @@ const SidebarDocList: FC<{
   labelledBy?: string;
   inSwitcher?: boolean;
 }> = ({ items, currentUrl, labelledBy, inSwitcher = false }) => (
-  <ul aria-labelledby={labelledBy} {...stylex.props(docs.list, !inSwitcher && docs.listInSidebar)}>
+  <ul
+    aria-labelledby={labelledBy}
+    {...stylex.props(docs.list, !inSwitcher && docs.listInSidebar)}
+  >
     {items.map((item) => {
       const isActive = item.url === currentUrl;
       return (
@@ -272,7 +280,11 @@ const SidebarDocList: FC<{
             aria-current={isActive ? "page" : undefined}
             data-grid="sidebar__link"
             {...stylex.props(
-              docLinkStyles({ isCurrent: isActive, isCoded: Boolean(item.code), inSwitcher }),
+              docLinkStyles({
+                isCurrent: isActive,
+                isCoded: Boolean(item.code),
+                inSwitcher,
+              }),
             )}
           >
             {item.code && (
@@ -310,9 +322,13 @@ export async function DocReaderLayout({
   headerNotice,
 }: DocReaderLayoutProps) {
   const docFilePath = getDocFilePath(currentDoc.url);
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, markdown);
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
+    docFilePath,
+    markdown,
+  );
   const { prev, next } = getPrevNext(sidebarItems, currentDoc.url);
-  const hasLeadEssay = sidebarItems.length > 1 && sidebarItems[0].code === "Esej";
+  const hasLeadEssay =
+    sidebarItems.length > 1 && sidebarItems[0].code === "Esej";
   const essayItem = hasLeadEssay ? sidebarItems[0] : null;
   const isEssay = essayItem?.url === currentDoc.url;
   const remainingItems = hasLeadEssay ? sidebarItems.slice(1) : sidebarItems;
@@ -335,7 +351,12 @@ export async function DocReaderLayout({
 
   return (
     <>
-      <ArticleJsonLd doc={currentDoc} type={type} wordCount={wordCount} breadcrumbs={breadcrumbs} />
+      <ArticleJsonLd
+        doc={currentDoc}
+        type={type}
+        wordCount={wordCount}
+        breadcrumbs={breadcrumbs}
+      />
       <div {...stylex.props(layout.page)}>
         {sectionKey !== "pitva" && <TaxSubNav active={sectionKey} />}
 
@@ -346,15 +367,26 @@ export async function DocReaderLayout({
             data-print="none"
             {...stylex.props(styles.sidebar)}
           >
-            <div data-grid="sidebar__sticky" {...stylex.props(styles.sidebarScroller)}>
+            <div
+              data-grid="sidebar__sticky"
+              {...stylex.props(styles.sidebarScroller)}
+            >
               <div {...stylex.props(ruled.underMed, styles.sidebarHead)}>
-                <span data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+                <span
+                  data-grid="eyebrow"
+                  {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+                >
                   <Cz>{sidebarTitle}</Cz>
                 </span>
                 {seriesIndexHref && (
                   <a
                     href={seriesIndexHref}
-                    {...stylex.props(text.bl, text.blLink, link.action, styles.overviewLink)}
+                    {...stylex.props(
+                      text.bl,
+                      text.blLink,
+                      link.action,
+                      styles.overviewLink,
+                    )}
                   >
                     Přehled
                   </a>
@@ -367,7 +399,11 @@ export async function DocReaderLayout({
                     <p
                       id="sidebar-group-essay"
                       data-grid="eyebrow sidebar__group-label"
-                      {...stylex.props(text.eyebrow, text.eyebrowMuted, docs.groupLabel)}
+                      {...stylex.props(
+                        text.eyebrow,
+                        text.eyebrowMuted,
+                        docs.groupLabel,
+                      )}
                     >
                       Hlavní esej
                     </p>
@@ -380,7 +416,9 @@ export async function DocReaderLayout({
                           href={essayItem.url}
                           aria-current={isEssay ? "page" : undefined}
                           data-grid="sidebar__link"
-                          {...stylex.props(docLinkStyles({ isCurrent: isEssay }))}
+                          {...stylex.props(
+                            docLinkStyles({ isCurrent: isEssay }),
+                          )}
                         >
                           <Cz>{essayItem.shortTitle}</Cz>
                         </a>
@@ -393,7 +431,11 @@ export async function DocReaderLayout({
                   <p
                     id="sidebar-group-audit"
                     data-grid="eyebrow sidebar__group-label"
-                    {...stylex.props(text.eyebrow, text.eyebrowMuted, docs.groupLabel)}
+                    {...stylex.props(
+                      text.eyebrow,
+                      text.eyebrowMuted,
+                      docs.groupLabel,
+                    )}
                   >
                     Forenzní audit ({auditRange})
                   </p>
@@ -410,7 +452,11 @@ export async function DocReaderLayout({
                     <p
                       id="sidebar-group-followups"
                       data-grid="eyebrow sidebar__group-label"
-                      {...stylex.props(text.eyebrow, text.eyebrowMuted, docs.groupLabel)}
+                      {...stylex.props(
+                        text.eyebrow,
+                        text.eyebrowMuted,
+                        docs.groupLabel,
+                      )}
                     >
                       Navazující fact-checky
                     </p>
@@ -436,13 +482,18 @@ export async function DocReaderLayout({
               bodyStyle={styles.switcherBody}
               summary={
                 <>
-                  <span {...stylex.props(text.metaAccent, styles.switcherCurrent)}>
+                  <span
+                    {...stylex.props(text.metaAccent, styles.switcherCurrent)}
+                  >
                     {currentDoc.code ? `${currentDoc.code} ` : ""}
                     <Cz>{currentDoc.shortTitle}</Cz>
                   </span>
                   <span {...stylex.props(styles.switcherSeries)}>
                     <span {...stylex.props(text.srOnly)}> – </span>
-                    <span aria-hidden="true" {...stylex.props(styles.switcherSeparator)}>
+                    <span
+                      aria-hidden="true"
+                      {...stylex.props(styles.switcherSeparator)}
+                    >
                       ·
                     </span>
                     <span>
@@ -459,11 +510,19 @@ export async function DocReaderLayout({
                     aria-current={isEssay ? "page" : undefined}
                     data-grid="sidebar__link"
                     {...stylex.props(
-                      docLinkStyles({ isCurrent: isEssay, isCoded: true, inSwitcher: true }),
+                      docLinkStyles({
+                        isCurrent: isEssay,
+                        isCoded: true,
+                        inSwitcher: true,
+                      }),
                     )}
                   >
                     <span
-                      {...stylex.props(docs.code, isEssay && text.metaAccent, docs.codeInSwitcher)}
+                      {...stylex.props(
+                        docs.code,
+                        isEssay && text.metaAccent,
+                        docs.codeInSwitcher,
+                      )}
                     >
                       Esej
                     </span>
@@ -473,7 +532,11 @@ export async function DocReaderLayout({
                   </a>
                 </div>
               )}
-              <SidebarDocList items={numberedItems} currentUrl={currentDoc.url} inSwitcher />
+              <SidebarDocList
+                items={numberedItems}
+                currentUrl={currentDoc.url}
+                inSwitcher
+              />
               {followupItems.length > 0 && (
                 <div {...stylex.props(ruled.top, docs.lastGroupInSwitcher)}>
                   <p

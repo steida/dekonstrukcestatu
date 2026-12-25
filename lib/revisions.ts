@@ -40,7 +40,8 @@ import {
   type SiteHref,
 } from "./types.ts";
 
-export const REVISIONS_LAUNCH_DATE: PlainDateIso = PlainDateIso.orThrow("2026-12-23");
+export const REVISIONS_LAUNCH_DATE: PlainDateIso =
+  PlainDateIso.orThrow("2026-12-23");
 export const GITHUB_REPO_URL: HttpsUrl = HttpsUrl.orThrow(
   "https://github.com/steida/dekonstrukcestatu",
 );
@@ -148,7 +149,8 @@ export const REVISIONS: readonly Revision[] = parseOrThrow(
         url: "/blog/proc-stat-dani-uz-zdanene",
         anchor: "skryty-ucet-chybne-investice",
       },
-      title: "Proč stát daní už zdaněné: doplněny chybné investice (malinvestments)",
+      title:
+        "Proč stát daní už zdaněné: doplněny chybné investice (malinvestments)",
       summary:
         "Doplněna nová sekce Skrytý účet: chybné investice (měnové malinvestments a daňové zkreslení alokace kapitálu včetně poznámky č. 6 k Misesovi a Hayekovi) a zpřesněny dvě výhody inflace pro členy státu v bodě 4.",
       includeInRss: false,
@@ -158,11 +160,17 @@ export const REVISIONS: readonly Revision[] = parseOrThrow(
 );
 
 export function formatRevisionTargetHref(target: RevisionTarget): SiteHref {
-  return target.anchor ? SiteAnchorPath.orThrow(`${target.url}#${target.anchor}`) : target.url;
+  return target.anchor
+    ? SiteAnchorPath.orThrow(`${target.url}#${target.anchor}`)
+    : target.url;
 }
 
-export function getRevisionTargets(revision: Revision): readonly RevisionTarget[] {
-  return revision.alsoAffects ? [revision.target, ...revision.alsoAffects] : [revision.target];
+export function getRevisionTargets(
+  revision: Revision,
+): readonly RevisionTarget[] {
+  return revision.alsoAffects
+    ? [revision.target, ...revision.alsoAffects]
+    : [revision.target];
 }
 
 export function getRevisionsForUrl(url: SitePath): readonly Revision[] {
@@ -171,10 +179,16 @@ export function getRevisionsForUrl(url: SitePath): readonly Revision[] {
   );
 }
 
-export function getRevisionAnchorForUrl(revision: Revision, url: SitePath): AnchorId | undefined {
-  return getRevisionTargets(revision).find((target) => target.url === url)?.anchor;
+export function getRevisionAnchorForUrl(
+  revision: Revision,
+  url: SitePath,
+): AnchorId | undefined {
+  return getRevisionTargets(revision).find((target) => target.url === url)
+    ?.anchor;
 }
 
 export function getGithubFileHistoryUrl(repoRelativePath: string): HttpsUrl {
-  return HttpsUrl.orThrow(`${GITHUB_REPO_URL}/commits/main/${repoRelativePath}`);
+  return HttpsUrl.orThrow(
+    `${GITHUB_REPO_URL}/commits/main/${repoRelativePath}`,
+  );
 }

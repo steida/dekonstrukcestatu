@@ -50,7 +50,9 @@ export function buildPageMetadata({
     alternates: {
       ...(noIndex ? {} : { canonical: canonicalPath }),
       types: {
-        "application/rss+xml": [{ url: "/rss.xml", title: "Dekonstrukce státu (RSS)" }],
+        "application/rss+xml": [
+          { url: "/rss.xml", title: "Dekonstrukce státu (RSS)" },
+        ],
       },
     },
     ...(noIndex && canonicalPath !== "/404"
@@ -64,7 +66,9 @@ export function buildPageMetadata({
     openGraph: {
       type,
       locale: "cs_CZ",
-      ...(noIndex ? {} : { url: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}` }),
+      ...(noIndex
+        ? {}
+        : { url: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}` }),
       siteName: SITE_NAME,
       title: socialTitle,
       description,

@@ -34,7 +34,8 @@ import {
 } from "./types.ts";
 
 /** Počáteční nárazové spuštění webu (`2026-11-24` a `2026-11-25`) se slučuje do jednoho milníku. */
-export const SITE_LAUNCH_END_DATE: PlainDateIso = PlainDateIso.orThrow("2026-11-25");
+export const SITE_LAUNCH_END_DATE: PlainDateIso =
+  PlainDateIso.orThrow("2026-11-25");
 
 const NewsItemFields = object({
   /** Stabilní HTML `id` na `/novinky`. */
@@ -126,7 +127,9 @@ function slugifyNewsId(prefix: string, raw: string): Slug {
     return Slug.orThrow(candidate);
   }
   const suffix = shortStableHash(candidate);
-  const truncated = candidate.slice(0, MAX_SLUG_LENGTH - suffix.length - 1).replace(/-+$/g, "");
+  const truncated = candidate
+    .slice(0, MAX_SLUG_LENGTH - suffix.length - 1)
+    .replace(/-+$/g, "");
   return Slug.orThrow(`${truncated}-${suffix}`);
 }
 
@@ -147,17 +150,18 @@ const SITE_LAUNCH_ITEM: NewsItem = NewsItem.orThrow({
  * a věcných revizí napříč Dekonstrukcí státu (od nejnovějších).
  */
 export function getNewsFeed(): NewsItem[] {
-  const docItems: NewsItem[] = ALL_DOCS.filter((doc) => doc.isoDate > SITE_LAUNCH_END_DATE).map(
-    (doc) =>
-      NewsItem.orThrow({
-        id: slugifyNewsId("text", doc.slug),
-        isoDate: doc.isoDate,
-        publishedTime: toIsoTimestamp(doc.publishedTime ?? doc.isoDate),
-        kind: doc.category,
-        title: doc.title,
-        href: doc.url,
-        showOnHomepage: true,
-      }),
+  const docItems: NewsItem[] = ALL_DOCS.filter(
+    (doc) => doc.isoDate > SITE_LAUNCH_END_DATE,
+  ).map((doc) =>
+    NewsItem.orThrow({
+      id: slugifyNewsId("text", doc.slug),
+      isoDate: doc.isoDate,
+      publishedTime: toIsoTimestamp(doc.publishedTime ?? doc.isoDate),
+      kind: doc.category,
+      title: doc.title,
+      href: doc.url,
+      showOnHomepage: true,
+    }),
   );
 
   const staticItems: NewsItem[] = STATIC_SITE_PAGES.filter(
@@ -175,14 +179,18 @@ export function getNewsFeed(): NewsItem[] {
   );
 
   const mediaItems: NewsItem[] = CURATED_MEDIA.flatMap((item) => {
-    if (item.addedIsoDate === undefined || item.addedIsoDate <= SITE_LAUNCH_END_DATE) {
+    if (
+      item.addedIsoDate === undefined ||
+      item.addedIsoDate <= SITE_LAUNCH_END_DATE
+    ) {
       return [];
     }
     return [
       NewsItem.orThrow({
         id: slugifyNewsId(
           "media",
-          item.id ?? `${item.addedIsoDate}-${item.outlet}-${shortStableHash(item.href)}`,
+          item.id ??
+            `${item.addedIsoDate}-${item.outlet}-${shortStableHash(item.href)}`,
         ),
         isoDate: item.addedIsoDate,
         publishedTime: toIsoTimestamp(item.addedTime ?? item.addedIsoDate),
@@ -213,13 +221,17 @@ export function getNewsFeed(): NewsItem[] {
     }),
   );
 
-  return [...docItems, ...staticItems, ...mediaItems, ...revisionItems, SITE_LAUNCH_ITEM].toSorted(
-    (a, b) => {
-      const diff = Date.parse(b.publishedTime) - Date.parse(a.publishedTime);
-      if (diff !== 0) return diff;
-      return a.id.localeCompare(b.id);
-    },
-  );
+  return [
+    ...docItems,
+    ...staticItems,
+    ...mediaItems,
+    ...revisionItems,
+    SITE_LAUNCH_ITEM,
+  ].toSorted((a, b) => {
+    const diff = Date.parse(b.publishedTime) - Date.parse(a.publishedTime);
+    if (diff !== 0) return diff;
+    return a.id.localeCompare(b.id);
+  });
 }
 
 /**
@@ -242,7 +254,9 @@ export function getHomepageLatestNews(limit = 3): NewsItem[] {
     if (picked.length >= limit) break;
   }
   if (picked.length === 0) {
-    throw new Error("getHomepageLatestNews(): no eligible homepage news item found");
+    throw new Error(
+      "getHomepageLatestNews(): no eligible homepage news item found",
+    );
   }
   return picked;
 }
@@ -262,12 +276,17 @@ export interface NewsMonthGroup {
 }
 
 export function groupNewsByMonth(items: readonly NewsItem[]): NewsMonthGroup[] {
-  const groups = new Map<YearMonthIso, { label: NonEmptyTrimmedString100; items: NewsItem[] }>();
+  const groups = new Map<
+    YearMonthIso,
+    { label: NonEmptyTrimmedString100; items: NewsItem[] }
+  >();
   for (const item of items) {
     const [year, monthStr] = item.isoDate.split("-");
     const monthIndex = Number(monthStr) - 1;
     const key = YearMonthIso.orThrow(`${year}-${monthStr}`);
-    const label = NonEmptyTrimmedString100.orThrow(`${CZECH_MONTHS[monthIndex]} ${year}`);
+    const label = NonEmptyTrimmedString100.orThrow(
+      `${CZECH_MONTHS[monthIndex]} ${year}`,
+    );
     const existing = groups.get(key);
     if (existing) {
       existing.items.push(item);

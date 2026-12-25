@@ -7,28 +7,40 @@ const inkToAccent = {
   color: {
     default: colors["--ink"],
     ":active": colors["--accent"],
-    [media.hover]: { ":hover": colors["--accent"], ":active": colors["--accent"] },
+    [media.hover]: {
+      ":hover": colors["--accent"],
+      ":active": colors["--accent"],
+    },
   },
 } as const;
 const mutedToAccent = {
   color: {
     default: colors["--ink-muted"],
     ":active": colors["--accent"],
-    [media.hover]: { ":hover": colors["--accent"], ":active": colors["--accent"] },
+    [media.hover]: {
+      ":hover": colors["--accent"],
+      ":active": colors["--accent"],
+    },
   },
 } as const;
 const underlineToAccent = {
   textDecorationColor: {
     default: colors["--ink-muted"],
     ":active": colors["--accent"],
-    [media.hover]: { ":hover": colors["--accent"], ":active": colors["--accent"] },
+    [media.hover]: {
+      ":hover": colors["--accent"],
+      ":active": colors["--accent"],
+    },
   },
 } as const;
 const inheritToAccent = {
   color: {
     default: "inherit",
     ":active": colors["--accent"],
-    [media.hover]: { ":hover": colors["--accent"], ":active": colors["--accent"] },
+    [media.hover]: {
+      ":hover": colors["--accent"],
+      ":active": colors["--accent"],
+    },
   },
 } as const;
 

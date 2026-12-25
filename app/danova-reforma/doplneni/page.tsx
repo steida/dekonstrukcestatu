@@ -57,15 +57,20 @@ export const metadata: Metadata = buildDocMetadata(DOPLNENI_DOC);
 
 export default async function DoplneniPage() {
   const docFilePath = getDocFilePath(DOPLNENI_DOC.url);
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, {
-    linkifyXHandles: true,
-    customHeadingId: (heading, defaultId) => {
-      const match = heading.match(/^Doplnění\s+#(\d+)/i);
-      return match ? match[1] : defaultId;
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
+    docFilePath,
+    {
+      linkifyXHandles: true,
+      customHeadingId: (heading, defaultId) => {
+        const match = heading.match(/^Doplnění\s+#(\d+)/i);
+        return match ? match[1] : defaultId;
+      },
     },
-  });
+  );
 
-  const supplements = toc.filter((item) => item.level === 2 && /^\d+$/.test(item.id));
+  const supplements = toc.filter(
+    (item) => item.level === 2 && /^\d+$/.test(item.id),
+  );
 
   return (
     <div {...stylex.props(layout.page)}>
@@ -104,9 +109,16 @@ export default async function DoplneniPage() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    {...stylex.props(text.bl, text.blLink, hover.inkToAccent, styles.indexLink)}
+                    {...stylex.props(
+                      text.bl,
+                      text.blLink,
+                      hover.inkToAccent,
+                      styles.indexLink,
+                    )}
                   >
-                    <span {...stylex.props(styles.indexNumber)}>#{item.id}</span>
+                    <span {...stylex.props(styles.indexNumber)}>
+                      #{item.id}
+                    </span>
                     {item.text.replace(/^Doplnění\s+#\d+\s*[—–-]\s*/i, "")}
                   </a>
                 </li>

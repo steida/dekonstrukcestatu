@@ -30,18 +30,26 @@ type FlowMode = "transition" | "steady";
 
 type ModeTab = DiagramTab & { readonly key: FlowMode };
 
-const STEADY_SCENARIO = POLITICIAN_GUIDE_SCENARIOS.find((s) => s.id === "bez-duchodu");
+const STEADY_SCENARIO = POLITICIAN_GUIDE_SCENARIOS.find(
+  (s) => s.id === "bez-duchodu",
+);
 if (!STEADY_SCENARIO) {
   throw new Error('POLITICIAN_GUIDE_SCENARIOS is missing "bez-duchodu"');
 }
 const STEADY_CONFIG = STEADY_SCENARIO.config;
 const TRANSITION_Y_PCT = Math.round(DEFAULT_PETADVACITKY_CONFIG.yRate * 100);
-const TRANSITION_VAT_PCT = Math.round(DEFAULT_PETADVACITKY_CONFIG.vatRate * 100);
-const TRANSITION_PEN_PCT = Math.round(DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate * 100);
+const TRANSITION_VAT_PCT = Math.round(
+  DEFAULT_PETADVACITKY_CONFIG.vatRate * 100,
+);
+const TRANSITION_PEN_PCT = Math.round(
+  DEFAULT_PETADVACITKY_CONFIG.pensionTaxRate * 100,
+);
 const STEADY_Y_PCT = Math.round(STEADY_CONFIG.yRate * 100);
 const STEADY_VAT_PCT = Math.round(STEADY_CONFIG.vatRate * 100);
 
-const TRANSITION_MACRO_PREVIEW = evaluateMacroBudget(DEFAULT_PETADVACITKY_CONFIG);
+const TRANSITION_MACRO_PREVIEW = evaluateMacroBudget(
+  DEFAULT_PETADVACITKY_CONFIG,
+);
 const STEADY_MACRO_PREVIEW = evaluateMacroBudget(STEADY_CONFIG);
 const PENSIONS_NET_LIVING_PREVIEW = Math.round(
   Math.max(
@@ -210,7 +218,8 @@ function createLinks(
 
 function buildLeftToday() {
   const rev = MACRO_2026.revenuesCash;
-  const generalTotal = rev.vatMld + rev.citMld + rev.pitMld + rev.exciseMld + rev.otherTaxesMld;
+  const generalTotal =
+    rev.vatMld + rev.citMld + rev.pitMld + rev.exciseMld + rev.otherTaxesMld;
   const zpState = MACRO_2026.zpStateTransferTodayMld; // 160.6
   const zpShare = zpState / generalTotal;
 
@@ -469,8 +478,20 @@ function buildRightReform(mode: FlowMode) {
 
   // Layer 3 -> top 143.8 mld. to Zdravotnictví (seniors' own healthcare), bottom to Starobní důchody
   if (isTransition) {
-    pushLink("pension-health", "pension-tax", "health", seniorsZpFromRow3, "dt-rib-ochre-soft");
-    pushLink("pension-living", "pension-tax", "pensions", pensionsNetLiving, "dt-rib-ochre");
+    pushLink(
+      "pension-health",
+      "pension-tax",
+      "health",
+      seniorsZpFromRow3,
+      "dt-rib-ochre-soft",
+    );
+    pushLink(
+      "pension-living",
+      "pension-tax",
+      "pensions",
+      pensionsNetLiving,
+      "dt-rib-ochre",
+    );
   }
 
   return {
@@ -489,7 +510,11 @@ function buildRightReform(mode: FlowMode) {
   };
 }
 
-export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, description }) => {
+export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
+  id,
+  anchorId,
+  description,
+}) => {
   const descId = `${id}-popis`;
   const panelId = `${id}-panel`;
   const [mode, setMode] = useState<FlowMode>("transition");
@@ -736,17 +761,29 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
           <g>
             {leftData.links
               .filter(
-                (l) => l.ribbonClass !== "dt-rib-cross-up" && l.ribbonClass !== "dt-rib-cross-down",
+                (l) =>
+                  l.ribbonClass !== "dt-rib-cross-up" &&
+                  l.ribbonClass !== "dt-rib-cross-down",
               )
               .map((link) => (
-                <path key={link.id} d={buildRibbonPath(link)} className={link.ribbonClass} />
+                <path
+                  key={link.id}
+                  d={buildRibbonPath(link)}
+                  className={link.ribbonClass}
+                />
               ))}
             {leftData.links
               .filter(
-                (l) => l.ribbonClass === "dt-rib-cross-down" || l.ribbonClass === "dt-rib-cross-up",
+                (l) =>
+                  l.ribbonClass === "dt-rib-cross-down" ||
+                  l.ribbonClass === "dt-rib-cross-up",
               )
               .map((link) => (
-                <path key={link.id} d={buildRibbonPath(link)} className={link.ribbonClass} />
+                <path
+                  key={link.id}
+                  d={buildRibbonPath(link)}
+                  className={link.ribbonClass}
+                />
               ))}
           </g>
 
@@ -766,7 +803,12 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
                   <text x="28" y={cy} className="dt-src-label">
                     {node.label}
                   </text>
-                  <text x={L_SRC_X - 10} y={cy} textAnchor="end" className="dt-src-val">
+                  <text
+                    x={L_SRC_X - 10}
+                    y={cy}
+                    textAnchor="end"
+                    className="dt-src-val"
+                  >
                     {fmtMld(node.value)}
                   </text>
                 </g>
@@ -787,14 +829,27 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
                     height={node.h}
                     className={node.barClass}
                   />
-                  <text x={L_DST_X + BAR_W + 12} y={r1(midY - 4)} className="dt-dst-label">
+                  <text
+                    x={L_DST_X + BAR_W + 12}
+                    y={r1(midY - 4)}
+                    className="dt-dst-label"
+                  >
                     {node.label}
                   </text>
-                  <text x="772" y={r1(midY - 4)} textAnchor="end" className="dt-dst-val">
+                  <text
+                    x="772"
+                    y={r1(midY - 4)}
+                    textAnchor="end"
+                    className="dt-dst-val"
+                  >
                     {fmtMld(node.value)}
                   </text>
                   {node.sub && (
-                    <text x={L_DST_X + BAR_W + 12} y={r1(midY + 20)} className="dt-dst-sub">
+                    <text
+                      x={L_DST_X + BAR_W + 12}
+                      y={r1(midY + 20)}
+                      className="dt-dst-sub"
+                    >
                       {node.sub}
                     </text>
                   )}
@@ -809,13 +864,15 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
             {` ${fmtMld(leftData.socialToStateMld)} mld. ze soc. odvodů do státu ↔ ${fmtMld(leftData.zpStateMld)} mld. z daní do zdravotnictví`}
           </text>
           <text x="28" y="612" className="dt-foot">
-            (z toho {fmtMld(SOCIAL_NON_OLD_AGE_BENEFITS_MLD)} mld.: invalidní a pozůstalostní
-            důchody, nemocenská, nezaměstnanost)
+            (z toho {fmtMld(SOCIAL_NON_OLD_AGE_BENEFITS_MLD)} mld.: invalidní a
+            pozůstalostní důchody, nemocenská, nezaměstnanost)
           </text>
 
           {/* RIGHT PANEL: DVĚ POHLEDNICE */}
           <text x="828" y="94" className="dt-panel-title-blue">
-            {mode === "transition" ? "Dvě pohlednice · přechod" : "Dvě pohlednice · cílový stav"}
+            {mode === "transition"
+              ? "Dvě pohlednice · přechod"
+              : "Dvě pohlednice · cílový stav"}
           </text>
           <text x="1572" y="94" textAnchor="end" className="dt-panel-val-blue">
             ~{fmtMld(rightData.totalMld)} mld. Kč
@@ -830,7 +887,11 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
           {/* Right ribbons (zero crossings) */}
           <g>
             {rightData.links.map((link) => (
-              <path key={link.id} d={buildRibbonPath(link)} className={link.ribbonClass} />
+              <path
+                key={link.id}
+                d={buildRibbonPath(link)}
+                className={link.ribbonClass}
+              />
             ))}
           </g>
 
@@ -852,7 +913,12 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
                   <text x="828" y={labelY} className="dt-src-label">
                     {node.label}
                   </text>
-                  <text x={R_SRC_X - 10} y={labelY} textAnchor="end" className="dt-src-val">
+                  <text
+                    x={R_SRC_X - 10}
+                    y={labelY}
+                    textAnchor="end"
+                    className="dt-src-val"
+                  >
                     {fmtMld(node.value)}
                   </text>
                   {hasSub && (
@@ -878,14 +944,27 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
                     height={node.h}
                     className={node.barClass}
                   />
-                  <text x={R_DST_X + BAR_W + 12} y={r1(midY - 4)} className="dt-dst-label">
+                  <text
+                    x={R_DST_X + BAR_W + 12}
+                    y={r1(midY - 4)}
+                    className="dt-dst-label"
+                  >
                     {node.label}
                   </text>
-                  <text x="1572" y={r1(midY - 4)} textAnchor="end" className="dt-dst-val">
+                  <text
+                    x="1572"
+                    y={r1(midY - 4)}
+                    textAnchor="end"
+                    className="dt-dst-val"
+                  >
                     {fmtMld(node.value)}
                   </text>
                   {node.sub && (
-                    <text x={R_DST_X + BAR_W + 12} y={r1(midY + 20)} className="dt-dst-sub">
+                    <text
+                      x={R_DST_X + BAR_W + 12}
+                      y={r1(midY + 20)}
+                      className="dt-dst-sub"
+                    >
                       {node.sub}
                     </text>
                   )}
@@ -897,13 +976,20 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
           {/* Steady-state vanished pension tax slot */}
           {mode === "steady" && (
             <g>
-              <rect x="828" y="486" width="744" height="82" className="dt-zero-box" />
+              <rect
+                x="828"
+                y="486"
+                width="744"
+                height="82"
+                className="dt-zero-box"
+              />
               <text x="848" y="519" className="dt-zero-title">
                 DŮCHODOVÁ DAŇ 0 % · VÝBĚR −{fmtMld(rightData.savedMld)} MLD. KČ
               </text>
               <text x="848" y="549" className="dt-zero-sub">
                 Zůstává lidem na vlastní úspory · v rozpočtu orientačně{" "}
-                {MACRO_2026.steadyStateSeniorSafetyNetMld} mld. na záchrannou síť
+                {MACRO_2026.steadyStateSeniorSafetyNetMld} mld. na záchrannou
+                síť
               </text>
             </g>
           )}
@@ -925,7 +1011,10 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({ id, anchorId, de
         </svg>
       </div>
 
-      <p {...stylex.props(text.bl, layout.narrow, figure.hint)} aria-hidden="true">
+      <p
+        {...stylex.props(text.bl, layout.narrow, figure.hint)}
+        aria-hidden="true"
+      >
         ← posuňte diagram do strany →
       </p>
 

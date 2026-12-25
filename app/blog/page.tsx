@@ -5,7 +5,11 @@ import { Cz } from "@/components/Cz";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { BLOG_FEED } from "@/lib/blog-feed";
-import { getStaticPageMeta, PITVA_PAQ_CHAPTERS, PITVA_PAQ_ESSAY } from "@/lib/documents";
+import {
+  getStaticPageMeta,
+  PITVA_PAQ_CHAPTERS,
+  PITVA_PAQ_ESSAY,
+} from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { button } from "@/styles/button";
 import { layout } from "@/styles/layout";
@@ -25,7 +29,9 @@ const styles = stylex.create({
   },
 });
 
-export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/blog"));
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/blog"),
+);
 
 export default function BlogPage() {
   const page = (
@@ -48,8 +54,9 @@ export default function BlogPage() {
         }
         lead={
           <>
-            Průběžné eseje, forenzní pitvy cizích studií a fact-checky k aktuálním návrhům. Hlavní
-            programové a výzkumné texty najdete v sekci{" "}
+            Průběžné eseje, forenzní pitvy cizích studií a fact-checky k
+            aktuálním návrhům. Hlavní programové a výzkumné texty najdete v
+            sekci{" "}
             <a href="/publikace" {...stylex.props(link.base)}>
               Publikace
             </a>
@@ -63,7 +70,10 @@ export default function BlogPage() {
           <BlogStreamItem key={entry.doc.url} entry={entry}>
             {entry.doc === PITVA_PAQ_ESSAY && (
               <div {...stylex.props(layout.subblock)}>
-                <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+                <p
+                  data-grid="eyebrow"
+                  {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+                >
                   Podkladový audit po kapitolách (01–
                   {String(PITVA_PAQ_CHAPTERS.length).padStart(2, "0")})
                 </p>
@@ -73,13 +83,24 @@ export default function BlogPage() {
                       <a
                         href={chapter.url}
                         data-grid="tile"
-                        {...stylex.props(tile.base, tile.solo, stylex.defaultMarker())}
+                        {...stylex.props(
+                          tile.base,
+                          tile.solo,
+                          stylex.defaultMarker(),
+                        )}
                       >
                         <div
                           data-grid="tile__title"
-                          {...stylex.props(text.bl, tile.title, tile.titleSolo, tile.titleInLink)}
+                          {...stylex.props(
+                            text.bl,
+                            tile.title,
+                            tile.titleSolo,
+                            tile.titleInLink,
+                          )}
                         >
-                          <span {...stylex.props(tile.code)}>{chapter.code}</span>
+                          <span {...stylex.props(tile.code)}>
+                            {chapter.code}
+                          </span>
                           {chapter.shortTitle}
                         </div>
                       </a>

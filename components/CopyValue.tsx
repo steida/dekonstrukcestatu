@@ -1,7 +1,14 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
-import { Children, type FC, type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  Children,
+  type FC,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { text as textStyles } from "@/styles/text";
 import { colors, media } from "@/styles/tokens.stylex";
 
@@ -55,7 +62,9 @@ const styles = stylex.create({
 type CopyStatus = "idle" | "copied" | "error";
 
 /** Copies text to the clipboard; the status falls back to "idle" after 2.5 s. */
-const useCopyToClipboard = (text: string): { status: CopyStatus; copy: () => Promise<void> } => {
+const useCopyToClipboard = (
+  text: string,
+): { status: CopyStatus; copy: () => Promise<void> } => {
   const [status, setStatus] = useState<CopyStatus>("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -81,7 +90,9 @@ const useCopyToClipboard = (text: string): { status: CopyStatus; copy: () => Pro
       throw new Error("Clipboard API unavailable");
     } catch {
       const prevFocus =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
       try {
         const textarea = document.createElement("textarea");
         textarea.value = text;
@@ -112,7 +123,9 @@ const MAX_COPY_TAIL_CHARS = 16;
  * wrapped together with the copy button in one `white-space: nowrap` span,
  * preventing the icon from wrapping alone onto an indented line on narrow screens.
  */
-const splitTrailingToken = (children: ReactNode): { head: ReactNode; tail: string | null } => {
+const splitTrailingToken = (
+  children: ReactNode,
+): { head: ReactNode; tail: string | null } => {
   const items = Children.toArray(children);
   const last = items.at(-1);
   if (typeof last !== "string") {

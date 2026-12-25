@@ -9,9 +9,18 @@ import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 
 // --ds-fade-l and --ds-fade-r are registered as lengths in global.css, so they animate.
 const scrollFade = stylex.keyframes({
-  "0%": { "--ds-fade-l": "0px", "--ds-fade-r": "1.5rem" } as stylex.CSSProperties,
-  "5%, 95%": { "--ds-fade-l": "1.5rem", "--ds-fade-r": "1.5rem" } as stylex.CSSProperties,
-  "100%": { "--ds-fade-l": "1.5rem", "--ds-fade-r": "0px" } as stylex.CSSProperties,
+  "0%": {
+    "--ds-fade-l": "0px",
+    "--ds-fade-r": "1.5rem",
+  } as stylex.CSSProperties,
+  "5%, 95%": {
+    "--ds-fade-l": "1.5rem",
+    "--ds-fade-r": "1.5rem",
+  } as stylex.CSSProperties,
+  "100%": {
+    "--ds-fade-l": "1.5rem",
+    "--ds-fade-r": "0px",
+  } as stylex.CSSProperties,
 });
 
 const styles = stylex.create({
@@ -198,7 +207,8 @@ const SCROLL_TO_ACTIVE_TAB = `document.currentScript.previousElementSibling
 
 export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
   const rawPathname = usePathname() || "/";
-  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
+  const pathname =
+    rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
 
   return (
     <nav
@@ -217,10 +227,16 @@ export const TaxSubNav: FC<{ active: TaxSectionKey }> = ({ active }) => {
                 aria-current={isExact ? "page" : isActive ? "true" : undefined}
                 data-active={isActive ? "true" : undefined}
                 data-grid="subnav__link"
-                {...stylex.props(hover.mutedToInk, styles.link, isActive && styles.linkActive)}
+                {...stylex.props(
+                  hover.mutedToInk,
+                  styles.link,
+                  isActive && styles.linkActive,
+                )}
               >
                 {tab.label}
-                {tab.badge && <span {...stylex.props(styles.badge)}>{tab.badge}</span>}
+                {tab.badge && (
+                  <span {...stylex.props(styles.badge)}>{tab.badge}</span>
+                )}
               </a>
             </li>
           );

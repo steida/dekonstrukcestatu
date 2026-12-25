@@ -15,7 +15,8 @@ export interface DiagramTab {
   readonly ariaMeta: string;
 }
 
-export const getDiagramTabId = (id: string, tab: DiagramTab): string => `${id}-tab-${tab.key}`;
+export const getDiagramTabId = (id: string, tab: DiagramTab): string =>
+  `${id}-tab-${tab.key}`;
 
 /** The variants of a diagram. Arrows, Home and End move between them. */
 export const DiagramTabs: FC<{
@@ -31,10 +32,14 @@ export const DiagramTabs: FC<{
   const labelId = `${id}-tabs-label`;
   const isPair = tabs.length === 2;
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const handleKeyDown = (
+    e: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
     let next: number;
     if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
-    else if (e.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (e.key === "ArrowLeft")
+      next = (index - 1 + tabs.length) % tabs.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = tabs.length - 1;
     else return;
@@ -76,20 +81,33 @@ export const DiagramTabs: FC<{
               aria-controls={panelId}
               aria-label={`${tab.shortNum} ${tab.tabLabel}, ${tab.ariaMeta}`}
               data-grid="diagram-tab"
-              {...stylex.props(styles.tab, isActive ? styles.tabActive : styles.tabIdle)}
+              {...stylex.props(
+                styles.tab,
+                isActive ? styles.tabActive : styles.tabIdle,
+              )}
               onClick={() => onSelect(index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
             >
-              <span {...stylex.props(styles.num, isActive && styles.numActive)} aria-hidden="true">
+              <span
+                {...stylex.props(styles.num, isActive && styles.numActive)}
+                aria-hidden="true"
+              >
                 {tab.shortNum}
               </span>
               <span {...stylex.props(styles.body)} aria-hidden="true">
-                <span {...stylex.props(styles.title, isActive && selected.underline)}>
+                <span
+                  {...stylex.props(
+                    styles.title,
+                    isActive && selected.underline,
+                  )}
+                >
                   <Cz>{tab.tabLabel}</Cz>
                 </span>
                 <span {...stylex.props(styles.meta)}>
                   <span {...stylex.props(text.nowrap)}>{tab.tabMeta[0]}</span>
-                  <span {...stylex.props(text.nowrap, styles.metaSecond)}>{tab.tabMeta[1]}</span>
+                  <span {...stylex.props(text.nowrap, styles.metaSecond)}>
+                    {tab.tabMeta[1]}
+                  </span>
                 </span>
               </span>
             </button>

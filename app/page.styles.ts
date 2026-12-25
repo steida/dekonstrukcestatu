@@ -1,5 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, fonts, media, rules, sizes, supports } from "@/styles/tokens.stylex";
+import {
+  colors,
+  fonts,
+  media,
+  rules,
+  sizes,
+  supports,
+} from "@/styles/tokens.stylex";
 
 const darkScheme = "@media (prefers-color-scheme: dark)";
 const inDarkTheme = ":is(.dark *)";
@@ -199,7 +206,10 @@ export const hero = stylex.create({
     width: "200%",
     maxWidth: "none",
     height: "100%",
-    translate: stylex.firstThatWorks("random(--ds-hero-pose, -50%, 0%, 50%) 0", "0% 0"),
+    translate: stylex.firstThatWorks(
+      "random(--ds-hero-pose, -50%, 0%, 50%) 0",
+      "0% 0",
+    ),
   },
 });
 
@@ -495,7 +505,10 @@ export const card = stylex.create({
       },
     },
     overflow: "hidden",
-    borderTopWidth: { default: 0, [media.belowLg]: { [media.printOrForcedColors]: "1px" } },
+    borderTopWidth: {
+      default: 0,
+      [media.belowLg]: { [media.printOrForcedColors]: "1px" },
+    },
     borderTopStyle: "solid",
     borderTopColor: colors["--border"],
     gridColumn: {
@@ -506,7 +519,10 @@ export const card = stylex.create({
       default: null,
       [media.lg]: "1 / span 2",
     },
-    borderLeftWidth: { default: 0, [media.lg]: { [media.printOrForcedColors]: "1px" } },
+    borderLeftWidth: {
+      default: 0,
+      [media.lg]: { [media.printOrForcedColors]: "1px" },
+    },
     borderLeftStyle: "solid",
     borderLeftColor: colors["--border"],
   },
@@ -625,7 +641,10 @@ export const links = stylex.create({
     borderLeftWidth: { default: 0, [media.md]: "1px" },
     borderLeftStyle: "solid",
     borderLeftColor: colors["--border"],
-    borderTopWidth: { default: 0, [media.belowMd]: { [media.printOrForcedColors]: "1px" } },
+    borderTopWidth: {
+      default: 0,
+      [media.belowMd]: { [media.printOrForcedColors]: "1px" },
+    },
     borderTopStyle: "solid",
     borderTopColor: colors["--border"],
   },

@@ -120,7 +120,8 @@ const styles = stylex.create({
   },
 });
 
-const SHORT_CAPTION_BIO = "Zakladatel a autor nezávislého think-tanku Dekonstrukce státu.";
+const SHORT_CAPTION_BIO =
+  "Zakladatel a autor nezávislého think-tanku Dekonstrukce státu.";
 
 const CONFERENCE_BIO =
   "Daniel Steigerwald je zakladatel a autor nezávislého think-tanku Dekonstrukce státu, zaměřeného na obnovu vlastnictví a zjednodušování státu. Vystudoval ekonomii a přes dvacet let působí jako programátor (mj. vyvíjí local-first platformu Evolu).";
@@ -189,11 +190,19 @@ export default function OAutoroviPage() {
       <PageHeader
         eyebrow={<>O autorovi · Press &amp; Speaker Kit</>}
         title="Daniel Steigerwald"
-        lead={<>Zakladatel a autor nezávislého think&#8209;tanku Dekonstrukce státu.</>}
+        lead={
+          <>
+            Zakladatel a autor nezávislého think&#8209;tanku Dekonstrukce státu.
+          </>
+        }
       >
         <div {...stylex.props(styles.portraits)}>
           {AUTHOR_TRIPTYCH.map((panel) => (
-            <div key={panel.src} data-grid="triptych__item" {...stylex.props(styles.portrait)}>
+            <div
+              key={panel.src}
+              data-grid="triptych__item"
+              {...stylex.props(styles.portrait)}
+            >
               <Image
                 src={panel.src}
                 alt={panel.alt}
@@ -210,38 +219,47 @@ export default function OAutoroviPage() {
       {/* Main narrative */}
       <section {...stylex.props(layout.narrow, layout.narrowLeft)}>
         <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
-          <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100% nezávislý
-          think&#8209;tank. Neberu žádné peníze od státu – žádné dotace, veřejné granty ani státní
-          zakázky. Žiju z vlastní práce a dobrovolné podpory. Díky tomu si mohu dovolit pojmenovat
-          zbytečnou složitost, nefunkční motivace a metodické chyby bez ohledu na to, z jakého
-          politického tábora přicházejí.
+          <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100%
+          nezávislý think&#8209;tank. Neberu žádné peníze od státu – žádné
+          dotace, veřejné granty ani státní zakázky. Žiju z vlastní práce a
+          dobrovolné podpory. Díky tomu si mohu dovolit pojmenovat zbytečnou
+          složitost, nefunkční motivace a metodické chyby bez ohledu na to, z
+          jakého politického tábora přicházejí.
         </p>
         <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
-          Vystudoval jsem ekonomii a více než dvacet let pracuji jako programátor. Dnes vyvíjím
-          local-first open-source platformu{" "}
+          Vystudoval jsem ekonomii a více než dvacet let pracuji jako
+          programátor. Dnes vyvíjím local-first open-source platformu{" "}
           <ExternalLink href="https://www.evolu.dev/" style={link.base}>
             Evolu
           </ExternalLink>
-          , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu. Časem mi došlo, že moji
-          práci v obou oborech spojuje jediná věc – <strong>obnova vlastnictví</strong>, tedy jak
-          lidem vrátit to, co by mělo být jejich: <strong>peníze</strong> (Bitcoin),{" "}
-          <strong>software a data</strong> (Evolu) a <strong>stát</strong> (Dekonstrukce státu). Ten
-          dnes lidem nepatří, ačkoliv by podle Ústavy patřit měl.
+          , kde uživatel svá data fyzicky vlastní bez závislosti na cloudu.
+          Časem mi došlo, že moji práci v obou oborech spojuje jediná věc –{" "}
+          <strong>obnova vlastnictví</strong>, tedy jak lidem vrátit to, co by
+          mělo být jejich: <strong>peníze</strong> (Bitcoin),{" "}
+          <strong>software a data</strong> (Evolu) a <strong>stát</strong>{" "}
+          (Dekonstrukce státu). Ten dnes lidem nepatří, ačkoliv by podle Ústavy
+          patřit měl.
         </p>
         <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
-          Vývoj softwaru mě naučil, že největším nepřítelem každého systému je zbytečná složitost.
-          Každý řádek navíc zvyšuje cenu údržby a plodí chyby, které se navzájem násobí. Přesně
-          totéž se stalo daňovým zákonům, potažmo celému státu. Pak také, že je obrovský rozdíl mezi
-          krásnou teorií nebo technologickým demem a řešením, které škáluje ve velkém.
+          Vývoj softwaru mě naučil, že největším nepřítelem každého systému je
+          zbytečná složitost. Každý řádek navíc zvyšuje cenu údržby a plodí
+          chyby, které se navzájem násobí. Přesně totéž se stalo daňovým
+          zákonům, potažmo celému státu. Pak také, že je obrovský rozdíl mezi
+          krásnou teorií nebo technologickým demem a řešením, které škáluje ve
+          velkém.
         </p>
         <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
-          Proto místo neškálovatelných utopií i dalších záplat na stovky stran hledám konkrétní,
-          civilizované kroky: čím začít a jak složitost státu ubírat vrstvu po vrstvě – od{" "}
+          Proto místo neškálovatelných utopií i dalších záplat na stovky stran
+          hledám konkrétní, civilizované kroky: čím začít a jak složitost státu
+          ubírat vrstvu po vrstvě – od{" "}
           <a href="/danova-reforma" {...stylex.props(link.base)}>
             daňové reformy na dvě pohlednice
           </a>{" "}
           přes{" "}
-          <a href="/blog/zjednodusovaci-a-komplikatori" {...stylex.props(link.base)}>
+          <a
+            href="/blog/zjednodusovaci-a-komplikatori"
+            {...stylex.props(link.base)}
+          >
             forenzní pitvy komplikátorů
           </a>{" "}
           až po postupnou dekonstrukci státních agend.
@@ -256,9 +274,10 @@ export default function OAutoroviPage() {
             Zdroje, metodika a opravy
           </p>
           <p {...stylex.props(text.body, tile.calloutParagraph)}>
-            Analýzy a fact-checky vycházejí především z primárních PDF a dat Eurostatu / DG TAXUD,
-            OECD a MF ČR; sekundární zdroje (např. Tax Foundation) jsou vždy výslovně uvedeny u
-            konkrétního údaje. Kompletní zdrojové texty jsou veřejně na{" "}
+            Analýzy a fact-checky vycházejí především z primárních PDF a dat
+            Eurostatu / DG TAXUD, OECD a MF ČR; sekundární zdroje (např. Tax
+            Foundation) jsou vždy výslovně uvedeny u konkrétního údaje.
+            Kompletní zdrojové texty jsou veřejně na{" "}
             <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu"
               style={[link.base, link.ink]}
@@ -273,7 +292,10 @@ export default function OAutoroviPage() {
               GitHub Issue
             </ExternalLink>{" "}
             nebo napište na{" "}
-            <a href="mailto:info@dekonstrukcestatu.cz" {...stylex.props(link.base, link.mono)}>
+            <a
+              href="mailto:info@dekonstrukcestatu.cz"
+              {...stylex.props(link.base, link.mono)}
+            >
               info@
               <wbr />
               dekonstrukcestatu.cz
@@ -284,7 +306,10 @@ export default function OAutoroviPage() {
       </section>
 
       {/* Press / Speaker Kit */}
-      <section id="press-kit" {...stylex.props(layout.section, layout.sectionStrong)}>
+      <section
+        id="press-kit"
+        {...stylex.props(layout.section, layout.sectionStrong)}
+      >
         <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
           Press &amp; Speaker Kit
         </p>
@@ -293,7 +318,10 @@ export default function OAutoroviPage() {
         </h2>
         <p {...stylex.props(text.body)}>
           Ozvěte se mi na{" "}
-          <a href="mailto:info@dekonstrukcestatu.cz" {...stylex.props(link.base, link.mono)}>
+          <a
+            href="mailto:info@dekonstrukcestatu.cz"
+            {...stylex.props(link.base, link.mono)}
+          >
             info@
             <wbr />
             dekonstrukcestatu.cz
@@ -319,10 +347,14 @@ export default function OAutoroviPage() {
           <ol {...stylex.props(list.stream, list.streamNoTop)}>
             {SPEAKING_TOPICS.map((topic) => (
               <li key={topic.code} {...stylex.props(list.numberedItem)}>
-                <span {...stylex.props(text.bl, list.numberedItemNum)}>{topic.code}</span>
+                <span {...stylex.props(text.bl, list.numberedItemNum)}>
+                  {topic.code}
+                </span>
                 <div {...stylex.props(list.numberedItemBody)}>
                   <h4 {...stylex.props(text.h3)}>{topic.title}</h4>
-                  <p {...stylex.props(text.body, list.numberedItemText)}>{topic.desc}</p>
+                  <p {...stylex.props(text.body, list.numberedItemText)}>
+                    {topic.desc}
+                  </p>
                 </div>
               </li>
             ))}
@@ -332,7 +364,10 @@ export default function OAutoroviPage() {
         {/* Copyable bios */}
         <div {...stylex.props(styles.bios)}>
           <div data-grid="press-card" {...stylex.props(tile.box)}>
-            <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+            <p
+              data-grid="eyebrow"
+              {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+            >
               Jednořádkový titulek (TV / podcast)
             </p>
             <p {...stylex.props(text.body, text.bodyInk)}>
@@ -343,7 +378,10 @@ export default function OAutoroviPage() {
           </div>
 
           <div data-grid="press-card" {...stylex.props(tile.box)}>
-            <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+            <p
+              data-grid="eyebrow"
+              {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+            >
               Krátké bio na konferenci (~30 slov)
             </p>
             <p {...stylex.props(text.body, text.bodyInk)}>
@@ -357,8 +395,14 @@ export default function OAutoroviPage() {
         {/* Press photo download */}
         <div data-grid="press-photo" {...stylex.props(tile.box, styles.photo)}>
           <div {...stylex.props(styles.photoLead)}>
-            <picture data-grid="press-photo__picture" {...stylex.props(styles.photoPicture)}>
-              <source srcSet="/images/daniel-steigerwald-180.webp" type="image/webp" />
+            <picture
+              data-grid="press-photo__picture"
+              {...stylex.props(styles.photoPicture)}
+            >
+              <source
+                srcSet="/images/daniel-steigerwald-180.webp"
+                type="image/webp"
+              />
               <img
                 src="/images/daniel-steigerwald.jpg"
                 alt="Portrétní fotografie Daniela Steigerwalda pro média"
@@ -369,7 +413,10 @@ export default function OAutoroviPage() {
               />
             </picture>
             <div>
-              <span data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+              <span
+                data-grid="eyebrow"
+                {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+              >
                 Portrétní fotografie (Press Kit)
               </span>
               <p {...stylex.props(text.h4, text.headingAfterMeta)}>
@@ -397,14 +444,21 @@ export default function OAutoroviPage() {
         <div data-grid="contacts" {...stylex.props(tile.box, styles.contacts)}>
           <h3
             data-grid="eyebrow"
-            {...stylex.props(text.eyebrow, text.eyebrowMuted, text.eyebrowHeading)}
+            {...stylex.props(
+              text.eyebrow,
+              text.eyebrowMuted,
+              text.eyebrowHeading,
+            )}
           >
             Přímé kontakty a odkazy
           </h3>
           <ul {...stylex.props(styles.contactsList)}>
             <li {...stylex.props(text.small)}>
               <span {...stylex.props(styles.contactLabel)}>E-mail: </span>
-              <a href="mailto:info@dekonstrukcestatu.cz" {...stylex.props(link.listItem)}>
+              <a
+                href="mailto:info@dekonstrukcestatu.cz"
+                {...stylex.props(link.listItem)}
+              >
                 info@
                 <wbr />
                 dekonstrukcestatu.cz
@@ -413,17 +467,28 @@ export default function OAutoroviPage() {
             <li {...stylex.props(text.small)}>
               <span {...stylex.props(styles.contactLabel)}>X: </span>
               <span {...stylex.props(text.nowrapMd)}>
-                <ExternalLink href="https://x.com/dekonstrukcecz" style={link.listItem}>
+                <ExternalLink
+                  href="https://x.com/dekonstrukcecz"
+                  style={link.listItem}
+                >
                   @dekonstrukcecz
                 </ExternalLink>
-                <span {...stylex.props(styles.contactLabel)}> (think&#8209;tank)</span>
+                <span {...stylex.props(styles.contactLabel)}>
+                  {" "}
+                  (think&#8209;tank)
+                </span>
               </span>
               <span {...stylex.props(styles.contactLabel)}> · </span>
               <span {...stylex.props(text.nowrap)}>
-                <ExternalLink href="https://x.com/steidacz" style={link.listItem}>
+                <ExternalLink
+                  href="https://x.com/steidacz"
+                  style={link.listItem}
+                >
                   @steidacz
                 </ExternalLink>
-                <span {...stylex.props(styles.contactLabel)}>&#160;(autor)</span>
+                <span {...stylex.props(styles.contactLabel)}>
+                  &#160;(autor)
+                </span>
               </span>
             </li>
             <li {...stylex.props(text.small)}>
@@ -436,7 +501,9 @@ export default function OAutoroviPage() {
               </ExternalLink>
             </li>
             <li {...stylex.props(text.small)}>
-              <span {...stylex.props(styles.contactLabel)}>Kniha (Startovač): </span>
+              <span {...stylex.props(styles.contactLabel)}>
+                Kniha (Startovač):{" "}
+              </span>
               <ExternalLink
                 href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
                 style={link.listItem}
@@ -445,13 +512,17 @@ export default function OAutoroviPage() {
               </ExternalLink>
             </li>
             <li {...stylex.props(text.small)}>
-              <span {...stylex.props(styles.contactLabel)}>Open-source projekt: </span>
+              <span {...stylex.props(styles.contactLabel)}>
+                Open-source projekt:{" "}
+              </span>
               <ExternalLink href="https://www.evolu.dev/" style={link.listItem}>
                 evolu.dev
               </ExternalLink>
             </li>
             <li {...stylex.props(text.small)}>
-              <span {...stylex.props(styles.contactLabel)}>Podpora výzkumu: </span>
+              <span {...stylex.props(styles.contactLabel)}>
+                Podpora výzkumu:{" "}
+              </span>
               <a href="/podpora" {...stylex.props(link.listItem)}>
                 {BANK_ACCOUNT}
               </a>

@@ -41,11 +41,15 @@ export default function VyzkumIndexPage() {
         style={layout.pageHeadBeforeList}
         lead={
           <>
-            Pět odborných studií, které jdou za rámec úvodního článku: přesná mechanika a okrajové
-            případy, zkušenosti ze světa, makroekonomické propočty pro Českou republiku v rámci EU,
-            nejsilnější verze kritiky a analýza DPH v mezinárodním obchodě. Živý model pro Česko
-            2026 se všemi sedmi čísly a dopady na domácnosti najdete v{" "}
-            <a href="/danova-reforma/implementace#kalkulacka" {...stylex.props(link.base)}>
+            Pět odborných studií, které jdou za rámec úvodního článku: přesná
+            mechanika a okrajové případy, zkušenosti ze světa, makroekonomické
+            propočty pro Českou republiku v rámci EU, nejsilnější verze kritiky
+            a analýza DPH v mezinárodním obchodě. Živý model pro Česko 2026 se
+            všemi sedmi čísly a dopady na domácnosti najdete v{" "}
+            <a
+              href="/danova-reforma/implementace#kalkulacka"
+              {...stylex.props(link.base)}
+            >
               interaktivní kalkulačce
             </a>
             .
@@ -56,7 +60,9 @@ export default function VyzkumIndexPage() {
       <ol {...stylex.props(list.stream, list.streamNoTop)}>
         {VYZKUM_HR_STUDIES.map((study) => (
           <li key={study.slug} {...stylex.props(list.numberedItem)}>
-            <div {...stylex.props(text.bl, list.numberedItemNum, styles.studyCode)}>
+            <div
+              {...stylex.props(text.bl, list.numberedItemNum, styles.studyCode)}
+            >
               {study.code}
             </div>
             <article {...stylex.props(list.numberedItemBody)}>
@@ -69,7 +75,10 @@ export default function VyzkumIndexPage() {
                 <Cz>{study.description}</Cz>
               </p>
               <div {...stylex.props(list.streamLinks)}>
-                <a href={study.url} {...stylex.props(text.bl, text.blLink, link.primary)}>
+                <a
+                  href={study.url}
+                  {...stylex.props(text.bl, text.blLink, link.primary)}
+                >
                   Číst studii&#160;<span aria-hidden="true">→</span>
                 </a>
               </div>

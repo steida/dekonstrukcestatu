@@ -1,5 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, fonts, media, rules, sizes, supports } from "@/styles/tokens.stylex";
+import {
+  colors,
+  fonts,
+  media,
+  rules,
+  sizes,
+  supports,
+} from "@/styles/tokens.stylex";
 
 /** An item with a rule above, except for the first one. */
 const ruledItem = {
@@ -11,7 +18,10 @@ const ruledItem = {
       ":not(:first-child)": "none",
     },
   },
-  borderTopWidth: { default: 0, [media.printOrForcedColors]: { ":not(:first-child)": "1px" } },
+  borderTopWidth: {
+    default: 0,
+    [media.printOrForcedColors]: { ":not(:first-child)": "1px" },
+  },
   borderTopStyle: "solid",
   borderTopColor: colors["--border"],
 } as const;

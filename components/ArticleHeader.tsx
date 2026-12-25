@@ -50,7 +50,8 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
   essay = false,
 }) => {
   // `DocRevisions` below the text.
-  const revisionsHref = getRevisionsForUrl(url).length > 0 ? "#zmeny" : undefined;
+  const revisionsHref =
+    getRevisionsForUrl(url).length > 0 ? "#zmeny" : undefined;
   const showUpdated = Boolean(modifiedIsoDate && modifiedIsoDate > isoDate);
 
   const restItems: { key: string; node: ReactNode }[] = [
@@ -68,12 +69,16 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
             node: revisionsHref ? (
               <a href={revisionsHref} {...stylex.props(meta.link)}>
                 aktualizováno{" "}
-                <time dateTime={modifiedIsoDate}>{formatCzechDate(modifiedIsoDate)}</time>
+                <time dateTime={modifiedIsoDate}>
+                  {formatCzechDate(modifiedIsoDate)}
+                </time>
               </a>
             ) : (
               <span>
                 aktualizováno{" "}
-                <time dateTime={modifiedIsoDate}>{formatCzechDate(modifiedIsoDate)}</time>
+                <time dateTime={modifiedIsoDate}>
+                  {formatCzechDate(modifiedIsoDate)}
+                </time>
               </span>
             ),
           },
@@ -107,7 +112,13 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
   ];
 
   return (
-    <header {...stylex.props(ruled.underStrong, styles.root, essay && styles.rootEssay)}>
+    <header
+      {...stylex.props(
+        ruled.underStrong,
+        styles.root,
+        essay && styles.rootEssay,
+      )}
+    >
       <div data-grid="meta" {...stylex.props(text.meta, text.metaSplit)}>
         <span {...stylex.props(text.metaPart, text.metaAccent)}>
           <Cz>{rubric}</Cz>
@@ -122,7 +133,9 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
                 <>
                   {/* The visual "/" is hidden from screen readers, so they
                       get a comma instead of words running together. */}
-                  <span {...stylex.props(text.srOnly, meta.spokenComma)}>, </span>
+                  <span {...stylex.props(text.srOnly, meta.spokenComma)}>
+                    ,{" "}
+                  </span>
                   <span aria-hidden="true" {...stylex.props(meta.separator)}>
                     /
                   </span>

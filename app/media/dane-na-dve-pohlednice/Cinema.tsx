@@ -31,13 +31,21 @@ const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 
 const bareButton = [button.reset, styles.bareButton];
 const filmUnderline = [hover.underline, styles.underlineOffset];
-const barButton = [bareButton, styles.barButton, filmUnderline, styles.pressable];
+const barButton = [
+  bareButton,
+  styles.barButton,
+  filmUnderline,
+  styles.pressable,
+];
 
 const SEEK_STEP = 5;
 const SEEK_PAGE_STEP = 15;
 
 function isAtEnd(video: HTMLVideoElement) {
-  return (video.duration > 0 && video.currentTime >= video.duration - 0.05) || video.ended;
+  return (
+    (video.duration > 0 && video.currentTime >= video.duration - 0.05) ||
+    video.ended
+  );
 }
 
 type IosVideoElement = HTMLVideoElement & {
@@ -66,7 +74,8 @@ async function toggleFullscreen(movie: HTMLVideoElement) {
   const ios = movie as IosVideoElement;
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else if (ios.webkitDisplayingFullscreen && ios.webkitExitFullscreen) ios.webkitExitFullscreen();
+    else if (ios.webkitDisplayingFullscreen && ios.webkitExitFullscreen)
+      ios.webkitExitFullscreen();
     else if (screen?.requestFullscreen && document.fullscreenEnabled)
       await screen.requestFullscreen();
     else if (ios.webkitEnterFullscreen) ios.webkitEnterFullscreen();
@@ -157,7 +166,8 @@ function Controls({
       toggle();
     };
     const seekBy = (delta: number) => {
-      const base = movie.readyState >= 1 ? movie.currentTime : latestTimeRef.current;
+      const base =
+        movie.readyState >= 1 ? movie.currentTime : latestTimeRef.current;
       const clamped = Math.max(0, Math.min(duration, base + delta));
       latestTimeRef.current = clamped;
       try {
@@ -172,8 +182,10 @@ function Controls({
       if (target?.isContentEditable) return false;
       const tag = target?.tagName;
       if (tag === "TEXTAREA" || tag === "SELECT") return false;
-      const isRange = tag === "INPUT" && (target as HTMLInputElement).type === "range";
-      if (target?.closest("button, a") || (tag === "INPUT" && !isRange)) return false;
+      const isRange =
+        tag === "INPUT" && (target as HTMLInputElement).type === "range";
+      if (target?.closest("button, a") || (tag === "INPUT" && !isRange))
+        return false;
       return true;
     };
     const onSpaceSuppress = (event: KeyboardEvent) => {
@@ -188,7 +200,8 @@ function Controls({
       if (target?.isContentEditable) return;
       const tag = target?.tagName;
       if (tag === "TEXTAREA" || tag === "SELECT") return;
-      const isRange = tag === "INPUT" && (target as HTMLInputElement).type === "range";
+      const isRange =
+        tag === "INPUT" && (target as HTMLInputElement).type === "range";
       if (tag === "INPUT" && !isRange) return;
 
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -269,7 +282,11 @@ function Controls({
 
   return (
     <>
-      <div role="group" aria-label="Ovládání projekce" {...stylex.props(styles.controls)}>
+      <div
+        role="group"
+        aria-label="Ovládání projekce"
+        {...stylex.props(styles.controls)}
+      >
         <button
           type="button"
           data-primary
@@ -294,7 +311,9 @@ function Controls({
             aria-hidden="true"
             {...stylex.props(styles.controlIcon)}
           >
-            <path d={paused ? "M4 2L18 10L4 18Z" : "M4 3H8V17H4ZM12 3H16V17H12Z"} />
+            <path
+              d={paused ? "M4 2L18 10L4 18Z" : "M4 3H8V17H4ZM12 3H16V17H12Z"}
+            />
           </svg>
         </button>
         <input
@@ -378,7 +397,13 @@ function Controls({
             {...stylex.props(styles.controlIcon)}
           >
             <path d="M3 9H7L12 5V19L7 15H3Z" />
-            <path d={muted ? "M16 9L22 15M16 15L22 9" : "M15 8Q19 12 15 16M18 5Q25 12 18 19"} />
+            <path
+              d={
+                muted
+                  ? "M16 9L22 15M16 15L22 9"
+                  : "M15 8Q19 12 15 16M18 5Q25 12 18 19"
+              }
+            />
           </svg>
         </button>
         <button
@@ -416,9 +441,19 @@ function Controls({
           </span>
           <a
             href={current.article.href}
-            {...stylex.props(styles.article, filmUnderline, styles.pressable, styles.goldFocus)}
+            {...stylex.props(
+              styles.article,
+              filmUnderline,
+              styles.pressable,
+              styles.goldFocus,
+            )}
             onClick={(event) => {
-              if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+              if (
+                !event.metaKey &&
+                !event.ctrlKey &&
+                !event.altKey &&
+                !event.shiftKey
+              ) {
                 void leaveFullscreen(movieRef.current);
               }
             }}
@@ -461,17 +496,20 @@ export function Cinema({
   const scrubbingRef = useRef(false);
   const exitFullscreenPromiseRef = useRef<Promise<void>>(Promise.resolve());
 
-  const changeView = useCallback((next: View, options?: { focus?: boolean }) => {
-    if (next !== "film") {
-      pendingSeekRef.current = null;
-      scrubbingRef.current = false;
-      setShowCover(false);
-      exitFullscreenPromiseRef.current = leaveFullscreen(programRef.current);
-      programRef.current?.pause();
-    }
-    if (options?.focus ?? true) setFocusSeq((n) => n + 1);
-    setView(next);
-  }, []);
+  const changeView = useCallback(
+    (next: View, options?: { focus?: boolean }) => {
+      if (next !== "film") {
+        pendingSeekRef.current = null;
+        scrubbingRef.current = false;
+        setShowCover(false);
+        exitFullscreenPromiseRef.current = leaveFullscreen(programRef.current);
+        programRef.current?.pause();
+      }
+      if (options?.focus ?? true) setFocusSeq((n) => n + 1);
+      setView(next);
+    },
+    [],
+  );
 
   const finish = useCallback(
     (fromEnded = false) => {
@@ -583,7 +621,8 @@ export function Cinema({
       if (cancelled) return;
       const area = stage.current;
       if (!area) return;
-      if (area.getBoundingClientRect().top < 0) area.scrollIntoView({ block: "start" });
+      if (area.getBoundingClientRect().top < 0)
+        area.scrollIntoView({ block: "start" });
       const target = area.querySelector<HTMLElement>("[data-primary]");
       if (!target) return;
       target.focus({ preventScroll: true });
@@ -605,7 +644,9 @@ export function Cinema({
   // Direct links cue the requested scene. Only a deliberate play action starts sound.
   useEffect(() => {
     const onHash = () => {
-      const match = chapters.find((s) => s.id === window.location.hash.slice(1));
+      const match = chapters.find(
+        (s) => s.id === window.location.hash.slice(1),
+      );
       if (!match && window.location.hash) return;
       pendingSeekRef.current = null;
       scrubbingRef.current = false;
@@ -642,7 +683,10 @@ export function Cinema({
     const target = POSTER_FRAME / FPS;
     if (movie && !movie.error && movie.readyState >= 1) {
       for (let i = 0; i < movie.buffered.length; i++) {
-        if (movie.buffered.start(i) <= target && target < movie.buffered.end(i)) {
+        if (
+          movie.buffered.start(i) <= target &&
+          target < movie.buffered.end(i)
+        ) {
           movie.currentTime = target;
           break;
         }
@@ -681,7 +725,9 @@ export function Cinema({
   }
 
   return (
-    <div className={`${stylex.props(styles.root).className} ${className ?? ""}`}>
+    <div
+      className={`${stylex.props(styles.root).className} ${className ?? ""}`}
+    >
       <article {...stylex.props(styles.hall)}>
         <div ref={stage} {...stylex.props(styles.stage)}>
           {chapters.map((item) => (
@@ -710,7 +756,12 @@ export function Cinema({
                 type="button"
                 data-primary={view === "poster" ? true : undefined}
                 onClick={() => play(selected)}
-                {...stylex.props(bareButton, styles.play, styles.pressable, stylex.defaultMarker())}
+                {...stylex.props(
+                  bareButton,
+                  styles.play,
+                  styles.pressable,
+                  stylex.defaultMarker(),
+                )}
               >
                 <span {...stylex.props(styles.playCircle)}>
                   <svg
@@ -729,13 +780,20 @@ export function Cinema({
                   {selected?.title ?? "Sundat brýle"}
                 </span>
                 <time {...stylex.props(styles.time, styles.playTime)}>
-                  {selected ? "od " + timecode(selected.frame / FPS) : timecode(programSeconds)}
+                  {selected
+                    ? "od " + timecode(selected.frame / FPS)
+                    : timecode(programSeconds)}
                 </time>
               </button>
             </div>
             <a
               href="/media"
-              {...stylex.props(styles.exit, filmUnderline, styles.pressable, styles.goldFocus)}
+              {...stylex.props(
+                styles.exit,
+                filmUnderline,
+                styles.pressable,
+                styles.goldFocus,
+              )}
             >
               <svg
                 viewBox="0 0 24 16"
@@ -755,7 +813,11 @@ export function Cinema({
             data-player
             tabIndex={-1}
             hidden={view !== "film"}
-            {...stylex.props(styles.film, view !== "film" && styles.hidden, stylex.defaultMarker())}
+            {...stylex.props(
+              styles.film,
+              view !== "film" && styles.hidden,
+              stylex.defaultMarker(),
+            )}
           >
             <video
               ref={programRef}
@@ -842,7 +904,12 @@ export function Cinema({
                 Video se nepodařilo spustit.{" "}
                 <button
                   type="button"
-                  onClick={() => play(sceneAt(lastKnownTimeRef.current), lastKnownTimeRef.current)}
+                  onClick={() =>
+                    play(
+                      sceneAt(lastKnownTimeRef.current),
+                      lastKnownTimeRef.current,
+                    )
+                  }
                   {...stylex.props(bareButton, styles.retry)}
                 >
                   Zkusit znovu
@@ -858,7 +925,9 @@ export function Cinema({
               aria-label="Dvě filmové pohlednice"
               {...stylex.props(styles.end)}
             >
-              <h2 {...stylex.props(styles.endTitle)}>Ze zbytku stejná sazba.</h2>
+              <h2 {...stylex.props(styles.endTitle)}>
+                Ze zbytku stejná sazba.
+              </h2>
               <div {...stylex.props(styles.cards)}>
                 <Image
                   unoptimized
@@ -914,10 +983,16 @@ export function Cinema({
                 >
                   Zhasnout
                 </button>
-                <a href="/danova-reforma#reseni-na-dve-pohlednice" {...stylex.props(link.base)}>
+                <a
+                  href="/danova-reforma#reseni-na-dve-pohlednice"
+                  {...stylex.props(link.base)}
+                >
                   Návrh reformy →
                 </a>
-                <a href="/danova-reforma/implementace#kalkulacka" {...stylex.props(link.base)}>
+                <a
+                  href="/danova-reforma/implementace#kalkulacka"
+                  {...stylex.props(link.base)}
+                >
                   Kalkulačka →
                 </a>
               </div>
@@ -930,7 +1005,11 @@ export function Cinema({
             <button type="button" onClick={poster} {...stylex.props(barButton)}>
               ← Na plakát
             </button>
-            <button type="button" onClick={() => play()} {...stylex.props(barButton)}>
+            <button
+              type="button"
+              onClick={() => play()}
+              {...stylex.props(barButton)}
+            >
               Přehrát znovu ↻
             </button>
           </div>
@@ -939,7 +1018,10 @@ export function Cinema({
         <div {...stylex.props(styles.programme)}>
           <nav
             aria-label="Přehrát od vybrané scény"
-            {...stylex.props(styles.scenes, view === "film" && styles.scenesDuringFilm)}
+            {...stylex.props(
+              styles.scenes,
+              view === "film" && styles.scenesDuringFilm,
+            )}
           >
             {chapters.map((item, index) => {
               const isCurrent = view === "film" && playing === item;
@@ -949,7 +1031,8 @@ export function Cinema({
                   href={"#" + item.id}
                   aria-current={isCurrent ? "true" : undefined}
                   onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+                    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)
+                      return;
                     e.preventDefault();
                     play(item);
                   }}
@@ -961,14 +1044,22 @@ export function Cinema({
                     stylex.defaultMarker(),
                   )}
                 >
-                  <span {...stylex.props(styles.still, isCurrent && styles.stillCurrent)}>
+                  <span
+                    {...stylex.props(
+                      styles.still,
+                      isCurrent && styles.stillCurrent,
+                    )}
+                  >
                     <Image
                       unoptimized
                       src={assetsBaseUrl + "/nahledy/" + item.id + ".webp"}
                       alt=""
                       width={600}
                       height={300}
-                      {...stylex.props(styles.stillImage, styles.stillFocus(item.focus + "%"))}
+                      {...stylex.props(
+                        styles.stillImage,
+                        styles.stillFocus(item.focus + "%"),
+                      )}
                     />
                   </span>
                   <span
@@ -983,7 +1074,9 @@ export function Cinema({
                       {numerals[index]}.
                     </em>
                     <span {...stylex.props(styles.sceneTitle)}>
-                      <span {...stylex.props(text.srOnly)}>Přehrát od scény </span>
+                      <span {...stylex.props(text.srOnly)}>
+                        Přehrát od scény{" "}
+                      </span>
                       {item.title}
                     </span>
                     <time {...stylex.props(styles.time, styles.sceneLength)}>
@@ -996,14 +1089,20 @@ export function Cinema({
           </nav>
           <div {...stylex.props(styles.note)}>
             <span {...stylex.props(styles.noteText)}>
-              Satirický sestřih ze záběrů a&nbsp;hudby filmu <i>Až přijde kocour</i> (1963)
+              Satirický sestřih ze záběrů a&nbsp;hudby filmu{" "}
+              <i>Až přijde kocour</i> (1963)
             </span>
             {view === "film" || view === "poster" ? (
               <button
                 type="button"
                 data-player-skip
                 onClick={() => finish(false)}
-                {...stylex.props(bareButton, styles.noteAction, filmUnderline, styles.pressable)}
+                {...stylex.props(
+                  bareButton,
+                  styles.noteAction,
+                  filmUnderline,
+                  styles.pressable,
+                )}
               >
                 Dvě pohlednice →
               </button>

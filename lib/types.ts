@@ -70,7 +70,8 @@ export function parseOrThrow<T extends TypeNode>(
 
 const YEAR_MONTH_RE = /^\d{4}-\d{2}$/;
 const ISO_YEAR_RE = /^\d{4}$/;
-const ISO_TIMESTAMP_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-])(\d{2}):(\d{2})$/;
+const ISO_TIMESTAMP_RE =
+  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-])(\d{2}):(\d{2})$/;
 
 export interface YearMonthIsoError extends TypeError<"YearMonthIso"> {
   readonly value: string;
@@ -84,7 +85,8 @@ export const YearMonthIso = brand(
     YEAR_MONTH_RE.test(value) && PlainDateIso.is(`${value}-01`)
       ? ok()
       : err<YearMonthIsoError>({ type: "YearMonthIso", value }),
-  (error) => `Hodnota "${error.value}" není platný kalendářní měsíc ve formátu YYYY-MM.`,
+  (error) =>
+    `Hodnota "${error.value}" není platný kalendářní měsíc ve formátu YYYY-MM.`,
 );
 export type YearMonthIso = typeof YearMonthIso.Output;
 
@@ -152,8 +154,12 @@ export const IsoTimestamp = brand(
 export type IsoTimestamp = typeof IsoTimestamp.Output;
 
 /** Převede {@link IsoTimestamp} nebo {@link PlainDateIso} na {@link IsoTimestamp} (výchozí 12:00 CET `+01:00`). */
-export function toIsoTimestamp(value: IsoTimestamp | PlainDateIso): IsoTimestamp {
-  return IsoTimestamp.is(value) ? value : IsoTimestamp.orThrow(`${value}T12:00:00+01:00`);
+export function toIsoTimestamp(
+  value: IsoTimestamp | PlainDateIso,
+): IsoTimestamp {
+  return IsoTimestamp.is(value)
+    ? value
+    : IsoTimestamp.orThrow(`${value}T12:00:00+01:00`);
 }
 
 // ============================================================================
@@ -161,7 +167,8 @@ export function toIsoTimestamp(value: IsoTimestamp | PlainDateIso): IsoTimestamp
 // ============================================================================
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const SITE_PATH_RE = /^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*)?$/;
+const SITE_PATH_RE =
+  /^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*)?$/;
 const SITE_ASSET_PATH_RE =
   /^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|jpe?g|webp|svg|avif)$/;
 const ANCHOR_ID_RE = /^[A-Za-z0-9_-]+$/;
@@ -199,7 +206,8 @@ export interface SlugError extends TypeError<"Slug"> {
 export const Slug = brand(
   "Slug",
   maxLength(100)(String),
-  (value) => (SLUG_RE.test(value) ? ok() : err<SlugError>({ type: "Slug", value })),
+  (value) =>
+    SLUG_RE.test(value) ? ok() : err<SlugError>({ type: "Slug", value }),
   (error) => `Hodnota "${error.value}" není platný ASCII kebab-case slug.`,
 );
 export type Slug = typeof Slug.Output;
@@ -222,7 +230,10 @@ export interface SitePathError extends TypeError<"SitePath"> {
 export const SitePath = brand(
   "SitePath",
   maxLength(200)(String),
-  (value) => (SITE_PATH_RE.test(value) ? ok() : err<SitePathError>({ type: "SitePath", value })),
+  (value) =>
+    SITE_PATH_RE.test(value)
+      ? ok()
+      : err<SitePathError>({ type: "SitePath", value }),
   (error) =>
     `Hodnota "${error.value}" není platná interní cesta webu (začíná "/", bez "#", "?" a koncového "/").`,
 );
@@ -240,7 +251,8 @@ export const SiteAssetPath = brand(
     SITE_ASSET_PATH_RE.test(value)
       ? ok()
       : err<SiteAssetPathError>({ type: "SiteAssetPath", value }),
-  (error) => `Hodnota "${error.value}" není platná interní cesta obrázku (např. "/images/og.png").`,
+  (error) =>
+    `Hodnota "${error.value}" není platná interní cesta obrázku (např. "/images/og.png").`,
 );
 export type SiteAssetPath = typeof SiteAssetPath.Output;
 
@@ -256,7 +268,8 @@ export const AnchorId = brand(
     ANCHOR_ID_RE.test(value) && !value.includes("--")
       ? ok()
       : err<AnchorIdError>({ type: "AnchorId", value }),
-  (error) => `Hodnota "${error.value}" není platné HTML id bez "#" ([A-Za-z0-9_-] bez "--").`,
+  (error) =>
+    `Hodnota "${error.value}" není platné HTML id bez "#" ([A-Za-z0-9_-] bez "--").`,
 );
 export type AnchorId = typeof AnchorId.Output;
 
@@ -273,11 +286,13 @@ export const SiteAnchorPath = brand(
     if (hashIdx === -1 || value.indexOf("#", hashIdx + 1) !== -1) {
       return err<SiteAnchorPathError>({ type: "SiteAnchorPath", value });
     }
-    return SitePath.is(value.slice(0, hashIdx)) && AnchorId.is(value.slice(hashIdx + 1))
+    return SitePath.is(value.slice(0, hashIdx)) &&
+      AnchorId.is(value.slice(hashIdx + 1))
       ? ok()
       : err<SiteAnchorPathError>({ type: "SiteAnchorPath", value });
   },
-  (error) => `Hodnota "${error.value}" není platná interní cesta s kotvou (SitePath#AnchorId).`,
+  (error) =>
+    `Hodnota "${error.value}" není platná interní cesta s kotvou (SitePath#AnchorId).`,
 );
 export type SiteAnchorPath = typeof SiteAnchorPath.Output;
 
@@ -332,8 +347,12 @@ export interface Bcp47LangError extends TypeError<"Bcp47Lang"> {
 export const Bcp47Lang = brand(
   "Bcp47Lang",
   maxLength(35)(NonEmptyTrimmedString),
-  (value) => (isValidBcp47Lang(value) ? ok() : err<Bcp47LangError>({ type: "Bcp47Lang", value })),
-  (error) => `Hodnota "${error.value}" není platný BCP-47 kód jazyka (např. "en", "cs").`,
+  (value) =>
+    isValidBcp47Lang(value)
+      ? ok()
+      : err<Bcp47LangError>({ type: "Bcp47Lang", value }),
+  (error) =>
+    `Hodnota "${error.value}" není platný BCP-47 kód jazyka (např. "en", "cs").`,
 );
 export type Bcp47Lang = typeof Bcp47Lang.Output;
 

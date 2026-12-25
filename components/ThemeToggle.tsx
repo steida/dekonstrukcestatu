@@ -20,7 +20,8 @@ const styles = stylex.create({
     borderStyle: "solid",
     background: "transparent",
     cursor: "pointer",
-    transition: "background-color 150ms ease, color 150ms ease, border-color 150ms ease",
+    transition:
+      "background-color 150ms ease, color 150ms ease, border-color 150ms ease",
     backgroundColor: {
       default: null,
       ":active": colors["--surface"],
@@ -52,7 +53,11 @@ const getServerMounted = () => false;
 
 export const ThemeToggle: FC = () => {
   const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(emptySubscribe, getClientMounted, getServerMounted);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    getClientMounted,
+    getServerMounted,
+  );
 
   const isDark = mounted && resolvedTheme === "dark";
   const otherTheme = resolvedTheme === "dark" ? "light" : "dark";

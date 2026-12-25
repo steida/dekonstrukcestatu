@@ -6,5 +6,11 @@ import { buildDocMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildDocMetadata(SPRAVEDLIVE_DANE_DOC);
 
 export default function BlogSpravedliveDanePage() {
-  return <BlogArticle doc={SPRAVEDLIVE_DANE_DOC} rubric="Blog · Esej" contents={false} />;
+  return (
+    <BlogArticle
+      doc={SPRAVEDLIVE_DANE_DOC}
+      rubric="Blog · Esej"
+      contents={false}
+    />
+  );
 }

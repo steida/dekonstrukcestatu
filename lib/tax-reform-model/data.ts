@@ -95,7 +95,8 @@ export const HEALTH_DISJOINT_GROUPS_2026 = {
       DEMOGRAPHY_2026.oldAgePensionersTotal -
       (DEMOGRAPHY_2026.nonWorkingStudents +
         DEMOGRAPHY_2026.otherNonWorkingAdults +
-        (DEMOGRAPHY_2026.pensionersTotal - DEMOGRAPHY_2026.oldAgePensionersTotal)),
+        (DEMOGRAPHY_2026.pensionersTotal -
+          DEMOGRAPHY_2026.oldAgePensionersTotal)),
   ),
 } as const;
 
@@ -136,7 +137,9 @@ const TODAY_ROW2_HEALTH_DIRECT_MLD = REVENUES_CASH_2026.healthPayersMld;
 /** Zaokrouhlený modelový rozpad z celkových důchodových výdajů ~740 mld. Kč (schválený rozpočet MF 2026 FIN 1-12 OSS § 4111 má 622,85 mld. vč. 0,42 mld. poštovného a výplat do zahraničí, samotné dávky 622,43 mld., a § 4112–4117 invalidní/pozůstalostní 116,72 mld.; nový důchod v Řádku 3 model rozděluje výhradně 2,396 mil. tuzemským příjemcům, zatímco již přiznané zahraniční nároky spadají do přechodového doběhu dle nařízení (ES) č. 883/2004). */
 const TODAY_ROW3_OLD_AGE_PENSIONS_MLD = 621.0;
 const TODAY_ROW1_BUDGET_MLD = round2(
-  TOTAL_CASH_GFS_MLD - TODAY_ROW2_HEALTH_DIRECT_MLD - TODAY_ROW3_OLD_AGE_PENSIONS_MLD,
+  TOTAL_CASH_GFS_MLD -
+    TODAY_ROW2_HEALTH_DIRECT_MLD -
+    TODAY_ROW3_OLD_AGE_PENSIONS_MLD,
 );
 const SICKNESS_AND_SPZ_MLD = 81.2;
 const DISABILITY_AND_SURVIVOR_PENSIONS_MLD = 119.0;
@@ -156,7 +159,8 @@ const TODAY_PUBLIC_PURCHASES_VAT_MLD =
   ROW1_PUBLIC_PURCHASES_21_MLD * (0.21 / 1.21) +
   HEALTHCARE_PURCHASES_12_MLD * (0.12 / 1.12) +
   HEALTHCARE_PURCHASES_21_MLD * (0.21 / 1.21);
-const TODAY_PRIVATE_TAX_EXTRACTION_MLD = TOTAL_CASH_GFS_MLD - TODAY_PUBLIC_PURCHASES_VAT_MLD;
+const TODAY_PRIVATE_TAX_EXTRACTION_MLD =
+  TOTAL_CASH_GFS_MLD - TODAY_PUBLIC_PURCHASES_VAT_MLD;
 
 export const MACRO_2026 = {
   /** Nominální HDP ČR 2026 (mld. Kč; Makroekonomická predikce MF ČR VIII/2026, konzistentní se spotřebou C + G a mzdami D.1; XI/2026: 8 957 mld.). */
@@ -171,7 +175,9 @@ export const MACRO_2026 = {
   imputedRentConservativeMld: mld(IMPUTED_RENT_GVA_MLD),
   /** Hrubá domácí základna před odečtem DPH a spotřebních daní (C + G − imput. nájem GVA = 5 344 mld.; po odečtu celých hotovostních nepřímých daní vč. investiční složky dává záměrně konzervativní dolní hranu 4 502 mld.). */
   conservativeBasePreIndirectMld: mld(
-    CONSUMPTION_HOUSEHOLDS_MLD + CONSUMPTION_GOVERNMENT_MLD - IMPUTED_RENT_GVA_MLD,
+    CONSUMPTION_HOUSEHOLDS_MLD +
+      CONSUMPTION_GOVERNMENT_MLD -
+      IMPUTED_RENT_GVA_MLD,
   ),
   /** Rozšířená domácí základna Hall–Rabushka (horní domácí hrana 4 972 mld.: +360 mld. nová vlastnická obydlí + 110 mld. čisté vládní investice; bez čistého exportu NX ≈ +436 mld.; zobrazovaný „střed“ +235 mld. je výslovně aritmetický střed dolní a horní hrany). */
   exactHrBaseAddonMld: mld(470.0),
@@ -200,7 +206,9 @@ export const MACRO_2026 = {
   /** Empirický modelový předpoklad vážené efektivní sazby dnešní DPH (18,75 %; veřejné sešity FS neuvádějí rozpad základů podle sazeb DPH; citlivost ±0,25 p. b. ≈ ∓12 mld. Kč na saldu, bod zvratu středu 18,991 %). */
   effectiveVatRateToday: rate(EFFECTIVE_VAT_RATE_TODAY),
   /** Základna DPH bez daně (665,5 / 0,1875 = 3 549,3 mld. Kč; zahrnuje domácnosti, osvobozené sektory, veřejný sektor S.13 i zdravotnictví 7 ZP). */
-  vatTaxableBaseNetMld: mld(REVENUES_CASH_2026.vatMld / EFFECTIVE_VAT_RATE_TODAY),
+  vatTaxableBaseNetMld: mld(
+    REVENUES_CASH_2026.vatMld / EFFECTIVE_VAT_RATE_TODAY,
+  ),
 
   /**
    * Kalibrovaný odhad neodečitatelných hrubých nákupů veřejného sektoru S.13 mimo 7 ZP (bez S.1314) v 12% DPH (kupní ceny 2026, mld. Kč).
@@ -231,7 +239,8 @@ export const MACRO_2026 = {
   /** Dnešní hotovostní výběr od lidí a firem bez DPH veřejných nákupů (2 872,8 − 113,95 ≈ 2 758,85 mld. Kč). */
   todayPrivateTaxExtractionMld: mld(TODAY_PRIVATE_TAX_EXTRACTION_MLD),
   /** Modelový ukazatel dnešní zátěže lidí a firem bez DPH veřejných nákupů v % dnešního HDP (2 758,85 / 8 969 ≈ 30,76 %). */
-  todayPrivateTaxToTodayGdpPct: (TODAY_PRIVATE_TAX_EXTRACTION_MLD / GDP_NOMINAL_2026_MLD) * 100,
+  todayPrivateTaxToTodayGdpPct:
+    (TODAY_PRIVATE_TAX_EXTRACTION_MLD / GDP_NOMINAL_2026_MLD) * 100,
 
   /** Spotřební daně: dnešní 2026 (MF ČR VIII/2026: 176,5 mld.) vs. unijní minimum EU po komoditách (paliva, tabák, alkohol dle směrnic 2003/96/ES, 2011/64/EU, 92/83/EHS a 92/84/EHS: ~110 mld. při 0 % všude, kde to právo EU dovoluje, ~116 mld. při ponechání ostatních položek vč. neidentifikovaných ~5,4 mld., ~121 mld. při zachování zahřívaného tabáku; model pracuje s opatrným odhadem 115,0 mld. u horní hranice 110–116 mld.). */
   exciseCurrentMld: REVENUES_CASH_2026.exciseMld,
@@ -324,9 +333,12 @@ export const LAW_2026 = {
  * (ten vychází přímo z modelové základny `pensionTaxBaseBroadMld = 4 484,6 mld.`, takže rozdíl v horním chvostu má 0,00 mld. makro dopad).
  */
 export const WAGE_QUANTILES_2025 = {
-  p: [0.0, 0.03, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 1.0] as readonly number[],
+  p: [
+    0.0, 0.03, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 1.0,
+  ] as readonly number[],
   grossMonthlyCzk: [
-    9_500, 16_500, 22_830, 25_813, 33_759, 44_337, 58_901, 82_422, 106_118, 215_000, 480_000,
+    9_500, 16_500, 22_830, 25_813, 33_759, 44_337, 58_901, 82_422, 106_118,
+    215_000, 480_000,
   ] as readonly number[],
 };
 
@@ -334,7 +346,8 @@ export const WAGE_QUANTILES_2025 = {
 export const OSVC_PROFIT_QUANTILES_2026 = {
   p: [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 1.0] as readonly number[],
   annualRealProfitCzk: [
-    140_000, 240_000, 340_000, 490_000, 740_000, 1_150_000, 1_650_000, 3_200_000,
+    140_000, 240_000, 340_000, 490_000, 740_000, 1_150_000, 1_650_000,
+    3_200_000,
   ] as readonly number[],
   regimeMix: {
     pausalShare: 0.16,
@@ -441,7 +454,8 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
   {
     id: "part_time_12k",
     label: "Poloviční úvazek",
-    shortNote: "12 000 Kč hrubého, bez dětí (dnes doplatek zdravotního do minima)",
+    shortNote:
+      "12 000 Kč hrubého, bez dětí (dnes doplatek zdravotního do minima)",
     group: "employee",
     grossMonthlyList: [12_000],
     children: 0,
@@ -459,7 +473,11 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     label: "Mediánová mzda",
     shortNote: "46 643 Kč hrubého, bez dětí",
     group: "employee",
-    grossMonthlyList: [Math.round(LAW_2026.medianWage2025Monthly * LAW_2026.wageGrowth2025To2026)],
+    grossMonthlyList: [
+      Math.round(
+        LAW_2026.medianWage2025Monthly * LAW_2026.wageGrowth2025To2026,
+      ),
+    ],
     children: 0,
   },
   {
@@ -581,16 +599,17 @@ export const EU_TAX_QUOTA_2025 = {
 } as const;
 
 /** Výchozí konfigurace přesně podle tabulky „Pětadvacet oko bere“ v článku. */
-export const DEFAULT_PETADVACITKY_CONFIG: SevenNumberConfig = SevenNumberConfig.orThrow({
-  yRate: YRate.orThrow(0.25),
-  vatRate: VatRate.orThrow(0.25),
-  xWorkerYearly: XWorkerYearly.orThrow(250_000),
-  xChildYearly: XChildYearly.orThrow(250_000),
-  healthAdultMonthly: HealthAdultMonthly.orThrow(5_000),
-  healthChildWeight: HealthChildWeight.orThrow(0.25),
-  pensionTaxRate: PensionTaxRate.orThrow(0.25),
-  exciseMode: "current",
-});
+export const DEFAULT_PETADVACITKY_CONFIG: SevenNumberConfig =
+  SevenNumberConfig.orThrow({
+    yRate: YRate.orThrow(0.25),
+    vatRate: VatRate.orThrow(0.25),
+    xWorkerYearly: XWorkerYearly.orThrow(250_000),
+    xChildYearly: XChildYearly.orThrow(250_000),
+    healthAdultMonthly: HealthAdultMonthly.orThrow(5_000),
+    healthChildWeight: HealthChildWeight.orThrow(0.25),
+    pensionTaxRate: PensionTaxRate.orThrow(0.25),
+    exciseMode: "current",
+  });
 
 /** Pásmo rozpočtové a zdravotní neutrality proti dnešku (modrá karta v kalkulačce i kontrola presetů ve verify). */
 export const BALANCE_NEUTRAL_BAND_MLD = 15;

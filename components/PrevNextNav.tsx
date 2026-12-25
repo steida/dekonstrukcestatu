@@ -68,7 +68,11 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
   if (!prev && !next && !backLink) return null;
 
   return (
-    <nav aria-label={ariaLabel} data-print="none" {...stylex.props(styles.root)}>
+    <nav
+      aria-label={ariaLabel}
+      data-print="none"
+      {...stylex.props(styles.root)}
+    >
       {(prev || next) && (
         <div {...stylex.props(styles.cards)}>
           {prev && (
@@ -77,7 +81,10 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
               data-grid="prevnext__card"
               {...stylex.props(tile.base, stylex.defaultMarker())}
             >
-              <div data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+              <div
+                data-grid="eyebrow"
+                {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+              >
                 <span aria-hidden="true">←&#160;</span>
                 {prevLabel}
               </div>
@@ -91,9 +98,16 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
             <a
               href={next.href}
               data-grid="prevnext__card"
-              {...stylex.props(tile.base, styles.cardNext, stylex.defaultMarker())}
+              {...stylex.props(
+                tile.base,
+                styles.cardNext,
+                stylex.defaultMarker(),
+              )}
             >
-              <div data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+              <div
+                data-grid="eyebrow"
+                {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+              >
                 {nextLabel}
                 <span aria-hidden="true">&#160;→</span>
               </div>
@@ -107,7 +121,10 @@ export const PrevNextNav: FC<PrevNextNavProps> = ({
 
       {backLink && (
         <div {...stylex.props(styles.back)}>
-          <a href={backLink.href} {...stylex.props(text.bl, text.blLink, link.primary)}>
+          <a
+            href={backLink.href}
+            {...stylex.props(text.bl, text.blLink, link.primary)}
+          >
             <span aria-hidden="true">←&#160;</span>
             <Cz>{backLink.label}</Cz>
           </a>

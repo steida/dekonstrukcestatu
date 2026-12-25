@@ -5,7 +5,12 @@ import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { DEFAULT_OG_ALT, DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_URL } from "@/lib/documents";
+import {
+  DEFAULT_OG_ALT,
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from "@/lib/documents";
 import "./global.css";
 import { colors, fonts, sizes } from "@/styles/tokens.stylex";
 
@@ -124,7 +129,9 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: {
     types: {
-      "application/rss+xml": [{ url: "/rss.xml", title: "Dekonstrukce státu (RSS)" }],
+      "application/rss+xml": [
+        { url: "/rss.xml", title: "Dekonstrukce státu (RSS)" },
+      ],
     },
   },
   openGraph: {
@@ -199,7 +206,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <SiteFooter />
         </Providers>
-        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{ __html: speculationRules }}
+        />
       </body>
     </html>
   );

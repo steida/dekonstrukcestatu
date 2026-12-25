@@ -49,7 +49,11 @@ interface TocGroup {
 function groupTocItems(items: TocItem[]): TocGroup[] {
   const groups: TocGroup[] = [];
   for (const item of items) {
-    if (item.level === 3 && groups.length > 0 && groups[groups.length - 1].item.level === 2) {
+    if (
+      item.level === 3 &&
+      groups.length > 0 &&
+      groups[groups.length - 1].item.level === 2
+    ) {
       groups[groups.length - 1].children.push(item);
     } else {
       groups.push({ item, children: [] });
@@ -64,7 +68,12 @@ export const TableOfContents: FC<{
   label?: string;
   /** Standalone essay: centered like the reading measure of its text. */
   essay?: boolean;
-}> = ({ items, defaultOpen = false, label = "Kapitoly článku", essay = false }) => {
+}> = ({
+  items,
+  defaultOpen = false,
+  label = "Kapitoly článku",
+  essay = false,
+}) => {
   if (items.length < 3) return null;
 
   const groups = groupTocItems(items);
@@ -96,7 +105,9 @@ export const TableOfContents: FC<{
                 text.bl,
                 text.blLink,
                 styles.link,
-                item.level === 3 ? [hover.mutedToAccent, styles.linkSub] : hover.inkToAccent,
+                item.level === 3
+                  ? [hover.mutedToAccent, styles.linkSub]
+                  : hover.inkToAccent,
               )}
             >
               <Cz>{item.text}</Cz>

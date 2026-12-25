@@ -13,18 +13,32 @@ export const SectionHead: FC<{
   muted?: boolean;
   note?: ReactNode;
   children?: ReactNode;
-}> = ({ title, id, headingAs: Heading = "h2", muted = false, note, children }) => (
+}> = ({
+  title,
+  id,
+  headingAs: Heading = "h2",
+  muted = false,
+  note,
+  children,
+}) => (
   <Cz>
     <div {...stylex.props(layout.groupHead)}>
       <Heading
         id={id}
         data-grid="eyebrow"
-        {...stylex.props(text.eyebrow, muted && text.eyebrowInkMuted, text.eyebrowHeading)}
+        {...stylex.props(
+          text.eyebrow,
+          muted && text.eyebrowInkMuted,
+          text.eyebrowHeading,
+        )}
       >
         {title}
       </Heading>
       {note && (
-        <span data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+        <span
+          data-grid="eyebrow"
+          {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+        >
           {note}
         </span>
       )}

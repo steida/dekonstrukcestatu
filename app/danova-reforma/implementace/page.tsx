@@ -24,7 +24,11 @@ import {
   type IntroBlock,
 } from "@/lib/implementace-content";
 import { buildStaticPageMetadata } from "@/lib/metadata";
-import { getGithubFileHistoryUrl, getRevisionsForUrl, GITHUB_REPO_URL } from "@/lib/revisions";
+import {
+  getGithubFileHistoryUrl,
+  getRevisionsForUrl,
+  GITHUB_REPO_URL,
+} from "@/lib/revisions";
 import { MACRO_2026 } from "@/lib/tax-reform-model";
 import { getModelSourceMeta } from "@/lib/tax-reform-model/source-code";
 import { calcSection } from "@/styles/calcSection";
@@ -98,7 +102,8 @@ function inlineNodesText(nodes: readonly InlineNode[]): string {
 function isSpacedIntroList(items: readonly (readonly InlineNode[])[]): boolean {
   if (items.length === 0) return false;
   const totalChars = items.reduce(
-    (sum, item) => sum + inlineNodesText(item).replace(/\s+/g, " ").trim().length,
+    (sum, item) =>
+      sum + inlineNodesText(item).replace(/\s+/g, " ").trim().length,
     0,
   );
   return totalChars / items.length > SPACED_LIST_MIN_AVG_CHARS;
@@ -111,7 +116,10 @@ interface InlineStyles {
 
 const PROSE_INLINE: InlineStyles = { strong: prose.strong, link: prose.link };
 
-function renderInlineJsx(nodes: readonly InlineNode[], inline: InlineStyles = {}): ReactNode[] {
+function renderInlineJsx(
+  nodes: readonly InlineNode[],
+  inline: InlineStyles = {},
+): ReactNode[] {
   let offset = 0;
   return nodes.map((node) => {
     const pos = offset;
@@ -122,7 +130,10 @@ function renderInlineJsx(nodes: readonly InlineNode[], inline: InlineStyles = {}
     offset += node.text.length;
     if (node.type === "strong") {
       return (
-        <strong key={`strong-${pos}`} {...stylex.props(inline.strong, node.mono && text.mono)}>
+        <strong
+          key={`strong-${pos}`}
+          {...stylex.props(inline.strong, node.mono && text.mono)}
+        >
           {node.text}
         </strong>
       );
@@ -130,7 +141,8 @@ function renderInlineJsx(nodes: readonly InlineNode[], inline: InlineStyles = {}
     if (node.type === "em") {
       return <em key={`em-${pos}`}>{node.text}</em>;
     }
-    const external = node.href.startsWith("http://") || node.href.startsWith("https://");
+    const external =
+      node.href.startsWith("http://") || node.href.startsWith("https://");
     return (
       <a
         key={`link-${pos}-${node.href}`}
@@ -151,7 +163,10 @@ const renderIntroBlockJsx = (
   blocks: readonly IntroBlock[],
 ): ReactNode => {
   const isFirst = index === 0;
-  const edges = [isFirst && prose.first, index === blocks.length - 1 && prose.last];
+  const edges = [
+    isFirst && prose.first,
+    index === blocks.length - 1 && prose.last,
+  ];
   if (block.type === "h2") {
     return (
       <h2
@@ -168,7 +183,11 @@ const renderIntroBlockJsx = (
       <p
         key={block.id ?? `p-${inlineNodesText(block.nodes)}`}
         id={block.id}
-        {...stylex.props(prose.p, edges, block.id !== undefined && styles.paragraphAnchor)}
+        {...stylex.props(
+          prose.p,
+          edges,
+          block.id !== undefined && styles.paragraphAnchor,
+        )}
       >
         {renderInlineJsx(block.nodes, PROSE_INLINE)}
       </p>
@@ -259,10 +278,18 @@ export default function ImplementacePage() {
           <TaxReformCalculator
             modelMeta={modelMeta}
             postcardsIntro={
-              <Cz>{renderInlineJsx(postcardsIntro, { link: calcSection.belowDock })}</Cz>
+              <Cz>
+                {renderInlineJsx(postcardsIntro, {
+                  link: calcSection.belowDock,
+                })}
+              </Cz>
             }
             postcardsBridge={
-              <Cz>{renderInlineJsx(postcardsBridge, { link: calcSection.belowDock })}</Cz>
+              <Cz>
+                {renderInlineJsx(postcardsBridge, {
+                  link: calcSection.belowDock,
+                })}
+              </Cz>
             }
             politicalRealityHeading={politicalRealityHeading}
             politicalRealityNote={
@@ -280,17 +307,22 @@ export default function ImplementacePage() {
           />
         </div>
 
-        <section id="srovnani-toku" {...stylex.props(layout.sectionAnchor, styles.section)}>
+        <section
+          id="srovnani-toku"
+          {...stylex.props(layout.sectionAnchor, styles.section)}
+        >
           <div {...stylex.props(layout.narrow)}>
             <div {...stylex.props(ruled.top, calcSection.implHead)}>
-              <h2 {...stylex.props(text.h2, styles.sectionTitle)}>Kam tečou daně</h2>
+              <h2 {...stylex.props(text.h2, styles.sectionTitle)}>
+                Kam tečou daně
+              </h2>
               <span data-grid="meta" {...stylex.props(text.meta)}>
                 {TODAY_TOTAL_MLD_LABEL}
               </span>
             </div>
             <p {...stylex.props(text.body)}>
-              Diagram ukazuje výchozí pětadvacítky (v cílovém stavu bez důchodové daně
-              Y&nbsp;26&nbsp;% kvůli orientační 50mld.{" "}
+              Diagram ukazuje výchozí pětadvacítky (v cílovém stavu bez
+              důchodové daně Y&nbsp;26&nbsp;% kvůli orientační 50mld.{" "}
               <a href="#proc-duchodova-dan-k-nule" {...stylex.props(link.base)}>
                 záchranné síti
               </a>
@@ -311,7 +343,10 @@ export default function ImplementacePage() {
             {...stylex.props(layout.sectionAnchor, styles.section)}
           >
             <div {...stylex.props(ruled.top, calcSection.implHead)}>
-              <h2 id="otazky-heading" {...stylex.props(text.h2, styles.sectionTitle)}>
+              <h2
+                id="otazky-heading"
+                {...stylex.props(text.h2, styles.sectionTitle)}
+              >
                 {faqHeading}
               </h2>
             </div>
@@ -353,7 +388,10 @@ export default function ImplementacePage() {
             {...stylex.props(layout.sectionAnchor, styles.section)}
           >
             <div {...stylex.props(ruled.top, calcSection.implHead)}>
-              <h2 id="co-zbyva-doresit-heading" {...stylex.props(text.h2, styles.sectionTitle)}>
+              <h2
+                id="co-zbyva-doresit-heading"
+                {...stylex.props(text.h2, styles.sectionTitle)}
+              >
                 {roadmapHeading}
               </h2>
               <span data-grid="meta" {...stylex.props(text.meta)}>
@@ -361,8 +399,15 @@ export default function ImplementacePage() {
               </span>
             </div>
 
-            {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none */}
-            <ol role="list" {...stylex.props(list.stream, list.streamNoTop, list.streamPlainEnd)}>
+            <ol
+              // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none
+              role="list"
+              {...stylex.props(
+                list.stream,
+                list.streamNoTop,
+                list.streamPlainEnd,
+              )}
+            >
               {roadmapItems.map((item) => (
                 <li
                   key={item.code}
@@ -373,13 +418,18 @@ export default function ImplementacePage() {
                     !hasRevisions && styles.roadmapItemBeforeNav,
                   )}
                 >
-                  <span {...stylex.props(text.bl, list.numberedItemNum)}>{item.code}</span>
+                  <span {...stylex.props(text.bl, list.numberedItemNum)}>
+                    {item.code}
+                  </span>
                   <div {...stylex.props(list.numberedItemBody)}>
                     {ROADMAP_LEGACY_ANCHORS[item.id]?.map((legacyId) => (
                       <span
                         key={legacyId}
                         id={legacyId}
-                        {...stylex.props(layout.sectionAnchor, layout.anchorSpan)}
+                        {...stylex.props(
+                          layout.sectionAnchor,
+                          layout.anchorSpan,
+                        )}
                         aria-hidden="true"
                       />
                     ))}
@@ -411,7 +461,9 @@ export default function ImplementacePage() {
               },
               {
                 label: "kalkulačka",
-                href: getGithubFileHistoryUrl("components/TaxReformCalculator.tsx"),
+                href: getGithubFileHistoryUrl(
+                  "components/TaxReformCalculator.tsx",
+                ),
               },
               {
                 label: "celý repozitář",
@@ -426,43 +478,62 @@ export default function ImplementacePage() {
             data-print="none"
             {...stylex.props(layout.continuation)}
           >
-            <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+            <p
+              data-grid="eyebrow"
+              {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+            >
               Pokračujte hlouběji
             </p>
             <div {...stylex.props(tile.grid, tile.grid2)}>
-              <NavTile href="/danova-reforma/doplneni" eyebrow="Doplnění #1–#10">
-                <span aria-hidden="true">←</span>&#160;Zpřesnění a odpovědi z diskuse
+              <NavTile
+                href="/danova-reforma/doplneni"
+                eyebrow="Doplnění #1–#10"
+              >
+                <span aria-hidden="true">←</span>&#160;Zpřesnění a odpovědi z
+                diskuse
               </NavTile>
 
               <NavTile
                 href="/danova-reforma/vyzkum"
-                eyebrow={<>{VYZKUM_HR_STUDIES.length}&#160;podkladových studií</>}
+                eyebrow={
+                  <>{VYZKUM_HR_STUDIES.length}&#160;podkladových studií</>
+                }
               >
                 Výzkum Hall–Rabushka (01–
                 {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
                 <span aria-hidden="true">→</span>
               </NavTile>
 
-              <NavTile href="/blog/proc-stat-dani-uz-zdanene" eyebrow="Esej · Princip Jednou">
-                Proč stát daní už zdaněné?&#160;<span aria-hidden="true">→</span>
+              <NavTile
+                href="/blog/proc-stat-dani-uz-zdanene"
+                eyebrow="Esej · Princip Jednou"
+              >
+                Proč stát daní už zdaněné?&#160;
+                <span aria-hidden="true">→</span>
               </NavTile>
 
               <NavTile
                 href="/blog/milionarska-dan-chudym-nepomaha-co-tedy"
                 eyebrow="Esej · Pětadvacítky"
               >
-                Milionářská daň chudým nepomáhá. Co tedy?&#160;<span aria-hidden="true">→</span>
+                Milionářská daň chudým nepomáhá. Co tedy?&#160;
+                <span aria-hidden="true">→</span>
               </NavTile>
 
               <NavTile
                 href="/blog/dane-typografie-a-maly-princ"
                 eyebrow={<>Esej · Design &amp; stát</>}
               >
-                Daně, typografie a Malý princ&#160;<span aria-hidden="true">→</span>
+                Daně, typografie a Malý princ&#160;
+                <span aria-hidden="true">→</span>
               </NavTile>
 
-              <NavTile href="/blog/dekonstrukce-statu-vs-chytrejsi-dane" eyebrow="Srovnání">
-                Dekonstrukce státu vs. Chytřejší daně&#160;<span aria-hidden="true">→</span>
+              <NavTile
+                href="/blog/dekonstrukce-statu-vs-chytrejsi-dane"
+                eyebrow="Srovnání"
+              >
+                Dekonstrukce státu vs. Chytřejší daně&#160;
+                <span aria-hidden="true">→</span>
               </NavTile>
             </div>
           </nav>

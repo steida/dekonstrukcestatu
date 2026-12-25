@@ -2,7 +2,11 @@ import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { Cz } from "@/components/Cz";
 import { PitvaReader } from "@/components/PitvaReader";
-import { getDocFilePath, PITVA_PAQ_ESSAY, PITVA_PAQ_MAIN } from "@/lib/documents";
+import {
+  getDocFilePath,
+  PITVA_PAQ_ESSAY,
+  PITVA_PAQ_MAIN,
+} from "@/lib/documents";
 import { getMarkdownReadingMinutes, type RenderOptions } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 import { link } from "@/styles/link";
@@ -30,9 +34,12 @@ const MARKDOWN: RenderOptions = {
 };
 
 export default function PitvaPaqAuditPage() {
-  const essayReadingMinutes = getMarkdownReadingMinutes(getDocFilePath(PITVA_PAQ_ESSAY.url), {
-    linkifyXHandles: true,
-  });
+  const essayReadingMinutes = getMarkdownReadingMinutes(
+    getDocFilePath(PITVA_PAQ_ESSAY.url),
+    {
+      linkifyXHandles: true,
+    },
+  );
 
   const quickJumpBox = (
     <Cz>
@@ -46,7 +53,10 @@ export default function PitvaPaqAuditPage() {
           <strong
             {...stylex.props(text.strong)}
           >{`Hledáte čtivý přehled (cca ${essayReadingMinutes} min)?`}</strong>{" "}
-          <a href="/blog/zjednodusovaci-a-komplikatori" {...stylex.props(link.base)}>
+          <a
+            href="/blog/zjednodusovaci-a-komplikatori"
+            {...stylex.props(link.base)}
+          >
             Zjednodušovači, komplikátoři a 224 stran Chytřejších daní{" "}
             <span aria-hidden="true">→</span>
           </a>
@@ -54,13 +64,20 @@ export default function PitvaPaqAuditPage() {
         <p {...stylex.props(text.body, tile.calloutParagraph)}>
           <strong {...stylex.props(text.strong)}>Chcete rovnou důkazy?</strong>{" "}
           <a href="#katalog-12-chyb" {...stylex.props(link.base)}>
-            Přeskočit na katalog 12 ověřených chyb v PDF <span aria-hidden="true">↓</span>
+            Přeskočit na katalog 12 ověřených chyb v PDF{" "}
+            <span aria-hidden="true">↓</span>
           </a>
         </p>
         <p {...stylex.props(text.body, tile.calloutParagraph)}>
-          <strong {...stylex.props(text.strong)}>Hledáte fact-check k debatě v DVTV?</strong>{" "}
-          <a href="/blog/fact-check-danovy-raj-evropy" {...stylex.props(link.base)}>
-            Fact-check: Daňový ráj Evropy (PAQ, 11/2026) <span aria-hidden="true">→</span>
+          <strong {...stylex.props(text.strong)}>
+            Hledáte fact-check k debatě v DVTV?
+          </strong>{" "}
+          <a
+            href="/blog/fact-check-danovy-raj-evropy"
+            {...stylex.props(link.base)}
+          >
+            Fact-check: Daňový ráj Evropy (PAQ, 11/2026){" "}
+            <span aria-hidden="true">→</span>
           </a>
         </p>
       </aside>
@@ -71,7 +88,9 @@ export default function PitvaPaqAuditPage() {
     <PitvaReader
       doc={PITVA_PAQ_MAIN}
       type="ScholarlyArticle"
-      parents={[{ name: PITVA_PAQ_ESSAY.shortTitle, path: PITVA_PAQ_ESSAY.url }]}
+      parents={[
+        { name: PITVA_PAQ_ESSAY.shortTitle, path: PITVA_PAQ_ESSAY.url },
+      ]}
       name="Hlavní forenzní syntéza"
       seriesLabel="Blog · Chytřejší daně (PAQ, CVF a IDEA)"
       markdown={MARKDOWN}

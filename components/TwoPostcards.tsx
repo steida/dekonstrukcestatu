@@ -5,7 +5,14 @@ import { PostcardHead } from "@/components/PostcardHead";
 import { link } from "@/styles/link";
 import { postcard } from "@/styles/postcard";
 import { text } from "@/styles/text";
-import { colors, fonts, media, rules, sizes, supports } from "@/styles/tokens.stylex";
+import {
+  colors,
+  fonts,
+  media,
+  rules,
+  sizes,
+  supports,
+} from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
 
 const styles = stylex.create({
@@ -185,7 +192,12 @@ const Row: FC<{
 }> = ({ children, number, sign, total = false, biz = false }) => (
   <li {...stylex.props(styles.row, total ? styles.rowTotal : styles.rowRuled)}>
     <span {...stylex.props(styles.cell)}>
-      <span {...stylex.props(styles.number, total && (biz ? text.strong : styles.numberAccent))}>
+      <span
+        {...stylex.props(
+          styles.number,
+          total && (biz ? text.strong : styles.numberAccent),
+        )}
+      >
         {number}
       </span>
       <Cz>{children}</Cz>
@@ -202,7 +214,10 @@ const Row: FC<{
   </li>
 );
 
-export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple", style }) => {
+export const TwoPostcards: FC<TwoPostcardsProps> = ({
+  variant = "simple",
+  style,
+}) => {
   const isDetailed = variant === "detailed";
 
   return (
@@ -223,7 +238,9 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple", style 
                 : "Podle modelu Hall–Rabushka · 2 formuláře, 2 parametry (X a Y %)"}
             </p>
             <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>
-              {isDetailed ? "Dvě pohlednice podrobně" : "Celý daňový systém na dvě pohlednice"}
+              {isDetailed
+                ? "Dvě pohlednice podrobně"
+                : "Celý daňový systém na dvě pohlednice"}
             </h2>
           </div>
         </div>
@@ -240,13 +257,15 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple", style 
 
               <ol {...stylex.props(postcard.rows)}>
                 <Row number="1." sign="+">
-                  {isDetailed ? "Celkové mzdy a odměny za rok" : "Mzdy a odměny za rok"}
+                  {isDetailed
+                    ? "Celkové mzdy a odměny za rok"
+                    : "Mzdy a odměny za rok"}
                 </Row>
                 <Row number="2." sign="− X">
                   {isDetailed ? (
                     <>
-                      Odpočet ročního nezdanitelného minima <strong>X</strong> (příp. navýšení{" "}
-                      <strong>X</strong> za každé dítě, viz{" "}
+                      Odpočet ročního nezdanitelného minima <strong>X</strong>{" "}
+                      (příp. navýšení <strong>X</strong> za každé dítě, viz{" "}
                       <a
                         href="/danova-reforma/doplneni#9"
                         {...stylex.props(link.base, styles.link)}
@@ -270,13 +289,17 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple", style 
             </div>
 
             <div data-grid="postcard__foot" {...stylex.props(styles.foot)}>
-              <strong {...stylex.props(text.metaAccent)}>0 %:</strong> úspory · úroky · dividendy ·
-              akcie · kryptoaktiva · vlastní bydlení · dědictví
+              <strong {...stylex.props(text.metaAccent)}>0 %:</strong> úspory ·
+              úroky · dividendy · akcie · kryptoaktiva · vlastní bydlení ·
+              dědictví
             </div>
           </div>
 
           {/* Pohlednice 2 – Firmy a OSVČ */}
-          <div data-grid="postcard" {...stylex.props(postcard.card, postcard.cardBiz)}>
+          <div
+            data-grid="postcard"
+            {...stylex.props(postcard.card, postcard.cardBiz)}
+          >
             <div>
               <PostcardHead
                 eyebrow={<>Pohlednice 02 · Firmy a&nbsp;OSVČ</>}
@@ -294,15 +317,22 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple", style 
                     Nákupy od dodavatelů
                   </Row>
                   <Row number="3." sign="−">
-                    <strong>100 % investic</strong> hned první rok (ztráta se přenáší, viz{" "}
-                    <a href="/danova-reforma/doplneni#1" {...stylex.props(link.base, styles.link)}>
+                    <strong>100 % investic</strong> hned první rok (ztráta se
+                    přenáší, viz{" "}
+                    <a
+                      href="/danova-reforma/doplneni#1"
+                      {...stylex.props(link.base, styles.link)}
+                    >
                       Doplnění #1
                     </a>
                     )
                   </Row>
                   <Row number="4." sign="−">
                     Vyplacené mzdy a odměny (vč. vlastní odměny pro X, viz{" "}
-                    <a href="/danova-reforma/doplneni#2" {...stylex.props(link.base, styles.link)}>
+                    <a
+                      href="/danova-reforma/doplneni#2"
+                      {...stylex.props(link.base, styles.link)}
+                    >
                       Doplnění #2
                     </a>
                     )
@@ -330,7 +360,8 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({ variant = "simple", style 
               data-grid="postcard__foot postcard__foot--muted"
               {...stylex.props(styles.foot, styles.footMuted)}
             >
-              Bez odpisových skupin · bez hotovostních vratek (karuselů) · bez švarcsystému
+              Bez odpisových skupin · bez hotovostních vratek (karuselů) · bez
+              švarcsystému
             </div>
           </div>
         </div>

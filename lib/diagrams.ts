@@ -2,11 +2,14 @@ import type { DiagramSpec } from "./diagram-specs";
 
 export type { DiagramSpec };
 
-const diagramFiles = import.meta.glob<string>("../content/blog/diagrams/*.svg", {
-  eager: true,
-  import: "default",
-  query: "?raw",
-});
+const diagramFiles = import.meta.glob<string>(
+  "../content/blog/diagrams/*.svg",
+  {
+    eager: true,
+    import: "default",
+    query: "?raw",
+  },
+);
 
 export type ArticleSegment<K extends string, E extends string = never> =
   | { type: "html"; key: string; html: string }
@@ -26,7 +29,10 @@ export function readDiagramSvg(file: string): string {
   return svg.trim();
 }
 
-export function splitArticleSegments<K extends string, E extends string = never>(
+export function splitArticleSegments<
+  K extends string,
+  E extends string = never,
+>(
   html: string,
   diagrams: Record<K, DiagramSpec>,
   extraTokens: readonly E[] = [],
@@ -48,7 +54,11 @@ export function splitArticleSegments<K extends string, E extends string = never>
     const index = match.index ?? 0;
     const before = html.slice(lastIndex, index).trim();
     if (before) {
-      segments.push({ type: "html", key: `prose-${proseCount++}`, html: before });
+      segments.push({
+        type: "html",
+        key: `prose-${proseCount++}`,
+        html: before,
+      });
     }
 
     const token = match[1];

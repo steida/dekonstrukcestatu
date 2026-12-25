@@ -224,7 +224,11 @@ export function getGridEnabledSnapshot(): boolean {
 
 function setGridState(next: GridState): void {
   const prev = getClientGridState();
-  if (next.enabled === prev.enabled && next.mode === prev.mode && next.columns === prev.columns) {
+  if (
+    next.enabled === prev.enabled &&
+    next.mode === prev.mode &&
+    next.columns === prev.columns
+  ) {
     return;
   }
   cachedState = next;
@@ -254,7 +258,11 @@ function writeStoredState(state: GridState): void {
 }
 
 export const GridOverlay: FC = () => {
-  const state = useSyncExternalStore(subscribeGridState, getClientGridState, getServerGridState);
+  const state = useSyncExternalStore(
+    subscribeGridState,
+    getClientGridState,
+    getServerGridState,
+  );
   const [viewportWidth, setViewportWidth] = useState(0);
   const [rlhPx, setRlhPx] = useState(30);
 
@@ -334,7 +342,13 @@ export const GridOverlay: FC = () => {
           target.isContentEditable);
       if (isEditable) return;
 
-      if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "g") {
+      if (
+        e.shiftKey &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        e.key.toLowerCase() === "g"
+      ) {
         e.preventDefault();
         toggleGridState();
         return;
@@ -343,11 +357,15 @@ export const GridOverlay: FC = () => {
       if (e.key === "Escape") {
         if (
           e.defaultPrevented ||
-          document.querySelector("dialog:modal, [role='dialog'][aria-modal='true']")
+          document.querySelector(
+            "dialog:modal, [role='dialog'][aria-modal='true']",
+          )
         ) {
           return;
         }
-        updateGridState((prev) => (prev.enabled ? { ...prev, enabled: false } : prev));
+        updateGridState((prev) =>
+          prev.enabled ? { ...prev, enabled: false } : prev,
+        );
       }
     };
 
@@ -388,7 +406,11 @@ export const GridOverlay: FC = () => {
         aria-hidden="true"
         data-grid-overlay-root="true"
         data-print="none"
-        {...stylex.props(styles.layer, styles.rows, state.mode === "half" && styles.halfRows)}
+        {...stylex.props(
+          styles.layer,
+          styles.rows,
+          state.mode === "half" && styles.halfRows,
+        )}
       />
 
       {state.columns && (
@@ -403,14 +425,24 @@ export const GridOverlay: FC = () => {
             <div {...stylex.props(styles.edge, styles.edgeRight)} />
             <div {...stylex.props(layout.grid, styles.columnGrid)}>
               {GRID_COLUMNS.map((col) => (
-                <div key={col} {...stylex.props(styles.column, col > 4 && styles.columnFromMd)} />
+                <div
+                  key={col}
+                  {...stylex.props(
+                    styles.column,
+                    col > 4 && styles.columnFromMd,
+                  )}
+                />
               ))}
             </div>
           </div>
         </div>
       )}
 
-      <section aria-label="Ovládání mřížky" data-print="none" {...stylex.props(styles.toolbar)}>
+      <section
+        aria-label="Ovládání mřížky"
+        data-print="none"
+        {...stylex.props(styles.toolbar)}
+      >
         <span {...stylex.props(styles.viewport)}>
           {viewportWidth}px · 1rlh={rlhPx}px
         </span>
@@ -435,7 +467,9 @@ export const GridOverlay: FC = () => {
             state.columns ? styles.buttonPressed : styles.buttonMuted,
           )}
           aria-pressed={state.columns}
-          onClick={() => updateGridState((prev) => ({ ...prev, columns: !prev.columns }))}
+          onClick={() =>
+            updateGridState((prev) => ({ ...prev, columns: !prev.columns }))
+          }
           title="Zapnout/vypnout sloupcovou mřížku"
         >
           <span {...stylex.props(styles.labelBelowMd)}>4 col</span>
@@ -444,8 +478,14 @@ export const GridOverlay: FC = () => {
         <span aria-hidden="true" {...stylex.props(styles.separator)} />
         <button
           type="button"
-          {...stylex.props(styles.button, styles.buttonMuted, styles.buttonClose)}
-          onClick={() => updateGridState((prev) => ({ ...prev, enabled: false }))}
+          {...stylex.props(
+            styles.button,
+            styles.buttonMuted,
+            styles.buttonClose,
+          )}
+          onClick={() =>
+            updateGridState((prev) => ({ ...prev, enabled: false }))
+          }
           aria-label="Zavřít mřížku (Esc)"
           title="Zavřít mřížku (Esc)"
         >

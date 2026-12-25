@@ -100,7 +100,11 @@ export const SiteHeader: FC = () => (
   <header data-print="none" {...stylex.props(ruled.under, styles.root)}>
     {/* Primary bar – exact 2rlh height */}
     <div {...stylex.props(layout.container, styles.bar)}>
-      <a href="/" data-grid-logo="true" {...stylex.props(hover.inkToAccent, styles.brand)}>
+      <a
+        href="/"
+        data-grid-logo="true"
+        {...stylex.props(hover.inkToAccent, styles.brand)}
+      >
         <LogoMark {...stylex.props(styles.mark)} />
         <span {...stylex.props(styles.name)}>Dekonstrukce státu</span>
       </a>

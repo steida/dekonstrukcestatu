@@ -48,7 +48,8 @@ interface Context {
 
 const HEADINGS = new Set(["h2", "h3", "h4", "h5"]);
 
-const isElement = (node: RootContent): node is Element => node.type === "element";
+const isElement = (node: RootContent): node is Element =>
+  node.type === "element";
 const childElements = (parent: Root | Element) =>
   (parent.children as RootContent[]).filter(isElement);
 const isTag = (node: Root | Element | undefined, ...tags: string[]) =>
@@ -57,21 +58,27 @@ const isList = (node: Root | Element | undefined) => isTag(node, "ul", "ol");
 const hasRole = (node: Root | Element | undefined, role: ProseRole) =>
   node?.type === "element" && node.data?.role === role;
 const hasClass = (node: Element, name: string) =>
-  Array.isArray(node.properties.className) && node.properties.className.includes(name);
+  Array.isArray(node.properties.className) &&
+  node.properties.className.includes(name);
 const isTable = (node: Element) => hasRole(node, "table");
 /** Tables and formulas keep their margins even at the edges of an article. */
-const isScroller = (node: Element) => isTable(node) || hasClass(node, "katex-display");
+const isScroller = (node: Element) =>
+  isTable(node) || hasClass(node, "katex-display");
 
 /** A list whose last item ends with a quote. */
 const endsWithQuote = (node: Element | undefined): boolean => {
   if (!node || !isList(node)) return false;
   const lastItem = childElements(node).at(-1);
-  return lastItem !== undefined && isTag(childElements(lastItem).at(-1), "blockquote");
+  return (
+    lastItem !== undefined &&
+    isTag(childElements(lastItem).at(-1), "blockquote")
+  );
 };
 
 const setStyles = (node: Element, ...styles: Styles[]) => {
   const { className } = stylex.props(...styles);
-  if (className) node.properties = { ...node.properties, className: className.split(" ") };
+  if (className)
+    node.properties = { ...node.properties, className: className.split(" ") };
 };
 
 /** Blocks whose own style has margins. Others, such as <div>, have none to replace. */
@@ -81,7 +88,11 @@ const hasMargins = (node: Element) =>
   isTag(node, "p", "h2", "h3", "h4", "h5", "ul", "ol", "blockquote", "hr");
 
 /** The space above an element, unless it is just the margin of its own style. */
-const startSpace = (node: Element, { parent, previous }: Place, { inQuote }: Context): Styles => {
+const startSpace = (
+  node: Element,
+  { parent, previous }: Place,
+  { inQuote }: Context,
+): Styles => {
   const inItem = isTag(parent, "li");
   const isSection = isTag(node, "h2", "h3");
   const isItemText = inItem && isTag(node, "p", "ul", "ol");
@@ -98,16 +109,23 @@ const startSpace = (node: Element, { parent, previous }: Place, { inQuote }: Con
   if (isTag(previous, "blockquote") && !isSection && !isScroller(node)) {
     return isItemText ? prose.afterListedQuote : prose.afterQuote;
   }
-  if (endsWithQuote(previous) && !isSection && !isScroller(node)) return prose.afterListedQuote;
+  if (endsWithQuote(previous) && !isSection && !isScroller(node))
+    return prose.afterListedQuote;
   const isFirst =
-    !previous && (parent.type === "root" ? !isScroller(node) : inQuote && isTag(node, "p"));
+    !previous &&
+    (parent.type === "root" ? !isScroller(node) : inQuote && isTag(node, "p"));
   return isFirst && prose.first;
 };
 
 /** The same below it. */
-const endSpace = (node: Element, { parent, next }: Place, { inQuote }: Context): Styles => {
+const endSpace = (
+  node: Element,
+  { parent, next }: Place,
+  { inQuote }: Context,
+): Styles => {
   if (isTag(parent, "li") && isTag(node, "p", "ul", "ol")) return prose.last;
-  if (!next && parent.type === "root") return isScroller(node) ? prose.lastOnPaper : prose.last;
+  if (!next && parent.type === "root")
+    return isScroller(node) ? prose.lastOnPaper : prose.last;
   if (!next && inQuote && isTag(node, "p")) return prose.last;
   return endsWithQuote(node) && prose.endsWithQuote;
 };
@@ -134,7 +152,8 @@ const itemStyles = (item: Element, { parent, previous }: Place): Styles => {
   return [
     prose.li,
     isTag(parent, "ul") ? prose.ulItem : prose.olItem,
-    children.some((child) => isTag(child, "p", "ul", "ol", "blockquote")) && prose.liBlocks,
+    children.some((child) => isTag(child, "p", "ul", "ol", "blockquote")) &&
+      prose.liBlocks,
     isSpaced &&
       (isTag(lastBefore, "blockquote") || endsWithQuote(lastBefore)
         ? prose.afterListedQuote
@@ -154,14 +173,20 @@ const linkStyles = (node: Element, { inHeading }: Context): Styles => {
   ];
 };
 
-const elementStyles = (node: Element, place: Place, context: Context): Styles => {
+const elementStyles = (
+  node: Element,
+  place: Place,
+  context: Context,
+): Styles => {
   const { parent, previous, next } = place;
   switch (node.tagName) {
     case "p":
       return [
         prose.p,
         hasRole(node, "footnote") && prose.footnote,
-        isTag(parent, "li") && isTag(next, "ul", "ol", "blockquote") && prose.keepWithNext,
+        isTag(parent, "li") &&
+          isTag(next, "ul", "ol", "blockquote") &&
+          prose.keepWithNext,
         blockStyles(node, place, context),
       ];
     case "h2":
@@ -184,9 +209,17 @@ const elementStyles = (node: Element, place: Place, context: Context): Styles =>
     case "li":
       return itemStyles(node, place);
     case "blockquote":
-      return [prose.quote, context.essay && prose.pullQuote, blockStyles(node, place, context)];
+      return [
+        prose.quote,
+        context.essay && prose.pullQuote,
+        blockStyles(node, place, context),
+      ];
     case "hr":
-      return [prose.hr, blockStyles(node, place, context), isTag(next, "h2") && prose.hrBeforeH2];
+      return [
+        prose.hr,
+        blockStyles(node, place, context),
+        isTag(next, "h2") && prose.hrBeforeH2,
+      ];
     case "strong":
       return prose.strong;
     case "a":
@@ -223,7 +256,12 @@ const styleCodeBlock = (node: Element, place: Place, context: Context) => {
 };
 
 const styleTable = (wrap: Element, place: Place, context: Context) => {
-  setStyles(wrap, scrollTable.wrap, table.wrap, blockStyles(wrap, place, context));
+  setStyles(
+    wrap,
+    scrollTable.wrap,
+    table.wrap,
+    blockStyles(wrap, place, context),
+  );
   const [root] = childElements(wrap);
   const sections = childElements(root);
   const isWide = sections.some(
@@ -274,20 +312,33 @@ const styleTable = (wrap: Element, place: Place, context: Context) => {
   }
 };
 
-const styleChildren = (parent: Root | Element, elements: Element[], context: Context) => {
+const styleChildren = (
+  parent: Root | Element,
+  elements: Element[],
+  context: Context,
+) => {
   elements.forEach((node, index) => {
-    const place: Place = { parent, previous: elements[index - 1], next: elements[index + 1] };
+    const place: Place = {
+      parent,
+      previous: elements[index - 1],
+      next: elements[index + 1],
+    };
     if (hasRole(node, "codeBlock")) styleCodeBlock(node, place, context);
     else if (isTable(node)) styleTable(node, place, context);
     else if (hasClass(node, "katex-display")) {
       setStyles(node, prose.math, blockStyles(node, place, context));
       // The style sheet of KaTeX needs its class.
-      node.properties.className = ["katex-display", ...(node.properties.className as string[])];
+      node.properties.className = [
+        "katex-display",
+        ...(node.properties.className as string[]),
+      ];
     } else if (!hasClass(node, "katex")) {
       // remark-gfm hides the heading of its footnotes with this class.
       setStyles(
         node,
-        hasClass(node, "sr-only") ? text.srOnly : elementStyles(node, place, context),
+        hasClass(node, "sr-only")
+          ? text.srOnly
+          : elementStyles(node, place, context),
       );
       styleChildren(node, childElements(node), {
         ...context,

@@ -38,11 +38,16 @@ interface DocRevisionsProps {
   historyLinks?: readonly DocHistoryLink[];
 }
 
-export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLinks }) => {
+export const DocRevisions: FC<DocRevisionsProps> = ({
+  url,
+  filePath,
+  historyLinks,
+}) => {
   const revisions = getRevisionsForUrl(url);
   if (revisions.length === 0) return null;
 
-  const hasExplicitFileHistory = Boolean(filePath) && !(historyLinks && historyLinks.length > 0);
+  const hasExplicitFileHistory =
+    Boolean(filePath) && !(historyLinks && historyLinks.length > 0);
   const resolvedHistoryLinks: readonly DocHistoryLink[] =
     historyLinks && historyLinks.length > 0
       ? historyLinks
@@ -58,7 +63,10 @@ export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLink
         {...stylex.props(layout.sectionAnchor, styles.root)}
       >
         <SectionHead id="zmeny-nadpis" title="Změny">
-          <a href="/novinky" {...stylex.props(text.bl, text.blLink, link.action)}>
+          <a
+            href="/novinky"
+            {...stylex.props(text.bl, text.blLink, link.action)}
+          >
             Všechny novinky <span aria-hidden="true">→</span>
           </a>
         </SectionHead>
@@ -75,11 +83,17 @@ export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLink
             return (
               <li key={rev.id} {...stylex.props(list.newsItem)}>
                 <div data-grid="meta" {...stylex.props(text.meta)}>
-                  <time dateTime={rev.isoDate}>{formatCzechDate(rev.isoDate)}</time>
+                  <time dateTime={rev.isoDate}>
+                    {formatCzechDate(rev.isoDate)}
+                  </time>
                   <span aria-hidden="true" {...stylex.props(meta.separator)}>
                     /
                   </span>
-                  <span {...stylex.props(rev.kind === "Oprava" ? text.metaAccent : text.metaMuted)}>
+                  <span
+                    {...stylex.props(
+                      rev.kind === "Oprava" ? text.metaAccent : text.metaMuted,
+                    )}
+                  >
                     {rev.kind}
                   </span>
                 </div>
@@ -119,7 +133,10 @@ export const DocRevisions: FC<DocRevisionsProps> = ({ url, filePath, historyLink
               {hasExplicitFileHistory
                 ? "Historii úprav souboru najdete na "
                 : "Historii úprav najdete na "}
-              <ExternalLink href={resolvedHistoryLinks[0].href} style={link.base}>
+              <ExternalLink
+                href={resolvedHistoryLinks[0].href}
+                style={link.base}
+              >
                 {resolvedHistoryLinks[0].label}
               </ExternalLink>
               .

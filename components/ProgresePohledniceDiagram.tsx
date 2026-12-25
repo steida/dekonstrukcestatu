@@ -2,11 +2,23 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useMemo, useState } from "react";
-import { createProgressionPlot, fmtPct, type Proposal, r2 } from "@/lib/progression";
+import {
+  createProgressionPlot,
+  fmtPct,
+  type Proposal,
+  r2,
+} from "@/lib/progression";
 import { LAW_2026 } from "@/lib/tax-reform-model/data";
 import { DiagramNotes } from "./DiagramNotes";
 import { type DiagramTab, DiagramTabs, getDiagramTabId } from "./DiagramTabs";
-import { Bead, DiagramRules, PercentGrid, plotCss, PlotWash, ZeroFloor } from "./ProgressionPlot";
+import {
+  Bead,
+  DiagramRules,
+  PercentGrid,
+  plotCss,
+  PlotWash,
+  ZeroFloor,
+} from "./ProgressionPlot";
 import { useProgressionCurve } from "./useProgressionCurve";
 import { figure } from "@/styles/figure";
 import { text } from "@/styles/text";
@@ -79,7 +91,9 @@ function czWedgeFromGross(gross: number): { lc: number; pct: number } {
   const eeZp = 0.045 * gross;
   const dpfo = Math.max(
     0,
-    0.15 * Math.min(gross, THRESH_23) + 0.23 * Math.max(0, gross - THRESH_23) - SLEVA_M,
+    0.15 * Math.min(gross, THRESH_23) +
+      0.23 * Math.max(0, gross - THRESH_23) -
+      SLEVA_M,
   );
   const total = empSp + empZp + eeSp + eeZp + dpfo;
   return { lc, pct: (total / lc) * 100 };
@@ -106,7 +120,9 @@ function buildCzPath(): string {
     return { x: sx(lc), y: sy(pct) };
   });
 
-  return pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  return pts
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+    .join(" ");
 }
 
 function flipOpacity(drop: number): number {
@@ -348,12 +364,26 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
 
           {/* Chart Legend strip (IBM Plex Sans, 20 px) */}
           <g>
-            <line x1="118" y1="93" x2="150" y2="93" stroke={colors["--b-blue"]} strokeWidth="4.5" />
+            <line
+              x1="118"
+              y1="93"
+              x2="150"
+              y2="93"
+              stroke={colors["--b-blue"]}
+              strokeWidth="4.5"
+            />
             <text x="160" y="99" className="p1-legend p1-legend-blue">
               Dvě pohlednice
             </text>
 
-            <line x1="344" y1="93" x2="376" y2="93" stroke={colors["--accent"]} strokeWidth="4" />
+            <line
+              x1="344"
+              y1="93"
+              x2="376"
+              y2="93"
+              stroke={colors["--accent"]}
+              strokeWidth="4"
+            />
             <text x="386" y="99" className="p1-legend p1-legend-red">
               Bezdětný zaměstnanec dnes
             </text>
@@ -376,7 +406,14 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
           <g>
             <PercentGrid plot={PLOT} />
 
-            <line x1={X0} y1={Y0} x2={X0} y2="518" stroke={colors["--ink"]} strokeWidth="1.5" />
+            <line
+              x1={X0}
+              y1={Y0}
+              x2={X0}
+              y2="518"
+              stroke={colors["--ink"]}
+              strokeWidth="1.5"
+            />
             <text x={X0} y="542" textAnchor="middle" className="plot-tick">
               0
             </text>
@@ -386,7 +423,14 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               const isAccent = "accent" in lm && lm.accent;
               return (
                 <g key={lm.tick}>
-                  <line x1={x} y1={Y0} x2={x} y2="518" stroke={colors["--ink"]} strokeWidth="1.5" />
+                  <line
+                    x1={x}
+                    y1={Y0}
+                    x2={x}
+                    y2="518"
+                    stroke={colors["--ink"]}
+                    strokeWidth="1.5"
+                  />
                   <text
                     x={x}
                     y="542"
@@ -395,14 +439,26 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                   >
                     {lm.tick}
                   </text>
-                  <text x={x} y="570" textAnchor={lm.anchor} className="p1-tick-sub">
+                  <text
+                    x={x}
+                    y="570"
+                    textAnchor={lm.anchor}
+                    className="p1-tick-sub"
+                  >
                     {lm.sub}
                   </text>
                 </g>
               );
             })}
 
-            <line x1={X0} y1={Y_TOP} x2={X0} y2={Y0} stroke={colors["--ink"]} strokeWidth="2" />
+            <line
+              x1={X0}
+              y1={Y_TOP}
+              x2={X0}
+              y2={Y0}
+              stroke={colors["--ink"]}
+              strokeWidth="2"
+            />
             <text
               x="30"
               y="319"
@@ -412,7 +468,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             >
               STÁT BERE Z PŘÍJMU (%)
             </text>
-            <text x="587" y="606" textAnchor="middle" className="plot-axis-label">
+            <text
+              x="587"
+              y="606"
+              textAnchor="middle"
+              className="plot-axis-label"
+            >
               MĚSÍČNÍ CENA PRÁCE / ZISK (KČ)
             </text>
           </g>
@@ -421,7 +482,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
           <ZeroFloor plot={PLOT} width={zeroSpan} />
 
           {/* Asymptote marginal rate label Y */}
-          <text x={X1} y={r2(yAsym - 16)} textAnchor="end" className="plot-val plot-halo">
+          <text
+            x={X1}
+            y={r2(yAsym - 16)}
+            textAnchor="end"
+            className="plot-val plot-halo"
+          >
             Y = {fmtPct(animParams.yRate)}
           </text>
 
@@ -439,7 +505,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             strokeDasharray="8 5"
             strokeOpacity="0.92"
           />
-          <text x={X1 - 8} y={r2(ySro + 26)} textAnchor="end" className="p1-sro-val plot-halo">
+          <text
+            x={X1 - 8}
+            y={r2(ySro + 26)}
+            textAnchor="end"
+            className="p1-sro-val plot-halo"
+          >
             firma 32,85 %
           </text>
 
@@ -576,7 +647,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             stroke={colors["--surface-elevated"]}
             strokeWidth="2"
           />
-          <text x={avgLabelX} y={avgLabelY} textAnchor="middle" className="plot-val plot-halo">
+          <text
+            x={avgLabelX}
+            y={avgLabelY}
+            textAnchor="middle"
+            className="plot-val plot-halo"
+          >
             {fmtPct(hrAvg)}
           </text>
 
@@ -632,11 +708,22 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               stroke={colors["--ink"]}
               strokeWidth="2"
             />
-            <rect x="1108" y="84" width="464" height="8" fill={colors["--b-blue"]} />
+            <rect
+              x="1108"
+              y="84"
+              width="464"
+              height="8"
+              fill={colors["--b-blue"]}
+            />
             <text x="1128" y="138" className="plot-card-title">
               {liveHeadlineX}
             </text>
-            <text x="1552" y="138" textAnchor="end" className="plot-card-title p1-card-title-y">
+            <text
+              x="1552"
+              y="138"
+              textAnchor="end"
+              className="plot-card-title p1-card-title-y"
+            >
               {liveHeadlineY}
             </text>
             <line
@@ -660,7 +747,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             >
               POHLEDNICE
             </text>
-            <text x="1552" y="196" textAnchor="end" className="plot-table-head p1-table-head-red">
+            <text
+              x="1552"
+              y="196"
+              textAnchor="end"
+              className="plot-table-head p1-table-head-red"
+            >
               DNES
             </text>
             <line
@@ -690,10 +782,20 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                   <text x="1128" y={ry} className="p1-table-label">
                     {row.label}
                   </text>
-                  <text x="1442" y={ry} textAnchor="end" className="p1-table-rate">
+                  <text
+                    x="1442"
+                    y={ry}
+                    textAnchor="end"
+                    className="p1-table-rate"
+                  >
                     {row.hr}
                   </text>
-                  <text x="1552" y={ry} textAnchor="end" className="p1-table-today">
+                  <text
+                    x="1552"
+                    y={ry}
+                    textAnchor="end"
+                    className="p1-table-today"
+                  >
                     {row.today}
                   </text>
                 </g>
@@ -716,7 +818,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             <text x="1442" y="570" textAnchor="end" className="p1-table-rate">
               {fmtPct(animParams.yRate)}
             </text>
-            <text x="1552" y="570" textAnchor="end" className="p1-table-sro-today">
+            <text
+              x="1552"
+              y="570"
+              textAnchor="end"
+              className="p1-table-sro-today"
+            >
               32,85 %
             </text>
           </g>
@@ -724,9 +831,9 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
       </div>
 
       <p {...stylex.props(text.srOnly)} aria-live="polite">
-        {active.shortNum} {active.tabLabel} ({active.ariaMeta}): Min. mzda {fmtPct(activeMin)},
-        Průměrná mzda {fmtPct(activeAvg)}, 1 mil. hrubého {fmtPct(active1M)}, Majitel firmy{" "}
-        {fmtPct(active.yRate)} (dnes 32,85 %).
+        {active.shortNum} {active.tabLabel} ({active.ariaMeta}): Min. mzda{" "}
+        {fmtPct(activeMin)}, Průměrná mzda {fmtPct(activeAvg)}, 1 mil. hrubého{" "}
+        {fmtPct(active1M)}, Majitel firmy {fmtPct(active.yRate)} (dnes 32,85 %).
       </p>
       <DiagramNotes descId={descId} description={description} />
     </figure>

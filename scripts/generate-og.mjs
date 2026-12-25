@@ -34,7 +34,8 @@ const CARD_OVERRIDES = {
   },
   "/blog/fact-check-svarcsystem": {
     rubric: "Blog · Forenzní fact-check",
-    title: "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ o švarcsystému",
+    title:
+      "Kolik andělů se vejde na špičku jehly: Fact-check studie PAQ o švarcsystému",
     titleFontSize: 44,
     titleMaxWidth: 960,
   },
@@ -74,7 +75,8 @@ const CARD_OVERRIDES = {
   },
   "/danova-reforma/implementace": {
     rubric: "Daňová reforma · Implementace",
-    kicker: "7 čísel · 15 domácností · dvě pohlednice · interaktivní kalkulačka",
+    kicker:
+      "7 čísel · 15 domácností · dvě pohlednice · interaktivní kalkulačka",
     titleMaxWidth: 680,
   },
 };
@@ -113,9 +115,21 @@ function findPlaywrightBrowser() {
     for (const dir of entries) {
       const base = path.join(cacheDir, dir);
       const candidates = [
-        path.join(base, "chrome-headless-shell-mac-arm64", "chrome-headless-shell"),
-        path.join(base, "chrome-headless-shell-mac-x64", "chrome-headless-shell"),
-        path.join(base, "chrome-headless-shell-linux64", "chrome-headless-shell"),
+        path.join(
+          base,
+          "chrome-headless-shell-mac-arm64",
+          "chrome-headless-shell",
+        ),
+        path.join(
+          base,
+          "chrome-headless-shell-mac-x64",
+          "chrome-headless-shell",
+        ),
+        path.join(
+          base,
+          "chrome-headless-shell-linux64",
+          "chrome-headless-shell",
+        ),
         path.join(base, "chrome-linux", "headless_shell"),
       ];
       for (const bin of candidates) {
@@ -164,7 +178,9 @@ function loadFontFaceCss() {
 
   for (const { chunksDir, mediaDir } of buildDirs) {
     if (!fs.existsSync(chunksDir) || !fs.existsSync(mediaDir)) continue;
-    const cssFiles = fs.readdirSync(chunksDir).filter((name) => name.endsWith(".css"));
+    const cssFiles = fs
+      .readdirSync(chunksDir)
+      .filter((name) => name.endsWith(".css"));
     for (const fileName of cssFiles) {
       const css = fs.readFileSync(path.join(chunksDir, fileName), "utf8");
       if (css.includes("IBM Plex Sans") && css.includes("IBM Plex Mono")) {
@@ -191,14 +207,19 @@ function collectStandardCards() {
   const cardsByImage = new Map();
   for (const entry of [...ALL_DOCS, ...STATIC_SITE_PAGES]) {
     const ogImage = entry.ogImage;
-    if (!ogImage || !ogImage.startsWith("/images/og-") || SPECIAL_OG_IMAGES.has(ogImage)) {
+    if (
+      !ogImage ||
+      !ogImage.startsWith("/images/og-") ||
+      SPECIAL_OG_IMAGES.has(ogImage)
+    ) {
       continue;
     }
     if (cardsByImage.has(ogImage)) continue;
 
     const override = CARD_OVERRIDES[entry.url] ?? {};
     const rawTitle = override.title ?? entry.title;
-    const defaultFontSize = rawTitle.length <= 24 ? 58 : rawTitle.length >= 68 ? 46 : 50;
+    const defaultFontSize =
+      rawTitle.length <= 24 ? 58 : rawTitle.length >= 68 ? 46 : 50;
 
     cardsByImage.set(ogImage, {
       ogImage,
@@ -218,7 +239,9 @@ function collectStandardCards() {
 
 function renderCardHtml(card, fontCss) {
   const displayDomain = new URL(SITE_URL).host;
-  const kickerHtml = card.kicker ? `<p class="kicker">${formatCzechHtml(card.kicker)}</p>` : "";
+  const kickerHtml = card.kicker
+    ? `<p class="kicker">${formatCzechHtml(card.kicker)}</p>`
+    : "";
 
   return `<!doctype html>
 <html lang="cs">
@@ -436,7 +459,9 @@ const cards =
     : allCards;
 
 if (cards.length === 0) {
-  console.error(`No matching standard OG cards for filter(s): ${filters.join(", ")}`);
+  console.error(
+    `No matching standard OG cards for filter(s): ${filters.join(", ")}`,
+  );
   process.exit(1);
 }
 
@@ -445,7 +470,10 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ds-og-"));
 
 try {
   for (const card of cards) {
-    const htmlPath = path.join(tmpDir, `${path.basename(card.ogImage, ".png")}.html`);
+    const htmlPath = path.join(
+      tmpDir,
+      `${path.basename(card.ogImage, ".png")}.html`,
+    );
     fs.writeFileSync(htmlPath, renderCardHtml(card, fontCss), "utf8");
 
     const args = [
@@ -463,4 +491,6 @@ try {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
-console.log(`Generated ${cards.length} standard OG card(s) into public/images/.`);
+console.log(
+  `Generated ${cards.length} standard OG card(s) into public/images/.`,
+);

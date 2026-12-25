@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
-import { ALL_DOCS, SITE_URL, STATIC_SITE_PAGES, type SitemapHub } from "@/lib/documents";
+import {
+  ALL_DOCS,
+  SITE_URL,
+  STATIC_SITE_PAGES,
+  type SitemapHub,
+} from "@/lib/documents";
 import { CURATED_MEDIA } from "@/lib/media";
 import { getLatestNewsIsoDate, SITE_LAUNCH_END_DATE } from "@/lib/news";
 import type { PlainDateIso, SitePath } from "@/lib/types";
@@ -7,7 +12,9 @@ import type { PlainDateIso, SitePath } from "@/lib/types";
 export const dynamic = "force-static";
 
 function maxIsoDate(dates: readonly PlainDateIso[]): PlainDateIso {
-  return dates.reduce((latest, current) => (current > latest ? current : latest));
+  return dates.reduce((latest, current) =>
+    current > latest ? current : latest,
+  );
 }
 
 function docLastModified(doc: {
@@ -20,7 +27,9 @@ function docLastModified(doc: {
 function hubDates(hub: SitemapHub): PlainDateIso[] {
   return [
     ...ALL_DOCS.filter((doc) => doc.sitemapHub === hub).map(docLastModified),
-    ...STATIC_SITE_PAGES.filter((page) => page.sitemapHub === hub).map(docLastModified),
+    ...STATIC_SITE_PAGES.filter((page) => page.sitemapHub === hub).map(
+      docLastModified,
+    ),
   ];
 }
 
@@ -42,7 +51,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const siteLastModified = maxIsoDate(allDates);
 
-  const resolvedLastModified = (url: SitePath, fallback: PlainDateIso): PlainDateIso => {
+  const resolvedLastModified = (
+    url: SitePath,
+    fallback: PlainDateIso,
+  ): PlainDateIso => {
     if (url === "/") return siteLastModified;
     if (url === "/novinky") return maxIsoDate([fallback, latestNewsDate]);
     if (url === "/media") return maxIsoDate([fallback, ...mediaAddedDates]);

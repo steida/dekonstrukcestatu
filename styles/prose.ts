@@ -1,8 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
 import { headingMarker } from "./prose.stylex";
-import { colors, fonts, media, rules, sizes, supports } from "@/styles/tokens.stylex";
+import {
+  colors,
+  fonts,
+  media,
+  rules,
+  sizes,
+  supports,
+} from "@/styles/tokens.stylex";
 
-const SCREEN_COLORS_BELOW_MD = "@media screen and (forced-colors: none) and (width < 48em)";
+const SCREEN_COLORS_BELOW_MD =
+  "@media screen and (forced-colors: none) and (width < 48em)";
 const SCREEN_BELOW_MD = "@media screen and (width < 48em)";
 const NO_HOVER = "@media (hover: none)";
 const MD_WITH_MOUSE = "@media (hover: hover) and (width >= 48em)";
@@ -27,7 +35,9 @@ const heading = {
 } as const;
 
 const footnoteFlash = stylex.keyframes({
-  "0%, 50%": { backgroundColor: `color-mix(in srgb, ${colors["--accent"]} 18%, transparent)` },
+  "0%, 50%": {
+    backgroundColor: `color-mix(in srgb, ${colors["--accent"]} 18%, transparent)`,
+  },
   "100%": { backgroundColor: "transparent" },
 });
 
@@ -355,7 +365,10 @@ export const prose = stylex.create({
     paddingInlineEnd: "1.25rem",
     borderLeftWidth: {
       default: "2px",
-      [supports.textBoxTrim]: { default: 0, [media.printOrForcedColors]: "2px" },
+      [supports.textBoxTrim]: {
+        default: 0,
+        [media.printOrForcedColors]: "2px",
+      },
     },
     borderLeftStyle: "solid",
     borderLeftColor: colors["--accent"],
@@ -635,7 +648,10 @@ export const table = stylex.create({
         [supports.calcSize]: "hidden",
       },
     },
-    borderInlineColor: { default: colors["--border"], [media.print]: "#000000" },
+    borderInlineColor: {
+      default: colors["--border"],
+      [media.print]: "#000000",
+    },
     borderBlockWidth: { default: 0, [media.printOrForcedColors]: "1px" },
     borderBlockColor: {
       default: null,

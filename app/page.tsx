@@ -6,10 +6,19 @@ import { Cz } from "@/components/Cz";
 import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { ExternalLink } from "@/components/ExternalLink";
 import { HeroHeading } from "@/components/HeroHeading";
-import { AUTHOR_PERSON_LD, JsonLd, ORGANIZATION_LD, WEBSITE_LD } from "@/components/JsonLd";
+import {
+  AUTHOR_PERSON_LD,
+  JsonLd,
+  ORGANIZATION_LD,
+  WEBSITE_LD,
+} from "@/components/JsonLd";
 import { BLOG_FEED } from "@/lib/blog-feed";
 import { CINEMA_PATH } from "@/lib/cinema";
-import { formatCzechDate, getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
+import {
+  formatCzechDate,
+  getStaticPageMeta,
+  VYZKUM_HR_STUDIES,
+} from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { getHomepageLatestNews } from "@/lib/news";
 import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
@@ -20,7 +29,9 @@ import { meta } from "@/styles/meta";
 import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
 
-export const metadata: Metadata = buildStaticPageMetadata(getStaticPageMeta("/"));
+export const metadata: Metadata = buildStaticPageMetadata(
+  getStaticPageMeta("/"),
+);
 
 export default function HomePage() {
   const latestNews = getHomepageLatestNews(3);
@@ -36,7 +47,12 @@ export default function HomePage() {
       {/* Editorial hero – 12-column typographic grid (8 cols copy + 4 cols portrait) */}
       <section
         data-hero="root"
-        {...stylex.props(layout.grid, ruled.underStrong, hero.root, stylex.defaultMarker())}
+        {...stylex.props(
+          layout.grid,
+          ruled.underStrong,
+          hero.root,
+          stylex.defaultMarker(),
+        )}
       >
         <p data-grid="eyebrow" {...stylex.props(text.eyebrow, hero.eyebrow)}>
           Nezávislý think&#8209;tank
@@ -45,22 +61,24 @@ export default function HomePage() {
         <div data-hero="statement" {...stylex.props(hero.statement)}>
           <HeroHeading>
             <li {...stylex.props(text.small)}>
-              <strong {...stylex.props(text.strong)}>V běžné řeči:</strong> Rozebrat složitý celek
-              na části, aby bylo vidět, jak funguje.
+              <strong {...stylex.props(text.strong)}>V běžné řeči:</strong>{" "}
+              Rozebrat složitý celek na části, aby bylo vidět, jak funguje.
             </li>
             <li {...stylex.props(text.small)}>
-              <strong {...stylex.props(text.strong)}>Ve filozofii:</strong> Odhalit skryté
-              předpoklady a rozpory v tom, co se tváří jako samozřejmost.
+              <strong {...stylex.props(text.strong)}>Ve filozofii:</strong>{" "}
+              Odhalit skryté předpoklady a rozpory v tom, co se tváří jako
+              samozřejmost.
             </li>
             <li {...stylex.props(text.small)}>
-              <strong {...stylex.props(text.strong)}>V architektuře:</strong> Narušit zažitý řád a
-              tvary, na které si všichni zvykli jen ze setrvačnosti.
+              <strong {...stylex.props(text.strong)}>V architektuře:</strong>{" "}
+              Narušit zažitý řád a tvary, na které si všichni zvykli jen ze
+              setrvačnosti.
             </li>
           </HeroHeading>
           <p {...stylex.props(text.lead, hero.lead)}>
-            Máme problém. Ten problém je složitost státu. Stát se stal tak složitým, že je téměř
-            nemožné jej chápat, diskutovat, řídit. Když jeden hlas rozhoduje o všem, nerozhoduje
-            skoro o ničem.
+            Máme problém. Ten problém je složitost státu. Stát se stal tak
+            složitým, že je téměř nemožné jej chápat, diskutovat, řídit. Když
+            jeden hlas rozhoduje o všem, nerozhoduje skoro o ničem.
           </p>
           <p {...stylex.props(text.lead, hero.lead)}>
             Cílem Dekonstrukce státu je stát&nbsp;zjednodušit.
@@ -109,7 +127,11 @@ export default function HomePage() {
         </div>
 
         <p data-hero="byline" {...stylex.props(text.body, hero.byline)}>
-          <span aria-hidden="true" data-grid="hero__avatar-wrap" {...stylex.props(hero.avatar)}>
+          <span
+            aria-hidden="true"
+            data-grid="hero__avatar-wrap"
+            {...stylex.props(hero.avatar)}
+          >
             <picture {...stylex.props(hero.avatarPicture, hero.lightOnly)}>
               <source
                 media="(min-width: 64em)"
@@ -140,21 +162,37 @@ export default function HomePage() {
             </picture>
           </span>
           <span {...stylex.props(hero.bylineText)}>
-            Založil a píše <strong {...stylex.props(text.bodyInk)}>Daniel Steigerwald</strong>
+            Založil a píše{" "}
+            <strong {...stylex.props(text.bodyInk)}>Daniel Steigerwald</strong>
           </span>
         </p>
       </section>
 
       {/* Latest news – compact 3-row strip above Publikace */}
-      <aside aria-label="Co je nového" {...stylex.props(ruled.under, latest.root)}>
+      <aside
+        aria-label="Co je nového"
+        {...stylex.props(ruled.under, latest.root)}
+      >
         {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari/VoiceOver strips list semantics when list-style: none */}
         <ol role="list" {...stylex.props(latest.list)}>
           {latestNews.map((item) => (
             <li key={item.id} {...stylex.props(latest.row)}>
-              <span {...stylex.props(text.bl, text.metaPlain, latest.printUntrimmed)}>
-                <time dateTime={item.isoDate}>{formatCzechDate(item.isoDate)}</time>
+              <span
+                {...stylex.props(
+                  text.bl,
+                  text.metaPlain,
+                  latest.printUntrimmed,
+                )}
+              >
+                <time dateTime={item.isoDate}>
+                  {formatCzechDate(item.isoDate)}
+                </time>
                 <span aria-hidden="true">&#160;/ </span>
-                <span {...stylex.props(item.isCorrection ? text.metaAccent : text.metaMuted)}>
+                <span
+                  {...stylex.props(
+                    item.isCorrection ? text.metaAccent : text.metaMuted,
+                  )}
+                >
                   {item.kind}
                 </span>
               </span>
@@ -172,7 +210,11 @@ export default function HomePage() {
                   ]}
                 >
                   {item.titlePrefix && <>{item.titlePrefix}: </>}
-                  {item.titleLang ? <span lang={item.titleLang}>{item.title}</span> : item.title}
+                  {item.titleLang ? (
+                    <span lang={item.titleLang}>{item.title}</span>
+                  ) : (
+                    item.title
+                  )}
                 </ExternalLink>
               ) : (
                 <a
@@ -188,7 +230,11 @@ export default function HomePage() {
                   )}
                 >
                   {item.titlePrefix && <>{item.titlePrefix}: </>}
-                  {item.titleLang ? <span lang={item.titleLang}>{item.title}</span> : item.title}
+                  {item.titleLang ? (
+                    <span lang={item.titleLang}>{item.title}</span>
+                  ) : (
+                    item.title
+                  )}
                 </a>
               )}
             </li>
@@ -218,7 +264,10 @@ export default function HomePage() {
               Hlavní programové a výzkumné texty Dekonstrukce státu.
             </p>
           </div>
-          <a href="/publikace" {...stylex.props(text.bl, text.blLink, link.action)}>
+          <a
+            href="/publikace"
+            {...stylex.props(text.bl, text.blLink, link.action)}
+          >
             Všechny publikace <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -245,7 +294,10 @@ export default function HomePage() {
               </div>
 
               <div {...stylex.props(ruled.top, card.actions)}>
-                <a href="/danova-reforma" {...stylex.props(text.bl, text.blLink, link.primary)}>
+                <a
+                  href="/danova-reforma"
+                  {...stylex.props(text.bl, text.blLink, link.primary)}
+                >
                   Číst publikaci <span aria-hidden="true">→</span>
                 </a>
                 <a
@@ -261,7 +313,10 @@ export default function HomePage() {
                   Studie (01–
                   {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
                 </a>
-                <a href={CINEMA_PATH} {...stylex.props(text.bl, text.blLink, link.secondary)}>
+                <a
+                  href={CINEMA_PATH}
+                  {...stylex.props(text.bl, text.blLink, link.secondary)}
+                >
                   Film (2:48)
                 </a>
               </div>
@@ -284,15 +339,21 @@ export default function HomePage() {
               />
             </a>
 
-            <div data-grid="card__companion" {...stylex.props(card.companion, tile.padded)}>
+            <div
+              data-grid="card__companion"
+              {...stylex.props(card.companion, tile.padded)}
+            >
               <div {...stylex.props(card.companionCopy)}>
                 <div data-grid="meta" {...stylex.props(text.meta)}>
-                  <span {...stylex.props(text.metaAccent)}>Implementace pro Česko</span>
+                  <span {...stylex.props(text.metaAccent)}>
+                    Implementace pro Česko
+                  </span>
                 </div>
                 <p {...stylex.props(text.body)}>
                   <Cz>
-                    Jak čistý model přenést do Česka: sedm čísel a kalkulačka na datech MF&#160;ČR a
-                    ČSÚ, která spočítá dopad na rozpočet, {CANONICAL_HOUSEHOLDS.length}
+                    Jak čistý model přenést do Česka: sedm čísel a kalkulačka na
+                    datech MF&#160;ČR a ČSÚ, která spočítá dopad na rozpočet,{" "}
+                    {CANONICAL_HOUSEHOLDS.length}
                     &#160;domácností i váš příjem.
                   </Cz>
                 </p>
@@ -325,11 +386,14 @@ export default function HomePage() {
                 </a>
               </h3>
               <p {...stylex.props(text.body)}>
-                Proč se stát nedá řídit jedním volebním hlasem, komu stát doopravdy patří a jak jeho
-                agendy postupně vrátit občanům.
+                Proč se stát nedá řídit jedním volebním hlasem, komu stát
+                doopravdy patří a jak jeho agendy postupně vrátit občanům.
               </p>
             </div>
-            <a href="/manifest" {...stylex.props(text.bl, text.blLink, link.primary)}>
+            <a
+              href="/manifest"
+              {...stylex.props(text.bl, text.blLink, link.primary)}
+            >
               Číst manifest <span aria-hidden="true">→</span>
             </a>
           </article>
@@ -342,12 +406,17 @@ export default function HomePage() {
           <div>
             <h2 {...stylex.props(text.h2)}>Blog</h2>
             <p {...stylex.props(text.body)}>
-              Eseje, forenzní pitvy cizích studií a fact-checky k aktuálním návrhům.
+              Eseje, forenzní pitvy cizích studií a fact-checky k aktuálním
+              návrhům.
             </p>
           </div>
           <div {...stylex.props(section.headActions)}>
-            <a href="/blog" {...stylex.props(text.bl, text.blLink, link.action)}>
-              Vše na blogu ({BLOG_FEED.length}) <span aria-hidden="true">→</span>
+            <a
+              href="/blog"
+              {...stylex.props(text.bl, text.blLink, link.action)}
+            >
+              Vše na blogu ({BLOG_FEED.length}){" "}
+              <span aria-hidden="true">→</span>
             </a>
             <a
               href="/rss.xml"
@@ -373,11 +442,13 @@ export default function HomePage() {
               <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
                 Kniha
               </p>
-              <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>Kniha Dekonstrukce státu</h2>
+              <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>
+                Kniha Dekonstrukce státu
+              </h2>
               <p {...stylex.props(text.body)}>
-                Rozpracovaný knižní projekt o složitosti státu a možnostech jeho postupné
-                dekonstrukce – jednotlivé kapitoly a výzkumné podklady průběžně vycházejí otevřeně
-                přímo tady na webu.
+                Rozpracovaný knižní projekt o složitosti státu a možnostech jeho
+                postupné dekonstrukce – jednotlivé kapitoly a výzkumné podklady
+                průběžně vycházejí otevřeně přímo tady na webu.
               </p>
               <p {...stylex.props(text.body, book.nextParagraph)}>
                 <ExternalLink
@@ -408,10 +479,15 @@ export default function HomePage() {
           </div>
 
           <div {...stylex.props(links.column)}>
-            <p data-grid="eyebrow" {...stylex.props(text.eyebrow, text.eyebrowMuted)}>
+            <p
+              data-grid="eyebrow"
+              {...stylex.props(text.eyebrow, text.eyebrowMuted)}
+            >
               Odkazy
             </p>
-            <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>Sledovat a číst zdroje</h2>
+            <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>
+              Sledovat a číst zdroje
+            </h2>
             <ul>
               <li {...stylex.props(text.bl, links.item)}>
                 <ExternalLink
@@ -421,7 +497,10 @@ export default function HomePage() {
                   x.com/dekonstrukcecz
                 </ExternalLink>
                 <span {...stylex.props(links.note)}>
-                  <span {...stylex.props(text.nowrap)}>–&#160;think&#8209;tank</span> (nové texty)
+                  <span {...stylex.props(text.nowrap)}>
+                    –&#160;think&#8209;tank
+                  </span>{" "}
+                  (nové texty)
                 </span>
               </li>
               <li {...stylex.props(text.bl, links.item)}>
@@ -432,7 +511,8 @@ export default function HomePage() {
                   x.com/steidacz
                 </ExternalLink>
                 <span {...stylex.props(links.note)}>
-                  <span {...stylex.props(text.nowrap)}>–&#160;autor</span> (komentáře a diskuse)
+                  <span {...stylex.props(text.nowrap)}>–&#160;autor</span>{" "}
+                  (komentáře a diskuse)
                 </span>
               </li>
               <li {...stylex.props(text.bl, links.item)}>
@@ -443,15 +523,20 @@ export default function HomePage() {
                   github.com/steida/dekonstrukcestatu
                 </ExternalLink>
                 <span {...stylex.props(links.note)}>
-                  <span {...stylex.props(text.nowrap)}>–&#160;otevřené</span> zdrojové texty
+                  <span {...stylex.props(text.nowrap)}>–&#160;otevřené</span>{" "}
+                  zdrojové texty
                 </span>
               </li>
               <li {...stylex.props(text.bl, links.item)}>
-                <a href="/rss.xml" {...stylex.props(link.listItem, link.listItemSpaced)}>
+                <a
+                  href="/rss.xml"
+                  {...stylex.props(link.listItem, link.listItemSpaced)}
+                >
                   RSS kanál
                 </a>
                 <span {...stylex.props(links.note)}>
-                  <span {...stylex.props(text.nowrap)}>–&#160;odběr</span> novinek
+                  <span {...stylex.props(text.nowrap)}>–&#160;odběr</span>{" "}
+                  novinek
                 </span>
               </li>
             </ul>
@@ -460,20 +545,29 @@ export default function HomePage() {
       </section>
 
       {/* Podpora – compact CTA linking to dedicated /podpora page */}
-      <section id="podpora" {...stylex.props(layout.section, layout.sectionStrong)}>
+      <section
+        id="podpora"
+        {...stylex.props(layout.section, layout.sectionStrong)}
+      >
         <div data-grid="cta-box" {...stylex.props(tile.cta)}>
           <div {...stylex.props(tile.ctaCopy)}>
             <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
               Dobrovolná podpora
             </p>
-            <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>Podpořte nezávislý výzkum</h2>
+            <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>
+              Podpořte nezávislý výzkum
+            </h2>
             <p {...stylex.props(text.body)}>
-              Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací, grantů ani státních
-              zakázek). Pokud vám texty a analýzy dávají smysl, můžete mou práci podpořit
-              dobrovolným příspěvkem.
+              Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací,
+              grantů ani státních zakázek). Pokud vám texty a analýzy dávají
+              smysl, můžete mou práci podpořit dobrovolným příspěvkem.
             </p>
           </div>
-          <a href="/podpora" data-grid="btn" {...stylex.props(button.primary, button.primaryCta)}>
+          <a
+            href="/podpora"
+            data-grid="btn"
+            {...stylex.props(button.primary, button.primaryCta)}
+          >
             Podpořit mou práci{" "}
             <span aria-hidden="true" {...stylex.props(button.arrow)}>
               →

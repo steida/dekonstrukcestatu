@@ -219,7 +219,9 @@ export default function PodporaPage() {
 
             <dl {...stylex.props(styles.facts)}>
               <div {...stylex.props(styles.fact)}>
-                <dt {...stylex.props(text.bl, styles.factLabel)}>Majitel účtu:</dt>
+                <dt {...stylex.props(text.bl, styles.factLabel)}>
+                  Majitel účtu:
+                </dt>
                 <dd {...stylex.props(text.bl, styles.factValue)}>
                   Daniel Steigerwald (soukromý účet)
                 </dd>
@@ -236,13 +238,19 @@ export default function PodporaPage() {
               </div>
               <div {...stylex.props(styles.fact)}>
                 <dt {...stylex.props(text.bl, styles.factLabel)}>Poznámka:</dt>
-                <dd {...stylex.props(text.bl, styles.factValue)}>{PAYMENT_NOTE}</dd>
+                <dd {...stylex.props(text.bl, styles.factValue)}>
+                  {PAYMENT_NOTE}
+                </dd>
               </div>
             </dl>
 
             <p
               data-grid="eyebrow"
-              {...stylex.props(text.eyebrow, text.eyebrowMuted, layout.subblock)}
+              {...stylex.props(
+                text.eyebrow,
+                text.eyebrowMuted,
+                layout.subblock,
+              )}
             >
               Air Bank · QR Platba (SPAYD) · libovolná částka
             </p>
@@ -259,16 +267,21 @@ export default function PodporaPage() {
         </section>
 
         {/* Transparency: what support enables */}
-        <section aria-labelledby="na-co-podpora-jde" {...stylex.props(layout.section)}>
+        <section
+          aria-labelledby="na-co-podpora-jde"
+          {...stylex.props(layout.section)}
+        >
           <h2 id="na-co-podpora-jde" {...stylex.props(text.h2)}>
             Co vaše podpora umožňuje
           </h2>
           <ul {...stylex.props(styles.bulletList)}>
             <li {...stylex.props(text.body, styles.bullet)}>
-              Čas na hloubkový výzkum, ověřování primárních dat a psaní nových publikací i knihy.
+              Čas na hloubkový výzkum, ověřování primárních dat a psaní nových
+              publikací i knihy.
             </li>
             <li {...stylex.props(text.body, styles.bullet)}>
-              Otevřený web – všechny texty jsou veřejně dostupné pod licencí CC BY 4.0 na{" "}
+              Otevřený web – všechny texty jsou veřejně dostupné pod licencí CC
+              BY 4.0 na{" "}
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
                 style={[link.base, link.ink]}
@@ -277,12 +290,17 @@ export default function PodporaPage() {
               </ExternalLink>
               .
             </li>
-            <li {...stylex.props(text.body, styles.bullet)}>Plnou nezávislost.</li>
+            <li {...stylex.props(text.body, styles.bullet)}>
+              Plnou nezávislost.
+            </li>
           </ul>
 
           <p {...stylex.props(text.body, layout.subblock)}>
             Máte dotaz k podpoře nebo chcete probrat větší dar? Napište mi na{" "}
-            <a href="mailto:info@dekonstrukcestatu.cz" {...stylex.props(link.base, link.mono)}>
+            <a
+              href="mailto:info@dekonstrukcestatu.cz"
+              {...stylex.props(link.base, link.mono)}
+            >
               info@
               <wbr />
               dekonstrukcestatu.cz

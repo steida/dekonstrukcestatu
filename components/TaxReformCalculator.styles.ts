@@ -1,5 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, fonts, media, rules, sizes, supports } from "@/styles/tokens.stylex";
+import {
+  colors,
+  fonts,
+  media,
+  rules,
+  sizes,
+  supports,
+} from "@/styles/tokens.stylex";
 
 /** Landscape phones, 200% zoom, or an enlarged root font on a phone. */
 const SHORT = "@media (height <= 34em), (width <= 19em)";
@@ -10,11 +17,14 @@ const NARROW = "@media (width <= 19em)";
 // where it would take half the viewport.
 const STICKY_COLUMN = "@media (19em < width < 48em)";
 const STICKY_COLUMN_SCREEN = "@media screen and (19em < width < 48em)";
-const STICKY_COLUMN_COLORS = "@media screen and (forced-colors: none) and (19em < width < 48em)";
-const STICKY_COLUMN_FORCED = "@media screen and (forced-colors: active) and (19em < width < 48em)";
+const STICKY_COLUMN_COLORS =
+  "@media screen and (forced-colors: none) and (19em < width < 48em)";
+const STICKY_COLUMN_FORCED =
+  "@media screen and (forced-colors: active) and (19em < width < 48em)";
 // On narrower phones a rate such as "45,1 % → 25,0 %" fills all the space next to
 // the first column, so the fade would always cover some digits.
-const STICKY_COLUMN_FADE = "@media screen and (forced-colors: none) and (22.5em <= width < 48em)";
+const STICKY_COLUMN_FADE =
+  "@media screen and (forced-colors: none) and (22.5em <= width < 48em)";
 
 const CELL_PADDING_X = "var(--calc-cell-x)";
 const RULE_ABOVE = `linear-gradient(to bottom, ${colors["--border-strong"]} 1px, transparent 1px)`;
@@ -151,7 +161,8 @@ const smallButton = {
   fontWeight: 600,
   lineHeight: sizes["--v-1"],
   cursor: "pointer",
-  transition: "box-shadow 140ms ease, background-color 140ms ease, color 140ms ease",
+  transition:
+    "box-shadow 140ms ease, background-color 140ms ease, color 140ms ease",
 } as const;
 
 /** The buttons of the sticky panel. */
@@ -321,7 +332,10 @@ export const guide = stylex.create({
       ":last-child": "none",
       [media.printOrForcedColors]: "none",
     },
-    borderBottomWidth: { default: 0, [media.printOrForcedColors]: { ":not(:last-child)": "1px" } },
+    borderBottomWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":not(:last-child)": "1px" },
+    },
     borderBottomStyle: "solid",
     borderBottomColor: colors["--border"],
   },
@@ -612,7 +626,10 @@ export const deck = stylex.create({
       default: "100%",
       [media.print]: "auto",
     },
-    borderTopWidth: { default: 0, [media.printOrForcedColors]: { ":nth-child(n + 5)": "1px" } },
+    borderTopWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":nth-child(n + 5)": "1px" },
+    },
     borderTopStyle: "solid",
     borderTopColor: colors["--border"],
   },
@@ -1001,9 +1018,17 @@ export const segments = stylex.create({
     ...blueOnPress,
   },
   buttonActive: {
-    borderWidth: { default: 0, [media.screenForcedColors]: "1px", [media.print]: "2px" },
+    borderWidth: {
+      default: 0,
+      [media.screenForcedColors]: "1px",
+      [media.print]: "2px",
+    },
     borderStyle: "solid",
-    borderColor: { default: null, [media.screenForcedColors]: "Highlight", [media.print]: "#000" },
+    borderColor: {
+      default: null,
+      [media.screenForcedColors]: "Highlight",
+      [media.print]: "#000",
+    },
     boxShadow: {
       default: `inset 0 0 0 1px ${colors["--ink"]}`,
       [media.printOrForcedColors]: "none",
@@ -1293,7 +1318,8 @@ export const table = stylex.create({
       },
     },
     backgroundSize: {
-      default: "20px 100%, 20px 100%, 14px calc(100% - 2px), 14px calc(100% - 2px)",
+      default:
+        "20px 100%, 20px 100%, 14px calc(100% - 2px), 14px calc(100% - 2px)",
       [supports.noScrollTimeline]: {
         [STICKY_COLUMN_COLORS]: "20px 100%, 14px calc(100% - 2px)",
       },
@@ -1342,7 +1368,10 @@ export const table = stylex.create({
     borderBottomColor: colors["--rule-strong"],
   },
   row: {
-    borderBottomWidth: { default: 0, [media.printOrForcedColors]: { ":not(:last-child)": "1px" } },
+    borderBottomWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":not(:last-child)": "1px" },
+    },
     borderBottomStyle: "solid",
     borderBottomColor: colors["--border"],
   },
@@ -1741,7 +1770,8 @@ export const details = stylex.create({
     height: {
       default: null,
       [media.screenColors]: {
-        [supports.calcSize]: "calc-size(auto, calc(round(up, size + 1.5px, 1rlh) - 2px))",
+        [supports.calcSize]:
+          "calc-size(auto, calc(round(up, size + 1.5px, 1rlh) - 2px))",
       },
     },
     minHeight: {
@@ -1777,7 +1807,10 @@ export const details = stylex.create({
       ":is([open] > *)": rules["--rule-bottom"],
       [media.printOrForcedColors]: "none",
     },
-    borderBottomWidth: { default: 0, [media.printOrForcedColors]: { ":is([open] > *)": "1px" } },
+    borderBottomWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":is([open] > *)": "1px" },
+    },
     borderBottomStyle: "solid",
     borderBottomColor: colors["--border"],
   },
@@ -1785,7 +1818,8 @@ export const details = stylex.create({
     height: {
       default: null,
       [media.screenColors]: {
-        [supports.calcSize]: "calc-size(auto, calc(round(up, size + 0.5px, 1rlh) - 1px))",
+        [supports.calcSize]:
+          "calc-size(auto, calc(round(up, size + 0.5px, 1rlh) - 1px))",
       },
     },
     minHeight: `calc(${sizes["--v-1"]} - 1px)`,
@@ -1878,7 +1912,10 @@ export const details = stylex.create({
       ":last-child": "none",
       [media.printOrForcedColors]: "none",
     },
-    borderBottomWidth: { default: 0, [media.printOrForcedColors]: { ":not(:last-child)": "1px" } },
+    borderBottomWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":not(:last-child)": "1px" },
+    },
     borderBottomStyle: "solid",
     borderBottomColor: colors["--border"],
     fontSize: fonts["--ds-step--2"],

@@ -11,7 +11,15 @@ import { czechNbsp, hyphenWordParts } from "@/lib/czech-typography";
 import { text } from "@/styles/text";
 
 // Text inside these elements is kept verbatim.
-const VERBATIM = new Set(["code", "pre", "kbd", "samp", "script", "style", "svg"]);
+const VERBATIM = new Set([
+  "code",
+  "pre",
+  "kbd",
+  "samp",
+  "script",
+  "style",
+  "svg",
+]);
 
 /**
  * Czech non-breaking spaces and dashes, and hyphenated words kept whole in a
@@ -42,7 +50,9 @@ const typeset = (value: string, english: boolean): ReactNode => {
   });
 };
 
-const NOWRAP = new Set([text.nowrap, text.nowrapMd].map((style) => stylex.props(style).className));
+const NOWRAP = new Set(
+  [text.nowrap, text.nowrapMd].map((style) => stylex.props(style).className),
+);
 
 /**
  * Applies Czech typography (see typeset) to every text node of hand-written
@@ -76,7 +86,8 @@ const cz = (node: ReactNode, english = false): ReactNode => {
   // going into either would wrap the same word twice.
   if (
     isValidElement<{ className?: string }>(node) &&
-    (node.type === Cz || (node.props.className && NOWRAP.has(node.props.className)))
+    (node.type === Cz ||
+      (node.props.className && NOWRAP.has(node.props.className)))
   ) {
     return node;
   }
@@ -85,7 +96,10 @@ const cz = (node: ReactNode, english = false): ReactNode => {
     node.props.children !== undefined &&
     !(typeof node.type === "string" && VERBATIM.has(node.type))
   ) {
-    const next = cz(node.props.children, english || String(node.props.lang ?? "").startsWith("en"));
+    const next = cz(
+      node.props.children,
+      english || String(node.props.lang ?? "").startsWith("en"),
+    );
     return Array.isArray(next)
       ? cloneElement(node, undefined, ...next)
       : cloneElement(node, undefined, next);

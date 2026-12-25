@@ -68,15 +68,24 @@ export const VatRate = brand("VatRate", between(0.15, 0.3)(Ratio));
 export type VatRate = typeof VatRate.Output;
 
 /** 3. Roční nezdanitelné minimum X na pracujícího (0..400 000 Kč/rok). */
-export const XWorkerYearly = brand("XWorkerYearly", between(0, 400_000)(NonNegativeInt));
+export const XWorkerYearly = brand(
+  "XWorkerYearly",
+  between(0, 400_000)(NonNegativeInt),
+);
 export type XWorkerYearly = typeof XWorkerYearly.Output;
 
 /** 4. Roční nezdanitelné minimum X na každé vyživované dítě (0..400 000 Kč/rok). */
-export const XChildYearly = brand("XChildYearly", between(0, 400_000)(NonNegativeInt));
+export const XChildYearly = brand(
+  "XChildYearly",
+  between(0, 400_000)(NonNegativeInt),
+);
 export type XChildYearly = typeof XChildYearly.Output;
 
 /** 5. Měsíční pevná cena zdravotnictví za dospělého (0..8 000 Kč/měs.). */
-export const HealthAdultMonthly = brand("HealthAdultMonthly", between(0, 8_000)(NonNegativeInt));
+export const HealthAdultMonthly = brand(
+  "HealthAdultMonthly",
+  between(0, 8_000)(NonNegativeInt),
+);
 export type HealthAdultMonthly = typeof HealthAdultMonthly.Output;
 
 /** 6. Poměr dětské sazby zdravotnictví vůči dospělému (0..1, např. 0,25). */
