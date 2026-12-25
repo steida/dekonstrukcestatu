@@ -26,7 +26,6 @@ import {
   NonEmptyTrimmedString300,
   OgImageUrl,
   PlainDateIso,
-  RelFilePath,
   SiteAssetPath,
   SitePath,
   SitemapPriority,
@@ -101,7 +100,6 @@ const DocMetaFields = object({
   seoTitle: optional(NonEmptyTrimmedString100),
   description: NonEmptyTrimmedString300,
   cardDescription: optional(NonEmptyTrimmedString300),
-  filePath: RelFilePath,
   url: SitePath,
   isoDate: PlainDateIso,
   publishedTime: optional(IsoTimestamp),
@@ -409,7 +407,6 @@ export const DANOVA_REFORMA_DOC: DocMeta = parseOrThrow(
       "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
     cardDescription:
       "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
-    filePath: "content/danova-reforma/index.md",
     url: "/danova-reforma",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T14:00:00+01:00",
@@ -435,7 +432,6 @@ export const DOPLNENI_DOC: DocMeta = parseOrThrow(
     seoTitle: "Doplnění #1–#10 k Daňové reformě",
     description:
       "Odpovědi na námitky z diskuse: ztráty, OSVČ, dvě pohlednice, dividendy, jednotná DPH v EU, pojišťovny, 0 % z kapitálových výnosů, děti i progresivní křivka.",
-    filePath: "content/danova-reforma/doplneni.md",
     url: "/danova-reforma/doplneni",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T10:00:00+01:00",
@@ -465,7 +461,6 @@ export const SPRAVEDLIVE_DANE_DOC: DocMeta = parseOrThrow(
     seoTitle: "„Spravedlivé“ daně: kronika jedné floskule (1919–2026)",
     description:
       "Kronika hesla „spravedlivé daně“ (1919–2026): rovná daň ODS, cigarety ve Sněmovně, EET, kalkulačka ČSSD, Piráti, recyklace STAN i Kalousek.",
-    filePath: "content/blog/spravedlive-dane.md",
     url: "/blog/spravedlive-dane",
     isoDate: "2026-12-23",
     publishedTime: "2026-12-23T10:30:00+01:00",
@@ -496,7 +491,6 @@ export const DANOVA_PASMA_DOC: DocMeta = parseOrThrow(
     seoTitle: "Milionářská daň chudým nepomáhá. Co tedy?",
     description:
       "Pásma pro bohaté, milionářská zmrzlina i kouzelný vzoreček – „Když vyloučíte nemožné, pak to, co zbude, ať je to jakkoli nepravděpodobné, musí být pravda.“",
-    filePath: "content/blog/milionarska-dan-chudym-nepomaha-co-tedy.md",
     url: "/blog/milionarska-dan-chudym-nepomaha-co-tedy",
     isoDate: "2026-12-14",
     publishedTime: "2026-12-14T08:00:00+01:00",
@@ -537,7 +531,6 @@ export const FILMOVE_POBIDKY_MUSK_PANEK_DOC: DocMeta = parseOrThrow(
     seoTitle: "Filmové pobídky, Musk a Pánek: tři titulky, žádná pravda",
     description:
       "O filmových pobídkách, Elonu Muskovi, článku Inlistu i o tom, proč současný stát neumí zjistit, co občané doopravdy chtějí.",
-    filePath: "content/blog/filmove-pobidky-musk-a-panek.md",
     url: "/blog/filmove-pobidky-musk-a-panek",
     isoDate: "2026-12-07",
     publishedTime: "2026-12-07T18:48:00+01:00",
@@ -577,7 +570,6 @@ export const PROC_STAT_DANI_UZ_ZDANENE_DOC: DocMeta = parseOrThrow(
     seoTitle: "Proč stát daní už zdaněné? Úspory a majetek",
     description:
       "Od výplaty, úspor, nemovitostí a akcií po exit tax a smrt. Jak vzniká fiskální mlha a proč Dekonstrukce státu neříká, kolik danit, jen jak je zjednodušit.",
-    filePath: "content/blog/proc-stat-dani-uz-zdanene.md",
     url: "/blog/proc-stat-dani-uz-zdanene",
     isoDate: "2026-11-29",
     publishedTime: "2026-11-29T09:00:00+01:00",
@@ -605,7 +597,6 @@ export const DANE_TYPOGRAFIE_DOC: DocMeta = parseOrThrow(
     seoTitle: "Jak souvisí daně, typografie a Malý princ?",
     description:
       "Čtyři konstanty v CSS, celočíselná typografická mřížka a breakpointy ukazují totéž co Daně na dvě pohlednice: proč jednoduchost poráží složitost.",
-    filePath: "content/blog/dane-typografie-a-maly-princ.md",
     url: "/blog/dane-typografie-a-maly-princ",
     isoDate: "2026-11-28",
     publishedTime: "2026-11-28T09:00:00+01:00",
@@ -632,7 +623,6 @@ export const SROVNANI_REFOREM_DOC: DocMeta = parseOrThrow(
     seoTitle: "Srovnání: dvě pohlednice vs. Chytřejší daně",
     description:
       "Rychlé srovnání dvou pohlednic a 224 stran Chytřejších daní (PAQ Research, CVF a IDEA): přehled v 7 oblastech, shody i rozdíly.",
-    filePath: "content/blog/dekonstrukce-statu-vs-chytrejsi-dane.md",
     url: "/blog/dekonstrukce-statu-vs-chytrejsi-dane",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T23:00:00+01:00",
@@ -659,7 +649,6 @@ export const PITVA_PAQ_ESSAY: DocMeta = parseOrThrow(
     seoTitle: "Komplikátoři a 224 stran Chytřejších daní",
     description:
       "Proč 224stránková studie PAQ Research, CVF a IDEA při CERGE-EI místo zjednodušení lepí přes 30 záplat, kde si protiřečí a v čem mají autoři pravdu.",
-    filePath: "content/blog/zjednodusovaci-a-komplikatori/index.md",
     url: "/blog/zjednodusovaci-a-komplikatori",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T14:00:00+01:00",
@@ -687,7 +676,6 @@ export const PITVA_PAQ_MAIN: DocMeta = parseOrThrow(
     seoTitle: "Pitva Chytřejších daní (PAQ, CVF, IDEA)",
     description:
       "Forenzní audit 224 stran Chytřejších daní (PAQ Research, CVF, IDEA při CERGE-EI): výpočty, katalog 12 chyb, citace a srovnání se dvěma pohlednicemi.",
-    filePath: "content/blog/zjednodusovaci-a-komplikatori/audit.md",
     url: "/blog/zjednodusovaci-a-komplikatori/audit",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T12:00:00+01:00",
@@ -717,7 +705,6 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Audit Chytřejších daní · Kap. 1: Rámování",
       description:
         "Audit kap. 1 studie Chytřejší daně (str. 1–66): proč zjednodušení ani transparentnost nejsou hlavním cílem reformy, desítky mechanismů a záplaty.",
-      filePath: "content/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy.md",
       url: "/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy",
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
@@ -740,7 +727,6 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Audit Chytřejších daní · Kap. 2: Práce",
       description:
         "Audit kap. 2 Chytřejších daní (str. 67–97): parametrické záplaty místo sloučení odvodů, přifouknutá elasticita práce a klam nominální čisté mzdy.",
-      filePath: "content/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace.md",
       url: "/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace",
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
@@ -763,7 +749,6 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Audit Chytřejších daní · Kap. 3: Spotřeba",
       description:
         "Audit kap. 3 Chytřejších daní (str. 98–135): regresivní daně z hříchu, výchovné sociální inženýrství, EET a inflační šok přenesený na domácnosti.",
-      filePath: "content/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby.md",
       url: "/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby",
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
@@ -786,7 +771,6 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Audit Chytřejších daní · Kap. 4: Majetek",
       description:
         "Audit kap. 4 Chytřejších daní (str. 136–182): daň z nemovitostí a cenové mapy pozemků, nelikvidita vlastníků, dědická daň, daň z bohatství a exit tax.",
-      filePath: "content/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku.md",
       url: "/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku",
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
@@ -809,7 +793,6 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Audit Chytřejších daní · Kap. 5: Firmy",
       description:
         "Audit kap. 5 Chytřejších daní (str. 183–202): dobrá obhajoba okamžitých odpisů zadušená byrokratickými výjimkami, stropy a vybíráním vítězů.",
-      filePath: "content/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem.md",
       url: "/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem",
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
@@ -832,7 +815,6 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Audit Chytřejších daní · Kap. 6: Metodika",
       description:
         "Audit kap. 6 a příloh Chytřejších daní (str. 203–222): černá skříňka Oxford Economics, arbitrární volby, časové testy a křížové ověření čísel studie.",
-      filePath: "content/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus.md",
       url: "/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus",
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
@@ -861,7 +843,6 @@ export const PITVA_PAQ_DANOVY_RAJ: DocMeta = parseOrThrow(
     seoTitle: "Fact-check: Daňový ráj Evropy (PAQ 2026)",
     description:
       "Po započtení firemní daně leží zdanění kapitálu a majetku v ČR na mediánu EU (bez OSVČ 5,62 % HDP; ~5,17 % bez windfall tax). Ověření podle EK a OECD.",
-    filePath: "content/blog/fact-check-danovy-raj-evropy.md",
     url: "/blog/fact-check-danovy-raj-evropy",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T16:00:00+01:00",
@@ -889,7 +870,6 @@ export const PITVA_PAQ_IROZHLAS: DocMeta = parseOrThrow(
     seoTitle: "Fact-check: Prokop a zdanění majetku",
     description:
       "48 záznamů Daniela Prokopa v ČRo za 12 měsíců, týdenní pořad bez oponenta a fact-check titulku i 9 klíčových výroků z rozhovoru na iROZHLASu.",
-    filePath: "content/blog/danime-praci-ale-majetek-temer-vubec.md",
     url: "/blog/danime-praci-ale-majetek-temer-vubec",
     isoDate: "2026-11-25",
     publishedTime: "2026-11-25T20:00:00+01:00",
@@ -916,7 +896,6 @@ export const PITVA_PAQ_SVARCSYSTEM: DocMeta = parseOrThrow(
     seoTitle: "Švarcsystém: fact-check studie PAQ Research",
     description:
       "Místo aby lidé pracovali, jak chtějí, řeší stát švarcsystém a hrozí pokutami. Ověření studie PAQ Research proti zákonům, Eurostatu i datům OECD.",
-    filePath: "content/blog/fact-check-svarcsystem.md",
     url: "/blog/fact-check-svarcsystem",
     isoDate: "2026-11-26",
     publishedTime: "2026-11-26T21:00:00+01:00",
@@ -955,7 +934,6 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Hall–Rabushka 01: Mechanika a okrajové případy",
       description:
         "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
-      filePath: "content/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady.md",
       url: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
@@ -978,7 +956,6 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Hall–Rabushka 02: Praxe ve světě a historie",
       description:
         "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a administrativních nákladech.",
-      filePath: "content/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie.md",
       url: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
@@ -1001,7 +978,6 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Hall–Rabushka 03: Česko, EU a makropropočty",
       description:
         "Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
-      filePath: "content/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla.md",
       url: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
@@ -1024,7 +1000,6 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Hall–Rabushka 04: Kritika a 15 námitek",
       description:
         "Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy – 5 hlavních min a 15 nejtvrdších otázek.",
-      filePath: "content/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty.md",
       url: "/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
@@ -1046,7 +1021,6 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       seoTitle: "Hall–Rabushka 05: DPH, obchod a 5 hacků",
       description:
         "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
-      filePath: "content/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky.md",
       url: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
@@ -1252,6 +1226,13 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
   ],
   "STATIC_SITE_PAGES",
 );
+
+export function getDocFilePath(url: SitePath): string {
+  if (url === "/") {
+    throw new Error('Root path "/" does not map to a colocated Markdown document.');
+  }
+  return `app${url}/content.md`;
+}
 
 export function getStaticPageMeta(url: string): StaticSitePageMeta {
   const page = STATIC_SITE_PAGES.find((item) => item.url === url);

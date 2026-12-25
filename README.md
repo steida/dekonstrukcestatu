@@ -12,57 +12,46 @@ Nejvíc pomůže uvést konkrétní pasáž nebo tabulku, primární zdroj (PDF,
 
 Stránka `/manifest` ([`app/manifest/page.tsx`](app/manifest/page.tsx)) je záměrně zmrazený původní pracovní návrh z roku 2020 — případné poznámky k ní patří také do issues.
 
-## Struktura obsahu (`content/`)
+## Struktura obsahu (`app/**/content.md`)
 
-Adresář [`content/`](content) je jediný zdroj pravdy pro publikované články, studie a fact-checky a zrcadlí veřejnou strukturu URL 1:1:
+Každý publikovaný článek, studie i fact-check je kolokovaný přímo u své routy na cestě `app<url>/content.md` (jediný zdroj pravdy pro web i `/llms-full.txt`). SVG ilustrace a diagramy k blogovým esejím jsou v [`content/blog/diagrams/`](content/blog/diagrams).
 
-```text
-content/
-├── danova-reforma/                                 → /danova-reforma
-│   ├── index.md                                    → /danova-reforma
-│   ├── doplneni.md                                 → /danova-reforma/doplneni
-│   └── vyzkum/                                     → /danova-reforma/vyzkum/<slug>
-│       ├── 05-hr-mechanika-a-okrajove-pripady.md
-│       ├── 06-hr-praxe-ve-svete-a-historie.md
-│       ├── 07-hr-cesko-eu-a-makro-cisla.md
-│       ├── 08-hr-kritika-a-protiargumenty.md
-│       └── 09-hr-dph-obchod-a-hacky.md
-└── blog/                                           → /blog
-    ├── dane-typografie-a-maly-princ.md             → /blog/dane-typografie-a-maly-princ
-    ├── dekonstrukce-statu-vs-chytrejsi-dane.md     → /blog/dekonstrukce-statu-vs-chytrejsi-dane
-    ├── danime-praci-ale-majetek-temer-vubec.md     → /blog/danime-praci-ale-majetek-temer-vubec
-    ├── fact-check-danovy-raj-evropy.md             → /blog/fact-check-danovy-raj-evropy
-    ├── fact-check-svarcsystem.md                   → /blog/fact-check-svarcsystem
-    ├── milionarska-dan-chudym-nepomaha-co-tedy.md  → /blog/milionarska-dan-chudym-nepomaha-co-tedy
-    ├── filmove-pobidky-musk-a-panek.md             → /blog/filmove-pobidky-musk-a-panek
-    ├── proc-stat-dani-uz-zdanene.md                → /blog/proc-stat-dani-uz-zdanene
-    ├── spravedlive-dane.md                         → /blog/spravedlive-dane
-    ├── diagrams/                                   → SVG ilustrace a diagramy k blogovým esejím
-    │   ├── bumerang-milionarske-dane.svg
-    │   ├── cesta-koruny.svg
-    │   ├── cesta-koruny-pohlednice.svg
-    │   ├── dan-z-inflace.svg
-    │   ├── dnesni-cesko-prace-a-firmy.svg
-    │   ├── fiskalni-mlha.svg
-    │   ├── fixni-kolac.svg
-    │   ├── matylda-hlavicka.svg
-    │   ├── pokuta-za-kolisavy-prijem.svg
-    │   ├── redukce-chaosu.svg
-    │   ├── schody-vs-krivka.svg
-    │   ├── technicky-vykres.svg
-    │   └── tenka-spicka-rozpoctu.svg
-    └── zjednodusovaci-a-komplikatori/              → /blog/zjednodusovaci-a-komplikatori
-        ├── index.md                                → /blog/zjednodusovaci-a-komplikatori
-        ├── audit.md                                → /blog/zjednodusovaci-a-komplikatori/audit
-        ├── 01-ramovani-a-alternativy.md            → /blog/zjednodusovaci-a-komplikatori/<slug>
-        ├── 02-zdaneni-prace.md
-        ├── 03-zdaneni-spotreby.md
-        ├── 04-zdaneni-majetku.md
-        ├── 05-zdaneni-firem.md
-        └── 06-metodika-a-obskurantismus.md
-```
+### Daňová reforma
 
-Přehledové a speciální stránky (úvod, `/novinky`, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/podpora`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace`) jsou přímo v [`app/`](app).
+- [Daňová reforma podle Dekonstrukce státu](app/danova-reforma/content.md) → `/danova-reforma`
+- [Doplnění #1–#10](app/danova-reforma/doplneni/content.md) → `/danova-reforma/doplneni`
+- Výzkum Hall–Rabushka Flat Tax (`/danova-reforma/vyzkum/<slug>`):
+  - [01 – Mechanika a okrajové případy](app/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady/content.md)
+  - [02 – Praxe ve světě a historie](app/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie/content.md)
+  - [03 – Česko, EU a makro čísla](app/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla/content.md)
+  - [04 – Kritika a protiargumenty](app/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty/content.md)
+  - [05 – DPH, obchod a hacky](app/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky/content.md)
+
+### Blog – eseje a fact-checky
+
+- [Spravedlivé daně](app/blog/spravedlive-dane/content.md) → `/blog/spravedlive-dane`
+- [Milionářská daň chudým nepomáhá. Co tedy?](app/blog/milionarska-dan-chudym-nepomaha-co-tedy/content.md) → `/blog/milionarska-dan-chudym-nepomaha-co-tedy`
+- [Filmové pobídky: Musk a Pánek](app/blog/filmove-pobidky-musk-a-panek/content.md) → `/blog/filmove-pobidky-musk-a-panek`
+- [Proč stát daní už zdaněné](app/blog/proc-stat-dani-uz-zdanene/content.md) → `/blog/proc-stat-dani-uz-zdanene`
+- [Daně, typografie a Malý princ](app/blog/dane-typografie-a-maly-princ/content.md) → `/blog/dane-typografie-a-maly-princ`
+- [Dekonstrukce státu vs. Chytřejší daně](app/blog/dekonstrukce-statu-vs-chytrejsi-dane/content.md) → `/blog/dekonstrukce-statu-vs-chytrejsi-dane`
+- [Fact-check: Daňový ráj Evropy](app/blog/fact-check-danovy-raj-evropy/content.md) → `/blog/fact-check-danovy-raj-evropy`
+- [„Daníme práci, ale majetek téměř vůbec?“](app/blog/danime-praci-ale-majetek-temer-vubec/content.md) → `/blog/danime-praci-ale-majetek-temer-vubec`
+- [Fact-check: švarcsystém](app/blog/fact-check-svarcsystem/content.md) → `/blog/fact-check-svarcsystem`
+
+### Pitva studie Chytřejší daně (`/blog/zjednodusovaci-a-komplikatori`)
+
+- [Zjednodušovači a komplikátoři (esej)](app/blog/zjednodusovaci-a-komplikatori/content.md) → `/blog/zjednodusovaci-a-komplikatori`
+- [Hlavní pitva](app/blog/zjednodusovaci-a-komplikatori/audit/content.md) → `/blog/zjednodusovaci-a-komplikatori/audit`
+- Kapitoly (`/blog/zjednodusovaci-a-komplikatori/<slug>`):
+  - [01 – Rámování a alternativy](app/blog/zjednodusovaci-a-komplikatori/01-ramovani-a-alternativy/content.md)
+  - [02 – Zdanění práce](app/blog/zjednodusovaci-a-komplikatori/02-zdaneni-prace/content.md)
+  - [03 – Zdanění spotřeby](app/blog/zjednodusovaci-a-komplikatori/03-zdaneni-spotreby/content.md)
+  - [04 – Zdanění majetku](app/blog/zjednodusovaci-a-komplikatori/04-zdaneni-majetku/content.md)
+  - [05 – Zdanění firem](app/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem/content.md)
+  - [06 – Metodika a obskurantismus](app/blog/zjednodusovaci-a-komplikatori/06-metodika-a-obskurantismus/content.md)
+
+Přehledové a speciální stránky (úvod, `/novinky`, `/publikace`, `/blog`, `/media`, `/o-autorovi`, `/podpora`, `/manifest` a rozpracovaný návrh `/danova-reforma/implementace`) jsou rovněž v [`app/`](app).
 
 ## Lokální vývoj a ověření
 
@@ -80,7 +69,7 @@ pnpm verify:export  # samostatná kontrola vyexportovaného webu v out/
 pnpm verify         # kompletní předcommitová kontrola (lint + format + build + verify:export)
 ```
 
-- `pnpm verify` je jediný příkaz před commitem i v CI: spustí `oxlint`, `oxfmt`, provede čerstvý `next build` (včetně statických Route Handlerů pro `/llms.txt`, `/llms-full.txt` a `/rss.xml` v [`lib/feeds.ts`](lib/feeds.ts) a typové kontroly) a nakonec spustí `verify:export` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)), který ověří přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML, textových i zdrojových souborů (`content/`, `app/`, `components/`, `lib/`, `styles/`). Pro rychlý re-run export checku bez nového buildu slouží `pnpm verify:export`.
+- `pnpm verify` je jediný příkaz před commitem i v CI: spustí `oxlint`, `oxfmt`, provede čerstvý `next build` (včetně statických Route Handlerů pro `/llms.txt`, `/llms-full.txt` a `/rss.xml` v [`lib/feeds.ts`](lib/feeds.ts) a typové kontroly) a nakonec spustí `verify:export` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)), který ověří přítomnost očekávaných souborů, funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML, textových i zdrojových souborů (`app/`, `content/blog/diagrams/`, `components/`, `lib/`, `styles/`). Pro rychlý re-run export checku bez nového buildu slouží `pnpm verify:export`.
 - Cílové prohlížeče (`browserslist` v [`package.json`](package.json)): Chrome/Edge 125+, Firefox 121+, Safari a iOS 17.5+. CSS spoléhá na nativní `light-dark()` a `:has()` bez náhrad, takže ve starších prohlížečích (např. iOS 16) se rozpadne barevná paleta.
 
 ## Nasazení

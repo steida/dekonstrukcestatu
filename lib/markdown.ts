@@ -1673,7 +1673,7 @@ function stripReferenceSections(markdown: string): string {
   );
 }
 
-const markdownFiles = import.meta.glob<string>("../content/**/*.md", {
+const markdownFiles = import.meta.glob<string>("../app/**/content.md", {
   eager: true,
   import: "default",
 });

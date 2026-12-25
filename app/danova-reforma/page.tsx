@@ -15,6 +15,7 @@ import {
   DANE_TYPOGRAFIE_DOC,
   DANOVA_PASMA_DOC,
   DANOVA_REFORMA_DOC,
+  getDocFilePath,
   PROC_STAT_DANI_UZ_ZDANENE_DOC,
   SROVNANI_REFOREM_DOC,
   VYZKUM_HR_STUDIES,
@@ -66,10 +67,10 @@ const RELATED_BLOG_DOCS = [
 export const metadata: Metadata = buildDocMetadata(DANOVA_REFORMA_DOC);
 
 export default async function DanovaReformaPage() {
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
-    DANOVA_REFORMA_DOC.filePath,
-    { linkifyXHandles: true },
-  );
+  const docFilePath = getDocFilePath(DANOVA_REFORMA_DOC.url);
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, {
+    linkifyXHandles: true,
+  });
 
   const parts = html.split(/<!--\s*TWO_POSTCARDS\s*-->/);
   if (parts.length !== 2) throw new Error("Expected exactly one TWO_POSTCARDS marker");
@@ -187,7 +188,7 @@ export default async function DanovaReformaPage() {
           </div>
         </nav>
 
-        <DocRevisions url={DANOVA_REFORMA_DOC.url} filePath={DANOVA_REFORMA_DOC.filePath} />
+        <DocRevisions url={DANOVA_REFORMA_DOC.url} filePath={docFilePath} />
 
         <ArticleFooterCta />
       </article>

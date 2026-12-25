@@ -7,8 +7,8 @@
  * Sdílené doménové Evolu Type primitivy pro datové moduly webu Dekonstrukce státu.
  *
  * Všechny formátové invarianty (kalendářní data, časová razítka s českým posunem,
- * interní cesty, kotvy, slugy, HTTPS URL, BCP-47 jazyky, cesty k Markdown souborům
- * a omezené délky textů) se ověřují hned při importu modulů v `lib/`.
+ * interní cesty, kotvy, slugy, HTTPS URL, BCP-47 jazyky a omezené délky textů)
+ * se ověřují hned při importu modulů v `lib/`.
  */
 
 import {
@@ -166,7 +166,6 @@ const SITE_ASSET_PATH_RE =
   /^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|jpe?g|webp|svg|avif)$/;
 const ANCHOR_ID_RE = /^[A-Za-z0-9_-]+$/;
 const HOSTNAME_LABEL_RE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
-const REL_FILE_PATH_RE = /^content\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 
 function isValidPublicHostname(hostname: string): boolean {
   if (
@@ -337,21 +336,6 @@ export const Bcp47Lang = brand(
   (error) => `Hodnota "${error.value}" není platný BCP-47 kód jazyka (např. "en", "cs").`,
 );
 export type Bcp47Lang = typeof Bcp47Lang.Output;
-
-export interface RelFilePathError extends TypeError<"RelFilePath"> {
-  readonly value: string;
-}
-
-/** Relativní cesta k Markdown souboru uvnitř `web/content/` (např. `"content/blog/clanek.md"`). */
-export const RelFilePath = brand(
-  "RelFilePath",
-  maxLength(200)(String),
-  (value) =>
-    REL_FILE_PATH_RE.test(value) ? ok() : err<RelFilePathError>({ type: "RelFilePath", value }),
-  (error) =>
-    `Hodnota "${error.value}" není platná relativní cesta k Markdown souboru (content/.../*.md).`,
-);
-export type RelFilePath = typeof RelFilePath.Output;
 
 /** Priorita URL v `sitemap.xml` v rozmezí `0..1`. */
 export const SitemapPriority = brand("SitemapPriority", Ratio);

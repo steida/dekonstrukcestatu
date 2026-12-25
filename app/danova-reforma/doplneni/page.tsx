@@ -6,7 +6,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { DocRevisions } from "@/components/DocRevisions";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
-import { DOPLNENI_DOC } from "@/lib/documents";
+import { DOPLNENI_DOC, getDocFilePath } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 import { layout } from "@/styles/layout";
@@ -56,7 +56,8 @@ const styles = stylex.create({
 export const metadata: Metadata = buildDocMetadata(DOPLNENI_DOC);
 
 export default async function DoplneniPage() {
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(DOPLNENI_DOC.filePath, {
+  const docFilePath = getDocFilePath(DOPLNENI_DOC.url);
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, {
     linkifyXHandles: true,
     customHeadingId: (heading, defaultId) => {
       const match = heading.match(/^Doplnění\s+#(\d+)/i);
@@ -120,7 +121,7 @@ export default async function DoplneniPage() {
           dangerouslySetInnerHTML={{ __html: html }}
         />
 
-        <DocRevisions url={DOPLNENI_DOC.url} filePath={DOPLNENI_DOC.filePath} />
+        <DocRevisions url={DOPLNENI_DOC.url} filePath={docFilePath} />
 
         <BottomNav
           prev={{ href: "/danova-reforma", label: "Zpět na daňovou reformu" }}

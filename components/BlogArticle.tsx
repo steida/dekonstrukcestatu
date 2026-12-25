@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import { Fragment, type ReactNode } from "react";
 import type { DiagramSpec } from "@/lib/diagram-specs";
 import { splitArticleSegments } from "@/lib/diagrams";
-import type { DocMeta } from "@/lib/documents";
+import { getDocFilePath, type DocMeta } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { ArticleFooterCta } from "./ArticleFooterCta";
 import { ArticleHeader } from "./ArticleHeader";
@@ -40,7 +40,8 @@ export async function BlogArticle({
   /** Anything else by its marker. */
   extras?: Readonly<Record<string, ReactNode>>;
 }) {
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(doc.filePath, {
+  const docFilePath = getDocFilePath(doc.url);
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, {
     linkifyXHandles: true,
     essay,
   });
@@ -95,7 +96,7 @@ export async function BlogArticle({
         })}
 
         <div {...stylex.props(layout.narrow)}>
-          <DocRevisions url={doc.url} filePath={doc.filePath} />
+          <DocRevisions url={doc.url} filePath={docFilePath} />
           <BlogEssayNav currentUrl={doc.url} />
           <ArticleFooterCta />
         </div>

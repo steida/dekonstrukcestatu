@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { ComponentProps, FC, ReactNode } from "react";
 import { Cz } from "./Cz";
-import { type DocMeta, getPrevNext } from "@/lib/documents";
+import { type DocMeta, getDocFilePath, getPrevNext } from "@/lib/documents";
 import { type RenderOptions, renderMarkdownFile } from "@/lib/markdown";
 import type { SitePath } from "@/lib/types";
 import { ArticleFooterCta } from "./ArticleFooterCta";
@@ -309,10 +309,8 @@ export async function DocReaderLayout({
   markdown,
   headerNotice,
 }: DocReaderLayoutProps) {
-  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
-    currentDoc.filePath,
-    markdown,
-  );
+  const docFilePath = getDocFilePath(currentDoc.url);
+  const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(docFilePath, markdown);
   const { prev, next } = getPrevNext(sidebarItems, currentDoc.url);
   const hasLeadEssay = sidebarItems.length > 1 && sidebarItems[0].code === "Esej";
   const essayItem = hasLeadEssay ? sidebarItems[0] : null;
@@ -518,7 +516,7 @@ export async function DocReaderLayout({
                 dangerouslySetInnerHTML={{ __html: html }}
               />
 
-              <DocRevisions url={currentDoc.url} filePath={currentDoc.filePath} />
+              <DocRevisions url={currentDoc.url} filePath={docFilePath} />
             </article>
 
             {/* Bottom Prev / Next navigation */}

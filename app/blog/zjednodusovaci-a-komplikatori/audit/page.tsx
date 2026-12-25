@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { Cz } from "@/components/Cz";
 import { PitvaReader } from "@/components/PitvaReader";
-import { PITVA_PAQ_ESSAY, PITVA_PAQ_MAIN } from "@/lib/documents";
+import { getDocFilePath, PITVA_PAQ_ESSAY, PITVA_PAQ_MAIN } from "@/lib/documents";
 import { getMarkdownReadingMinutes, type RenderOptions } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 import { link } from "@/styles/link";
@@ -30,7 +30,7 @@ const MARKDOWN: RenderOptions = {
 };
 
 export default function PitvaPaqAuditPage() {
-  const essayReadingMinutes = getMarkdownReadingMinutes(PITVA_PAQ_ESSAY.filePath, {
+  const essayReadingMinutes = getMarkdownReadingMinutes(getDocFilePath(PITVA_PAQ_ESSAY.url), {
     linkifyXHandles: true,
   });
 

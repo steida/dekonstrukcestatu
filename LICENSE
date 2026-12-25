@@ -2,7 +2,7 @@
 
 Tento repozitář používá duální licenci podle typu obsahu:
 
-1. **Texty, publikace, studie a autorský obsah** (`content/`, texty stránek a podklady pro média):
+1. **Texty, publikace, studie a autorský obsah** (`app/**/content.md`, `content/blog/diagrams/`, texty stránek a podklady pro média):
    **Creative Commons Attribution 4.0 International (CC BY 4.0)**
    https://creativecommons.org/licenses/by/4.0/deed.cs
 

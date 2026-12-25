@@ -32,7 +32,7 @@ export interface DocHistoryLink {
 
 interface DocRevisionsProps {
   url: SitePath;
-  /** Repo-relative path (e.g. `doc.filePath` or `"app/manifest/page.tsx"`) used to build the GitHub commit history link. */
+  /** Repo-relative path (e.g. `"app/danova-reforma/content.md"` or `"app/manifest/page.tsx"`) used to build the GitHub commit history link. */
   filePath?: string;
   /** Custom GitHub history links when a page spans multiple source files (e.g. Implementace). */
   historyLinks?: readonly DocHistoryLink[];

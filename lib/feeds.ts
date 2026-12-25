@@ -9,6 +9,7 @@ import {
   DANOVA_REFORMA_DOC,
   DOPLNENI_DOC,
   FLAGSHIP_DOCS,
+  getDocFilePath,
   PITVA_PAQ_CHAPTERS,
   PITVA_PAQ_ESSAY,
   PITVA_PAQ_MAIN,
@@ -112,7 +113,7 @@ function buildFullArticleSections(): string[] {
 
   for (const doc of FLAGSHIP_DOCS) {
     const docUrl = absUrl(doc.url);
-    const cleaned = prepareForLlmsFull(readRawMarkdownFile(doc.filePath), docUrl);
+    const cleaned = prepareForLlmsFull(readRawMarkdownFile(getDocFilePath(doc.url)), docUrl);
     sections.push(
       formatFullSection({
         url: docUrl,
