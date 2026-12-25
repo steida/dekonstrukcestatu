@@ -182,8 +182,7 @@ export function getNewsFeed(): NewsItem[] {
       NewsItem.orThrow({
         id: slugifyNewsId(
           "media",
-          item.id ??
-            `${item.addedIsoDate}-${item.outlet}-${shortStableHash(item.rssGuid ?? item.href)}`,
+          item.id ?? `${item.addedIsoDate}-${item.outlet}-${shortStableHash(item.href)}`,
         ),
         isoDate: item.addedIsoDate,
         publishedTime: toIsoTimestamp(item.addedTime ?? item.addedIsoDate),

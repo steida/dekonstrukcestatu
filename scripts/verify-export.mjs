@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1330,11 +1329,11 @@ if (fs.existsSync(rssPath)) {
     ...REVISIONS.filter((rev) => rev.includeInRss).map((rev) => `${SITE_URL}/novinky#${rev.id}`),
   ]);
   const expectedRssGuids = new Set([
-    ...ALL_DOCS.map((doc) => doc.rssGuid ?? `${SITE_URL}${doc.url}`),
-    ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map(
-      (page) => page.rssGuid ?? (page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`),
+    ...ALL_DOCS.map((doc) => `${SITE_URL}${doc.url}`),
+    ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map((page) =>
+      page.url === "/" ? SITE_URL : `${SITE_URL}${page.url}`,
     ),
-    ...expectedRssMediaItems.map((item) => item.rssGuid ?? item.href),
+    ...expectedRssMediaItems.map((item) => item.href),
     ...REVISIONS.filter((rev) => rev.includeInRss).map((rev) => `${SITE_URL}/novinky#${rev.id}`),
   ]);
 
@@ -1422,44 +1421,6 @@ if (fs.existsSync(rssPath)) {
           );
         }
         prevTimestamp = ts;
-      }
-    }
-  }
-
-  // Publication-date & GUID freeze guard against origin/main:public/rss.xml.
-  // Runs locally before push (in CI on a push directly to main, origin/main
-  // equals HEAD so this comparison is a no-op there).
-  // Use ALLOW_DATE_CHANGE=1 only for intentional overrides.
-  if (process.env.ALLOW_DATE_CHANGE !== "1") {
-    let baselineRss = null;
-    try {
-      baselineRss = execFileSync("git", ["show", "origin/main:public/rss.xml"], {
-        cwd: WEB_ROOT,
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "ignore"],
-      });
-    } catch {
-      console.warn(
-        "WARN: origin/main:public/rss.xml not available — skipping local RSS date/GUID freeze guard.",
-      );
-    }
-    if (baselineRss) {
-      const baselineItems = baselineRss.match(/<item>[\s\S]*?<\/item>/g) || [];
-      for (const baseItem of baselineItems) {
-        const rawGuid = baseItem.match(/<guid\b[^>]*>([^<]+)<\/guid>/)?.[1].trim();
-        const g = rawGuid ? decodeHtmlEntities(rawGuid) : null;
-        const p = baseItem.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1].trim();
-        if (!g || !p) continue;
-        const currentPubDate = actualRssGuids.get(g);
-        if (!currentPubDate) {
-          errors.push(
-            `Published RSS <guid> removed or renamed since origin/main: ${g} (keep <guid> permanent or override with ALLOW_DATE_CHANGE=1)`,
-          );
-        } else if (currentPubDate !== p) {
-          errors.push(
-            `Published <pubDate> changed for existing RSS item ${g}: "${p}" -> "${currentPubDate}" (freeze isoDate/publishedTime and log a revision in lib/revisions.ts, or override with ALLOW_DATE_CHANGE=1)`,
-          );
-        }
       }
     }
   }

@@ -1678,12 +1678,17 @@ const markdownFiles = import.meta.glob<string>("../content/**/*.md", {
   import: "default",
 });
 
+export function readRawMarkdownFile(relativeFilePath: string): string {
+  const raw = markdownFiles[`../${relativeFilePath}`];
+  if (raw === undefined) throw new Error(`Missing Markdown file: ${relativeFilePath}`);
+  return raw;
+}
+
 function prepareMarkdown(
   relativeFilePath: string,
   options: Pick<RenderOptions, "linkifyXHandles"> = {},
 ): { prepared: string; wordCount: number; readingMinutes: number } {
-  const raw = markdownFiles[`../${relativeFilePath}`];
-  if (raw === undefined) throw new Error(`Missing Markdown file: ${relativeFilePath}`);
+  const raw = readRawMarkdownFile(relativeFilePath);
 
   let prepared = stripLeadingH1(raw);
   prepared = normalizeSelfLinks(prepared);

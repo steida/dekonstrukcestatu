@@ -74,8 +74,6 @@ const MediaEntryFields = object({
   addedTime: optional(IsoTimestamp),
   /** Volitelné přepsání zařazení do RSS při vyplněném `addedIsoDate` (výchozí `true`). */
   includeInRss: optional(Boolean),
-  /** Volitelné trvalé RSS `<guid>` při změně `href` po publikaci do RSS (vyžaduje `addedIsoDate`). */
-  rssGuid: optional(HttpsUrl),
   title: NonEmptyTrimmedString160,
   titleLang: optional(Bcp47Lang),
   href: HttpsUrl,
@@ -88,8 +86,7 @@ export interface MediaEntryError extends TypeError<"MediaEntry"> {
   readonly reason:
     | "MissingAddedIsoDateForAddedTime"
     | "AddedTimeDateMismatch"
-    | "MissingAddedIsoDateForIncludeInRss"
-    | "MissingAddedIsoDateForRssGuid";
+    | "MissingAddedIsoDateForIncludeInRss";
 }
 
 export const MediaEntry = brand(
@@ -119,13 +116,6 @@ export const MediaEntry = brand(
         reason: "MissingAddedIsoDateForIncludeInRss",
       });
     }
-    if (entry.rssGuid !== undefined && entry.addedIsoDate === undefined) {
-      return err<MediaEntryError>({
-        type: "MediaEntry",
-        outlet: entry.outlet,
-        reason: "MissingAddedIsoDateForRssGuid",
-      });
-    }
     return ok();
   },
   (error) => {
@@ -136,8 +126,6 @@ export const MediaEntry = brand(
         return `Mediální záznam "${error.outlet}" má addedTime s jiným datem než addedIsoDate.`;
       case "MissingAddedIsoDateForIncludeInRss":
         return `Mediální záznam "${error.outlet}" má includeInRss bez vyplněného addedIsoDate.`;
-      case "MissingAddedIsoDateForRssGuid":
-        return `Mediální záznam "${error.outlet}" má rssGuid bez vyplněného addedIsoDate.`;
     }
   },
 );

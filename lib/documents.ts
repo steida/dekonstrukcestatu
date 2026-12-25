@@ -115,7 +115,6 @@ const DocMetaFields = object({
   sitemapHub: SitemapHub,
   isFlagship: optional(Boolean),
   sitemapPriority: SitemapPriority,
-  rssGuid: optional(HttpsUrl),
   about: optional(nonEmptyArray(array(SchemaEntityRef))),
   citation: optional(nonEmptyArray(array(SchemaCitation))),
   isPartOf: optional(SchemaPartOf),
@@ -183,7 +182,6 @@ const StaticSitePageMetaFields = object({
   sitemapHub: optional(SitemapHub),
   llmsSection: LlmsSection,
   includeInRss: optional(Boolean),
-  rssGuid: optional(HttpsUrl),
   category: optional(NonEmptyTrimmedString100),
 });
 
@@ -1089,7 +1087,7 @@ export const ALL_DOCS: readonly DocMeta[] = parseOrThrow(
   "ALL_DOCS",
 );
 
-/** Vlajkové Markdown texty v plném znění v `public/llms-full.txt` (odvozené z `ALL_DOCS`). */
+/** Vlajkové Markdown texty v plném znění v `/llms-full.txt` (odvozené z `ALL_DOCS`). */
 export const FLAGSHIP_DOCS: readonly DocMeta[] = ALL_DOCS.filter((doc) => doc.isFlagship);
 
 const VYZKUM_RANGE = `01–${String(VYZKUM_HR_STUDIES.length).padStart(2, "0")}`;
@@ -1232,7 +1230,6 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
       sitemapHub: "publikace",
       llmsSection: "danova-reforma",
       includeInRss: true,
-      rssGuid: "https://www.dekonstrukcestatu.cz/danova-reforma/implementace-eu",
       category: "Publikace",
     },
     {
