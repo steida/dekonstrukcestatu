@@ -12,21 +12,21 @@ V samotných zákonech pojem „spravedlivé daně“ neexistuje. Dokonce i ve s
 
 V porevoluční době se první výraznější výskyty objevují až na přelomu tisíciletí, kdy si tutéž nálepku přivlastnily oba tábory najednou.
 
-**ODS a rovná daň:** V programu 2006 ji popsala takhle: „*Je spravedlivá, každou korunu zisku zdaňuje všem stejně. Nikoho nezvýhodňuje, pro její výběr není rozhodující druh ani výše příjmu.*“³
+**ODS a rovná daň:** V programu 2006 ji popsala takhle: „_Je spravedlivá, každou korunu zisku zdaňuje všem stejně. Nikoho nezvýhodňuje, pro její výběr není rozhodující druh ani výše příjmu._“³
 
-**ČSSD a KSČM (1999–2006):** Komunisté už v prosinci 1999 žádali v *Programu obnovy* „spravedlivé rozložení daní“ přes progresi a zdanění luxusu.⁴ ČSSD v programu i v ostré kampani *ODS mínus* (2006) líčila rovnou daň jako dárek pro horních deset tisíc.⁵ Pásmovou progresi (15 % a 23 %), kterou tehdy žádali komunisté, dnes v zákoně drží celá Sněmovna.
+**ČSSD a KSČM (1999–2006):** Komunisté už v prosinci 1999 žádali v _Programu obnovy_ „spravedlivé rozložení daní“ přes progresi a zdanění luxusu.⁴ ČSSD v programu i v ostré kampani _ODS mínus_ (2006) líčila rovnou daň jako dárek pro horních deset tisíc.⁵ Pásmovou progresi (15 % a 23 %), kterou tehdy žádali komunisté, dnes v zákoně drží celá Sněmovna.
 
 ---
 
 ## 2006–2009: Cigára a „motivující“ progrese
 
-První výrazný polistopadový výskyt doslovného spojení „spravedlivé daně“ v digitalizovaných stenoprotokolech Sněmovny pochází z roku 2006 a má nečekané téma. Nešlo o mzdy ani miliardáře, ale o cigarety – přesněji o spor, jak namíchat jejich spotřební daň ze tří složek (pevné za kus, procentní z ceny a minimální). Vládní návrh držel vyšší procentní složku, takže levné cigarety zdražovaly méně a drahé víc; poslanec Michal Doktor (ODS) 15. září 2006 naopak hájil stejnou pevnou daň za každou cigaretu, odrážel výtky, kdo straní kterému tabákovému výrobci, a prohlásil: „*Návrh Občanské demokratické strany, který budu obhajovat a který oznámím, má za cíl jediné - spravedlivé daně*“.⁶
+První výrazný polistopadový výskyt doslovného spojení „spravedlivé daně“ v digitalizovaných stenoprotokolech Sněmovny pochází z roku 2006 a má nečekané téma. Nešlo o mzdy ani miliardáře, ale o cigarety – přesněji o spor, jak namíchat jejich spotřební daň ze tří složek (pevné za kus, procentní z ceny a minimální). Vládní návrh držel vyšší procentní složku, takže levné cigarety zdražovaly méně a drahé víc; poslanec Michal Doktor (ODS) 15. září 2006 naopak hájil stejnou pevnou daň za každou cigaretu, odrážel výtky, kdo straní kterému tabákovému výrobci, a prohlásil: „_Návrh Občanské demokratické strany, který budu obhajovat a který oznámím, má za cíl jediné - spravedlivé daně_“.⁶
 
 Měl mimochodem pravdu – když už něco danit, tak aspoň jednoduše a stejně. Škoda jen, že první polistopadová sněmovní bitva o „spravedlivé daně“ se strhla zrovna o cigarety.
 
 Čistou rovnou daň tehdy osekaly koaliční kompromisy s lidovci a Zelenými; místo převodu odvodů zaměstnavatele přímo do mzdy zaměstnance vznikla alespoň superhrubá mzda, která se pokusila rozehnat fiskální mlhu a ukázat zaměstnancům skutečnou cenu jejich práce.
 
-**Protiúder ČSSD:** Opoziční sociální demokracie mezitím do volebního programu 2009 napsala podkapitolu „*Progresivní daň je spravedlivá a lépe motivuje*“ s 38% horní sazbou – a hned vedle navrhla 76% sankční daň na neprokázaný majetek.⁷
+**Protiúder ČSSD:** Opoziční sociální demokracie mezitím do volebního programu 2009 napsala podkapitolu „_Progresivní daň je spravedlivá a lépe motivuje_“ s 38% horní sazbou – a hned vedle navrhla 76% sankční daň na neprokázaný majetek.⁷
 
 Na tom mě zaujalo: k čemu progresivní daň tak může motivovat? Vydělávat víc, aby člověku zbylo víc, nebo naopak vydělávat méně, protože mu to stát stejně sebere? Nebo se danění šikovně vyhnout? Jak to čtu, nejspíše to mělo motivovat voliče volit ČSSD.
 
@@ -34,13 +34,13 @@ Na tom mě zaujalo: k čemu progresivní daň tak může motivovat? Vydělávat 
 
 ## 2014–2017: EET a gratulující kalkulačka ČSSD
 
-Nástup hnutí ANO v koalici s ČSSD a KDU-ČSL přepsal význam hesla znovu. Ministr financí Andrej Babiš sliboval nezvyšovat daňové sazby a přesunul „spravedlnost“ z výše daní na jejich výběr – kontrolní hlášení DPH a elektronickou evidenci tržeb (EET): „*Pět milionů zaměstnanců platí daně a nikdo se jich na nic neptá a mají to z výplaty pryč. Tak chceme, aby daně platili všichni.*“⁸
+Nástup hnutí ANO v koalici s ČSSD a KDU-ČSL přepsal význam hesla znovu. Ministr financí Andrej Babiš sliboval nezvyšovat daňové sazby a přesunul „spravedlnost“ z výše daní na jejich výběr – kontrolní hlášení DPH a elektronickou evidenci tržeb (EET): „_Pět milionů zaměstnanců platí daně a nikdo se jich na nic neptá a mají to z výplaty pryč. Tak chceme, aby daně platili všichni._“⁸
 
 Babišův marketing na to šel chytře. Nikdo by se neměl vyhýbat daním – kdo proti tomu co může namítat? Realita byla taková, že to stálo hromadu času, nervů a peněz; podle NKÚ byly státní náklady vyšší, než kolik z dat EET finanční úřady přímo doměřily (2,24 miliardy proti 652 milionům)⁹ – a sám Babiš, který ji zavedl, ji za covidu pozastavil (a další vláda zrušila).¹⁰ EET pomáhá, když se zavádí, a pomáhá, i když se vypíná, takže teď, když se znovu zavádí, nejspíše zase pomůže. Jestli a kolik EET vybralo nepřímo nad rámec růstu ekonomiky, je na jinou diskusi, ale ukázal se tu už třetí význam slov „spravedlivé daně“.
 
 Následně ČSSD v roce 2017 zrecyklovala to, co říkali komunisté už v prosinci 1999, a premiér Bohuslav Sobotka představil předvolební balíček **„Spravedlivé daně“** – čtyři progresivní pásma daně z příjmu (12 / 15 / 25 / 32 % ze superhrubé mzdy, přičemž horní sazba 32 % začínala už na 50 000 Kč hrubého), tři sazby firemní daně a bankovní daň.¹¹
 
-Kampaň dostala vlastní web s kalkulačkou na doméně `spravedlive-dane.cz`. Kalkulačka ochotně ukazovala úspory lidem pod 49 000 Kč hrubého – ale jakmile si v ní vyšší mzdu spočítal lékař, inženýr nebo programátor, okno s konkrétní ztrátou schovala (a nižší čistou mzdu nechala opticky svítit zeleně). Lidem nad 100 000 Kč pak nespočítala vůbec nic a místo výsledku vypsala hlášku: „*Gratulujeme Vám, patříte k 1 % lidí s nejvyššími příjmy! :-)*“¹² Doménu `spravedlive-dane.cz` nechala ČSSD po volbách 2017 vypršet.
+Kampaň dostala vlastní web s kalkulačkou na doméně `spravedlive-dane.cz`. Kalkulačka ochotně ukazovala úspory lidem pod 49 000 Kč hrubého – ale jakmile si v ní vyšší mzdu spočítal lékař, inženýr nebo programátor, okno s konkrétní ztrátou schovala (a nižší čistou mzdu nechala opticky svítit zeleně). Lidem nad 100 000 Kč pak nespočítala vůbec nic a místo výsledku vypsala hlášku: „_Gratulujeme Vám, patříte k 1 % lidí s nejvyššími příjmy! :-)_“¹² Doménu `spravedlive-dane.cz` nechala ČSSD po volbách 2017 vypršet.
 
 Zajímavé, že autorům už z prosté matematiky nedocvaklo: zdanit horní jedno procento je chudým [na dvě a více věcí](/blog/milionarska-dan-chudym-nepomaha-co-tedy).
 
@@ -48,23 +48,23 @@ Zajímavé, že autorům už z prosté matematiky nedocvaklo: zdanit horní jedn
 
 ## 2017–2021: Pirátský kočkopes a pád ČSSD
 
-Následuje pirátský kočkopes – kombinace Ronalda Reagana a komunistického zdanění bohatých. Do voleb 2017 vstoupili Piráti s překvapivým nápadem: **„superrovnou daní 47 %“**, která měla sloučit daň z příjmu i odvody do jediného čísla, aby lidé viděli, kolik opravdu platí. Jakub Michálek v E15 vysvětloval: „*Je superrovná, protože má stejnou sazbu pro všechny příjmové skupiny, zatímco dnes vysokopříjmové skupiny daní méně.*“¹³ Ve Sněmovně pak Piráti spojili „daňovou spravedlnost“ se zdaněním prodejů cenných papírů nad 20 milionů Kč – Mikuláš Ferjenčík se 22. prosince 2020 na plénu odvolal dokonce na Ronalda Reagana: „*Chceme jenom daňovou spravedlnost. Nevidíme důvod, aby se z práce platilo 40 %, a z jiných příjmů se platila nula.*“¹⁴
+Následuje pirátský kočkopes – kombinace Ronalda Reagana a komunistického zdanění bohatých. Do voleb 2017 vstoupili Piráti s překvapivým nápadem: **„superrovnou daní 47 %“**, která měla sloučit daň z příjmu i odvody do jediného čísla, aby lidé viděli, kolik opravdu platí. Jakub Michálek v E15 vysvětloval: „_Je superrovná, protože má stejnou sazbu pro všechny příjmové skupiny, zatímco dnes vysokopříjmové skupiny daní méně._“¹³ Ve Sněmovně pak Piráti spojili „daňovou spravedlnost“ se zdaněním prodejů cenných papírů nad 20 milionů Kč – Mikuláš Ferjenčík se 22. prosince 2020 na plénu odvolal dokonce na Ronalda Reagana: „_Chceme jenom daňovou spravedlnost. Nevidíme důvod, aby se z práce platilo 40 %, a z jiných příjmů se platila nula._“¹⁴
 
 Každopádně: pokud si Piráti vzpomenou na to, co kdysi navrhovali, tak by se jim [Dvě pohlednice](/danova-reforma) možná mohly líbit (pokud si nevzpomenou spíše na ten komunismus).
 
-Ve volbách 2021 postavila ČSSD (Jan Hamáček, Jana Maláčová) kampaň *Spravedlivá země* na 1% „milionářské dani“, bankovní dani a dani od čtvrté nemovitosti – a se 4,65 % vypadla ze Sněmovny.¹⁵ Tou dobou běžel na doméně `spravedlivedane.cz` web jednoho dnes už zapomenutého pirátského europoslance proti daňovým rájům.
+Ve volbách 2021 postavila ČSSD (Jan Hamáček, Jana Maláčová) kampaň _Spravedlivá země_ na 1% „milionářské dani“, bankovní dani a dani od čtvrté nemovitosti – a se 4,65 % vypadla ze Sněmovny.¹⁵ Tou dobou běžel na doméně `spravedlivedane.cz` web jednoho dnes už zapomenutého pirátského europoslance proti daňovým rájům.
 
 ---
 
 ## 2025–2026: Recyklace ve STAN, Kalousek a volná doména
 
-Poslední inkarnace „spravedlivých daní“ je z daňové dílny **STAN**. Jejich daňová reforma vyzobává z 224stránkového balíku záplat známého jako [*Chytřejší daně*](/blog/zjednodusovaci-a-komplikatori). Zaregistroval jsem, že spojení „spravedlivé daně“ měl jejich poslanec a stínový ministr pro daně a podnikání Jan Papajanovský v biu na X (teď už ne) a ohánějí se tím i další poslanci hnutí. Hledal jsem, co za tím je – a pak jsem zjistil, že z *Chytřejších daní* přebírají nejen nápady, ale téměř slovo od slova i celé odstavce.¹⁶
+Poslední inkarnace „spravedlivých daní“ je z daňové dílny **STAN**. Jejich daňová reforma vyzobává z 224stránkového balíku záplat známého jako [_Chytřejší daně_](/blog/zjednodusovaci-a-komplikatori). Zaregistroval jsem, že spojení „spravedlivé daně“ měl jejich poslanec a stínový ministr pro daně a podnikání Jan Papajanovský v biu na X (teď už ne) a ohánějí se tím i další poslanci hnutí. Hledal jsem, co za tím je – a pak jsem zjistil, že z _Chytřejších daní_ přebírají nejen nápady, ale téměř slovo od slova i celé odstavce.¹⁶
 
 Představte si, že by v parlamentu byla esteticky založená strana – pak bychom třeba mohli mít i [krásné daně](/blog/dane-typografie-a-maly-princ) (když už máme daně spravedlivé a chytré).
 
-Česko sice Javiera Mileie nemá, ale v upřímnosti kolem slova „spravedlnost“ se mu nejblíž přiblížil Miroslav Kalousek. V dubnu 2026 v nedělní *Partii* na CNN Prima NEWS odmítl stížnost Vladimíra Špidly na „nespravedlivý“ daňový systém slovy: „*V daňovém systému strašně nemám rád slovo spravedlnost, vysloveně ho nesnáším. Vždycky to bude subjektivní pohled.*“ A pojmenoval, o co u daní jde doopravdy: „*Existuje jenom rozumná společenská dohoda, kolik ti, kteří mohou platit, jsou ještě ochotni platit, aby ti, kteří nemají, jim nevytloukli okna a nedošlo k revoluci.*“¹⁷
+Česko sice Javiera Mileie nemá, ale v upřímnosti kolem slova „spravedlnost“ se mu nejblíž přiblížil Miroslav Kalousek. V dubnu 2026 v nedělní _Partii_ na CNN Prima NEWS odmítl stížnost Vladimíra Špidly na „nespravedlivý“ daňový systém slovy: „_V daňovém systému strašně nemám rád slovo spravedlnost, vysloveně ho nesnáším. Vždycky to bude subjektivní pohled._“ A pojmenoval, o co u daní jde doopravdy: „_Existuje jenom rozumná společenská dohoda, kolik ti, kteří mohou platit, jsou ještě ochotni platit, aby ti, kteří nemají, jim nevytloukli okna a nedošlo k revoluci._“¹⁷
 
-*Dekonstrukce státu* také používá spojení „spravedlivé daně“, ale na rozdíl od většiny ostatních je i definuje: [stejná a jednoduchá pravidla pro všechny bez výjimek](/danova-reforma).
+_Dekonstrukce státu_ také používá spojení „spravedlivé daně“, ale na rozdíl od většiny ostatních je i definuje: [stejná a jednoduchá pravidla pro všechny bez výjimek](/danova-reforma).
 
 Proč o tom vůbec píšu? Doména `spravedlivedane.cz` byla kupodivu volná, tak jsem si ji zaregistroval – a když jsem to udělal, chtěl jsem znát historii tohoto artefaktu. Výsledkem je tento článek. Časem tam dám filozoficko-moralistický obsah o spravedlnosti daní (nebo tam prostě jen napíšu, že ~~daně jsou krádež~~ nejsou konsensuální).
 
@@ -74,17 +74,17 @@ Proč o tom vůbec píšu? Doména `spravedlivedane.cz` byla kupodivu volná, ta
 
 ¹ Učebnicová definice daně: povinná, zákonem určená, nenávratná, neúčelová, neekvivalentní, nespra… (ne, to tam bohužel není) platba do veřejného rozpočtu. O spravedlnosti ani slovo.
 
-² Národní shromáždění československé 1918–1920, [tisk č. 1525 z roku 1919](https://www.psp.cz/eknih/1918ns/ps/tisky/t1525_00.htm) (interpelace Františky Zeminové, Rudolfa Laubeho a spol. žádající provedení „*těchto dvou spravedlivých daní*“).
+² Národní shromáždění československé 1918–1920, [tisk č. 1525 z roku 1919](https://www.psp.cz/eknih/1918ns/ps/tisky/t1525_00.htm) (interpelace Františky Zeminové, Rudolfa Laubeho a spol. žádající provedení „_těchto dvou spravedlivých daní_“).
 
-³ Volební program ODS 2006 [*Společně pro lepší život* (PDF)](https://www.ods.cz/docs/programy/program_2006.pdf), str. 6.
+³ Volební program ODS 2006 [_Společně pro lepší život_ (PDF)](https://www.ods.cz/docs/programy/program_2006.pdf), str. 6.
 
-⁴ KSČM, [*Program obnovy* (PDF, 5. 12. 1999)](https://www.kscm.cz/wp-content/uploads/2022/04/Program_obnovy-1999.pdf), str. 3.
+⁴ KSČM, [_Program obnovy_ (PDF, 5. 12. 1999)](https://www.kscm.cz/wp-content/uploads/2022/04/Program_obnovy-1999.pdf), str. 3.
 
-⁵ Program ČSSD 2006 [*Jistoty a prosperita* (PDF)](https://masarykovaakademie.cz/wp-content/uploads/2006_CSSD_PS_Jistoty_a_prosperita.pdf), str. 5, a k negativní kampani *ODS mínus* dobový přehled [Aktuálně.cz (29. 4. 2006)](https://zpravy.aktualne.cz/domaci/politika/agresivita-a-inovace-to-je-kampan-2006/r~i:article:136271/).
+⁵ Program ČSSD 2006 [_Jistoty a prosperita_ (PDF)](https://masarykovaakademie.cz/wp-content/uploads/2006_CSSD_PS_Jistoty_a_prosperita.pdf), str. 5, a k negativní kampani _ODS mínus_ dobový přehled [Aktuálně.cz (29. 4. 2006)](https://zpravy.aktualne.cz/domaci/politika/agresivita-a-inovace-to-je-kampan-2006/r~i:article:136271/).
 
 ⁶ Poslanecká sněmovna 2006–2010, [stenoprotokol 3. schůze z 15. 9. 2006](https://www.psp.cz/eknih/2006ps/stenprot/003schuz/s003003.htm) (vystoupení poslance Michala Doktora ke spotřební dani z cigaret).
 
-⁷ Volební program ČSSD 2009 [*Jistoty pro lidi, naděje pro naši zemi* (PDF)](https://masarykovaakademie.cz/wp-content/uploads/2009_CSSD_PS_volebni_program.pdf), str. 13–14.
+⁷ Volební program ČSSD 2009 [_Jistoty pro lidi, naděje pro naši zemi_ (PDF)](https://masarykovaakademie.cz/wp-content/uploads/2009_CSSD_PS_volebni_program.pdf), str. 13–14.
 
 ⁸ Citát Andreje Babiše z ledna 2017 ([Česká justice](https://www.ceska-justice.cz/2017/01/ministerstvo-financi-srdce-systemu-eet-bije-nezkousejme-ho-sabotovat-smirme-se-s-velkym-bratrem/)).
 
@@ -102,6 +102,6 @@ Proč o tom vůbec píšu? Doména `spravedlivedane.cz` byla kupodivu volná, ta
 
 ¹⁵ Kampaň ČSSD 2021: [E15](https://www.e15.cz/domaci/cssd-chce-zdanit-obri-majetky-nad-sto-milionu-a-tak-pokryt-naklady-na-covid-1381539) a [Seznam Zprávy](https://www.seznamzpravy.cz/clanek/cssd-jde-do-voleb-naklady-za-covid-at-zaplati-velke-firmy-a-miliardari-167909).
 
-¹⁶ Program STAN 2025 [*Dobrý program* (PDF)](https://www.starostove.cz/files/dobry-program-starostove.pdf), opoziční komunikace o férovějším zdanění z 13. 11. 2026 ([Starostové.cz](https://www.starostove.cz/prectete-si/vladni-danove-zaplaty-rekordni-schodek-nevyresi-starostove-navrhuji-ferovejsi-zd)), předvolební hodnocení PAQ Research z podzimu 2025 ([PAQ Research](https://www.paqresearch.cz/post/strany-v-danich-nabizi-dilci-reseni-bez-vetsi-reformy-hodnotime-volebni-programy/)), březnový rozbor, v němž samo PAQ potvrzuje, že návrhy Starostů a Pirátů „*vychází ze studie Chytřejší daně*“ ([PAQ Research, 11. 3. 2026](https://www.paqresearch.cz/post/opozice-navrhuje-nizsi-zdaneni-prace-cerpani-slev-by-bylo-cilenejsi-a-ferovejsi/)), a srovnání postu Jana Papajanovského o firemní dani ze 6. 12. 2026 ([X](https://x.com/jpapajanovsky/status/2129565448928739732)) se str. 191 studie *Chytřejší daně* ([odpověď na X](https://x.com/steidacz/status/2129578995050049954)).
+¹⁶ Program STAN 2025 [_Dobrý program_ (PDF)](https://www.starostove.cz/files/dobry-program-starostove.pdf), opoziční komunikace o férovějším zdanění z 13. 11. 2026 ([Starostové.cz](https://www.starostove.cz/prectete-si/vladni-danove-zaplaty-rekordni-schodek-nevyresi-starostove-navrhuji-ferovejsi-zd)), předvolební hodnocení PAQ Research z podzimu 2025 ([PAQ Research](https://www.paqresearch.cz/post/strany-v-danich-nabizi-dilci-reseni-bez-vetsi-reformy-hodnotime-volebni-programy/)), březnový rozbor, v němž samo PAQ potvrzuje, že návrhy Starostů a Pirátů „_vychází ze studie Chytřejší daně_“ ([PAQ Research, 11. 3. 2026](https://www.paqresearch.cz/post/opozice-navrhuje-nizsi-zdaneni-prace-cerpani-slev-by-bylo-cilenejsi-a-ferovejsi/)), a srovnání postu Jana Papajanovského o firemní dani ze 6. 12. 2026 ([X](https://x.com/jpapajanovsky/status/2129565448928739732)) se str. 191 studie _Chytřejší daně_ ([odpověď na X](https://x.com/steidacz/status/2129578995050049954)).
 
-¹⁷ Miroslav Kalousek v pořadu *Partie* na CNN Prima NEWS z 5. 4. 2026 ([CNN Prima NEWS](https://cnn.iprima.cz/kalousek-spravedlive-dane-nesnasim-to-slovo-jde-o-to-at-chudi-bohatym-nevymlati-okna-508623)).
+¹⁷ Miroslav Kalousek v pořadu _Partie_ na CNN Prima NEWS z 5. 4. 2026 ([CNN Prima NEWS](https://cnn.iprima.cz/kalousek-spravedlive-dane-nesnasim-to-slovo-jde-o-to-at-chudi-bohatym-nevymlati-okna-508623)).

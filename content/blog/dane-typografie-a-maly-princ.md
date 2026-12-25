@@ -2,7 +2,7 @@
 
 Web, na který se právě díváte, jsem navrhl a postavil podle stejných principů, z jakých vychází Dekonstrukce státu.
 
-Abstraktní principy se obtížně vysvětlují – člověk si je musí představit v hlavě. Lidé jsou ale vizuální tvorové a *vědět* často následuje až po *vidět*.
+Abstraktní principy se obtížně vysvětlují – člověk si je musí představit v hlavě. Lidé jsou ale vizuální tvorové a _vědět_ často následuje až po _vidět_.
 
 Proto jsem pro vás připravil tento speciální článek: na první pohled tématem vybočuje (typografie?), ale zdání klame. Klikněte na tlačítko:
 
@@ -20,11 +20,11 @@ Pojďme se podívat, jak spolu souvisí daně, typografie a Malý princ.
 
 ## Pejsek a kočička proti Saint-Exupérymu
 
-Vezměme si dnešní českou debatu o daních. Na jedné straně stojí 224stránková studie [*Chytřejší daně*](/blog/dekonstrukce-statu-vs-chytrejsi-dane) od PAQ Research, CVF a IDEA. Působí, jako kdyby tým prošel všechny myslitelné způsoby zdanění na světě a naházel je do jednoho kotle jako pejsek s kočičkou, když vařili dort. Od oborových paušálů a tří pásem tichého vína přes cenové mapy nemovitostí až po dědickou daň a zvažovanou daň z odchodu ze země.
+Vezměme si dnešní českou debatu o daních. Na jedné straně stojí 224stránková studie [_Chytřejší daně_](/blog/dekonstrukce-statu-vs-chytrejsi-dane) od PAQ Research, CVF a IDEA. Působí, jako kdyby tým prošel všechny myslitelné způsoby zdanění na světě a naházel je do jednoho kotle jako pejsek s kočičkou, když vařili dort. Od oborových paušálů a tří pásem tichého vína přes cenové mapy nemovitostí až po dědickou daň a zvažovanou daň z odchodu ze země.
 
 Každá přísada má v té studii vlastní graf, tabulku i dobrý úmysl. Jenže dohromady z takového dortu bolí břicho. Opačným směrem jdou **[Daně na dvě pohlednice](/danova-reforma)** – neptám se, co ještě do už tak dost komplikovaného systému výběru daní přihodit, ale co všechno z něj jde vyhodit.
 
-Autor *Malého prince* Antoine de Saint-Exupéry to vystihl v knize *Země lidí* (1939):
+Autor _Malého prince_ Antoine de Saint-Exupéry to vystihl v knize _Země lidí_ (1939):
 
 > „Dokonalosti není dosaženo tehdy, když už není co přidat, ale tehdy, když už není co odebrat.“
 
@@ -52,7 +52,7 @@ Stejně fungují **Daně na dvě pohlednice**. Mají dva viditelné parametry �
 
 Každý arbitrární skok v zákoně totiž funguje stejně ničivě jako ruční skok v layoutu. Vezměme si magické konstanty typu **1,5 milionu Kč** u pásem paušální daně OSVČ nebo **2 miliony Kč** pro povinnou registraci k DPH. Jakmile stát nakreslí umělý práh, lidé začnou ohýbat práci kolem vymyšleného čísla – v prosinci odmítají zakázky, dělí firmy napůl nebo brzdí růst. Plynulá škála žádné takové skoky nemá.
 
-Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (*whitespace*, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS zhruba z třiadvaceti kilobajtů klidně na **224 kilobajtů** (stejně jako mají *Chytřejší daně* 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
+Základní rovnice přitom neznamenají, že web nesmí dýchat. Designer klidně někde přidá víc bílého prostoru (_whitespace_, vzduchu kolem nadpisu nebo karty), jen pořád v celých násobcích základní jednotky – jinak by ruční výjimky nafoukly CSS zhruba z třiadvaceti kilobajtů klidně na **224 kilobajtů** (stejně jako mají _Chytřejší daně_ 224 stran). Stejně má fungovat i „lidský přístup“ ve státu: konkrétním lidem v nouzi pomáhejme adresně a odděleně, ne lepením padesáti výjimek do daňového vzorce, který pak křiví pravidla pro všechny.
 
 <!-- DIAGRAM_SCHODY -->
 
@@ -70,7 +70,7 @@ Stejný princip neplatí jen pro daně, ale pro pravidla státu obecně – tře
 
 A totéž platí pro samotný **zákoník práce** (v přísnosti propouštění stálých smluv nejrigidnější v celém OECD podle jeho vlastního indexu). Klidně může zůstat – jen ať je **dobrovolný**. Kdo chce jeho ochranu a jistotu, podepíše pracovní smlouvu; kdo chce svobodu a flexibilitu, domluví se podle občanského zákoníku. A **Daně na dvě pohlednice** z téhle volby odstraní daňové zkreslení.
 
-A co lidé ve slabém postavení, kteří si práci ani smlouvu moc vybírat nemohou? Novinářka Saša Uhlová si v reportážní sérii *Hrdinové kapitalistické práce* prošla pět nejhůř placených provozů v Česku v režimu zákoníku práce a ukázala, že plošná papírová pravidla ty nejzranitelnější stejně neochrání. Zaměřme pomoc na ně a ostatním dejme volbu – místo aby stát kvůli nim zavíral do jedné klece statisíce dospělých.
+A co lidé ve slabém postavení, kteří si práci ani smlouvu moc vybírat nemohou? Novinářka Saša Uhlová si v reportážní sérii _Hrdinové kapitalistické práce_ prošla pět nejhůř placených provozů v Česku v režimu zákoníku práce a ukázala, že plošná papírová pravidla ty nejzranitelnější stejně neochrání. Zaměřme pomoc na ně a ostatním dejme volbu – místo aby stát kvůli nim zavíral do jedné klece statisíce dospělých.
 
 Vraťte se očima k linkám mřížky, které přes tuhle stránku možná pořád svítí. Pár parametrů udrží v řádu web a dvě pohlednice celé daně.
 
@@ -80,7 +80,7 @@ Vraťte se očima k linkám mřížky, které přes tuhle stránku možná poř�
 
 ## Pod kapotou pro webdesignery
 
-A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře *Vzhůru dolů*. Když tenhle článek vyšel, běžel celý web na vlastním ručně psaném stylopisu, bez Tailwindu a bez CSS frameworku. Chtěl jsem si vyzkoušet, co dnes zvládne samotné CSS. Zvládne skoro všechno, jen mi za necelý měsíc nakynulo z 9 na 22 KB (brotli), z větší části kvůli [kalkulačce](/danova-reforma/implementace) a [filmu](/media/dane-na-dve-pohlednice).
+A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře _Vzhůru dolů_. Když tenhle článek vyšel, běžel celý web na vlastním ručně psaném stylopisu, bez Tailwindu a bez CSS frameworku. Chtěl jsem si vyzkoušet, co dnes zvládne samotné CSS. Zvládne skoro všechno, jen mi za necelý měsíc nakynulo z 9 na 22 KB (brotli), z větší části kvůli [kalkulačce](/danova-reforma/implementace) a [filmu](/media/dane-na-dve-pohlednice).
 
 A protože jsem stejně vždycky věděl, že nejlepší je [StyleX](https://stylexjs.com), koncem prosince jsem do něj web přepsal. Styly teď píšu v TypeScriptu, většinou hned u komponent, a StyleX z nich při buildu vyrobí obyčejné CSS. Překlep v názvu barvy i nepoužitý styl odhalí kontrola ještě před nasazením a opakované deklarace se sloučí. Menší to CSS zatím není, má zhruba 23 KB (s pravidly `@font-face` necelých 25 KB). Ukázky kódu níže nechávám v běžném CSS, jsou to zjednodušené výňatky z [poslední ručně psané verze](https://github.com/steida/dekonstrukcestatu/blob/4348a15/app/design.css). Web dál stojí na pěti stavebních kamenech.
 
@@ -90,10 +90,10 @@ Místo desítek ručně laděných velikostí definuji jen meze viewportu `320 �
 
 ```css
 :root {
-  --ds-min-w: 20rem;        /* 320px */
-  --ds-max-w: 72rem;        /* 1152px */
-  --ds-base-min: 1.125rem;  /* 18px */
-  --ds-base-max: 1.25rem;   /* 20px */
+  --ds-min-w: 20rem; /* 320px */
+  --ds-max-w: 72rem; /* 1152px */
+  --ds-base-min: 1.125rem; /* 18px */
+  --ds-base-max: 1.25rem; /* 20px */
   --ds-ratio-min: 1.15;
   --ds-ratio-max: 1.22;
 
@@ -274,6 +274,6 @@ Ukázky kódu v tomhle článku nezvýrazňuje žádná JavaScriptová knihovna 
 
 Bez JavaScriptu ale web není: React v prohlížeči obsluhuje třeba kalkulačku, film, ruční přepínač motivu a samotnou mřížku `GridOverlay` (kromě `Shift + G` ji přepnete také kliknutím na tečku `·` v patičce nebo `Shift + klikem` na logo vlevo nahoře a vypnete klávesou `Esc`; sloupce zapíná tlačítko `4 col` / `12 col` v liště vpravo dole).
 
-Za tímhle webem stojí čtveřice inspirací: **mezinárodní švýcarský typografický styl** Josefa Müller-Brockmanna, fluidní typografie **Utopia**, přístup *Intrinsic Web Design* **Jen Simmons** z týmu WebKitu (včetně `text-wrap: balance` a `pretty`) a tip **Namana Goela** na spojení jednotky `lh` s `text-box-trim`. Celý zdrojový kód webu je otevřený na [GitHubu](https://github.com/steida/dekonstrukcestatu) – můžete si ho prohlédnout, rozebrat nebo klidně převzít. Dobrý web i dobrý zákon totiž mají jednu věc společnou: má jít otevřít jejich zdroják a pochopit ho za jedno odpoledne.
+Za tímhle webem stojí čtveřice inspirací: **mezinárodní švýcarský typografický styl** Josefa Müller-Brockmanna, fluidní typografie **Utopia**, přístup _Intrinsic Web Design_ **Jen Simmons** z týmu WebKitu (včetně `text-wrap: balance` a `pretty`) a tip **Namana Goela** na spojení jednotky `lh` s `text-box-trim`. Celý zdrojový kód webu je otevřený na [GitHubu](https://github.com/steida/dekonstrukcestatu) – můžete si ho prohlédnout, rozebrat nebo klidně převzít. Dobrý web i dobrý zákon totiž mají jednu věc společnou: má jít otevřít jejich zdroják a pochopit ho za jedno odpoledne.
 
 <!-- DIAGRAM_VYKRES -->

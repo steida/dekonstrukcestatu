@@ -8,7 +8,7 @@ Průběžný archiv zpřesnění, odpovědí na námitky z diskuse a doplňujíc
 
 Topenář utrží milion a koupí dodávku za 1,2 milionu → vyjde −200 tisíc. Stát mu samozřejmě nevyplatí peníze v hotovosti (jinak by vznikl ráj pro podvodníky). Záporná částka se jednoduše přenese do dalších let a odečte z budoucích zisků – v originálním modelu Halla a Rabushky dokonce úročeně, aby to neznevýhodňovalo startupy.
 
-A k časté námitce, že „velkým korporacím přece nemůžete dát 100 % investic hned do nákladů“: nejenže můžete, už to reálně funguje. Trvalý 100% okamžitý odpis nových strojů zavedla Velká Británie, Estonsko nedaní reinvestovaný zisk od roku 2000 a okamžité odpisy má v návrhu dokonce i studie [*Chytřejší daně*](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) od PAQ Research.¹ Nejde ani o žádný skrytý dárek navíc: zúžení daňového základu o investice je v modelu dvou pohlednic od začátku započteno přímo v sazbě **Y %**.
+A k časté námitce, že „velkým korporacím přece nemůžete dát 100 % investic hned do nákladů“: nejenže můžete, už to reálně funguje. Trvalý 100% okamžitý odpis nových strojů zavedla Velká Británie, Estonsko nedaní reinvestovaný zisk od roku 2000 a okamžité odpisy má v návrhu dokonce i studie [_Chytřejší daně_](https://www.paqresearch.cz/content/files/2025/10/Chytrejsi_dane_2025-1.pdf) od PAQ Research.¹ Nejde ani o žádný skrytý dárek navíc: zúžení daňového základu o investice je v modelu dvou pohlednic od začátku započteno přímo v sazbě **Y %**.
 
 ---
 
@@ -24,7 +24,7 @@ K čemu je tedy „odměna sám sobě“? Jen aby podnikateli nepropadlo jeho li
 
 A všechno nad **X** už je úplně fuk: ať si to podnikatel vyplatí jako odměnu přes Pohlednici 1, nebo jako zisk přes Pohlednici 2, vždycky zaplatí na korunu úplně stejnou daň **Y %**. Jediná práce pro daňové poradce tak bude jedna věta: „Nezapomeňte si z podnikání napsat vlastní odměnu X na Pohlednici 1.“ 🙂
 
-*(To platí pro čistý model. Jak se vyřeší přechodné období, dokud se v Česku průběžné důchody platí oddělenou důchodovou daní, rozebírám v [Implementaci pro Česko](/danova-reforma/implementace).)*
+_(To platí pro čistý model. Jak se vyřeší přechodné období, dokud se v Česku průběžné důchody platí oddělenou důchodovou daní, rozebírám v [Implementaci pro Česko](/danova-reforma/implementace).)_
 
 ---
 
@@ -99,7 +99,7 @@ A pokud pojišťovna vyhodnotí, že se jí něco z toho nevyplatí hlídat (ná
 Upřímně: stejně jako dnes – žádný zázračný nový špiclovací aparát na to neexistuje. Rozdíl je v tom, kolik věcí stát hlídá: zaměstnanci na Pohlednici 1 neřeší náklady vůbec, a místo dnešních deseti daní, odpisových tabulek, časových testů a švarcsystému hlídá finančák u dvou pohlednic jen tyhle dvě hranice:
 
 - **Japonsko a supermarket:** Stejnou motivaci mají majitelé firem už dnes – vytáhnout peníze ze s. r. o. jako mzdu a koupit věc s 21% DPH znamená dát státu přes 50 %, takže auta a „služebky“ řeší finančák každý den. Na Pohlednici 2 zůstává namátková kontrola s důkazním břemenem („ukažte, jak ta letenka souvisí s podnikáním“) a pravidlo, že ze zaměstnaneckých odměn smí firma odečíst jen **peněžní mzdy**, ne soukromé výdaje ani nepeněžní benefity (firemní byt, auto pro soukromé ježdění, stravenky). Benefity se tak automaticky zdaní sazbou **Y %** rovnou u zdroje, zaměstnanec nic nevykazuje a celý dnešní stravenkový cirkus zmizí. U obchodů mezi firmami navíc funguje zrcadlový efekt (co si firma A odečte v nákladech, musí firma B přiznat v tržbách) a na Pohlednici 2 neexistují karusely (viz [#6](#6)).
-- **Přesuny zisků k zahraniční matce:** Faktury za licence a „poradenství“ z Irska samotná Pohlednice 2 nevymaže – tam zůstávají pravidla převodních cen (*transfer pricing* – povinné tržní ceny mezi pobočkou a matkou) stejně jako dnes. Jeden obří trik ale zmizí automaticky: na Pohlednici 2 se neodečítají úroky z půjček (výměnou za 100% okamžitý odpis investice a 0 % z úroků u věřitele). Tím samo padá daňové zvýhodnění dluhu, pravidla nízké kapitalizace i vysávání zisku přes vnitroskupinové půjčky.⁵
+- **Přesuny zisků k zahraniční matce:** Faktury za licence a „poradenství“ z Irska samotná Pohlednice 2 nevymaže – tam zůstávají pravidla převodních cen (_transfer pricing_ – povinné tržní ceny mezi pobočkou a matkou) stejně jako dnes. Jeden obří trik ale zmizí automaticky: na Pohlednici 2 se neodečítají úroky z půjček (výměnou za 100% okamžitý odpis investice a 0 % z úroků u věřitele). Tím samo padá daňové zvýhodnění dluhu, pravidla nízké kapitalizace i vysávání zisku přes vnitroskupinové půjčky.⁵
 
 A motivace podvádět (cpát rohlíky do nákladů i přesouvat licence ven) přímo závisí na výši sazby **Y %**: jediná skutečná brzda není víc úředníků, nýbrž nízké **Y %** – a to přinese hlavně vyvedení zdravotnictví a průběžných důchodů z procenta mzdy (viz [kalkulačka](/danova-reforma/implementace#kalkulacka)).
 
@@ -145,7 +145,7 @@ Dvě pohlednice s nezdanitelným minimem **X** už progresivní jsou: do **X** n
 
 ### Pod kapotou: proč nestačí nahradit schody plynulou křivkou?
 
-Častá technická námitka zní: *„Zrušme daňová pásma, ale místo rovné sazby dejme do zákona jediný hladký vzorec, kde mezní sazba s příjmem plynule roste.“* Na papíře je to jediný řádek, v praxi ale každá rostoucí mezní sazba zničí **aditivitu**.
+Častá technická námitka zní: _„Zrušme daňová pásma, ale místo rovné sazby dejme do zákona jediný hladký vzorec, kde mezní sazba s příjmem plynule roste.“_ Na papíře je to jediný řádek, v praxi ale každá rostoucí mezní sazba zničí **aditivitu**.
 
 Nad minimem **X** (a na Pohlednici 2 od první koruny) platí pro jakékoli dva další příjmy `a` a `b` rovnice `Y × (a + b) = Y × a + Y × b` – daň z další koruny nezávisí na tom, kolik jste vydělali jinde. Jakmile mezní sazbu jakkoli ohnete, stane se z rovnice nerovnost `f(a + b) > f(a) + f(b)` a s ní se vrací celý daňový zákoník:
 
@@ -160,11 +160,11 @@ Nejde o spor „progrese vs. žádná progrese“, ale o volbu mezi hladkou efek
 
 ## Poznámky pod čarou
 
-¹ Velká Británie zavedla 100% odpis nových strojů a zařízení pro korporace v roce 2023 (současně se zvýšením firemní sazby z 19 % na 25 %) a trvale jej uzákonila v roce 2024. Estonsko nedaní reinvestovaný zisk běžných firem (s výjimkou zálohové daně pro banky, od roku 2025 ve výši 18 %). Studie *Chytřejší daně* (PAQ Research, CVF a IDEA, kap. 5.2.1, str. 191–192; souhrn str. 37) navrhuje okamžité odpisy strojů, zařízení a nehmotného majetku – při 21% sazbě odhaduje přechodný dopad 16,6 mld. Kč ročně (průměr prvních 10 let) a dlouhodobý 4,7 mld. Kč ročně, a vedle toho navrhuje zvýšit firemní daň na 22 % – podrobně v [auditu kapitoly 5](/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem).
+¹ Velká Británie zavedla 100% odpis nových strojů a zařízení pro korporace v roce 2023 (současně se zvýšením firemní sazby z 19 % na 25 %) a trvale jej uzákonila v roce 2024. Estonsko nedaní reinvestovaný zisk běžných firem (s výjimkou zálohové daně pro banky, od roku 2025 ve výši 18 %). Studie _Chytřejší daně_ (PAQ Research, CVF a IDEA, kap. 5.2.1, str. 191–192; souhrn str. 37) navrhuje okamžité odpisy strojů, zařízení a nehmotného majetku – při 21% sazbě odhaduje přechodný dopad 16,6 mld. Kč ročně (průměr prvních 10 let) a dlouhodobý 4,7 mld. Kč ročně, a vedle toho navrhuje zvýšit firemní daň na 22 % – podrobně v [auditu kapitoly 5](/blog/zjednodusovaci-a-komplikatori/05-zdaneni-firem).
 
 ² Díky 100% okamžitému odpisu investic na Pohlednici 2 stát efektivně nedaní normální výnos nově vloženého kapitálu (0 %, stejně jako úspory ze zdaněné mzdy), ale plnou sazbou **Y %** daní každou korunu nadnormálního zisku (ekonomické renty).
 
-³ Formálně je jediným akcionářem Škoda Auto lucemburská *Volkswagen Finance Luxemburg S.A.* U bank a pojišťoven jde o zvláštní případ – vydělávají na úrokovém rozpětí a pojistné marži, takže v modelu Hall–Rabushka vyžadují zvláštní pravidlo pro finanční služby – viz [Mechanika a okrajové případy](/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady).
+³ Formálně je jediným akcionářem Škoda Auto lucemburská _Volkswagen Finance Luxemburg S.A._ U bank a pojišťoven jde o zvláštní případ – vydělávají na úrokovém rozpětí a pojistné marži, takže v modelu Hall–Rabushka vyžadují zvláštní pravidlo pro finanční služby – viz [Mechanika a okrajové případy](/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady).
 
 ⁴ V unijní verzi s jednotnou DPH (viz [Implementace pro Česko](/danova-reforma/implementace)) mizí arbitráž mezi sníženou a základní sazbou a při stažení DPH k unijnímu minimu 15 % klesá i marže karuselových podvodů.
 

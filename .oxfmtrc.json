@@ -4,10 +4,17 @@
     ".next/**",
     "out/**",
     "public/**",
-    "content/**",
     "deploy/**",
     "README.md",
     "AGENTS.md",
     "next-env.d.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.md"],
+      "options": {
+        "printWidth": 80
+      }
+    }
   ]
 }
