@@ -1,10 +1,12 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { DiagramSpec } from "./diagram-specs";
 
 export type { DiagramSpec };
 
-const DIAGRAMS_DIR = path.join(process.cwd(), "content/blog/diagrams");
+const diagramFiles = import.meta.glob<string>("../content/blog/diagrams/*.svg", {
+  eager: true,
+  import: "default",
+  query: "?raw",
+});
 
 export type ArticleSegment<K extends string, E extends string = never> =
   | { type: "html"; key: string; html: string }
@@ -19,7 +21,9 @@ export type ArticleSegment<K extends string, E extends string = never> =
     };
 
 export function readDiagramSvg(file: string): string {
-  return fs.readFileSync(path.join(DIAGRAMS_DIR, file), "utf8").trim();
+  const svg = diagramFiles[`../content/blog/diagrams/${file}`];
+  if (svg === undefined) throw new Error(`Missing diagram: ${file}`);
+  return svg.trim();
 }
 
 export function splitArticleSegments<K extends string, E extends string = never>(

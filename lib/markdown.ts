@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Element, ElementContent, Root, Text } from "hast";
 import { toString as hastToString } from "hast-util-to-string";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -1675,12 +1673,17 @@ function stripReferenceSections(markdown: string): string {
   );
 }
 
+const markdownFiles = import.meta.glob<string>("../content/**/*.md", {
+  eager: true,
+  import: "default",
+});
+
 function prepareMarkdown(
   relativeFilePath: string,
   options: Pick<RenderOptions, "linkifyXHandles"> = {},
 ): { prepared: string; wordCount: number; readingMinutes: number } {
-  const absolutePath = path.join(process.cwd(), relativeFilePath);
-  const raw = fs.readFileSync(absolutePath, "utf8");
+  const raw = markdownFiles[`../${relativeFilePath}`];
+  if (raw === undefined) throw new Error(`Missing Markdown file: ${relativeFilePath}`);
 
   let prepared = stripLeadingH1(raw);
   prepared = normalizeSelfLinks(prepared);
