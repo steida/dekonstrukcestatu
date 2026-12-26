@@ -8,7 +8,7 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: _Chytřejš�
 
 ### Základní princip
 
-- **Dekonstrukce státu:** _Daně na dvě pohlednice_ v implementaci pro Česko řídí **sedm jasných čísel**: nezdanitelné minimum **X** (a odpočet na dítě), jednotná daň **Y**, jednotná DPH, pevná platba za zdravotnictví (dospělý + zlomek za dítě) a důchodová daň. Každá koruna se daní **jednou a jednotně**.
+- **Dekonstrukce státu:** Čistý princip _Daní na dvě pohlednice_ – každá vydělaná koruna zdaněná **jednou a jednotně** – převedený do Česka uvnitř EU pomocí **sedmi čísel**: nezdanitelné minimum **X** (a odpočet na dítě), jednotná daň **Y**, jednotná DPH, pevná platba za zdravotnictví (dospělý + zlomek za dítě) a důchodová daň.
 - **Chytřejší daně:** Přeladění a přerozdělování pomocí více než 30 nových mechanismů, pásem a záplat.
 
 ### Celkové daně a přerozdělování
@@ -47,7 +47,11 @@ Srovnávám dva konkrétní návrhy pro dnešní Česko uvnitř EU: _Chytřejš�
 
 ## Kde se oba návrhy shodnou
 
-Konstruktivní srovnání začíná tím, co máme společné – v diagnóze dnešního chaosu s autory _Chytřejších daní_ (PAQ Research, CVF a IDEA) v několika bodech souhlasím. Oba návrhy chtějí výrazně snížit zdanění nízkých mezd (dnes stát lidem s nejnižšími příjmy bere přes třetinu ceny jejich práce). Oba prosazují okamžité odpisy firemních investic místo vynuceného bezúročného úvěru státu. Shoda v diagnóze panuje i u křivících výjimek a přímých dotací oligopolům (str. 173) – zatímco Dekonstrukce státu dotace ruší (nebo o nich nechává rozhodovat plátce přes daňové asignace), PAQ chce národní dotace za 83 miliard ročně zatím aspoň podrobit auditu (str. 22).
+V diagnóze dnešního daňového chaosu se s autory _Chytřejších daní_ (PAQ Research, CVF a IDEA) v několika bodech shodnu:
+
+- **Zdanění nízkých mezd:** oba návrhy ho chtějí výrazně snížit – dnes stát lidem s nejnižšími příjmy bere přes třetinu ceny jejich práce a část schovává v odvodech zaměstnavatele.
+- **Okamžité odpisy firemních investic:** oba návrhy je prosazují – stát firmám nic neplatí, jen si od nich přestává brát vynucený bezúročný úvěr pomalým odpisováním.
+- **Konec selektivních daňových výjimek a zlomů:** od odpočtu hypotečních úroků a životního pojištění po ostrý zlom u slevy na manželku.
 
 ## Kde se láme chleba: dvě filozofie státu
 
