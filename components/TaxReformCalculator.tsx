@@ -1960,7 +1960,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         {/* Tabulka 15 typických případů */}
         <div {...stylex.props(calcSection.block)}>
           <div {...stylex.props(calcSection.blockHead)}>
-            <h3 {...stylex.props(text.h3, section.title)}>
+            <h3
+              id="dopad-na-domacnosti"
+              {...stylex.props(text.h3, section.title, calcSection.belowDock)}
+            >
               Dopad na konkrétní domácnosti
             </h3>
           </div>
@@ -2810,7 +2813,10 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         {/* Makro-tabulka (1:1 s tabulkou v článku) */}
         <div {...stylex.props(calcSection.block)}>
           <div {...stylex.props(calcSection.blockHead)}>
-            <h3 {...stylex.props(text.h3, section.title)}>
+            <h3
+              id="tri-radky-verejnych-financi"
+              {...stylex.props(text.h3, section.title, calcSection.belowDock)}
+            >
               Tři řádky veřejných financí
             </h3>
           </div>

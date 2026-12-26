@@ -8,6 +8,7 @@ import { DanoveTokyDiagram } from "@/components/DanoveTokyDiagram";
 import { DocRevisions } from "@/components/DocRevisions";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { NavTile } from "@/components/NavTile";
+import { TableOfContents } from "@/components/TableOfContents";
 import { TaxReformCalculator } from "@/components/TaxReformCalculator";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import {
@@ -23,6 +24,7 @@ import {
   type InlineNode,
   type IntroBlock,
 } from "@/lib/implementace-content";
+import type { TocItem } from "@/lib/markdown";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import {
   getGithubFileHistoryUrl,
@@ -233,6 +235,50 @@ export default function ImplementacePage() {
     roadmapItems,
   } = IMPLEMENTACE_CONTENT;
   const roadmapRange = `01–${String(roadmapItems.length).padStart(2, "0")}`;
+  const toc: TocItem[] = [
+    ...leadBlocks
+      .filter(
+        (block): block is Extract<IntroBlock, { type: "h2" }> =>
+          block.type === "h2",
+      )
+      .map((block): TocItem => ({
+        id: block.id,
+        text: inlineNodesText(block.nodes),
+        level: 2,
+      })),
+    { id: "kalkulacka", text: "Kalkulačka daňové reformy", level: 2 },
+    { id: "pohlednice", text: "Daňové přiznání na dvě pohlednice", level: 3 },
+    {
+      id: "dopad-na-domacnosti",
+      text: "Dopad na konkrétní domácnosti",
+      level: 3,
+    },
+    { id: "calc-me-heading", text: "Jak to vyjde mně?", level: 3 },
+    {
+      id: "tri-radky-verejnych-financi",
+      text: "Tři řádky veřejných financí",
+      level: 3,
+    },
+    { id: "politicka-realita", text: politicalRealityHeading, level: 3 },
+    {
+      id: "overeni-vypoctu",
+      text: "Nevěřte mi, přepočítejte si to",
+      level: 3,
+    },
+    { id: "srovnani-toku", text: "Kam tečou daně", level: 2 },
+    { id: "otazky", text: faqHeading, level: 2 },
+    ...faqItems.map((item): TocItem => ({
+      id: item.id,
+      text: item.question,
+      level: 3,
+    })),
+    { id: "co-zbyva-doresit", text: roadmapHeading, level: 2 },
+    ...roadmapItems.map((item): TocItem => ({
+      id: item.id,
+      text: item.title,
+      level: 3,
+    })),
+  ];
 
   const page = (
     <div {...stylex.props(layout.page)}>
@@ -268,6 +314,8 @@ export default function ImplementacePage() {
             doc={PAGE_META}
             readingMinutes={getImplementaceReadingMinutes()}
           />
+
+          <TableOfContents items={toc} label="Obsah stránky" />
 
           <p {...stylex.props(text.bl, styles.lead)}>{renderInlineJsx(lead)}</p>
 
