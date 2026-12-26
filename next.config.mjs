@@ -4,6 +4,10 @@ import { stylexOptions } from "./postcss.config.mjs";
 export default {
   // A static site in out/, served by Cloudflare (see wrangler.jsonc).
   output: "export",
+  reactCompiler: true,
+  experimental: {
+    turbopackRustReactCompiler: true,
+  },
   // The export has no image optimizer.
   images: { unoptimized: true },
   turbopack: {

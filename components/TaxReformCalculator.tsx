@@ -9,13 +9,11 @@ import * as stylex from "@stylexjs/stylex";
 import {
   type FC,
   Fragment,
-  memo,
   type ReactNode,
   type RefObject,
   type SyntheticEvent,
   useEffect,
   useEffectEvent,
-  useMemo,
   useRef,
   useState,
 } from "react";
@@ -368,118 +366,120 @@ interface LazyModelSourceDetailsProps {
   summary: ReactNode;
 }
 
-const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = memo(
-  ({ src, githubHref, ariaLabel, summary }) => {
-    const [html, setHtml] = useState<string | null>(
-      () => modelSourceHtmlCache.get(src) ?? null,
-    );
-    const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
-    const detailsRef = useRef<HTMLDetailsElement>(null);
-    const abortRef = useRef<AbortController | null>(null);
+const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = ({
+  src,
+  githubHref,
+  ariaLabel,
+  summary,
+}) => {
+  const [html, setHtml] = useState<string | null>(
+    () => modelSourceHtmlCache.get(src) ?? null,
+  );
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
-    const loadSource = () => {
-      if (html !== null || status === "loading") return;
-      const cached = modelSourceHtmlCache.get(src);
-      if (cached !== undefined) {
-        setHtml(cached);
-        return;
+  const loadSource = () => {
+    if (html !== null || status === "loading") return;
+    const cached = modelSourceHtmlCache.get(src);
+    if (cached !== undefined) {
+      setHtml(cached);
+      return;
+    }
+    setStatus("loading");
+    const controller = new AbortController();
+    abortRef.current = controller;
+    void (async () => {
+      try {
+        const res = await fetch(src, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${String(res.status)}`);
+        const payload = (await res.json()) as HighlightedModelSourceFile;
+        if (typeof payload.html !== "string")
+          throw new Error("Invalid source payload");
+        const styledHtml = styleSourceHtml(payload.html);
+        modelSourceHtmlCache.set(src, styledHtml);
+        setHtml(styledHtml);
+        setStatus("idle");
+      } catch (err: unknown) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setStatus("error");
       }
-      setStatus("loading");
-      const controller = new AbortController();
-      abortRef.current = controller;
-      void (async () => {
-        try {
-          const res = await fetch(src, { signal: controller.signal });
-          if (!res.ok) throw new Error(`HTTP ${String(res.status)}`);
-          const payload = (await res.json()) as HighlightedModelSourceFile;
-          if (typeof payload.html !== "string")
-            throw new Error("Invalid source payload");
-          const styledHtml = styleSourceHtml(payload.html);
-          modelSourceHtmlCache.set(src, styledHtml);
-          setHtml(styledHtml);
-          setStatus("idle");
-        } catch (err: unknown) {
-          if (err instanceof DOMException && err.name === "AbortError") return;
-          setStatus("error");
-        }
-      })();
-    };
+    })();
+  };
 
-    const loadIfAlreadyOpen = useEffectEvent(() => {
-      if (detailsRef.current?.open) {
-        loadSource();
-      }
-    });
-
-    useEffect(() => {
-      loadIfAlreadyOpen();
-      return () => {
-        abortRef.current?.abort();
-      };
-    }, []);
-
-    const handleToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
-      if (!e.currentTarget.open) return;
+  const loadIfAlreadyOpen = useEffectEvent(() => {
+    if (detailsRef.current?.open) {
       loadSource();
-    };
+    }
+  });
 
-    return (
-      <details
-        ref={detailsRef}
-        onToggle={handleToggle}
-        data-grid="calc__details"
-        {...stylex.props(details.root, details.rootNext)}
-      >
-        <summary
-          data-grid="calc__summary"
-          {...stylex.props(
-            disclosure.toggle,
-            details.summary,
-            details.summaryNext,
-          )}
-        >
-          <span>{summary}</span>
-          <Chevron />
-        </summary>
-        {html !== null ? (
-          <section
-            {...stylex.props(details.source)}
-            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard scrolling for overflow code container (WCAG 2.1.1)
-            tabIndex={0}
-            aria-label={ariaLabel}
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        ) : (
-          <div {...stylex.props(details.body, details.bodyText)}>
-            <p
-              data-grid="calc__me-note"
-              {...stylex.props(text.bl, personal.note)}
-            >
-              {status === "error" ? (
-                <>
-                  Zdrojový kód se nepodařilo načíst. Otevřete jej přímo na{" "}
-                  <ExternalLink href={githubHref} style={link.base}>
-                    GitHubu
-                  </ExternalLink>
-                  .
-                </>
-              ) : (
-                <>
-                  Načítám zdrojový kód… (nebo zobrazit přímo na{" "}
-                  <ExternalLink href={githubHref} style={link.base}>
-                    GitHubu
-                  </ExternalLink>
-                  )
-                </>
-              )}
-            </p>
-          </div>
+  useEffect(() => {
+    loadIfAlreadyOpen();
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  const handleToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
+    if (!e.currentTarget.open) return;
+    loadSource();
+  };
+
+  return (
+    <details
+      ref={detailsRef}
+      onToggle={handleToggle}
+      data-grid="calc__details"
+      {...stylex.props(details.root, details.rootNext)}
+    >
+      <summary
+        data-grid="calc__summary"
+        {...stylex.props(
+          disclosure.toggle,
+          details.summary,
+          details.summaryNext,
         )}
-      </details>
-    );
-  },
-);
-LazyModelSourceDetails.displayName = "LazyModelSourceDetails";
+      >
+        <span>{summary}</span>
+        <Chevron />
+      </summary>
+      {html !== null ? (
+        <section
+          {...stylex.props(details.source)}
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard scrolling for overflow code container (WCAG 2.1.1)
+          tabIndex={0}
+          aria-label={ariaLabel}
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      ) : (
+        <div {...stylex.props(details.body, details.bodyText)}>
+          <p
+            data-grid="calc__me-note"
+            {...stylex.props(text.bl, personal.note)}
+          >
+            {status === "error" ? (
+              <>
+                Zdrojový kód se nepodařilo načíst. Otevřete jej přímo na{" "}
+                <ExternalLink href={githubHref} style={link.base}>
+                  GitHubu
+                </ExternalLink>
+                .
+              </>
+            ) : (
+              <>
+                Načítám zdrojový kód… (nebo zobrazit přímo na{" "}
+                <ExternalLink href={githubHref} style={link.base}>
+                  GitHubu
+                </ExternalLink>
+                )
+              </>
+            )}
+          </p>
+        </div>
+      )}
+    </details>
+  );
+};
 
 interface KpiLiveAnnouncerProps {
   announcement: string;
@@ -487,44 +487,45 @@ interface KpiLiveAnnouncerProps {
   initialHydratedQueryRef: RefObject<string | null>;
 }
 
-const KpiLiveAnnouncer: FC<KpiLiveAnnouncerProps> = memo(
-  ({ announcement, config, initialHydratedQueryRef }) => {
-    const [liveSummary, setLiveSummary] = useState("");
-    const hasMountedRef = useRef(false);
+const KpiLiveAnnouncer: FC<KpiLiveAnnouncerProps> = ({
+  announcement,
+  config,
+  initialHydratedQueryRef,
+}) => {
+  const [liveSummary, setLiveSummary] = useState("");
+  const hasMountedRef = useRef(false);
 
-    useEffect(() => {
-      if (!hasMountedRef.current) {
-        hasMountedRef.current = true;
-        return;
-      }
-      if (
-        initialHydratedQueryRef.current !== null &&
-        initialHydratedQueryRef.current === formatConfigToQuery(config)
-      ) {
-        initialHydratedQueryRef.current = null;
-        return;
-      }
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    if (
+      initialHydratedQueryRef.current !== null &&
+      initialHydratedQueryRef.current === formatConfigToQuery(config)
+    ) {
       initialHydratedQueryRef.current = null;
-      const timer = window.setTimeout(() => {
-        setLiveSummary(announcement);
-      }, 350);
-      return () => {
-        window.clearTimeout(timer);
-      };
-    }, [announcement, config, initialHydratedQueryRef]);
+      return;
+    }
+    initialHydratedQueryRef.current = null;
+    const timer = window.setTimeout(() => {
+      setLiveSummary(announcement);
+    }, 350);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [announcement, config, initialHydratedQueryRef]);
 
-    return (
-      <output
-        {...stylex.props(text.srOnly)}
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {liveSummary}
-      </output>
-    );
-  },
-);
-KpiLiveAnnouncer.displayName = "KpiLiveAnnouncer";
+  return (
+    <output
+      {...stylex.props(text.srOnly)}
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      {liveSummary}
+    </output>
+  );
+};
 
 const ROLE_OPTIONS: readonly { kind: HouseholdGroup; label: string }[] = [
   { kind: "employee", label: "Zaměstnanec" },
@@ -844,119 +845,111 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
   const [pausalActivityRate, setPausalActivityRate] =
     useState<OsvcLumpSumRate>(0.6);
 
-  const politicianGuideItems = useMemo(() => {
-    const byId = Object.fromEntries(
-      POLITICIAN_GUIDE_SCENARIOS.map((s) => [s.id, s]),
-    );
-    const vetsinaScenario = byId["vetsina"];
-    const vetsinaRes = runTaxReformCalculator(vetsinaScenario.config);
-    const vetsinaGreen = vetsinaRes.households.filter(
-      (h) => h.diffRealMonthly !== null && Math.round(h.diffRealMonthly) > 0,
-    ).length;
-    const vetsinaTotal = vetsinaRes.households.length;
-    const vetsinaDeficitRounded =
-      Math.round(
-        Math.abs(vetsinaRes.macro.combinedRow1Row2RealBalanceMidMld) / 10,
-      ) * 10;
+  const byId = Object.fromEntries(
+    POLITICIAN_GUIDE_SCENARIOS.map((s) => [s.id, s]),
+  );
+  const vetsinaScenario = byId["vetsina"];
+  const vetsinaRes = runTaxReformCalculator(vetsinaScenario.config);
+  const vetsinaGreen = vetsinaRes.households.filter(
+    (h) => h.diffRealMonthly !== null && Math.round(h.diffRealMonthly) > 0,
+  ).length;
+  const vetsinaTotal = vetsinaRes.households.length;
+  const vetsinaDeficitRounded =
+    Math.round(
+      Math.abs(vetsinaRes.macro.combinedRow1Row2RealBalanceMidMld) / 10,
+    ) * 10;
 
-    const rodinyCfg = byId["rodiny"].config;
-    const rodinyAdultHealthUp =
-      rodinyCfg.healthAdultMonthly -
-      DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
-    const praviceAdultHealthUp =
-      byId["pravice"].config.healthAdultMonthly -
-      DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
+  const rodinyCfg = byId["rodiny"].config;
+  const rodinyAdultHealthUp =
+    rodinyCfg.healthAdultMonthly -
+    DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
+  const praviceAdultHealthUp =
+    byId["pravice"].config.healthAdultMonthly -
+    DEFAULT_PETADVACITKY_CONFIG.healthAdultMonthly;
 
-    return [
-      {
-        scenario: byId["levice"],
-        title: "Přidat chudším a důchodcům (levice):",
-        body: `dolů DPH, nahoru X,${NBSP}Y${NBSP}i důchodová daň (a s ní důchody) – zaplatí střední a vyšší příjmy, OSVČ a majitelé firem.`,
-      },
-      {
-        scenario: byId["rodiny"],
-        title: "Přidat rodinám s dětmi:",
-        body: (
-          <>
+  const politicianGuideItems = [
+    {
+      scenario: byId["levice"],
+      title: "Přidat chudším a důchodcům (levice):",
+      body: `dolů DPH, nahoru X,${NBSP}Y${NBSP}i důchodová daň (a s ní důchody) – zaplatí střední a vyšší příjmy, OSVČ a majitelé firem.`,
+    },
+    {
+      scenario: byId["rodiny"],
+      title: "Přidat rodinám s dětmi:",
+      body: (
+        <>
+          {staticNbsp(
+            `nahoru X${NBSP}na dítě i Y, Zdravotnictví dětí na nulu a dospělých o ${fmtInt(rodinyAdultHealthUp)} Kč nahoru – zaplatí hlavně bezdětní se středními a vyššími příjmy, část i důchodci. Rodiny s minimální mzdou ale přijdou o dnešní daňový bonus a s více dětmi vycházejí níž než dnes (`,
+          )}
+          <a
+            href="#proc-se-nevyplaci-danovy-bonus"
+            {...stylex.props(link.base, calcSection.belowDock)}
+          >
+            {staticNbsp("proč se nevyplácí daňový bonus")}
+          </a>
+          ).
+        </>
+      ),
+    },
+    {
+      scenario: byId["pravice"],
+      title: "Nižší daň z vyšších příjmů (pravice):",
+      body: `dolů Y, X${NBSP}i důchodová daň (a s ní důchody), Zdravotnictví o ${fmtInt(praviceAdultHealthUp)} Kč nahoru – zaplatí nižší a střední příjmy, rodiny a důchodci.`,
+    },
+    {
+      scenario: vetsinaScenario,
+      title: "Přidat většině najednou:",
+      body: `dolů Y${NBSP}i DPH – zezelená ${vetsinaGreen} z ${vetsinaTotal}${NBSP}domácností, ale rozpočet proti dnešku klesne o ${vetsinaDeficitRounded} miliard. Díru zaplatí nižší výdaje, nebo schodek – tedy později vyšší daně či inflace.`,
+    },
+    {
+      scenario: byId["bez-duchodu"],
+      title: "Bez průběžných důchodů (cílový stav po doběhu):",
+      body: (
+        <>
+          {staticNbsp(
+            `Důchodová daň na 0 %, Y${NBSP}o bod nahoru – zaměstnancům zbydou tisíce až desetitisíce měsíčně na vlastní spoření s nulovou daní z výnosů, OSVČ s paušálem ale zaplatí víc než dnes. Až doběhnou nároky dnešních důchodců, senioři žijí z úspor a pro nouzi model počítá s `,
+          )}
+          <a
+            href="#proc-duchodova-dan-k-nule"
+            {...stylex.props(link.base, calcSection.belowDock)}
+          >
             {staticNbsp(
-              `nahoru X${NBSP}na dítě i Y, Zdravotnictví dětí na nulu a dospělých o ${fmtInt(rodinyAdultHealthUp)} Kč nahoru – zaplatí hlavně bezdětní se středními a vyššími příjmy, část i důchodci. Rodiny s minimální mzdou ale přijdou o dnešní daňový bonus a s více dětmi vycházejí níž než dnes (`,
+              `orientační záchrannou sítí ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard`,
             )}
-            <a
-              href="#proc-se-nevyplaci-danovy-bonus"
-              {...stylex.props(link.base, calcSection.belowDock)}
-            >
-              {staticNbsp("proč se nevyplácí daňový bonus")}
-            </a>
-            ).
-          </>
-        ),
-      },
-      {
-        scenario: byId["pravice"],
-        title: "Nižší daň z vyšších příjmů (pravice):",
-        body: `dolů Y, X${NBSP}i důchodová daň (a s ní důchody), Zdravotnictví o ${fmtInt(praviceAdultHealthUp)} Kč nahoru – zaplatí nižší a střední příjmy, rodiny a důchodci.`,
-      },
-      {
-        scenario: vetsinaScenario,
-        title: "Přidat většině najednou:",
-        body: `dolů Y${NBSP}i DPH – zezelená ${vetsinaGreen} z ${vetsinaTotal}${NBSP}domácností, ale rozpočet proti dnešku klesne o ${vetsinaDeficitRounded} miliard. Díru zaplatí nižší výdaje, nebo schodek – tedy později vyšší daně či inflace.`,
-      },
-      {
-        scenario: byId["bez-duchodu"],
-        title: "Bez průběžných důchodů (cílový stav po doběhu):",
-        body: (
-          <>
-            {staticNbsp(
-              `Důchodová daň na 0 %, Y${NBSP}o bod nahoru – zaměstnancům zbydou tisíce až desetitisíce měsíčně na vlastní spoření s nulovou daní z výnosů, OSVČ s paušálem ale zaplatí víc než dnes. Až doběhnou nároky dnešních důchodců, senioři žijí z úspor a pro nouzi model počítá s `,
-            )}
-            <a
-              href="#proc-duchodova-dan-k-nule"
-              {...stylex.props(link.base, calcSection.belowDock)}
-            >
-              {staticNbsp(
-                `orientační záchrannou sítí ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard`,
-              )}
-            </a>
-            .
-          </>
-        ),
-      },
-    ] as const;
-  }, []);
+          </a>
+          .
+        </>
+      ),
+    },
+  ] as const;
 
-  const result = useMemo(() => runTaxReformCalculator(config), [config]);
+  const result = runTaxReformCalculator(config);
   const { macro, households } = result;
 
-  const householdGroups = useMemo(() => {
-    const byGroup: Record<HouseholdTableGroupKey, HouseholdImpactResult[]> = {
-      families_pensioners: [],
-      employees_no_children: [],
-      entrepreneurs_no_children: [],
-    };
-    for (const h of households) {
-      byGroup[getHouseholdTableGroup(h)].push(h);
-    }
-    return HOUSEHOLD_TABLE_GROUPS.map((group) => ({
-      key: group.key,
-      label: group.label,
-      items: byGroup[group.key],
-    })).filter((group) => group.items.length > 0);
-  }, [households]);
+  const byGroup: Record<HouseholdTableGroupKey, HouseholdImpactResult[]> = {
+    families_pensioners: [],
+    employees_no_children: [],
+    entrepreneurs_no_children: [],
+  };
+  for (const h of households) {
+    byGroup[getHouseholdTableGroup(h)].push(h);
+  }
+  const householdGroups = HOUSEHOLD_TABLE_GROUPS.map((group) => ({
+    key: group.key,
+    label: group.label,
+    items: byGroup[group.key],
+  })).filter((group) => group.items.length > 0);
 
-  const customResult = useMemo(
-    () =>
-      evaluateCustomProfile(
-        {
-          ...custom,
-          statutoryExpenseRate:
-            custom.kind === "osvc_pausal"
-              ? pausalActivityRate
-              : custom.statutoryExpenseRate,
-        },
-        config,
-        macro,
-      ),
-    [custom, pausalActivityRate, config, macro],
+  const customResult = evaluateCustomProfile(
+    {
+      ...custom,
+      statutoryExpenseRate:
+        custom.kind === "osvc_pausal"
+          ? pausalActivityRate
+          : custom.statutoryExpenseRate,
+    },
+    config,
+    macro,
   );
 
   const updateConfig = (patch: Partial<SevenNumberConfig>) => {
@@ -1248,13 +1241,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
     });
   };
 
-  const quotaPostCommunistRows = useMemo(
-    () => withLiveQuotaRow(POST_COMMUNIST_WITH_CZ2026, macro.taxToGdpEsaMidPct),
-    [macro.taxToGdpEsaMidPct],
+  const quotaPostCommunistRows = withLiveQuotaRow(
+    POST_COMMUNIST_WITH_CZ2026,
+    macro.taxToGdpEsaMidPct,
   );
-  const quotaWesternRows = useMemo(
-    () => withLiveQuotaRow(EU_TAX_QUOTA_2025.western, macro.taxToGdpEsaMidPct),
-    [macro.taxToGdpEsaMidPct],
+  const quotaWesternRows = withLiveQuotaRow(
+    EU_TAX_QUOTA_2025.western,
+    macro.taxToGdpEsaMidPct,
   );
   const liveQuotaLabel = `~${fmtPct(macro.taxToGdpEsaMidPct, 1)}${NBSP}HDP`;
   const pensionerAvgRow = households.find((h) => h.id === "pensioner_avg");
