@@ -606,17 +606,6 @@ export const deck = stylex.create({
       default: null,
       [media.md]: "1rem",
     },
-    // The rule between the two rows.
-    backgroundImage: {
-      default: null,
-      [media.md]: {
-        default: `linear-gradient(to bottom, ${colors["--border"]} 1px, transparent 1px)`,
-        [media.printOrForcedColors]: "none",
-      },
-    },
-    backgroundSize: "100% 1px",
-    backgroundPosition: `0 ${sizes["--v-2"]}`,
-    backgroundRepeat: "no-repeat",
   },
   slider: {
     display: "flex",
@@ -626,12 +615,6 @@ export const deck = stylex.create({
       default: "100%",
       [media.print]: "auto",
     },
-    borderTopWidth: {
-      default: 0,
-      [media.printOrForcedColors]: { ":nth-child(n + 5)": "1px" },
-    },
-    borderTopStyle: "solid",
-    borderTopColor: colors["--border"],
   },
   sliderHead: {
     display: "flex",
@@ -689,9 +672,6 @@ export const deck = stylex.create({
       [SHORT]: "0.25rlh",
     },
     minWidth: 0,
-    borderTopWidth: { default: 0, [media.printOrForcedColors]: "1px" },
-    borderTopStyle: "solid",
-    borderTopColor: colors["--border"],
   },
   actionButton: {
     ...dockButton,
