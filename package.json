@@ -3,15 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "NEXT_TELEMETRY_DISABLED=1 next typegen && tsc --noEmit",
     "generate:og": "node scripts/generate-og.mjs",
     "verify:export": "node scripts/verify-export.mjs",
-    "verify": "node --run lint && oxfmt && next build && node scripts/verify-export.mjs"
+    "verify": "node --run lint && oxfmt && NEXT_TELEMETRY_DISABLED=1 next build && node scripts/verify-export.mjs"
   },
   "dependencies": {
     "@evolu/common": "^8.30.0",
