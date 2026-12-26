@@ -163,7 +163,7 @@ export const CURATED_MEDIA: readonly MediaEntry[] = parseOrThrow(
       dateIso: "2025-03-10",
       title: "Stát nám nepatří a je třeba ho dekonstruovat",
       href: "https://www.youtube.com/watch?v=LgKVYDQW_OE",
-      note: "Rozhovor s Janem Ebrem.",
+      note: "Rozhovor s Janem Kohoutem (Johnny the Bitcoiner).",
     },
     {
       outlet: "ChainCamp 2024",
