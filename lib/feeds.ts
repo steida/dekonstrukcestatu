@@ -415,7 +415,14 @@ export function generateRssXml(): string {
     ...STATIC_SITE_PAGES.filter((page) => page.includeInRss).map((page) =>
       toRssItem(page, "Publikace"),
     ),
-    ...ALL_DOCS.map((doc) => toRssItem(doc, "Publikace")),
+    ...ALL_DOCS.map((doc) =>
+      toRssItem(
+        doc.sitemapHub === "vyzkum" && doc.seoTitle
+          ? { ...doc, title: doc.seoTitle }
+          : doc,
+        "Publikace",
+      ),
+    ),
     ...mediaRssItems,
     ...revisionRssItems,
   ].toSorted((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));

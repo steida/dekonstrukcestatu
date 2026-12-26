@@ -974,8 +974,7 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       slug: "05-hr-mechanika-a-okrajove-pripady",
       code: "01",
       shortTitle: "Mechanika a okrajové případy",
-      title:
-        "Hall–Rabushka Flat Tax: Přesná mechanika, okrajové případy a moderní varianty",
+      title: "Přesná mechanika, okrajové případy a moderní varianty",
       seoTitle: "Hall–Rabushka 01: Mechanika a okrajové případy",
       description:
         "Design R. Halla a A. Rabushky (1981–2007), neutralita Caryho Browna, přenos ztrát s úročením, benefity, penze a srovnání s X-Tax, DBCFT a estonskou DPT.",
@@ -996,8 +995,7 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       slug: "06-hr-praxe-ve-svete-a-historie",
       code: "02",
       shortTitle: "Praxe ve světě a historie",
-      title:
-        "Hall–Rabushka Flat Tax a příbuzné daňové reformy v reálném světě: historie, data a empirické lekce",
+      title: "Praxe ve světě: historie, data a empirické lekce",
       seoTitle: "Hall–Rabushka 02: Praxe ve světě a historie",
       description:
         "Slovensko 2004, Estonsko 1994–2026, Pobaltí, britské Full Expensing, Česko 2008 a empirická literatura o investicích a administrativních nákladech.",
@@ -1019,7 +1017,7 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       code: "03",
       shortTitle: "Česko, EU a makročísla",
       title:
-        "Hall–Rabushka Flat Tax v ČR a v EU: Makroekonomické propočty (2024–2026) a právní mantinely",
+        "Česko a EU: makroekonomické propočty (2024–2026) a právní mantinely",
       seoTitle: "Hall–Rabushka 03: Česko, EU a makropropočty",
       description:
         "Makroekonomický propočet sazeb (X, Y %) pro české veřejné finance 2026, jednotná DPH, směrnice EU, OECD Pilíř 2, SZDZ, IRS Foreign Tax Credit a RUD.",
@@ -1041,7 +1039,7 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       code: "04",
       shortTitle: "Kritika a protiargumenty",
       title:
-        "Hall–Rabushka Flat Tax: Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek",
+        "Oponentní rozbor, nejsilnější verze kritiky a katalog 15 nejtvrdších námitek",
       seoTitle: "Hall–Rabushka 04: Kritika a 15 námitek",
       description:
         "Nejsilnější odborné námitky z ekonomické literatury, fiskální praxe, daňového práva i rakouské školy – 5 hlavních min a 15 nejtvrdších otázek.",
@@ -1063,7 +1061,7 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       code: "05",
       shortTitle: "DPH, obchod a 5 hacků",
       title:
-        "Hall–Rabushka, DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
+        "DPH a mezinárodní obchod: Feldstein–Krugmanův test a 5 „hacků“ na DPH",
       seoTitle: "Hall–Rabushka 05: DPH, obchod a 5 hacků",
       description:
         "Feldstein–Krugmanův test (Alza vs. Amazon, Škoda Auto), japonská lekce a audit 5 „hacků“: proč v EU projde jednotná DPH (od 15 %) s hotovostním režimem.",
