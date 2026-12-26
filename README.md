@@ -55,7 +55,7 @@ Přehledové a speciální stránky (úvod, `/novinky`, `/publikace`, `/blog`, `
 
 ## Lokální vývoj a ověření
 
-Požadavky: **Node.js 26** a **pnpm** (`packageManager`: `pnpm@11.27.1`).
+Požadavky: **Node.js 26** a **pnpm** (`packageManager`: `pnpm@12.31.0`).
 
 ```bash
 pnpm install       # instalace závislostí
