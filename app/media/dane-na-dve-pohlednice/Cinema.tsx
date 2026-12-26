@@ -740,6 +740,7 @@ export function Cinema({
             <Image
               unoptimized
               loading="eager"
+              decoding="sync"
               width={1600}
               height={800}
               src={assetsBaseUrl + "/cover.webp"}

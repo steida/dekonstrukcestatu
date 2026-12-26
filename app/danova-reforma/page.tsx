@@ -101,6 +101,7 @@ export default async function DanovaReformaPage() {
             width={1600}
             height={640}
             loading="eager"
+            decoding="sync"
             fetchPriority="high"
             {...stylex.props(styles.bannerImage)}
           />

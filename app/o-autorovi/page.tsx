@@ -209,6 +209,7 @@ export default function OAutoroviPage() {
                 width={1200}
                 height={900}
                 loading="eager"
+                decoding="sync"
                 {...stylex.props(styles.portraitImage)}
               />
             </div>

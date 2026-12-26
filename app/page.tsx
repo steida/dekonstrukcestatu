@@ -103,7 +103,7 @@ export default function HomePage() {
                 alt="Daniel Steigerwald – zakladatel think-tanku Dekonstrukce státu"
                 width={544}
                 height={340}
-                loading="lazy"
+                decoding="sync"
                 {...stylex.props(hero.image)}
               />
             </picture>
@@ -119,7 +119,7 @@ export default function HomePage() {
                 aria-hidden="true"
                 width={544}
                 height={340}
-                loading="lazy"
+                decoding="sync"
                 {...stylex.props(hero.image)}
               />
             </picture>
@@ -142,7 +142,7 @@ export default function HomePage() {
                 alt=""
                 width={320}
                 height={160}
-                loading="lazy"
+                decoding="sync"
                 {...stylex.props(hero.image)}
               />
             </picture>
@@ -156,7 +156,7 @@ export default function HomePage() {
                 alt=""
                 width={320}
                 height={160}
-                loading="lazy"
+                decoding="sync"
                 {...stylex.props(hero.image)}
               />
             </picture>
@@ -335,6 +335,7 @@ export default function HomePage() {
                 width={1600}
                 height={640}
                 loading="eager"
+                decoding="sync"
                 {...stylex.props(card.bannerImage)}
               />
             </a>
