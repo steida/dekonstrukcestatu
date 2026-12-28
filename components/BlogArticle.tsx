@@ -1,6 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { Fragment, type ReactNode } from "react";
-import type { DiagramSpec } from "@/lib/diagram-specs";
+import type { ArticleMarker } from "@/lib/article-markers";
+import type { DiagramId, DiagramSpec } from "@/lib/diagram-specs";
 import { splitArticleSegments } from "@/lib/diagrams";
 import { getDocFilePath, type DocMeta } from "@/lib/documents";
 import { renderMarkdownFile } from "@/lib/markdown";
@@ -14,8 +15,8 @@ import { TableOfContents } from "./TableOfContents";
 import { layout } from "@/styles/layout";
 import { prose } from "@/styles/prose";
 
-const NO_DIAGRAMS: Record<string, DiagramSpec> = {};
-const NO_EXTRAS: Readonly<Record<string, ReactNode>> = {};
+const NO_DIAGRAMS: Partial<Record<DiagramId, DiagramSpec>> = {};
+const NO_EXTRAS: Partial<Record<ArticleMarker, ReactNode>> = {};
 
 /** A stand-alone article of the blog, rendered from its Markdown file. */
 export async function BlogArticle({
@@ -36,9 +37,9 @@ export async function BlogArticle({
   /** Artwork above the title. */
   hero?: ReactNode;
   /** Drawings by their markers in the Markdown, such as `<!-- DIAGRAM_SCHODY -->`. */
-  diagrams?: Record<string, DiagramSpec>;
+  diagrams?: Partial<Record<DiagramId, DiagramSpec>>;
   /** Anything else by its marker. */
-  extras?: Readonly<Record<string, ReactNode>>;
+  extras?: Partial<Record<ArticleMarker, ReactNode>>;
 }) {
   const docFilePath = getDocFilePath(doc.url);
   const { html, toc, wordCount, readingMinutes } = await renderMarkdownFile(
@@ -48,7 +49,11 @@ export async function BlogArticle({
       essay,
     },
   );
-  const segments = splitArticleSegments(html, diagrams, Object.keys(extras));
+  const segments = splitArticleSegments(
+    html,
+    diagrams,
+    Object.keys(extras) as ArticleMarker[],
+  );
 
   return (
     <div {...stylex.props(layout.page)}>

@@ -206,7 +206,7 @@ Tak, a teď konečně můžeme řešit konkrétní čísla.
 
 ### Pětadvacet oko bere
 
-Když jsem přemýšlel, jak _Daně na dvě pohlednice_ ukázat na konkrétních číslech, která by zhruba odpovídala dnešnímu výběru daní, lámal jsem si hlavu tím, kde začít. _Dekonstrukce státu_ nemá lidem říkat, jak moc či málo má stát chudým pomáhat – jen navrhuje nejjednodušší a nejspravedlivější možnou daň, kterou si voliči (skrze politiky) nastaví podle vlastních preferencí od levice po pravici pomocí **X** a **Y**. Nějaká konkrétní čísla ale pro představu potřebujeme – a potřebujeme jich **víc než jen dvě**.
+Když jsem přemýšlel, jak _Daně na dvě pohlednice_ ukázat na konkrétních číslech, která by zhruba odpovídala dnešnímu výběru daní, lámal jsem si hlavu tím, kde začít. _Dekonstrukce státu_ nemá lidem říkat, jak moc či málo má stát chudým pomáhat – jen navrhuje nejjednodušší a nejspravedlivější možnou daň, kterou si voliči nastaví podle vlastních preferencí od levice po pravici pomocí **X** a **Y**. Nějaká konkrétní čísla ale pro představu potřebujeme – a potřebujeme jich **víc než jen dvě**.
 
 V čistém modelu dvou pohlednic jsem záměrně – pro jednoduchost, a také proto, abych ukázal skutečnou daň státu – započítal DPH i spotřební daně do jediné sazby **Y**. Jenže v Evropské unii ani jedno bohužel zrušit nelze, takže potřebujeme **třetí číslo** – jednotnou DPH. Snížené sazby do ní nepatří: plošně zvýhodňují i bohaté a místo adresné pomoci jen otevírají dveře lobbistům – když chce stát pomoct lidem bez peněz, má jim pomoct napřímo, ne přes pokřivenou DPH.
 

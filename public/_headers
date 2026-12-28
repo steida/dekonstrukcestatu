@@ -34,6 +34,12 @@
   ! Content-Type
   Content-Type: application/rss+xml; charset=utf-8
 
+# Self-hosted WebVTT subtitles (same-origin, versioned in Git, not indexed).
+/subtitles/*
+  ! Content-Type
+  Content-Type: text/vtt; charset=utf-8
+  X-Robots-Tag: noindex
+
 # Next.js puts a content hash in these paths.
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable

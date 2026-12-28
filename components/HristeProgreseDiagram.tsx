@@ -10,6 +10,7 @@ import {
 } from "@/lib/progression";
 import { Cz } from "./Cz";
 import { DiagramNotes } from "./DiagramNotes";
+import { DiagramPresets } from "./DiagramPresets";
 import {
   Bead,
   DiagramRules,
@@ -19,8 +20,7 @@ import {
   ZeroFloor,
 } from "./ProgressionPlot";
 import { useProgressionCurve } from "./useProgressionCurve";
-import { selected } from "@/styles/button";
-import { figure } from "@/styles/figure";
+import { figure, slider } from "@/styles/figure";
 import { layout } from "@/styles/layout";
 import { text } from "@/styles/text";
 import { colors, fonts, media, supports } from "@/styles/tokens.stylex";
@@ -28,6 +28,9 @@ import { colors, fonts, media, supports } from "@/styles/tokens.stylex";
 const NARROW_SLIDER = "@container (inline-size < 21.5rem)";
 
 const styles = stylex.create({
+  presetButton: {
+    padding: { default: "0.32rem 0.28rem", [media.sm]: "0.3rem 0.6rem" },
+  },
   // Browsers without calc-size() reserve whole rows here instead of `figure.controls` snapping.
   controls: {
     minHeight: {
@@ -51,21 +54,6 @@ const styles = stylex.create({
     gap: { default: "0.35rem", [media.sm]: "0.45rem" },
     marginBottom: { default: "0.35rem", [media.sm]: "0.45rem" },
   },
-  slider: {
-    containerType: "inline-size",
-    display: "flex",
-    flexDirection: "column",
-    gap: { default: "0.25rem", [media.sm]: "0.35rem" },
-    minWidth: 0,
-    padding: {
-      default: "0.42rem 0.5rem 0.45rem",
-      [media.sm]: "0.5rem 0.65rem 0.55rem",
-    },
-    borderWidth: "1.5px",
-    borderStyle: "solid",
-    borderColor: colors["--border-strong"],
-    background: colors["--surface-elevated"],
-  },
   sliderHead: {
     display: "flex",
     flexDirection: { default: null, [NARROW_SLIDER]: "column" },
@@ -74,75 +62,8 @@ const styles = stylex.create({
     justifyContent: "space-between",
     gap: { default: "0.15rem 0.5rem", [NARROW_SLIDER]: "0.1rem" },
   },
-  sliderLabel: {
-    fontFamily: fonts["--font-mono"],
-    fontSize: fonts["--ds-step--2"],
-    fontWeight: 700,
-    letterSpacing: "0.04em",
-    textTransform: "uppercase",
-    lineHeight: 1.25,
-    color: colors["--ink-muted"],
-  },
   sliderValue: {
-    fontFamily: fonts["--font-mono"],
-    fontSize: fonts["--ds-step--2"],
-    fontWeight: 700,
-    lineHeight: 1.25,
-    color: colors["--b-blue"],
     whiteSpace: "nowrap",
-    fontVariantNumeric: "tabular-nums",
-  },
-  sliderBounds: {
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-    gap: "0.5rem",
-    fontFamily: fonts["--font-mono"],
-    fontSize: fonts["--ds-step--2"],
-    lineHeight: 1.2,
-    color: colors["--ink-faint"],
-  },
-  presets: {
-    maxWidth: "100%",
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: "0.4rem",
-  },
-  preset: {
-    flex: { default: null, [media.belowSm]: "1 1 auto" },
-    padding: { default: "0.32rem 0.28rem", [media.sm]: "0.3rem 0.6rem" },
-    borderWidth: "1.5px",
-    borderStyle: "solid",
-    background: colors["--surface-elevated"],
-    fontFamily: fonts["--font-mono"],
-    fontSize: fonts["--ds-step--2"],
-    fontWeight: 600,
-    lineHeight: 1.25,
-    textAlign: "center",
-    cursor: "pointer",
-    transition:
-      "border-color 160ms ease, background-color 160ms ease, color 160ms ease",
-  },
-  presetIdle: {
-    borderColor: {
-      default: colors["--border-strong"],
-      ":active": colors["--b-blue"],
-      [media.hover]: {
-        ":hover": colors["--ink"],
-        ":active": colors["--b-blue"],
-      },
-    },
-    backgroundColor: { default: null, ":active": colors["--b-blue-tint"] },
-    color: { default: colors["--ink"], ":active": colors["--b-blue"] },
-  },
-  presetActive: {
-    borderColor: {
-      default: colors["--b-blue"],
-      [media.forcedColors]: "Highlight",
-    },
-    background: colors["--surface"],
-    color: colors["--b-blue"],
   },
 });
 
@@ -348,12 +269,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
         {...stylex.props(layout.narrow, figure.controls, styles.controls)}
       >
         <div {...stylex.props(styles.sliders)}>
-          <div data-grid="diagram-slider" {...stylex.props(styles.slider)}>
+          <div data-grid="diagram-slider" {...stylex.props(slider.card)}>
             <div {...stylex.props(styles.sliderHead)}>
-              <label htmlFor={rangeXId} {...stylex.props(styles.sliderLabel)}>
+              <label htmlFor={rangeXId} {...stylex.props(slider.label)}>
                 <Cz>{"Nezdanitelné minimum\u00A0X"}</Cz>
               </label>
-              <span {...stylex.props(styles.sliderValue)}>
+              <span {...stylex.props(slider.value, styles.sliderValue)}>
                 {fmtXValue(targetParams.xYear)}
               </span>
             </div>
@@ -370,18 +291,18 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               onChange={(e) => handleRange({ xYear: Number(e.target.value) })}
               aria-valuetext={fmtXValue(targetParams.xYear)}
             />
-            <div {...stylex.props(styles.sliderBounds)} aria-hidden="true">
+            <div {...stylex.props(slider.bounds)} aria-hidden="true">
               <span>0 Kč</span>
               <span>400 tis. Kč</span>
             </div>
           </div>
 
-          <div data-grid="diagram-slider" {...stylex.props(styles.slider)}>
+          <div data-grid="diagram-slider" {...stylex.props(slider.card)}>
             <div {...stylex.props(styles.sliderHead)}>
-              <label htmlFor={rangeYId} {...stylex.props(styles.sliderLabel)}>
+              <label htmlFor={rangeYId} {...stylex.props(slider.label)}>
                 Y
               </label>
-              <span {...stylex.props(styles.sliderValue)}>
+              <span {...stylex.props(slider.value, styles.sliderValue)}>
                 {targetParams.yRate} %
               </span>
             </div>
@@ -398,41 +319,25 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               onChange={(e) => handleRange({ yRate: Number(e.target.value) })}
               aria-valuetext={`${targetParams.yRate} procent`}
             />
-            <div {...stylex.props(styles.sliderBounds)} aria-hidden="true">
+            <div {...stylex.props(slider.bounds)} aria-hidden="true">
               <span>10 %</span>
               <span>60 %</span>
             </div>
           </div>
         </div>
 
-        <div
-          {...stylex.props(styles.presets)}
-          role="group"
-          aria-label="Rychlé příklady"
-        >
-          {PRESETS.map((preset) => {
-            const isActive =
+        <DiagramPresets
+          name={{ label: "Rychlé příklady" }}
+          buttonStyle={styles.presetButton}
+          presets={PRESETS.map((preset) => ({
+            key: preset.key,
+            label: preset.label,
+            isActive:
               targetParams.xYear === preset.xYear &&
-              targetParams.yRate === preset.yRate;
-            return (
-              <button
-                key={preset.key}
-                type="button"
-                aria-pressed={isActive}
-                data-grid="diagram-preset"
-                {...stylex.props(
-                  styles.preset,
-                  isActive
-                    ? [selected.ring, selected.underline, styles.presetActive]
-                    : styles.presetIdle,
-                )}
-                onClick={() => applyPreset(preset)}
-              >
-                <Cz>{preset.label}</Cz>
-              </button>
-            );
-          })}
-        </div>
+              targetParams.yRate === preset.yRate,
+            onSelect: () => applyPreset(preset),
+          }))}
+        />
       </div>
 
       <div data-grid="figure__frame" {...stylex.props(figure.frame)}>

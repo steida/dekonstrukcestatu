@@ -263,8 +263,10 @@ export const MACRO_2026 = {
   steadyStateSeniorSafetyNetMld: mld(50.0),
 } as const;
 
+const MIN_WAGE_MONTHLY = 22_400;
+
 export const LAW_2026 = {
-  minWageMonthly: czkM(22_400),
+  minWageMonthly: czkM(MIN_WAGE_MONTHLY),
   /** Rozhodný příjem pro zaměstnání malého rozsahu (§ 6 a § 7 zák. č. 187/2006 Sb., § 3 odst. 1 písm. b) zák. č. 589/1992 Sb., 2026 = 4 500 Kč/měs.; pod limitem se neodvádí SP zaměstnance ani zaměstnavatele). */
   smallScopeThresholdMonthly: czkM(4_500),
   /** Zákonná průměrná mzda pro rok 2026 dle NV č. 365/2025 Sb. (skutečná ČSÚ Q1–Q3 2026: 50 383 Kč). */
@@ -290,7 +292,7 @@ export const LAW_2026 = {
   citRate: rate(0.21),
   dividendWhtRate: rate(0.15),
   /** Minimální měsíční zdravotní odvod (OBZP / min. mzda: 13,5 % × 22 400 = 3 024 Kč). */
-  minZpMonthly: czkM(22_400 * 0.135),
+  minZpMonthly: czkM(MIN_WAGE_MONTHLY * 0.135),
   osvcPausalBands: {
     1: {
       dpfo: czkM(100),
@@ -319,7 +321,7 @@ export const LAW_2026 = {
   osvcZpRate: rate(0.135),
   osvcMinZpMonthly: czkM(3_306),
   /** Roční limit osvobození pravidelně vyplácených důchodů od DPFO dle § 4 odst. 1 písm. g) ZDP (36× minimální mzda = 806 400 Kč/rok, tj. 67 200 Kč/měs.). */
-  pensionExemptYearly: czkY(36 * 22_400),
+  pensionExemptYearly: czkY(36 * MIN_WAGE_MONTHLY),
   /** Průměrný sólo starobní důchod dle ČSSZ k VI/2026 (21 803 Kč; srovnání se zářím 2026: 21 814 Kč → při 27 894 Kč / −69 Kč po DPH vychází červnová kotva mírně konzervativněji). */
   pensionAvgOldAgeMonthly: czkM(21_803),
   /** Referenční vlastní spoření na stáří v cílovém stavu (10 % hrubé mzdy do stropu SP). */
@@ -465,7 +467,7 @@ export const CANONICAL_HOUSEHOLDS: readonly HouseholdProfile[] = [
     label: "Skladník · minimální mzda",
     shortNote: "22 400 Kč hrubého, bez dětí",
     group: "employee",
-    grossMonthlyList: [22_400],
+    grossMonthlyList: [LAW_2026.minWageMonthly],
     children: 0,
   },
   {

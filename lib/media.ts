@@ -24,6 +24,7 @@ import {
   Bcp47Lang,
   HttpsUrl,
   IsoTimestamp,
+  NewsHref,
   NonEmptyTrimmedString160,
   NonEmptyTrimmedString300,
   PlainDateIso,
@@ -31,6 +32,7 @@ import {
   Slug,
   parseOrThrow,
 } from "./types.ts";
+import { BITCOINOVY_MAXIMALISMUS_30S_PATH } from "./videos.ts";
 
 export const UpcomingTalk = object({
   id: Slug,
@@ -58,7 +60,11 @@ export const UPCOMING_TALKS: readonly UpcomingTalk[] = parseOrThrow(
 
 export const MediaExtra = object({
   label: NonEmptyTrimmedString100,
-  href: HttpsUrl,
+  href: NewsHref,
+  /** Přístupný název pro čtečky obrazovky, když viditelný text záměrně nedopovídá cíl. */
+  ariaLabel: optional(NonEmptyTrimmedString160),
+  /** Vizuálně splyne s okolním textem poznámky; odkaz se projeví až při najetí myší. */
+  subtle: optional(Boolean),
 });
 export type MediaExtra = typeof MediaExtra.Output;
 
@@ -189,6 +195,14 @@ export const CURATED_MEDIA: readonly MediaEntry[] = parseOrThrow(
       title: "Slabiny a rizika bitcoinu",
       href: "https://www.youtube.com/watch?v=45ympdflZjI",
       note: "Kritický pohled na limity a rizika Bitcoinu.",
+      extras: [
+        {
+          label: "A ještě kritičtější o…",
+          ariaLabel: "A ještě kritičtější o kryptoměnách – 30sekundové video",
+          href: BITCOINOVY_MAXIMALISMUS_30S_PATH,
+          subtle: true,
+        },
+      ],
     },
     {
       outlet: "Letní škola Občanského institutu",

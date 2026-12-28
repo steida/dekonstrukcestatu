@@ -79,19 +79,19 @@ export default function PublikacePage() {
         >
           {taxArticles.map((doc) => (
             <article key={doc.url} {...stylex.props(list.streamItem)}>
-              <h3 {...stylex.props(text.h3, list.streamItemH3)}>
+              <h3 {...stylex.props(text.h3)}>
                 <a href={doc.url} {...stylex.props(link.title)}>
                   {doc.title}
                 </a>
               </h3>
-              <p {...stylex.props(text.body, list.streamItemBody)}>
+              <p {...stylex.props(text.body, list.streamItemNote)}>
                 {doc.description}
               </p>
             </article>
           ))}
 
           <div {...stylex.props(list.streamItem)}>
-            <h3 {...stylex.props(text.h3, list.streamItemH3)}>
+            <h3 {...stylex.props(text.h3)}>
               <a href="/danova-reforma/vyzkum" {...stylex.props(link.title)}>
                 Výzkum Hall–Rabushka (studie 01–
                 {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
@@ -142,12 +142,12 @@ export default function PublikacePage() {
           {...stylex.props(list.stream, list.streamNoTop, list.streamPlainEnd)}
         >
           <article {...stylex.props(list.streamItem)}>
-            <h3 {...stylex.props(text.h3, list.streamItemH3)}>
+            <h3 {...stylex.props(text.h3)}>
               <a href="/manifest" {...stylex.props(link.title)}>
                 Manifest dekonstrukce státu
               </a>
             </h3>
-            <p {...stylex.props(text.body, list.streamItemBody)}>
+            <p {...stylex.props(text.body, list.streamItemNote)}>
               Základní text o složitosti státu a rozdělení agend do menších
               částí vlastněných občany, včetně odpovědí na nejčastější námitky v
               listárně. Původní návrh brzy aktualizuji.
@@ -162,10 +162,10 @@ export default function PublikacePage() {
 
         <ul {...stylex.props(list.stream, list.streamNoTop)}>
           <li {...stylex.props(list.streamItem)}>
-            <h3 {...stylex.props(text.h3, list.streamItemH3)}>
+            <h3 {...stylex.props(text.h3)}>
               Svobodné obce bez RUD a daně z nemovitostí
             </h3>
-            <p {...stylex.props(text.body, list.streamItemBody)}>
+            <p {...stylex.props(text.body, list.streamItemNote)}>
               Dvě pohlednice + vlastní obecní sazba{" "}
               <code {...stylex.props(text.mono)}>Y_obec</code> bez
               přerozdělovacích dotací.
@@ -173,10 +173,8 @@ export default function PublikacePage() {
           </li>
 
           <li {...stylex.props(list.streamItem)}>
-            <h3 {...stylex.props(text.h3, list.streamItemH3)}>
-              Asignační daně
-            </h3>
-            <p {...stylex.props(text.body, list.streamItemBody)}>
+            <h3 {...stylex.props(text.h3)}>Asignační daně</h3>
+            <p {...stylex.props(text.body, list.streamItemNote)}>
               <em>
                 „Co kdybychom lidem dali na výběr, jestli 10 % jejich daní půjde
                 na dotace, nebo na důchody?“
@@ -186,20 +184,20 @@ export default function PublikacePage() {
           </li>
 
           <li {...stylex.props(list.streamItem)}>
-            <h3 {...stylex.props(text.h3, list.streamItemH3)}>
+            <h3 {...stylex.props(text.h3)}>
               Financování politických stran přímo voliči
             </h3>
-            <p {...stylex.props(text.body, list.streamItemBody)}>
+            <p {...stylex.props(text.body, list.streamItemNote)}>
               Státní příspěvek nedostávají strany, ale voliči – kdo chce, dá ho
               své straně; kdo nevolí, peníze si nechá.
             </p>
           </li>
 
           <li {...stylex.props(list.streamItem)}>
-            <h3 {...stylex.props(text.h3, list.streamItemH3)}>
+            <h3 {...stylex.props(text.h3)}>
               Manifest v2 &amp; jeho implementace
             </h3>
-            <p {...stylex.props(text.body, list.streamItemBody)}>
+            <p {...stylex.props(text.body, list.streamItemNote)}>
               Aktualizace původního návrhu a rozpracování otevřených bodů.
             </p>
           </li>

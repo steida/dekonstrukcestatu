@@ -13,6 +13,10 @@ import { text } from "@/styles/text";
 import { fonts } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({
+  // In the reading measure these titles would break badly and leave the row half empty.
+  studyTitle: {
+    maxWidth: "none",
+  },
   studyCode: { fontSize: fonts["--ds-step-2"] },
 });
 
@@ -66,12 +70,18 @@ export default function VyzkumIndexPage() {
               {study.code}
             </div>
             <article {...stylex.props(list.numberedItemBody)}>
-              <h2 {...stylex.props(text.h2)}>
+              <h2 {...stylex.props(text.h2, styles.studyTitle)}>
                 <a href={study.url} {...stylex.props(link.title)}>
                   <Cz>{study.title}</Cz>
                 </a>
               </h2>
-              <p {...stylex.props(text.body, list.numberedItemText)}>
+              <p
+                {...stylex.props(
+                  text.body,
+                  list.numberedItemText,
+                  list.streamItemNote,
+                )}
+              >
                 <Cz>{study.description}</Cz>
               </p>
               <div {...stylex.props(list.streamLinks)}>

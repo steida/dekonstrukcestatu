@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { findArticleMarkers } from "../lib/article-markers.ts";
+import { BLOG_FEED } from "../lib/blog-feed.ts";
 import { CINEMA_PATH } from "../lib/cinema.ts";
 import {
   ALL_DOCS,
@@ -8,6 +10,7 @@ import {
   SITE_URL,
   STATIC_SITE_PAGES,
 } from "../lib/documents.ts";
+import { DOPLNENI_COUNT } from "../lib/doplneni.ts";
 import { IMPLEMENTACE_CONTENT } from "../lib/implementace-content.ts";
 import { CURATED_MEDIA } from "../lib/media.ts";
 import { getNewsFeed, SITE_LAUNCH_END_DATE } from "../lib/news.ts";
@@ -31,6 +34,8 @@ import {
   parseConfigFromQuery,
   runTaxReformCalculator,
 } from "../lib/tax-reform-model/index.ts";
+import { toIsoTimestamp } from "../lib/types.ts";
+import { ALL_VIDEOS_BY_ID, videoSubtitlePath } from "../lib/videos.ts";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -44,6 +49,22 @@ const EXPECTED_HTML_FILES = [
   ...STATIC_SITE_PAGES.map((page) => urlToHtmlRel(page.url)),
   ...ALL_DOCS.map((doc) => urlToHtmlRel(doc.url)),
 ];
+
+/** Local OG images only, the video pages keep theirs on the media host. */
+const EXPECTED_OG_IMAGES = new Set(
+  [...STATIC_SITE_PAGES, ...ALL_DOCS]
+    .map((page) => page.ogImage)
+    .filter((image) => image?.startsWith("/"))
+    .map((image) => image.slice(1)),
+);
+
+/** Local same-origin WebVTT subtitles referenced by lib/videos.ts. */
+const EXPECTED_SUBTITLE_FILES = Object.values(ALL_VIDEOS_BY_ID).flatMap(
+  (video) =>
+    [video.captionTrack, ...(video.extraTracks ?? [])].map((track) =>
+      videoSubtitlePath(video.slug, track.file).slice(1),
+    ),
+);
 
 function normalizeUrl(url) {
   return url.replace(/\/+$/, "");
@@ -85,23 +106,8 @@ const EXPECTED_FILES = [
   "rss.xml",
   "llms.txt",
   "llms-full.txt",
-  "images/og-default.png",
-  "images/og-pitva-paq.png",
-  "images/og-audit-chytrejsi-dane.png",
-  "images/og-danova-reforma.png",
-  "images/og-doplneni.png",
-  "images/og-implementace.png",
-  "images/og-o-autorovi.png",
-  "images/og-srovnani-reforem.png",
-  "images/og-irozhlas-prokop.png",
-  "images/og-danovy-raj-evropy.png",
-  "images/og-svarcsystem.png",
-  "images/og-dane-typografie-a-maly-princ.png",
-  "images/og-milionarska-dan-chudym-nepomaha-co-tedy.png",
-  "images/og-spravedlive-dane.png",
-  "images/og-proc-stat-dani-uz-zdanene.png",
-  "images/og-filmove-pobidky-musk-a-panek.png",
-  "images/og-podpora.png",
+  ...EXPECTED_OG_IMAGES,
+  ...EXPECTED_SUBTITLE_FILES,
   "images/logo.png",
   "images/rss-icon-144.png",
   "images/danova-reforma-header.webp",
@@ -479,6 +485,13 @@ for (const filePath of htmlFiles) {
   const rel = path.relative(OUT_DIR, filePath);
   const content = htmlContents.get(filePath);
 
+  const contentWithoutSvgAndScript = content
+    .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi, "");
+  for (const marker of findArticleMarkers(contentWithoutSvgAndScript)) {
+    errors.push(`Unreplaced article marker "${marker}" leaked into out/${rel}`);
+  }
+
   // 3a. Internal href="/..." and same-page href="#..." links + fragment verification
   const hrefRegex = /\bhref="((?:\/|#)[^"]*)"/g;
   let match;
@@ -802,16 +815,21 @@ if (fs.existsSync(pitvaPath)) {
   }
 }
 
-// 6. Verify Doplnění #1–#10 anchors in doplneni.html
+// 6. Verify the anchor of every Doplnění in doplneni.html
 const doplneniPath = path.join(OUT_DIR, "danova-reforma/doplneni.html");
 if (fs.existsSync(doplneniPath)) {
   const doplneni = htmlContents.get(doplneniPath);
-  for (let n = 1; n <= 10; n++) {
+  for (let n = 1; n <= DOPLNENI_COUNT; n++) {
     if (!doplneni.includes(`id="${n}"`) || !doplneni.includes(`href="#${n}"`)) {
       errors.push(
         `Missing Doplnění #${n} anchor/link in out/danova-reforma/doplneni.html`,
       );
     }
+  }
+  if (htmlIds.get(doplneniPath).has(String(DOPLNENI_COUNT + 1))) {
+    errors.push(
+      `Doplnění #${DOPLNENI_COUNT + 1} exists, raise DOPLNENI_COUNT in lib/doplneni.ts`,
+    );
   }
 }
 
@@ -907,6 +925,23 @@ const trackedContentEntries = [
 const trackedContentUrls = new Set(
   trackedContentEntries.map((entry) => entry.url),
 );
+
+for (const [index, { doc }] of BLOG_FEED.entries()) {
+  if (index > 0) {
+    const prevDoc = BLOG_FEED[index - 1].doc;
+    const currentTs = Date.parse(
+      toIsoTimestamp(doc.publishedTime ?? doc.isoDate),
+    );
+    const prevTs = Date.parse(
+      toIsoTimestamp(prevDoc.publishedTime ?? prevDoc.isoDate),
+    );
+    if (currentTs > prevTs) {
+      errors.push(
+        `Blog out of newest-first order at "${doc.url}" (${doc.publishedTime ?? doc.isoDate} > ${prevDoc.publishedTime ?? prevDoc.isoDate}), move it up in ALL_DOCS in lib/documents.ts`,
+      );
+    }
+  }
+}
 
 const novinkyHtmlPath = path.join(OUT_DIR, "novinky.html");
 const novinkyIds = htmlIds.get(novinkyHtmlPath);
@@ -1202,11 +1237,6 @@ if (fs.existsSync(llmsFullPath)) {
     }
   }
 
-  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(llmsFullNoCode)) {
-    errors.push(
-      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker leaked into out/llms-full.txt`,
-    );
-  }
   if (/<!--[\s\S]*?-->/.test(llmsFullNoCode)) {
     errors.push(`Raw HTML comment leaked into out/llms-full.txt`);
   }
@@ -1267,7 +1297,10 @@ if (fs.existsSync(llmsFullPath)) {
       `Missing /danova-reforma/implementace section in out/llms-full.txt`,
     );
   } else if (fs.existsSync(implementaceHtmlPath) && implementaceMeta) {
-    const htmlPlain = htmlToPlainText(htmlContents.get(implementaceHtmlPath));
+    // External links carry a hint for screen readers that the source text has not.
+    const htmlPlain = htmlToPlainText(
+      htmlContents.get(implementaceHtmlPath),
+    ).replaceAll(" (otevře se v novém okně)", "");
     const llmsPlain = markdownToPlainText(implementaceLlmsBlock);
     const paritySegments = [
       ["title", normalizeWhitespace(implementaceMeta.title)],
@@ -1784,9 +1817,21 @@ if (fs.existsSync(headersPath)) {
     "/robots.txt",
     "Content-Type: text/plain; charset=utf-8",
     "! X-Robots-Tag",
+    "/subtitles/*",
+    "Content-Type: text/vtt; charset=utf-8",
   ]) {
     if (!headersTxt.includes(required)) {
       errors.push(`Missing "${required}" rule in out/_headers`);
+    }
+  }
+}
+
+for (const rel of EXPECTED_SUBTITLE_FILES) {
+  const subtitlePath = path.join(OUT_DIR, rel);
+  if (fs.existsSync(subtitlePath)) {
+    const vtt = fs.readFileSync(subtitlePath, "utf8");
+    if (!vtt.startsWith("WEBVTT")) {
+      errors.push(`Subtitle file out/${rel} does not start with WEBVTT`);
     }
   }
 }
@@ -1850,41 +1895,6 @@ if (
   errors.push(
     "QR Platba SVG in out/podpora.html does not match lib/payment.ts",
   );
-}
-
-// 11. Article markers on diagram essays were all replaced and expected figures rendered
-const DIAGRAM_PAGE_EXPECTATIONS = [
-  {
-    rel: "blog/dane-typografie-a-maly-princ.html",
-    minFigures: 4,
-    desc: "hero + 3 diagrams",
-  },
-  {
-    rel: "blog/proc-stat-dani-uz-zdanene.html",
-    minFigures: 5,
-    desc: "5 diagrams",
-  },
-  {
-    rel: "blog/milionarska-dan-chudym-nepomaha-co-tedy.html",
-    minFigures: 6,
-    desc: "4 SVG + 2 interactive diagrams",
-  },
-];
-for (const { rel, minFigures, desc } of DIAGRAM_PAGE_EXPECTATIONS) {
-  const pageHtmlPath = path.join(OUT_DIR, rel);
-  if (!fs.existsSync(pageHtmlPath)) continue;
-  const pageHtml = fs.readFileSync(pageHtmlPath, "utf8");
-  if (/<!--\s*(?:GRID_TOGGLE|DIAGRAM_[A-Z0-9_]+)\s*-->/.test(pageHtml)) {
-    errors.push(
-      `Unreplaced GRID_TOGGLE / DIAGRAM_* marker comment in out/${rel}`,
-    );
-  }
-  const figureCount = (pageHtml.match(/<figure\b/g) ?? []).length;
-  if (figureCount < minFigures) {
-    errors.push(
-      `Expected ${minFigures} <figure> blocks (${desc}) in out/${rel}, found ${figureCount}`,
-    );
-  }
 }
 
 if (checkedOrgLdCount === 0 || checkedPersonLdCount === 0) {
@@ -2207,6 +2217,31 @@ const singleParentMinWage = (children, config, macro) =>
   expectInFaq(pensionId, `asi ${fmtFaqInt(pensionLossMld)} miliard`);
   expectInFaq(pensionId, `na ${fmtFaqInt(pensionNetAfter)} Kč`);
   expectInFaq(pensionId, `asi na ${Math.round(pensionRateNeededPct)} %`);
+  const safetyNetMld = MACRO_2026.steadyStateSeniorSafetyNetMld;
+  const safetyNetPct = Math.round(
+    (100 * safetyNetMld) / MACRO_2026.todayRow3OldAgePensionsMld,
+  );
+  expectInFaq(
+    "proc-duchodova-dan-k-nule",
+    `záchrannou sítí ${safetyNetMld} miliard Kč – zhruba ${safetyNetPct} % dnešních starobních důchodů`,
+  );
+  const macroStudy = readText(
+    path.join(
+      WEB_ROOT,
+      "app/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla/content.md",
+    ),
+  );
+  for (const snippet of [
+    `seniorské sítě \`${safetyNetMld} mld.\``,
+    `\`${safetyNetMld} mld.\` seniorské sítě`,
+    `záchranná síť \`${safetyNetMld} mld.\` v Řádku 1`,
+    `v Řádku 1 záchranná síť \`${safetyNetMld} mld.\``,
+    `záchrannou síť (\`${safetyNetMld} mld.\`)`,
+  ]) {
+    if (!macroStudy.includes(snippet)) {
+      errors.push(`Study 07 drifted from the model: expected "${snippet}"`);
+    }
+  }
 }
 
 // 15. Table note claim (A12: today's effective direct tax shares, independent of sliders)

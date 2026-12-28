@@ -56,7 +56,6 @@ const NewsItemFields = object({
   /** Volitelné věcné shrnutí (pro revize, přidaná média a spuštění webu). */
   summary: optional(NonEmptyTrimmedString1000),
   href: NewsHref,
-  isExternal: optional(Boolean),
   /** Zda se položka může objevit v kompaktním 3řádkovém přehledu nad Publikacemi. */
   showOnHomepage: Boolean,
   /** Volitelné číslo GitHub issue, pokud chybu nahlásil čtenář. */
@@ -200,7 +199,6 @@ export function getNewsFeed(): NewsItem[] {
         ...(item.titleLang !== undefined ? { titleLang: item.titleLang } : {}),
         ...(item.note !== undefined ? { summary: item.note } : {}),
         href: item.href,
-        isExternal: true,
         showOnHomepage: true,
       }),
     ];

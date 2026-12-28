@@ -66,19 +66,16 @@ export const list = stylex.create({
   },
   streamItemH2: {
     fontSize: fonts["--ds-step-1"],
-    maxWidth: "72ch",
   },
-  streamItemH3: {
-    maxWidth: "72ch",
-  },
-  streamItemBody: {
-    maxWidth: sizes["--ds-measure"],
+  // The one shared style of notes in streams. Keep it even when it holds a single line.
+  streamItemNote: {
+    textWrap: "balance",
   },
   newsItem: {
     display: "grid",
     gridTemplateColumns: {
       default: "minmax(0, 1fr)",
-      [media.md]: "16.5rem minmax(0, 1fr)",
+      [media.md]: `${sizes["--ds-date-col"]} minmax(0, 1fr)`,
     },
     ...ruledItem,
     columnGap: {
@@ -94,14 +91,11 @@ export const list = stylex.create({
     minWidth: 0,
   },
   newsItemTitle: {
+    maxWidth: sizes["--ds-measure"],
     textWrap: "balance",
-    maxWidth: "72ch",
     fontSize: fonts["--ds-step-0"],
     fontWeight: 500,
     color: colors["--ink"],
-  },
-  newsItemSummary: {
-    maxWidth: sizes["--ds-measure"],
   },
   numberedItem: {
     display: "grid",

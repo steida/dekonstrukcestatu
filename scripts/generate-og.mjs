@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { czechNbsp, hyphenWordParts, NBSP } from "../lib/czech-typography.ts";
 import { ALL_DOCS, SITE_URL, STATIC_SITE_PAGES } from "../lib/documents.ts";
+import { DOPLNENI_COUNT, DOPLNENI_LABEL } from "../lib/doplneni.ts";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -67,9 +68,9 @@ const CARD_OVERRIDES = {
     titleMaxWidth: 860,
   },
   "/danova-reforma/doplneni": {
-    rubric: "Daňová reforma · Doplnění #1–#10",
+    rubric: `Daňová reforma · ${DOPLNENI_LABEL}`,
     title: "Doplnění k Daním na dvě pohlednice: odpovědi na klíčové námitky",
-    kicker: "Doplnění #1 až #10 · model Hall–Rabushka (X a Y %)",
+    kicker: `Doplnění #1 až #${DOPLNENI_COUNT} · model Hall–Rabushka (X a Y %)`,
     titleFontSize: 46,
     titleMaxWidth: 880,
   },
@@ -92,11 +93,15 @@ function escapeHtml(value) {
 function formatCzechHtml(value) {
   const nbspText = czechNbsp(value).replaceAll("MF ČR", `MF${NBSP}ČR`);
   return hyphenWordParts(nbspText)
-    .map((part) =>
-      typeof part === "string"
-        ? escapeHtml(part)
-        : `<span class="nowrap">${escapeHtml(part.word)}</span>`,
-    )
+    .map((part) => {
+      if (typeof part !== "string") {
+        return `<span class="nowrap">${escapeHtml(part.word)}</span>`;
+      }
+      return escapeHtml(part).replaceAll(
+        /\d+–\d+%?/g,
+        (range) => `<span class="nowrap">${range}</span>`,
+      );
+    })
     .join("");
 }
 

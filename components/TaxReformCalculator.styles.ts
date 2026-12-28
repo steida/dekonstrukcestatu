@@ -235,9 +235,6 @@ export const section = stylex.create({
     rowGap: sizes["--v-1"],
     marginBlockStart: sizes["--v-1"],
   },
-  auditNote: {
-    maxWidth: sizes["--ds-measure"],
-  },
 });
 
 /** Colors of computed values. Use after the style of the value. */
@@ -298,6 +295,7 @@ export const guide = stylex.create({
     background: colors["--surface"],
   },
   scenariosIntro: {
+    maxWidth: sizes["--ds-measure"],
     marginBlockStart: "0.25rlh",
     fontSize: fonts["--ds-step--2"],
     lineHeight: 1.45,
@@ -1201,6 +1199,7 @@ export const personal = stylex.create({
     scrollMarginTop: "var(--calc-dock-h)",
   },
   note: {
+    maxWidth: sizes["--ds-measure"],
     marginBlockStart: sizes["--v-1"],
     ...smallText,
     color: colors["--ink-muted"],

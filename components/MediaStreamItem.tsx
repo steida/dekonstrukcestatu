@@ -2,6 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { ExternalLink } from "@/components/ExternalLink";
 import { Cz } from "./Cz";
+import { SiteLink } from "./SiteLink";
 import type { MediaEntry } from "@/lib/media";
 import { link } from "@/styles/link";
 import { list } from "@/styles/list";
@@ -48,7 +49,7 @@ export const MediaStreamItem: FC<MediaStreamItemProps> = ({
           </ExternalLink>
         </Heading>
         {(note || extras.length > 0) && (
-          <p {...stylex.props(text.body, list.streamItemBody)}>
+          <p {...stylex.props(text.body)}>
             {note && <Cz>{note}</Cz>}
             {extras.length > 0 && (
               <>
@@ -56,9 +57,13 @@ export const MediaStreamItem: FC<MediaStreamItemProps> = ({
                 {extras.map((extra, idx) => (
                   <span key={extra.href}>
                     {idx > 0 && " · "}
-                    <ExternalLink href={extra.href} style={link.base}>
+                    <SiteLink
+                      href={extra.href}
+                      ariaLabel={extra.ariaLabel}
+                      style={extra.subtle ? link.title : [link.base, link.ink]}
+                    >
                       <Cz>{extra.label}</Cz>
-                    </ExternalLink>
+                    </SiteLink>
                   </span>
                 ))}
               </>

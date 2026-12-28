@@ -64,14 +64,19 @@ const SCENARIOS: readonly ScenarioState[] = [
 ];
 
 // Plot geometry (viewBox 1600×640, matching Graf 1 & 2 Bauhaus broadsheet)
-const LC_MAX = 1_138_575.3; // 1 mil. CZK gross (2026)
+// Monthly labor cost at the marked gross wages of 2026
+const LC_MIN = 29_971.2;
+const LC_AVG = 65_517.8;
+const LC_THRESH_23 = 196_553.5;
+const LC_CAP_SP = 262_071.4;
+const LC_MAX = 1_138_575.3; // 1 mil. CZK gross
 
 const PLOT = createProgressionPlot({
   y0: 510,
   maxIncome: LC_MAX,
   logShift: 50_000,
   periodsPerYear: 12,
-  incomes: [29_971.2, 65_517.8, 196_553.5, 262_071.4, 593_575.3],
+  incomes: [LC_MIN, LC_AVG, LC_THRESH_23, LC_CAP_SP, 593_575.3],
 });
 const { x0: X0, x1: X1, y0: Y0, yTop: Y_TOP, sx, sy, pctOf } = PLOT;
 
@@ -131,15 +136,20 @@ function flipOpacity(drop: number): number {
 
 const LANDMARKS = [
   {
-    lc: 29_971.2,
+    lc: LC_MIN,
     tick: "30 tis.",
     sub: "min. mzda",
     anchor: "middle" as const,
   },
-  { lc: 65_517.8, tick: "65,5 tis.", sub: "průměr", anchor: "middle" as const },
-  { lc: 196_553.5, tick: "197 tis.", sub: "práh 23 %", anchor: "end" as const },
+  { lc: LC_AVG, tick: "65,5 tis.", sub: "průměr", anchor: "middle" as const },
   {
-    lc: 262_071.4,
+    lc: LC_THRESH_23,
+    tick: "197 tis.",
+    sub: "práh 23 %",
+    anchor: "end" as const,
+  },
+  {
+    lc: LC_CAP_SP,
     tick: "262 tis.",
     sub: "strop SP",
     anchor: "middle" as const,
@@ -197,14 +207,14 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
   const liveHeadlineY = `Y = ${fmtPct(animParams.yRate)}`;
 
   const hr0 = pctOf(0, animParams);
-  const hrMin = pctOf(29_971.2, animParams);
-  const hrAvg = pctOf(65_517.8, animParams);
-  const hrCap = pctOf(262_071.4, animParams);
+  const hrMin = pctOf(LC_MIN, animParams);
+  const hrAvg = pctOf(LC_AVG, animParams);
+  const hrCap = pctOf(LC_CAP_SP, animParams);
   const hr1M = pctOf(LC_MAX, animParams);
 
   // Target scenario values for screen-reader live announcement (1 announcement per switch)
-  const activeMin = pctOf(29_971.2, active);
-  const activeAvg = pctOf(65_517.8, active);
+  const activeMin = pctOf(LC_MIN, active);
+  const activeAvg = pctOf(LC_AVG, active);
   const active1M = pctOf(LC_MAX, active);
 
   const yMin = sy(hrMin);
@@ -220,18 +230,18 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
   // Smoothly place Blue Min label centered above dot in Žádná & Jako dnes (yMin <= 311), below-right in Velká (yMin ~412)
   const minDropT = Math.max(0, Math.min(1, (yMin - 318) / 22));
   const minDrop = minDropT * minDropT * (3 - 2 * minDropT);
-  const minLabelX = r2(sx(29_971.2) + 48 * minDrop);
+  const minLabelX = r2(sx(LC_MIN) + 48 * minDrop);
   const minLabelY = r2(yMin - 16 + 44 * minDrop);
   const minLabelOpacity = flipOpacity(minDrop);
 
   // Keep Blue Avg label cleanly above-left of the rising blue curve in Velká (centered in Žádná & Jako dnes)
-  const avgLabelX = r2(sx(65_517.8) - 14 * minDrop);
+  const avgLabelX = r2(sx(LC_AVG) - 14 * minDrop);
   const avgLabelY = r2(Math.min(yAvg, sy(czAvg.pct)) - 18 - 4 * minDrop);
 
   // Smoothly place Blue Cap label centered above dot in Velká (yCap ~213), cleanly right of the red peak line in Žádná & Jako dnes (yCap >= 264)
   const capDropT = Math.max(0, Math.min(1, (yCap - 249) / 11));
   const capDrop = capDropT * capDropT * (3 - 2 * capDropT);
-  const capLabelX = r2(sx(262_071.4) + 52 * capDrop);
+  const capLabelX = r2(sx(LC_CAP_SP) + 52 * capDrop);
   const capLabelY = r2(yCap - 16 + 44 * capDrop);
   const capLabelOpacity = flipOpacity(capDrop);
 
@@ -622,7 +632,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
 
           {/* HR Landmark Dots & Live Percentages */}
           <circle
-            cx={sx(29_971.2)}
+            cx={sx(LC_MIN)}
             cy={yMin}
             r="6"
             fill={colors["--b-blue"]}
@@ -640,7 +650,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
           </text>
 
           <circle
-            cx={sx(65_517.8)}
+            cx={sx(LC_AVG)}
             cy={yAvg}
             r="6"
             fill={colors["--b-blue"]}
@@ -657,7 +667,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
           </text>
 
           <circle
-            cx={sx(262_071.4)}
+            cx={sx(LC_CAP_SP)}
             cy={yCap}
             r="6"
             fill={colors["--b-blue"]}

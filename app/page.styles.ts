@@ -253,7 +253,7 @@ export const latest = stylex.create({
     display: "grid",
     gridTemplateColumns: {
       default: "minmax(0, 1fr)",
-      [media.md]: "16.5rem minmax(0, 1fr)",
+      [media.md]: `${sizes["--ds-date-col"]} minmax(0, 1fr)`,
     },
     minWidth: 0,
     columnGap: {

@@ -7,7 +7,7 @@
  * Typově bezpečný obousměrný codec mezi SevenNumberConfig a query parametry URL
  * (`?y=30&dph=19`).
  *
- * Všechny parametry validují a formátují Evolu Types (IntFromString, between, brand, union, transform).
+ * Všechny parametry validují a formátují Evolu Types (IntFromString, union, transform a typy z `types.ts`).
  * Do URL se promítají jen hodnoty odlišné od výchozích pětadvacítek, takže odkazy zůstávají krátké
  * a čitelné pro sdílení. Neplatné nebo neznámé parametry v ručně upravené URL bezpečně spadnou
  * na výchozí hodnotu bez rozbití kalkulačky.
@@ -16,8 +16,6 @@
 import {
   IntFromString,
   NonNegativeInt,
-  between,
-  brand,
   identity,
   ok,
   transform,
@@ -40,47 +38,11 @@ import {
 // EVOLU TYPE KODEKY PRO JEDNOTLIVÉ QUERY PARAMETRY URL
 // ============================================================================
 
-const YPercent = brand("YPercent", between(0, 60)(NonNegativeInt));
-const YPercentFromString = transform(
-  "YPercentFromString",
+/** Rozsahy hlídají typy v `types.ts`, tady stačí celé nezáporné číslo. */
+const WholeNumberFromString = transform(
+  "WholeNumberFromString",
   IntFromString,
-  YPercent,
-  {
-    from: ok,
-    to: identity,
-  },
-);
-
-const VatPercent = brand("VatPercent", between(15, 30)(NonNegativeInt));
-const VatPercentFromString = transform(
-  "VatPercentFromString",
-  IntFromString,
-  VatPercent,
-  {
-    from: ok,
-    to: identity,
-  },
-);
-
-const XWorkerThousands = brand(
-  "XWorkerThousands",
-  between(0, 400)(NonNegativeInt),
-);
-const XWorkerThousandsFromString = transform(
-  "XWorkerThousandsFromString",
-  IntFromString,
-  XWorkerThousands,
-  { from: ok, to: identity },
-);
-
-const XChildThousands = brand(
-  "XChildThousands",
-  between(0, 400)(NonNegativeInt),
-);
-const XChildThousandsFromString = transform(
-  "XChildThousandsFromString",
-  IntFromString,
-  XChildThousands,
+  NonNegativeInt,
   { from: ok, to: identity },
 );
 
@@ -88,28 +50,6 @@ const HealthAdultMonthlyFromString = transform(
   "HealthAdultMonthlyFromString",
   IntFromString,
   HealthAdultMonthly,
-  { from: ok, to: identity },
-);
-
-const HealthChildPercent = brand(
-  "HealthChildPercent",
-  between(0, 100)(NonNegativeInt),
-);
-const HealthChildPercentFromString = transform(
-  "HealthChildPercentFromString",
-  IntFromString,
-  HealthChildPercent,
-  { from: ok, to: identity },
-);
-
-const PensionTaxPercent = brand(
-  "PensionTaxPercent",
-  between(0, 35)(NonNegativeInt),
-);
-const PensionTaxPercentFromString = transform(
-  "PensionTaxPercentFromString",
-  IntFromString,
-  PensionTaxPercent,
   { from: ok, to: identity },
 );
 
@@ -178,7 +118,7 @@ export function parseConfigFromQuery(rawSearch: string): ParsedQueryConfig {
 
   const rawY = params.get("y");
   if (rawY !== null) {
-    const parsed = YPercentFromString.fromUnknown(rawY);
+    const parsed = WholeNumberFromString.fromUnknown(rawY);
     if (parsed.ok) {
       const rate = YRate.fromUnknown(parsed.value / 100);
       if (rate.ok) {
@@ -190,7 +130,7 @@ export function parseConfigFromQuery(rawSearch: string): ParsedQueryConfig {
 
   const rawDph = params.get("dph");
   if (rawDph !== null) {
-    const parsed = VatPercentFromString.fromUnknown(rawDph);
+    const parsed = WholeNumberFromString.fromUnknown(rawDph);
     if (parsed.ok) {
       const rate = VatRate.fromUnknown(parsed.value / 100);
       if (rate.ok) {
@@ -202,7 +142,7 @@ export function parseConfigFromQuery(rawSearch: string): ParsedQueryConfig {
 
   const rawX = params.get("x");
   if (rawX !== null) {
-    const parsed = XWorkerThousandsFromString.fromUnknown(rawX);
+    const parsed = WholeNumberFromString.fromUnknown(rawX);
     if (parsed.ok) {
       const yearly = XWorkerYearly.fromUnknown(parsed.value * 1_000);
       if (yearly.ok) {
@@ -214,7 +154,7 @@ export function parseConfigFromQuery(rawSearch: string): ParsedQueryConfig {
 
   const rawXd = params.get("xd");
   if (rawXd !== null) {
-    const parsed = XChildThousandsFromString.fromUnknown(rawXd);
+    const parsed = WholeNumberFromString.fromUnknown(rawXd);
     if (parsed.ok) {
       const yearly = XChildYearly.fromUnknown(parsed.value * 1_000);
       if (yearly.ok) {
@@ -235,7 +175,7 @@ export function parseConfigFromQuery(rawSearch: string): ParsedQueryConfig {
 
   const rawZpd = params.get("zpd");
   if (rawZpd !== null) {
-    const parsed = HealthChildPercentFromString.fromUnknown(rawZpd);
+    const parsed = WholeNumberFromString.fromUnknown(rawZpd);
     if (parsed.ok) {
       const weight = HealthChildWeight.fromUnknown(parsed.value / 100);
       if (weight.ok) {
@@ -247,7 +187,7 @@ export function parseConfigFromQuery(rawSearch: string): ParsedQueryConfig {
 
   const rawDuchodova = params.get("duchodova");
   if (rawDuchodova !== null) {
-    const parsed = PensionTaxPercentFromString.fromUnknown(rawDuchodova);
+    const parsed = WholeNumberFromString.fromUnknown(rawDuchodova);
     if (parsed.ok) {
       const rate = PensionTaxRate.fromUnknown(parsed.value / 100);
       if (rate.ok) {
@@ -292,28 +232,28 @@ export function formatConfigToQuery(config: SevenNumberConfig): string {
 
   const yPct = Math.round(config.yRate * 100);
   if (yPct !== Math.round(def.yRate * 100)) {
-    const valid = YPercent.fromUnknown(yPct);
-    if (valid.ok) parts.push(`y=${YPercentFromString.to(valid.value)}`);
+    const valid = NonNegativeInt.fromUnknown(yPct);
+    if (valid.ok) parts.push(`y=${WholeNumberFromString.to(valid.value)}`);
   }
 
   const vatPct = Math.round(config.vatRate * 100);
   if (vatPct !== Math.round(def.vatRate * 100)) {
-    const valid = VatPercent.fromUnknown(vatPct);
-    if (valid.ok) parts.push(`dph=${VatPercentFromString.to(valid.value)}`);
+    const valid = NonNegativeInt.fromUnknown(vatPct);
+    if (valid.ok) parts.push(`dph=${WholeNumberFromString.to(valid.value)}`);
   }
 
   if (config.xWorkerYearly !== def.xWorkerYearly) {
-    const valid = XWorkerThousands.fromUnknown(
+    const valid = NonNegativeInt.fromUnknown(
       Math.round(config.xWorkerYearly / 1_000),
     );
-    if (valid.ok) parts.push(`x=${XWorkerThousandsFromString.to(valid.value)}`);
+    if (valid.ok) parts.push(`x=${WholeNumberFromString.to(valid.value)}`);
   }
 
   if (config.xChildYearly !== def.xChildYearly) {
-    const valid = XChildThousands.fromUnknown(
+    const valid = NonNegativeInt.fromUnknown(
       Math.round(config.xChildYearly / 1_000),
     );
-    if (valid.ok) parts.push(`xd=${XChildThousandsFromString.to(valid.value)}`);
+    if (valid.ok) parts.push(`xd=${WholeNumberFromString.to(valid.value)}`);
   }
 
   if (config.healthAdultMonthly !== def.healthAdultMonthly) {
@@ -324,17 +264,17 @@ export function formatConfigToQuery(config: SevenNumberConfig): string {
 
   const zpdPct = Math.round(config.healthChildWeight * 100);
   if (zpdPct !== Math.round(def.healthChildWeight * 100)) {
-    const valid = HealthChildPercent.fromUnknown(zpdPct);
+    const valid = NonNegativeInt.fromUnknown(zpdPct);
     if (valid.ok) {
-      parts.push(`zpd=${HealthChildPercentFromString.to(valid.value)}`);
+      parts.push(`zpd=${WholeNumberFromString.to(valid.value)}`);
     }
   }
 
   const penPct = Math.round(config.pensionTaxRate * 100);
   if (penPct !== Math.round(def.pensionTaxRate * 100)) {
-    const valid = PensionTaxPercent.fromUnknown(penPct);
+    const valid = NonNegativeInt.fromUnknown(penPct);
     if (valid.ok) {
-      parts.push(`duchodova=${PensionTaxPercentFromString.to(valid.value)}`);
+      parts.push(`duchodova=${WholeNumberFromString.to(valid.value)}`);
     }
   }
 

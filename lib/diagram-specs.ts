@@ -3,6 +3,26 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
+import { union } from "@evolu/common";
+
+export const DiagramId = union(
+  "DIAGRAM_HRISTE_PROGRESE",
+  "DIAGRAM_PROGRESE_POHLEDNICE",
+  "DIAGRAM_DNESNI_CESKO",
+  "DIAGRAM_TENKA_SPICKA",
+  "DIAGRAM_BUMERANG_DANE",
+  "DIAGRAM_POKUTA_KOLISAVY",
+  "DIAGRAM_CESTA_KORUNY",
+  "DIAGRAM_FIXNI_KOLAC",
+  "DIAGRAM_DAN_Z_INFLACE",
+  "DIAGRAM_CESTA_POHLEDNICE",
+  "DIAGRAM_FISKALNI_MLHA",
+  "DIAGRAM_REDUKCE",
+  "DIAGRAM_SCHODY",
+  "DIAGRAM_VYKRES",
+);
+export type DiagramId = typeof DiagramId.Output;
+
 export interface DiagramMeta {
   caption: string;
   description: string;
@@ -148,28 +168,10 @@ export const DANE_TYPOGRAFIE_DIAGRAMS: Record<
   },
 };
 
-function mergeDiagramSpecs(
-  ...groups: Record<string, DiagramMeta>[]
-): Record<string, DiagramMeta> {
-  const merged: Record<string, DiagramMeta> = {};
-  for (const group of groups) {
-    for (const [key, spec] of Object.entries(group)) {
-      if (key in merged) {
-        throw new Error(`Duplicate diagram spec key: "${key}"`);
-      }
-      merged[key] = spec;
-    }
-  }
-  return merged;
-}
-
-export const ALL_DIAGRAMS_BY_ID: Record<string, DiagramMeta> =
-  mergeDiagramSpecs(
-    {
-      DIAGRAM_HRISTE_PROGRESE: HRISTE_PROGRESE_DIAGRAM,
-      DIAGRAM_PROGRESE_POHLEDNICE: PROGRESE_POHLEDNICE_DIAGRAM,
-    },
-    DANOVA_PASMA_DIAGRAMS,
-    PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS,
-    DANE_TYPOGRAFIE_DIAGRAMS,
-  );
+export const ALL_DIAGRAMS_BY_ID: Record<DiagramId, DiagramMeta> = {
+  DIAGRAM_HRISTE_PROGRESE: HRISTE_PROGRESE_DIAGRAM,
+  DIAGRAM_PROGRESE_POHLEDNICE: PROGRESE_POHLEDNICE_DIAGRAM,
+  ...DANOVA_PASMA_DIAGRAMS,
+  ...PROC_STAT_DANI_UZ_ZDANENE_DIAGRAMS,
+  ...DANE_TYPOGRAFIE_DIAGRAMS,
+};

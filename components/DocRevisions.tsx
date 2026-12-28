@@ -107,7 +107,7 @@ export const DocRevisions: FC<DocRevisionsProps> = ({
                       rev.title
                     )}
                   </p>
-                  <p {...stylex.props(text.small, list.newsItemSummary)}>
+                  <p {...stylex.props(text.small)}>
                     {rev.summary}
                     {rev.issue !== undefined && (
                       <>

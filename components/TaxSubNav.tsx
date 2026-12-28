@@ -3,6 +3,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { usePathname } from "next/navigation";
 import type { FC } from "react";
+import { DOPLNENI_LABEL } from "@/lib/doplneni";
 import { ruled } from "@/styles/layout";
 import { hover } from "@/styles/link";
 import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
@@ -187,7 +188,7 @@ const TABS: {
   {
     key: "doplneni",
     href: "/danova-reforma/doplneni",
-    label: "Doplnění #1–#10",
+    label: DOPLNENI_LABEL,
   },
   {
     key: "implementace",

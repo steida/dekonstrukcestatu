@@ -12,10 +12,11 @@ import { buildDocMetadata } from "@/lib/metadata";
 import { link } from "@/styles/link";
 import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
-import { colors, media } from "@/styles/tokens.stylex";
+import { colors, media, sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({
   quickJump: {
+    maxWidth: sizes["--ds-measure"],
     "--box-edge": `inset 4px 0 0 ${colors["--accent"]}`,
     // The contents follow right below.
     marginBlockEnd: "0.5rlh",

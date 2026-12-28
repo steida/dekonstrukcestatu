@@ -6,6 +6,7 @@ import { Cz } from "@/components/Cz";
 import { DanovaReformaLead } from "@/components/DanovaReformaLead";
 import { ExternalLink } from "@/components/ExternalLink";
 import { HeroHeading } from "@/components/HeroHeading";
+import { SiteLink } from "@/components/SiteLink";
 import {
   AUTHOR_PERSON_LD,
   JsonLd,
@@ -19,6 +20,7 @@ import {
   getStaticPageMeta,
   VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
+import { DOPLNENI_LABEL } from "@/lib/doplneni";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { getHomepageLatestNews } from "@/lib/news";
 import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
@@ -196,47 +198,25 @@ export default function HomePage() {
                   {item.kind}
                 </span>
               </span>
-              {item.isExternal ? (
-                <ExternalLink
-                  href={item.href}
-                  style={[
-                    text.bl,
-                    text.blLink,
-                    link.title,
-                    hover.inkToAccent,
-                    latest.title,
-                    latest.hitBox,
-                    latest.printUntrimmed,
-                  ]}
-                >
-                  {item.titlePrefix && <>{item.titlePrefix}: </>}
-                  {item.titleLang ? (
-                    <span lang={item.titleLang}>{item.title}</span>
-                  ) : (
-                    item.title
-                  )}
-                </ExternalLink>
-              ) : (
-                <a
-                  href={item.href}
-                  {...stylex.props(
-                    text.bl,
-                    text.blLink,
-                    link.title,
-                    hover.inkToAccent,
-                    latest.title,
-                    latest.hitBox,
-                    latest.printUntrimmed,
-                  )}
-                >
-                  {item.titlePrefix && <>{item.titlePrefix}: </>}
-                  {item.titleLang ? (
-                    <span lang={item.titleLang}>{item.title}</span>
-                  ) : (
-                    item.title
-                  )}
-                </a>
-              )}
+              <SiteLink
+                href={item.href}
+                style={[
+                  text.bl,
+                  text.blLink,
+                  link.title,
+                  hover.inkToAccent,
+                  latest.title,
+                  latest.hitBox,
+                  latest.printUntrimmed,
+                ]}
+              >
+                {item.titlePrefix && <>{item.titlePrefix}: </>}
+                {item.titleLang ? (
+                  <span lang={item.titleLang}>{item.title}</span>
+                ) : (
+                  item.title
+                )}
+              </SiteLink>
             </li>
           ))}
         </ol>
@@ -304,7 +284,7 @@ export default function HomePage() {
                   href="/danova-reforma/doplneni"
                   {...stylex.props(text.bl, text.blLink, link.secondary)}
                 >
-                  Doplnění #1–#10
+                  {DOPLNENI_LABEL}
                 </a>
                 <a
                   href="/danova-reforma/vyzkum"
@@ -551,7 +531,7 @@ export default function HomePage() {
         {...stylex.props(layout.section, layout.sectionStrong)}
       >
         <div data-grid="cta-box" {...stylex.props(tile.cta)}>
-          <div {...stylex.props(tile.ctaCopy)}>
+          <div>
             <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
               Dobrovolná podpora
             </p>

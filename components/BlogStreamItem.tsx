@@ -37,7 +37,7 @@ export const BlogStreamItem: FC<BlogStreamItemProps> = ({
           <Cz>{entry.doc.title}</Cz>
         </a>
       </h2>
-      <p {...stylex.props(text.body, list.streamItemBody)}>
+      <p {...stylex.props(text.body, list.streamItemNote)}>
         <Cz>{entry.doc.description}</Cz>
       </p>
       <div {...stylex.props(list.streamLinks)}>

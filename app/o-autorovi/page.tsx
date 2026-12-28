@@ -298,7 +298,7 @@ export default function OAutoroviPage() {
               {...stylex.props(link.base, link.mono)}
             >
               info@
-              <wbr />
+              <wbr {...stylex.props(text.wbrNarrow)} />
               dekonstrukcestatu.cz
             </a>
             .
@@ -324,7 +324,7 @@ export default function OAutoroviPage() {
             {...stylex.props(link.base, link.mono)}
           >
             info@
-            <wbr />
+            <wbr {...stylex.props(text.wbrNarrow)} />
             dekonstrukcestatu.cz
           </a>{" "}
           nebo na X (

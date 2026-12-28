@@ -13,10 +13,10 @@ import {
   MACRO_2026,
   POLITICIAN_GUIDE_SCENARIOS,
 } from "@/lib/tax-reform-model";
+import { DiagramNotes } from "./DiagramNotes";
 import { type DiagramTab, DiagramTabs, getDiagramTabId } from "./DiagramTabs";
 import { DiagramRules } from "./ProgressionPlot";
 import { figure } from "@/styles/figure";
-import { layout } from "@/styles/layout";
 import { text } from "@/styles/text";
 import { colors, fonts } from "@/styles/tokens.stylex";
 
@@ -1011,22 +1011,13 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
         </svg>
       </div>
 
-      <p
-        {...stylex.props(text.bl, layout.narrow, figure.hint)}
-        aria-hidden="true"
-      >
-        ← posuňte diagram do strany →
-      </p>
-
       <div {...stylex.props(text.srOnly)} aria-live="polite">
         {mode === "transition"
           ? `Aktivní režim: Přechod. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard, Starobní důchody na život ${fmtMld(rightData.pensionsNetLivingMld)} miliard.`
           : `Aktivní režim: Cílový stav bez důchodové daně (daň Y ${rightData.yPct} %). Horní odhad celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard včetně orientačních ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard na záchrannou síť, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard (z toho ${fmtMld(rightData.directZpMld)} miliard přímá platba domácností jako horní odhad), důchodová daň 0 procent (celkový výběr klesá o ${fmtMld(rightData.savedMld)} miliard).`}
       </div>
 
-      <p id={descId} {...stylex.props(text.srOnly)}>
-        {description}
-      </p>
+      <DiagramNotes descId={descId} description={description} />
     </figure>
   );
 };

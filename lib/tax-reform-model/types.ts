@@ -173,7 +173,7 @@ export interface HealthcareSystemResult {
   directHouseholdRow2Mld: number;
   /** Zdravotnictví starobních důchodců hrazené z jejich důchodů v Řádku 3 (v cílovém stavu 0). */
   oldAgePensionersFromRow3Mld: number;
-  /** Zdravotnictví starobních důchodců placené přímo v Řádku 2 z vlastních úspor: v cílovém stavu (0 % důchodové daně) celé (nemajetné kryje záchranná síť 50 mld. v Řádku 1), při kladné důchodové dani jen doplatek tam, kde státní důchod nepokryje pevnou platbu (při výchozím nastavení zhruba t < 4,5 %; síť 50 mld. se zde do Řádku 1 nepřičítá), jinak 0 (horní odhad). */
+  /** Zdravotnictví starobních důchodců placené přímo v Řádku 2 z vlastních úspor: v cílovém stavu (0 % důchodové daně) celé (nemajetné kryje záchranná síť `steadyStateSeniorSafetyNetMld` v Řádku 1), při kladné důchodové dani jen doplatek tam, kde státní důchod nepokryje pevnou platbu (při výchozím nastavení zhruba t < 4,5 %; síť se zde do Řádku 1 nepřičítá), jinak 0 (horní odhad). */
   oldAgePensionersDirectRow2Mld: number;
   stateNonOldAgeFromRow1Mld: number;
   totalSystemFundingMld: number;

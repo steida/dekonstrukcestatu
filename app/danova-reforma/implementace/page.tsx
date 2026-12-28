@@ -6,6 +6,7 @@ import { ArticleHeader } from "@/components/ArticleHeader";
 import { Cz } from "@/components/Cz";
 import { DanoveTokyDiagram } from "@/components/DanoveTokyDiagram";
 import { DocRevisions } from "@/components/DocRevisions";
+import { ExternalLink } from "@/components/ExternalLink";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { NavTile } from "@/components/NavTile";
 import { TableOfContents } from "@/components/TableOfContents";
@@ -18,12 +19,14 @@ import {
   getStaticPageMeta,
   VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
+import { DOPLNENI_LABEL } from "@/lib/doplneni";
 import {
   getImplementaceReadingMinutes,
   IMPLEMENTACE_CONTENT,
   type InlineNode,
   type IntroBlock,
 } from "@/lib/implementace-content";
+import { CALCULATOR_SECTIONS } from "@/lib/implementace-sections";
 import type { TocItem } from "@/lib/markdown";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import {
@@ -143,16 +146,21 @@ function renderInlineJsx(
     if (node.type === "em") {
       return <em key={`em-${pos}`}>{node.text}</em>;
     }
-    const external =
-      node.href.startsWith("http://") || node.href.startsWith("https://");
+    const key = `link-${pos}-${node.href}`;
+    if (/^https?:\/\//.test(node.href)) {
+      return (
+        <ExternalLink
+          key={key}
+          href={node.href}
+          style={[link.base, inline.link]}
+          icon={null}
+        >
+          {node.text}
+        </ExternalLink>
+      );
+    }
     return (
-      <a
-        key={`link-${pos}-${node.href}`}
-        href={node.href}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener noreferrer" : undefined}
-        {...stylex.props(link.base, inline.link)}
-      >
+      <a key={key} href={node.href} {...stylex.props(link.base, inline.link)}>
         {node.text}
       </a>
     );
@@ -227,7 +235,6 @@ export default function ImplementacePage() {
     leadBlocks,
     postcardsIntro,
     postcardsBridge,
-    politicalRealityHeading,
     politicalRealityParagraphs,
     faqHeading,
     faqItems,
@@ -246,25 +253,7 @@ export default function ImplementacePage() {
         text: inlineNodesText(block.nodes),
         level: 2,
       })),
-    { id: "kalkulacka", text: "Kalkulačka daňové reformy", level: 2 },
-    { id: "pohlednice", text: "Daňové přiznání na dvě pohlednice", level: 3 },
-    {
-      id: "dopad-na-domacnosti",
-      text: "Dopad na konkrétní domácnosti",
-      level: 3,
-    },
-    { id: "calc-me-heading", text: "Jak to vyjde mně?", level: 3 },
-    {
-      id: "tri-radky-verejnych-financi",
-      text: "Tři řádky veřejných financí",
-      level: 3,
-    },
-    { id: "politicka-realita", text: politicalRealityHeading, level: 3 },
-    {
-      id: "overeni-vypoctu",
-      text: "Nevěřte mi, přepočítejte si to",
-      level: 3,
-    },
+    ...Object.values(CALCULATOR_SECTIONS),
     { id: "srovnani-toku", text: "Kam tečou daně", level: 2 },
     { id: "otazky", text: faqHeading, level: 2 },
     ...faqItems.map((item): TocItem => ({
@@ -339,7 +328,6 @@ export default function ImplementacePage() {
                 })}
               </Cz>
             }
-            politicalRealityHeading={politicalRealityHeading}
             politicalRealityNote={
               <Cz>
                 {politicalRealityParagraphs.map((para) => (
@@ -370,7 +358,8 @@ export default function ImplementacePage() {
             </div>
             <p {...stylex.props(text.body)}>
               Diagram ukazuje výchozí pětadvacítky (v cílovém stavu bez
-              důchodové daně Y&nbsp;26&nbsp;% kvůli orientační 50mld.{" "}
+              důchodové daně Y&nbsp;26&nbsp;% kvůli orientační{" "}
+              {MACRO_2026.steadyStateSeniorSafetyNetMld}mld.{" "}
               <a href="#proc-duchodova-dan-k-nule" {...stylex.props(link.base)}>
                 záchranné síti
               </a>
@@ -533,10 +522,7 @@ export default function ImplementacePage() {
               Pokračujte hlouběji
             </p>
             <div {...stylex.props(tile.grid, tile.grid2)}>
-              <NavTile
-                href="/danova-reforma/doplneni"
-                eyebrow="Doplnění #1–#10"
-              >
+              <NavTile href="/danova-reforma/doplneni" eyebrow={DOPLNENI_LABEL}>
                 <span aria-hidden="true">←</span>&#160;Zpřesnění a odpovědi z
                 diskuse
               </NavTile>

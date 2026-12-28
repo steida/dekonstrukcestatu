@@ -1,17 +1,9 @@
 import { NonEmptyTrimmedString100, union } from "@evolu/common";
 import {
-  DANE_TYPOGRAFIE_DOC,
-  DANOVA_PASMA_DOC,
+  ALL_DOCS,
   type DocMeta,
-  FILMOVE_POBIDKY_MUSK_PANEK_DOC,
-  PITVA_PAQ_DANOVY_RAJ,
   PITVA_PAQ_ESSAY,
-  PITVA_PAQ_IROZHLAS,
   PITVA_PAQ_MAIN,
-  PITVA_PAQ_SVARCSYSTEM,
-  PROC_STAT_DANI_UZ_ZDANENE_DOC,
-  SPRAVEDLIVE_DANE_DOC,
-  SROVNANI_REFOREM_DOC,
 } from "./documents.ts";
 import type { SitePath } from "./types.ts";
 
@@ -33,59 +25,40 @@ export interface BlogFeedEntry {
 const label = (value: string): NonEmptyTrimmedString100 =>
   NonEmptyTrimmedString100.orThrow(value);
 
-export const BLOG_FEED: readonly BlogFeedEntry[] = [
-  {
-    doc: SPRAVEDLIVE_DANE_DOC,
-    kind: "essay",
-    primaryLabel: label("Číst esej"),
-  },
-  {
-    doc: DANOVA_PASMA_DOC,
-    kind: "essay",
-    primaryLabel: label("Číst esej"),
-  },
-  {
-    doc: FILMOVE_POBIDKY_MUSK_PANEK_DOC,
-    kind: "essay",
-    primaryLabel: label("Číst esej"),
-  },
-  {
-    doc: PROC_STAT_DANI_UZ_ZDANENE_DOC,
-    kind: "essay",
-    primaryLabel: label("Číst esej"),
-  },
-  {
-    doc: DANE_TYPOGRAFIE_DOC,
-    kind: "essay",
-    primaryLabel: label("Číst esej"),
-  },
-  {
-    doc: PITVA_PAQ_SVARCSYSTEM,
-    kind: "series",
-    primaryLabel: label("Číst fact-check"),
-  },
-  {
-    doc: SROVNANI_REFOREM_DOC,
-    kind: "essay",
-    primaryLabel: label("Číst srovnání"),
-  },
-  {
-    doc: PITVA_PAQ_IROZHLAS,
-    kind: "series",
-    primaryLabel: label("Číst fact-check"),
-  },
-  {
-    doc: PITVA_PAQ_ESSAY,
-    kind: "series",
-    primaryLabel: label("Číst esej"),
-    links: [{ label: label("Hlavní syntéza (00)"), href: PITVA_PAQ_MAIN.url }],
-  },
-  {
-    doc: PITVA_PAQ_DANOVY_RAJ,
-    kind: "series",
-    primaryLabel: label("Číst fact-check"),
-  },
-];
+const PRIMARY_LABELS: ReadonlyMap<string, NonEmptyTrimmedString100> = new Map([
+  ["Esej", label("Číst esej")],
+  ["Design & stát", label("Číst esej")],
+  ["Esej & forenzní audit", label("Číst esej")],
+  ["Fact-check", label("Číst fact-check")],
+  ["Srovnání", label("Číst srovnání")],
+]);
+
+const getPrimaryLabel = (doc: DocMeta): NonEmptyTrimmedString100 => {
+  const primaryLabel = PRIMARY_LABELS.get(doc.category);
+  if (!primaryLabel) {
+    throw new Error(
+      `Blog category "${doc.category}" of ${doc.url} has no label in PRIMARY_LABELS`,
+    );
+  }
+  return primaryLabel;
+};
+
+/**
+ * Everything published directly under `/blog/`, in the order of `ALL_DOCS`.
+ * Chapters nested deeper, like the audit, are listed by their parent.
+ */
+export const BLOG_FEED: readonly BlogFeedEntry[] = ALL_DOCS.filter((doc) =>
+  /^\/blog\/[^/]+$/.test(doc.url),
+).map((doc) => ({
+  doc,
+  kind: doc.llmsSection === "blog-essays" ? "essay" : "series",
+  primaryLabel: getPrimaryLabel(doc),
+  // The only entry whose main text is one level deeper.
+  links:
+    doc.url === PITVA_PAQ_ESSAY.url
+      ? [{ label: label("Hlavní syntéza (00)"), href: PITVA_PAQ_MAIN.url }]
+      : undefined,
+}));
 
 export const BLOG_ESSAYS: readonly DocMeta[] = BLOG_FEED.filter(
   (entry) => entry.kind === "essay",

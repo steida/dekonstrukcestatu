@@ -694,8 +694,8 @@ export function evaluateMacroBudget(
     1e9;
   // V přechodu hradí důchodci zdravotnictví z důchodu (Řádek 3), nejvýše však do výše vybraného Řádku 3;
   // případný schodek při velmi nízké kladné důchodové dani (0 < t < ~4,5 %) i celý objem v cílovém stavu (0 %)
-  // vykazuje model v Řádku 2 jako horní odhad doplatku z vlastních úspor. Záchranná síť 50 mld. Kč vstupuje
-  // do Řádku 1 výhradně v cílovém stavu (`pensionTaxRate === 0`), nikoli při nízké kladné důchodové dani.
+  // vykazuje model v Řádku 2 jako horní odhad doplatku z vlastních úspor. Záchranná síť (`steadyStateSeniorSafetyNetMld`)
+  // vstupuje do Řádku 1 výhradně v cílovém stavu (`pensionTaxRate === 0`), nikoli při nízké kladné důchodové dani.
   const oldAgePensionersFromRow3Mld = isSteadyState
     ? 0
     : Math.min(oldAgePensionsTotalMld, oldAgeHealthMld);
@@ -1036,10 +1036,10 @@ export function evaluateHousehold(
 
     const steps: string[] = [
       todayPensionPitMonthly > 0
-        ? `Dnes (2026): hrubý důchod ${fmtKc(todayPensionGross)}/měs. − DPFO nad 36násobek min. mzdy ${fmtKc(todayPensionPitMonthly)} (§ 4 odst. 1 písm. g) ZDP) = čistý důchod ${fmtKc(todayPensionNet)}/měs. (stát za důchodce posílá zdravotnickému systému jen 2 188 Kč bokem).`
-        : `Dnes (2026): čistý důchod ${fmtKc(todayPensionNet)}/měs. (do 67 200 Kč/měs. osvobozeno dle § 4 odst. 1 písm. g) ZDP; stát za důchodce posílá zdravotnickému systému jen 2 188 Kč bokem).`,
+        ? `Dnes (2026): hrubý důchod ${fmtKc(todayPensionGross)}/měs. − DPFO nad 36násobek min. mzdy ${fmtKc(todayPensionPitMonthly)} (§ 4 odst. 1 písm. g) ZDP) = čistý důchod ${fmtKc(todayPensionNet)}/měs. (stát za důchodce posílá zdravotnickému systému jen ${fmtKc(MACRO_2026.zpStatePaymentTodayMonthlyCzk)} bokem).`
+        : `Dnes (2026): čistý důchod ${fmtKc(todayPensionNet)}/měs. (do ${fmtKc(LAW_2026.pensionExemptYearly / 12)}/měs. osvobozeno dle § 4 odst. 1 písm. g) ZDP; stát za důchodce posílá zdravotnickému systému jen ${fmtKc(MACRO_2026.zpStatePaymentTodayMonthlyCzk)} bokem).`,
       isSteadyState
-        ? `Cílový stav (důchodová daň 0 %): stát průběžný starobní důchod nevyplácí – senioři žijí z vlastních úspor při 0 % dani z výnosů, pro nouzi zůstává v rozpočtu záchranná síť 50 mld. Kč.`
+        ? `Cílový stav (důchodová daň 0 %): stát průběžný starobní důchod nevyplácí – senioři žijí z vlastních úspor při 0 % dani z výnosů, pro nouzi zůstává v rozpočtu záchranná síť ${MACRO_2026.steadyStateSeniorSafetyNetMld} mld. Kč.`
         : isBelowHealth
           ? `Státní důchod (${fmtKc(grossNew)}/měs.) nepokryje pevnou platbu za zdravotnictví (${fmtKc(healthAdult)}/měs.) – na život zbývá 0 Kč, na zdravotnictví doplácí z úspor ${fmtKc(healthAdult - grossNew)}/měs. Srovnání s dneškem nelze vyčíslit bez znalosti úspor.`
           : `Dvě pohlednice (důchodová daň ${fmtPct1(config.pensionTaxRate * 100)} vybere ${fmtKc(grossNew)}/měs. na důchodce, důchody neplatí daň Y): ${fmtKc(grossNew)} − pevná cena zdravotnictví ${fmtKc(healthAdult)} = ${fmtKc(newNetNominal!)}/měs. na život.`,

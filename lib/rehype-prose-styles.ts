@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { Element, Root, RootContent } from "hast";
+import { ARTICLE_MARKER_VALUE_RE } from "./article-markers";
 import { ruled } from "@/styles/layout";
 import { hover, link } from "@/styles/link";
 import { codeBlock, prose, table } from "@/styles/prose";
@@ -352,10 +353,10 @@ const styleChildren = (
 
 /**
  * A comment in capitals, such as <!-- DIAGRAM_X -->. The page replaces it and puts the text
- * before and after it into separate wrappers. verify-export.mjs fails when one is left over.
+ * before and after it into separate wrappers.
  */
 const isSplitMarker = (node: RootContent) =>
-  node.type === "comment" && /^\s*[A-Z][A-Z0-9_]*\s*$/.test(node.value);
+  node.type === "comment" && ARTICLE_MARKER_VALUE_RE.test(node.value);
 
 /**
  * The last step of the Markdown pipeline: gives every element its styles from

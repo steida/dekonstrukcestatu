@@ -16,6 +16,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { NBSP, czechNbsp } from "@/lib/czech-typography";
+import { CALCULATOR_SECTIONS } from "@/lib/implementace-sections";
 import type {
   MacroBudgetResult,
   SevenNumberConfig,
@@ -446,7 +447,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
   return (
     <div {...stylex.props(calcSection.block)}>
       <section
-        id="pohlednice"
+        id={CALCULATOR_SECTIONS.postcards.id}
         aria-labelledby="pohlednice-priznani-nadpis"
         {...stylex.props(calcSection.belowDock, styles.root)}
       >
@@ -460,7 +461,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
             id="pohlednice-priznani-nadpis"
             {...stylex.props(text.h3, styles.heading, calcSection.belowDock)}
           >
-            Daňové přiznání na dvě pohlednice
+            {CALCULATOR_SECTIONS.postcards.text}
           </h3>
           <span data-grid="meta" {...stylex.props(text.meta)}>
             {czechNbsp("Roční čísla v Kč podle táhel výše")}

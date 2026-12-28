@@ -148,6 +148,7 @@ const styles = stylex.create({
     marginBlockStart: sizes["--v-1"],
   },
   bullet: {
+    maxWidth: "none",
     "::marker": {
       color: colors["--accent"],
     },
@@ -296,13 +297,15 @@ export default function PodporaPage() {
           </ul>
 
           <p {...stylex.props(text.body, layout.subblock)}>
-            Máte dotaz k podpoře nebo chcete probrat větší dar? Napište mi na{" "}
+            Máte dotaz k podpoře nebo chcete probrat větší dar?
+            <br />
+            Napište mi na{" "}
             <a
               href="mailto:info@dekonstrukcestatu.cz"
               {...stylex.props(link.base, link.mono)}
             >
               info@
-              <wbr />
+              <wbr {...stylex.props(text.wbrNarrow)} />
               dekonstrukcestatu.cz
             </a>
             .

@@ -3,6 +3,8 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: CC-BY-4.0 AND MIT
 
+import { CALCULATOR_SECTIONS } from "./implementace-sections.ts";
+
 export type InlineNode =
   | string
   | { type: "strong"; text: string; mono?: boolean }
@@ -306,7 +308,7 @@ export const IMPLEMENTACE_CONTENT: ImplementaceContent = {
     { type: "strong", text: "Věřte nevěřte, tohle je celé daňové přiznání." },
     " Má dvě varianty jen proto, že firmy odečítají náklady, zatímco lidé nezdanitelná X (za sebe i za děti).",
   ],
-  politicalRealityHeading: "Problém politické reality",
+  politicalRealityHeading: CALCULATOR_SECTIONS.politicalReality.text,
   politicalRealityParagraphs: [
     [
       "Když to člověk takhle vidí, nelze si nepoložit otázku: nešlo by to bez politiků? Dnes daně nastavují oni a jejich sliby, že je nezvednou, platí jen do voleb – bez ohledu na to, kdo zrovna vládne. Zrovna když jsem tuhle sekci psal, ",

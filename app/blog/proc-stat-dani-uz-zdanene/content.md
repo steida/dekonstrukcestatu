@@ -99,7 +99,9 @@ Pro členy státu má tahle dvojka ještě druhou výhodu: když inflace a daně
 
 ## Skrytý účet: chybné investice
 
-Kombinace inflace a dvojího zdanění navíc křiví to, kam peníze v ekonomice tečou. Měnová a úvěrová expanze sama zkresluje ceny aktiv i úrokové signály a vyrábí **chybné investice** (_malinvestments_).⁶ Když k tomu srážková daň a inflace každý rok ukrajují z reálného výnosu úspor, případně je při vyšší inflaci rovnou posílají do ztráty, tlačí obyčejné lidi ven z prostého spoření do nákupů předražených bytů, rizikových firemních dluhopisů nebo drahých fondů, kterým nerozumí. (Spor mezi Hayekem a Keynesem o boomu, krachu a chybných investicích s nadsázkou přibližuje rapové video [_Fear the Boom and Bust_ s českými titulky](https://www.youtube.com/watch?v=Rqc1eHS290M).)
+Kombinace inflace a dvojího zdanění navíc křiví to, kam peníze v ekonomice tečou. Měnová a úvěrová expanze sama zkresluje ceny aktiv i úrokové signály a vyrábí **chybné investice** (_malinvestments_).⁶ Když k tomu srážková daň a inflace každý rok ukrajují z reálného výnosu úspor, případně je při vyšší inflaci rovnou posílají do ztráty, tlačí obyčejné lidi ven z prostého spoření do nákupů předražených bytů, rizikových firemních dluhopisů nebo drahých fondů, kterým nerozumí. Spor mezi Hayekem a Keynesem o boomu, krachu a chybných investicích s nadsázkou přibližuje legendární rapové video _Fear the Boom and Bust_ (oba díly i s vysvětlením najdete na stránce [Keynes vs. Hayek](/media/keynes-vs-hayek)):
+
+<!-- VIDEO_KEYNES_HAYEK_1 -->
 
 Vedle inflace přitom alokaci kapitálu deformuje samotná změť dvojího zdanění, pomalých odpisů a daňových výjimek. Stačí prostá matematika: když produktivní investice vynese 6 %, po 15% dani z výnosu zbyde **5,1 %** – méně než z méně produktivního projektu s 5,5% výnosem, na který stát nalepil daňovou výjimku. Totéž platí ve firmách u dvojího zdanění dividend, dlouhých odpisových tabulek a selektivních pobídek. Místo aby úspory plynuly tam, kde tvoří nejvyšší hodnotu pro zákazníky, část kapitálu končí v projektech, které by při stabilních penězích a jednom zdanění neobstály.
 

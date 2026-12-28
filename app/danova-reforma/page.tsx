@@ -11,6 +11,7 @@ import { NavTile } from "@/components/NavTile";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { TwoPostcards } from "@/components/TwoPostcards";
+import { splitArticleSegments } from "@/lib/diagrams";
 import {
   DANE_TYPOGRAFIE_DOC,
   DANOVA_PASMA_DOC,
@@ -20,6 +21,7 @@ import {
   SROVNANI_REFOREM_DOC,
   VYZKUM_HR_STUDIES,
 } from "@/lib/documents";
+import { DOPLNENI_LABEL } from "@/lib/doplneni";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 import { layout } from "@/styles/layout";
@@ -75,10 +77,7 @@ export default async function DanovaReformaPage() {
     },
   );
 
-  const parts = html.split(/<!--\s*TWO_POSTCARDS\s*-->/);
-  if (parts.length !== 2)
-    throw new Error("Expected exactly one TWO_POSTCARDS marker");
-  const [htmlBefore, htmlAfter] = parts;
+  const segments = splitArticleSegments(html, {}, ["TWO_POSTCARDS"] as const);
 
   const page = (
     <div {...stylex.props(layout.page)}>
@@ -116,20 +115,17 @@ export default async function DanovaReformaPage() {
 
         <TableOfContents items={toc} />
 
-        <div
-          data-grid="prose"
-          {...stylex.props(prose.root)}
-          dangerouslySetInnerHTML={{ __html: htmlBefore }}
-        />
-
-        <TwoPostcards />
-
-        {htmlAfter && (
-          <div
-            data-grid="prose"
-            {...stylex.props(prose.root)}
-            dangerouslySetInnerHTML={{ __html: htmlAfter }}
-          />
+        {segments.map((segment) =>
+          segment.type === "extra" ? (
+            <TwoPostcards key={segment.key} />
+          ) : (
+            <div
+              key={segment.key}
+              data-grid="prose"
+              {...stylex.props(prose.root)}
+              dangerouslySetInnerHTML={{ __html: segment.html }}
+            />
+          ),
         )}
 
         <aside
@@ -138,7 +134,7 @@ export default async function DanovaReformaPage() {
           data-print="none"
           {...stylex.props(tile.callout)}
         >
-          <p {...stylex.props(text.body)}>
+          <p {...stylex.props(text.body, tile.calloutParagraph)}>
             <strong {...stylex.props(text.strong)}>
               A jak tohle provést v praxi v Česku (uvnitř EU)?
             </strong>{" "}
@@ -161,7 +157,7 @@ export default async function DanovaReformaPage() {
             Pokračujte hlouběji
           </p>
           <div {...stylex.props(tile.grid, tile.grid2)}>
-            <NavTile href="/danova-reforma/doplneni" eyebrow="Doplnění #1–#10">
+            <NavTile href="/danova-reforma/doplneni" eyebrow={DOPLNENI_LABEL}>
               Odpovědi na námitky z diskuse&#160;
               <span aria-hidden="true">→</span>
             </NavTile>

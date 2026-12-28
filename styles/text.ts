@@ -19,6 +19,7 @@ const baseline = {
 /** In print, text that only looks like a heading gets the rules global.css has for h1-h4. */
 const headingBaseline = {
   ...baseline,
+  maxWidth: sizes["--ds-measure"],
   lineHeight: {
     default: sizes["--v-1"],
     [media.print]: "1.25",
@@ -265,6 +266,7 @@ export const text = stylex.create({
   leadPageHead: {
     marginBlockStart: sizes["--v-1"],
     maxWidth: "56ch",
+    textWrap: "balance",
   },
   paragraph: {
     maxWidth: sizes["--ds-measure"],
@@ -279,6 +281,7 @@ export const text = stylex.create({
   },
   body: {
     ...baseline,
+    maxWidth: sizes["--ds-measure"],
     fontSize: fonts["--ds-step-0"],
     color: colors["--ink-muted"],
     textWrap: "pretty",
@@ -292,6 +295,7 @@ export const text = stylex.create({
   },
   small: {
     ...baseline,
+    maxWidth: sizes["--ds-measure"],
     fontSize: fonts["--ds-step--1"],
     color: colors["--ink-muted"],
     textWrap: "pretty",
@@ -362,6 +366,12 @@ export const text = stylex.create({
     whiteSpace: {
       default: null,
       "@media (width >= 24em)": "nowrap",
+    },
+  },
+  wbrNarrow: {
+    display: {
+      default: null,
+      "@media (width >= 24em)": "none",
     },
   },
   srOnly: {

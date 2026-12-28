@@ -5,7 +5,7 @@ import { DocRevisions } from "@/components/DocRevisions";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { getStaticPageMeta } from "@/lib/documents";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildStaticPageMetadata } from "@/lib/metadata";
 import { layout, ruled } from "@/styles/layout";
 import { link } from "@/styles/link";
 import { meta } from "@/styles/meta";
@@ -27,17 +27,7 @@ const styles = stylex.create({
 
 const MANIFEST_META = getStaticPageMeta("/manifest");
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/manifest",
-  absoluteTitle: "Manifest dekonstrukce státu (návrh)",
-  description:
-    "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.",
-  type: "article",
-  publishedTime: MANIFEST_META.isoDate,
-  modifiedTime: MANIFEST_META.modifiedIsoDate,
-  image: "/images/og-default.png",
-  imageAlt: "Manifest dekonstrukce státu (návrh) — Daniel Steigerwald",
-});
+export const metadata: Metadata = buildStaticPageMetadata(MANIFEST_META);
 
 export default function ManifestPage() {
   return (
@@ -45,16 +35,15 @@ export default function ManifestPage() {
       <JsonLd
         data={buildArticleJsonLd({
           type: "Article",
-          url: "/manifest",
-          title: "Manifest dekonstrukce státu (návrh)",
-          description:
-            "První politický směr, který skutečně dá všechno všem, a je skutečně pro všechny. O problému složitosti státu a jeho dekonstrukci do menších částí.",
-          datePublished: MANIFEST_META.isoDate,
+          url: MANIFEST_META.url,
+          title: MANIFEST_META.title,
+          description: MANIFEST_META.description,
+          datePublished: MANIFEST_META.publishedTime ?? MANIFEST_META.isoDate,
           dateModified: MANIFEST_META.modifiedIsoDate,
-          image: "/images/og-default.png",
+          image: MANIFEST_META.ogImage,
           breadcrumbs: [
             { name: "Domů", path: "/" },
-            { name: "Manifest", path: "/manifest" },
+            { name: "Manifest", path: MANIFEST_META.url },
           ],
         })}
       />
@@ -91,7 +80,7 @@ export default function ManifestPage() {
           data-grid="callout"
           {...stylex.props(tile.callout)}
         >
-          <p {...stylex.props(text.small)}>
+          <p {...stylex.props(text.small, tile.calloutParagraph)}>
             <strong {...stylex.props(text.strong)}>Pracovní návrh:</strong> Toto
             je původní verze Manifestu napsaná na první dobrou. Momentálně je
             zmrazená, protože ji chci upravit celou najednou na základě poznámek

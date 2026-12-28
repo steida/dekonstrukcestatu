@@ -7,6 +7,7 @@ import { DocRevisions } from "@/components/DocRevisions";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import { DOPLNENI_DOC, getDocFilePath } from "@/lib/documents";
+import { DOPLNENI_LABEL } from "@/lib/doplneni";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
 import { layout } from "@/styles/layout";
@@ -19,6 +20,7 @@ import { colors, fonts, sizes } from "@/styles/tokens.stylex";
 const styles = stylex.create({
   // A callout without the accent edge.
   index: {
+    maxWidth: sizes["--ds-measure"],
     "--box-edge": null,
     borderLeftWidth: null,
     borderLeftStyle: null,
@@ -80,7 +82,7 @@ export default async function DoplneniPage() {
         breadcrumbs={[
           { name: "Domů", path: "/" },
           { name: "Daňová reforma", path: "/danova-reforma" },
-          { name: "Doplnění #1–#10", path: "/danova-reforma/doplneni" },
+          { name: DOPLNENI_LABEL, path: "/danova-reforma/doplneni" },
         ]}
       />
 
@@ -88,7 +90,7 @@ export default async function DoplneniPage() {
 
       <article {...stylex.props(layout.narrow)}>
         <ArticleHeader
-          rubric="Doplnění #1–#10"
+          rubric={DOPLNENI_LABEL}
           doc={DOPLNENI_DOC}
           readingMinutes={readingMinutes}
         />

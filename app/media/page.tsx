@@ -10,6 +10,11 @@ import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
 import { buildStaticPageMetadata } from "@/lib/metadata";
+import {
+  KEYNES_VS_HAYEK_PATH,
+  VIDEO_KEYNES_HAYEK_1,
+  videoAssetUrl,
+} from "@/lib/videos";
 import { button } from "@/styles/button";
 import { layout } from "@/styles/layout";
 import { hover, link } from "@/styles/link";
@@ -67,36 +72,81 @@ export default function MediaPage() {
 
       <section id="kino" {...stylex.props(layout.sectionCompact)}>
         <SectionHead title={<>Kino a&nbsp;video</>} />
-        <a
-          href={CINEMA_PATH}
-          {...stylex.props(styles.film, stylex.defaultMarker())}
+        <div
+          {...stylex.props(list.stream, list.streamNoTop, list.streamPlainEnd)}
         >
-          <span data-grid="media-thumb" {...stylex.props(styles.filmThumb)}>
-            <Image
-              src={`${CINEMA_ASSETS}/nahledy/koruna.webp`}
-              width={600}
-              height={300}
-              unoptimized
-              alt=""
-              {...stylex.props(layout.fillImage)}
-            />
-          </span>
-          <div>
-            <p data-grid="meta" {...stylex.props(text.meta)}>
-              Filmová satira · 9 scén · 2:48
-            </p>
-            <h3
-              {...stylex.props(
-                text.h3,
-                text.headingAfterMeta,
-                hover.underlineInLink,
-                styles.filmTitle,
-              )}
-            >
-              Daně na dvě pohlednice <span aria-hidden="true">→</span>
-            </h3>
-          </div>
-        </a>
+          <a
+            href={CINEMA_PATH}
+            {...stylex.props(
+              list.streamItem,
+              styles.film,
+              stylex.defaultMarker(),
+            )}
+          >
+            <span data-grid="media-thumb" {...stylex.props(styles.filmThumb)}>
+              <Image
+                src={`${CINEMA_ASSETS}/nahledy/koruna.webp`}
+                width={600}
+                height={300}
+                unoptimized
+                alt=""
+                {...stylex.props(layout.fillImage)}
+              />
+            </span>
+            <div>
+              <p data-grid="meta" {...stylex.props(text.meta)}>
+                Filmová satira · 9 scén · 2:48
+              </p>
+              <h3
+                {...stylex.props(
+                  text.h3,
+                  text.headingAfterMeta,
+                  hover.underlineInLink,
+                  styles.filmTitle,
+                )}
+              >
+                Daně na dvě pohlednice <span aria-hidden="true">→</span>
+              </h3>
+            </div>
+          </a>
+          <a
+            href={KEYNES_VS_HAYEK_PATH}
+            {...stylex.props(
+              list.streamItem,
+              styles.film,
+              stylex.defaultMarker(),
+            )}
+          >
+            <span data-grid="media-thumb" {...stylex.props(styles.filmThumb)}>
+              <Image
+                src={videoAssetUrl(
+                  VIDEO_KEYNES_HAYEK_1.slug,
+                  VIDEO_KEYNES_HAYEK_1.poster,
+                )}
+                width={640}
+                height={360}
+                unoptimized
+                alt=""
+                {...stylex.props(layout.fillImage)}
+              />
+            </span>
+            <div>
+              <p data-grid="meta" {...stylex.props(text.meta)}>
+                Ekonomická klasika · EconStories · 2 díly · 15:00
+              </p>
+              <h3
+                {...stylex.props(
+                  text.h3,
+                  text.headingAfterMeta,
+                  hover.underlineInLink,
+                  styles.filmTitle,
+                )}
+              >
+                Keynes vs. Hayek <span aria-hidden="true">→</span>
+              </h3>
+            </div>
+          </a>
+        </div>
       </section>
 
       {UPCOMING_TALKS.length > 0 && (
@@ -130,16 +180,10 @@ export default function MediaPage() {
                     <Cz>{talk.whenWhere}</Cz>
                   </span>
                 </div>
-                <h3
-                  {...stylex.props(
-                    text.h3,
-                    text.headingAfterMeta,
-                    list.streamItemH3,
-                  )}
-                >
+                <h3 {...stylex.props(text.h3, text.headingAfterMeta)}>
                   <Cz>{talk.title}</Cz>
                 </h3>
-                <p {...stylex.props(text.body, list.streamItemBody)}>
+                <p {...stylex.props(text.body)}>
                   <Cz>{talk.annotation}</Cz>
                 </p>
               </article>
@@ -172,7 +216,7 @@ export default function MediaPage() {
           data-grid="cta-box"
           {...stylex.props(tile.cta)}
         >
-          <div {...stylex.props(tile.ctaCopy)}>
+          <div>
             <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
               Pozvání do médií a na přednášky
             </p>

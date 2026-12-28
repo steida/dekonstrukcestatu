@@ -218,6 +218,10 @@ export const sizes = stylex.defineVars({
   // headings and quotes so they end on one right edge.
   "--ds-measure": () => `calc(${fonts["--ds-step-0"]} * 33.6)`,
 
+  // Date column of news lists: 3 of the 12 columns of a full-width page, so titles start
+  // on the 4th. Fixed, because 3 columns are too narrow for the dates on smaller screens.
+  "--ds-date-col": "16.125rem",
+
   // Integer vertical rhythm currency (any paired half-steps sum to integer 1rlh)
   "--v-1": "1rlh",
   "--v-2": "2rlh",

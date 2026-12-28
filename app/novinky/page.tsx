@@ -5,6 +5,7 @@ import { ExternalLink } from "@/components/ExternalLink";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHead } from "@/components/SectionHead";
+import { SiteLink } from "@/components/SiteLink";
 import { formatCzechDate, getStaticPageMeta } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { getNewsFeed, groupNewsByMonth } from "@/lib/news";
@@ -108,28 +109,17 @@ export default function NovinkyPage() {
                 </div>
                 <div {...stylex.props(list.newsItemBody)}>
                   <p {...stylex.props(text.bl, list.newsItemTitle)}>
-                    {item.isExternal ? (
-                      <ExternalLink href={item.href} style={link.title}>
-                        {item.titlePrefix && <>{item.titlePrefix}: </>}
-                        {item.titleLang ? (
-                          <span lang={item.titleLang}>{item.title}</span>
-                        ) : (
-                          item.title
-                        )}
-                      </ExternalLink>
-                    ) : (
-                      <a href={item.href} {...stylex.props(link.title)}>
-                        {item.titlePrefix && <>{item.titlePrefix}: </>}
-                        {item.titleLang ? (
-                          <span lang={item.titleLang}>{item.title}</span>
-                        ) : (
-                          item.title
-                        )}
-                      </a>
-                    )}
+                    <SiteLink href={item.href} style={link.title}>
+                      {item.titlePrefix && <>{item.titlePrefix}: </>}
+                      {item.titleLang ? (
+                        <span lang={item.titleLang}>{item.title}</span>
+                      ) : (
+                        item.title
+                      )}
+                    </SiteLink>
                   </p>
                   {item.summary && (
-                    <p {...stylex.props(text.small, list.newsItemSummary)}>
+                    <p {...stylex.props(text.small)}>
                       {item.summary}
                       {item.issue !== undefined && (
                         <>

@@ -6,6 +6,7 @@ import type { Styles } from "@/styles/types";
 interface ExternalLinkProps {
   href: string;
   style?: Styles;
+  ariaLabel?: string;
   /** Trailing arrow glyph (default `"↗"`). Pass `null` to omit. */
   icon?: string | null;
   children: ReactNode;
@@ -14,6 +15,7 @@ interface ExternalLinkProps {
 export const ExternalLink: FC<ExternalLinkProps> = ({
   href,
   style,
+  ariaLabel,
   icon = "↗",
   children,
 }) => (
@@ -21,6 +23,9 @@ export const ExternalLink: FC<ExternalLinkProps> = ({
     href={href}
     target="_blank"
     rel="noopener noreferrer"
+    aria-label={
+      ariaLabel ? `${ariaLabel} (otevře se v\u00A0novém okně)` : undefined
+    }
     {...stylex.props(style)}
   >
     {children}

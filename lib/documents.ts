@@ -18,6 +18,14 @@ import {
   type TypeError,
 } from "@evolu/common";
 import { CINEMA_ASSETS, CINEMA_PATH } from "./cinema.ts";
+import { DOPLNENI_LABEL } from "./doplneni.ts";
+import {
+  BITCOINOVY_MAXIMALISMUS_30S_PATH,
+  KEYNES_VS_HAYEK_PATH,
+  VIDEO_BITCOINOVY_MAXIMALISMUS_30S,
+  VIDEO_KEYNES_HAYEK_1,
+  videoAssetUrl,
+} from "./videos.ts";
 import {
   HttpsUrl,
   IsoPartialDate,
@@ -444,7 +452,7 @@ export const DANOVA_REFORMA_DOC: DocMeta = parseOrThrow(
     description:
       "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
     cardDescription:
-      "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X a Y %) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
+      "Čistý daňový model od nuly: dvě pohlednice a dva parametry (X\u00a0a\u00a0Y\u00a0%) pro levici i pravici. Každá koruna daněná jednou a jednotně.",
     url: "/danova-reforma",
     isoDate: "2026-11-24",
     publishedTime: "2026-11-24T14:00:00+01:00",
@@ -465,9 +473,9 @@ export const DOPLNENI_DOC: DocMeta = parseOrThrow(
   DocMeta,
   {
     slug: "doplneni",
-    shortTitle: "Doplnění #1–#10",
+    shortTitle: DOPLNENI_LABEL,
     title: "Doplnění k článku „Daňová reforma podle Dekonstrukce státu“",
-    seoTitle: "Doplnění #1–#10 k Daňové reformě",
+    seoTitle: `${DOPLNENI_LABEL} k Daňové reformě`,
     description:
       "Odpovědi na námitky z diskuse: ztráty, OSVČ, dvě pohlednice, dividendy, jednotná DPH v EU, pojišťovny, 0 % z kapitálových výnosů, děti i progresivní křivka.",
     url: "/danova-reforma/doplneni",
@@ -734,10 +742,24 @@ export const PITVA_PAQ_MAIN: DocMeta = parseOrThrow(
   "PITVA_PAQ_MAIN",
 );
 
+/** Společné všem kapitolám auditu. */
+const PITVA_PAQ_CHAPTER_SHARED = {
+  ogImage: "/images/og-pitva-paq.png",
+  ogImageAlt: OG_ALT_PITVA_PAQ,
+  category: "Forenzní audit",
+  llmsSection: "pitva-paq",
+  sitemapHub: "blog",
+  sitemapPriority: 0.8,
+  about: PITVA_PAQ_ABOUT,
+  citation: [CITATION_CHYTREJSI_DANE],
+  isPartOf: PITVA_PAQ_CHAPTER_PARENT,
+} as const;
+
 export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
   array(DocMeta),
   [
     {
+      ...PITVA_PAQ_CHAPTER_SHARED,
       slug: "01-ramovani-a-alternativy",
       code: "01",
       shortTitle: "Rámování a alternativy",
@@ -750,17 +772,9 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
       pages: "str. 1–66",
-      ogImage: "/images/og-pitva-paq.png",
-      ogImageAlt: OG_ALT_PITVA_PAQ,
-      category: "Forenzní audit",
-      llmsSection: "pitva-paq",
-      sitemapHub: "blog",
-      sitemapPriority: 0.8,
-      about: PITVA_PAQ_ABOUT,
-      citation: [CITATION_CHYTREJSI_DANE],
-      isPartOf: PITVA_PAQ_CHAPTER_PARENT,
     },
     {
+      ...PITVA_PAQ_CHAPTER_SHARED,
       slug: "02-zdaneni-prace",
       code: "02",
       shortTitle: "Zdanění práce",
@@ -772,17 +786,9 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
       pages: "str. 67–97",
-      ogImage: "/images/og-pitva-paq.png",
-      ogImageAlt: OG_ALT_PITVA_PAQ,
-      category: "Forenzní audit",
-      llmsSection: "pitva-paq",
-      sitemapHub: "blog",
-      sitemapPriority: 0.8,
-      about: PITVA_PAQ_ABOUT,
-      citation: [CITATION_CHYTREJSI_DANE],
-      isPartOf: PITVA_PAQ_CHAPTER_PARENT,
     },
     {
+      ...PITVA_PAQ_CHAPTER_SHARED,
       slug: "03-zdaneni-spotreby",
       code: "03",
       shortTitle: "Zdanění spotřeby",
@@ -794,17 +800,9 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
       pages: "str. 98–135",
-      ogImage: "/images/og-pitva-paq.png",
-      ogImageAlt: OG_ALT_PITVA_PAQ,
-      category: "Forenzní audit",
-      llmsSection: "pitva-paq",
-      sitemapHub: "blog",
-      sitemapPriority: 0.8,
-      about: PITVA_PAQ_ABOUT,
-      citation: [CITATION_CHYTREJSI_DANE],
-      isPartOf: PITVA_PAQ_CHAPTER_PARENT,
     },
     {
+      ...PITVA_PAQ_CHAPTER_SHARED,
       slug: "04-zdaneni-majetku",
       code: "04",
       shortTitle: "Zdanění majetku",
@@ -816,17 +814,9 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
       pages: "str. 136–182",
-      ogImage: "/images/og-pitva-paq.png",
-      ogImageAlt: OG_ALT_PITVA_PAQ,
-      category: "Forenzní audit",
-      llmsSection: "pitva-paq",
-      sitemapHub: "blog",
-      sitemapPriority: 0.8,
-      about: PITVA_PAQ_ABOUT,
-      citation: [CITATION_CHYTREJSI_DANE],
-      isPartOf: PITVA_PAQ_CHAPTER_PARENT,
     },
     {
+      ...PITVA_PAQ_CHAPTER_SHARED,
       slug: "05-zdaneni-firem",
       code: "05",
       shortTitle: "Zdanění zisků firem",
@@ -838,17 +828,9 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
       pages: "str. 183–202",
-      ogImage: "/images/og-pitva-paq.png",
-      ogImageAlt: OG_ALT_PITVA_PAQ,
-      category: "Forenzní audit",
-      llmsSection: "pitva-paq",
-      sitemapHub: "blog",
-      sitemapPriority: 0.8,
-      about: PITVA_PAQ_ABOUT,
-      citation: [CITATION_CHYTREJSI_DANE],
-      isPartOf: PITVA_PAQ_CHAPTER_PARENT,
     },
     {
+      ...PITVA_PAQ_CHAPTER_SHARED,
       slug: "06-metodika-a-obskurantismus",
       code: "06",
       shortTitle: "Metodika a obskurantismus",
@@ -861,15 +843,6 @@ export const PITVA_PAQ_CHAPTERS: readonly DocMeta[] = parseOrThrow(
       isoDate: "2026-11-25",
       publishedTime: "2026-11-25T12:00:00+01:00",
       pages: "str. 203–222",
-      ogImage: "/images/og-pitva-paq.png",
-      ogImageAlt: OG_ALT_PITVA_PAQ,
-      category: "Forenzní audit",
-      llmsSection: "pitva-paq",
-      sitemapHub: "blog",
-      sitemapPriority: 0.8,
-      about: PITVA_PAQ_ABOUT,
-      citation: [CITATION_CHYTREJSI_DANE],
-      isPartOf: PITVA_PAQ_CHAPTER_PARENT,
     },
   ],
   "PITVA_PAQ_CHAPTERS",
@@ -967,10 +940,24 @@ export const PITVA_PAQ_ALL: readonly DocMeta[] = [
   PITVA_PAQ_SVARCSYSTEM,
 ];
 
+/** Společné všem studiím k Hall–Rabushkovi. */
+const VYZKUM_HR_STUDY_SHARED = {
+  ogImage: "/images/og-danova-reforma.png",
+  ogImageAlt: OG_ALT_DANOVA_REFORMA,
+  category: "Výzkum Hall–Rabushka",
+  llmsSection: "danova-reforma",
+  sitemapHub: "vyzkum",
+  sitemapPriority: 0.8,
+  about: [ENTITY_HALL_RABUSHKA],
+  citation: [CITATION_HALL_RABUSHKA],
+  isPartOf: VYZKUM_HR_PARENT,
+} as const;
+
 export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
   array(DocMeta),
   [
     {
+      ...VYZKUM_HR_STUDY_SHARED,
       slug: "05-hr-mechanika-a-okrajove-pripady",
       code: "01",
       shortTitle: "Mechanika a okrajové případy",
@@ -981,17 +968,9 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       url: "/danova-reforma/vyzkum/05-hr-mechanika-a-okrajove-pripady",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
-      ogImage: "/images/og-danova-reforma.png",
-      ogImageAlt: OG_ALT_DANOVA_REFORMA,
-      category: "Výzkum Hall–Rabushka",
-      llmsSection: "danova-reforma",
-      sitemapHub: "vyzkum",
-      sitemapPriority: 0.8,
-      about: [ENTITY_HALL_RABUSHKA],
-      citation: [CITATION_HALL_RABUSHKA],
-      isPartOf: VYZKUM_HR_PARENT,
     },
     {
+      ...VYZKUM_HR_STUDY_SHARED,
       slug: "06-hr-praxe-ve-svete-a-historie",
       code: "02",
       shortTitle: "Praxe ve světě a historie",
@@ -1002,17 +981,9 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       url: "/danova-reforma/vyzkum/06-hr-praxe-ve-svete-a-historie",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
-      ogImage: "/images/og-danova-reforma.png",
-      ogImageAlt: OG_ALT_DANOVA_REFORMA,
-      category: "Výzkum Hall–Rabushka",
-      llmsSection: "danova-reforma",
-      sitemapHub: "vyzkum",
-      sitemapPriority: 0.8,
-      about: [ENTITY_HALL_RABUSHKA],
-      citation: [CITATION_HALL_RABUSHKA],
-      isPartOf: VYZKUM_HR_PARENT,
     },
     {
+      ...VYZKUM_HR_STUDY_SHARED,
       slug: "07-hr-cesko-eu-a-makro-cisla",
       code: "03",
       shortTitle: "Česko, EU a makročísla",
@@ -1024,17 +995,9 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       url: "/danova-reforma/vyzkum/07-hr-cesko-eu-a-makro-cisla",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
-      ogImage: "/images/og-danova-reforma.png",
-      ogImageAlt: OG_ALT_DANOVA_REFORMA,
-      category: "Výzkum Hall–Rabushka",
-      llmsSection: "danova-reforma",
-      sitemapHub: "vyzkum",
-      sitemapPriority: 0.8,
-      about: [ENTITY_HALL_RABUSHKA],
-      citation: [CITATION_HALL_RABUSHKA],
-      isPartOf: VYZKUM_HR_PARENT,
     },
     {
+      ...VYZKUM_HR_STUDY_SHARED,
       slug: "08-hr-kritika-a-protiargumenty",
       code: "04",
       shortTitle: "Kritika a protiargumenty",
@@ -1046,17 +1009,9 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       url: "/danova-reforma/vyzkum/08-hr-kritika-a-protiargumenty",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
-      ogImage: "/images/og-danova-reforma.png",
-      ogImageAlt: OG_ALT_DANOVA_REFORMA,
-      category: "Výzkum Hall–Rabushka",
-      llmsSection: "danova-reforma",
-      sitemapHub: "vyzkum",
-      sitemapPriority: 0.8,
-      about: [ENTITY_HALL_RABUSHKA],
-      citation: [CITATION_HALL_RABUSHKA],
-      isPartOf: VYZKUM_HR_PARENT,
     },
     {
+      ...VYZKUM_HR_STUDY_SHARED,
       slug: "09-hr-dph-obchod-a-hacky",
       code: "05",
       shortTitle: "DPH, obchod a 5 hacků",
@@ -1068,21 +1023,15 @@ export const VYZKUM_HR_STUDIES: readonly DocMeta[] = parseOrThrow(
       url: "/danova-reforma/vyzkum/09-hr-dph-obchod-a-hacky",
       isoDate: "2026-11-24",
       publishedTime: "2026-11-24T12:00:00+01:00",
-      ogImage: "/images/og-danova-reforma.png",
-      ogImageAlt: OG_ALT_DANOVA_REFORMA,
-      category: "Výzkum Hall–Rabushka",
-      llmsSection: "danova-reforma",
-      sitemapHub: "vyzkum",
-      sitemapPriority: 0.8,
-      about: [ENTITY_HALL_RABUSHKA],
-      citation: [CITATION_HALL_RABUSHKA],
-      isPartOf: VYZKUM_HR_PARENT,
     },
   ],
   "VYZKUM_HR_STUDIES",
 );
 
-/** Jediný zdroj pravdy pro všechny Markdown dokumenty na webu. */
+/**
+ * Jediný zdroj pravdy pro všechny Markdown dokumenty na webu. Texty blogu patří
+ * od nejnovějšího: jejich pořadí určuje výpis `/blog` i odkazy na sousední eseje.
+ */
 export const ALL_DOCS: readonly DocMeta[] = parseOrThrow(
   array(DocMeta),
   [
@@ -1094,11 +1043,11 @@ export const ALL_DOCS: readonly DocMeta[] = parseOrThrow(
     PITVA_PAQ_SVARCSYSTEM,
     SROVNANI_REFOREM_DOC,
     PITVA_PAQ_IROZHLAS,
+    PITVA_PAQ_DANOVY_RAJ,
     PITVA_PAQ_ESSAY,
     DANOVA_REFORMA_DOC,
     DOPLNENI_DOC,
     PITVA_PAQ_MAIN,
-    PITVA_PAQ_DANOVY_RAJ,
     ...PITVA_PAQ_CHAPTERS,
     ...VYZKUM_HR_STUDIES,
   ],
@@ -1125,7 +1074,7 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_ALT,
       isoDate: "2026-11-24",
-      modifiedIsoDate: "2026-12-23",
+      modifiedIsoDate: "2026-12-28",
       sitemapPriority: 1.0,
       llmsSection: "main",
     },
@@ -1188,8 +1137,42 @@ export const STATIC_SITE_PAGES: readonly StaticSitePageMeta[] = parseOrThrow(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_ALT,
       isoDate: "2026-11-24",
-      modifiedIsoDate: "2026-12-23",
+      modifiedIsoDate: "2026-12-28",
       sitemapPriority: 0.8,
+      llmsSection: "main",
+    },
+    {
+      url: KEYNES_VS_HAYEK_PATH,
+      title: "Keynes vs. Hayek – rapové souboje s českými titulky",
+      seoTitle:
+        "Keynes vs. Hayek – Fear the Boom and Bust a Fight of the Century (české titulky)",
+      description:
+        "Dva hlavní tábory moderní ekonomie v patnácti minutách rapu od EconStories (Fear the Boom and Bust a Fight of the Century) – se svolením autorů, bez reklam a s českými titulky.",
+      ogImage: videoAssetUrl(
+        VIDEO_KEYNES_HAYEK_1.slug,
+        VIDEO_KEYNES_HAYEK_1.ogImage,
+      ),
+      ogImageAlt: VIDEO_KEYNES_HAYEK_1.posterAlt,
+      isoDate: "2026-12-28",
+      publishedTime: "2026-12-28T15:30:00+01:00",
+      sitemapPriority: 0.7,
+      llmsSection: "main",
+      includeInRss: true,
+      category: "Video",
+    },
+    {
+      url: BITCOINOVY_MAXIMALISMUS_30S_PATH,
+      title: VIDEO_BITCOINOVY_MAXIMALISMUS_30S.title,
+      seoTitle:
+        "Bitcoinový maximalismus ve 30 vteřinách – „kryptoměny“, altcoiny a shitcoiny",
+      description: VIDEO_BITCOINOVY_MAXIMALISMUS_30S.description,
+      ogImage: videoAssetUrl(
+        VIDEO_BITCOINOVY_MAXIMALISMUS_30S.slug,
+        VIDEO_BITCOINOVY_MAXIMALISMUS_30S.ogImage,
+      ),
+      ogImageAlt: VIDEO_BITCOINOVY_MAXIMALISMUS_30S.posterAlt,
+      isoDate: "2026-12-28",
+      sitemapPriority: 0.5,
       llmsSection: "main",
     },
     {

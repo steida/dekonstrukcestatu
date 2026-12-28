@@ -135,6 +135,7 @@ export const tile = stylex.create({
     borderLeftColor: colors["--accent"],
   },
   calloutParagraph: {
+    maxWidth: "none",
     marginBlockStart: {
       default: null,
       ":not(:first-child)": sizes["--v-1"],
@@ -153,8 +154,5 @@ export const tile = stylex.create({
     "--box-edge": `inset 4px 0 0 ${colors["--accent"]}`,
     borderLeftWidth: { default: 0, [media.printOrForcedColors]: "4px" },
     borderLeftColor: colors["--accent"],
-  },
-  ctaCopy: {
-    maxWidth: "66ch",
   },
 });

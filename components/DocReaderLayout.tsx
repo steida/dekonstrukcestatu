@@ -261,6 +261,8 @@ const docLinkStyles = ({
   isCurrent && inSwitcher && docs.linkCurrentInSwitcher,
 ];
 
+const isFollowup = (doc: DocMeta): boolean => doc.llmsSection === "fact-checks";
+
 const SidebarDocList: FC<{
   items: readonly DocMeta[];
   currentUrl: SitePath;
@@ -332,17 +334,10 @@ export async function DocReaderLayout({
   const essayItem = hasLeadEssay ? sidebarItems[0] : null;
   const isEssay = essayItem?.url === currentDoc.url;
   const remainingItems = hasLeadEssay ? sidebarItems.slice(1) : sidebarItems;
-  const followupSlugs = new Set([
-    "fact-check-danovy-raj-evropy",
-    "danime-praci-ale-majetek-temer-vubec",
-    "fact-check-svarcsystem",
-  ]);
-  const followupItems = hasLeadEssay
-    ? remainingItems.filter((item) => followupSlugs.has(item.slug))
-    : [];
+  const followupItems = hasLeadEssay ? remainingItems.filter(isFollowup) : [];
   const numberedItems =
     followupItems.length > 0
-      ? remainingItems.filter((item) => !followupSlugs.has(item.slug))
+      ? remainingItems.filter((item) => !isFollowup(item))
       : remainingItems;
   const auditRange =
     numberedItems.length > 0

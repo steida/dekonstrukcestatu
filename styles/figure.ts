@@ -321,3 +321,105 @@ export const tabs = stylex.create({
     "::before": { content: { default: null, [media.belowSm]: '"·\u00a0"' } },
   },
 });
+
+/**
+ * Card around a diagram's slider. Its head stays in each diagram, because every
+ * label needs a different width before it stacks.
+ */
+export const slider = stylex.create({
+  card: {
+    containerType: "inline-size",
+    display: "flex",
+    flexDirection: "column",
+    gap: { default: "0.25rem", [media.sm]: "0.35rem" },
+    minWidth: 0,
+    padding: {
+      default: "0.42rem 0.5rem 0.45rem",
+      [media.sm]: "0.5rem 0.65rem 0.55rem",
+    },
+    borderWidth: "1.5px",
+    borderStyle: "solid",
+    borderColor: colors["--border-strong"],
+    background: colors["--surface-elevated"],
+  },
+  label: {
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 700,
+    letterSpacing: "0.04em",
+    textTransform: "uppercase",
+    lineHeight: 1.25,
+    color: colors["--ink-muted"],
+  },
+  value: {
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 700,
+    lineHeight: 1.25,
+    color: colors["--b-blue"],
+    fontVariantNumeric: "tabular-nums",
+  },
+  bounds: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: "0.5rem",
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: 1.2,
+    color: colors["--ink-faint"],
+    fontVariantNumeric: "tabular-nums",
+  },
+});
+
+/** Buttons that set a diagram to a prepared state. */
+export const presets = stylex.create({
+  group: {
+    maxWidth: "100%",
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "0.4rem",
+  },
+  // Diagrams override the side padding on a phone where their labels would leave ragged rows.
+  button: {
+    flex: { default: null, [media.belowSm]: "1 1 auto" },
+    minWidth: 0,
+    maxWidth: "100%",
+    padding: { default: "0.32rem 0.36rem", [media.sm]: "0.3rem 0.6rem" },
+    borderWidth: "1.5px",
+    borderStyle: "solid",
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 600,
+    lineHeight: 1.25,
+    textAlign: "center",
+    overflowWrap: "break-word",
+    cursor: "pointer",
+    transition:
+      "border-color 160ms ease, background-color 160ms ease, color 160ms ease",
+  },
+  buttonIdle: {
+    borderColor: {
+      default: colors["--border-strong"],
+      ":active": colors["--b-blue"],
+      [media.hover]: {
+        ":hover": colors["--ink"],
+        ":active": colors["--b-blue"],
+      },
+    },
+    backgroundColor: {
+      default: colors["--surface-elevated"],
+      ":active": colors["--b-blue-tint"],
+    },
+    color: { default: colors["--ink"], ":active": colors["--b-blue"] },
+  },
+  buttonActive: {
+    borderColor: {
+      default: colors["--b-blue"],
+      [media.forcedColors]: "Highlight",
+    },
+    backgroundColor: colors["--surface"],
+    color: colors["--b-blue"],
+  },
+});

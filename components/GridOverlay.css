@@ -13,6 +13,11 @@
 :root {
   --ds-grid-mask-bg: var(--bg);
   --ds-grid-local: color-mix(in srgb, var(--b-blue) 30%, transparent);
+  --ds-grid-lines: linear-gradient(
+    to bottom,
+    var(--ds-grid-local) 1px,
+    transparent 1px
+  );
   --ds-grid-frame: color-mix(in srgb, var(--b-blue) 54%, transparent);
   --ds-grid-frame-side: color-mix(in srgb, var(--b-blue) 24%, transparent);
   --ds-grid-tick: color-mix(in srgb, var(--b-blue) 82%, transparent);
@@ -101,11 +106,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: var(--ds-grid-lines);
       background-size: 100% 1lh;
       background-position: left bottom;
     }
@@ -141,11 +142,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: var(--ds-grid-lines);
       background-size: 100% 1lh;
       background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
     }
@@ -184,11 +181,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
         inset: 0;
         pointer-events: none;
         z-index: 1;
-        background-image: linear-gradient(
-          to bottom,
-          var(--ds-grid-local) 1px,
-          transparent 1px
-        );
+        background-image: var(--ds-grid-lines);
         background-size: 100% 1lh;
         background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
       }
@@ -248,11 +241,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       inset: var(--bl-lock) 0 0 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: var(--ds-grid-lines);
       background-size: 100% 1lh;
       background-position: left 1cap;
     }
@@ -309,11 +298,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       th {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: var(--ds-grid-lines);
       background-size: 100% 1lh;
       background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
       background-repeat: repeat-y;
@@ -326,11 +311,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       td {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: var(--ds-grid-lines);
       background-size: 100% 1lh;
       background-position: left calc(0.5lh + var(--ds-grid-bl-off));
       background-repeat: repeat-y;
@@ -348,11 +329,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
         th {
         background-origin: content-box;
         background-clip: content-box;
-        background-image: linear-gradient(
-          to bottom,
-          var(--ds-grid-local) 1px,
-          transparent 1px
-        );
+        background-image: var(--ds-grid-lines);
         background-size: 100% 1lh;
         background-position: left 0 bottom calc(0.5lh - var(--ds-grid-bl-off));
         background-repeat: repeat-y;
@@ -365,11 +342,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
         td {
         background-origin: content-box;
         background-clip: content-box;
-        background-image: linear-gradient(
-          to bottom,
-          var(--ds-grid-local) 1px,
-          transparent 1px
-        );
+        background-image: var(--ds-grid-lines);
         background-size: 100% 1lh;
         background-position: left calc(0.5lh + var(--ds-grid-bl-off));
         background-repeat: repeat-y;
@@ -393,11 +366,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
     [data-grid~="sidebar__group-label"] {
     background-origin: content-box;
     background-clip: content-box;
-    background-image: linear-gradient(
-      to bottom,
-      var(--ds-grid-local) 1px,
-      transparent 1px
-    );
+    background-image: var(--ds-grid-lines);
     background-size: 100% 1lh;
     background-position: left calc(0.5lh + var(--ds-grid-bl-off));
     background-repeat: repeat-y;
@@ -410,8 +379,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
     [data-grid~="sidebar__sticky"]
     [data-grid~="sidebar__link"] {
     background-image:
-      linear-gradient(to bottom, var(--ds-grid-local) 1px, transparent 1px),
-      linear-gradient(transparent, transparent);
+      var(--ds-grid-lines), linear-gradient(transparent, transparent);
     background-origin: content-box, border-box;
     background-clip: content-box, border-box;
     background-size:
@@ -477,6 +445,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       [data-grid~="article-banner"],
       [data-grid~="banner-link"],
       [data-grid~="triptych__item"],
+      [data-grid~="video-plate"],
       [data-grid~="hero__avatar-wrap"],
       [data-grid~="book-cover-link"],
       [data-grid~="press-photo__picture"]
@@ -504,6 +473,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       [data-grid~="article-banner"],
       [data-grid~="banner-link"],
       [data-grid~="triptych__item"],
+      [data-grid~="video-plate"],
       [data-grid~="hero__portrait-wrap"],
       [data-grid~="hero__avatar-wrap"],
       [data-grid~="book-cover-link"],
@@ -831,11 +801,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       inset: var(--bl-lock) 0 0 0;
       pointer-events: none;
       z-index: 1;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: var(--ds-grid-lines);
       background-size: 100% 1lh;
       background-position: left 1cap;
     }
@@ -901,11 +867,7 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       ) {
       background-origin: content-box;
       background-clip: content-box;
-      background-image: linear-gradient(
-        to bottom,
-        var(--ds-grid-local) 1px,
-        transparent 1px
-      );
+      background-image: var(--ds-grid-lines);
       background-size: 100% 1lh;
       background-position: left calc(0.5lh + var(--ds-grid-bl-off));
       background-repeat: repeat-y;

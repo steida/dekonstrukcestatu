@@ -3,7 +3,8 @@
 // https://github.com/steida/dekonstrukcestatu
 // SPDX-License-Identifier: MIT
 
-import { ALL_DIAGRAMS_BY_ID } from "./diagram-specs";
+import { ARTICLE_MARKER_COMMENT_RE, ArticleMarker } from "./article-markers";
+import { ALL_DIAGRAMS_BY_ID, DiagramId } from "./diagram-specs";
 import {
   ALL_DOCS,
   DANOVA_REFORMA_DOC,
@@ -24,6 +25,7 @@ import { CURATED_MEDIA } from "./media";
 import { SITE_LAUNCH_END_DATE } from "./news";
 import { getRevisionTargets, REVISIONS } from "./revisions";
 import { toIsoTimestamp, type IsoTimestamp, type PlainDateIso } from "./types";
+import { ALL_VIDEOS_BY_ID } from "./videos";
 
 function absUrl(relPath: string): string {
   return relPath === "/" ? SITE_URL : `${SITE_URL}${relPath}`;
@@ -41,29 +43,35 @@ function mapOutsideCode(
 }
 
 function prepareForLlmsFull(raw: string, docUrl: string): string {
-  const withMarkers = raw
-    // Replace the interactive grid button marker with a plain-text note
-    .replace(
-      /<!--\s*GRID_TOGGLE\s*-->\s*/g,
-      "(Na webu je zde tlačítko pro zapnutí typografické mřížky, zkratka Shift + G.)\n\n",
-    )
-    // The postcards replace a divider on the web, so keep the divider here
-    .replace(/<!--\s*TWO_POSTCARDS\s*-->/g, "---")
-    // Replace inline diagram placeholders with their full structured descriptions
-    .replace(/<!--\s*(DIAGRAM_[A-Z0-9_]+)\s*-->\s*/g, (_match, key: string) => {
-      const spec = ALL_DIAGRAMS_BY_ID[key];
-      if (!spec) {
-        throw new Error(
-          `Unknown diagram marker "${key}" while generating llms-full.txt for ${docUrl}`,
-        );
-      }
-      const cleanCaption = spec.caption.trim().replace(/[.:\s]+$/, "");
-      const terminal = /[!?]$/.test(cleanCaption) ? "" : ".";
-      return `> **Diagram – ${cleanCaption}${terminal}** ${spec.description}\n\n`;
-    });
-
-  return mapOutsideCode(withMarkers, (segment) =>
+  return mapOutsideCode(raw, (segment) =>
     segment
+      .replace(ARTICLE_MARKER_COMMENT_RE, (_match, rawToken: string) => {
+        const parsed = ArticleMarker.fromUnknown(rawToken);
+        if (!parsed.ok) {
+          throw new Error(
+            `Unknown article marker "${rawToken}" while generating llms-full.txt for ${docUrl}`,
+            { cause: parsed.error },
+          );
+        }
+        const token = parsed.value;
+        if (token === "GRID_TOGGLE") {
+          return "(Na webu je zde tlačítko pro zapnutí typografické mřížky, zkratka Shift + G.)";
+        }
+        if (token === "TWO_POSTCARDS") {
+          return "---";
+        }
+        if (DiagramId.is(token)) {
+          const spec = ALL_DIAGRAMS_BY_ID[token];
+          const cleanCaption = spec.caption.trim().replace(/[.:\s]+$/, "");
+          const terminal = /[!?]$/.test(cleanCaption) ? "" : ".";
+          return `> **Diagram – ${cleanCaption}${terminal}** ${spec.description}`;
+        }
+        const spec = ALL_VIDEOS_BY_ID[token];
+        const originSuffix = spec.origin
+          ? ` (${spec.origin.label}: ${spec.origin.href})`
+          : "";
+        return `> **Video – ${spec.title} (${spec.durationLabel}).** ${spec.description}${originSuffix}`;
+      })
       // Keep consistent • bullets inside table cells and convert standalone <br> to "; "
       .replace(/\s*<br\s*\/?>\s*•\s*/gi, " • ")
       .replace(/\s*<br\s*\/?>\s*/gi, "; ")
@@ -139,7 +147,7 @@ function buildFullArticleSections(): string[] {
       }),
     );
 
-    // Place the practical EU implementation roadmap right after Doplnění #1–#10
+    // Place the practical EU implementation roadmap right after Doplnění
     if (doc.url === DOPLNENI_DOC.url) {
       sections.push(
         formatFullSection({
