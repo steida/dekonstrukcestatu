@@ -16,7 +16,6 @@ import { getStaticPageMeta, SITE_URL } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import {
   KEYNES_VS_HAYEK_PATH,
-  KEYNES_VS_HAYEK_PERMISSION_URL,
   VIDEO_KEYNES_HAYEK_1,
   VIDEO_KEYNES_HAYEK_2,
   videoAssetUrl,
@@ -131,18 +130,10 @@ export default function KeynesVsHayekPage() {
         eyebrow="Ekonomická klasika · EconStories, 2010–2011"
         title="Keynes vs. Hayek"
         lead={
-          <>
-            <Cz>
-              Dva hlavní tábory moderní ekonomie v patnácti minutách rapu –{" "}
-            </Cz>
-            <ExternalLink
-              href={KEYNES_VS_HAYEK_PERMISSION_URL}
-              style={[link.base, link.ink]}
-            >
-              <Cz>se svolením autorů</Cz>
-            </ExternalLink>
-            <Cz>, bez reklam a s českými titulky.</Cz>
-          </>
+          <Cz>
+            Dva hlavní tábory moderní ekonomie v patnácti minutách rapu – bez
+            reklam a s českými titulky.
+          </Cz>
         }
       />
 

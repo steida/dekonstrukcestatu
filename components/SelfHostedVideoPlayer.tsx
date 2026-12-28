@@ -114,6 +114,17 @@ export const SelfHostedVideoPlayer: FC<SelfHostedVideoPlayerProps> = ({
     };
   }, []);
 
+  // Only one video on a page should play at a time.
+  const handlePlay = () => {
+    const current = videoRef.current;
+    if (!current) return;
+    for (const other of document.querySelectorAll("video")) {
+      if (other !== current && !other.paused) {
+        other.pause();
+      }
+    }
+  };
+
   return (
     <video
       ref={videoRef}
@@ -124,6 +135,7 @@ export const SelfHostedVideoPlayer: FC<SelfHostedVideoPlayerProps> = ({
       poster={poster}
       loading={lazy ? "lazy" : undefined}
       aria-label={ariaLabel}
+      onPlay={handlePlay}
       {...stylex.props(styles.video)}
     >
       {sources.map((source) => (

@@ -102,6 +102,10 @@ export const VideoSpec = object({
   /** Volitelné další jazykové stopy (např. anglické titulky jako druhá stopa). */
   extraTracks: optional(nonEmptyArray(array(VideoTrack))),
   creditText: NonEmptyTrimmedString300,
+  /** Volitelný odkaz na svolení autorů (zobrazí se za `creditText`). */
+  permission: optional(VideoLink),
+  /** Volitelný kredit k titulkům (zobrazí se za `·`). */
+  subtitlesCredit: optional(NonEmptyTrimmedString160),
   origin: optional(VideoLink),
   /** Volitelný název původního autora videa (jinak Daniel Steigerwald). */
   creatorName: optional(NonEmptyTrimmedString160),
@@ -204,8 +208,12 @@ export const VIDEO_KEYNES_HAYEK_1: VideoSpec = parseOrThrow(
         label: "English",
       },
     ],
-    creditText:
-      "EconStories (Papola, Roberts), se svolením autorů · titulky Dekonstrukce státu",
+    creditText: "EconStories (Papola, Roberts)",
+    permission: {
+      label: "se svolením autorů",
+      href: KEYNES_VS_HAYEK_PERMISSION_URL,
+    },
+    subtitlesCredit: "titulky Dekonstrukce státu",
     origin: {
       label: "originál",
       href: "https://www.youtube.com/watch?v=d0nERTFo-Sk",
@@ -260,8 +268,12 @@ export const VIDEO_KEYNES_HAYEK_2: VideoSpec = parseOrThrow(
         label: "English",
       },
     ],
-    creditText:
-      "EconStories (Papola, Roberts), se svolením autorů · titulky Lukáš Kubec, úprava Dekonstrukce státu",
+    creditText: "EconStories (Papola, Roberts)",
+    permission: {
+      label: "se svolením autorů",
+      href: KEYNES_VS_HAYEK_PERMISSION_URL,
+    },
+    subtitlesCredit: "titulky Lukáš Kubec, úprava Dekonstrukce státu",
     origin: {
       label: "originál",
       href: "https://www.youtube.com/watch?v=GTQnarzmTOc",

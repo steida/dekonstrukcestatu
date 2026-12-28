@@ -107,6 +107,15 @@ export const SelfHostedVideo: FC<SelfHostedVideoProps> = ({
           {!isPage && `${video.durationLabel} · `}
           {video.creditText}
         </Cz>
+        {video.permission && (
+          <>
+            {", "}
+            <ExternalLink href={video.permission.href} style={link.base}>
+              <Cz>{video.permission.label}</Cz>
+            </ExternalLink>
+          </>
+        )}
+        {video.subtitlesCredit && <Cz>{` · ${video.subtitlesCredit}`}</Cz>}
         {video.origin && (
           <>
             {" ("}
