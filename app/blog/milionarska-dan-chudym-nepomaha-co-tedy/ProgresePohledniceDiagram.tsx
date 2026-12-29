@@ -2,18 +2,22 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useMemo, useState } from "react";
+import { DiagramNotes } from "@/components/DiagramNotes";
+import { DiagramRules } from "@/components/DiagramRules";
+import {
+  type DiagramTab,
+  DiagramTabs,
+  getDiagramTabId,
+} from "@/components/DiagramTabs";
+import { LAW_2026 } from "@/lib/tax-reform-model/data";
 import {
   createProgressionPlot,
   fmtPct,
   type Proposal,
   r2,
-} from "@/lib/progression";
-import { LAW_2026 } from "@/lib/tax-reform-model/data";
-import { DiagramNotes } from "./DiagramNotes";
-import { type DiagramTab, DiagramTabs, getDiagramTabId } from "./DiagramTabs";
+} from "./progression";
 import {
   Bead,
-  DiagramRules,
   PercentGrid,
   plotCss,
   PlotWash,

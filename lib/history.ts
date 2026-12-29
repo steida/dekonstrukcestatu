@@ -4,7 +4,7 @@
  * throwing in opaque-origin or rate-limited browser environments (local file
  * previews, sandboxed iframes, Safari history throttling).
  */
-export function replaceUrl(nextUrl: string): void {
+export function replaceUrl(nextUrl: string | URL): void {
   try {
     window.history.replaceState(window.history.state, "", nextUrl);
   } catch {

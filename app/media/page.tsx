@@ -2,10 +2,11 @@ import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Cz } from "@/components/Cz";
+import { ExternalLink } from "@/components/ExternalLink";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
-import { MediaStreamItem } from "@/components/MediaStreamItem";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHead } from "@/components/SectionHead";
+import { SiteLink } from "@/components/SiteLink";
 import { CINEMA_ASSETS, CINEMA_PATH } from "@/lib/cinema";
 import { getStaticPageMeta } from "@/lib/documents";
 import { CURATED_MEDIA, UPCOMING_TALKS } from "@/lib/media";
@@ -170,22 +171,16 @@ export default function MediaPage() {
                 {...stylex.props(list.streamItem)}
               >
                 <div data-grid="meta" {...stylex.props(text.meta)}>
-                  <span {...stylex.props(text.metaAccent)}>
-                    <Cz>{talk.label}</Cz>
-                  </span>
+                  <span {...stylex.props(text.metaAccent)}>{talk.label}</span>
                   <span aria-hidden="true" {...stylex.props(meta.separator)}>
                     /
                   </span>
-                  <span>
-                    <Cz>{talk.whenWhere}</Cz>
-                  </span>
+                  <span>{talk.whenWhere}</span>
                 </div>
                 <h3 {...stylex.props(text.h3, text.headingAfterMeta)}>
-                  <Cz>{talk.title}</Cz>
+                  {talk.title}
                 </h3>
-                <p {...stylex.props(text.body)}>
-                  <Cz>{talk.annotation}</Cz>
-                </p>
+                <p {...stylex.props(text.body)}>{talk.annotation}</p>
               </article>
             ))}
           </div>
@@ -200,12 +195,45 @@ export default function MediaPage() {
 
         <ol {...stylex.props(list.stream, list.streamNoTop)}>
           {CURATED_MEDIA.map((item, index) => (
-            <MediaStreamItem
-              key={item.href}
-              item={item}
-              index={index}
-              headingAs="h3"
-            />
+            <li key={item.href} {...stylex.props(list.numberedItem)}>
+              <span {...stylex.props(text.bl, list.numberedItemNum)}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div {...stylex.props(list.numberedItemBody)}>
+                <div data-grid="meta" {...stylex.props(text.meta)}>
+                  <span {...stylex.props(text.metaAccent)}>{item.outlet}</span>
+                  <span aria-hidden="true" {...stylex.props(meta.separator)}>
+                    /
+                  </span>
+                  <time dateTime={item.dateIso}>{item.date}</time>
+                </div>
+                <h3 {...stylex.props(text.h3, text.headingAfterMeta)}>
+                  <ExternalLink href={item.href} style={link.title}>
+                    <span lang={item.titleLang}>{item.title}</span>
+                  </ExternalLink>
+                </h3>
+                {(item.note || item.extras) && (
+                  <p {...stylex.props(text.body)}>
+                    {item.note}
+                    {item.note && item.extras && " "}
+                    {item.extras?.map((extra, idx) => (
+                      <span key={extra.href}>
+                        {idx > 0 && " · "}
+                        <SiteLink
+                          href={extra.href}
+                          ariaLabel={extra.ariaLabel}
+                          style={
+                            extra.subtle ? link.title : [link.base, link.ink]
+                          }
+                        >
+                          {extra.label}
+                        </SiteLink>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
           ))}
         </ol>
       </section>

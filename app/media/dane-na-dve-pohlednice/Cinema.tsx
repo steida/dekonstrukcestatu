@@ -11,6 +11,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { replaceUrl } from "@/lib/history";
 import { styles } from "./Cinema.styles";
 import {
   chapters,
@@ -672,7 +673,7 @@ export function Cinema({
     setSelected(scene);
     const url = new URL(window.location.href);
     url.hash = scene?.id ?? "";
-    window.history.replaceState(window.history.state, "", url);
+    replaceUrl(url);
   }
 
   function poster() {

@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { BlogArticle } from "@/components/BlogArticle";
 import { DiagramFigure } from "@/components/DiagramFigure";
-import { GridToggleButton } from "@/components/GridToggleButton";
+import { GridToggleButton } from "./GridToggleButton";
 import { DANE_TYPOGRAFIE_DIAGRAMS } from "@/lib/diagram-specs";
 import { readDiagramSvg } from "@/lib/diagrams";
 import { DANE_TYPOGRAFIE_DOC } from "@/lib/documents";

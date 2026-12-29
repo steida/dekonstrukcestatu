@@ -3,7 +3,10 @@
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useSyncExternalStore } from "react";
 import { button } from "@/styles/button";
-import { getGridEnabledSnapshot, subscribeGridState } from "./GridOverlay";
+import {
+  getGridEnabledSnapshot,
+  subscribeGridState,
+} from "@/components/GridOverlay";
 
 const getServerGridEnabled = () => false;
 

@@ -1,6 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
-import { LogoMark } from "./LogoMark";
 import { SiteNav } from "./SiteNav";
 import { ThemeToggle } from "./ThemeToggle";
 import { layout, ruled } from "@/styles/layout";
@@ -105,7 +104,17 @@ export const SiteHeader: FC = () => (
         data-grid-logo="true"
         {...stylex.props(hover.inkToAccent, styles.brand)}
       >
-        <LogoMark {...stylex.props(styles.mark)} />
+        <svg
+          viewBox="0 0 100 100"
+          fill="currentColor"
+          fillRule="evenodd"
+          clipRule="evenodd"
+          aria-hidden="true"
+          {...stylex.props(styles.mark)}
+        >
+          <path d="M 38,100 L 0,100 L 0,0 L 17.649,0 A 39.5,39.5 0 0 0 30.826,52.845 L 48.453,64.038 A 19.5,19.5 0 0 1 38,100 Z" />
+          <path d="M 52,0 A 48,50 0 0 1 75.205,93.769 A 39.5,39.5 0 0 0 59.174,47.155 L 41.547,35.962 A 19.5,19.5 0 0 1 52,0 Z" />
+        </svg>
         <span {...stylex.props(styles.name)}>Dekonstrukce státu</span>
       </a>
 

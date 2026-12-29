@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ProgressionPlot, Proposal } from "@/lib/progression";
+import type { ProgressionPlot, Proposal } from "./progression";
 
 const BEAD_PERIOD_MS = 7500;
 

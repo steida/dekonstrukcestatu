@@ -7,15 +7,19 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useMemo, useState } from "react";
+import { DiagramNotes } from "@/components/DiagramNotes";
+import { DiagramRules } from "@/components/DiagramRules";
+import {
+  type DiagramTab,
+  DiagramTabs,
+  getDiagramTabId,
+} from "@/components/DiagramTabs";
 import {
   DEFAULT_PETADVACITKY_CONFIG,
   evaluateMacroBudget,
   MACRO_2026,
   POLITICIAN_GUIDE_SCENARIOS,
 } from "@/lib/tax-reform-model";
-import { DiagramNotes } from "./DiagramNotes";
-import { type DiagramTab, DiagramTabs, getDiagramTabId } from "./DiagramTabs";
-import { DiagramRules } from "./ProgressionPlot";
 import { figure } from "@/styles/figure";
 import { text } from "@/styles/text";
 import { colors, fonts } from "@/styles/tokens.stylex";

@@ -3,7 +3,7 @@ import { colors, fonts, media, sizes } from "@/styles/tokens.stylex";
 
 /**
  * Framed `<details>` (chapter switcher, table of contents). The summary also needs
- * `stylex.defaultMarker()`, which `DisclosureChevron` reacts to.
+ * `stylex.defaultMarker()`, which the arrow in `Disclosure` reacts to.
  */
 export const disclosure = stylex.create({
   // The inset ring paints under the children, so 1px of padding keeps them inside it.

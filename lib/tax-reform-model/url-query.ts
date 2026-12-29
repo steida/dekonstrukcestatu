@@ -72,23 +72,6 @@ export interface ParsedQueryConfig {
   readonly hasParams: boolean;
 }
 
-/** Zda nastavení odpovídá výchozím pětadvacítkám z článku. */
-export function isDefaultConfig(config: SevenNumberConfig): boolean {
-  const def = DEFAULT_PETADVACITKY_CONFIG;
-  return (
-    Math.round(config.yRate * 100) === Math.round(def.yRate * 100) &&
-    Math.round(config.vatRate * 100) === Math.round(def.vatRate * 100) &&
-    config.xWorkerYearly === def.xWorkerYearly &&
-    config.xChildYearly === def.xChildYearly &&
-    config.healthAdultMonthly === def.healthAdultMonthly &&
-    Math.round(config.healthChildWeight * 100) ===
-      Math.round(def.healthChildWeight * 100) &&
-    Math.round(config.pensionTaxRate * 100) ===
-      Math.round(def.pensionTaxRate * 100) &&
-    config.exciseMode === def.exciseMode
-  );
-}
-
 /**
  * Načte a zvaliduje nastavení kalkulačky z `window.location.search`.
  * Podporuje formáty `?y=30&dph=19` i `y=30&dph=19`.

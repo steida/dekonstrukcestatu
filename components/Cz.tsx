@@ -23,12 +23,10 @@ const VERBATIM = new Set([
 
 /**
  * Czech non-breaking spaces and dashes, and hyphenated words kept whole in a
- * nowrap span (see hyphenWordParts). English parts (lang="en") keep
- * their hyphens breakable.
+ * nowrap span (see hyphenWordParts).
  */
-const typeset = (value: string, english: boolean): ReactNode => {
+const typeset = (value: string): ReactNode => {
   const spaced = czechNbsp(value);
-  if (english) return spaced;
   const parts = hyphenWordParts(spaced);
   if (parts.length === 1 && typeof parts[0] === "string") return parts[0];
   let offset = 0;
@@ -54,20 +52,24 @@ const NOWRAP = new Set(
   [text.nowrap, text.nowrapMd].map((style) => stylex.props(style).className),
 );
 
+const CZECH_LANG = /^cs(?:-|$)/i;
+
 /**
  * Applies Czech typography (see typeset) to every text node of hand-written
  * JSX, recursively. Adjacent string children are merged first so
  * Prettier patterns like `a{" "}<a>` (" a" + " ") stay in one string and
- * get the non-breaking space. Ships no JS, except in client components.
+ * get the non-breaking space. Elements marked with a non-Czech `lang`
+ * attribute (e.g. `lang="en"`) are left untouched. Ships no JS, except in
+ * client components.
  */
-const cz = (node: ReactNode, english = false): ReactNode => {
-  if (typeof node === "string") return typeset(node, english);
+const cz = (node: ReactNode): ReactNode => {
+  if (typeof node === "string") return typeset(node);
   if (Array.isArray(node)) {
     const out: ReactNode[] = [];
     let pending = "";
     const flush = () => {
       if (pending) {
-        out.push(typeset(pending, english));
+        out.push(typeset(pending));
         pending = "";
       }
     };
@@ -76,30 +78,28 @@ const cz = (node: ReactNode, english = false): ReactNode => {
         pending += child;
       } else {
         flush();
-        out.push(cz(child, english));
+        out.push(cz(child));
       }
     }
     flush();
     return out;
   }
-  // A nested <Cz> typesets its own children, and a nowrap span is done;
-  // going into either would wrap the same word twice.
+  // A nested <Cz> typesets its own children, a nowrap span is done, and
+  // foreign-language elements keep their own typography verbatim.
   if (
-    isValidElement<{ className?: string }>(node) &&
+    isValidElement<{ className?: string; lang?: string }>(node) &&
     (node.type === Cz ||
-      (node.props.className && NOWRAP.has(node.props.className)))
+      (node.props.className && NOWRAP.has(node.props.className)) ||
+      (node.props.lang && !CZECH_LANG.test(node.props.lang)))
   ) {
     return node;
   }
   if (
-    isValidElement<{ children?: ReactNode; lang?: string }>(node) &&
+    isValidElement<{ children?: ReactNode }>(node) &&
     node.props.children !== undefined &&
     !(typeof node.type === "string" && VERBATIM.has(node.type))
   ) {
-    const next = cz(
-      node.props.children,
-      english || String(node.props.lang ?? "").startsWith("en"),
-    );
+    const next = cz(node.props.children);
     return Array.isArray(next)
       ? cloneElement(node, undefined, ...next)
       : cloneElement(node, undefined, next);

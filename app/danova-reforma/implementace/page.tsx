@@ -4,13 +4,13 @@ import { Fragment, type ReactNode } from "react";
 import { ArticleFooterCta } from "@/components/ArticleFooterCta";
 import { ArticleHeader } from "@/components/ArticleHeader";
 import { Cz } from "@/components/Cz";
-import { DanoveTokyDiagram } from "@/components/DanoveTokyDiagram";
+import { DanoveTokyDiagram } from "./DanoveTokyDiagram";
 import { DocRevisions } from "@/components/DocRevisions";
 import { ExternalLink } from "@/components/ExternalLink";
 import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { NavTile } from "@/components/NavTile";
 import { TableOfContents } from "@/components/TableOfContents";
-import { TaxReformCalculator } from "@/components/TaxReformCalculator";
+import { TaxReformCalculator } from "./TaxReformCalculator";
 import { TaxSubNav } from "@/components/TaxSubNav";
 import {
   CITATION_HALL_RABUSHKA,
@@ -36,7 +36,7 @@ import {
 } from "@/lib/revisions";
 import { MACRO_2026 } from "@/lib/tax-reform-model";
 import { getModelSourceMeta } from "@/lib/tax-reform-model/source-code";
-import { calcSection } from "@/styles/calcSection";
+import { calcSection } from "./calcSection";
 import { layout, ruled } from "@/styles/layout";
 import { link } from "@/styles/link";
 import { list } from "@/styles/list";
@@ -497,9 +497,9 @@ export default function ImplementacePage() {
                 href: getGithubFileHistoryUrl("lib/tax-reform-model"),
               },
               {
-                label: "kalkulačka",
+                label: "kalkulačka (od 29. 12.)",
                 href: getGithubFileHistoryUrl(
-                  "components/TaxReformCalculator.tsx",
+                  "app/danova-reforma/implementace/TaxReformCalculator.tsx",
                 ),
               },
               {

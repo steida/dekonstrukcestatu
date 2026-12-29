@@ -17,7 +17,6 @@ import {
   rehypeHyphenNowrap,
 } from "./czech-typography";
 import { rehypeProseStyles } from "./rehype-prose-styles";
-import { slugifyHeading } from "./slug";
 
 export interface TocItem {
   id: string;
@@ -110,6 +109,33 @@ function linkifyHandles(markdown: string): string {
       )
       .join(""),
   );
+}
+
+const SPECIAL_LATIN_MAP: Record<string, string> = {
+  ß: "ss",
+  ø: "o",
+  ł: "l",
+  đ: "d",
+  ð: "d",
+  þ: "th",
+  æ: "ae",
+  œ: "oe",
+  ı: "i",
+};
+
+/**
+ * Converts a heading into a clean, URL-safe ASCII slug: strips Czech/European
+ * diacritics, collapses non-alphanumeric runs into a single `-`, and trims
+ * leading/trailing hyphens.
+ */
+function slugifyHeading(text: string): string {
+  const normalized = text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/\p{Mn}/gu, "")
+    .replace(/[ßøłđðþæœı]/g, (ch) => SPECIAL_LATIN_MAP[ch] ?? ch);
+
+  return normalized.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
 function rehypeAsciiSlug() {

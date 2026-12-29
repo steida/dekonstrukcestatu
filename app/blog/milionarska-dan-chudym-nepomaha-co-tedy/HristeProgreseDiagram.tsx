@@ -2,18 +2,18 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useCallback, useEffect, useRef, useState } from "react";
+import { Cz } from "@/components/Cz";
+import { DiagramNotes } from "@/components/DiagramNotes";
+import { DiagramPresets } from "@/components/DiagramPresets";
+import { DiagramRules } from "@/components/DiagramRules";
 import {
   createProgressionPlot,
   fmtPct,
   type Proposal,
   r2,
-} from "@/lib/progression";
-import { Cz } from "./Cz";
-import { DiagramNotes } from "./DiagramNotes";
-import { DiagramPresets } from "./DiagramPresets";
+} from "./progression";
 import {
   Bead,
-  DiagramRules,
   PercentGrid,
   plotCss,
   PlotWash,

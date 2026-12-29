@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BlogArticle } from "@/components/BlogArticle";
-import { HristeProgreseDiagram } from "@/components/HristeProgreseDiagram";
-import { ProgresePohledniceDiagram } from "@/components/ProgresePohledniceDiagram";
+import { HristeProgreseDiagram } from "./HristeProgreseDiagram";
+import { ProgresePohledniceDiagram } from "./ProgresePohledniceDiagram";
 import {
   DANOVA_PASMA_DIAGRAMS,
   HRISTE_PROGRESE_DIAGRAM,

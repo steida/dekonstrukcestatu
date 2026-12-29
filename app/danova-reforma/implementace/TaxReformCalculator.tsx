@@ -26,7 +26,7 @@ import {
   fmtInt,
   fmtKc,
   fmtPct,
-} from "@/components/InteractivePostcards";
+} from "./InteractivePostcards";
 import { NBSP, czechNbsp } from "@/lib/czech-typography";
 import { replaceUrl } from "@/lib/history";
 import { CALCULATOR_SECTIONS } from "@/lib/implementace-sections";
@@ -76,7 +76,7 @@ import {
   tone,
 } from "./TaxReformCalculator.styles";
 import { button, selected } from "@/styles/button";
-import { calcSection } from "@/styles/calcSection";
+import { calcSection } from "./calcSection";
 import { disclosure } from "@/styles/disclosure";
 import { figure } from "@/styles/figure";
 import { layout, ruled } from "@/styles/layout";

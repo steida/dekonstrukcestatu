@@ -1,5 +1,5 @@
 import type { FC, Ref } from "react";
-import type { ProgressionPlot } from "@/lib/progression";
+import type { ProgressionPlot } from "./progression";
 import { colors, fonts } from "@/styles/tokens.stylex";
 
 /** What the texts of both progression charts look like. The class of the SVG is `svg-plot`. */
@@ -86,39 +86,6 @@ export const PlotWash: FC<{ id: string }> = ({ id }) => (
       <stop offset="100%" stopColor={colors["--b-blue"]} stopOpacity="0.02" />
     </linearGradient>
   </defs>
-);
-
-/** The rules around a diagram and the one between its two parts. */
-export const DiagramRules: FC<{ divider: number; strong?: boolean }> = ({
-  divider,
-  strong,
-}) => (
-  <>
-    <line
-      x1="28"
-      y1="64"
-      x2="1572"
-      y2="64"
-      stroke={colors["--border-strong"]}
-      strokeWidth="1.5"
-    />
-    <line
-      x1="28"
-      y1="622"
-      x2="1572"
-      y2="622"
-      stroke={colors["--border"]}
-      strokeWidth="1.5"
-    />
-    <line
-      x1={divider}
-      y1="64"
-      x2={divider}
-      y2="622"
-      stroke={strong ? colors["--border-strong"] : colors["--border"]}
-      strokeWidth={strong ? "1.5" : "1.2"}
-    />
-  </>
 );
 
 /** Horizontal lines from 0 to 70 % with their labels. */
