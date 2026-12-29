@@ -72,7 +72,7 @@ export const colors = stylex.defineVars({
     [media.print]: "#000000",
   },
   "--ink-muted": {
-    default: "light-dark(#524d46, #a8a095)",
+    default: "light-dark(#524d46, #bfb8ac)",
     [MORE_CONTRAST]: "light-dark(#26231f, #ded8cd)",
     [media.print]: "#262626",
   },
