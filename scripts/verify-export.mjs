@@ -1871,6 +1871,7 @@ const sourceFiles = [
   ...walkFiles(path.join(WEB_ROOT, "components"), [".tsx", ".ts"]),
   ...walkFiles(path.join(WEB_ROOT, "lib"), [".ts"]),
   ...walkFiles(path.join(WEB_ROOT, "styles"), [".ts"]),
+  ...walkFiles(path.join(WEB_ROOT, "utils"), [".ts"]),
 ];
 for (const filePath of sourceFiles) {
   const rel = path.relative(WEB_ROOT, filePath);

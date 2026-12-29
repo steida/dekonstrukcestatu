@@ -11,6 +11,7 @@ import remarkRehype from "remark-rehype";
 import { getSingletonHighlighter, type Highlighter } from "shiki";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
+import { slugify } from "@/utils/slug";
 import {
   czechNbsp,
   rehypeCzechNbsp,
@@ -111,33 +112,6 @@ function linkifyHandles(markdown: string): string {
   );
 }
 
-const SPECIAL_LATIN_MAP: Record<string, string> = {
-  ß: "ss",
-  ø: "o",
-  ł: "l",
-  đ: "d",
-  ð: "d",
-  þ: "th",
-  æ: "ae",
-  œ: "oe",
-  ı: "i",
-};
-
-/**
- * Converts a heading into a clean, URL-safe ASCII slug: strips Czech/European
- * diacritics, collapses non-alphanumeric runs into a single `-`, and trims
- * leading/trailing hyphens.
- */
-function slugifyHeading(text: string): string {
-  const normalized = text
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/\p{Mn}/gu, "")
-    .replace(/[ßøłđðþæœı]/g, (ch) => SPECIAL_LATIN_MAP[ch] ?? ch);
-
-  return normalized.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
 function rehypeAsciiSlug() {
   return () => (tree: Root) => {
     const used = new Set<string>();
@@ -150,7 +124,7 @@ function rehypeAsciiSlug() {
     visit(tree, "element", (node: Element) => {
       if (!/^h[1-6]$/.test(node.tagName)) return;
       if (typeof node.properties?.id === "string" && node.properties.id) return;
-      const base = slugifyHeading(hastToString(node).trim()) || "sekce";
+      const base = slugify(hastToString(node).trim()) || "sekce";
       let candidate = base;
       let suffix = 1;
       while (used.has(candidate)) {

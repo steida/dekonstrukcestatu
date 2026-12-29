@@ -11,7 +11,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { replaceUrl } from "@/lib/history";
+import { replaceUrl } from "@/utils/history";
 import { styles } from "./Cinema.styles";
 import {
   chapters,

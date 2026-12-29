@@ -28,7 +28,7 @@ import {
   fmtPct,
 } from "./InteractivePostcards";
 import { NBSP, czechNbsp } from "@/lib/czech-typography";
-import { replaceUrl } from "@/lib/history";
+import { replaceUrl } from "@/utils/history";
 import { CALCULATOR_SECTIONS } from "@/lib/implementace-sections";
 import {
   BALANCE_NEUTRAL_BAND_MLD,
