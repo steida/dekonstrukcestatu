@@ -451,7 +451,6 @@ export default function HomePage() {
                 <ExternalLink
                   href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
                   style={link.listItem}
-                  icon="↗"
                 >
                   startovac.cz/projekty/kniha-dekonstrukce-statu
                 </ExternalLink>
@@ -491,7 +490,6 @@ export default function HomePage() {
                 <ExternalLink
                   href="https://x.com/dekonstrukcecz"
                   style={[link.listItem, link.listItemSpaced]}
-                  icon="↗"
                 >
                   x.com/dekonstrukcecz
                 </ExternalLink>
@@ -506,7 +504,6 @@ export default function HomePage() {
                 <ExternalLink
                   href="https://x.com/steidacz"
                   style={[link.listItem, link.listItemSpaced]}
-                  icon="↗"
                 >
                   x.com/steidacz
                 </ExternalLink>
@@ -519,7 +516,6 @@ export default function HomePage() {
                 <ExternalLink
                   href="https://github.com/steida/dekonstrukcestatu"
                   style={[link.listItem, link.listItemSpaced]}
-                  icon="↗"
                 >
                   github.com/steida/dekonstrukcestatu
                 </ExternalLink>

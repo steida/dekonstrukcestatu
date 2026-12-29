@@ -56,17 +56,15 @@ export default function PitvaPaqAuditPage() {
           >{`Hledáte čtivý přehled (cca ${essayReadingMinutes} min)?`}</strong>{" "}
           <a
             href="/blog/zjednodusovaci-a-komplikatori"
-            {...stylex.props(link.listItem)}
+            {...stylex.props(link.base)}
           >
-            Zjednodušovači, komplikátoři a 224 stran Chytřejších daní&#160;
-            <span aria-hidden="true">→</span>
+            Zjednodušovači, komplikátoři a 224 stran Chytřejších daní
           </a>
         </p>
         <p {...stylex.props(text.body, tile.calloutParagraph)}>
           <strong {...stylex.props(text.strong)}>Chcete rovnou důkazy?</strong>{" "}
-          <a href="#katalog-12-chyb" {...stylex.props(link.listItem)}>
-            Přeskočit na katalog 12 ověřených chyb v PDF&#160;
-            <span aria-hidden="true">↓</span>
+          <a href="#katalog-12-chyb" {...stylex.props(link.base)}>
+            Přeskočit na katalog 12 ověřených chyb v PDF
           </a>
         </p>
         <p {...stylex.props(text.body, tile.calloutParagraph)}>
@@ -75,10 +73,9 @@ export default function PitvaPaqAuditPage() {
           </strong>{" "}
           <a
             href="/blog/fact-check-danovy-raj-evropy"
-            {...stylex.props(link.listItem)}
+            {...stylex.props(link.base)}
           >
-            Fact-check: Daňový ráj Evropy (PAQ, 11/2026)&#160;
-            <span aria-hidden="true">→</span>
+            Fact-check: Daňový ráj Evropy (PAQ, 11/2026)
           </a>
         </p>
       </aside>

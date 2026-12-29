@@ -123,16 +123,14 @@ export const link = stylex.create({
     transition: "color 150ms ease, text-decoration-color 150ms ease",
   },
   primary: {
+    flexShrink: 0,
+    maxWidth: "100%",
     fontSize: fonts["--ds-step--1"],
     lineHeight: sizes["--v-1"],
     fontWeight: 600,
     color: colors["--accent"],
     ...underlineOnHover,
-    whiteSpace: "nowrap",
     transition: "text-decoration-color 150ms ease",
-  },
-  primaryBottomNav: {
-    whiteSpace: "normal",
   },
   secondary: {
     fontSize: fonts["--ds-step--1"],

@@ -17,7 +17,7 @@ import { buildStaticPageMetadata } from "@/lib/metadata";
 import { BANK_ACCOUNT_NUMBER, BANK_CODE } from "@/lib/payment";
 import { button } from "@/styles/button";
 import { layout } from "@/styles/layout";
-import { hover, link } from "@/styles/link";
+import { link } from "@/styles/link";
 import { list } from "@/styles/list";
 import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
@@ -464,7 +464,7 @@ export default function OAutoroviPage() {
               <span {...stylex.props(styles.contactLabel)}>E-mail: </span>
               <a
                 href="mailto:info@dekonstrukcestatu.cz"
-                {...stylex.props(link.base, hover.inkToAccent, text.mono)}
+                {...stylex.props(link.listItem)}
               >
                 info@
                 <wbr />
@@ -479,7 +479,6 @@ export default function OAutoroviPage() {
                 <ExternalLink
                   href="https://x.com/dekonstrukcecz"
                   style={link.listItem}
-                  icon="↗"
                 >
                   @dekonstrukcecz
                 </ExternalLink>
@@ -493,7 +492,6 @@ export default function OAutoroviPage() {
                 <ExternalLink
                   href="https://x.com/steidacz"
                   style={link.listItem}
-                  icon="↗"
                 >
                   @steidacz
                 </ExternalLink>
@@ -507,7 +505,6 @@ export default function OAutoroviPage() {
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
                 style={link.listItem}
-                icon="↗"
               >
                 github.com/steida/dekonstrukcestatu
               </ExternalLink>
@@ -519,7 +516,6 @@ export default function OAutoroviPage() {
               <ExternalLink
                 href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
                 style={link.listItem}
-                icon="↗"
               >
                 startovac.cz/projekty/kniha-dekonstrukce-statu
               </ExternalLink>
@@ -528,11 +524,7 @@ export default function OAutoroviPage() {
               <span {...stylex.props(styles.contactLabel)}>
                 Open-source projekt:{" "}
               </span>
-              <ExternalLink
-                href="https://www.evolu.dev/"
-                style={link.listItem}
-                icon="↗"
-              >
+              <ExternalLink href="https://www.evolu.dev/" style={link.listItem}>
                 evolu.dev
               </ExternalLink>
             </li>

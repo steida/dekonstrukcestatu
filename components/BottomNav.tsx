@@ -39,27 +39,11 @@ export const BottomNav: FC<BottomNavProps> = ({
     data-print="none"
     {...stylex.props(ruled.topMed, styles.root)}
   >
-    <a
-      href={prev.href}
-      {...stylex.props(
-        text.bl,
-        text.blLink,
-        link.primary,
-        link.primaryBottomNav,
-      )}
-    >
+    <a href={prev.href} {...stylex.props(text.bl, text.blLink, link.primary)}>
       <span aria-hidden="true">←&#160;</span>
       <Cz>{prev.label}</Cz>
     </a>
-    <a
-      href={next.href}
-      {...stylex.props(
-        text.bl,
-        text.blLink,
-        link.primary,
-        link.primaryBottomNav,
-      )}
-    >
+    <a href={next.href} {...stylex.props(text.bl, text.blLink, link.primary)}>
       <Cz>{next.label}</Cz>
       <span aria-hidden="true">&#160;→</span>
     </a>

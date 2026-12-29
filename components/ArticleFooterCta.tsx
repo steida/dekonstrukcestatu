@@ -108,7 +108,7 @@ export const ArticleFooterCta: FC = () => (
         <div {...stylex.props(ruled.top, styles.bar, styles.barInline)}>
           <ExternalLink
             href="https://github.com/steida/dekonstrukcestatu/issues/new"
-            style={[text.bl, text.blLink, link.primary, link.primaryBottomNav]}
+            style={[text.bl, text.blLink, link.primary]}
             icon="↗"
           >
             Otevřít GitHub Issue
@@ -138,7 +138,12 @@ export const ArticleFooterCta: FC = () => (
         <div {...stylex.props(ruled.top, styles.bar)}>
           <a
             href="mailto:info@dekonstrukcestatu.cz"
-            {...stylex.props(text.bl, text.blLink, text.monoSmall, link.base)}
+            {...stylex.props(
+              text.bl,
+              text.blLink,
+              text.monoSmall,
+              link.listItem,
+            )}
           >
             info@
             <wbr />

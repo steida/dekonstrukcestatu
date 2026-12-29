@@ -7,7 +7,7 @@ interface ExternalLinkProps {
   href: string;
   style?: Styles;
   ariaLabel?: string;
-  /** Trailing arrow glyph (e.g. `"↗"` for standalone external targets). Defaults to `null`. */
+  /** Trailing arrow glyph (e.g. `"↗"` for external titles or primary actions). Defaults to `null`. */
   icon?: string | null;
   children: ReactNode;
 }
