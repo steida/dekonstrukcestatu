@@ -78,6 +78,7 @@ export default function VyzkumIndexPage() {
               <p
                 {...stylex.props(
                   text.body,
+                  text.bodyMuted,
                   list.numberedItemText,
                   list.streamItemNote,
                 )}

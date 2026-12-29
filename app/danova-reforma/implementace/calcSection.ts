@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, media, sizes, supports } from "@/styles/tokens.stylex";
+import { media, sizes, supports } from "@/styles/tokens.stylex";
 
 /** A heading with something at the other end of the row. */
 const headRow = {
@@ -37,7 +37,6 @@ export const calcSection = stylex.create({
     columnGap: sizes["--ds-gutter"],
   },
   intro: {
-    color: colors["--ink-muted"],
     maxWidth: sizes["--ds-measure"],
     marginBlock: sizes["--v-1"],
   },

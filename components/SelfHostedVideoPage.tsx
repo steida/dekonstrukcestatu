@@ -135,6 +135,7 @@ export const SelfHostedVideoPage: FC<SelfHostedVideoPageProps> = ({
                 <p
                   {...stylex.props(
                     text.body,
+                    text.bodyMuted,
                     list.streamItemNote,
                     styles.paragraph,
                     styles.relatedNote,

@@ -84,7 +84,13 @@ export default function PublikacePage() {
                   {doc.title}
                 </a>
               </h3>
-              <p {...stylex.props(text.body, list.streamItemNote)}>
+              <p
+                {...stylex.props(
+                  text.body,
+                  text.bodyMuted,
+                  list.streamItemNote,
+                )}
+              >
                 {doc.description}
               </p>
             </article>
@@ -146,7 +152,9 @@ export default function PublikacePage() {
                 Manifest dekonstrukce státu
               </a>
             </h3>
-            <p {...stylex.props(text.body, list.streamItemNote)}>
+            <p
+              {...stylex.props(text.body, text.bodyMuted, list.streamItemNote)}
+            >
               Základní text o složitosti státu a rozdělení agend do menších
               částí vlastněných občany, včetně odpovědí na nejčastější námitky v
               listárně. Původní návrh brzy aktualizuji.
@@ -164,7 +172,9 @@ export default function PublikacePage() {
             <h3 {...stylex.props(text.h3)}>
               Svobodné obce bez RUD a daně z nemovitostí
             </h3>
-            <p {...stylex.props(text.body, list.streamItemNote)}>
+            <p
+              {...stylex.props(text.body, text.bodyMuted, list.streamItemNote)}
+            >
               Dvě pohlednice + vlastní obecní sazba{" "}
               <code {...stylex.props(text.mono)}>Y_obec</code> bez
               přerozdělovacích dotací.
@@ -173,7 +183,9 @@ export default function PublikacePage() {
 
           <li {...stylex.props(list.streamItem)}>
             <h3 {...stylex.props(text.h3)}>Asignační daně</h3>
-            <p {...stylex.props(text.body, list.streamItemNote)}>
+            <p
+              {...stylex.props(text.body, text.bodyMuted, list.streamItemNote)}
+            >
               <em>
                 „Co kdybychom lidem dali na výběr, jestli 10 % jejich daní půjde
                 na dotace, nebo na důchody?“
@@ -186,7 +198,9 @@ export default function PublikacePage() {
             <h3 {...stylex.props(text.h3)}>
               Financování politických stran přímo voliči
             </h3>
-            <p {...stylex.props(text.body, list.streamItemNote)}>
+            <p
+              {...stylex.props(text.body, text.bodyMuted, list.streamItemNote)}
+            >
               Státní příspěvek nedostávají strany, ale voliči – kdo chce, dá ho
               své straně; kdo nevolí, peníze si nechá.
             </p>
@@ -196,7 +210,9 @@ export default function PublikacePage() {
             <h3 {...stylex.props(text.h3)}>
               Manifest v2 &amp; jeho implementace
             </h3>
-            <p {...stylex.props(text.body, list.streamItemNote)}>
+            <p
+              {...stylex.props(text.body, text.bodyMuted, list.streamItemNote)}
+            >
               Aktualizace původního návrhu a rozpracování otevřených bodů.
             </p>
           </li>

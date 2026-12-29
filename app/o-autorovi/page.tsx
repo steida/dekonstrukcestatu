@@ -219,7 +219,7 @@ export default function OAutoroviPage() {
 
       {/* Main narrative */}
       <section {...stylex.props(layout.narrow, layout.narrowLeft)}>
-        <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
+        <p {...stylex.props(text.body, text.paragraph)}>
           <strong>Dekonstrukci státu</strong> jsem založil a píšu jako 100%
           nezávislý think&#8209;tank. Neberu žádné peníze od státu – žádné
           dotace, veřejné granty ani státní zakázky. Žiju z vlastní práce a
@@ -227,7 +227,7 @@ export default function OAutoroviPage() {
           složitost, nefunkční motivace a metodické chyby bez ohledu na to, z
           jakého politického tábora přicházejí.
         </p>
-        <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
+        <p {...stylex.props(text.body, text.paragraph)}>
           Vystudoval jsem ekonomii a více než dvacet let pracuji jako
           programátor. Dnes vyvíjím local-first open-source platformu{" "}
           <ExternalLink href="https://www.evolu.dev/" style={link.base}>
@@ -241,7 +241,7 @@ export default function OAutoroviPage() {
           (Dekonstrukce státu). Ten dnes lidem nepatří, ačkoliv by podle Ústavy
           patřit měl.
         </p>
-        <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
+        <p {...stylex.props(text.body, text.paragraph)}>
           Vývoj softwaru mě naučil, že největším nepřítelem každého systému je
           zbytečná složitost. Každý řádek navíc zvyšuje cenu údržby a plodí
           chyby, které se navzájem násobí. Přesně totéž se stalo daňovým
@@ -249,7 +249,7 @@ export default function OAutoroviPage() {
           krásnou teorií nebo technologickým demem a řešením, které škáluje ve
           velkém.
         </p>
-        <p {...stylex.props(text.body, text.bodyInk, text.paragraph)}>
+        <p {...stylex.props(text.body, text.paragraph)}>
           Proto místo neškálovatelných utopií i dalších záplat na stovky stran
           hledám konkrétní, civilizované kroky: čím začít a jak složitost státu
           ubírat vrstvu po vrstvě – od{" "}
@@ -353,7 +353,13 @@ export default function OAutoroviPage() {
                 </span>
                 <div {...stylex.props(list.numberedItemBody)}>
                   <h4 {...stylex.props(text.h3)}>{topic.title}</h4>
-                  <p {...stylex.props(text.body, list.numberedItemText)}>
+                  <p
+                    {...stylex.props(
+                      text.body,
+                      text.bodyMuted,
+                      list.numberedItemText,
+                    )}
+                  >
                     {topic.desc}
                   </p>
                 </div>
@@ -371,7 +377,7 @@ export default function OAutoroviPage() {
             >
               Jednořádkový titulek (TV / podcast)
             </p>
-            <p {...stylex.props(text.body, text.bodyInk)}>
+            <p {...stylex.props(text.body)}>
               <CopyValue text={SHORT_CAPTION_BIO} label="Jednořádkový titulek">
                 {SHORT_CAPTION_BIO}
               </CopyValue>
@@ -385,7 +391,7 @@ export default function OAutoroviPage() {
             >
               Krátké bio na konferenci (~30 slov)
             </p>
-            <p {...stylex.props(text.body, text.bodyInk)}>
+            <p {...stylex.props(text.body)}>
               <CopyValue text={CONFERENCE_BIO} label="Krátké bio">
                 {CONFERENCE_BIO}
               </CopyValue>

@@ -135,7 +135,10 @@ export default function HomePage() {
           </span>
         </div>
 
-        <p data-hero="byline" {...stylex.props(text.body, hero.byline)}>
+        <p
+          data-hero="byline"
+          {...stylex.props(text.body, text.bodyMuted, hero.byline)}
+        >
           <span
             aria-hidden="true"
             data-grid="hero__avatar-wrap"
@@ -172,7 +175,7 @@ export default function HomePage() {
           </span>
           <span {...stylex.props(hero.bylineText)}>
             Založil a píše{" "}
-            <strong {...stylex.props(text.bodyInk)}>Daniel Steigerwald</strong>
+            <strong {...stylex.props(text.strong)}>Daniel Steigerwald</strong>
           </span>
         </p>
       </section>
@@ -248,7 +251,7 @@ export default function HomePage() {
         <div {...stylex.props(section.head, ruled.under, section.headRuled)}>
           <div>
             <h2 {...stylex.props(text.h2)}>Publikace</h2>
-            <p {...stylex.props(text.body)}>
+            <p {...stylex.props(text.body, text.bodyMuted)}>
               Hlavní programové a výzkumné texty Dekonstrukce státu.
             </p>
           </div>
@@ -276,7 +279,13 @@ export default function HomePage() {
                     Daňová reforma podle Dekonstrukce státu
                   </a>
                 </h3>
-                <p {...stylex.props(text.body, text.paragraphBelow)}>
+                <p
+                  {...stylex.props(
+                    text.body,
+                    text.bodyMuted,
+                    text.paragraphBelow,
+                  )}
+                >
                   <DanovaReformaLead />
                 </p>
               </div>
@@ -338,7 +347,7 @@ export default function HomePage() {
                     Implementace pro Česko
                   </span>
                 </div>
-                <p {...stylex.props(text.body)}>
+                <p {...stylex.props(text.body, text.bodyMuted)}>
                   <Cz>
                     Jak čistý model přenést do Česka: sedm čísel a kalkulačka na
                     datech MF&#160;ČR a ČSÚ, která spočítá dopad na rozpočet,{" "}
@@ -374,7 +383,7 @@ export default function HomePage() {
                   Manifest dekonstrukce státu
                 </a>
               </h3>
-              <p {...stylex.props(text.body)}>
+              <p {...stylex.props(text.body, text.bodyMuted)}>
                 Proč se stát nedá řídit jedním volebním hlasem, komu stát
                 doopravdy patří a jak jeho agendy postupně vrátit občanům.
               </p>
@@ -394,7 +403,7 @@ export default function HomePage() {
         <div {...stylex.props(section.head)}>
           <div>
             <h2 {...stylex.props(text.h2)}>Blog</h2>
-            <p {...stylex.props(text.body)}>
+            <p {...stylex.props(text.body, text.bodyMuted)}>
               Eseje, forenzní pitvy cizích studií a fact-checky k aktuálním
               návrhům.
             </p>
@@ -433,7 +442,7 @@ export default function HomePage() {
               <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>
                 Kniha Dekonstrukce státu
               </h2>
-              <p {...stylex.props(text.body)}>
+              <p {...stylex.props(text.body, text.bodyMuted)}>
                 Rozpracovaný knižní projekt o složitosti státu a možnostech jeho
                 postupné dekonstrukce – jednotlivé kapitoly a výzkumné podklady
                 průběžně vycházejí otevřeně přímo tady na webu.
@@ -549,7 +558,7 @@ export default function HomePage() {
             <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>
               Podpořte nezávislý výzkum
             </h2>
-            <p {...stylex.props(text.body)}>
+            <p {...stylex.props(text.body, text.bodyMuted)}>
               Dekonstrukce státu funguje bez jakýchkoli peněz od státu (dotací,
               grantů ani státních zakázek). Pokud vám texty a analýzy dávají
               smysl, můžete mou práci podpořit dobrovolným příspěvkem.

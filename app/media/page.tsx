@@ -171,7 +171,9 @@ export default function MediaPage() {
                 <h3 {...stylex.props(text.h3, text.headingAfterMeta)}>
                   {talk.title}
                 </h3>
-                <p {...stylex.props(text.body)}>{talk.annotation}</p>
+                <p {...stylex.props(text.body, text.bodyMuted)}>
+                  {talk.annotation}
+                </p>
               </article>
             ))}
           </div>
@@ -204,7 +206,7 @@ export default function MediaPage() {
                   </ExternalLink>
                 </h3>
                 {(item.note || item.extras) && (
-                  <p {...stylex.props(text.body)}>
+                  <p {...stylex.props(text.body, text.bodyMuted)}>
                     {item.note}
                     {item.note && item.extras && " "}
                     {item.extras?.map((extra, idx) => (
@@ -237,7 +239,7 @@ export default function MediaPage() {
             <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
               Pozvání do médií a na přednášky
             </p>
-            <p {...stylex.props(text.body)}>
+            <p {...stylex.props(text.body, text.bodyMuted)}>
               Chcete mě pozvat do podcastu, na debatu nebo na přednášku? Napište
               mi na{" "}
               <a

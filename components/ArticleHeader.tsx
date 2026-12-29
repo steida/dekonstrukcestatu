@@ -151,7 +151,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
         <Cz>{title}</Cz>
       </h1>
       {lead && (
-        <p {...stylex.props(text.body, styles.lead)}>
+        <p {...stylex.props(text.body, text.bodyMuted, styles.lead)}>
           <Cz>{lead}</Cz>
         </p>
       )}

@@ -283,11 +283,11 @@ export const text = stylex.create({
     ...baseline,
     maxWidth: sizes["--ds-measure"],
     fontSize: fonts["--ds-step-0"],
-    color: colors["--ink-muted"],
+    color: colors["--ink"],
     textWrap: "pretty",
   },
-  bodyInk: {
-    color: colors["--ink"],
+  bodyMuted: {
+    color: colors["--ink-muted"],
   },
   bodyPageHead: {
     marginBlockStart: sizes["--v-1"],

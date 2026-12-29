@@ -91,7 +91,9 @@ export default function BlogPage() {
                 {entry.doc.title}
               </a>
             </h2>
-            <p {...stylex.props(text.body, list.streamItemNote)}>
+            <p
+              {...stylex.props(text.body, text.bodyMuted, list.streamItemNote)}
+            >
               {entry.doc.description}
             </p>
             <div {...stylex.props(list.streamLinks)}>

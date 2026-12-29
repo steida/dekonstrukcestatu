@@ -100,7 +100,7 @@ export const ArticleFooterCta: FC = () => (
           >
             Připomínky, námitky a opravy
           </p>
-          <p {...stylex.props(text.body)}>
+          <p {...stylex.props(text.body, text.bodyMuted)}>
             Našli jste chybu nebo máte námitku? Celý obsah webu je na
             GitHubu&nbsp;– otevřete issue.
           </p>
@@ -130,7 +130,7 @@ export const ArticleFooterCta: FC = () => (
           <p data-grid="eyebrow" {...stylex.props(text.eyebrow)}>
             Podcasty, debaty a přednášky
           </p>
-          <p {...stylex.props(text.body)}>
+          <p {...stylex.props(text.body, text.bodyMuted)}>
             Chcete mě pozvat do podcastu nebo uspořádat přednášku o dekonstrukci
             státu a&nbsp;daňové reformě?
           </p>
@@ -166,16 +166,14 @@ export const ArticleFooterCta: FC = () => (
           >
             Nezávislý výzkum bez peněz od státu
           </p>
-          <p {...stylex.props(text.body)}>
+          <p {...stylex.props(text.body, text.bodyMuted)}>
             Projekt vzniká bez jakýchkoli peněz od státu (dotací, veřejných
             grantů i&nbsp;zakázek). Podpořit ho můžete dobrovolným bankovním
             převodem.
           </p>
         </div>
         <div {...stylex.props(ruled.top, styles.bar)}>
-          <span {...stylex.props(text.bl, text.bodyInk, text.monoSmall)}>
-            {BANK_ACCOUNT}
-          </span>
+          <span {...stylex.props(text.bl, text.monoSmall)}>{BANK_ACCOUNT}</span>
           <a
             href="/podpora"
             {...stylex.props(text.bl, text.blLink, link.primary)}

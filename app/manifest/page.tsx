@@ -68,7 +68,14 @@ export default function ManifestPage() {
           eyebrow={<>Programový text · Návrh&#160;·&#160;2020</>}
           title="Manifest dekonstrukce státu (návrh)"
         >
-          <p {...stylex.props(text.body, text.bodyPageHead, styles.quote)}>
+          <p
+            {...stylex.props(
+              text.body,
+              text.bodyMuted,
+              text.bodyPageHead,
+              styles.quote,
+            )}
+          >
             „První politický směr, který skutečně dá všechno všem, a je skutečně
             pro všechny 🙃.“
           </p>

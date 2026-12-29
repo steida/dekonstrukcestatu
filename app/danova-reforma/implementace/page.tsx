@@ -332,7 +332,7 @@ export default function ImplementacePage() {
                 {politicalRealityParagraphs.map((para) => (
                   <p
                     key={inlineNodesText(para)}
-                    {...stylex.props(text.body, text.bodyInk, text.paragraph)}
+                    {...stylex.props(text.body, text.paragraph)}
                   >
                     {renderInlineJsx(para)}
                   </p>

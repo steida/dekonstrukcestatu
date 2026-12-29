@@ -5,16 +5,14 @@
 
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
-import type { Styles } from "@/styles/types";
+import { text } from "@/styles/text";
 import { Cz } from "./Cz";
 
-export const DanovaReformaLead: FC<{ strongStyle?: Styles }> = ({
-  strongStyle,
-}) => (
+export const DanovaReformaLead: FC = () => (
   <Cz>
     Čistý daňový model od nuly: dvě pohlednice a dva parametry (
-    <strong {...stylex.props(strongStyle)}>X</strong> a{" "}
-    <strong {...stylex.props(strongStyle)}>Y{"\u00A0"}%</strong>) pro levici i
+    <strong {...stylex.props(text.strong)}>X</strong> a{" "}
+    <strong {...stylex.props(text.strong)}>Y{"\u00A0"}%</strong>) pro levici i
     pravici. Každá koruna daněná jednou a jednotně.
   </Cz>
 );

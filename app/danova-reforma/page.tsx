@@ -109,7 +109,7 @@ export default async function DanovaReformaPage() {
         <ArticleHeader
           rubric="Čistý model"
           doc={DANOVA_REFORMA_DOC}
-          lead={<DanovaReformaLead strongStyle={text.bodyInk} />}
+          lead={<DanovaReformaLead />}
           readingMinutes={readingMinutes}
         />
 

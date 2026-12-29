@@ -237,6 +237,7 @@ export default function KeynesVsHayekPage() {
               <p
                 {...stylex.props(
                   text.body,
+                  text.bodyMuted,
                   list.streamItemNote,
                   styles.relatedNote,
                 )}
