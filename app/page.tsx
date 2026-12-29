@@ -483,7 +483,7 @@ export default function HomePage() {
               Odkazy
             </p>
             <h2 {...stylex.props(text.h2, text.headingAfterMeta)}>
-              Sledovat a číst zdroje
+              Sledovat novinky
             </h2>
             <ul>
               <li {...stylex.props(text.bl, links.item)}>
@@ -510,18 +510,6 @@ export default function HomePage() {
                 <span {...stylex.props(links.note)}>
                   <span {...stylex.props(text.nowrap)}>–&#160;autor</span>{" "}
                   (komentáře a diskuse)
-                </span>
-              </li>
-              <li {...stylex.props(text.bl, links.item)}>
-                <ExternalLink
-                  href="https://github.com/steida/dekonstrukcestatu"
-                  style={[link.listItem, link.listItemSpaced]}
-                >
-                  github.com/steida/dekonstrukcestatu
-                </ExternalLink>
-                <span {...stylex.props(links.note)}>
-                  <span {...stylex.props(text.nowrap)}>–&#160;otevřené</span>{" "}
-                  zdrojové texty
                 </span>
               </li>
               <li {...stylex.props(text.bl, links.item)}>
