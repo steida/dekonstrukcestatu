@@ -142,8 +142,9 @@ export default async function DanovaReformaPage() {
             čísel pro rok 2026 i zbývající právní a technické body najdete na
             stránce{" "}
             <a href="/danova-reforma/implementace" {...stylex.props(link.base)}>
-              Implementace pro Česko <span aria-hidden="true">→</span>
+              Implementace pro Česko
             </a>
+            .
           </p>
         </aside>
 

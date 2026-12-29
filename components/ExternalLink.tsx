@@ -7,7 +7,7 @@ interface ExternalLinkProps {
   href: string;
   style?: Styles;
   ariaLabel?: string;
-  /** Trailing arrow glyph (default `"↗"`). Pass `null` to omit. */
+  /** Trailing arrow glyph (e.g. `"↗"` for standalone external targets). Defaults to `null`. */
   icon?: string | null;
   children: ReactNode;
 }
@@ -16,7 +16,7 @@ export const ExternalLink: FC<ExternalLinkProps> = ({
   href,
   style,
   ariaLabel,
-  icon = "↗",
+  icon = null,
   children,
 }) => (
   <a

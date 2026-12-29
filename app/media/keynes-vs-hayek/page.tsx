@@ -146,25 +146,31 @@ export default function KeynesVsHayekPage() {
             Dvojici rapových soubojů natočili v letech 2010 a 2011 americký
             režisér{" "}
           </Cz>
-          <ExternalLink
-            href="https://x.com/JohnPapola"
-            style={[link.base, link.ink]}
-          >
+          <ExternalLink href="https://x.com/JohnPapola" style={link.base}>
             John Papola
           </ExternalLink>
           <Cz> a ekonom </Cz>
-          <ExternalLink
-            href="https://x.com/EconTalker"
-            style={[link.base, link.ink]}
-          >
+          <ExternalLink href="https://x.com/EconTalker" style={link.base}>
             Russ Roberts
           </ExternalLink>
           <Cz>
             {" "}
-            (EconStories). Místo učebnicových grafů staví proti sobě Johna
-            Maynarda Keynese a Friedricha Augusta Hayeka – dva myslitele,
-            jejichž spor dodnes určuje, jak vlády a centrální banky reagují na
-            krize.
+            (EconStories). Místo učebnicových grafů staví proti sobě{" "}
+            <ExternalLink
+              href="https://en.wikipedia.org/wiki/John_Maynard_Keynes"
+              style={link.base}
+            >
+              Johna Maynarda Keynese
+            </ExternalLink>
+            {" a\u00a0"}
+            <ExternalLink
+              href="https://en.wikipedia.org/wiki/Friedrich_Hayek"
+              style={link.base}
+            >
+              Friedricha Augusta Hayeka
+            </ExternalLink>{" "}
+            – dva myslitele, jejichž spor dodnes určuje, jak vlády a centrální
+            banky reagují na krize.
           </Cz>
         </p>
         <p {...stylex.props(text.body, text.paragraph)}>
@@ -224,7 +230,7 @@ export default function KeynesVsHayekPage() {
                 <Cz>{item.eyebrow}</Cz>
               </p>
               <h3 {...stylex.props(text.h3, text.headingAfterMeta)}>
-                <SiteLink href={item.href} style={link.title}>
+                <SiteLink href={item.href} style={link.title} icon="↗">
                   <Cz>{item.title}</Cz>
                 </SiteLink>
               </h3>

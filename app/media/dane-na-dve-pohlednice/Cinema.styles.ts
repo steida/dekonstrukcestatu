@@ -78,8 +78,6 @@ export const styles = stylex.create({
     },
     transition: "opacity 150ms ease, text-decoration-color 150ms ease",
   },
-  // The film scales its text, so the line keeps its distance in em.
-  underlineOffset: { textUnderlineOffset: "0.2em" },
   goldFocus,
 
   // Poster

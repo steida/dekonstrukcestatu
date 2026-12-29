@@ -23,19 +23,9 @@ const mutedToAccent = {
     },
   },
 } as const;
-const underlineToAccent = {
-  textDecorationColor: {
-    default: colors["--ink-muted"],
-    ":active": colors["--accent"],
-    [media.hover]: {
-      ":hover": colors["--accent"],
-      ":active": colors["--accent"],
-    },
-  },
-} as const;
 const inheritToAccent = {
   color: {
-    default: "inherit",
+    default: null,
     ":active": colors["--accent"],
     [media.hover]: {
       ":hover": colors["--accent"],
@@ -49,14 +39,6 @@ const thickerOnPress = {
 } as const;
 
 // The line is always there, only its color fades in. Forced colors would show it all the time.
-const underlineOnPress = {
-  textDecoration: {
-    default: "underline",
-    [media.forcedColors]: { default: "none", ":active": "underline" },
-  },
-  textDecorationColor: { default: "transparent", ":active": "currentColor" },
-  textUnderlineOffset: "3px",
-} as const;
 const underlineOnHover = {
   textDecoration: {
     default: "underline",
@@ -71,13 +53,13 @@ const underlineOnHover = {
     ":active": "currentColor",
     [media.hover]: { ":hover": "currentColor" },
   },
-  textUnderlineOffset: "3px",
+  textDecorationThickness: "1px",
+  textUnderlineOffset: "0.19em",
 } as const;
 
 /** What a link or a button changes to under the pointer. */
 export const hover = stylex.create({
   underline: { ...underlineOnHover },
-  underlineOnPress: { ...underlineOnPress },
   // Needs stylex.defaultMarker() on the link.
   underlineInLink: {
     textDecoration: {
@@ -91,7 +73,8 @@ export const hover = stylex.create({
       default: "transparent",
       [media.hover]: { [stylex.when.ancestor(":hover")]: "currentColor" },
     },
-    textUnderlineOffset: "3px",
+    textDecorationThickness: "1px",
+    textUnderlineOffset: "0.19em",
   },
   inkToAccent: { ...inkToAccent },
   mutedToAccent: { ...mutedToAccent },
@@ -108,57 +91,14 @@ export const hover = stylex.create({
 /** Inline and stand-alone links. */
 export const link = stylex.create({
   base: {
-    color: {
-      default: colors["--accent"],
-      ":active": colors["--accent-hover"],
-      [media.hover]: {
-        ":hover": colors["--accent-hover"],
-        ":active": colors["--accent-hover"],
-      },
-    },
-    fontWeight: 500,
+    ...inheritToAccent,
     textDecoration: "underline",
-    textDecorationColor: {
-      default: `color-mix(in srgb, ${colors["--accent"]} 42%, transparent)`,
-      ":active": colors["--accent-hover"],
-      [media.hover]: {
-        ":hover": colors["--accent-hover"],
-        ":active": colors["--accent-hover"],
-      },
-    },
-    textUnderlineOffset: "3px",
+    textDecorationColor: colors["--accent"],
+    textUnderlineOffset: "0.19em",
+    overflowWrap: "anywhere",
     ...thickerOnPress,
     transition:
       "color 150ms ease, background-color 150ms ease, text-decoration-color 150ms ease, text-decoration-thickness 150ms ease",
-    backgroundColor: {
-      default: null,
-      ":active": colors["--accent-soft"],
-    },
-  },
-  mono: {
-    color: {
-      default: colors["--ink"],
-      ":active": colors["--accent-hover"],
-      [media.hover]: {
-        ":hover": colors["--accent-hover"],
-        ":active": colors["--accent-hover"],
-      },
-    },
-    fontWeight: 600,
-    textDecorationColor: {
-      default: `color-mix(in srgb, ${colors["--accent"]} 50%, transparent)`,
-      ":active": colors["--accent-hover"],
-      [media.hover]: {
-        ":hover": colors["--accent-hover"],
-        ":active": colors["--accent-hover"],
-      },
-    },
-    fontFamily: fonts["--font-mono"],
-  },
-  ink: {
-    ...inkToAccent,
-    ...underlineToAccent,
-    ...thickerOnPress,
     backgroundColor: {
       default: null,
       ":active": colors["--accent-soft"],
@@ -198,15 +138,12 @@ export const link = stylex.create({
     fontSize: fonts["--ds-step--1"],
     lineHeight: sizes["--v-1"],
     ...mutedToAccent,
-    ...underlineOnPress,
+    ...underlineOnHover,
     transition: "color 150ms ease, text-decoration-color 150ms ease",
   },
   listItem: {
     ...inkToAccent,
-    fontWeight: 500,
-    textDecoration: "underline",
-    ...underlineToAccent,
-    textUnderlineOffset: "3px",
+    ...underlineOnHover,
     overflowWrap: "anywhere",
     ...thickerOnPress,
     transition:

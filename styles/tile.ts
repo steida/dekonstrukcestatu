@@ -79,7 +79,6 @@ export const tile = stylex.create({
     fontSize: fonts["--ds-step--1"],
     fontWeight: 600,
     color: colors["--ink"],
-    transition: "color 150ms ease",
   },
   // Needs stylex.defaultMarker() on the tile.
   titleInLink: {
@@ -91,6 +90,7 @@ export const tile = stylex.create({
         [stylex.when.ancestor(":active")]: colors["--accent"],
       },
     },
+    transition: "color 150ms ease",
   },
   // Alone in a tile the title is a label, not running text: shifted so that its x-height
   // sits in the middle between the edges.

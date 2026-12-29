@@ -31,11 +31,10 @@ type View = "poster" | "film" | "end" | "paper";
 const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 
 const bareButton = [button.reset, styles.bareButton];
-const filmUnderline = [hover.underline, styles.underlineOffset];
 const barButton = [
   bareButton,
   styles.barButton,
-  filmUnderline,
+  hover.underline,
   styles.pressable,
 ];
 
@@ -444,7 +443,7 @@ function Controls({
             href={current.article.href}
             {...stylex.props(
               styles.article,
-              filmUnderline,
+              hover.underline,
               styles.pressable,
               styles.goldFocus,
             )}
@@ -792,7 +791,7 @@ export function Cinema({
               href="/media"
               {...stylex.props(
                 styles.exit,
-                filmUnderline,
+                hover.underline,
                 styles.pressable,
                 styles.goldFocus,
               )}
@@ -981,19 +980,19 @@ export function Cinema({
                 <button
                   type="button"
                   onClick={() => changeView("end")}
-                  {...stylex.props(styles.paperButton, link.base)}
+                  {...stylex.props(styles.paperButton, link.secondary)}
                 >
                   Zhasnout
                 </button>
                 <a
                   href="/danova-reforma#reseni-na-dve-pohlednice"
-                  {...stylex.props(link.base)}
+                  {...stylex.props(link.primary)}
                 >
                   Návrh reformy →
                 </a>
                 <a
                   href="/danova-reforma/implementace#kalkulacka"
-                  {...stylex.props(link.base)}
+                  {...stylex.props(link.primary)}
                 >
                   Kalkulačka →
                 </a>
@@ -1068,7 +1067,6 @@ export function Cinema({
                     {...stylex.props(
                       styles.caption,
                       hover.underlineInLink,
-                      styles.underlineOffset,
                       isCurrent && styles.captionCurrent,
                     )}
                   >
@@ -1102,7 +1100,7 @@ export function Cinema({
                 {...stylex.props(
                   bareButton,
                   styles.noteAction,
-                  filmUnderline,
+                  hover.underline,
                   styles.pressable,
                 )}
               >
@@ -1113,7 +1111,7 @@ export function Cinema({
                 href="/media"
                 {...stylex.props(
                   styles.noteAction,
-                  filmUnderline,
+                  hover.underline,
                   styles.pressable,
                   styles.goldFocus,
                 )}

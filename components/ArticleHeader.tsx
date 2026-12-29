@@ -4,6 +4,7 @@ import { type DocMeta, formatCzechDate } from "@/lib/documents";
 import { getRevisionsForUrl } from "@/lib/revisions";
 import { Cz } from "./Cz";
 import { ruled } from "@/styles/layout";
+import { link } from "@/styles/link";
 import { meta } from "@/styles/meta";
 import { text } from "@/styles/text";
 import { sizes } from "@/styles/tokens.stylex";
@@ -67,7 +68,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
           {
             key: "updated",
             node: revisionsHref ? (
-              <a href={revisionsHref} {...stylex.props(meta.link)}>
+              <a href={revisionsHref} {...stylex.props(link.base, meta.link)}>
                 aktualizováno{" "}
                 <time dateTime={modifiedIsoDate}>
                   {formatCzechDate(modifiedIsoDate)}
@@ -88,7 +89,7 @@ export const ArticleHeader: FC<ArticleHeaderProps> = ({
             {
               key: "revisions",
               node: (
-                <a href={revisionsHref} {...stylex.props(meta.link)}>
+                <a href={revisionsHref} {...stylex.props(link.base, meta.link)}>
                   změny
                 </a>
               ),

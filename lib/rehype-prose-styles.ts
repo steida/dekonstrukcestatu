@@ -43,7 +43,6 @@ interface Place {
 interface Context {
   essay: boolean;
   inHeading?: boolean;
-  inLink?: boolean;
   inQuote?: boolean;
 }
 
@@ -164,10 +163,9 @@ const itemStyles = (item: Element, { parent, previous }: Place): Styles => {
 
 const linkStyles = (node: Element, { inHeading }: Context): Styles => {
   if (inHeading && node.properties.ariaHidden === "true")
-    return [link.base, prose.link, prose.anchor];
+    return [link.base, prose.anchor];
   return [
     link.base,
-    prose.link,
     inHeading && prose.linkInHeading,
     hasRole(node, "footnoteRef") && [hover.underline, prose.footnoteRef],
     hasRole(node, "footnoteBack") && prose.footnoteBack,
@@ -228,7 +226,6 @@ const elementStyles = (
     case "code":
       return [
         prose.code,
-        context.inLink && prose.codeInLink,
         context.inQuote && prose.codeInQuote,
         hasRole(node, "codeNowrap") && prose.codeNowrap,
         hasRole(node, "codeNowrapMd") && prose.codeNowrapMd,
@@ -344,7 +341,6 @@ const styleChildren = (
       styleChildren(node, childElements(node), {
         ...context,
         inHeading: context.inHeading || HEADINGS.has(node.tagName),
-        inLink: context.inLink || node.tagName === "a",
         inQuote: context.inQuote || node.tagName === "blockquote",
       });
     }

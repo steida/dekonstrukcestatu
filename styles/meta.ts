@@ -1,5 +1,4 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, media } from "@/styles/tokens.stylex";
 
 /** Parts of a metadata line (`text.meta`). */
 export const meta = stylex.create({
@@ -13,25 +12,8 @@ export const meta = stylex.create({
   spokenComma: {
     userSelect: "none",
   },
+  // On top of `link.base`: keeps the metadata underline quiet until hovered.
   link: {
-    color: {
-      default: "inherit",
-      ":active": colors["--accent"],
-      [media.hover]: {
-        ":hover": colors["--accent"],
-        ":active": colors["--accent"],
-      },
-    },
-    textDecoration: "underline",
-    textDecorationColor: {
-      default: colors["--border-strong"],
-      ":active": colors["--accent"],
-      [media.hover]: {
-        ":hover": colors["--accent"],
-        ":active": colors["--accent"],
-      },
-    },
-    textUnderlineOffset: "3px",
-    transition: "color 150ms ease, text-decoration-color 150ms ease",
+    textDecorationColor: "currentColor",
   },
 });

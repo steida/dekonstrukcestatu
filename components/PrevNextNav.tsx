@@ -35,7 +35,6 @@ const styles = stylex.create({
     textWrap: "balance",
     fontSize: fonts["--ds-step-0"],
     fontWeight: 600,
-    transition: "color 150ms ease",
   },
   back: {
     display: "flex",

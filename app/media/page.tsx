@@ -18,12 +18,12 @@ import {
 } from "@/lib/videos";
 import { button } from "@/styles/button";
 import { layout } from "@/styles/layout";
-import { hover, link } from "@/styles/link";
+import { link } from "@/styles/link";
 import { list } from "@/styles/list";
 import { meta } from "@/styles/meta";
 import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
-import { colors, sizes } from "@/styles/tokens.stylex";
+import { sizes } from "@/styles/tokens.stylex";
 
 export const metadata: Metadata = buildStaticPageMetadata(
   getStaticPageMeta("/media"),
@@ -45,13 +45,6 @@ const styles = stylex.create({
     width: "100%",
     height: sizes["--v-4"],
     overflow: "hidden",
-  },
-  filmTitle: {
-    color: {
-      default: colors["--accent"],
-      [stylex.when.ancestor(":active")]: colors["--accent-hover"],
-    },
-    transition: "color 150ms ease, text-decoration-color 150ms ease",
   },
 });
 
@@ -102,11 +95,10 @@ export default function MediaPage() {
                 {...stylex.props(
                   text.h3,
                   text.headingAfterMeta,
-                  hover.underlineInLink,
-                  styles.filmTitle,
+                  tile.titleInLink,
                 )}
               >
-                Daně na dvě pohlednice <span aria-hidden="true">→</span>
+                Daně na dvě pohlednice
               </h3>
             </div>
           </a>
@@ -139,11 +131,10 @@ export default function MediaPage() {
                 {...stylex.props(
                   text.h3,
                   text.headingAfterMeta,
-                  hover.underlineInLink,
-                  styles.filmTitle,
+                  tile.titleInLink,
                 )}
               >
-                Keynes vs. Hayek <span aria-hidden="true">→</span>
+                Keynes vs. Hayek
               </h3>
             </div>
           </a>
@@ -208,7 +199,7 @@ export default function MediaPage() {
                   <time dateTime={item.dateIso}>{item.date}</time>
                 </div>
                 <h3 {...stylex.props(text.h3, text.headingAfterMeta)}>
-                  <ExternalLink href={item.href} style={link.title}>
+                  <ExternalLink href={item.href} style={link.title} icon="↗">
                     <span lang={item.titleLang}>{item.title}</span>
                   </ExternalLink>
                 </h3>
@@ -222,9 +213,7 @@ export default function MediaPage() {
                         <SiteLink
                           href={extra.href}
                           ariaLabel={extra.ariaLabel}
-                          style={
-                            extra.subtle ? link.title : [link.base, link.ink]
-                          }
+                          style={extra.subtle ? link.title : link.base}
                         >
                           {extra.label}
                         </SiteLink>
@@ -253,7 +242,7 @@ export default function MediaPage() {
               mi na{" "}
               <a
                 href="mailto:info@dekonstrukcestatu.cz"
-                {...stylex.props(link.base, link.mono)}
+                {...stylex.props(link.base, text.mono)}
               >
                 info@
                 <wbr />

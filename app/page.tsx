@@ -207,6 +207,7 @@ export default function HomePage() {
               </span>
               <SiteLink
                 href={item.href}
+                icon="↗"
                 style={[
                   text.bl,
                   text.blLink,
@@ -413,7 +414,6 @@ export default function HomePage() {
                 text.blLink,
                 link.action,
                 hover.mutedToAccent,
-                hover.underlineOnPress,
               )}
             >
               RSS
@@ -441,7 +441,8 @@ export default function HomePage() {
               <p {...stylex.props(text.body, book.nextParagraph)}>
                 <ExternalLink
                   href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
-                  style={link.base}
+                  style={link.listItem}
+                  icon="↗"
                 >
                   startovac.cz/projekty/kniha-dekonstrukce-statu
                 </ExternalLink>
@@ -481,6 +482,7 @@ export default function HomePage() {
                 <ExternalLink
                   href="https://x.com/dekonstrukcecz"
                   style={[link.listItem, link.listItemSpaced]}
+                  icon="↗"
                 >
                   x.com/dekonstrukcecz
                 </ExternalLink>
@@ -495,6 +497,7 @@ export default function HomePage() {
                 <ExternalLink
                   href="https://x.com/steidacz"
                   style={[link.listItem, link.listItemSpaced]}
+                  icon="↗"
                 >
                   x.com/steidacz
                 </ExternalLink>
@@ -507,6 +510,7 @@ export default function HomePage() {
                 <ExternalLink
                   href="https://github.com/steida/dekonstrukcestatu"
                   style={[link.listItem, link.listItemSpaced]}
+                  icon="↗"
                 >
                   github.com/steida/dekonstrukcestatu
                 </ExternalLink>
@@ -520,7 +524,7 @@ export default function HomePage() {
                   href="/rss.xml"
                   {...stylex.props(link.listItem, link.listItemSpaced)}
                 >
-                  RSS kanál
+                  RSS kanál&#160;<span aria-hidden="true">→</span>
                 </a>
                 <span {...stylex.props(links.note)}>
                   <span {...stylex.props(text.nowrap)}>–&#160;odběr</span>{" "}

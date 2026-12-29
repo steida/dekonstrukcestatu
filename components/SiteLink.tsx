@@ -7,6 +7,8 @@ interface SiteLinkProps {
   href: string;
   style?: Styles;
   ariaLabel?: string;
+  /** Trailing arrow glyph when `href` is external (e.g. `"↗"` for standalone titles). Defaults to `null`. */
+  icon?: string | null;
   children: ReactNode;
 }
 
@@ -18,10 +20,11 @@ export const SiteLink: FC<SiteLinkProps> = ({
   href,
   style,
   ariaLabel,
+  icon = null,
   children,
 }) =>
   /^https?:\/\//.test(href) ? (
-    <ExternalLink href={href} style={style} ariaLabel={ariaLabel}>
+    <ExternalLink href={href} style={style} ariaLabel={ariaLabel} icon={icon}>
       {children}
     </ExternalLink>
   ) : (

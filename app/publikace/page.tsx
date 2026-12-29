@@ -94,8 +94,7 @@ export default function PublikacePage() {
             <h3 {...stylex.props(text.h3)}>
               <a href="/danova-reforma/vyzkum" {...stylex.props(link.title)}>
                 Výzkum Hall–Rabushka (studie 01–
-                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})&#160;
-                <span aria-hidden="true">→</span>
+                {String(VYZKUM_HR_STUDIES.length).padStart(2, "0")})
               </a>
             </h3>
             <ul {...stylex.props(tile.grid, tile.grid2)}>

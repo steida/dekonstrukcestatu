@@ -108,15 +108,14 @@ export const ArticleFooterCta: FC = () => (
         <div {...stylex.props(ruled.top, styles.bar, styles.barInline)}>
           <ExternalLink
             href="https://github.com/steida/dekonstrukcestatu/issues/new"
-            style={[text.bl, text.blLink, link.primary]}
-            icon="→"
+            style={[text.bl, text.blLink, link.primary, link.primaryBottomNav]}
+            icon="↗"
           >
             Otevřít GitHub Issue
           </ExternalLink>
           <ExternalLink
             href="https://github.com/steida/dekonstrukcestatu/issues"
-            style={[text.bl, text.blLink, link.listItem]}
-            icon={null}
+            style={[text.bl, text.blLink, link.secondary]}
           >
             Všechny issues
           </ExternalLink>
@@ -139,16 +138,13 @@ export const ArticleFooterCta: FC = () => (
         <div {...stylex.props(ruled.top, styles.bar)}>
           <a
             href="mailto:info@dekonstrukcestatu.cz"
-            {...stylex.props(
-              text.bl,
-              text.blLink,
-              text.monoSmall,
-              link.listItem,
-            )}
+            {...stylex.props(text.bl, text.blLink, text.monoSmall, link.base)}
           >
             info@
             <wbr />
-            dekonstrukcestatu.cz
+            dekonstrukce
+            <wbr />
+            statu.cz
           </a>
           <a
             href="/o-autorovi#press-kit"

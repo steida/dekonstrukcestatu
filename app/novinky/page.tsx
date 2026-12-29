@@ -109,7 +109,7 @@ export default function NovinkyPage() {
                 </div>
                 <div {...stylex.props(list.newsItemBody)}>
                   <p {...stylex.props(text.bl, list.newsItemTitle)}>
-                    <SiteLink href={item.href} style={link.title}>
+                    <SiteLink href={item.href} style={link.title} icon="↗">
                       {item.titlePrefix && <>{item.titlePrefix}: </>}
                       {item.titleLang ? (
                         <span lang={item.titleLang}>{item.title}</span>

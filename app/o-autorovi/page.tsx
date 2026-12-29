@@ -14,10 +14,10 @@ import { PageHeader } from "@/components/PageHeader";
 import { SectionHead } from "@/components/SectionHead";
 import { getStaticPageMeta, SITE_URL } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
-import { BANK_ACCOUNT } from "@/lib/payment";
+import { BANK_ACCOUNT_NUMBER, BANK_CODE } from "@/lib/payment";
 import { button } from "@/styles/button";
 import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
+import { hover, link } from "@/styles/link";
 import { list } from "@/styles/list";
 import { text } from "@/styles/text";
 import { tile } from "@/styles/tile";
@@ -281,21 +281,21 @@ export default function OAutoroviPage() {
             Kompletní zdrojové texty jsou veřejně na{" "}
             <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu"
-              style={[link.base, link.ink]}
+              style={link.base}
             >
               GitHubu
             </ExternalLink>
             . Najdete-li chybu nebo máte námitku, otevřete{" "}
             <ExternalLink
               href="https://github.com/steida/dekonstrukcestatu/issues"
-              style={[link.base, link.ink]}
+              style={link.base}
             >
               GitHub Issue
             </ExternalLink>{" "}
             nebo napište na{" "}
             <a
               href="mailto:info@dekonstrukcestatu.cz"
-              {...stylex.props(link.base, link.mono)}
+              {...stylex.props(link.base, text.mono)}
             >
               info@
               <wbr {...stylex.props(text.wbrNarrow)} />
@@ -321,7 +321,7 @@ export default function OAutoroviPage() {
           Ozvěte se mi na{" "}
           <a
             href="mailto:info@dekonstrukcestatu.cz"
-            {...stylex.props(link.base, link.mono)}
+            {...stylex.props(link.base, text.mono)}
           >
             info@
             <wbr {...stylex.props(text.wbrNarrow)} />
@@ -458,11 +458,13 @@ export default function OAutoroviPage() {
               <span {...stylex.props(styles.contactLabel)}>E-mail: </span>
               <a
                 href="mailto:info@dekonstrukcestatu.cz"
-                {...stylex.props(link.listItem)}
+                {...stylex.props(link.base, hover.inkToAccent, text.mono)}
               >
                 info@
                 <wbr />
-                dekonstrukcestatu.cz
+                dekonstrukce
+                <wbr />
+                statu.cz
               </a>
             </li>
             <li {...stylex.props(text.small)}>
@@ -471,6 +473,7 @@ export default function OAutoroviPage() {
                 <ExternalLink
                   href="https://x.com/dekonstrukcecz"
                   style={link.listItem}
+                  icon="↗"
                 >
                   @dekonstrukcecz
                 </ExternalLink>
@@ -484,6 +487,7 @@ export default function OAutoroviPage() {
                 <ExternalLink
                   href="https://x.com/steidacz"
                   style={link.listItem}
+                  icon="↗"
                 >
                   @steidacz
                 </ExternalLink>
@@ -497,6 +501,7 @@ export default function OAutoroviPage() {
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
                 style={link.listItem}
+                icon="↗"
               >
                 github.com/steida/dekonstrukcestatu
               </ExternalLink>
@@ -508,6 +513,7 @@ export default function OAutoroviPage() {
               <ExternalLink
                 href="https://www.startovac.cz/projekty/kniha-dekonstrukce-statu"
                 style={link.listItem}
+                icon="↗"
               >
                 startovac.cz/projekty/kniha-dekonstrukce-statu
               </ExternalLink>
@@ -516,7 +522,11 @@ export default function OAutoroviPage() {
               <span {...stylex.props(styles.contactLabel)}>
                 Open-source projekt:{" "}
               </span>
-              <ExternalLink href="https://www.evolu.dev/" style={link.listItem}>
+              <ExternalLink
+                href="https://www.evolu.dev/"
+                style={link.listItem}
+                icon="↗"
+              >
                 evolu.dev
               </ExternalLink>
             </li>
@@ -525,11 +535,10 @@ export default function OAutoroviPage() {
                 Podpora výzkumu:{" "}
               </span>
               <a href="/podpora" {...stylex.props(link.listItem)}>
-                {BANK_ACCOUNT}
+                {BANK_ACCOUNT_NUMBER}/
+                <wbr />
+                {BANK_CODE}&#160;<span aria-hidden="true">→</span>
               </a>
-              <span {...stylex.props(styles.contactLabel)} aria-hidden="true">
-                &#160;→
-              </span>
             </li>
           </ul>
         </div>

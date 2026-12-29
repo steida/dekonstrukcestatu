@@ -164,17 +164,7 @@ export const prose = stylex.create({
   strong: { fontWeight: 650 },
 
   // On top of `link.base`.
-  link: { overflowWrap: "anywhere" },
   linkInHeading: {
-    color: {
-      default: "inherit",
-      ":active": colors["--accent-hover"],
-      [media.hover]: {
-        ":hover": colors["--accent-hover"],
-        ":active": colors["--accent-hover"],
-      },
-    },
-    fontWeight: "inherit",
     textDecoration: "none",
   },
   anchor: {
@@ -266,6 +256,15 @@ export const prose = stylex.create({
   },
   // Zero line height keeps the glyph inside the 1rlh line, the padding widens the tap area.
   footnoteRef: {
+    color: {
+      default: colors["--accent"],
+      ":active": colors["--accent-hover"],
+      [media.hover]: {
+        ":hover": colors["--accent-hover"],
+        ":active": colors["--accent-hover"],
+      },
+    },
+    fontWeight: 500,
     paddingBlock: "0.15em",
     paddingInline: "0.15em",
     marginInline: "-0.15em",
@@ -465,7 +464,6 @@ export const prose = stylex.create({
     fontVariantNumeric: "tabular-nums",
     overflowWrap: "anywhere",
   },
-  codeInLink: { color: colors["--ink"] },
   codeInQuote: { background: colors["--surface-elevated"] },
   codeNowrap: {
     whiteSpace: "nowrap",

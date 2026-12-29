@@ -194,7 +194,6 @@ export const SiteFooter: FC = () => (
             styles.link,
             text.monoSmall,
           ]}
-          icon={null}
         >
           CC BY 4.0
         </ExternalLink>
@@ -221,21 +220,18 @@ export const SiteFooter: FC = () => (
             styles.link,
             styles.linkCompact,
           ]}
-          icon={null}
         >
           X<span {...stylex.props(text.srOnly)}> (@dekonstrukcecz)</span>
         </ExternalLink>
         <ExternalLink
           href="https://github.com/steida/dekonstrukcestatu"
           style={[text.bl, text.blLink, hover.inheritToAccent, styles.link]}
-          icon={null}
         >
           GitHub
         </ExternalLink>
         <ExternalLink
           href="https://github.com/steida/dekonstrukcestatu/issues"
           style={[text.bl, text.blLink, hover.inheritToAccent, styles.link]}
-          icon={null}
         >
           Issues
         </ExternalLink>

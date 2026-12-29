@@ -119,7 +119,7 @@ interface InlineStyles {
   link?: Styles;
 }
 
-const PROSE_INLINE: InlineStyles = { strong: prose.strong, link: prose.link };
+const PROSE_INLINE: InlineStyles = { strong: prose.strong };
 
 function renderInlineJsx(
   nodes: readonly InlineNode[],
@@ -153,7 +153,6 @@ function renderInlineJsx(
           key={key}
           href={node.href}
           style={[link.base, inline.link]}
-          icon={null}
         >
           {node.text}
         </ExternalLink>

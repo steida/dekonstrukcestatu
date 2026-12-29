@@ -285,7 +285,7 @@ export default function PodporaPage() {
               BY 4.0 na{" "}
               <ExternalLink
                 href="https://github.com/steida/dekonstrukcestatu"
-                style={[link.base, link.ink]}
+                style={link.base}
               >
                 GitHubu
               </ExternalLink>
@@ -302,7 +302,7 @@ export default function PodporaPage() {
             Napište mi na{" "}
             <a
               href="mailto:info@dekonstrukcestatu.cz"
-              {...stylex.props(link.base, link.mono)}
+              {...stylex.props(link.base, text.mono)}
             >
               info@
               <wbr {...stylex.props(text.wbrNarrow)} />

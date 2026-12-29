@@ -128,7 +128,7 @@ export const SelfHostedVideoPage: FC<SelfHostedVideoPageProps> = ({
                   <Cz>{item.eyebrow}</Cz>
                 </p>
                 <h3 {...stylex.props(text.h3, text.headingAfterMeta)}>
-                  <SiteLink href={item.href} style={link.title}>
+                  <SiteLink href={item.href} style={link.title} icon="↗">
                     <Cz>{item.title}</Cz>
                   </SiteLink>
                 </h3>
