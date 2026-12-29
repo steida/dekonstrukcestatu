@@ -177,13 +177,13 @@ export default function KeynesVsHayekPage() {
           <Cz>
             Keynes věřil, že když ekonomika zpomalí, má ji stát nakopnout výdaji
             na dluh a nízkými sazbami – a v dobrých časech dluh zase splatit.
-            Hayek varoval, že právě levné peníze a centrální zásahy pokřivují
-            ceny, vyrábějí chybné investice a přifukují stát, kterému už pak
-            nikdo nerozumí. Dnes už jsme ale jinde: kdyby se stát zadlužoval jen
-            za krize, bylo by to ještě krásné – v praxi politici z Keynese
-            převzali jen první půlku a na dluh hospodaří i v dobách růstu.{" "}
-            <em>Dekonstrukce státu</em> ukazuje, jak tenhle spor vypadá v Česku
-            – v daních, inflaci i fiskální mlze.
+            Hayek varoval, že právě levné peníze a zásahy shora pokřivují ceny,
+            vyrábějí chybné investice a připravují další krach, protože složitou
+            ekonomiku z centra nikdo uřídit nedokáže. Dnes už jsme ale jinde:
+            kdyby se stát zadlužoval jen za krize, bylo by to ještě krásné – v
+            praxi politici z Keynese převzali jen první půlku a na dluh
+            hospodaří i v dobách růstu. <em>Dekonstrukce státu</em> ukazuje, jak
+            tenhle spor vypadá v Česku – v daních, inflaci i fiskální mlze.
           </Cz>
         </p>
       </section>
