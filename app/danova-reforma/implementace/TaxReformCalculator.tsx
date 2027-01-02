@@ -18,17 +18,8 @@ import {
   useState,
 } from "react";
 import { ExternalLink } from "@/components/ExternalLink";
-import {
-  InteractivePostcards,
-  MAX_CHILDREN,
-  MoneyInput,
-  fmtCleanDec,
-  fmtInt,
-  fmtKc,
-  fmtPct,
-} from "./InteractivePostcards";
+import { Select } from "@/components/Select";
 import { NBSP, czechNbsp } from "@/lib/czech-typography";
-import { replaceUrl } from "@/utils/history";
 import { CALCULATOR_SECTIONS } from "@/lib/implementace-sections";
 import {
   BALANCE_NEUTRAL_BAND_MLD,
@@ -63,27 +54,1855 @@ import type {
   ModelSourceMeta,
 } from "@/lib/tax-reform-model/source-code";
 import {
-  deck,
-  details,
-  guide,
-  kpi,
-  kpiStatus,
-  mobileDeck,
-  personal,
-  section,
-  segments,
-  table,
-  tone,
-} from "./TaxReformCalculator.styles";
-import { button, selected } from "@/styles/button";
-import { calcSection } from "./calcSection";
-import { disclosure } from "@/styles/disclosure";
-import { figure } from "@/styles/figure";
-import { layout, ruled } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { scrollTable } from "@/styles/table";
-import { text } from "@/styles/text";
+  button,
+  control,
+  disclosure,
+  figure,
+  layout,
+  link,
+  ruled,
+  scrollTable,
+  selected,
+  text,
+} from "@/styles/design";
+import {
+  colors,
+  fonts,
+  media,
+  rules,
+  sizes,
+  supports,
+} from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
+import { replaceUrl } from "@/utils/history";
+import {
+  InteractivePostcards,
+  MAX_CHILDREN,
+  MoneyInput,
+  fmtCleanDec,
+  fmtInt,
+  fmtKc,
+  fmtPct,
+} from "./InteractivePostcards";
+import { calcSection } from "./calcSection";
+
+/** Landscape phones, 200% zoom, or an enlarged root font on a phone. */
+const SHORT = "@media (height <= 34em), (width <= 19em)";
+/** Compare the available space to the actual root font, including text zoom. */
+const NARROW = "@container (width <= 19rem)";
+const ONE_LINE = "@container (width >= 36rem)";
+const ALL_SLIDERS = "@container (width >= 46rem)";
+const FULL_METRICS = "@container (width >= 53rem)";
+
+// The first column of the household table sticks on phones, but not below 19em,
+// where it would take half the viewport.
+const STICKY_COLUMN = "@media (19em < width < 48em)";
+const STICKY_COLUMN_SCREEN = "@media screen and (19em < width < 48em)";
+const STICKY_COLUMN_COLORS =
+  "@media screen and (forced-colors: none) and (19em < width < 48em)";
+const STICKY_COLUMN_FORCED =
+  "@media screen and (forced-colors: active) and (19em < width < 48em)";
+// On narrower phones a rate such as "45,1 % → 25,0 %" fills all the space next to
+// the first column, so the fade would always cover some digits.
+const STICKY_COLUMN_FADE =
+  "@media screen and (forced-colors: none) and (22.5em <= width < 48em)";
+
+const CELL_PADDING_X = "var(--calc-cell-x)";
+const RULE_ABOVE = `linear-gradient(to bottom, ${colors["--border-strong"]} 1px, transparent 1px)`;
+const RULE_BELOW = `linear-gradient(to top, ${colors["--border"]} 1px, transparent 1px)`;
+const RULE_BELOW_MEDIUM = `linear-gradient(to top, ${colors["--border-strong"]} 1px, transparent 1px)`;
+const RULE_BELOW_STRONG = `linear-gradient(to top, ${colors["--rule-strong"]} 2px, transparent 2px)`;
+const RULE_ABOVE_STRONG = `linear-gradient(to bottom, ${colors["--rule-strong"]} 2px, transparent 2px)`;
+
+/** Marks what is selected or open in forced colors. Focus is a thicker ring further inside. */
+const markedOutline = {
+  outline: {
+    default: null,
+    [media.forcedColors]: {
+      default: "1px solid Highlight",
+      ":focus-visible": "2px solid Highlight",
+    },
+  },
+  outlineOffset: {
+    default: null,
+    ":focus-visible": "-2px",
+    [media.forcedColors]: {
+      default: "-3px",
+      ":focus-visible": "-5px",
+    },
+  },
+} as const;
+
+const tableLabel = {
+  padding: `0 ${CELL_PADDING_X}`,
+  height: sizes["--v-1"],
+  lineHeight: sizes["--v-1"],
+  borderWidth: 0,
+  fontFamily: fonts["--font-mono"],
+  fontSize: fonts["--ds-step--2"],
+  fontWeight: 700,
+  letterSpacing: "0.05em",
+  textTransform: "uppercase",
+  textAlign: "left",
+  whiteSpace: "nowrap",
+} as const;
+
+const fourCards = {
+  display: "grid",
+  gridTemplateColumns: {
+    default: "minmax(0, 1fr)",
+    "@media (22em < width < 52em)": "repeat(2, minmax(0, 1fr))",
+    "@media (width >= 52em)": "repeat(4, minmax(0, 1fr))",
+  },
+  columnGap: "0.75rem",
+  rowGap: sizes["--v-1"],
+} as const;
+
+/** The blue bar at the left edge, where shadows and backgrounds are gone. */
+const markedLeft = {
+  borderLeftWidth: { default: 0, [media.printOrForcedColors]: "3px" },
+  borderLeftStyle: "solid",
+  borderLeftColor: {
+    default: null,
+    [media.screenForcedColors]: "Highlight",
+    [media.print]: colors["--ink"],
+  },
+} as const;
+
+/** The rule below, where shadows are gone. */
+const ruledBelow = {
+  borderBottomWidth: { default: 0, [media.printOrForcedColors]: "1px" },
+  borderBottomStyle: "solid",
+  borderBottomColor: colors["--border-strong"],
+} as const;
+
+const blueOnPress = {
+  boxShadow: {
+    default: null,
+    [media.screenColors]: {
+      default: `inset 0 0 0 1px ${colors["--border-strong"]}`,
+      ":active": `inset 0 0 0 1px ${colors["--b-blue"]}`,
+      [media.hover]: {
+        ":hover": `inset 0 0 0 1px ${colors["--ink"]}`,
+        ":active": `inset 0 0 0 1px ${colors["--b-blue"]}`,
+      },
+    },
+  },
+  backgroundColor: {
+    default: colors["--bg"],
+    ":active": colors["--b-blue-tint"],
+  },
+  color: {
+    default: colors["--ink"],
+    ":active": colors["--b-blue"],
+  },
+} as const;
+
+const smallButton = {
+  alignItems: "center",
+  justifyContent: "center",
+  minHeight: sizes["--v-1"],
+  paddingBlock: 0,
+  backgroundColor: colors["--bg"],
+  fontSize: fonts["--ds-step--2"],
+  fontWeight: 600,
+  lineHeight: sizes["--v-1"],
+  cursor: "pointer",
+  transition:
+    "box-shadow 140ms ease, background-color 140ms ease, color 140ms ease",
+} as const;
+
+/** The buttons of the sticky panel. */
+const dockControl = {
+  alignItems: "center",
+  background: colors["--surface-elevated"],
+  cursor: "pointer",
+  transition: "background-color 140ms ease, color 140ms ease",
+} as const;
+
+const dockButton = {
+  ...dockControl,
+  display: "inline-flex",
+  fontFamily: fonts["--font-sans"],
+  fontSize: fonts["--ds-step--2"],
+  lineHeight: 1.25,
+  whiteSpace: "nowrap",
+} as const;
+
+const section = stylex.create({
+  root: {
+    containerType: "inline-size",
+    "--calc-pos": colors["--pos"],
+    "--calc-pos-bg": colors["--pos-soft"],
+    "--calc-neg": colors["--accent"],
+    "--calc-neg-bg": colors["--accent-soft"],
+    "--calc-header-h": {
+      default: sizes["--v-3"],
+      [media.md]: sizes["--v-2"],
+    },
+    "--calc-dock-h": "0px",
+    marginBlock: `${sizes["--v-2"]} 0`,
+    scrollMarginTop: "var(--calc-header-h)",
+    height: sizes["--bl-snap"],
+  },
+  anchor: {
+    scrollMarginTop: {
+      default: sizes["--v-2"],
+      [media.belowMd]: sizes["--v-3"],
+    },
+  },
+  title: {
+    minWidth: 0,
+  },
+  // Everything the sticky panel travels over.
+  liveScope: {
+    // Height of the sticky panel, 0px where it does not stick.
+    "--calc-dock-h": {
+      default: sizes["--v-3"],
+      [NARROW]: "0px",
+      [SHORT]: "0px",
+      "@container (36rem <= width < 46rem)": {
+        default: sizes["--v-2"],
+        [SHORT]: "0px",
+      },
+      [ALL_SLIDERS]: {
+        default: "5rlh",
+        [SHORT]: "0px",
+      },
+    },
+    marginBlockEnd: sizes["--v-2"],
+  },
+  auditNotes: {
+    height: sizes["--bl-snap"],
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    rowGap: sizes["--v-1"],
+    marginBlockStart: sizes["--v-1"],
+  },
+});
+
+/** Colors of computed values. Use after the style of the value. */
+const tone = stylex.create({
+  pos: { color: "var(--calc-pos)" },
+  neg: { color: "var(--calc-neg)" },
+  blue: { color: colors["--b-blue"] },
+  muted: { color: colors["--ink-muted"] },
+});
+
+const guide = stylex.create({
+  root: {
+    maxWidth: sizes["--ds-measure"],
+    marginBlock: sizes["--v-1"],
+  },
+  actions: {
+    display: {
+      default: "flex",
+      [ALL_SLIDERS]: "none",
+    },
+    flexWrap: "wrap",
+    marginBlockStart: sizes["--v-1"],
+  },
+  copyButton: {
+    backgroundColor: {
+      default: colors["--surface-elevated"],
+      ":active": colors["--accent-soft"],
+    },
+  },
+  list: {
+    maxWidth: sizes["--ds-measure"],
+    marginBlock: sizes["--v-1"],
+    paddingInlineStart: "1.5rem",
+    listStyleType: "square",
+    fontSize: fonts["--ds-step-0"],
+    lineHeight: sizes["--v-1"],
+    color: colors["--ink-muted"],
+    textWrap: "pretty",
+  },
+  listItem: {
+    "::marker": {
+      color: colors["--accent"],
+    },
+  },
+  scenarios: {
+    height: sizes["--bl-snap"],
+    marginBlock: sizes["--v-1"],
+    paddingBlock: "0.5rlh",
+    paddingInline: {
+      default: "1rem",
+      "@media (width <= 28em)": "0.75rem",
+    },
+    boxShadow: {
+      default: `inset 0 0 0 1px ${colors["--border"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    backgroundColor: colors["--surface"],
+  },
+  scenariosIntro: {
+    maxWidth: sizes["--ds-measure"],
+    marginBlockStart: "0.25rlh",
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: 1.45,
+    color: colors["--ink-muted"],
+    textWrap: "pretty",
+  },
+  scenarioList: {
+    marginBlockStart: "0.5rlh",
+  },
+  scenario: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr) auto",
+      "@media (width <= 28em)": "minmax(0, 1fr)",
+    },
+    columnGap: "1rem",
+    rowGap: {
+      default: null,
+      "@media (width <= 28em)": "0.5rlh",
+    },
+    alignItems: "start",
+    paddingBlockStart: {
+      default: "0.5rlh",
+      ":first-child": 0,
+    },
+    paddingBlockEnd: {
+      default: "0.5rlh",
+      ":last-child": 0,
+    },
+    boxShadow: {
+      default: rules["--rule-bottom"],
+      ":last-child": "none",
+      [media.printOrForcedColors]: "none",
+    },
+    borderBottomWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":not(:last-child)": "1px" },
+    },
+    borderBottomStyle: "solid",
+    borderBottomColor: colors["--border"],
+  },
+  scenarioText: {
+    fontSize: fonts["--ds-step--1"],
+    lineHeight: 1.45,
+    color: colors["--ink-muted"],
+    textWrap: "pretty",
+    fontVariantNumeric: "tabular-nums",
+  },
+  scenarioButton: {
+    display: {
+      default: "inline-flex",
+      [media.print]: "none",
+    },
+    ...smallButton,
+    justifySelf: {
+      default: null,
+      "@media (width <= 28em)": "start",
+    },
+    minWidth: {
+      default: "5.75rem",
+      "@media (width <= 28em)": 0,
+    },
+    paddingInline: "0.65rem",
+    fontFamily: fonts["--font-sans"],
+    ...blueOnPress,
+    whiteSpace: "nowrap",
+    outlineOffset: {
+      default: null,
+      ":focus-visible": "-2px",
+    },
+    scrollMarginTop: "var(--calc-dock-h)",
+  },
+  scenarioButtonActive: {
+    borderWidth: { default: 0, [media.printOrForcedColors]: "1px" },
+    borderStyle: "solid",
+    borderColor: {
+      default: null,
+      [media.screenForcedColors]: "Highlight",
+      [media.print]: colors["--border-strong"],
+    },
+    boxShadow: {
+      default: `inset 0 0 0 1px ${colors["--b-blue"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    backgroundColor: colors["--b-blue-tint"],
+    color: colors["--b-blue"],
+    outline: {
+      default: null,
+      [media.forcedColors]: "2px solid Highlight",
+    },
+    outlineOffset: {
+      default: null,
+      ":focus-visible": "-2px",
+      [media.forcedColors]: {
+        default: "-4px",
+        ":focus-visible": "-2px",
+      },
+    },
+  },
+});
+
+/** The sticky panel with the live budget and the seven sliders. */
+const deck = stylex.create({
+  root: {
+    position: {
+      default: "sticky",
+      [SHORT]: "static",
+      [NARROW]: "static",
+      [media.print]: "static",
+    },
+    top: "var(--calc-header-h)",
+    zIndex: 5,
+    height: {
+      default: "var(--calc-dock-h)",
+      [SHORT]: sizes["--bl-snap"],
+      [NARROW]: sizes["--bl-snap"],
+      [media.print]: "auto",
+    },
+    overflow: {
+      default: "hidden",
+      [SHORT]: "visible",
+      [NARROW]: "visible",
+      [media.print]: "visible",
+    },
+    padding: {
+      default: "1px 1px 2px",
+      [media.printOrForcedColors]: 0,
+    },
+    borderWidth: { default: 0, [media.printOrForcedColors]: "1px" },
+    borderStyle: "solid",
+    borderColor: {
+      default: null,
+      [media.screenForcedColors]: "CanvasText",
+      [media.print]: colors["--border-strong"],
+    },
+    boxShadow: {
+      default: `inset 0 0 0 1px ${colors["--border-strong"]}, inset 0 -2px 0 ${colors["--border-strong"]}, 0 6px 16px -6px color-mix(in srgb, ${colors["--ink"]} 18%, transparent)`,
+      [media.printOrForcedColors]: "none",
+    },
+    background: {
+      default: colors["--surface"],
+      [media.forcedColors]: "Canvas",
+    },
+    marginBlockEnd: sizes["--v-1"],
+    breakInside: {
+      default: null,
+      [media.print]: "avoid",
+    },
+  },
+  // The parameter picker is open. It exists only on compact screens.
+  rootOpen: {
+    height: {
+      default: "auto",
+      [ALL_SLIDERS]: {
+        default: "var(--calc-dock-h)",
+        [SHORT]: "auto",
+        [media.print]: "auto",
+      },
+    },
+    overflow: {
+      default: "visible",
+      [ALL_SLIDERS]: {
+        default: "hidden",
+        [SHORT]: "visible",
+        [media.print]: "visible",
+      },
+    },
+  },
+  status: {
+    display: "flex",
+    flexWrap: {
+      default: null,
+      [SHORT]: "wrap",
+      [NARROW]: "wrap",
+    },
+    alignItems: "center",
+    justifyContent: "space-between",
+    columnGap: "0.5rem",
+    height: {
+      default: `calc(${sizes["--v-2"]} - 1px)`,
+      [SHORT]: "auto",
+      [NARROW]: "auto",
+      [ONE_LINE]: {
+        default: `calc(${sizes["--v-1"]} - 1px)`,
+        [SHORT]: "auto",
+      },
+    },
+    minHeight: {
+      default: null,
+      [SHORT]: sizes["--v-1"],
+      [NARROW]: sizes["--v-1"],
+    },
+    paddingInline: {
+      default: "0.5rem",
+      "@container (24rem <= width < 46rem)": "0.75rem",
+      [ALL_SLIDERS]: "1rem",
+    },
+    boxShadow: {
+      default: rules["--rule-bottom"],
+      [media.printOrForcedColors]: "none",
+    },
+    ...ruledBelow,
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: 1.25,
+    color: colors["--ink-muted"],
+    fontVariantNumeric: "tabular-nums",
+    whiteSpace: {
+      default: "nowrap",
+      [SHORT]: "normal",
+      [NARROW]: "normal",
+    },
+    overflow: "hidden",
+  },
+  metrics: {
+    display: "flex",
+    flexWrap: {
+      default: "wrap",
+      [ONE_LINE]: {
+        default: "nowrap",
+        [SHORT]: "wrap",
+      },
+    },
+    alignItems: "center",
+    alignContent: "center",
+    justifyContent: {
+      default: "space-between",
+      "@container (width >= 24rem)": "flex-start",
+    },
+    rowGap: {
+      default: "0.15rem",
+      [ONE_LINE]: 0,
+    },
+    columnGap: "0.35rem",
+    flex: {
+      default: "1 1 auto",
+      [ALL_SLIDERS]: "0 1 auto",
+    },
+    minWidth: 0,
+  },
+  metric: {
+    minWidth: 0,
+    whiteSpace: "nowrap",
+  },
+  // On its own line below the two other metrics until all three fit.
+  metricPeople: {
+    order: {
+      default: "3",
+      [ONE_LINE]: 0,
+    },
+    flexBasis: {
+      default: "100%",
+      [ONE_LINE]: "auto",
+    },
+  },
+  metricValue: {
+    fontFamily: fonts["--font-mono"],
+    fontWeight: 700,
+    fontVariantNumeric: "tabular-nums",
+    color: colors["--ink"],
+  },
+  metricLong: {
+    display: {
+      default: "none",
+      [FULL_METRICS]: "inline",
+    },
+  },
+  separator: {
+    display: {
+      default: "none",
+      "@container (width >= 24rem)": "inline",
+    },
+    color: colors["--ink-faint"],
+  },
+  separatorPeople: {
+    display: {
+      default: "none",
+      [ONE_LINE]: "inline",
+    },
+  },
+  marginalRate: {
+    display: {
+      default: "none",
+      [FULL_METRICS]: "block",
+    },
+    whiteSpace: "nowrap",
+  },
+  // 4 × 2: seven sliders and the buttons.
+  sliders: {
+    display: {
+      default: "none",
+      [ALL_SLIDERS]: "grid",
+      [media.print]: "grid",
+    },
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    gridTemplateRows: {
+      default: null,
+      [ALL_SLIDERS]: {
+        default: `${sizes["--v-2"]} calc(${sizes["--v-2"]} - 2px)`,
+        [SHORT]: "auto",
+        [media.print]: "auto",
+      },
+    },
+    columnGap: "1rem",
+    height: {
+      default: null,
+      [ALL_SLIDERS]: {
+        default: `calc(${sizes["--v-4"]} - 2px)`,
+        [SHORT]: "auto",
+        [media.print]: "auto",
+      },
+    },
+    paddingInline: {
+      default: null,
+      [ALL_SLIDERS]: "1rem",
+    },
+  },
+  slider: {
+    display: "flex",
+    flexDirection: "column",
+    minWidth: 0,
+    height: {
+      default: "100%",
+      [media.print]: "auto",
+    },
+  },
+  sliderHead: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "0.35rem",
+    height: sizes["--v-1"],
+    lineHeight: 1.35,
+  },
+  sliderTitle: {
+    display: "block",
+    minWidth: 0,
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 600,
+    lineHeight: 1.35,
+    color: colors["--ink"],
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
+  sliderValue: {
+    display: "block",
+    flexShrink: 0,
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 700,
+    lineHeight: 1.35,
+    color: colors["--b-blue"],
+    whiteSpace: "nowrap",
+    fontVariantNumeric: "tabular-nums",
+  },
+  sliderRange: {
+    display: {
+      default: null,
+      [media.print]: "none",
+    },
+    flex: "1 1 0",
+    height: "auto",
+    outlineOffset: {
+      default: null,
+      ":focus-visible": "-3px",
+    },
+  },
+  actions: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    gap: "4px",
+    height: {
+      default: "100%",
+      [SHORT]: "auto",
+    },
+    paddingBlock: {
+      default: "4px",
+      [SHORT]: "0.25rlh",
+    },
+    minWidth: 0,
+  },
+  actionButton: {
+    ...dockButton,
+    justifyContent: "center",
+    flex: "1 1 0",
+    width: "100%",
+    minHeight: {
+      default: 0,
+      [SHORT]: sizes["--v-1"],
+    },
+    padding: "0 0.4rem",
+    backgroundColor: {
+      default: null,
+      ":active": colors["--accent-soft"],
+      [media.hover]: {
+        ":hover": colors["--bg"],
+        ":active": colors["--accent-soft"],
+      },
+    },
+    boxShadow: {
+      default: `inset 0 0 0 1px ${colors["--border-strong"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    fontWeight: 600,
+    color: {
+      default: colors["--ink"],
+      ":active": colors["--accent"],
+      [media.hover]: {
+        ":hover": colors["--accent"],
+      },
+    },
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
+});
+
+/** Compact layout: one parameter with its slider, and a picker of all seven. */
+const mobileDeck = stylex.create({
+  root: {
+    display: {
+      default: "flex",
+      [ALL_SLIDERS]: "none",
+    },
+    flexDirection: "column",
+  },
+  slider: {
+    display: "flex",
+    flexWrap: {
+      default: null,
+      [NARROW]: "wrap",
+    },
+    alignItems: "center",
+    columnGap: {
+      default: "0.5rem",
+      [NARROW]: 0,
+      "@container (width >= 24rem)": "0.65rem",
+    },
+    height: {
+      default: `calc(${sizes["--v-1"]} - 2px)`,
+      [SHORT]: "auto",
+      [NARROW]: "auto",
+    },
+    minHeight: {
+      default: null,
+      [SHORT]: sizes["--v-1"],
+    },
+    paddingInlineEnd: {
+      default: "0.5rem",
+      [NARROW]: 0,
+      "@container (width >= 24rem)": "0.75rem",
+    },
+  },
+  sliderOpen: {
+    boxShadow: {
+      default: rules["--rule-bottom"],
+      [media.printOrForcedColors]: "none",
+    },
+    ...ruledBelow,
+  },
+  range: {
+    flex: { default: "1 1 auto", [NARROW]: "1 0 100%" },
+    minWidth: 0,
+    height: {
+      default: "100%",
+      [NARROW]: sizes["--v-1"],
+    },
+    paddingInline: {
+      default: 0,
+      [NARROW]: "0.5rem",
+    },
+    outlineOffset: {
+      default: null,
+      ":focus-visible": "-3px",
+    },
+  },
+  param: {
+    ...dockButton,
+    justifyContent: {
+      default: null,
+      [NARROW]: "space-between",
+    },
+    columnGap: {
+      default: "0.25rem",
+      "@container (width >= 24rem)": "0.3rem",
+    },
+    width: {
+      default: null,
+      [NARROW]: "100%",
+    },
+    height: {
+      default: "100%",
+      [NARROW]: "auto",
+    },
+    minHeight: { default: null, [NARROW]: sizes["--v-1"] },
+    flexWrap: { default: null, [NARROW]: "wrap" },
+    paddingBlock: 0,
+    paddingInline: {
+      default: "0.45rem",
+      "@container (width >= 24rem)": "0.75rem",
+    },
+    borderWidth: 0,
+    borderRightWidth: { default: 0, [media.forcedColors]: "1px" },
+    borderRightStyle: "solid",
+    borderRightColor: colors["--border-strong"],
+    backgroundColor: {
+      default: null,
+      ":active": colors["--b-blue-tint"],
+      [media.hover]: {
+        ":hover": colors["--bg"],
+        ":active": colors["--b-blue-tint"],
+      },
+    },
+    boxShadow: {
+      default: `inset -1px 0 0 ${colors["--border-strong"]}`,
+      [NARROW]: {
+        default: rules["--rule-bottom"],
+        [media.printOrForcedColors]: "none",
+      },
+      [media.printOrForcedColors]: "none",
+    },
+    color: colors["--ink"],
+    flexShrink: 0,
+  },
+  paramOpen: {
+    backgroundColor: colors["--b-blue-tint"],
+    borderRightWidth: { default: 0, [media.forcedColors]: "1px" },
+    borderRightStyle: "solid",
+    borderRightColor: "Highlight",
+    ...markedOutline,
+  },
+  paramSeparator: {
+    color: colors["--ink-faint"],
+  },
+  // The minimum widths keep the slider still while the value changes.
+  paramValue: {
+    display: "inline-block",
+    minWidth: "8ch",
+    fontFamily: fonts["--font-mono"],
+    fontWeight: 700,
+    color: colors["--b-blue"],
+    fontVariantNumeric: "tabular-nums",
+    textAlign: "right",
+  },
+  paramValuePct: {
+    minWidth: "4ch",
+  },
+  paramChevron: {
+    fontFamily: fonts["--font-mono"],
+    color: colors["--ink-muted"],
+    lineHeight: 1,
+  },
+  chips: {
+    display: {
+      default: "grid",
+      ":is([hidden])": "none",
+    },
+    gridTemplateColumns: {
+      default: "repeat(4, minmax(0, 1fr))",
+      [NARROW]: "repeat(2, minmax(0, 1fr))",
+    },
+    height: {
+      default: sizes["--v-3"],
+      [SHORT]: "auto",
+      [NARROW]: "auto",
+    },
+  },
+  chip: {
+    display: "flex",
+    flexDirection: "column",
+    ...dockControl,
+    justifyContent: "center",
+    gap: "2px",
+    height: "1.5rlh",
+    minWidth: 0,
+    padding: "0 2px",
+    backgroundColor: {
+      default: null,
+      ":active": colors["--b-blue-tint"],
+    },
+    // Rules between the eight chips, none along the outer edges.
+    boxShadow: {
+      default: `inset -1px 0 0 ${colors["--border"]}, inset 0 -1px 0 ${colors["--border"]}`,
+      ":nth-child(4)": `inset 0 -1px 0 ${colors["--border"]}`,
+      ":is(:nth-child(5), :nth-child(6), :nth-child(7))": `inset -1px 0 0 ${colors["--border"]}`,
+      ":nth-child(8)": "none",
+      [NARROW]: {
+        default: `inset -1px 0 0 ${colors["--border"]}, inset 0 -1px 0 ${colors["--border"]}`,
+        ":is(:nth-child(2), :nth-child(4), :nth-child(6))": `inset 0 -1px 0 ${colors["--border"]}`,
+        ":nth-child(7)": `inset -1px 0 0 ${colors["--border"]}`,
+        ":nth-child(8)": "none",
+      },
+    },
+    color: colors["--ink"],
+    fontVariantNumeric: "tabular-nums",
+    overflowX: "clip",
+  },
+  chipActive: {
+    borderWidth: { default: 0, [media.forcedColors]: "2px" },
+    borderStyle: "solid",
+    borderColor: "Highlight",
+    background: colors["--b-blue-tint"],
+    boxShadow: `inset 0 0 0 1px ${colors["--b-blue"]}, inset 0 -2px 0 ${colors["--b-blue"]}`,
+    ...markedOutline,
+  },
+  chipReset: {
+    background: colors["--surface"],
+    backgroundColor: {
+      default: null,
+      ":active": colors["--accent-soft"],
+    },
+    color: {
+      default: colors["--ink-muted"],
+      ":active": colors["--accent"],
+      [media.hover]: {
+        ":hover": colors["--accent"],
+      },
+    },
+  },
+  chipLabel: {
+    display: "block",
+    fontFamily: fonts["--font-sans"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 600,
+    lineHeight: 1.25,
+    color: colors["--ink-muted"],
+    whiteSpace: "nowrap",
+    transition: "color 140ms ease",
+  },
+  chipLabelActive: {
+    color: colors["--b-blue"],
+    fontWeight: 700,
+  },
+  chipLabelReset: {
+    color: {
+      default: colors["--ink-muted"],
+      [stylex.when.ancestor(":active")]: colors["--accent"],
+    },
+  },
+  chipValue: {
+    display: "block",
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 700,
+    lineHeight: 1.25,
+    color: colors["--ink"],
+    whiteSpace: "nowrap",
+    transition: "color 140ms ease",
+  },
+  chipValueReset: {
+    color: {
+      default: colors["--ink"],
+      [stylex.when.ancestor(":active")]: colors["--accent"],
+    },
+  },
+});
+
+/** Segmented controls. */
+const segments = stylex.create({
+  root: {
+    height: sizes["--bl-snap"],
+    display: "flex",
+    flexWrap: "wrap",
+    alignContent: "flex-start",
+    columnGap: "0.35rem",
+    rowGap: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "0.35rem",
+      },
+    },
+  },
+  rootAboveTable: {
+    marginBlock: `${sizes["--v-1"]} 0`,
+    scrollMarginTop: "var(--calc-dock-h)",
+  },
+  button: {
+    flex: "1 1 auto",
+    display: "inline-flex",
+    ...smallButton,
+    paddingInline: "0.6rem",
+    boxShadow: {
+      default: null,
+      [media.screenColors]: {
+        default: `inset 0 0 0 1px ${colors["--border-strong"]}`,
+        ":active": `inset 0 0 0 1px ${colors["--ink"]}`,
+        [media.hover]: {
+          ":hover": `inset 0 0 0 1px ${colors["--ink"]}`,
+        },
+      },
+    },
+    backgroundColor: {
+      default: colors["--bg"],
+      ":active": colors["--surface"],
+    },
+    fontFamily: fonts["--font-mono"],
+    color: colors["--ink"],
+    textAlign: "center",
+    fontVariantNumeric: "tabular-nums",
+    scrollMarginTop: `calc(var(--calc-dock-h) + ${sizes["--v-1"]})`,
+  },
+  buttonAboveTable: {
+    flex: "0 1 auto",
+  },
+  buttonBlue: {
+    ...blueOnPress,
+  },
+  buttonActivePrint: {
+    fontWeight: {
+      default: 600,
+      [media.print]: "700",
+    },
+  },
+  buttonActiveInk: {
+    boxShadow: {
+      default: `inset 0 0 0 1px ${colors["--ink"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    backgroundColor: {
+      default: colors["--ink"],
+      [media.print]: "transparent",
+    },
+  },
+});
+
+/** Cards with one number, used by the summary and the personal results. */
+const kpi = stylex.create({
+  grid: {
+    height: sizes["--bl-snap"],
+    ...fourCards,
+    marginBlockEnd: sizes["--v-1"],
+  },
+  card: {
+    display: "flex",
+    flexDirection: "column",
+    minWidth: 0,
+    paddingBlock: {
+      default: `0 ${sizes["--v-1"]}`,
+      [supports.noTextBoxTrim]: "0.5rlh",
+    },
+    paddingInline: "0.75rem",
+    backgroundColor: colors["--surface-elevated"],
+  },
+  label: {
+    fontWeight: 700,
+    letterSpacing: "0.03em",
+    textTransform: "uppercase",
+    color: colors["--ink-muted"],
+  },
+  value: {
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step-0"],
+    fontWeight: 700,
+    letterSpacing: "-0.02em",
+    color: colors["--ink"],
+    fontVariantNumeric: "tabular-nums",
+  },
+  detail: {
+    color: colors["--ink-faint"],
+    fontVariantNumeric: "tabular-nums",
+  },
+});
+
+/** „Jak to vyjde mně?“ */
+const personal = stylex.create({
+  root: {
+    height: sizes["--bl-snap"],
+    paddingBlock: sizes["--v-1"],
+    paddingInline: {
+      default: "1.25rem",
+      "@media (width <= 38em)": "12px",
+    },
+    boxShadow: {
+      default: `inset 0 0 0 1px ${colors["--ink"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    backgroundColor: colors["--surface-elevated"],
+    breakInside: {
+      default: null,
+      [media.print]: "avoid",
+    },
+  },
+  inputs: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [media.md]: "repeat(3, minmax(0, 1fr))",
+    },
+    alignItems: "end",
+    columnGap: "0.75rem",
+    rowGap: sizes["--v-1"],
+    marginBlockStart: sizes["--v-1"],
+  },
+  field: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 0,
+    minWidth: 0,
+  },
+  note: {
+    maxWidth: sizes["--ds-measure"],
+    marginBlockStart: sizes["--v-1"],
+    color: colors["--ink-muted"],
+    fontVariantNumeric: "tabular-nums",
+  },
+  results: {
+    ...fourCards,
+    marginBlockStart: "0.5rlh",
+    paddingBlockStart: "0.5rlh",
+  },
+  resultsThree: {
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      "@media (22em < width < 52em)": "repeat(2, minmax(0, 1fr))",
+      "@media (width >= 52em)": "repeat(3, minmax(0, 1fr))",
+    },
+  },
+  card: {
+    display: "flex",
+    flexDirection: "column",
+    paddingBlock: {
+      default: `0 ${sizes["--v-1"]}`,
+      [supports.noTextBoxTrim]: "0.5rlh",
+    },
+    paddingInline: "0.65rem",
+    boxShadow: {
+      default: `inset 0 0 0 1px ${colors["--border"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    background: colors["--surface"],
+  },
+  cardPos: {
+    boxShadow: {
+      default: "inset 0 0 0 1px var(--calc-pos)",
+      [media.printOrForcedColors]: "none",
+    },
+    background: "var(--calc-pos-bg)",
+  },
+  cardNeg: {
+    boxShadow: {
+      default: "inset 0 0 0 1px var(--calc-neg)",
+      [media.printOrForcedColors]: "none",
+    },
+    background: "var(--calc-neg-bg)",
+  },
+  // The third of three cards, alone in the second row.
+  cardThird: {
+    gridColumn: {
+      default: null,
+      "@media (22em < width < 52em)": "1 / -1",
+    },
+  },
+});
+
+const fadeIn = stylex.keyframes({ "5%, 100%": { opacity: 1 } });
+const groupHeadingStick = stylex.keyframes({
+  "0%": { left: "var(--calc-cell-x, 0.65rem)" },
+  "5%, 100%": { left: "1.5rem" },
+});
+
+const RIGHT_EDGE_COVER = `linear-gradient(to right, ${colors["--surface-elevated"]}, ${colors["--surface-elevated"]}), linear-gradient(to left, ${colors["--scroll-shadow"]}, transparent)`;
+
+const table = stylex.create({
+  wrap: {
+    width: "100%",
+    height: sizes["--bl-snap"],
+    overflowX: "auto",
+    overflowY: {
+      default: null,
+      [media.screen]: {
+        [supports.calcSize]: "hidden",
+      },
+    },
+    borderInlineColor: colors["--border-strong"],
+    borderBlockWidth: { default: 0, [media.printOrForcedColors]: "1px" },
+    borderBlockColor: colors["--border-strong"],
+  },
+  // The first column sticks, so there is nothing to show at the left edge.
+  wrapSticky: {
+    backgroundImage: {
+      default: rules["--scroll-edges"],
+      [media.printOrForcedColors]: "none",
+      [supports.scrollTimeline]: {
+        [media.screen]: "none",
+      },
+      [supports.noScrollTimeline]: {
+        [STICKY_COLUMN_COLORS]: RIGHT_EDGE_COVER,
+      },
+    },
+    backgroundPosition: {
+      default: "left center, right center, left center, right center",
+      [supports.noScrollTimeline]: {
+        [STICKY_COLUMN_COLORS]: "right center, right center",
+      },
+    },
+    backgroundSize: {
+      default:
+        "20px 100%, 20px 100%, 14px calc(100% - 2px), 14px calc(100% - 2px)",
+      [supports.noScrollTimeline]: {
+        [STICKY_COLUMN_COLORS]: "20px 100%, 14px calc(100% - 2px)",
+      },
+    },
+    backgroundAttachment: {
+      default: "local, local, scroll, scroll",
+      [supports.noScrollTimeline]: {
+        [STICKY_COLUMN_COLORS]: "local, scroll",
+      },
+    },
+  },
+  root: {
+    "--calc-cell-x": {
+      default: "0.45rem",
+      "@media (48em <= width <= 60em)": "0.4rem",
+      "@media (width > 60em)": "0.6rem",
+    },
+    width: "100%",
+    // Cells of a collapsed table cannot have the shadows that make the fades.
+    borderCollapse: {
+      default: "collapse",
+      [supports.scrollTimeline]: {
+        [media.screenColors]: "separate",
+      },
+    },
+    borderSpacing: {
+      default: null,
+      [supports.scrollTimeline]: {
+        [media.screenColors]: 0,
+      },
+    },
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: sizes["--v-1"],
+    // Its own layer, because the scrolled one ends at the edge of the table and a
+    // bounce in iOS would not show the backgrounds of `cellFirst` and `cellLast`.
+    willChange: {
+      default: null,
+      [supports.iosSafari]: {
+        [media.screen]: "transform",
+      },
+    },
+  },
+  head: {
+    borderBottomWidth: { default: 0, [media.printOrForcedColors]: "2px" },
+    borderBottomStyle: "solid",
+    borderBottomColor: colors["--rule-strong"],
+  },
+  row: {
+    borderBottomWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":not(:last-child)": "1px" },
+    },
+    borderBottomStyle: "solid",
+    borderBottomColor: colors["--border"],
+  },
+  // The left fade is next to the sticky column, see `cellSticky`.
+  rowSticky: {
+    "::before": {
+      content: {
+        default: null,
+        [supports.scrollTimeline]: {
+          default: null,
+          [media.screenColors]: {
+            default: '""',
+            [STICKY_COLUMN]: "none",
+          },
+        },
+      },
+    },
+  },
+  // `--row-bg` is the opaque color of a row, for what has to blend in with it.
+  rowSurface: {
+    "--row-bg": colors["--surface"],
+    background: colors["--surface"],
+  },
+  rowGroup: {
+    "--row-bg": colors["--surface"],
+    ...ruledBelow,
+  },
+  rowGroupNext: {
+    borderTopWidth: { default: 0, [media.printOrForcedColors]: "1px" },
+    borderTopStyle: "solid",
+    borderTopColor: colors["--border-strong"],
+  },
+  rowTotal: {
+    fontWeight: 700,
+    borderTopWidth: { default: 0, [media.printOrForcedColors]: "2px" },
+    borderTopStyle: "solid",
+    borderTopColor: colors["--rule-strong"],
+  },
+  columnHeading: {
+    ...tableLabel,
+    backgroundImage: {
+      default: `${RULE_ABOVE}, ${RULE_BELOW_STRONG}`,
+      // Repeated headings follow a group heading, which has its own rule.
+      ":is(tbody *)": RULE_BELOW_STRONG,
+      [media.printOrForcedColors]: "none !important",
+    },
+    color: colors["--ink-muted"],
+  },
+  columnHeadingNumber: {
+    textAlign: "right",
+    fontVariantNumeric: "tabular-nums",
+  },
+  groupHeading: {
+    ...tableLabel,
+    backgroundColor: colors["--surface"],
+    backgroundImage: {
+      default: RULE_BELOW_MEDIUM,
+      [media.printOrForcedColors]: "none !important",
+    },
+    color: colors["--ink"],
+  },
+  groupHeadingNext: {
+    backgroundImage: {
+      default: `${RULE_ABOVE}, ${RULE_BELOW_MEDIUM}`,
+      [media.printOrForcedColors]: "none !important",
+    },
+  },
+  // Moves away from the left fade once the table scrolls.
+  groupHeadingText: {
+    display: "inline-block",
+    position: "sticky",
+    left: CELL_PADDING_X,
+    animationName: {
+      default: null,
+      [supports.scrollTimeline]: {
+        [media.screenColors]: {
+          default: groupHeadingStick,
+          [STICKY_COLUMN]: "none",
+        },
+      },
+    },
+    animationTimeline: {
+      default: null,
+      [supports.scrollTimeline]: {
+        [media.screenColors]: {
+          default: "scroll(nearest inline)",
+          [STICKY_COLUMN]: "auto",
+        },
+      },
+    },
+    animationTimingFunction: "linear",
+    animationFillMode: "both",
+    animationDuration: {
+      default: null,
+      [media.reducedMotion]: "auto !important",
+    },
+  },
+  cell: {
+    borderWidth: 0,
+    paddingBlock: {
+      default: 0,
+      [media.screen]: {
+        [supports.calcSize]: "0.45rem",
+      },
+    },
+    paddingInline: CELL_PADDING_X,
+    backgroundImage: {
+      default: RULE_BELOW,
+      ":is(tbody:last-child > tr:last-child > *)": RULE_BELOW_MEDIUM,
+      ":is(tbody:not(:last-child) > tr:last-child > *)": "none",
+      [media.printOrForcedColors]: "none !important",
+    },
+    verticalAlign: "middle",
+    textAlign: "left",
+    fontWeight: 400,
+    lineHeight: {
+      default: null,
+      [media.screen]: {
+        [supports.calcSize]: "1.4",
+      },
+    },
+  },
+  cellNumber: {
+    textAlign: "right",
+    fontFamily: fonts["--font-mono"],
+    fontVariantNumeric: "tabular-nums",
+    whiteSpace: "nowrap",
+  },
+  cellTotal: {
+    paddingBlock: {
+      default: 0,
+      [media.screen]: {
+        [supports.calcSize]: "0.4rem",
+      },
+    },
+    height: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "auto",
+      },
+    },
+    lineHeight: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "1.4",
+      },
+    },
+    fontWeight: 700,
+    backgroundImage: {
+      default: `${RULE_ABOVE_STRONG}, ${RULE_BELOW_MEDIUM}`,
+      [media.printOrForcedColors]: "none !important",
+    },
+  },
+  cellDetail: {
+    paddingBlock: "0.5rlh",
+    paddingInline: "1.8rem 0.85rem",
+    backgroundImage: {
+      default: RULE_BELOW_MEDIUM,
+      ":is(tbody:not(:last-child) > tr:last-child > *)": "none",
+      [media.printOrForcedColors]: "none !important",
+    },
+  },
+  cellMinWidth: {
+    minWidth: {
+      default: null,
+      [media.belowMd]: "9rem",
+    },
+  },
+  cellSticky: {
+    position: {
+      default: null,
+      [STICKY_COLUMN_SCREEN]: "sticky",
+    },
+    left: {
+      default: null,
+      [STICKY_COLUMN]: 0,
+    },
+    zIndex: {
+      default: null,
+      [STICKY_COLUMN]: 1,
+    },
+    maxWidth: {
+      default: null,
+      [STICKY_COLUMN_SCREEN]: "min(12rem, 48vw)",
+    },
+    boxShadow: {
+      default: null,
+      [STICKY_COLUMN_SCREEN]: `inset -1px 0 0 ${colors["--border"]}`,
+    },
+    backgroundColor: {
+      default: null,
+      [STICKY_COLUMN]: "var(--row-bg)",
+    },
+    // A fade, or with forced colors a line instead of the shadow.
+    "::after": {
+      content: {
+        default: null,
+        [supports.scrollTimeline]: {
+          [STICKY_COLUMN_FADE]: '""',
+        },
+        [STICKY_COLUMN_FORCED]: '""',
+      },
+      position: "absolute",
+      insetBlock: {
+        default: "3px",
+        [media.forcedColors]: 0,
+      },
+      left: {
+        default: "100%",
+        [media.forcedColors]: "auto",
+      },
+      right: {
+        default: null,
+        [media.forcedColors]: 0,
+      },
+      width: {
+        default: "1.5rem",
+        [media.forcedColors]: "auto",
+      },
+      borderRightWidth: { default: 0, [media.forcedColors]: "1px" },
+      borderRightStyle: "solid",
+      borderRightColor: "CanvasText",
+      background: {
+        default: "linear-gradient(to right, var(--row-bg), transparent)",
+        [media.forcedColors]: "none",
+      },
+      opacity: {
+        default: 0,
+        [media.forcedColors]: 1,
+      },
+      pointerEvents: "none",
+      animationName: {
+        default: fadeIn,
+        [media.forcedColors]: "none",
+      },
+      animationTimingFunction: "linear",
+      animationTimeline: {
+        default: "scroll(nearest inline)",
+        [media.forcedColors]: "auto",
+      },
+      animationDuration: {
+        default: null,
+        [media.reducedMotion]: "auto !important",
+      },
+    },
+  },
+  columnHeadingSticky: {
+    paddingBlock: {
+      default: 0,
+      [STICKY_COLUMN]: "0.25rem",
+    },
+    height: {
+      default: sizes["--v-1"],
+      [STICKY_COLUMN]: "auto",
+    },
+    minHeight: {
+      default: null,
+      [STICKY_COLUMN]: sizes["--v-1"],
+    },
+    lineHeight: {
+      default: sizes["--v-1"],
+      [STICKY_COLUMN]: 1.25,
+    },
+    whiteSpace: {
+      default: "nowrap",
+      [STICKY_COLUMN]: "normal",
+    },
+  },
+  rowButton: {
+    display: "flex",
+    alignItems: "baseline",
+    gap: "0.4rem",
+    padding: 0,
+    borderWidth: 0,
+    background: "transparent",
+    textAlign: "left",
+    cursor: "pointer",
+    color: {
+      default: colors["--ink"],
+      ":active": colors["--b-blue"],
+      [media.hover]: {
+        ":hover": colors["--b-blue"],
+      },
+    },
+    transition: "color 140ms ease",
+    fontWeight: 600,
+    lineHeight: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "1.4",
+      },
+    },
+    scrollMarginTop: "var(--calc-dock-h)",
+  },
+  rowButtonIcon: {
+    display: {
+      default: "inline-block",
+      [media.print]: "none",
+    },
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    color: colors["--b-blue"],
+    width: "0.9rem",
+    flexShrink: 0,
+  },
+  note: {
+    display: "block",
+    marginBlockStart: {
+      default: null,
+      [media.screen]: {
+        [supports.calcSize]: "0.1rem",
+      },
+    },
+    fontFamily: fonts["--font-sans"],
+    fontSize: fonts["--ds-step--2"],
+    fontWeight: 400,
+    lineHeight: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "1.4",
+      },
+    },
+    color: colors["--ink-faint"],
+    fontVariantNumeric: "tabular-nums",
+    whiteSpace: "normal",
+  },
+  diff: {
+    display: "inline-block",
+    padding: "0.1rem 0.42rem",
+    lineHeight: 1.5,
+    fontFamily: fonts["--font-mono"],
+    fontWeight: 700,
+    fontVariantNumeric: "tabular-nums",
+  },
+  diffPos: {
+    background: "var(--calc-pos-bg)",
+    color: "var(--calc-pos)",
+  },
+  diffNeg: {
+    background: "var(--calc-neg-bg)",
+    color: "var(--calc-neg)",
+  },
+  diffNeutral: {
+    background: colors["--b-blue-tint"],
+    color: colors["--b-blue"],
+  },
+  detailSteps: {
+    maxWidth: "min(78vw, 44rem)",
+  },
+  detailStepsSticky: {
+    // The grid overlay would make it relative.
+    position: {
+      default: null,
+      // oxlint-disable-next-line stylex/valid-styles -- The rule does not know !important here.
+      [STICKY_COLUMN]: "sticky !important",
+    },
+    left: {
+      default: null,
+      [STICKY_COLUMN]: "1.8rem",
+    },
+  },
+});
+
+/** Disclosures and what they contain. */
+const details = stylex.create({
+  rootSpaced: {
+    marginBlockStart: sizes["--v-1"],
+  },
+  // Right after another one, sharing its bottom rule.
+  rootNext: {
+    paddingBlockStart: 0,
+    borderTopWidth: 0,
+    boxShadow: {
+      default: `inset 1px 0 0 ${colors["--border-strong"]}, inset -1px 0 0 ${colors["--border-strong"]}, inset 0 -1px 0 ${colors["--border-strong"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+  },
+  rootQuota: {
+    marginBlockEnd: sizes["--v-2"],
+  },
+  summaryNext: {
+    height: {
+      default: null,
+      [media.screenColors]: {
+        [supports.calcSize]:
+          "calc-size(auto, calc(round(up, size + 0.5px, 1rlh) - 1px))",
+      },
+    },
+    minHeight: `calc(${sizes["--v-1"]} - 1px)`,
+  },
+  body: {
+    paddingBlock: {
+      default: "calc(0.5rlh + 1px) calc(0.5rlh - 1px)",
+      [media.printOrForcedColors]: "0.5rlh",
+    },
+    paddingInline: "1rem",
+  },
+  // Starts with text, which brings its own space above the first baseline.
+  bodyText: {
+    paddingBlock: {
+      default: "calc(0.5rlh + 1px) calc(0.5rlh - 1px)",
+      [media.printOrForcedColors]: "0.5rlh",
+      [media.screenColors]: {
+        [supports.textBoxTrim]: `1px calc(${sizes["--v-1"]} - 1px)`,
+      },
+    },
+  },
+  lead: {
+    marginBlockEnd: sizes["--v-1"],
+    maxWidth: sizes["--ds-measure"],
+  },
+  columns: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [media.md]: "repeat(2, minmax(0, 1fr))",
+    },
+    columnGap: sizes["--ds-gutter"],
+    rowGap: sizes["--v-1"],
+  },
+  listTitle: {
+    display: "flex",
+    alignItems: "center",
+    height: sizes["--bl-snap"],
+    minHeight: sizes["--v-1"],
+    paddingBlock: "0.2rem",
+    lineHeight: 1.35,
+    letterSpacing: "0.05em",
+    textBox: "normal",
+  },
+  list: {
+    display: "flex",
+    flexDirection: "column",
+  },
+  listRow: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) auto",
+    alignItems: {
+      default: "baseline",
+      [media.screen]: {
+        [supports.calcSize]: "first baseline",
+      },
+    },
+    alignContent: {
+      default: null,
+      [media.screen]: {
+        [supports.calcSize]: "center",
+      },
+    },
+    columnGap: "0.75rem",
+    height: sizes["--bl-snap"],
+    minHeight: sizes["--v-1"],
+    paddingBlock: {
+      default: null,
+      [media.screen]: {
+        [supports.calcSize]: "0.25rem",
+      },
+    },
+    boxShadow: {
+      default: rules["--rule-bottom"],
+      ":last-child": "none",
+      [media.printOrForcedColors]: "none",
+    },
+    borderBottomWidth: {
+      default: 0,
+      [media.printOrForcedColors]: { ":not(:last-child)": "1px" },
+    },
+    borderBottomStyle: "solid",
+    borderBottomColor: colors["--border"],
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "1.4",
+      },
+    },
+  },
+  listRowCzechia: {
+    fontWeight: 700,
+    color: colors["--ink"],
+  },
+  // The current setting of the calculator.
+  listRowLive: {
+    paddingInline: "0.5rem 0.25rem",
+    background: colors["--b-blue-tint"],
+    boxShadow: {
+      default: `inset 3px 0 0 ${colors["--b-blue"]}, ${rules["--rule-bottom"]}`,
+      ":last-child": `inset 3px 0 0 ${colors["--b-blue"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    ...markedLeft,
+    fontWeight: 700,
+    color: colors["--b-blue"],
+  },
+  listLabel: {
+    minWidth: 0,
+  },
+  listValue: {
+    justifySelf: "end",
+    textAlign: "right",
+    fontFamily: fonts["--font-mono"],
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    fontVariantNumeric: "tabular-nums",
+  },
+  steps: {
+    display: "flex",
+    flexDirection: "column",
+    gap: {
+      default: 0,
+      [media.screen]: {
+        [supports.calcSize]: "0.25em",
+      },
+    },
+    whiteSpace: "normal",
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "1.4",
+      },
+    },
+    color: colors["--ink-muted"],
+    fontVariantNumeric: "tabular-nums",
+  },
+  formulas: {
+    display: "flex",
+    flexDirection: "column",
+    gap: sizes["--v-1"],
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: {
+      default: sizes["--v-1"],
+      [media.screen]: {
+        [supports.calcSize]: "1.4",
+      },
+    },
+    color: colors["--ink"],
+    fontVariantNumeric: "tabular-nums",
+  },
+  formula: {
+    display: {
+      default: null,
+      [media.screen]: {
+        [supports.calcSize]: "flex",
+      },
+    },
+    flexDirection: "column",
+    justifyContent: "center",
+    height: sizes["--bl-snap"],
+    padding: "0.5rlh 0.75rem",
+    boxShadow: {
+      default: `inset 3px 0 0 ${colors["--b-blue"]}`,
+      [media.printOrForcedColors]: "none",
+    },
+    ...markedLeft,
+    background: colors["--surface"],
+  },
+  formulaTitle: {
+    display: "block",
+    marginBlockEnd: {
+      default: null,
+      [media.screen]: {
+        [supports.calcSize]: "0.2em",
+      },
+    },
+    fontWeight: 700,
+    color: colors["--ink"],
+  },
+  formulaText: {
+    display: "block",
+    fontFamily: fonts["--font-sans"],
+    color: colors["--ink-muted"],
+    overflowWrap: "anywhere",
+    fontVariantNumeric: "tabular-nums",
+  },
+  source: {
+    maxHeight: {
+      default: "14rlh",
+      [media.print]: "none",
+    },
+    overflow: {
+      default: "auto",
+      [media.print]: "visible",
+    },
+    background: `light-dark(${colors["--surface-elevated"]}, ${colors["--surface"]})`,
+  },
+  sourcePre: {
+    margin: 0,
+    padding: "0.5rlh 1rem",
+    fontFamily: fonts["--font-mono"],
+    fontSize: fonts["--ds-step--2"],
+    lineHeight: sizes["--v-1"],
+    tabSize: "2",
+    whiteSpace: {
+      default: null,
+      [media.print]: "pre-wrap",
+    },
+    overflowWrap: {
+      default: null,
+      [media.print]: "anywhere",
+    },
+  },
+  sourceCode: {
+    display: "block",
+    minWidth: {
+      default: "max-content",
+      [media.print]: 0,
+    },
+    fontFamily: "inherit",
+  },
+});
 
 export interface TaxReformCalculatorProps {
   modelMeta: ModelSourceMeta;
@@ -173,9 +1992,9 @@ const valueTones: Record<ValueTone, Styles> = {
 };
 
 const kpiTones: Record<ValueTone, Styles> = {
-  pos: kpiStatus.pos,
-  neg: kpiStatus.neg,
-  blue: kpiStatus.blue,
+  pos: control.topPos,
+  neg: control.topAccent,
+  blue: control.topBlue,
 };
 
 function signedValueTone(
@@ -223,11 +2042,14 @@ const SegmentButton: FC<SegmentButtonProps> = ({
       isActive ? "calc__seg-btn calc__seg-btn--active" : "calc__seg-btn"
     }
     {...stylex.props(
+      control.framed,
+      control.focusInside,
       segments.button,
       isAboveTable && segments.buttonAboveTable,
       isBlue && segments.buttonBlue,
-      isActive && segments.buttonActive,
-      isActive && isBlue && segments.buttonActiveBlue,
+      isActive && control.buttonActive,
+      isActive && segments.buttonActivePrint,
+      isActive && !isBlue && segments.buttonActiveInk,
     )}
   >
     {children}
@@ -244,7 +2066,7 @@ const KpiLabel: FC<{ children: ReactNode }> = ({ children }) => (
   <span
     data-calc="kpi-label"
     data-grid="calc__kpi-label"
-    {...stylex.props(text.bl, kpi.label)}
+    {...stylex.props(text.bl, control.smallText, kpi.label)}
   >
     {children}
   </span>
@@ -262,7 +2084,12 @@ const KpiValue: FC<KpiPartProps> = ({ valueTone, children }) => (
 const KpiDetail: FC<KpiPartProps> = ({ valueTone, children }) => (
   <span
     data-grid="calc__kpi-sub"
-    {...stylex.props(text.bl, kpi.detail, valueTone === "pos" && tone.muted)}
+    {...stylex.props(
+      text.bl,
+      control.smallText,
+      kpi.detail,
+      valueTone === "pos" && tone.muted,
+    )}
   >
     {children}
   </span>
@@ -354,6 +2181,7 @@ const ResultCard: FC<ResultCardProps> = ({
         : "calc__me-card"
     }
     {...stylex.props(
+      control.framed,
       personal.card,
       valueTone === "pos" && personal.cardPos,
       valueTone === "neg" && personal.cardNeg,
@@ -370,7 +2198,7 @@ const Chevron: FC = () => (
     fill="none"
     stroke="currentColor"
     strokeWidth="1.75"
-    {...stylex.props(details.chevron)}
+    {...stylex.props(disclosure.calcChevron)}
     aria-hidden="true"
   >
     <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
@@ -460,13 +2288,13 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = ({
       ref={detailsRef}
       onToggle={handleToggle}
       data-grid="calc__details"
-      {...stylex.props(details.root, details.rootNext)}
+      {...stylex.props(disclosure.calcRoot, details.rootNext)}
     >
       <summary
         data-grid="calc__summary"
         {...stylex.props(
           disclosure.toggle,
-          details.summary,
+          disclosure.calcSummary,
           details.summaryNext,
         )}
       >
@@ -485,7 +2313,7 @@ const LazyModelSourceDetails: FC<LazyModelSourceDetailsProps> = ({
         <div {...stylex.props(details.body, details.bodyText)}>
           <p
             data-grid="calc__me-note"
-            {...stylex.props(text.bl, personal.note)}
+            {...stylex.props(text.bl, control.smallText, personal.note)}
           >
             {status === "error" ? (
               <>
@@ -1393,7 +3221,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           )}
           <em>{staticNbsp("Dekonstrukce státu")}</em>
           {staticNbsp(" – jsou to prostě jen ")}
-          <strong {...stylex.props(section.strong)}>
+          <strong {...stylex.props(text.bold)}>
             {staticNbsp("vtipná, snadno zapamatovatelná")}
           </strong>
           {staticNbsp(" čísla.")}
@@ -1518,7 +3346,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </span>
           </div>
 
-          {/* Desktop (>= 48em): 4 × 2 kompaktní mřížka (7 táhel + akce) */}
+          {/* Široký panel: 4 × 2 kompaktní mřížka (7 táhel + akce) */}
           <div {...stylex.props(deck.sliders)}>
             {sliderDefs.map((s) => (
               <div key={s.key} {...stylex.props(deck.slider)}>
@@ -1553,7 +3381,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               <button
                 type="button"
                 data-grid="calc__deck-btn"
-                {...stylex.props(deck.actionButton)}
+                {...stylex.props(
+                  control.framed,
+                  control.focusInside,
+                  deck.actionButton,
+                )}
                 onClick={() => setConfig(DEFAULT_PETADVACITKY_CONFIG)}
               >
                 Obnovit pětadvacítky
@@ -1561,7 +3393,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               <button
                 type="button"
                 data-grid="calc__deck-btn"
-                {...stylex.props(deck.actionButton)}
+                {...stylex.props(
+                  control.framed,
+                  control.focusInside,
+                  deck.actionButton,
+                )}
                 onClick={() => {
                   void handleCopyShareUrl();
                 }}
@@ -1571,7 +3407,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </div>
           </div>
 
-          {/* Mobil (< 48em): kompaktní lišta 2rlh (přepínač aktivního parametru + táhlo) s rozbalovacím výběrem 4 × 2 */}
+          {/* Úzký panel s volbou parametru a jedním táhlem */}
           <div data-print="none" {...stylex.props(mobileDeck.root)}>
             <div
               {...stylex.props(
@@ -1584,6 +3420,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 type="button"
                 data-grid="calc__mobile-param-btn"
                 {...stylex.props(
+                  control.focusInside,
                   mobileDeck.param,
                   mobilePickerOpen && mobileDeck.paramOpen,
                 )}
@@ -1649,6 +3486,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     type="button"
                     data-grid="calc__mobile-chip"
                     {...stylex.props(
+                      control.framed,
+                      control.focusInside,
                       mobileDeck.chip,
                       isActive && mobileDeck.chipActive,
                     )}
@@ -1684,6 +3523,8 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                 type="button"
                 data-grid="calc__mobile-chip"
                 {...stylex.props(
+                  control.framed,
+                  control.focusInside,
                   mobileDeck.chip,
                   mobileDeck.chipReset,
                   stylex.defaultMarker(),
@@ -1720,7 +3561,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         <div {...stylex.props(kpi.grid)}>
           <div
             data-grid="calc__kpi"
-            {...stylex.props(kpi.card, kpiStatus.blue)}
+            {...stylex.props(control.framed, kpi.card, control.topBlue)}
           >
             <KpiLabel>{staticNbsp("Od lidí a firem")}</KpiLabel>
             <KpiValue>
@@ -1748,7 +3589,11 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           <div
             data-grid="calc__kpi"
-            {...stylex.props(kpi.card, kpiTones[combinedRow1Row2Status])}
+            {...stylex.props(
+              control.framed,
+              kpi.card,
+              kpiTones[combinedRow1Row2Status],
+            )}
           >
             <KpiLabel>Rozpočet</KpiLabel>
             <KpiValue valueTone={combinedRow1Row2Status}>
@@ -1766,7 +3611,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           <div
             data-grid="calc__kpi"
-            {...stylex.props(kpi.card, kpiTones[zpStatus])}
+            {...stylex.props(control.framed, kpi.card, kpiTones[zpStatus])}
           >
             <KpiLabel>Zdravotnictví</KpiLabel>
             <KpiValue valueTone={zpStatus}>
@@ -1785,7 +3630,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           <div
             data-grid="calc__kpi"
-            {...stylex.props(kpi.card, kpiStatus.blue)}
+            {...stylex.props(control.framed, kpi.card, control.topBlue)}
           >
             <KpiLabel>Důchod na život</KpiLabel>
             <KpiValue>
@@ -1812,7 +3657,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           id="danova-kvota"
           data-grid="calc__details"
           {...stylex.props(
-            details.root,
+            disclosure.calcRoot,
             details.rootQuota,
             calcSection.belowDock,
           )}
@@ -1821,7 +3666,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             data-grid="calc__summary"
             {...stylex.props(
               disclosure.toggle,
-              details.summary,
+              disclosure.calcSummary,
               calcSection.belowDock,
             )}
           >
@@ -1834,7 +3679,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </summary>
           <div {...stylex.props(details.body, details.bodyText)}>
             <p {...stylex.props(text.small, details.lead)}>
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp(
                   "Evropská daňová kvóta je jen orientační srovnání.",
                 )}
@@ -1844,7 +3689,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               )}
             </p>
             <p {...stylex.props(text.small, details.lead)}>
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp("Při vašem nastavení")}
               </strong>{" "}
               {czechNbsp(
@@ -1865,17 +3710,17 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               {staticNbsp(
                 `Srovnávejme srovnatelné: průměr 11${NBSP}postkomunistických zemí EU je `,
               )}
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp(
                   `${fmtPct(EU_TAX_QUOTA_2025.postCommunistAvgPct, 1)}${NBSP}HDP`,
                 )}
               </strong>
               {" a "}
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp(`Česko (${fmtPct(CZ_QUOTA_2025.pct, 1)})`)}
               </strong>
               {staticNbsp(` ${CZ_VS_POST_COMM_TEXT}. Vážený průměr celé EU (`)}
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp(
                   `${fmtPct(EU_TAX_QUOTA_2025.eu27WeightedPct, 1)}${NBSP}HDP`,
                 )}
@@ -1941,7 +3786,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
             </div>
             <p
               data-grid="calc__me-note"
-              {...stylex.props(text.bl, personal.note)}
+              {...stylex.props(text.bl, control.smallText, personal.note)}
             >
               {czechNbsp(
                 `Zdroj srovnání EU: Eurostat gov_10a_taxag (${EU_TAX_QUOTA_2025.year}, metodika ESA 2010: celkové daně a povinné sociální a zdravotní odvody vč. plateb státu za státní pojištěnce v${NBSP}%${NBSP}HDP); výchozí Česko 2026 bez reformy (${fmtPct(MACRO_2026.todayTaxToGdpEsaPct, 1)}${NBSP}HDP) vychází z Fiskálního výhledu MF${NBSP}ČR XI/2026, HDP ${fmtInt(MACRO_2026.gdpNominalMld)} mld. Kč z predikce VIII/2026 (upraveno o změnu DPH a spotřebních daní ${fmtSignedMld(indirectGdpDeltaMld, 0)}).${hasPensionHealthShortfall ? " Odhad ESA je horní hranicí: počítá s tím, že důchodci doplatí z úspor zdravotnictví, které jim důchod nepokryje." : ""} *${NBSP}Irsku (${fmtPct(IE_QUOTA_2025.pct, 1)}) nafukují HDP zisky, které tam účetně přesouvají nadnárodní firmy, takže kvóta vychází uměle nízko.`,
@@ -1985,7 +3830,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           <ul {...stylex.props(guide.list)}>
             <li {...stylex.props(text.bl, guide.listItem)}>
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp("Výpočet je statický:")}
               </strong>{" "}
               {staticNbsp(
@@ -1993,7 +3838,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               )}
             </li>
             <li {...stylex.props(text.bl, guide.listItem)}>
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp("Tabulka nepočítá zrušené daně")}
               </strong>
               {staticNbsp(
@@ -2001,7 +3846,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               )}
             </li>
             <li {...stylex.props(text.bl, guide.listItem)}>
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp("OSVČ ze zisku i majitel s. r. o. při výplatě")}
               </strong>{" "}
               {staticNbsp(
@@ -2027,7 +3872,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               .
             </li>
             <li {...stylex.props(text.bl, guide.listItem)}>
-              <strong {...stylex.props(section.strong)}>
+              <strong {...stylex.props(text.bold)}>
                 {staticNbsp(
                   "Při výchozích pětadvacítkách jsou mzdy od mediánu výš červené i bez DPH.",
                 )}
@@ -2040,7 +3885,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
 
           <div
             data-grid="calc__politician-guide"
-            {...stylex.props(guide.scenarios)}
+            {...stylex.props(control.framed, guide.scenarios)}
           >
             <h4
               data-grid="eyebrow"
@@ -2070,7 +3915,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                       data-grid="calc__guide-scenario-text"
                       {...stylex.props(guide.scenarioText)}
                     >
-                      <strong {...stylex.props(section.strong)}>
+                      <strong {...stylex.props(text.bold)}>
                         {staticNbsp(item.title)}
                       </strong>{" "}
                       {typeof item.body === "string"
@@ -2080,6 +3925,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
                     <button
                       type="button"
                       {...stylex.props(
+                        control.framed,
                         guide.scenarioButton,
                         isActive && [
                           selected.underline,
@@ -2363,11 +4209,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
         </div>
 
         {/* Osobní kalkulačka: Jak to vyjde mně – hned pod 15 případy */}
-        <div
-          data-grid="calc__me"
-          {...stylex.props(personal.root)}
-          aria-labelledby={CALCULATOR_SECTIONS.me.id}
-        >
+        <div {...stylex.props(calcSection.block)}>
           <div {...stylex.props(calcSection.blockHead)}>
             <h3
               id={CALCULATOR_SECTIONS.me.id}
@@ -2378,447 +4220,467 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </div>
 
           <div
-            {...stylex.props(segments.root)}
-            role="group"
-            aria-label="Typ vašeho příjmu"
+            data-grid="calc__me"
+            {...stylex.props(control.framed, personal.root)}
+            aria-labelledby={CALCULATOR_SECTIONS.me.id}
           >
-            {ROLE_OPTIONS.map((r) => (
-              <SegmentButton
-                key={r.kind}
-                isActive={custom.kind === r.kind}
-                isBlue
-                onClick={() => handleRoleChange(r.kind)}
-              >
-                {r.label}
-              </SegmentButton>
-            ))}
-          </div>
+            <div
+              {...stylex.props(segments.root)}
+              role="group"
+              aria-label="Typ vašeho příjmu"
+            >
+              {ROLE_OPTIONS.map((r) => (
+                <SegmentButton
+                  key={r.kind}
+                  isActive={custom.kind === r.kind}
+                  isBlue
+                  onClick={() => handleRoleChange(r.kind)}
+                >
+                  {r.label}
+                </SegmentButton>
+              ))}
+            </div>
 
-          <div {...stylex.props(personal.inputs)}>
-            <div {...stylex.props(personal.field)}>
-              <label htmlFor="me-amount" {...stylex.props(personal.fieldLabel)}>
-                {custom.kind === "employee"
-                  ? "Hrubá měsíční mzda (Kč)"
-                  : custom.kind === "osvc_pausal" ||
-                      custom.kind === "osvc_expenses"
-                    ? "Průměrné měsíční tržby (Kč)"
-                    : custom.kind === "sro_owner"
-                      ? custom.sroRetainInFirm
-                        ? staticNbsp("Měsíční zisk před odpisy a daní (Kč)")
-                        : "Měsíční zisk firmy před daní (Kč)"
-                      : "Dnešní hrubý měsíční důchod (Kč)"}
-              </label>
-              <MoneyInput
-                id="me-amount"
-                style={personal.input}
-                max={5_000_000}
-                step={1_000}
-                value={custom.monthlyAmount}
-                onChange={(next) =>
-                  setCustom((p) => ({
-                    ...p,
-                    monthlyAmount: next,
-                  }))
-                }
-              />
+            <div {...stylex.props(personal.inputs)}>
+              <div {...stylex.props(personal.field)}>
+                <label
+                  htmlFor="me-amount"
+                  {...stylex.props(control.fieldLabel)}
+                >
+                  {custom.kind === "employee"
+                    ? "Hrubá měsíční mzda (Kč)"
+                    : custom.kind === "osvc_pausal" ||
+                        custom.kind === "osvc_expenses"
+                      ? "Průměrné měsíční tržby (Kč)"
+                      : custom.kind === "sro_owner"
+                        ? custom.sroRetainInFirm
+                          ? staticNbsp("Měsíční zisk před odpisy a daní (Kč)")
+                          : "Měsíční zisk firmy před daní (Kč)"
+                        : "Dnešní hrubý měsíční důchod (Kč)"}
+                </label>
+                <MoneyInput
+                  id="me-amount"
+                  style={[control.input, calcSection.fieldBelowDock]}
+                  max={5_000_000}
+                  step={1_000}
+                  value={custom.monthlyAmount}
+                  onChange={(next) =>
+                    setCustom((p) => ({
+                      ...p,
+                      monthlyAmount: next,
+                    }))
+                  }
+                />
+              </div>
+
+              {custom.kind === "employee" && (
+                <div {...stylex.props(personal.field)}>
+                  <label
+                    htmlFor="me-second"
+                    {...stylex.props(control.fieldLabel)}
+                  >
+                    Mzda partnera (0 = sám)
+                  </label>
+                  <MoneyInput
+                    id="me-second"
+                    style={[control.input, calcSection.fieldBelowDock]}
+                    max={5_000_000}
+                    step={1_000}
+                    value={custom.secondEarnerGrossMonthly}
+                    onChange={(next) =>
+                      setCustom((p) => ({
+                        ...p,
+                        secondEarnerGrossMonthly: next,
+                      }))
+                    }
+                  />
+                </div>
+              )}
+
+              {(custom.kind === "osvc_pausal" ||
+                custom.kind === "osvc_expenses") && (
+                <div {...stylex.props(personal.field)}>
+                  <label
+                    htmlFor="me-real-exp"
+                    {...stylex.props(control.fieldLabel)}
+                  >
+                    Reálné náklady (% z{NBSP}tržeb)
+                  </label>
+                  <MoneyInput
+                    id="me-real-exp"
+                    style={[control.input, calcSection.fieldBelowDock]}
+                    max={85}
+                    step={5}
+                    value={Math.round(custom.realExpenseRatio * 100)}
+                    onChange={(next) =>
+                      setCustom((p) => ({
+                        ...p,
+                        realExpenseRatio: Math.min(85, Math.max(0, next)) / 100,
+                      }))
+                    }
+                  />
+                </div>
+              )}
+
+              {(custom.kind === "osvc_expenses" ||
+                custom.kind === "osvc_pausal") && (
+                <div {...stylex.props(personal.field)}>
+                  <label
+                    htmlFor="me-stat-exp"
+                    {...stylex.props(control.fieldLabel)}
+                    title={
+                      custom.kind === "osvc_pausal"
+                        ? "Do 1 mil. Kč tržeb platí vždy 1. pásmo; nad 1 mil. rozhoduje podíl ≥ 75 % příjmů v dané skupině (§ 2a odst. 5 ZDP, 60% a 80% příjmy se sčítají)."
+                        : undefined
+                    }
+                  >
+                    {custom.kind === "osvc_pausal"
+                      ? staticNbsp("Hlavní činnost (pásmo nad 1 mil.)")
+                      : staticNbsp("Dnešní výdaje v daňovém přiznání")}
+                  </label>
+                  <Select
+                    id="me-stat-exp"
+                    controlStyle={calcSection.fieldBelowDock}
+                    value={
+                      custom.kind === "osvc_pausal"
+                        ? String(pausalActivityRate)
+                        : custom.statutoryExpenseRate === null
+                          ? "actual"
+                          : String(custom.statutoryExpenseRate)
+                    }
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (custom.kind === "osvc_pausal") {
+                        const nextActivity: OsvcLumpSumRate =
+                          val === "0.4" ? 0.4 : val === "0.8" ? 0.8 : 0.6;
+                        setPausalActivityRate(nextActivity);
+                        return;
+                      }
+                      const nextRate: OsvcLumpSumRate | null =
+                        val === "0.4"
+                          ? 0.4
+                          : val === "0.6"
+                            ? 0.6
+                            : val === "0.8"
+                              ? 0.8
+                              : null;
+                      setCustom((p) => ({
+                        ...p,
+                        statutoryExpenseRate: nextRate,
+                      }));
+                    }}
+                  >
+                    {custom.kind === "osvc_pausal" ? (
+                      <>
+                        <option value="0.4">
+                          {staticNbsp("40 % svobodné povolání")}
+                        </option>
+                        <option value="0.6">
+                          {staticNbsp("60 % živnost")}
+                        </option>
+                        <option value="0.8">
+                          {staticNbsp("80 % řemeslo")}
+                        </option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="actual">
+                          Skutečné výdaje (evidence)
+                        </option>
+                        <option value="0.4">
+                          {staticNbsp("40 % výdajový paušál")}
+                        </option>
+                        <option value="0.6">
+                          {staticNbsp("60 % výdajový paušál")}
+                        </option>
+                        <option value="0.8">
+                          {staticNbsp("80 % výdajový paušál")}
+                        </option>
+                      </>
+                    )}
+                  </Select>
+                </div>
+              )}
+
+              {custom.kind === "sro_owner" && (
+                <div {...stylex.props(personal.field)}>
+                  <span {...stylex.props(control.fieldLabel)}>
+                    Co děláte se ziskem?
+                  </span>
+                  <div {...stylex.props(segments.root)}>
+                    <SegmentButton
+                      isActive={!custom.sroRetainInFirm}
+                      onClick={() =>
+                        setCustom((p) => ({ ...p, sroRetainInFirm: false }))
+                      }
+                    >
+                      Vyplácím si
+                    </SegmentButton>
+                    <SegmentButton
+                      isActive={custom.sroRetainInFirm}
+                      onClick={() =>
+                        setCustom((p) => ({ ...p, sroRetainInFirm: true }))
+                      }
+                    >
+                      Nechávám ve firmě
+                    </SegmentButton>
+                  </div>
+                </div>
+              )}
+
+              {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
+                <div {...stylex.props(personal.field)}>
+                  <label
+                    htmlFor="me-sro-inv"
+                    {...stylex.props(control.fieldLabel)}
+                  >
+                    {staticNbsp("Investuji ročně (Kč)")}
+                  </label>
+                  <MoneyInput
+                    id="me-sro-inv"
+                    style={[control.input, calcSection.fieldBelowDock]}
+                    max={50_000_000}
+                    step={50_000}
+                    value={custom.sroAnnualInvestment}
+                    onChange={(next) =>
+                      setCustom((p) => ({
+                        ...p,
+                        sroAnnualInvestment: next,
+                      }))
+                    }
+                  />
+                </div>
+              )}
+
+              {custom.kind !== "pensioner" &&
+                !(custom.kind === "sro_owner" && custom.sroRetainInFirm) && (
+                  <div {...stylex.props(personal.field)}>
+                    <span {...stylex.props(control.fieldLabel)}>
+                      {staticNbsp("Vyživované děti (do 18 let)")}
+                    </span>
+                    <div
+                      {...stylex.props(segments.root)}
+                      role="group"
+                      aria-label="Počet vyživovaných dětí do 18 let"
+                    >
+                      {CHILDREN_OPTIONS.map((n) => (
+                        <SegmentButton
+                          key={n}
+                          isActive={custom.children === n}
+                          onClick={() =>
+                            setCustom((p) => ({ ...p, children: n }))
+                          }
+                        >
+                          {n}
+                        </SegmentButton>
+                      ))}
+                    </div>
+                  </div>
+                )}
             </div>
 
             {custom.kind === "employee" && (
-              <div {...stylex.props(personal.field)}>
-                <label
-                  htmlFor="me-second"
-                  {...stylex.props(personal.fieldLabel)}
-                >
-                  Mzda partnera (0 = sám)
-                </label>
-                <MoneyInput
-                  id="me-second"
-                  style={personal.input}
-                  max={5_000_000}
-                  step={1_000}
-                  value={custom.secondEarnerGrossMonthly}
-                  onChange={(next) =>
-                    setCustom((p) => ({
-                      ...p,
-                      secondEarnerGrossMonthly: next,
-                    }))
-                  }
-                />
-              </div>
-            )}
-
-            {(custom.kind === "osvc_pausal" ||
-              custom.kind === "osvc_expenses") && (
-              <div {...stylex.props(personal.field)}>
-                <label
-                  htmlFor="me-real-exp"
-                  {...stylex.props(personal.fieldLabel)}
-                >
-                  Reálné náklady (% z{NBSP}tržeb)
-                </label>
-                <MoneyInput
-                  id="me-real-exp"
-                  style={personal.input}
-                  max={85}
-                  step={5}
-                  value={Math.round(custom.realExpenseRatio * 100)}
-                  onChange={(next) =>
-                    setCustom((p) => ({
-                      ...p,
-                      realExpenseRatio: Math.min(85, Math.max(0, next)) / 100,
-                    }))
-                  }
-                />
-              </div>
-            )}
-
-            {(custom.kind === "osvc_expenses" ||
-              custom.kind === "osvc_pausal") && (
-              <div {...stylex.props(personal.field)}>
-                <label
-                  htmlFor="me-stat-exp"
-                  {...stylex.props(personal.fieldLabel)}
-                  title={
-                    custom.kind === "osvc_pausal"
-                      ? "Do 1 mil. Kč tržeb platí vždy 1. pásmo; nad 1 mil. rozhoduje podíl ≥ 75 % příjmů v dané skupině (§ 2a odst. 5 ZDP, 60% a 80% příjmy se sčítají)."
-                      : undefined
-                  }
-                >
-                  {custom.kind === "osvc_pausal"
-                    ? staticNbsp("Hlavní činnost (pásmo nad 1 mil.)")
-                    : staticNbsp("Dnešní výdaje v daňovém přiznání")}
-                </label>
-                <select
-                  id="me-stat-exp"
-                  data-grid="input"
-                  {...stylex.props(personal.input)}
-                  value={
-                    custom.kind === "osvc_pausal"
-                      ? String(pausalActivityRate)
-                      : custom.statutoryExpenseRate === null
-                        ? "actual"
-                        : String(custom.statutoryExpenseRate)
-                  }
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (custom.kind === "osvc_pausal") {
-                      const nextActivity: OsvcLumpSumRate =
-                        val === "0.4" ? 0.4 : val === "0.8" ? 0.8 : 0.6;
-                      setPausalActivityRate(nextActivity);
-                      return;
-                    }
-                    const nextRate: OsvcLumpSumRate | null =
-                      val === "0.4"
-                        ? 0.4
-                        : val === "0.6"
-                          ? 0.6
-                          : val === "0.8"
-                            ? 0.8
-                            : null;
-                    setCustom((p) => ({
-                      ...p,
-                      statutoryExpenseRate: nextRate,
-                    }));
-                  }}
-                >
-                  {custom.kind === "osvc_pausal" ? (
-                    <>
-                      <option value="0.4">
-                        {staticNbsp("40 % svobodné povolání")}
-                      </option>
-                      <option value="0.6">{staticNbsp("60 % živnost")}</option>
-                      <option value="0.8">{staticNbsp("80 % řemeslo")}</option>
-                    </>
-                  ) : (
-                    <>
-                      <option value="actual">Skutečné výdaje (evidence)</option>
-                      <option value="0.4">
-                        {staticNbsp("40 % výdajový paušál")}
-                      </option>
-                      <option value="0.6">
-                        {staticNbsp("60 % výdajový paušál")}
-                      </option>
-                      <option value="0.8">
-                        {staticNbsp("80 % výdajový paušál")}
-                      </option>
-                    </>
-                  )}
-                </select>
-              </div>
-            )}
-
-            {custom.kind === "sro_owner" && (
-              <div {...stylex.props(personal.field)}>
-                <span {...stylex.props(personal.fieldLabel)}>
-                  Co děláte se ziskem?
-                </span>
-                <div {...stylex.props(segments.root)}>
-                  <SegmentButton
-                    isActive={!custom.sroRetainInFirm}
-                    onClick={() =>
-                      setCustom((p) => ({ ...p, sroRetainInFirm: false }))
-                    }
-                  >
-                    Vyplácím si
-                  </SegmentButton>
-                  <SegmentButton
-                    isActive={custom.sroRetainInFirm}
-                    onClick={() =>
-                      setCustom((p) => ({ ...p, sroRetainInFirm: true }))
-                    }
-                  >
-                    Nechávám ve firmě
-                  </SegmentButton>
-                </div>
-              </div>
-            )}
-
-            {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
-              <div {...stylex.props(personal.field)}>
-                <label
-                  htmlFor="me-sro-inv"
-                  {...stylex.props(personal.fieldLabel)}
-                >
-                  {staticNbsp("Investuji ročně (Kč)")}
-                </label>
-                <MoneyInput
-                  id="me-sro-inv"
-                  style={personal.input}
-                  max={50_000_000}
-                  step={50_000}
-                  value={custom.sroAnnualInvestment}
-                  onChange={(next) =>
-                    setCustom((p) => ({
-                      ...p,
-                      sroAnnualInvestment: next,
-                    }))
-                  }
-                />
-              </div>
-            )}
-
-            {custom.kind !== "pensioner" &&
-              !(custom.kind === "sro_owner" && custom.sroRetainInFirm) && (
-                <div {...stylex.props(personal.field)}>
-                  <span {...stylex.props(personal.fieldLabel)}>
-                    {staticNbsp("Vyživované děti (do 18 let)")}
-                  </span>
-                  <div
-                    {...stylex.props(segments.root)}
-                    role="group"
-                    aria-label="Počet vyživovaných dětí do 18 let"
-                  >
-                    {CHILDREN_OPTIONS.map((n) => (
-                      <SegmentButton
-                        key={n}
-                        isActive={custom.children === n}
-                        onClick={() =>
-                          setCustom((p) => ({ ...p, children: n }))
-                        }
-                      >
-                        {n}
-                      </SegmentButton>
-                    ))}
-                  </div>
-                </div>
-              )}
-          </div>
-
-          {custom.kind === "employee" && (
-            <p
-              data-grid="calc__me-note"
-              {...stylex.props(text.bl, personal.note)}
-            >
-              {czechNbsp(
-                custom.secondEarnerGrossMonthly > 0
-                  ? `Počítá se z celé ceny práce obou – hrubé mzdy i skryté odvody firem (${fmtKc(custom.monthlyAmount + custom.secondEarnerGrossMonthly)} → ${fmtKc(customResult.laborCostMonthly)}).`
-                  : `Počítá se z celé ceny práce – hrubá mzda i skryté odvody firmy (${fmtKc(custom.monthlyAmount)} → ${fmtKc(customResult.laborCostMonthly)}).`,
-              )}
-            </p>
-          )}
-
-          {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
-            <p
-              data-grid="calc__me-note"
-              {...stylex.props(text.bl, personal.note)}
-            >
-              {czechNbsp(
-                custom.sroAnnualInvestment > 0
-                  ? `Srovnává čistě firemní daň ze zisku před odpisy: dnes 21 % DPPO s odpisem rozloženým do 5 let (2.${NBSP}odpisová skupina, nový stroj v 1.${NBSP}roce 30 % zrychleně) vs. ${yPct} % na Pohlednici 02 se 100% odpisem hned. Počítá s majetkem nad 80 000 Kč – levnější věci jdou do nákladů už dnes. Bez platby majitele za zdravotnictví.${isSteadyState ? "" : " Důchodovou daň z ponechaného zisku zaplatí majitel až při výplatě zisku, prodeji podílu nebo likvidaci firmy."} Úroky z úvěrů si firma dnes odečte, na Pohlednici 02 ne. Kalkulačka bere zadaný zisk už po úrocích a na Pohlednici 02 je nepřičítá, takže skutečný rozdíl vyjde firmě s úvěrem o ${yPct} % zaplacených úroků horší než zobrazený.`
-                  : `Srovnává čistě firemní zdanění nerozděleného zisku (21 % DPPO vs. ${yPct} % na Pohlednici 02; 100% odpis se projeví až při zadání roční investice). Bez platby majitele za zdravotnictví.${isSteadyState ? "" : " Důchodovou daň z ponechaného zisku zaplatí majitel až při výplatě zisku, prodeji podílu nebo likvidaci firmy."} Úroky z úvěrů si firma dnes odečte, na Pohlednici 02 ne. Kalkulačka bere zadaný zisk už po úrocích a na Pohlednici 02 je nepřičítá, takže skutečný rozdíl vyjde firmě s úvěrem o ${yPct} % zaplacených úroků horší než zobrazený.`,
-              )}
-            </p>
-          )}
-
-          {custom.kind === "osvc_pausal" &&
-            custom.monthlyAmount * 12 > 2_000_000 && (
               <p
                 data-grid="calc__me-note"
-                {...stylex.props(text.bl, personal.note)}
+                {...stylex.props(text.bl, control.smallText, personal.note)}
               >
-                Roční tržby ({fmtKc(custom.monthlyAmount * 12)}) přesahují limit
-                2{NBSP}mil.{NBSP}Kč pro paušální daň{NBSP}– dnešní základna je
-                proto spočítána s{NBSP}
-                {Math.round(pausalActivityRate * 100)}% výdajovým paušálem.
+                {czechNbsp(
+                  custom.secondEarnerGrossMonthly > 0
+                    ? `Počítá se z celé ceny práce obou – hrubé mzdy i skryté odvody firem (${fmtKc(custom.monthlyAmount + custom.secondEarnerGrossMonthly)} → ${fmtKc(customResult.laborCostMonthly)}).`
+                    : `Počítá se z celé ceny práce – hrubá mzda i skryté odvody firmy (${fmtKc(custom.monthlyAmount)} → ${fmtKc(customResult.laborCostMonthly)}).`,
+                )}
               </p>
             )}
 
-          {/* Výsledné dlaždice osobního výpočtu */}
-          <div
-            {...stylex.props(
-              ruled.topMed,
-              personal.results,
-              hasThreeResults && personal.resultsThree,
+            {custom.kind === "sro_owner" && custom.sroRetainInFirm && (
+              <p
+                data-grid="calc__me-note"
+                {...stylex.props(text.bl, control.smallText, personal.note)}
+              >
+                {czechNbsp(
+                  custom.sroAnnualInvestment > 0
+                    ? `Srovnává čistě firemní daň ze zisku před odpisy: dnes 21 % DPPO s odpisem rozloženým do 5 let (2.${NBSP}odpisová skupina, nový stroj v 1.${NBSP}roce 30 % zrychleně) vs. ${yPct} % na Pohlednici 02 se 100% odpisem hned. Počítá s majetkem nad 80 000 Kč – levnější věci jdou do nákladů už dnes. Bez platby majitele za zdravotnictví.${isSteadyState ? "" : " Důchodovou daň z ponechaného zisku zaplatí majitel až při výplatě zisku, prodeji podílu nebo likvidaci firmy."} Úroky z úvěrů si firma dnes odečte, na Pohlednici 02 ne. Kalkulačka bere zadaný zisk už po úrocích a na Pohlednici 02 je nepřičítá, takže skutečný rozdíl vyjde firmě s úvěrem o ${yPct} % zaplacených úroků horší než zobrazený.`
+                    : `Srovnává čistě firemní zdanění nerozděleného zisku (21 % DPPO vs. ${yPct} % na Pohlednici 02; 100% odpis se projeví až při zadání roční investice). Bez platby majitele za zdravotnictví.${isSteadyState ? "" : " Důchodovou daň z ponechaného zisku zaplatí majitel až při výplatě zisku, prodeji podílu nebo likvidaci firmy."} Úroky z úvěrů si firma dnes odečte, na Pohlednici 02 ne. Kalkulačka bere zadaný zisk už po úrocích a na Pohlednici 02 je nepřičítá, takže skutečný rozdíl vyjde firmě s úvěrem o ${yPct} % zaplacených úroků horší než zobrazený.`,
+                )}
+              </p>
             )}
-          >
-            <ResultCard>
-              <KpiLabel>Dnes čistě (2026)</KpiLabel>
-              <KpiValue>{fmtKc(customResult.todayNetMonthly)}</KpiValue>
-              <KpiDetail>
-                {custom.kind === "employee"
-                  ? czechNbsp(
-                      `státu ${fmtKc(customResult.todayTotalTaxMonthly)} (${fmtPct(customResult.todayEffectivePct)} z ceny práce ${fmtKc(customResult.laborCostMonthly)})`,
-                    )
-                  : `státu ${fmtKc(customResult.todayTotalTaxMonthly)} (${fmtPct(customResult.todayEffectivePct)})`}
-              </KpiDetail>
-            </ResultCard>
 
-            <ResultCard>
-              <KpiLabel>Dvě pohlednice čistě</KpiLabel>
-              <KpiValue>
-                {customResult.isNonComparableSteadyStatePensioner ||
-                customResult.newNetNominalMonthly === null
-                  ? `z${NBSP}úspor`
-                  : fmtKc(customResult.newNetNominalMonthly)}
-              </KpiValue>
-              <KpiDetail>
-                {customResult.isNonComparableSteadyStatePensioner
-                  ? isSteadyState
-                    ? `průběžný důchod 0${NBSP}Kč${NBSP}· vlastní úspory`
-                    : czechNbsp(
-                        `důchod ${fmtKc(macro.pensionMonthlyGross)} nepokryje zdravotnictví ${fmtKc(config.healthAdultMonthly)}`,
-                      )
-                  : custom.kind === "sro_owner" && custom.sroRetainInFirm
-                    ? custom.sroAnnualInvestment > 0
-                      ? `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}Kč${NBSP}· 100% odpis hned`
-                      : `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}Kč${NBSP}· bez investice`
-                    : custom.kind === "employee"
-                      ? `z${NBSP}ceny práce ${fmtKc(customResult.laborCostMonthly)}: Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`
-                      : `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`}
-              </KpiDetail>
-            </ResultCard>
+            {custom.kind === "osvc_pausal" &&
+              custom.monthlyAmount * 12 > 2_000_000 && (
+                <p
+                  data-grid="calc__me-note"
+                  {...stylex.props(text.bl, control.smallText, personal.note)}
+                >
+                  Roční tržby ({fmtKc(custom.monthlyAmount * 12)}) přesahují
+                  limit 2{NBSP}mil.{NBSP}Kč pro paušální daň{NBSP}– dnešní
+                  základna je proto spočítána s{NBSP}
+                  {Math.round(pausalActivityRate * 100)}% výdajovým paušálem.
+                </p>
+              )}
 
-            <ResultCard valueTone={meNominalTone} isThird={hasThreeResults}>
-              <KpiLabel>
-                {custom.kind === "sro_owner" && custom.sroRetainInFirm
-                  ? staticNbsp("Rozdíl ve firmě / měs.")
-                  : "Rozdíl na účet / měs."}
-              </KpiLabel>
-              <KpiValue valueTone={meNominalTone}>
-                {customResult.isNonComparableSteadyStatePensioner ||
-                customResult.diffNominalMonthly === null
-                  ? "nelze určit"
-                  : fmtSignedKc(customResult.diffNominalMonthly)}
-              </KpiValue>{" "}
-              <KpiDetail valueTone={meNominalTone}>
-                {customResult.isNonComparableSteadyStatePensioner ||
-                customResult.diffNominalMonthly === null
-                  ? isSteadyState
-                    ? staticNbsp(
-                        `bez znalosti úspor${NBSP}· záchranná síť ${SAFETY_NET}`,
-                      )
-                    : czechNbsp(
-                        `bez znalosti úspor${NBSP}· doplatek zdravotnictví ${fmtKc(macro.pensionerHealthShortfallMonthly)}`,
-                      )
-                  : custom.kind === "sro_owner" &&
-                      custom.sroRetainInFirm &&
-                      custom.sroAnnualInvestment > 0
-                    ? `stejná investice každý rok${NBSP}· ročně ${fmtSignedKc(customResult.diffNominalMonthly * 12)}`
-                    : `ročně ${fmtSignedKc(customResult.diffNominalMonthly * 12)}${
-                        isSteadyState &&
-                        !(custom.kind === "sro_owner" && custom.sroRetainInFirm)
-                          ? " (před vlastním spořením na stáří)"
-                          : ""
-                      }`}
-              </KpiDetail>
-            </ResultCard>
-
-            {custom.kind === "sro_owner" && custom.sroRetainInFirm ? (
-              custom.sroAnnualInvestment > 0 ? (
-                <ResultCard valueTone={meYear1Tone}>
-                  <KpiLabel>{`1.${NBSP}rok investice${NBSP}/ měs.`}</KpiLabel>
-                  <KpiValue valueTone={meYear1Tone}>
-                    {fmtSignedKc(
-                      customResult.sroYear1DiffMonthly ??
-                        customResult.diffNominalMonthly ??
-                        0,
-                    )}
-                  </KpiValue>{" "}
-                  <KpiDetail valueTone={meYear1Tone}>
-                    {`ročně ${fmtSignedKc((customResult.sroYear1DiffMonthly ?? 0) * 12)}${NBSP}· 1.${NBSP}rok: zrychlený odpis 30${NBSP}% vs. 100${NBSP}%`}
-                  </KpiDetail>
-                </ResultCard>
-              ) : null
-            ) : (
-              <ResultCard valueTone={meRealTone}>
-                <KpiLabel>
-                  {isEuMin
-                    ? staticNbsp("Reálně po DPH a spotř.")
-                    : staticNbsp("Reálně po DPH / měs.")}
-                </KpiLabel>
-                <KpiValue valueTone={meRealTone}>
-                  {customResult.isNonComparableSteadyStatePensioner ||
-                  customResult.diffRealMonthly === null
-                    ? "nelze určit"
-                    : fmtSignedKc(customResult.diffRealMonthly)}
-                </KpiValue>{" "}
-                <KpiDetail valueTone={meRealTone}>
-                  {customResult.isNonComparableSteadyStatePensioner ||
-                  customResult.vatHitMonthly === null ? (
-                    czechNbsp(
-                      isSteadyState
-                        ? `bez znalosti úspor${NBSP}· důchodová daň 0 %`
-                        : `bez znalosti úspor${NBSP}· důchodová daň ${penPct} %`,
-                    )
-                  ) : (
-                    <>
-                      {isEuMin &&
-                      customResult.exciseSavingMonthly !== null &&
-                      customResult.exciseSavingMonthly > 0.5
-                        ? `DPH ${fmtPct(customResult.vatShockPct)} (${fmtSignedKc(-customResult.vatHitMonthly)})${NBSP}· spotř. +${fmtKc(customResult.exciseSavingMonthly)}`
-                        : `koš DPH ${fmtPct(customResult.vatShockPct)} (${fmtSignedKc(-customResult.vatHitMonthly)})`}
-                      {isSteadyState && custom.kind !== "pensioner"
-                        ? `${NBSP}· před vlastním spořením`
-                        : ""}
-                    </>
-                  )}
-                </KpiDetail>
-              </ResultCard>
-            )}
-          </div>
-
-          <details data-grid="calc__details" {...stylex.props(details.root)}>
-            <summary
-              data-grid="calc__summary"
+            {/* Výsledné dlaždice osobního výpočtu */}
+            <div
               {...stylex.props(
-                disclosure.toggle,
-                details.summary,
-                calcSection.belowDock,
+                ruled.topMed,
+                personal.results,
+                hasThreeResults && personal.resultsThree,
               )}
             >
-              <span>Rozpis vašeho výpočtu krok za krokem</span>
-              <Chevron />
-            </summary>
-            <div {...stylex.props(details.body)}>
-              <div data-grid="calc__steps" {...stylex.props(details.steps)}>
-                {customResult.formulaSteps.map((step, stepIdx) => (
-                  <div key={`custom-step-${String(stepIdx)}`}>
-                    {czechNbsp(step)}
-                  </div>
-                ))}
-              </div>
+              <ResultCard>
+                <KpiLabel>Dnes čistě (2026)</KpiLabel>
+                <KpiValue>{fmtKc(customResult.todayNetMonthly)}</KpiValue>
+                <KpiDetail>
+                  {custom.kind === "employee"
+                    ? czechNbsp(
+                        `státu ${fmtKc(customResult.todayTotalTaxMonthly)} (${fmtPct(customResult.todayEffectivePct)} z ceny práce ${fmtKc(customResult.laborCostMonthly)})`,
+                      )
+                    : `státu ${fmtKc(customResult.todayTotalTaxMonthly)} (${fmtPct(customResult.todayEffectivePct)})`}
+                </KpiDetail>
+              </ResultCard>
+
+              <ResultCard>
+                <KpiLabel>Dvě pohlednice čistě</KpiLabel>
+                <KpiValue>
+                  {customResult.isNonComparableSteadyStatePensioner ||
+                  customResult.newNetNominalMonthly === null
+                    ? `z${NBSP}úspor`
+                    : fmtKc(customResult.newNetNominalMonthly)}
+                </KpiValue>
+                <KpiDetail>
+                  {customResult.isNonComparableSteadyStatePensioner
+                    ? isSteadyState
+                      ? `průběžný důchod 0${NBSP}Kč${NBSP}· vlastní úspory`
+                      : czechNbsp(
+                          `důchod ${fmtKc(macro.pensionMonthlyGross)} nepokryje zdravotnictví ${fmtKc(config.healthAdultMonthly)}`,
+                        )
+                    : custom.kind === "sro_owner" && custom.sroRetainInFirm
+                      ? custom.sroAnnualInvestment > 0
+                        ? `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}Kč${NBSP}· 100% odpis hned`
+                        : `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}Kč${NBSP}· bez investice`
+                      : custom.kind === "employee"
+                        ? `z${NBSP}ceny práce ${fmtKc(customResult.laborCostMonthly)}: Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`
+                        : `Y${NBSP}${fmtInt(customResult.newTaxYMonthly)}${NBSP}· důch.${NBSP}${fmtInt(customResult.newPensionTaxMonthly)}${NBSP}· zdrav.${NBSP}${fmtInt(customResult.newHealthTotalMonthly)}${NBSP}Kč`}
+                </KpiDetail>
+              </ResultCard>
+
+              <ResultCard valueTone={meNominalTone} isThird={hasThreeResults}>
+                <KpiLabel>
+                  {custom.kind === "sro_owner" && custom.sroRetainInFirm
+                    ? staticNbsp("Rozdíl ve firmě / měs.")
+                    : "Rozdíl na účet / měs."}
+                </KpiLabel>
+                <KpiValue valueTone={meNominalTone}>
+                  {customResult.isNonComparableSteadyStatePensioner ||
+                  customResult.diffNominalMonthly === null
+                    ? "nelze určit"
+                    : fmtSignedKc(customResult.diffNominalMonthly)}
+                </KpiValue>{" "}
+                <KpiDetail valueTone={meNominalTone}>
+                  {customResult.isNonComparableSteadyStatePensioner ||
+                  customResult.diffNominalMonthly === null
+                    ? isSteadyState
+                      ? staticNbsp(
+                          `bez znalosti úspor${NBSP}· záchranná síť ${SAFETY_NET}`,
+                        )
+                      : czechNbsp(
+                          `bez znalosti úspor${NBSP}· doplatek zdravotnictví ${fmtKc(macro.pensionerHealthShortfallMonthly)}`,
+                        )
+                    : custom.kind === "sro_owner" &&
+                        custom.sroRetainInFirm &&
+                        custom.sroAnnualInvestment > 0
+                      ? `stejná investice každý rok${NBSP}· ročně ${fmtSignedKc(customResult.diffNominalMonthly * 12)}`
+                      : `ročně ${fmtSignedKc(customResult.diffNominalMonthly * 12)}${
+                          isSteadyState &&
+                          !(
+                            custom.kind === "sro_owner" &&
+                            custom.sroRetainInFirm
+                          )
+                            ? " (před vlastním spořením na stáří)"
+                            : ""
+                        }`}
+                </KpiDetail>
+              </ResultCard>
+
+              {custom.kind === "sro_owner" && custom.sroRetainInFirm ? (
+                custom.sroAnnualInvestment > 0 ? (
+                  <ResultCard valueTone={meYear1Tone}>
+                    <KpiLabel>{`1.${NBSP}rok investice${NBSP}/ měs.`}</KpiLabel>
+                    <KpiValue valueTone={meYear1Tone}>
+                      {fmtSignedKc(
+                        customResult.sroYear1DiffMonthly ??
+                          customResult.diffNominalMonthly ??
+                          0,
+                      )}
+                    </KpiValue>{" "}
+                    <KpiDetail valueTone={meYear1Tone}>
+                      {`ročně ${fmtSignedKc((customResult.sroYear1DiffMonthly ?? 0) * 12)}${NBSP}· 1.${NBSP}rok: zrychlený odpis 30${NBSP}% vs. 100${NBSP}%`}
+                    </KpiDetail>
+                  </ResultCard>
+                ) : null
+              ) : (
+                <ResultCard valueTone={meRealTone}>
+                  <KpiLabel>
+                    {isEuMin
+                      ? staticNbsp("Reálně po DPH a spotř.")
+                      : staticNbsp("Reálně po DPH / měs.")}
+                  </KpiLabel>
+                  <KpiValue valueTone={meRealTone}>
+                    {customResult.isNonComparableSteadyStatePensioner ||
+                    customResult.diffRealMonthly === null
+                      ? "nelze určit"
+                      : fmtSignedKc(customResult.diffRealMonthly)}
+                  </KpiValue>{" "}
+                  <KpiDetail valueTone={meRealTone}>
+                    {customResult.isNonComparableSteadyStatePensioner ||
+                    customResult.vatHitMonthly === null ? (
+                      czechNbsp(
+                        isSteadyState
+                          ? `bez znalosti úspor${NBSP}· důchodová daň 0 %`
+                          : `bez znalosti úspor${NBSP}· důchodová daň ${penPct} %`,
+                      )
+                    ) : (
+                      <>
+                        {isEuMin &&
+                        customResult.exciseSavingMonthly !== null &&
+                        customResult.exciseSavingMonthly > 0.5
+                          ? `DPH ${fmtPct(customResult.vatShockPct)} (${fmtSignedKc(-customResult.vatHitMonthly)})${NBSP}· spotř. +${fmtKc(customResult.exciseSavingMonthly)}`
+                          : `koš DPH ${fmtPct(customResult.vatShockPct)} (${fmtSignedKc(-customResult.vatHitMonthly)})`}
+                        {isSteadyState && custom.kind !== "pensioner"
+                          ? `${NBSP}· před vlastním spořením`
+                          : ""}
+                      </>
+                    )}
+                  </KpiDetail>
+                </ResultCard>
+              )}
             </div>
-          </details>
+
+            <details
+              data-grid="calc__details"
+              {...stylex.props(disclosure.calcRoot, details.rootSpaced)}
+            >
+              <summary
+                data-grid="calc__summary"
+                {...stylex.props(
+                  disclosure.toggle,
+                  disclosure.calcSummary,
+                  calcSection.belowDock,
+                )}
+              >
+                <span>Rozpis vašeho výpočtu krok za krokem</span>
+                <Chevron />
+              </summary>
+              <div {...stylex.props(details.body)}>
+                <div data-grid="calc__steps" {...stylex.props(details.steps)}>
+                  {customResult.formulaSteps.map((step, stepIdx) => (
+                    <div key={`custom-step-${String(stepIdx)}`}>
+                      {czechNbsp(step)}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
 
         {/* Makro-tabulka (1:1 s tabulkou v článku) */}
@@ -3121,12 +4983,15 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           </p>
 
           {/* Detailní rozpad příjmů a výdajů */}
-          <details data-grid="calc__details" {...stylex.props(details.root)}>
+          <details
+            data-grid="calc__details"
+            {...stylex.props(disclosure.calcRoot, details.rootSpaced)}
+          >
             <summary
               data-grid="calc__summary"
               {...stylex.props(
                 disclosure.toggle,
-                details.summary,
+                disclosure.calcSummary,
                 calcSection.belowDock,
               )}
             >
@@ -3235,7 +5100,7 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
               </div>
               <p
                 data-grid="calc__me-note"
-                {...stylex.props(text.bl, personal.note)}
+                {...stylex.props(text.bl, control.smallText, personal.note)}
               >
                 {czechNbsp(
                   `Rozklad změny celkového výběru (${fmtSignedMld(totalDeltaMid, 0)}): od lidí a firem ${fmtSignedMld(macro.privateTaxExtractionDeltaMidMld, 0)}, změna DPH veřejných nákupů ${fmtSignedMld(vatSelfMld, 0)} → starobní důchody ${fmtSignedMld(pensionsNetChangeMld, 0)}, valorizace dávek a invalidních důchodů ${fmtSignedMld(benefitsVatMld, 0)}${isSteadyState ? `, záchranná síť ${fmtSignedMld(macro.row1SteadySeniorSafetyNetMld, 0)}` : ""}, bilance stát${NBSP}+${NBSP}zdravotnictví ${fmtSignedMld(macro.combinedRow1Row2RealBalanceMidMld, 1)} (rozptyl ${fmtSignedRangeMld(macro.combinedRow1Row2RealBalanceConsMld, macro.combinedRow1Row2RealBalanceHrMld, 1)}).`,
@@ -3289,10 +5154,13 @@ export const TaxReformCalculator: FC<TaxReformCalculatorProps> = ({
           ).
         </p>
 
-        <details data-grid="calc__details" {...stylex.props(details.root)}>
+        <details
+          data-grid="calc__details"
+          {...stylex.props(disclosure.calcRoot, details.rootSpaced)}
+        >
           <summary
             data-grid="calc__summary"
-            {...stylex.props(disclosure.toggle, details.summary)}
+            {...stylex.props(disclosure.toggle, disclosure.calcSummary)}
           >
             <span>Živé vzorce s{NBSP}právě dosazenými čísly</span>
             <Chevron />

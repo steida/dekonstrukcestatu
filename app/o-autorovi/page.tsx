@@ -15,12 +15,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { getStaticPageMeta, SITE_URL } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { BANK_ACCOUNT_NUMBER, BANK_CODE } from "@/lib/payment";
-import { button } from "@/styles/button";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { button, layout, link, list, text, tile } from "@/styles/design";
 import { colors, media, sizes } from "@/styles/tokens.stylex";
 
 const PAGE_META = getStaticPageMeta("/o-autorovi");

@@ -1,10 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 import { type FC, type KeyboardEvent, useRef } from "react";
 import { Cz } from "./Cz";
-import { selected } from "@/styles/button";
-import { figure, tabs as styles } from "@/styles/figure";
-import { layout } from "@/styles/layout";
-import { text } from "@/styles/text";
+import {
+  figure,
+  layout,
+  selected,
+  tabs as styles,
+  text,
+} from "@/styles/design";
 
 export interface DiagramTab {
   readonly key: string;

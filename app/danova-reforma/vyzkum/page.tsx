@@ -6,10 +6,7 @@ import { TaxSubNav } from "@/components/TaxSubNav";
 import { PageHeader } from "@/components/PageHeader";
 import { getStaticPageMeta, VYZKUM_HR_STUDIES } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { text } from "@/styles/text";
+import { layout, link, list, text } from "@/styles/design";
 import { fonts } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

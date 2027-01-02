@@ -1,117 +1,5 @@
-<svg class="svg-k" viewBox="0 0 1600 640" role="img" aria-label="Cesta jedné vydělané koruny: jedna brána u pokladny (DPH a spotřební daně) při okamžité útratě versus překážková dráha opakovaného zdanění při spoření a investování" xmlns="http://www.w3.org/2000/svg">
+<svg class="svg-k" viewBox="0 0 1600 640" role="img" aria-label="Cesta jedné vydělané koruny. Při okamžité útratě čeká korunu po zdanění výdělku už jen pokladna. Při spoření a investování může cestou projít několika dalšími branami. Čárkované brány označují návrhy a diskuse PAQ." xmlns="http://www.w3.org/2000/svg">
   <style>
-    .svg-k {
-      font-family: var(--font-sans);
-      color: var(--ink);
-    }
-    .svg-k text {
-      font-family: var(--font-sans);
-      fill: var(--ink);
-    }
-    .svg-k .k-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      fill: var(--accent);
-    }
-    .svg-k .k-tag {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      fill: var(--ink-muted);
-    }
-    .svg-k .k-coin-val {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      fill: var(--b-on-yellow);
-    }
-    .svg-k .k-coin-sub {
-      font-size: 19px;
-      fill: var(--ink-muted);
-    }
-    .svg-k .k-gate0-head {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      fill: var(--ink-muted);
-    }
-    .svg-k .k-gate0-big {
-      font-family: var(--font-mono);
-      font-size: 34px;
-      font-weight: 700;
-      fill: var(--accent);
-    }
-    .svg-k .k-gate0-mid {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      fill: var(--accent);
-    }
-    .svg-k .k-branch-blue {
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      fill: var(--b-blue);
-    }
-    .svg-k .k-branch-red {
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      fill: var(--accent);
-    }
-    .svg-k .k-note {
-      font-size: 20px;
-      fill: var(--ink-muted);
-    }
-    .svg-k .k-dph-title {
-      font-family: var(--font-mono);
-      font-size: 26px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-k .k-end-title {
-      font-size: 23px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-k .k-end-sub {
-      font-size: 18px;
-      font-weight: 600;
-      fill: var(--ink-muted);
-    }
-    .svg-k .k-gate-title {
-      font-size: 19px;
-      font-weight: 700;
-      fill: var(--ink);
-    }
-    .svg-k .k-gate-sub {
-      font-size: 18px;
-      font-weight: 500;
-      fill: var(--ink-muted);
-    }
-    .svg-k .k-gate-accent {
-      font-size: 18px;
-      font-weight: 700;
-      fill: var(--accent);
-    }
-    .svg-k .k-dph-end {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 700;
-      fill: var(--ink);
-    }
-    .svg-k .k-bracket {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      fill: var(--ink-muted);
-    }
-
     @keyframes kDashFlow {
       to { stroke-dashoffset: -44; }
     }
@@ -143,24 +31,24 @@
     </linearGradient>
 
     <!-- Orthogonal rail paths (mirrored 1:1 with cesta-koruny-pohlednice.svg) -->
-    <path id="k-path-top" d="M 122,330 L 396,330 L 434,200 L 1372,200" />
-    <path id="k-path-bot" d="M 122,330 L 396,330 L 434,458 L 1476,458" />
+    <path id="k-path-top" d="M 122,330 L 386,330 L 420,200 L 1364,200" />
+    <path id="k-path-bot" d="M 122,330 L 386,330 L 420,460 L 1468,460" />
   </defs>
 
   <!-- Subtle structural background band on lower branch -->
-  <rect x="434" y="314" width="1138" height="292" fill="url(#k-bot-wash)" />
+  <rect x="420" y="314" width="1152" height="292" fill="url(#k-bot-wash)" />
 
   <!-- Top & bottom structural Swiss rules -->
   <line x1="28" y1="64" x2="1572" y2="64" stroke="var(--border-strong)" stroke-width="1.5" />
   <line x1="28" y1="622" x2="1572" y2="622" stroke="var(--border)" stroke-width="1.5" />
 
   <!-- Subtle architectural vertical grid guides -->
-  <line x1="257" y1="64" x2="257" y2="622" stroke="var(--accent)" stroke-opacity="0.16" stroke-width="1" />
-  <line x1="434" y1="64" x2="434" y2="622" stroke="var(--border)" stroke-width="1" />
+  <line x1="252" y1="64" x2="252" y2="622" stroke="var(--accent)" stroke-opacity="0.16" stroke-width="1" />
+  <line x1="420" y1="64" x2="420" y2="622" stroke="var(--border)" stroke-width="1" />
 
   <!-- Header metadata -->
-  <text x="28" y="44" class="k-eyebrow">CESTA JEDNÉ VYDĚLANÉ KORUNY</text>
-  <text x="1572" y="44" text-anchor="end" class="k-tag">DNES V ČESKU + NÁVRHY PAQ</text>
+  <text x="28" y="44" data-role="eyebrow" data-tone="accent">CESTA JEDNÉ VYDĚLANÉ KORUNY</text>
+  <text x="1572" y="44" text-anchor="end" data-role="data">DNES V ČESKU + NÁVRHY A DISKUSE PAQ</text>
 
   <!-- Rails: solid underlay + animated dashed flow -->
   <use href="#k-path-top" fill="none" stroke="var(--b-blue)" stroke-width="3.5" stroke-opacity="0.28" />
@@ -187,101 +75,98 @@
   </g>
 
   <!-- Fork node dot -->
-  <circle cx="396" cy="330" r="7" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.5" />
+  <circle cx="386" cy="330" r="7" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.5" />
 
   <!-- Start Coin: 1 Kč -->
   <g>
     <circle cx="76" cy="330" r="46" fill="var(--b-yellow)" stroke="var(--ink)" stroke-width="2.5" />
-    <text x="76" y="340" text-anchor="middle" class="k-coin-val">1 Kč</text>
-    <text x="76" y="408" text-anchor="middle" class="k-coin-sub">Vydělaná</text>
-    <text x="76" y="434" text-anchor="middle" class="k-coin-sub">hodnota</text>
+    <text x="76" y="340" text-anchor="middle" data-role="metric" data-tone="onYellow">1 Kč</text>
+    <text x="76" y="406" text-anchor="middle" data-role="label" data-tone="muted">Vydělaná<tspan x="76" dy="1.3em">hodnota</tspan></text>
   </g>
 
   <!-- Gate 0: First toll gate (Labor / Profit + Dividend) -->
   <g>
-    <rect x="146" y="194" width="222" height="272" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
-    <rect x="146" y="194" width="222" height="10" fill="var(--accent)" />
-    <text x="257" y="236" text-anchor="middle" class="k-gate0-head">PRVNÍ BRÁNA</text>
+    <rect x="142" y="190" width="220" height="280" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
+    <rect x="142" y="190" width="220" height="10" fill="var(--accent)" />
+    <text x="252" y="230" text-anchor="middle" data-role="eyebrow">PRVNÍ BRÁNA</text>
 
-    <text x="257" y="286" text-anchor="middle" class="k-gate0-big">−41 %</text>
-    <text x="257" y="316" text-anchor="middle" class="k-gate-sub">zaměstnanec</text>
+    <text x="252" y="283" text-anchor="middle" data-role="metric" data-step="1" data-tone="accent">−41 %</text>
+    <text x="252" y="323" text-anchor="middle" data-role="label" data-tone="muted">zaměstnanec</text>
 
-    <line x1="170" y1="338" x2="344" y2="338" stroke="var(--border)" stroke-width="1.2" />
+    <line x1="166" y1="342" x2="338" y2="342" stroke="var(--border)" stroke-width="1.2" />
 
-    <text x="257" y="392" text-anchor="middle" class="k-gate0-mid">−32,85 %</text>
-    <text x="257" y="424" text-anchor="middle" class="k-gate-sub">firma + dividenda</text>
+    <text x="252" y="394" text-anchor="middle" data-role="metric" data-tone="accent">−32,85 %</text>
+    <text x="252" y="432" text-anchor="middle" data-role="label" data-tone="muted">firma + dividenda</text>
   </g>
 
   <!-- UPPER BRANCH: SPEND NOW -->
   <g>
-    <text x="446" y="120" class="k-branch-blue">A · Utratíš hned</text>
-    <text x="662" y="120" class="k-note">jedna brána u pokladny</text>
+    <text x="426" y="120" data-role="title" data-tone="blue">A · Utratíš hned<tspan dx="18" data-role="label" data-tone="muted">jedna brána u pokladny</tspan></text>
 
     <!-- Single VAT + excise gate -->
-    <rect x="762" y="148" width="296" height="104" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.2" />
-    <rect x="762" y="148" width="296" height="7" fill="var(--b-blue)" />
-    <text x="910" y="194" text-anchor="middle" class="k-dph-title">DPH</text>
-    <text x="910" y="228" text-anchor="middle" class="k-gate-sub">12 % / 21 % · spotřební daně</text>
+    <rect x="740" y="148" width="340" height="104" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.2" />
+    <rect x="740" y="148" width="340" height="7" fill="var(--b-blue)" />
+    <text x="910" y="192" text-anchor="middle" data-role="metric" data-tone="blue">DPH</text>
+    <text x="910" y="230" text-anchor="middle" data-role="label" data-tone="muted"><tspan data-mono="true">12 % / 21 %</tspan> · spotřební daně</text>
 
     <!-- End badge: Spotřebováno -->
-    <rect x="1372" y="148" width="200" height="104" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.2" />
-    <text x="1472" y="193" text-anchor="middle" class="k-end-title">Spotřebováno.</text>
-    <text x="1472" y="227" text-anchor="middle" class="k-end-sub">= žádná investice</text>
+    <rect x="1364" y="148" width="208" height="104" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.2" />
+    <text x="1468" y="193" text-anchor="middle" data-role="head" data-tone="blue">Spotřebováno.</text>
+    <text x="1468" y="229" text-anchor="middle" data-role="label" data-tone="muted">= žádná investice</text>
   </g>
 
   <!-- LOWER BRANCH: SAVE & INVEST -->
   <g>
-    <text x="446" y="362" class="k-branch-red">B · Odložíš, spoříš, buduješ</text>
-    <text x="804" y="362" class="k-note">opakované mýtné brány v čase</text>
+    <text x="426" y="362" data-role="title" data-tone="accent">B · Odložíš, spoříš, buduješ<tspan dx="18" data-role="label" data-tone="muted">koruna může projít několika branami</tspan></text>
 
     <!-- 3 SOLID GATES: Today in Czech law -->
     <!-- Gate 1: ÚROKY -->
-    <rect x="446" y="392" width="138" height="132" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
-    <rect x="446" y="392" width="138" height="132" fill="url(#k-hatch)" />
-    <text x="515" y="430" text-anchor="middle" class="k-gate-title">ÚROKY</text>
-    <text x="515" y="464" text-anchor="middle" class="k-gate-sub">15% srážková</text>
-    <text x="515" y="498" text-anchor="middle" class="k-gate-accent">45 % reálně</text>
+    <rect x="426" y="384" width="166" height="152" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
+    <rect x="426" y="384" width="166" height="152" fill="url(#k-hatch)" />
+    <text x="509" y="424" text-anchor="middle" data-role="label" data-emphasis="strong">ÚROKY</text>
+    <text x="509" y="464" text-anchor="middle" data-role="label" data-tone="muted">15% srážková</text>
+    <text x="509" y="502" text-anchor="middle" data-role="label" data-tone="accent" data-emphasis="strong"><tspan data-mono="true" data-emphasis="strong">45 %</tspan> reálně</text>
 
     <!-- Gate 2: BYT / DŮM -->
-    <rect x="592" y="392" width="194" height="132" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
-    <rect x="592" y="392" width="194" height="132" fill="url(#k-hatch)" />
-    <text x="689" y="430" text-anchor="middle" class="k-gate-title">BYT / DŮM</text>
-    <text x="689" y="464" text-anchor="middle" class="k-gate-sub">každý rok</text>
-    <text x="689" y="498" text-anchor="middle" class="k-gate-accent">výměra · koeficienty</text>
+    <rect x="600" y="384" width="160" height="152" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
+    <rect x="600" y="384" width="160" height="152" fill="url(#k-hatch)" />
+    <text x="680" y="418" text-anchor="middle" data-role="label" data-emphasis="strong">BYT / DŮM</text>
+    <text x="680" y="452" text-anchor="middle" data-role="label" data-tone="muted">každý rok</text>
+    <text x="680" y="488" text-anchor="middle" data-role="label" data-tone="accent" data-emphasis="strong">výměra<tspan x="680" dy="1.3em">a koeficienty</tspan></text>
 
     <!-- Gate 3: AKCIE / PODÍL -->
-    <rect x="794" y="392" width="182" height="132" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
-    <rect x="794" y="392" width="182" height="132" fill="url(#k-hatch)" />
-    <text x="885" y="430" text-anchor="middle" class="k-gate-title">AKCIE / PODÍL</text>
-    <text x="885" y="464" text-anchor="middle" class="k-gate-sub">prodej · časový test</text>
-    <text x="885" y="498" text-anchor="middle" class="k-gate-accent">i z inflace</text>
+    <rect x="768" y="384" width="176" height="152" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />
+    <rect x="768" y="384" width="176" height="152" fill="url(#k-hatch)" />
+    <text x="856" y="418" text-anchor="middle" data-role="label" data-emphasis="strong">AKCIE / PODÍL</text>
+    <text x="856" y="452" text-anchor="middle" data-role="label" data-tone="muted">prodej<tspan x="856" dy="1.3em">a časový test</tspan></text>
+    <text x="856" y="518" text-anchor="middle" data-role="label" data-tone="accent" data-emphasis="strong">i z inflace</text>
 
     <!-- 3 DASHED GATES: Proposed / discussed by PAQ -->
     <!-- Gate 4: ZLATO, OBRAZY -->
-    <rect x="988" y="392" width="162" height="132" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" />
-    <text x="1069" y="446" text-anchor="middle" class="k-gate-title">ZLATO, OBRAZY</text>
-    <text x="1069" y="482" text-anchor="middle" class="k-gate-sub">šperky, mince</text>
+    <rect x="952" y="384" width="192" height="152" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" />
+    <text x="1048" y="446" text-anchor="middle" data-role="label" data-emphasis="strong">ZLATO, OBRAZY</text>
+    <text x="1048" y="484" text-anchor="middle" data-role="label" data-tone="muted">šperky, mince</text>
 
     <!-- Gate 5: EXIT TAX -->
-    <rect x="1158" y="392" width="152" height="132" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" />
-    <text x="1234" y="446" text-anchor="middle" class="k-gate-title">EXIT TAX</text>
-    <text x="1234" y="482" text-anchor="middle" class="k-gate-sub">odchod ze země</text>
+    <rect x="1152" y="384" width="144" height="152" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" />
+    <text x="1224" y="432" text-anchor="middle" data-role="label" data-emphasis="strong">EXIT TAX</text>
+    <text x="1224" y="470" text-anchor="middle" data-role="label" data-tone="muted">odchod<tspan x="1224" dy="1.3em">ze země</tspan></text>
 
     <!-- Gate 6: SMRT -->
-    <rect x="1318" y="392" width="148" height="132" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" />
-    <text x="1392" y="430" text-anchor="middle" class="k-gate-title">SMRT</text>
-    <text x="1392" y="464" text-anchor="middle" class="k-gate-sub">dědictví a dary</text>
-    <text x="1392" y="498" text-anchor="middle" class="k-gate-accent">23–40 %</text>
+    <rect x="1304" y="384" width="154" height="152" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" />
+    <text x="1381" y="418" text-anchor="middle" data-role="label" data-emphasis="strong">SMRT</text>
+    <text x="1381" y="452" text-anchor="middle" data-role="label" data-tone="muted">dědictví<tspan x="1381" dy="1.3em">a dary</tspan></text>
+    <text x="1381" y="518" text-anchor="middle" data-role="data" data-tone="accent" data-emphasis="strong">23–40 %</text>
 
     <!-- Final unavoidable VAT box -->
-    <rect x="1476" y="408" width="96" height="100" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
-    <text x="1524" y="466" text-anchor="middle" class="k-dph-end">+ DPH</text>
+    <rect x="1468" y="410" width="104" height="100" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
+    <text x="1520" y="468" text-anchor="middle" data-role="head" data-mono="true" data-emphasis="strong">+ DPH</text>
 
     <!-- Bottom grouping brackets: Today vs Proposed -->
-    <line x1="446" y1="550" x2="976" y2="550" stroke="var(--accent)" stroke-width="1.6" />
-    <text x="711" y="582" text-anchor="middle" class="k-bracket">PLATÍ UŽ DNES</text>
+    <line x1="426" y1="556" x2="944" y2="556" stroke="var(--accent)" stroke-width="1.6" />
+    <text x="685" y="588" text-anchor="middle" data-role="eyebrow">PLATÍ UŽ DNES</text>
 
-    <line x1="988" y1="550" x2="1466" y2="550" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 4" />
-    <text x="1227" y="582" text-anchor="middle" class="k-bracket">NÁVRHY A DISKUSE PAQ</text>
+    <line x1="952" y1="556" x2="1458" y2="556" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 4" />
+    <text x="1205" y="588" text-anchor="middle" data-role="eyebrow">NÁVRHY A DISKUSE PAQ</text>
   </g>
 </svg>

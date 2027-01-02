@@ -70,20 +70,11 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       [data-grid~="contacts"],
       [data-grid~="toc"],
       [data-grid~="mobile-switcher"],
-      [data-grid~="postcard__foot--muted"],
+      [data-grid~="postcard__foot"],
       [data-grid~="calc__me-card"],
       [data-grid~="calc__deck"]
     ) {
     --ds-grid-mask-bg: var(--surface);
-  }
-
-  body[data-grid-enabled]
-    [data-grid~="postcard__foot"]:not([data-grid~="postcard__foot--muted"]) {
-    --ds-grid-mask-bg: color-mix(
-      in srgb,
-      var(--accent) 10%,
-      var(--surface-elevated)
-    );
   }
 
   /* 8A. Local 1lh rhythm — H1 & Hero H1 (line-height: 1.15)
@@ -875,9 +866,13 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
   }
 
   /* Replaced <input>/<select> controls: inset outline + side center ticks */
-  body[data-grid-enabled] :where([data-grid~="input"]) {
+  body[data-grid-enabled] :where([data-grid~="select-wrap"]) {
     position: relative;
     z-index: 20;
+  }
+
+  body[data-grid-enabled] :where([data-grid~="input"]) {
+    position: relative;
     background-image:
       linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick)),
       linear-gradient(var(--ds-grid-tick), var(--ds-grid-tick));
@@ -888,6 +883,10 @@ body[data-grid-enabled] [data-grid~="footer__inner"] {
       left center,
       right center;
     background-repeat: no-repeat;
+  }
+
+  body[data-grid-enabled] :where([data-grid~="input"]:not(select)) {
+    z-index: 20;
   }
 
   body[data-grid-enabled] :where([data-grid~="input"]):not(:focus-visible) {

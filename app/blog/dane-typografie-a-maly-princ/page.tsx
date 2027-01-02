@@ -7,8 +7,7 @@ import { DANE_TYPOGRAFIE_DIAGRAMS } from "@/lib/diagram-specs";
 import { readDiagramSvg } from "@/lib/diagrams";
 import { DANE_TYPOGRAFIE_DOC } from "@/lib/documents";
 import { buildDocMetadata } from "@/lib/metadata";
-import { button } from "@/styles/button";
-import { layout } from "@/styles/layout";
+import { button, layout } from "@/styles/design";
 import { sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

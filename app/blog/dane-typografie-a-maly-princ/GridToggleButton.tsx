@@ -2,7 +2,7 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useSyncExternalStore } from "react";
-import { button } from "@/styles/button";
+import { button } from "@/styles/design";
 import {
   getGridEnabledSnapshot,
   subscribeGridState,

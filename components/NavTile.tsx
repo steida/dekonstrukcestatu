@@ -1,8 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import { Cz } from "./Cz";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { text, tile } from "@/styles/design";
 
 interface NavTileProps {
   href: string;

@@ -21,10 +21,7 @@ import {
   videoAssetUrl,
   type VideoSpec,
 } from "@/lib/videos";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { text } from "@/styles/text";
+import { layout, link, list, text } from "@/styles/design";
 import { sizes } from "@/styles/tokens.stylex";
 
 const PAGE_META = getStaticPageMeta(KEYNES_VS_HAYEK_PATH);

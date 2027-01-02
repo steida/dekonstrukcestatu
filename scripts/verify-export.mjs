@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseSync as parseBabel } from "@babel/core";
+import rehypeRaw from "rehype-raw";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
 import { findArticleMarkers } from "../lib/article-markers.ts";
 import { BLOG_FEED } from "../lib/blog-feed.ts";
 import { CINEMA_PATH } from "../lib/cinema.ts";
@@ -2411,13 +2415,34 @@ for (const rel of [
 
 // 19. Every style is used by its name. StyleX writes the CSS of unused styles too, and its
 // lint rule skips exported styles. To pick a style by a variable, name them all in a map.
+function stripTsComments(source, filename) {
+  const ast = parseBabel(source, {
+    filename,
+    sourceType: "module",
+    configFile: false,
+    babelrc: false,
+    parserOpts: {
+      plugins: filename.endsWith(".tsx")
+        ? ["typescript", "jsx"]
+        : ["typescript"],
+    },
+  });
+  if (!ast?.comments?.length) return source;
+  let out = "";
+  let pos = 0;
+  for (const comment of ast.comments) {
+    if (comment.start >= pos) {
+      out += source.slice(pos, comment.start);
+      pos = comment.end;
+    }
+  }
+  return out + source.slice(pos);
+}
 const codeFiles = sourceFiles
   .filter((filePath) => /\.tsx?$/.test(filePath))
   .map((filePath) => ({
     filePath,
-    code: fs
-      .readFileSync(filePath, "utf8")
-      .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""),
+    code: stripTsComments(fs.readFileSync(filePath, "utf8"), filePath),
   }));
 /** What a file calls the `name` it imports from `source`. */
 const importedAs = ({ filePath, code }, source, name) => {
@@ -2461,6 +2486,94 @@ for (const file of codeFiles) {
   }
 }
 
+// 20. Exported SVG diagram typography contract (static SVGs are also enforced at build time in
+// lib/diagram-styles.ts; this guards interactive TSX diagrams and the final exported HTML).
+const FORBIDDEN_SVG_CSS_RE =
+  /(?<![\w-])(?:(?:font(?:-(?:size|family|weight|style|variant-numeric))?|letter-spacing|text-transform)\s*:|fill\s*:\s*#)/i;
+const FORBIDDEN_SVG_TEXT_PROPS = new Set([
+  "fontsize",
+  "fontfamily",
+  "fontweight",
+  "fontstyle",
+  "letterspacing",
+  "texttransform",
+  "fontvariantnumeric",
+]);
+const svgHtmlProcessor = unified().use(rehypeRaw);
+let checkedSvgDiagrams = 0;
+let checkedSvgTexts = 0;
+
+for (const filePath of htmlFiles) {
+  const rel = path.relative(OUT_DIR, filePath);
+  const content = htmlContents
+    .get(filePath)
+    .replace(/<(script|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  for (const [svgMarkup] of content.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi)) {
+    if (!/<(?:style|text|tspan)\b/i.test(svgMarkup)) continue;
+    const tree = svgHtmlProcessor.runSync({
+      type: "root",
+      children: [{ type: "raw", value: svgMarkup }],
+    });
+    let hasText = false;
+    visit(tree, "element", (node) => {
+      if (node.tagName === "style") {
+        const css = node.children
+          .map((child) => (child.type === "text" ? child.value : ""))
+          .join("")
+          .replace(/\/\*[\s\S]*?\*\//g, "");
+        const match = css.match(FORBIDDEN_SVG_CSS_RE);
+        if (match) {
+          errors.push(
+            `Forbidden typography/fill CSS "${match[0]}" inside exported diagram <style> in out/${rel}`,
+          );
+        }
+        return;
+      }
+      if (node.tagName !== "text" && node.tagName !== "tspan") return;
+      for (const [key, value] of Object.entries(node.properties ?? {})) {
+        if (value === undefined || value === null || value === false) continue;
+        const norm = key.toLowerCase().replaceAll("-", "");
+        const text = String(value).trim();
+        if (FORBIDDEN_SVG_TEXT_PROPS.has(norm)) {
+          errors.push(
+            `Forbidden inline attribute "${key}" on exported <${node.tagName}> in out/${rel}`,
+          );
+        } else if (norm === "fill" && text.startsWith("#")) {
+          errors.push(
+            `Forbidden hardcoded hex fill="${text}" on exported <${node.tagName}> in out/${rel}`,
+          );
+        } else if (
+          norm === "style" &&
+          FORBIDDEN_SVG_CSS_RE.test(text.replace(/\/\*[\s\S]*?\*\//g, ""))
+        ) {
+          errors.push(
+            `Forbidden inline typography/fill style on exported <${node.tagName}> in out/${rel}`,
+          );
+        }
+      }
+      if (node.tagName === "text") {
+        hasText = true;
+        checkedSvgTexts++;
+        const cls = node.properties?.className;
+        const hasClass = Array.isArray(cls)
+          ? cls.some((c) => String(c).trim().length > 0)
+          : typeof cls === "string" && cls.trim().length > 0;
+        if (!hasClass) {
+          errors.push(
+            `Exported diagram <text> missing StyleX class in out/${rel}`,
+          );
+        }
+      }
+    });
+    if (hasText) checkedSvgDiagrams++;
+  }
+}
+if (checkedSvgDiagrams === 0 || checkedSvgTexts === 0) {
+  errors.push(
+    `Expected exported SVG diagrams to be verified (found ${checkedSvgDiagrams} diagrams, ${checkedSvgTexts} <text> elements)`,
+  );
+}
+
 if (errors.length > 0) {
   console.error("VERIFY FAILED:");
   for (const err of errors) {
@@ -2470,5 +2583,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} HTML + ${checkedLlmsFullFragmentCount} llms-full fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free, ${POLITICIAN_GUIDE_SCENARIOS.length} guide presets + s.r.o. + A20 parity invariants checked.`,
+  `VERIFY OK: ${EXPECTED_FILES.length} expected files present, ${exportedIndexableUrls.size}/${expectedIndexableUrls.size} exported indexable HTML pages matched SSOT 1:1 (${htmlFiles.length} total HTML + ${jsFiles.length} static JS + sitemap/robots/rss/llms/llms-full/_headers/_redirects scanned), ${checkedLinkCount} internal links & ${checkedFragmentCount} HTML + ${checkedLlmsFullFragmentCount} llms-full fragment anchors verified, ${checkedJsonLdCount} JSON-LD blocks valid (${checkedOrgLdCount} Organization + ${checkedPersonLdCount} Person invariants verified), 0 forbidden leaks, 0 KaTeX errors/accents, full prose @handle scan passed (${scannedProseBlocks} prose blocks across ${scannedProsePages} pages), ${sourceFiles.length} source files leak-free, ${POLITICIAN_GUIDE_SCENARIOS.length} guide presets + s.r.o. + A20 parity invariants checked, ${checkedSvgDiagrams} SVG diagrams (${checkedSvgTexts} <text> elements) passed Check #20.`,
 );

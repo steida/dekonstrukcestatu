@@ -3,9 +3,7 @@ import type { FC } from "react";
 import { getBlogEssayNeighbors } from "@/lib/blog-feed";
 import type { SitePath } from "@/lib/types";
 import { Cz } from "./Cz";
-import { link } from "@/styles/link";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { link, text, tile } from "@/styles/design";
 import { fonts, media, sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

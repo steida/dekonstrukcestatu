@@ -50,4 +50,9 @@ export const calcSection = stylex.create({
   belowDock: {
     scrollMarginTop: "var(--calc-dock-h)",
   },
+  // Form fields carry a 1–2rlh label directly above them; add 1rlh so both the
+  // label and control land clear below the sticky panel on Shift+Tab.
+  fieldBelowDock: {
+    scrollMarginTop: `calc(var(--calc-dock-h) + ${sizes["--v-1"]})`,
+  },
 });

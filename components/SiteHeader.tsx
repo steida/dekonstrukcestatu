@@ -2,8 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { SiteNav } from "./SiteNav";
 import { ThemeToggle } from "./ThemeToggle";
-import { layout, ruled } from "@/styles/layout";
-import { hover } from "@/styles/link";
+import { hover, layout, ruled } from "@/styles/design";
 import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

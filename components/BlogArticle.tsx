@@ -12,8 +12,7 @@ import { DocRevisions } from "./DocRevisions";
 import { ArticleJsonLd } from "./JsonLd";
 import { BlogEssayNav } from "./PrevNextNav";
 import { TableOfContents } from "./TableOfContents";
-import { layout } from "@/styles/layout";
-import { prose } from "@/styles/prose";
+import { layout, prose } from "@/styles/design";
 
 const NO_DIAGRAMS: Partial<Record<DiagramId, DiagramSpec>> = {};
 const NO_EXTRAS: Partial<Record<ArticleMarker, ReactNode>> = {};

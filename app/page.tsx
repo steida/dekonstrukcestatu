@@ -23,12 +23,16 @@ import { buildStaticPageMetadata } from "@/lib/metadata";
 import { getHomepageLatestNews } from "@/lib/news";
 import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
 import { HeroHeading } from "./HeroHeading";
-import { button } from "@/styles/button";
-import { layout, ruled } from "@/styles/layout";
-import { hover, link } from "@/styles/link";
-import { meta } from "@/styles/meta";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import {
+  button,
+  hover,
+  layout,
+  link,
+  meta,
+  ruled,
+  text,
+  tile,
+} from "@/styles/design";
 import {
   colors,
   fonts,

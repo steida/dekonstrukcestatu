@@ -283,7 +283,7 @@ _(Stručný přehled pro rychlou orientaci; u témat podrobně rozebraných vý�
 ### 15. Rothbardovská výtka: flat tax prý jen zefektivňuje aparát Leviathana _(Rakouská škola / ankap)_
 
 - **Pravda vs. klam:** Varování Rothbarda (1988, 1994) i Brennana a Buchanana (1980) má reálné jádro: bezbolestný a skrytý výběr usnadňuje státu růst (Část I.6).
-- **Odpověď:** Žádná daň není neutrální ani konsensuální; ideálem svobody je dobrovolné předplatné. Dokud však stát vybírá biliony, složitý chaos Leviathana nebrzdí – jen schovává jeho účet za odvody zaměstnavatele a drtí malé firmy. Oddělené, na první pohled viditelné řádky (`Y`, důchodová daň, zdravotnictví, jednotná DPH) bez výjimek naopak rozbíjejí fiskální iluzi a plní Buchananův princip obecnosti.
+- **Odpověď:** Žádná daň není neutrální ani konsensuální; ideálem svobody je dobrovolné předplatné. Dokud však stát vybírá biliony, složitý chaos Leviathana nebrzdí – jen schovává jeho cenu za odvody zaměstnavatele a drtí malé firmy. Oddělené, na první pohled viditelné řádky (`Y`, důchodová daň, zdravotnictví, jednotná DPH) bez výjimek naopak rozbíjejí fiskální iluzi a plní Buchananův princip obecnosti.
 
 ---
 

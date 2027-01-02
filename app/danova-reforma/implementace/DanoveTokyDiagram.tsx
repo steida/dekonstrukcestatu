@@ -6,7 +6,8 @@
 // SPDX-License-Identifier: MIT
 
 import * as stylex from "@stylexjs/stylex";
-import { type FC, useMemo, useState } from "react";
+import { useState } from "react";
+import { DiagramFrame } from "@/components/DiagramFrame";
 import { DiagramNotes } from "@/components/DiagramNotes";
 import { DiagramRules } from "@/components/DiagramRules";
 import {
@@ -20,14 +21,12 @@ import {
   MACRO_2026,
   POLITICIAN_GUIDE_SCENARIOS,
 } from "@/lib/tax-reform-model";
-import { figure } from "@/styles/figure";
-import { text } from "@/styles/text";
-import { colors, fonts } from "@/styles/tokens.stylex";
+import { figure, svgMod, svgText, svgTone, text } from "@/styles/design";
+import { colors } from "@/styles/tokens.stylex";
 
 interface DanoveTokyDiagramProps {
   id: string;
   anchorId?: string;
-  description: string;
 }
 
 type FlowMode = "transition" | "steady";
@@ -55,21 +54,19 @@ const TRANSITION_MACRO_PREVIEW = evaluateMacroBudget(
   DEFAULT_PETADVACITKY_CONFIG,
 );
 const STEADY_MACRO_PREVIEW = evaluateMacroBudget(STEADY_CONFIG);
-const PENSIONS_NET_LIVING_PREVIEW = Math.round(
-  Math.max(
-    0,
-    TRANSITION_MACRO_PREVIEW.oldAgePensionsTotalMld -
-      TRANSITION_MACRO_PREVIEW.healthcare.oldAgePensionersFromRow3Mld,
-  ),
-);
-const SAVED_TOTAL_MLD_PREVIEW = Math.max(
-  0,
-  Math.round(TRANSITION_MACRO_PREVIEW.totalConsolidatedMidMld) -
-    Math.round(STEADY_MACRO_PREVIEW.totalConsolidatedMidMld),
-);
-const SOCIAL_NON_OLD_AGE_BENEFITS_MLD = Math.round(
-  MACRO_2026.sicknessAndSpzMld + MACRO_2026.disabilityAndSurvivorPensionsMld,
-);
+const SAVED_TOTAL_MLD_PREVIEW =
+  TRANSITION_MACRO_PREVIEW.totalConsolidatedMidMld -
+  STEADY_MACRO_PREVIEW.totalConsolidatedMidMld;
+
+function fmtMld(value: number) {
+  return Math.round(value).toLocaleString("cs-CZ");
+}
+
+const amounts = new Intl.NumberFormat("cs-CZ", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+const amount = amounts.format;
 
 const MODE_TABS: readonly ModeTab[] = [
   {
@@ -90,445 +87,357 @@ const MODE_TABS: readonly ModeTab[] = [
       `Y\u00A0${STEADY_Y_PCT}\u00A0% · DPH\u00A0${STEADY_VAT_PCT}\u00A0%`,
       "Důch. daň\u00A00\u00A0%",
     ],
-    ariaMeta: `Cílový stav bez důchodové daně (Y ${STEADY_Y_PCT} %), horní odhad ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč, celkový výběr klesá o ${fmtMld(SAVED_TOTAL_MLD_PREVIEW)} mld. Kč`,
+    ariaMeta: `Cílový stav bez důchodové daně (Y ${STEADY_Y_PCT} %), horní odhad ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedConsMld)} až ${fmtMld(STEADY_MACRO_PREVIEW.totalConsolidatedHrMld)} mld. Kč, celkový výběr klesá o ${amount(SAVED_TOTAL_MLD_PREVIEW)} mld. Kč`,
   },
 ];
 
-// Shared vertical scale across both panels (~2 965 mld. Kč ≈ 380 px of bars)
-const PX_PER_MLD = 0.128;
-const TOP_Y = 136;
+// Identical source groups, destinations and scale in both panels. A tax
+// contributes to the common pool, never to an individually assigned expense.
+const SCALE = 0.09;
+const SOURCES = { tax: 132, health: 350, social: 430 };
+const TARGETS = { state: 132, balance: 315, health: 350, pensions: 430 };
+const PURPOSE = {
+  state: { label: "Ostatní stát", color: colors["--ink-muted"] },
+  balance: { label: "Saldo 1. vrstvy", color: colors["--ink"] },
+  health: { label: "Zdravotnictví", color: colors["--b-blue"] },
+  pensions: { label: "Starobní důchody", color: colors["--b-ochre"] },
+};
 
-// Left panel geometry (x = 28..772)
-const L_SRC_X = 256;
-const L_DST_X = 496;
-const BAR_W = 18;
+type Source = keyof typeof SOURCES;
+type Target = keyof typeof TARGETS;
+type Flow = { from: Source; to: Target; value: number };
 
-// Right panel geometry (x = 828..1572)
-const R_SRC_X = 1064;
-const R_DST_X = 1306;
+const cash = MACRO_2026.revenuesCash;
+const oldAge = MACRO_2026.todayRow3OldAgePensionsMld;
+const socialOther = cash.socialCsszMld - oldAge;
+const otherBenefits =
+  MACRO_2026.sicknessAndSpzMld + MACRO_2026.disabilityAndSurvivorPensionsMld;
+const todayHealth = MACRO_2026.zpStateTransferTodayMld;
+const todayTaxes =
+  cash.vatMld + cash.citMld + cash.pitMld + cash.exciseMld + cash.otherTaxesMld;
 
-interface NodeRect {
-  id: string;
-  label: string;
-  sub?: string;
-  value: number;
-  y: number;
-  h: number;
-  barClass: string;
+const today: Flow[] = [
+  { from: "tax", to: "state", value: todayTaxes - todayHealth },
+  { from: "tax", to: "health", value: todayHealth },
+  { from: "health", to: "health", value: cash.healthPayersMld },
+  { from: "social", to: "state", value: socialOther },
+  { from: "social", to: "pensions", value: oldAge },
+];
+
+type Budget = ReturnType<typeof evaluateMacroBudget>;
+
+// Both fixed scenarios show the midpoint of the revenue estimate. Keep
+// the surplus separate even when its true width is less than one pixel.
+function reformFlows(budget: Budget): Flow[] {
+  const h = budget.healthcare;
+  const flows: Flow[] = [
+    {
+      from: "tax",
+      to: "state",
+      value: budget.row1NeedTotalMld - h.stateNonOldAgeFromRow1Mld,
+    },
+    { from: "tax", to: "balance", value: budget.row1BalanceMidMld },
+    { from: "tax", to: "health", value: h.stateNonOldAgeFromRow1Mld },
+    { from: "health", to: "health", value: h.directHouseholdRow2Mld },
+    { from: "social", to: "health", value: h.oldAgePensionersFromRow3Mld },
+    {
+      from: "social",
+      to: "pensions",
+      value: budget.oldAgePensionsTotalMld - h.oldAgePensionersFromRow3Mld,
+    },
+  ];
+  return flows.filter((f) => f.value > 0);
 }
 
-interface RibbonLink {
-  id: string;
-  x0: number;
-  x1: number;
-  y0Top: number;
-  y0Bot: number;
-  y1Top: number;
-  y1Bot: number;
-  ribbonClass: string;
-}
-
-function r1(n: number): number {
-  return Math.round(n * 10) / 10;
-}
-
-function fmtMld(n: number): string {
-  return Math.round(n)
-    .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
-}
-
-function buildRibbonPath(link: RibbonLink): string {
-  const mx = r1((link.x0 + link.x1) / 2);
-  return [
-    `M ${r1(link.x0)},${r1(link.y0Top)}`,
-    `C ${mx},${r1(link.y0Top)} ${mx},${r1(link.y1Top)} ${r1(link.x1)},${r1(link.y1Top)}`,
-    `L ${r1(link.x1)},${r1(link.y1Bot)}`,
-    `C ${mx},${r1(link.y1Bot)} ${mx},${r1(link.y0Bot)} ${r1(link.x0)},${r1(link.y0Bot)}`,
-    "Z",
-  ].join(" ");
-}
-
-function stackNodes(
-  specs: ReadonlyArray<{
-    id: string;
-    label: string;
-    sub?: string;
-    value: number;
-    barClass: string;
-    gapBefore?: number;
-  }>,
-  defaultGap: number,
-): NodeRect[] {
-  let y = TOP_Y;
-  return specs.map((spec, idx) => {
-    if (idx > 0) y += spec.gapBefore ?? defaultGap;
-    const h = spec.value * PX_PER_MLD;
-    const node: NodeRect = {
-      id: spec.id,
-      label: spec.label,
-      sub: spec.sub,
-      value: spec.value,
-      y: r1(y),
-      h: r1(h),
-      barClass: spec.barClass,
-    };
-    y += h;
-    return node;
+function layout(flows: Flow[]) {
+  const inputs = { tax: 0, health: 0, social: 0 };
+  const outputs = { state: 0, balance: 0, health: 0, pensions: 0 };
+  const ribbons = flows.map(({ from, to, value }) => {
+    const a = SOURCES[from] + inputs[from] * SCALE;
+    const b = TARGETS[to] + outputs[to] * SCALE;
+    inputs[from] += value;
+    outputs[to] += value;
+    const h = value * SCALE;
+    return { from, to, a, b, h };
   });
+  return { inputs, outputs, ribbons };
 }
 
-/** Ribbons between two columns. The ones of a node stack up from its top in the order they come. */
-function createLinks(
-  sources: readonly { id: string; y: number }[],
-  dests: readonly { id: string; y: number }[],
-  srcX: number,
-  dstX: number,
-) {
-  const srcCursor = Object.fromEntries(sources.map((n) => [n.id, n.y]));
-  const dstCursor = Object.fromEntries(dests.map((n) => [n.id, n.y]));
-  const links: RibbonLink[] = [];
-
-  const pushLink = (
-    id: string,
-    fromId: string,
-    toId: string,
-    amount: number,
-    ribbonClass: string,
-  ) => {
-    const dh = amount * PX_PER_MLD;
-    const y0Top = srcCursor[fromId];
-    const y0Bot = y0Top + dh;
-    srcCursor[fromId] = y0Bot;
-
-    const y1Top = dstCursor[toId];
-    const y1Bot = y1Top + dh;
-    dstCursor[toId] = y1Bot;
-
-    links.push({
-      id,
-      x0: srcX + BAR_W,
-      x1: dstX,
-      y0Top,
-      y0Bot,
-      y1Top,
-      y1Bot,
-      ribbonClass,
-    });
-  };
-
-  return { links, pushLink };
-}
-
-function buildLeftToday() {
-  const rev = MACRO_2026.revenuesCash;
-  const generalTotal =
-    rev.vatMld + rev.citMld + rev.pitMld + rev.exciseMld + rev.otherTaxesMld;
-  const zpState = MACRO_2026.zpStateTransferTodayMld; // 160.6
-  const zpShare = zpState / generalTotal;
-
-  const oldAge = MACRO_2026.todayRow3OldAgePensionsMld; // 621.0
-  const socialToState = rev.socialCsszMld - oldAge; // 250.1
-  const stateDest =
-    MACRO_2026.coreStateSpendingMld +
-    MACRO_2026.sicknessAndSpzMld +
-    MACRO_2026.disabilityAndSurvivorPensionsMld; // 1 697.5
-  const stateFromGeneralTaxes = generalTotal - zpState; // 1 447.4
-  const healthDest = MACRO_2026.zpPublicFundedTodayMld; // 554.3
-
-  const sources = stackNodes(
-    [
-      {
-        id: "dph",
-        label: "DPH",
-        value: rev.vatMld,
-        barClass: "dt-bar-muted",
-      },
-      {
-        id: "dppo",
-        label: "Daň firem",
-        value: rev.citMld,
-        barClass: "dt-bar-muted",
-      },
-      {
-        id: "dpfo",
-        label: "Daň lidí",
-        value: rev.pitMld,
-        barClass: "dt-bar-muted",
-      },
-      {
-        id: "spotr",
-        label: "Spotřební a ost.",
-        value: rev.exciseMld + rev.otherTaxesMld,
-        barClass: "dt-bar-muted",
-      },
-      {
-        id: "zp",
-        label: "Zdravotní odv.",
-        value: rev.healthPayersMld,
-        barClass: "dt-bar-ochre",
-      },
-      {
-        id: "sp",
-        label: "Sociální odv.",
-        value: rev.socialCsszMld,
-        barClass: "dt-bar-red",
-      },
-    ],
-    11,
+function Row({
+  x,
+  end,
+  y,
+  label,
+  value,
+  detail = false,
+  signed = false,
+}: {
+  x: number;
+  end: number;
+  y: number;
+  label: string;
+  value: number;
+  detail?: boolean;
+  signed?: boolean;
+}) {
+  return (
+    <>
+      <text
+        x={x}
+        y={y}
+        {...stylex.props(svgText.label, detail ? svgTone.muted : svgMod.strong)}
+      >
+        {label}
+      </text>
+      <text
+        x={end}
+        y={y}
+        textAnchor="end"
+        {...stylex.props(svgText.data, !detail && [svgMod.bold, svgTone.ink])}
+      >
+        {signed && value > 0 ? "+" : ""}
+        {amount(value)}
+      </text>
+    </>
   );
+}
 
-  const dests = stackNodes(
-    [
-      {
-        id: "state",
-        label: "Ostatní stát",
-        sub: `${fmtMld(stateFromGeneralTaxes)} daně + ${fmtMld(socialToState)} soc.`,
-        value: stateDest,
-        barClass: "dt-bar-muted",
-      },
-      {
-        id: "health",
-        label: "Zdravotnictví",
-        sub: `${fmtMld(rev.healthPayersMld)} odv. + ${fmtMld(zpState)} stát`,
-        value: healthDest,
-        barClass: "dt-bar-ochre",
-      },
-      {
-        id: "pensions",
-        label: "Starobní důchody",
-        sub: "ze soc. odvodů",
-        value: oldAge,
-        barClass: "dt-bar-red",
-      },
-    ],
-    27.5,
+function Panel({ mode }: { mode?: FlowMode }) {
+  const steady = mode === "steady";
+  const config = steady ? STEADY_CONFIG : DEFAULT_PETADVACITKY_CONFIG;
+  const budget = mode
+    ? steady
+      ? STEADY_MACRO_PREVIEW
+      : TRANSITION_MACRO_PREVIEW
+    : null;
+  const { inputs, outputs, ribbons } = layout(
+    budget ? reformFlows(budget) : today,
   );
+  const taxes: [string, number][] = budget
+    ? [
+        [
+          `Daň Y (${Math.round(config.yRate * 100)} %)`,
+          (budget.yRevenueConsMld + budget.yRevenueHrMld) / 2,
+        ],
+        [`DPH (${Math.round(config.vatRate * 100)} %)`, budget.vatRevenueMld],
+        ["Spotř. a poplatky", budget.exciseMld + budget.otherFeesMld],
+      ]
+    : [
+        ["DPH", cash.vatMld],
+        ["Daň firem", cash.citMld],
+        ["Daň lidí", cash.pitMld],
+        ["Spotřební a ost.", cash.exciseMld + cash.otherTaxesMld],
+      ];
+  const health = budget?.healthcare;
+  const fromTaxes = health?.stateNonOldAgeFromRow1Mld ?? todayHealth;
+  const total = budget?.totalConsolidatedMidMld ?? MACRO_2026.totalCashGfsMld;
 
-  const { links, pushLink } = createLinks(sources, dests, L_SRC_X, L_DST_X);
+  const panelTone = budget ? svgTone.blue : svgTone.accent;
 
-  // General taxes: top slice stays in Ostatní stát, bottom slice bleeds into Zdravotnictví
-  const generalIds = ["dph", "dppo", "dpfo", "spotr"] as const;
-  for (const sid of generalIds) {
-    const node = sources.find((s) => s.id === sid);
-    if (!node) continue;
-    const toState = node.value * (1 - zpShare);
-    const toHealth = node.value * zpShare;
-    pushLink(`${sid}-state`, sid, "state", toState, "dt-rib-muted");
-    pushLink(`${sid}-health`, sid, "health", toHealth, "dt-rib-cross-down");
-  }
+  return (
+    <g transform={budget ? "translate(800 0)" : undefined}>
+      <text x="28" y="101" {...stylex.props(svgText.head, panelTone)}>
+        {budget
+          ? steady
+            ? "Dvě pohlednice · cílový stav"
+            : "Dvě pohlednice · přechod"
+          : "Dnes"}
+      </text>
+      <text
+        x="772"
+        y="101"
+        textAnchor="end"
+        {...stylex.props(svgText.head, svgMod.mono, svgMod.bold, panelTone)}
+      >
+        {budget ? "≈ " : ""}
+        {amount(total)} mld. Kč
+      </text>
+      {ribbons.map(({ from, to, a, b, h }) => (
+        <g key={from + to} fill={PURPOSE[to].color}>
+          <path
+            fillOpacity={to === "balance" ? 1 : 0.32}
+            d={`M345 ${a} C406.5 ${a} 406.5 ${b} 468 ${b} v${h} C406.5 ${b + h} 406.5 ${a + h} 345 ${a + h} Z`}
+          />
+          <rect x="330" y={a} width="15" height={h} />
+          <rect x="468" y={b} width="15" height={h} />
+        </g>
+      ))}
 
-  // Zdravotní odvody -> Zdravotnictví
-  pushLink("zp-health", "zp", "health", rev.healthPayersMld, "dt-rib-ochre");
+      <Row x={28} end={320} y={154} label="Všeobecné daně" value={inputs.tax} />
+      {taxes.map(([label, value], i) => (
+        <Row
+          key={label}
+          x={28}
+          end={320}
+          y={188 + 35 * i}
+          label={label}
+          value={value}
+          detail
+        />
+      ))}
+      {budget && (
+        <text x="28" y="293" {...stylex.props(svgText.label, svgTone.muted)}>
+          Odhad Y {fmtMld(budget.yRevenueConsMld)}–
+          {fmtMld(budget.yRevenueHrMld)} mld.
+        </text>
+      )}
+      <Row
+        x={28}
+        end={320}
+        y={375}
+        label={budget ? "Přímé platby" : "Zdravotní odvody"}
+        value={inputs.health}
+      />
+      {budget && (
+        <text x="28" y="410" {...stylex.props(svgText.label, svgTone.muted)}>
+          {steady ? "včetně seniorů" : "dospělí a děti"}
+        </text>
+      )}
+      {inputs.social > 0 && (
+        <>
+          <Row
+            x={28}
+            end={320}
+            y={457}
+            label={budget ? "Důchodová daň" : "Sociální odvody"}
+            value={inputs.social}
+          />
+          {budget && (
+            <text
+              x="28"
+              y="492"
+              {...stylex.props(svgText.label, svgTone.muted)}
+            >
+              {TRANSITION_PEN_PCT} % nad X
+            </text>
+          )}
+        </>
+      )}
 
-  // Sociální odvody: top 250.1 mld. crosses UP across healthcare into Ostatní stát; bottom 621 -> Starobní důchody
-  pushLink("sp-state", "sp", "state", socialToState, "dt-rib-cross-up");
-  pushLink("sp-pensions", "sp", "pensions", oldAge, "dt-rib-red");
+      <Row
+        x={495}
+        end={772}
+        y={201}
+        label={PURPOSE.state.label}
+        value={outputs.state}
+      />
+      <text x="495" y="236" {...stylex.props(svgText.label, svgTone.muted)}>
+        {budget
+          ? steady
+            ? `vč. ${budget.row1SteadySeniorSafetyNetMld} mld. pro seniory`
+            : "včetně sociálních dávek"
+          : `${amount(todayTaxes - todayHealth)} z daní`}
+        {!budget && (
+          <tspan x="495" dy="1.3em">
+            {amount(socialOther)} z odvodů
+          </tspan>
+        )}
+      </text>
+      {budget && (
+        <Row
+          x={495}
+          end={772}
+          y={324}
+          label={PURPOSE.balance.label}
+          value={outputs.balance}
+          signed
+        />
+      )}
+      <Row
+        x={495}
+        end={772}
+        y={371}
+        label={PURPOSE.health.label}
+        value={outputs.health}
+      />
+      <text x="495" y="406" {...stylex.props(svgText.label, svgTone.muted)}>
+        {amount(fromTaxes)} z daní
+      </text>
+      {outputs.pensions > 0 && (
+        <>
+          <Row
+            x={495}
+            end={772}
+            y={453}
+            label={PURPOSE.pensions.label}
+            value={outputs.pensions}
+          />
+          <text x="495" y="488" {...stylex.props(svgText.label, svgTone.muted)}>
+            {budget ? "po úhradě zdravotnictví" : "ze sociálních odvodů"}
+          </text>
+        </>
+      )}
 
-  return {
-    sources,
-    dests,
-    links,
-    totalMld: MACRO_2026.totalCashGfsMld,
-    socialToStateMld: socialToState,
-    zpStateMld: zpState,
-  };
+      {budget && health ? (
+        <>
+          {steady && (
+            <g>
+              <text x="28" y="455" {...stylex.props(svgText.point)}>
+                Důchodová daň klesá na 0 %.
+              </text>
+              <text
+                x="28"
+                y="493"
+                {...stylex.props(svgText.label, svgTone.muted)}
+              >
+                Proti přechodu klesá výběr o {amount(SAVED_TOTAL_MLD_PREVIEW)}{" "}
+                mld. Kč.
+              </text>
+            </g>
+          )}
+          <text x="28" y="538" {...stylex.props(svgText.point)}>
+            {steady
+              ? `Senioři platí až ${amount(health.oldAgePensionersDirectRow2Mld)} mld. Kč z úspor.`
+              : `Z důchodů jde ${amount(health.oldAgePensionersFromRow3Mld)} mld. Kč na zdravotnictví.`}
+          </text>
+          <text x="28" y="576" {...stylex.props(svgText.label, svgTone.muted)}>
+            Za děti platí rodiče, za nepracující dospělé mimo seniory stát.
+            <tspan x="28" dy="1.3em">
+              Celkový výběr {fmtMld(budget.totalConsolidatedConsMld)}–
+              {fmtMld(budget.totalConsolidatedHrMld)} mld. Kč
+              {steady ? " (horní odhad)" : ""}.
+            </tspan>
+          </text>
+        </>
+      ) : (
+        <>
+          <text x="28" y="538" {...stylex.props(svgText.point)}>
+            Ze sociálních odvodů jde {amount(socialOther)} mld. mimo starobní
+            důchody.
+          </text>
+          <text x="28" y="576" {...stylex.props(svgText.label, svgTone.muted)}>
+            Z toho {amount(otherBenefits)} mld. Kč na invalidní a pozůstalostní
+            důchody,
+            <tspan x="28" dy="1.3em">
+              nemocenskou a politiku zaměstnanosti.
+            </tspan>
+          </text>
+        </>
+      )}
+    </g>
+  );
 }
 
-function buildRightReform(mode: FlowMode) {
-  const isTransition = mode === "transition";
-  const cfg = isTransition ? DEFAULT_PETADVACITKY_CONFIG : STEADY_CONFIG;
-  const macro = isTransition ? TRANSITION_MACRO_PREVIEW : STEADY_MACRO_PREVIEW;
-  const yPct = Math.round(cfg.yRate * 100);
-  const vatPct = Math.round(cfg.vatRate * 100);
+const todayDescription = `Model pro rok 2026 v miliardách Kč. Dnes z celkem ${amount(MACRO_2026.totalCashGfsMld)} připadá na ostatní stát ${amount(todayTaxes - todayHealth + socialOther)}, na zdravotnictví ${amount(MACRO_2026.zpPublicFundedTodayMld)} a na starobní důchody ${amount(oldAge)}. Ze všeobecných daní jde ${amount(todayHealth)} za státní pojištěnce. Ze sociálních odvodů jde ${amount(socialOther)} mimo starobní důchody, z toho ${amount(otherBenefits)} na invalidní a pozůstalostní důchody, nemocenskou a politiku zaměstnanosti.`;
 
-  const yMid = (macro.yRevenueConsMld + macro.yRevenueHrMld) / 2;
-  const vatMld = macro.vatRevenueMld;
-  const exciseAndFees = macro.exciseMld + macro.otherFeesMld;
-  const row1Total = yMid + vatMld + exciseAndFees;
-  const stateZp = macro.healthcare.stateNonOldAgeFromRow1Mld;
-  const stateCore = row1Total - stateZp;
-
-  // Engine už v cílovém stavu (0 % důchodové daně) zahrnuje `oldAgePensionersDirectRow2Mld`
-  // přímo do `directHouseholdRow2Mld` a nastavuje `oldAgePensionersFromRow3Mld = 0` — nepřičítat podruhé!
-  const directZpTotal = macro.healthcare.directHouseholdRow2Mld;
-  const seniorsZpFromRow3 = macro.healthcare.oldAgePensionersFromRow3Mld;
-  const seniorsZpDirect = macro.healthcare.oldAgePensionersDirectRow2Mld;
-  const workersAndChildrenZp = Math.max(0, directZpTotal - seniorsZpDirect);
-  const healthTotal = macro.healthcare.totalSystemFundingMld;
-  const pensionsGross = macro.oldAgePensionsTotalMld;
-  const pensionsNetLiving = Math.max(0, pensionsGross - seniorsZpFromRow3);
-
-  const sourceSpecs: Array<{
-    id: string;
-    label: string;
-    sub?: string;
-    value: number;
-    barClass: string;
-    gapBefore?: number;
-  }> = [
-    {
-      id: "y",
-      label: `Daň Y (${yPct} %)`,
-      sub: `${fmtMld(macro.yRevenueConsMld)}–${fmtMld(macro.yRevenueHrMld)} mld.`,
-      value: yMid,
-      barClass: "dt-bar-blue",
-    },
-    {
-      id: "vat",
-      label: "Jednotná DPH",
-      sub: `jediná sazba ${vatPct} %`,
-      value: vatMld,
-      barClass: "dt-bar-blue",
-    },
-    {
-      id: "excise",
-      label: "Spotř. a poplatky",
-      value: exciseAndFees,
-      barClass: "dt-bar-blue",
-    },
-    {
-      id: "zp",
-      label: "Platba za zdrav.",
-      sub: isTransition
-        ? undefined
-        : `${fmtMld(workersAndChildrenZp)} prac. + ${fmtMld(seniorsZpDirect)} sen.`,
-      value: directZpTotal,
-      barClass: "dt-bar-yellow",
-      gapBefore: 18,
-    },
-  ];
-
-  if (isTransition) {
-    sourceSpecs.push({
-      id: "pension-tax",
-      label: "Důchodová daň",
-      sub: `${Math.round(macro.pensionTaxRate * 100)} % nad X`,
-      value: pensionsGross,
-      barClass: "dt-bar-ochre",
-      gapBefore: 18,
-    });
-  }
-
-  const sources = stackNodes(sourceSpecs, 10);
-
-  const destSpecs: Array<{
-    id: string;
-    label: string;
-    sub?: string;
-    value: number;
-    barClass: string;
-    gapBefore?: number;
-  }> = [
-    {
-      id: "state",
-      label: "Ostatní stát",
-      sub: isTransition
-        ? "stát, inv., nem."
-        : `vč. ${MACRO_2026.steadyStateSeniorSafetyNetMld} záchr. sítě`,
-      value: stateCore,
-      barClass: "dt-bar-blue",
-    },
-    {
-      id: "health",
-      label: "Zdravotnictví",
-      sub: isTransition
-        ? `${fmtMld(directZpTotal)} + ${fmtMld(stateZp)} stát + ${fmtMld(seniorsZpFromRow3)} sen.`
-        : `${fmtMld(directZpTotal)} lidé + ${fmtMld(stateZp)} stát`,
-      value: healthTotal,
-      barClass: "dt-bar-yellow",
-      gapBefore: 27,
-    },
-  ];
-
-  if (isTransition) {
-    destSpecs.push({
-      id: "pensions",
-      label: "Starobní důchody",
-      sub: `na život (+ ${fmtMld(seniorsZpFromRow3)} zdrav.)`,
-      value: pensionsNetLiving,
-      barClass: "dt-bar-ochre",
-      gapBefore: 27,
-    });
-  }
-
-  const dests = stackNodes(destSpecs, 27);
-
-  const { links, pushLink } = createLinks(sources, dests, R_SRC_X, R_DST_X);
-
-  // Layer 1 -> Ostatní stát + clean state transfer for non-working adults to Zdravotnictví
-  // Draw state ribbons from Y and VAT cleanly, and take the state ZP transfer off the bottom of Layer 1
-  // (excise + bottom slice of VAT) so zero Layer 1 ribbons cross each other!
-  const row1Flows: Array<[string, number]> = [
-    ["y", yMid],
-    ["vat", vatMld],
-    ["excise", exciseAndFees],
-  ];
-  let stateRemaining = stateCore;
-  for (const [sid, val] of row1Flows) {
-    const toState = Math.min(val, stateRemaining);
-    const toHealth = val - toState;
-    stateRemaining -= toState;
-    if (toState > 0.1) {
-      pushLink(`${sid}-state`, sid, "state", toState, "dt-rib-blue");
-    }
-    if (toHealth > 0.1) {
-      pushLink(`${sid}-health`, sid, "health", toHealth, "dt-rib-blue-accent");
-    }
-  }
-
-  // Layer 2 -> Zdravotnictví (dead straight, zero crossings)
-  pushLink("zp-health", "zp", "health", directZpTotal, "dt-rib-yellow");
-
-  // Layer 3 -> top 143.8 mld. to Zdravotnictví (seniors' own healthcare), bottom to Starobní důchody
-  if (isTransition) {
-    pushLink(
-      "pension-health",
-      "pension-tax",
-      "health",
-      seniorsZpFromRow3,
-      "dt-rib-ochre-soft",
-    );
-    pushLink(
-      "pension-living",
-      "pension-tax",
-      "pensions",
-      pensionsNetLiving,
-      "dt-rib-ochre",
-    );
-  }
-
-  return {
-    sources,
-    dests,
-    links,
-    totalMld: stateCore + healthTotal + pensionsNetLiving,
-    stateCoreMld: stateCore,
-    healthTotalMld: healthTotal,
-    directZpMld: directZpTotal,
-    yPct,
-    consMld: macro.totalConsolidatedConsMld,
-    hrMld: macro.totalConsolidatedHrMld,
-    savedMld: SAVED_TOTAL_MLD_PREVIEW,
-    pensionsNetLivingMld: PENSIONS_NET_LIVING_PREVIEW,
-  };
+function describeReform(mode: FlowMode) {
+  const steady = mode === "steady";
+  const budget = steady ? STEADY_MACRO_PREVIEW : TRANSITION_MACRO_PREVIEW;
+  const h = budget.healthcare;
+  const { outputs } = layout(reformFlows(budget));
+  const pensions = steady
+    ? `Důchodová daň je nulová. Horní odhad přímých plateb domácností zahrnuje až ${amount(h.oldAgePensionersDirectRow2Mld)} z úspor seniorů.`
+    : `Z důchodů jde ${amount(h.oldAgePensionersFromRow3Mld)} na zdravotnictví a ${amount(outputs.pensions)} zbývá seniorům.`;
+  return `${steady ? "Cílový stav" : "Přechod"} v miliardách Kč. Střed odhadu výběru je ${amount(budget.totalConsolidatedMidMld)}. Na ostatní stát připadá ${amount(outputs.state)} a přebytek první vrstvy činí ${amount(outputs.balance)}. Zdravotnictví dostane ${amount(outputs.health)}, z toho ${amount(h.stateNonOldAgeFromRow1Mld)} z daní za nepracující dospělé mimo seniory a ${amount(h.directHouseholdRow2Mld)} přímo od domácností včetně plateb za děti. ${pensions}`;
 }
 
-export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
-  id,
-  anchorId,
-  description,
-}) => {
+export function DanoveTokyDiagram({ id, anchorId }: DanoveTokyDiagramProps) {
   const descId = `${id}-popis`;
   const panelId = `${id}-panel`;
   const [mode, setMode] = useState<FlowMode>("transition");
-
-  const leftData = useMemo(() => buildLeftToday(), []);
-  const rightData = useMemo(() => buildRightReform(mode), [mode]);
-
   const activeIndex = mode === "transition" ? 0 : 1;
   const activeTab = MODE_TABS[activeIndex];
-
+  const reformDescription = describeReform(mode);
   return (
     <figure
       id={anchorId}
@@ -539,489 +448,46 @@ export const DanoveTokyDiagram: FC<DanoveTokyDiagramProps> = ({
       <DiagramTabs
         id={id}
         panelId={panelId}
-        label={"Fáze reformy (v mld.\u00A0Kč)"}
+        label="Fáze reformy"
         tabs={MODE_TABS}
         activeIndex={activeIndex}
         onSelect={(index) => setMode(MODE_TABS[index].key)}
       />
-
-      <div
+      <DiagramFrame
         id={panelId}
         role="tabpanel"
         aria-labelledby={getDiagramTabId(id, activeTab)}
-        data-grid="figure__frame"
-        {...stylex.props(figure.frame)}
       >
         <svg
-          className={`svg-dt ${stylex.props(figure.svg).className}`}
+          {...stylex.props(figure.svg)}
           viewBox="0 0 1600 640"
           role="img"
-          aria-label={
-            mode === "transition"
-              ? "Srovnání daňových toků v Česku 2026: dnešní roztříštěný systém se skrytým křížením oproti třem odděleným vrstvám v návrhu Dvě pohlednice"
-              : "Srovnání daňových toků v Česku 2026: dnešní roztříštěný systém se skrytým křížením oproti dvěma odděleným vrstvám v návrhu Dvě pohlednice"
-          }
+          aria-label={`Kam tečou daně v roce 2026. Dnes a Dvě pohlednice, ${activeTab.tabLabel}.`}
           xmlns="http://www.w3.org/2000/svg"
         >
-          <style>{`
-            .svg-dt {
-              font-family: ${fonts["--font-sans"]};
-              color: ${colors["--ink"]};
-            }
-            .svg-dt text {
-              font-family: ${fonts["--font-sans"]};
-              fill: ${colors["--ink"]};
-            }
-            .svg-dt .dt-eyebrow {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 23px;
-              font-weight: 600;
-              letter-spacing: 0.04em;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-dt .dt-tag {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 500;
-              letter-spacing: 0.04em;
-              fill: ${colors["--ink-muted"]};
-            }
-            .svg-dt .dt-panel-title-red {
-              font-size: 22px;
-              font-weight: 700;
-              fill: ${colors["--accent"]};
-            }
-            .svg-dt .dt-panel-val-red {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 22px;
-              font-weight: 700;
-              fill: ${colors["--accent"]};
-            }
-            .svg-dt .dt-panel-title-blue {
-              font-size: 22px;
-              font-weight: 700;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-dt .dt-panel-val-blue {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 22px;
-              font-weight: 700;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-dt .dt-col-head {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 18px;
-              font-weight: 600;
-              letter-spacing: 0.04em;
-              fill: ${colors["--ink-faint"]};
-            }
-            .svg-dt .dt-src-label {
-              font-size: 19px;
-              font-weight: 600;
-              fill: ${colors["--ink"]};
-            }
-            .svg-dt .dt-src-val {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 19px;
-              font-weight: 700;
-              fill: ${colors["--ink-muted"]};
-            }
-            .svg-dt .dt-src-sub {
-              font-size: 18px;
-              fill: ${colors["--ink-faint"]};
-            }
-            .svg-dt .dt-dst-label {
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--ink"]};
-            }
-            .svg-dt .dt-dst-val {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--ink"]};
-            }
-            .svg-dt .dt-dst-sub {
-              font-size: 18px;
-              fill: ${colors["--ink-muted"]};
-            }
-            .svg-dt .dt-foot {
-              font-size: 18px;
-              fill: ${colors["--ink-muted"]};
-            }
-            .svg-dt .dt-foot-accent {
-              font-weight: 700;
-              fill: ${colors["--accent"]};
-            }
-            .svg-dt .dt-foot-blue {
-              font-weight: 700;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-dt .dt-zero-box {
-              fill: ${colors["--b-blue-tint"]};
-              stroke: ${colors["--b-blue"]};
-              stroke-width: 1.5;
-              stroke-dasharray: 8 5;
-            }
-            .svg-dt .dt-zero-title {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-dt .dt-zero-sub {
-              font-size: 19px;
-              fill: ${colors["--ink"]};
-            }
-            .svg-dt .dt-bar-muted {
-              fill: ${colors["--ink-muted"]};
-            }
-            .svg-dt .dt-bar-red {
-              fill: ${colors["--accent"]};
-            }
-            .svg-dt .dt-bar-ochre {
-              fill: ${colors["--b-ochre"]};
-            }
-            .svg-dt .dt-bar-blue {
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-dt .dt-bar-yellow {
-              fill: ${colors["--b-yellow"]};
-              stroke: ${colors["--b-ochre"]};
-              stroke-width: 1;
-            }
-            .svg-dt .dt-rib-muted {
-              fill: ${colors["--ink-muted"]};
-              fill-opacity: 0.16;
-            }
-            .svg-dt .dt-rib-red {
-              fill: ${colors["--accent"]};
-              fill-opacity: 0.22;
-            }
-            .svg-dt .dt-rib-cross-down {
-              fill: ${colors["--accent"]};
-              fill-opacity: 0.3;
-              stroke: ${colors["--accent"]};
-              stroke-width: 0.8;
-              stroke-opacity: 0.5;
-            }
-            .svg-dt .dt-rib-cross-up {
-              fill: ${colors["--accent"]};
-              fill-opacity: 0.34;
-              stroke: ${colors["--accent"]};
-              stroke-width: 1.4;
-              stroke-dasharray: 6 4;
-            }
-            .svg-dt .dt-rib-ochre {
-              fill: ${colors["--b-ochre"]};
-              fill-opacity: 0.24;
-            }
-            .svg-dt .dt-rib-ochre-soft {
-              fill: ${colors["--b-ochre"]};
-              fill-opacity: 0.18;
-            }
-            .svg-dt .dt-rib-blue {
-              fill: ${colors["--b-blue"]};
-              fill-opacity: 0.2;
-            }
-            .svg-dt .dt-rib-blue-accent {
-              fill: ${colors["--b-blue"]};
-              fill-opacity: 0.34;
-            }
-            .svg-dt .dt-rib-yellow {
-              fill: ${colors["--b-yellow"]};
-              fill-opacity: 0.36;
-            }
-          `}</style>
-
-          {/* Structural Swiss rules */}
           <DiagramRules divider={800} strong />
-
-          {/* Header */}
-          <text x="28" y="44" className="dt-eyebrow">
-            KAM TEČOU DANĚ: DNES VS. DVĚ POHLEDNICE
+          <text x="28" y="44" {...stylex.props(svgText.eyebrow, svgTone.blue)}>
+            KAM TEČOU DANĚ
           </text>
-          <text x="1572" y="44" textAnchor="end" className="dt-tag">
-            {mode === "transition"
-              ? "ČR 2026 · PŘECHOD S DŮCHODOVOU DANÍ · MLD. KČ"
-              : "ČR 2026 · CÍLOVÝ STAV BEZ DŮCHODOVÉ DANĚ · MLD. KČ"}
+          <text
+            x="1572"
+            y="44"
+            textAnchor="end"
+            {...stylex.props(svgText.data)}
+          >
+            MODEL 2026 · MILIARDY KČ ZA ROK
           </text>
-
-          {/* LEFT PANEL: DNES 2026 */}
-          <text x="28" y="94" className="dt-panel-title-red">
-            Dnes (2026)
-          </text>
-          <text x="772" y="94" textAnchor="end" className="dt-panel-val-red">
-            {fmtMld(leftData.totalMld)} mld. Kč
-          </text>
-          <text x="28" y="120" className="dt-col-head">
-            ODKUD TEČOU (6 ZDROJŮ)
-          </text>
-          <text x="772" y="120" textAnchor="end" className="dt-col-head">
-            KAM JDOU (3 ÚČELY)
-          </text>
-
-          {/* Left ribbons (draw muted/ochre/red first, crossing ribbons on top) */}
-          <g>
-            {leftData.links
-              .filter(
-                (l) =>
-                  l.ribbonClass !== "dt-rib-cross-up" &&
-                  l.ribbonClass !== "dt-rib-cross-down",
-              )
-              .map((link) => (
-                <path
-                  key={link.id}
-                  d={buildRibbonPath(link)}
-                  className={link.ribbonClass}
-                />
-              ))}
-            {leftData.links
-              .filter(
-                (l) =>
-                  l.ribbonClass === "dt-rib-cross-down" ||
-                  l.ribbonClass === "dt-rib-cross-up",
-              )
-              .map((link) => (
-                <path
-                  key={link.id}
-                  d={buildRibbonPath(link)}
-                  className={link.ribbonClass}
-                />
-              ))}
-          </g>
-
-          {/* Left source bars & labels */}
-          <g>
-            {leftData.sources.map((node) => {
-              const cy = r1(node.y + node.h / 2 + 6.5);
-              return (
-                <g key={node.id}>
-                  <rect
-                    x={L_SRC_X}
-                    y={node.y}
-                    width={BAR_W}
-                    height={node.h}
-                    className={node.barClass}
-                  />
-                  <text x="28" y={cy} className="dt-src-label">
-                    {node.label}
-                  </text>
-                  <text
-                    x={L_SRC_X - 10}
-                    y={cy}
-                    textAnchor="end"
-                    className="dt-src-val"
-                  >
-                    {fmtMld(node.value)}
-                  </text>
-                </g>
-              );
-            })}
-          </g>
-
-          {/* Left destination bars & labels */}
-          <g>
-            {leftData.dests.map((node) => {
-              const midY = node.y + node.h / 2;
-              return (
-                <g key={node.id}>
-                  <rect
-                    x={L_DST_X}
-                    y={node.y}
-                    width={BAR_W}
-                    height={node.h}
-                    className={node.barClass}
-                  />
-                  <text
-                    x={L_DST_X + BAR_W + 12}
-                    y={r1(midY - 4)}
-                    className="dt-dst-label"
-                  >
-                    {node.label}
-                  </text>
-                  <text
-                    x="772"
-                    y={r1(midY - 4)}
-                    textAnchor="end"
-                    className="dt-dst-val"
-                  >
-                    {fmtMld(node.value)}
-                  </text>
-                  {node.sub && (
-                    <text
-                      x={L_DST_X + BAR_W + 12}
-                      y={r1(midY + 20)}
-                      className="dt-dst-sub"
-                    >
-                      {node.sub}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
-          </g>
-
-          {/* Left footnote */}
-          <text x="28" y="588" className="dt-foot">
-            <tspan className="dt-foot-accent">Křížení:</tspan>
-            {` ${fmtMld(leftData.socialToStateMld)} mld. ze soc. odvodů do státu ↔ ${fmtMld(leftData.zpStateMld)} mld. z daní do zdravotnictví`}
-          </text>
-          <text x="28" y="612" className="dt-foot">
-            (z toho {fmtMld(SOCIAL_NON_OLD_AGE_BENEFITS_MLD)} mld.: invalidní a
-            pozůstalostní důchody, nemocenská, nezaměstnanost)
-          </text>
-
-          {/* RIGHT PANEL: DVĚ POHLEDNICE */}
-          <text x="828" y="94" className="dt-panel-title-blue">
-            {mode === "transition"
-              ? "Dvě pohlednice · přechod"
-              : "Dvě pohlednice · cílový stav"}
-          </text>
-          <text x="1572" y="94" textAnchor="end" className="dt-panel-val-blue">
-            ~{fmtMld(rightData.totalMld)} mld. Kč
-          </text>
-          <text x="828" y="120" className="dt-col-head">
-            {mode === "transition" ? "3 ODDĚLENÉ VRSTVY" : "2 ODDĚLENÉ VRSTVY"}
-          </text>
-          <text x="1572" y="120" textAnchor="end" className="dt-col-head">
-            {mode === "transition" ? "STEJNÉ 3 ÚČELY" : "2 ÚČELY Z DANÍ"}
-          </text>
-
-          {/* Right ribbons (zero crossings) */}
-          <g>
-            {rightData.links.map((link) => (
-              <path
-                key={link.id}
-                d={buildRibbonPath(link)}
-                className={link.ribbonClass}
-              />
-            ))}
-          </g>
-
-          {/* Right source bars & labels */}
-          <g>
-            {rightData.sources.map((node) => {
-              const hasSub = Boolean(node.sub) && node.h >= 58;
-              const midY = node.y + node.h / 2;
-              const labelY = hasSub ? r1(midY - 3) : r1(midY + 6.5);
-              return (
-                <g key={node.id}>
-                  <rect
-                    x={R_SRC_X}
-                    y={node.y}
-                    width={BAR_W}
-                    height={node.h}
-                    className={node.barClass}
-                  />
-                  <text x="828" y={labelY} className="dt-src-label">
-                    {node.label}
-                  </text>
-                  <text
-                    x={R_SRC_X - 10}
-                    y={labelY}
-                    textAnchor="end"
-                    className="dt-src-val"
-                  >
-                    {fmtMld(node.value)}
-                  </text>
-                  {hasSub && (
-                    <text x="828" y={r1(midY + 21)} className="dt-src-sub">
-                      {node.sub}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
-          </g>
-
-          {/* Right destination bars & labels */}
-          <g>
-            {rightData.dests.map((node) => {
-              const midY = node.y + node.h / 2;
-              return (
-                <g key={node.id}>
-                  <rect
-                    x={R_DST_X}
-                    y={node.y}
-                    width={BAR_W}
-                    height={node.h}
-                    className={node.barClass}
-                  />
-                  <text
-                    x={R_DST_X + BAR_W + 12}
-                    y={r1(midY - 4)}
-                    className="dt-dst-label"
-                  >
-                    {node.label}
-                  </text>
-                  <text
-                    x="1572"
-                    y={r1(midY - 4)}
-                    textAnchor="end"
-                    className="dt-dst-val"
-                  >
-                    {fmtMld(node.value)}
-                  </text>
-                  {node.sub && (
-                    <text
-                      x={R_DST_X + BAR_W + 12}
-                      y={r1(midY + 20)}
-                      className="dt-dst-sub"
-                    >
-                      {node.sub}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
-          </g>
-
-          {/* Steady-state vanished pension tax slot */}
-          {mode === "steady" && (
-            <g>
-              <rect
-                x="828"
-                y="486"
-                width="744"
-                height="82"
-                className="dt-zero-box"
-              />
-              <text x="848" y="519" className="dt-zero-title">
-                DŮCHODOVÁ DAŇ 0 % · VÝBĚR −{fmtMld(rightData.savedMld)} MLD. KČ
-              </text>
-              <text x="848" y="549" className="dt-zero-sub">
-                Zůstává lidem na vlastní úspory · v rozpočtu orientačně{" "}
-                {MACRO_2026.steadyStateSeniorSafetyNetMld} mld. na záchrannou
-                síť
-              </text>
-            </g>
-          )}
-
-          {/* Right footnote */}
-          <text x="828" y="606" className="dt-foot">
-            {mode === "transition" ? (
-              <>
-                <tspan className="dt-foot-blue">Bez skrytého křížení:</tspan>
-                {` ${fmtMld(rightData.consMld)}–${fmtMld(rightData.hrMld)} mld. · zdravotnictví nepracujících platí stát viditelně`}
-              </>
-            ) : (
-              <>
-                <tspan className="dt-foot-blue">Bez důchodové daně:</tspan>
-                {` práce nad X i zisky firem ${rightData.yPct} % · ${fmtMld(rightData.consMld)}–${fmtMld(rightData.hrMld)} mld. (horní odhad)`}
-              </>
-            )}
-          </text>
+          <Panel />
+          <Panel mode={mode} />
         </svg>
-      </div>
-
+      </DiagramFrame>
       <div {...stylex.props(text.srOnly)} aria-live="polite">
-        {mode === "transition"
-          ? `Aktivní režim: Přechod. Celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard, Starobní důchody na život ${fmtMld(rightData.pensionsNetLivingMld)} miliard.`
-          : `Aktivní režim: Cílový stav bez důchodové daně (daň Y ${rightData.yPct} %). Horní odhad celkem přibližně ${fmtMld(rightData.totalMld)} miliard korun (rozptyl ${fmtMld(rightData.consMld)} až ${fmtMld(rightData.hrMld)} miliard): Ostatní stát ${fmtMld(rightData.stateCoreMld)} miliard včetně orientačních ${MACRO_2026.steadyStateSeniorSafetyNetMld} miliard na záchrannou síť, Zdravotnictví ${fmtMld(rightData.healthTotalMld)} miliard (z toho ${fmtMld(rightData.directZpMld)} miliard přímá platba domácností jako horní odhad), důchodová daň 0 procent (celkový výběr klesá o ${fmtMld(rightData.savedMld)} miliard).`}
+        {reformDescription}
       </div>
-
-      <DiagramNotes descId={descId} description={description} />
+      <DiagramNotes
+        descId={descId}
+        description={`${todayDescription} ${reformDescription}`}
+      />
     </figure>
   );
-};
+}

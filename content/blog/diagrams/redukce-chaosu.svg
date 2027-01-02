@@ -1,166 +1,5 @@
 <svg class="svg-c" viewBox="0 0 1600 640" role="img" aria-label="Redukce složitosti na kostru: od 224 stran ke dvěma pohlednicím a čtyřem konstantám" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .svg-c {
-      font-family: var(--font-sans);
-      color: var(--ink);
-    }
-    .svg-c text {
-      font-family: var(--font-sans);
-      fill: var(--ink);
-    }
-    .svg-c .c-eyebrow-muted {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-eyebrow-accent {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      fill: var(--accent);
-    }
-    .svg-c .c-p1-title {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .svg-c .c-p1-sub {
-      font-size: 20px;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-p2-title {
-      font-family: var(--font-mono);
-      font-size: 34px;
-      font-weight: 700;
-    }
-    .svg-c .c-p2-sub {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 500;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-p3-head {
-      font-family: var(--font-mono);
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      fill: var(--ink-faint);
-    }
-    .svg-c .c-p3-val {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 700;
-    }
-    .svg-c .c-p4-title {
-      font-size: 24px;
-      font-weight: 700;
-    }
-    .svg-c .c-p4-sub {
-      font-family: var(--font-mono);
-      font-size: 19px;
-      font-weight: 500;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-p5-title {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-    }
-    .svg-c .c-p5-sub {
-      font-size: 20px;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-dort {
-      font-size: 25px;
-      font-style: italic;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-card-tag {
-      font-family: var(--font-mono);
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      fill: var(--ink-faint);
-    }
-    .svg-c .c-card-title {
-      font-size: 23px;
-      font-weight: 700;
-    }
-    .svg-c .c-card-hero {
-      font-family: var(--font-mono);
-      font-size: 48px;
-      font-weight: 700;
-    }
-    .svg-c .c-card-hero-accent {
-      font-family: var(--font-mono);
-      font-size: 48px;
-      font-weight: 700;
-      fill: var(--accent);
-    }
-    .svg-c .c-card-dot {
-      font-size: 30px;
-      font-weight: 400;
-      fill: var(--ink-faint);
-    }
-    .svg-c .c-card-pct {
-      font-size: 42px;
-      fill: var(--accent);
-    }
-    .svg-c .c-card-formula {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 500;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-mod-head-blue {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      fill: var(--b-blue);
-    }
-    .svg-c .c-mod-head-accent {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      fill: var(--accent);
-    }
-    .svg-c .c-mod-range {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      fill: var(--ink-faint);
-    }
-    .svg-c .c-mod-key {
-      font-family: var(--font-mono);
-      font-size: 21px;
-      font-weight: 700;
-    }
-    .svg-c .c-mod-val {
-      font-size: 21px;
-      font-weight: 500;
-      fill: var(--ink-muted);
-    }
-    .svg-c .c-quote {
-      font-size: 27px;
-      font-style: italic;
-      fill: var(--accent);
-    }
-    .svg-c .c-author {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 500;
-      fill: var(--ink-faint);
-    }
-    .svg-c .c-blue {
-      fill: var(--b-blue);
-    }
-    .svg-c .c-accent {
-      fill: var(--accent);
-    }
     .svg-c .c-grid-lines {
       stroke: var(--accent);
       stroke-opacity: 0.18;
@@ -309,12 +148,12 @@
       <path d="M 358,434 L 384,434" />
     </g>
 
-    <!-- PLATE 2: 224 KB ruční CSS -->
+    <!-- PLATE 2: illustrative CSS size -->
     <g>
-      <rect x="358" y="148" width="228" height="94" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
-      <rect x="364" y="154" width="216" height="82" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="5 3" />
-      <text x="396" y="196" class="c-p2-title">224 KB</text>
-      <text x="396" y="226" class="c-p2-sub">ruční CSS</text>
+      <rect x="358" y="144" width="248" height="102" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+      <rect x="364" y="150" width="236" height="90" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="5 3" />
+      <text x="396" y="190" data-role="metric">224 KB</text>
+      <text x="396" y="231" data-role="label" data-tone="muted">CSS (nadsázka)</text>
     </g>
 
     <!-- PLATE 1: 224 stran (Hero front-most stack with 3 offset page-edges) -->
@@ -323,14 +162,14 @@
       <rect x="61" y="105" width="310" height="106" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />
       <rect x="52" y="96" width="310" height="106" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2" />
       <rect x="52" y="96" width="6" height="106" fill="var(--ink)" />
-      <text x="76" y="146" class="c-p1-title">224 stran</text>
-      <text x="76" y="182" class="c-p1-sub">výjimky · slevy · stropy</text>
+      <text x="76" y="144" data-role="title" data-step="1">224 stran</text>
+      <text x="76" y="186" data-role="label" data-tone="muted">výjimky · slevy · stropy</text>
     </g>
 
     <!-- PLATE 3: Stepped Thresholds & Hardcoded Pixel Breakpoints (640 / 768 / 1024 px) -->
     <g>
       <rect x="52" y="252" width="388" height="110" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.5" />
-      <text x="72" y="280" class="c-p3-head">PRAHY A ZLOMY</text>
+      <text x="72" y="280" data-role="eyebrow" data-tone="faint">Prahy a zlomy</text>
 
       <!-- Jagged stepped staircase path showing arbitrary cliffs -->
       <polyline points="72,346 158,346 158,326 272,326 272,306 418,306" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" />
@@ -340,32 +179,32 @@
       <rect x="268" y="302" width="8" height="8" fill="var(--accent)" />
 
       <!-- Crisp breakpoint labels -->
-      <text x="74" y="334" class="c-p3-val">640</text>
-      <text x="174" y="315" class="c-p3-val">768</text>
-      <text x="288" y="295" class="c-p3-val">1024 px</text>
+      <text x="74" y="334" data-role="data" data-emphasis="strong" data-tone="ink">640</text>
+      <text x="174" y="315" data-role="data" data-emphasis="strong" data-tone="ink">768</text>
+      <text x="288" y="295" data-role="data" data-emphasis="strong" data-tone="ink">1024 px</text>
     </g>
 
-    <!-- PLATE 4: Daňová pásma (widened to w=306 aligned at x=52 for clean mono margin) -->
+    <!-- PLATE 4: Daňové prahy -->
     <g>
       <rect x="52" y="388" width="306" height="96" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.5" />
       <rect x="52" y="388" width="306" height="4" fill="var(--border-strong)" />
-      <text x="74" y="429" class="c-p4-title">daňová pásma</text>
-      <text x="74" y="463" class="c-p4-sub">1,5 mil. · 2 mil. Kč</text>
+      <text x="74" y="426" data-role="head">daňové prahy</text>
+      <text x="74" y="463" data-role="data">1,5 mil. · 2 mil. Kč</text>
     </g>
 
-    <!-- PLATE 5: + záplaty (widened to w=212 for comfortable 20 px Sans padding) -->
+    <!-- PLATE 5: + záplaty -->
     <g>
       <rect x="386" y="376" width="212" height="88" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="7 4" />
-      <text x="406" y="416" class="c-p5-title">+ záplaty</text>
-      <text x="406" y="448" class="c-p5-sub">odpisy · paušály</text>
+      <text x="406" y="412" data-role="head">+ záplaty</text>
+      <text x="406" y="450" data-role="label" data-tone="muted">odpisy · paušály</text>
     </g>
 
     <!-- Top left header -->
-    <text x="52" y="64" class="c-eyebrow-muted">01 · PŘIDÁVÁNÍ</text>
+    <text x="52" y="64" data-role="eyebrow" data-tone="muted">01 · Přidávání</text>
 
     <!-- Bottom left caption mirroring Saint-Exupéry -->
     <line x1="52" y1="544" x2="460" y2="544" stroke="var(--border-strong)" stroke-width="1" />
-    <text x="52" y="576" class="c-dort">„dort pejska a kočičky“</text>
+    <text x="52" y="576" data-role="point" data-italic="true" data-tone="muted">„dort pejska a kočičky“</text>
 
     <!-- Soft red sculptural kerf glow just left of the blade -->
     <polygon points="738,0 768,0 672,640 642,640" fill="url(#c-cut-kerf)" />
@@ -387,50 +226,44 @@
   <!-- ACT III: PURE INDESTRUCTIBLE SKELETON ON 1rlh GRID (RIGHT) -->
   <g>
     <!-- Top right eyebrow – snapped to baseline y = 64 (2rlh) -->
-    <text x="832" y="64" class="c-eyebrow-accent">02 · KOSTRA</text>
+    <text x="832" y="64" data-role="eyebrow" data-tone="accent">02 · Kostra</text>
 
     <!-- ROW 1 (y = 128..320, height = 6rlh): 2 CLEAN POSTCARDS + STAR -->
 
-    <!-- POSTCARD 1: Člověk (X, Y %) – x: 832..1072, y: 128..320 -->
+    <!-- POSTCARD 1: Člověk (Y %) – x: 832..1078, y: 128..320 -->
     <g>
-      <rect x="832" y="128" width="240" height="192" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
-      <rect x="832" y="128" width="240" height="4" fill="var(--b-blue)" />
+      <rect x="832" y="128" width="246" height="192" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
+      <rect x="832" y="128" width="246" height="4" fill="var(--b-blue)" />
       <!-- Minimal geometric postcard stamp mark -->
-      <rect x="1032" y="144" width="24" height="28" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
-      <line x1="1037" y1="158" x2="1051" y2="158" stroke="var(--border-strong)" stroke-width="1" />
-      <circle cx="1044" cy="152" r="2" fill="var(--b-blue)" />
+      <rect x="1046" y="144" width="20" height="28" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
+      <line x1="1050" y1="158" x2="1062" y2="158" stroke="var(--border-strong)" stroke-width="1" />
+      <circle cx="1056" cy="152" r="2" fill="var(--b-blue)" />
 
-      <!-- Snapped strictly to 1rlh baselines: 160, 192, 256, 288 -->
-      <text x="852" y="160" class="c-card-tag">POHLEDNICE 1</text>
-      <text x="852" y="192" class="c-card-title">Člověk</text>
+      <text x="846" y="160" data-role="eyebrow" data-tone="faint">Pohlednice 1</text>
+      <text x="846" y="200" data-role="head">Člověk</text>
 
-      <!-- Hero visible parameters X and Y % -->
-      <text x="852" y="254" class="c-card-hero">
-        <tspan class="c-blue">X</tspan><tspan class="c-card-dot" dx="12" dy="-4">·</tspan><tspan class="c-accent" dx="12" dy="4">Y</tspan><tspan class="c-card-pct" dx="8">%</tspan>
-      </text>
+      <text x="846" y="254" data-role="metric" data-step="1" data-tone="blue">Y %</text>
 
-      <line x1="852" y1="265" x2="1052" y2="265" stroke="var(--border)" stroke-width="1" />
-      <text x="852" y="291" class="c-card-formula">mzda − X</text>
+      <line x1="846" y1="269" x2="1064" y2="269" stroke="var(--border)" stroke-width="1" />
+      <text x="846" y="297" data-role="label" data-tone="muted">ze mzdy nad <tspan data-mono="true" data-emphasis="strong" data-tone="ink">X</tspan></text>
     </g>
 
-    <!-- POSTCARD 2: Podnikání (Y %) – x: 1096..1336, y: 128..320 -->
+    <!-- POSTCARD 2: Podnikání (Y %) – x: 1096..1342, y: 128..320 -->
     <g>
-      <rect x="1096" y="128" width="240" height="192" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
-      <rect x="1096" y="128" width="240" height="4" fill="var(--accent)" />
+      <rect x="1096" y="128" width="246" height="192" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
+      <rect x="1096" y="128" width="246" height="4" fill="var(--b-blue)" />
       <!-- Minimal geometric postcard stamp mark -->
-      <rect x="1296" y="144" width="24" height="28" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
-      <line x1="1301" y1="158" x2="1315" y2="158" stroke="var(--border-strong)" stroke-width="1" />
-      <circle cx="1308" cy="152" r="2" fill="var(--accent)" />
+      <rect x="1310" y="144" width="20" height="28" fill="none" stroke="var(--border-strong)" stroke-width="1.2" />
+      <line x1="1314" y1="158" x2="1326" y2="158" stroke="var(--border-strong)" stroke-width="1" />
+      <circle cx="1320" cy="152" r="2" fill="var(--b-blue)" />
 
-      <!-- Snapped strictly to 1rlh baselines: 160, 192, 256, 288 -->
-      <text x="1116" y="160" class="c-card-tag">POHLEDNICE 2</text>
-      <text x="1116" y="192" class="c-card-title">Podnikání</text>
+      <text x="1110" y="160" data-role="eyebrow" data-tone="faint">Pohlednice 2</text>
+      <text x="1110" y="200" data-role="head">Podnikání</text>
 
-      <!-- Hero single flat rate Y % -->
-      <text x="1116" y="254" class="c-card-hero-accent">Y<tspan class="c-card-pct" dx="8">%</tspan></text>
+      <text x="1110" y="254" data-role="metric" data-step="1" data-tone="blue">Y %</text>
 
-      <line x1="1116" y1="265" x2="1316" y2="265" stroke="var(--border)" stroke-width="1" />
-      <text x="1116" y="291" class="c-card-formula">tržby − náklady</text>
+      <line x1="1110" y1="269" x2="1328" y2="269" stroke="var(--border)" stroke-width="1" />
+      <text x="1110" y="297" data-role="label" data-tone="muted">z cash flow</text>
     </g>
 
     <!-- GEOMETRIC STAR / DOT OF PERFECTION (Malý princ / Bauhaus) -->
@@ -456,35 +289,35 @@
       <circle cx="1497" cy="179" r="4" fill="var(--b-blue)" />
     </g>
 
-    <!-- ROW 2 (y = 384..480, height = 3rlh): 4 CONSTANTS + 1 UNIT -->
+    <!-- ROW 2 (y = 352..480, height = 4rlh): 4 CONSTANTS + 1 UNIT -->
 
-    <!-- MODULE A: 4 konstanty (base, ratio) – x: 832..1264, y: 384..480 -->
+    <!-- MODULE A: 4 konstanty (base, ratio) – x: 832..1296, y: 352..480 -->
     <g>
-      <line x1="832" y1="384" x2="1264" y2="384" stroke="var(--b-blue)" stroke-width="2.5" />
-      <line x1="832" y1="480" x2="1264" y2="480" stroke="var(--border-strong)" stroke-width="1" />
+      <line x1="832" y1="352" x2="1296" y2="352" stroke="var(--b-blue)" stroke-width="2.5" />
+      <line x1="832" y1="480" x2="1296" y2="480" stroke="var(--border-strong)" stroke-width="1" />
 
-      <!-- Snapped strictly to baselines y = 416 (13rlh) and y = 448 (14rlh) -->
-      <text x="832" y="416" class="c-mod-head-blue">4 KONSTANTY</text>
-      <text x="1264" y="416" text-anchor="end" class="c-mod-range">320–1152 px</text>
+      <!-- Snapped strictly to baselines y = 384 (12rlh) and y = 448 (14rlh) -->
+      <text x="832" y="384" data-role="eyebrow" data-tone="blue">4 konstanty</text>
+      <text x="1296" y="384" text-anchor="end" data-role="data" data-tone="faint">320–1152 px</text>
 
-      <text x="832" y="448" class="c-mod-key">base<tspan class="c-mod-val" dx="10">18–20 px</tspan></text>
-      <text x="1264" y="448" text-anchor="end" class="c-mod-key">ratio<tspan class="c-mod-val" dx="10">1.15–1.22</tspan></text>
+      <text x="832" y="448" data-role="head" data-mono="true" data-emphasis="strong">base<tspan data-role="data" data-tone="muted" dx="8">18–20 px</tspan></text>
+      <text x="1296" y="448" text-anchor="end" data-role="head" data-mono="true" data-emphasis="strong">ratio<tspan data-role="data" data-tone="muted" dx="8">1.15–1.22</tspan></text>
     </g>
 
-    <!-- MODULE B: 1 jednotka (1rlh) – x: 1296..1536, y: 384..480 -->
+    <!-- MODULE B: 1 jednotka (1rlh) – x: 1340..1572, y: 352..480 -->
     <g>
-      <line x1="1296" y1="384" x2="1536" y2="384" stroke="var(--accent)" stroke-width="2.5" />
-      <line x1="1296" y1="480" x2="1536" y2="480" stroke="var(--border-strong)" stroke-width="1" />
+      <line x1="1340" y1="352" x2="1572" y2="352" stroke="var(--accent)" stroke-width="2.5" />
+      <line x1="1340" y1="480" x2="1572" y2="480" stroke="var(--border-strong)" stroke-width="1" />
 
-      <!-- Snapped strictly to baselines y = 416 (13rlh) and y = 448 (14rlh) -->
-      <text x="1296" y="416" class="c-mod-head-accent">1 JEDNOTKA</text>
-      <text x="1296" y="448" class="c-mod-key">1rlh<tspan class="c-mod-val" dx="10">30–33 px</tspan></text>
+      <!-- Snapped strictly to baselines y = 384 (12rlh) and y = 448 (14rlh) -->
+      <text x="1340" y="384" data-role="eyebrow" data-tone="accent">1 jednotka</text>
+      <text x="1340" y="448" data-role="head" data-mono="true" data-emphasis="strong">1rlh<tspan data-role="data" data-tone="muted" dx="8">30–33 px</tspan></text>
 
       <!-- Live geometric 1rlh caliper (spans y=416 to y=448 = exact 32px = 1rlh) -->
       <g stroke="var(--accent)" stroke-width="1.6">
-        <line x1="1524" y1="416" x2="1524" y2="448" />
-        <line x1="1518" y1="416" x2="1530" y2="416" />
-        <line x1="1518" y1="448" x2="1530" y2="448" />
+        <line x1="1560" y1="416" x2="1560" y2="448" />
+        <line x1="1554" y1="416" x2="1566" y2="416" />
+        <line x1="1554" y1="448" x2="1566" y2="448" />
       </g>
     </g>
 
@@ -492,10 +325,7 @@
     <circle cx="681.6" cy="576" r="4.5" fill="var(--accent)" />
     <line x1="686" y1="576" x2="812" y2="576" stroke="var(--accent)" stroke-width="1.8" />
 
-    <text x="832" y="576" class="c-quote">„…když už není co odebrat.“</text>
-    <text x="1536" y="576" text-anchor="end" class="c-author">Saint-Exupéry · 1939</text>
+    <text x="832" y="576" data-role="title" data-emphasis="normal" data-italic="true" data-tone="accent">„…když už není co odebrat.“</text>
+    <text x="1572" y="576" text-anchor="end" data-role="data" data-tone="faint">Saint-Exupéry · 1939</text>
   </g>
-
-  <!-- Crisp editorial outer frame -->
-  <rect x="0.5" y="0.5" width="1599" height="639" fill="none" stroke="var(--border)" stroke-width="1" />
 </svg>

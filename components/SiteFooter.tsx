@@ -1,9 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { ExternalLink } from "./ExternalLink";
-import { layout, ruled } from "@/styles/layout";
-import { hover } from "@/styles/link";
-import { text } from "@/styles/text";
+import { hover, layout, ruled, text } from "@/styles/design";
 import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 
 /** Moves a line a quarter of a row down without changing its height. */

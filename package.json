@@ -49,11 +49,11 @@
     "typescript": "~7.1.2"
   },
   "browserslist": [
-    "chrome 125",
-    "edge 125",
-    "firefox 121",
-    "safari 17.5",
-    "ios_saf 17.5"
+    "last 2 chrome versions",
+    "last 2 edge versions",
+    "last 1 firefox version",
+    "last 2 safari major versions",
+    "last 2 ios_saf major versions"
   ],
   "packageManager": "pnpm@12.31.0"
 }

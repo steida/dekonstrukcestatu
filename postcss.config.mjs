@@ -1,6 +1,8 @@
 // Turbopack (next.config.mjs) compiles the JS and this plugin collects the CSS,
 // so both must use the same options.
 export const stylexOptions = {
+  // Show style names and source locations in the inspector on next dev only.
+  dev: process.env.NODE_ENV === "development",
   runtimeInjection: false,
   // The default from the next StyleX release on.
   styleResolution: "application-order",

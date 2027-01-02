@@ -5,7 +5,7 @@
 
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
-import { text } from "@/styles/text";
+import { text } from "@/styles/design";
 import { Cz } from "./Cz";
 
 export const DanovaReformaLead: FC = () => (

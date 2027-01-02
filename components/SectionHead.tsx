@@ -1,8 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import { Cz } from "./Cz";
-import { layout } from "@/styles/layout";
-import { text } from "@/styles/text";
+import { layout, text } from "@/styles/design";
 
 /** A small ruled heading above a list, with a note or a link at its end. */
 export const SectionHead: FC<{

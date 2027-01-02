@@ -1,7 +1,8 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
-import { type FC, useMemo, useState } from "react";
+import { type FC, useState } from "react";
+import { DiagramFrame } from "@/components/DiagramFrame";
 import { DiagramNotes } from "@/components/DiagramNotes";
 import { DiagramRules } from "@/components/DiagramRules";
 import {
@@ -16,17 +17,10 @@ import {
   type Proposal,
   r2,
 } from "./progression";
-import {
-  Bead,
-  PercentGrid,
-  plotCss,
-  PlotWash,
-  ZeroFloor,
-} from "./ProgressionPlot";
+import { Bead, PercentGrid, ZeroFloor } from "./ProgressionPlot";
 import { useProgressionCurve } from "./useProgressionCurve";
-import { figure } from "@/styles/figure";
-import { text } from "@/styles/text";
-import { colors, fonts } from "@/styles/tokens.stylex";
+import { figure, svgMod, svgText, svgTone, text } from "@/styles/design";
+import { colors } from "@/styles/tokens.stylex";
 
 interface ProgresePohledniceDiagramProps {
   id: string;
@@ -67,23 +61,6 @@ const SCENARIOS: readonly ScenarioState[] = [
   },
 ];
 
-// Plot geometry (viewBox 1600×640, matching Graf 1 & 2 Bauhaus broadsheet)
-// Monthly labor cost at the marked gross wages of 2026
-const LC_MIN = 29_971.2;
-const LC_AVG = 65_517.8;
-const LC_THRESH_23 = 196_553.5;
-const LC_CAP_SP = 262_071.4;
-const LC_MAX = 1_138_575.3; // 1 mil. CZK gross
-
-const PLOT = createProgressionPlot({
-  y0: 510,
-  maxIncome: LC_MAX,
-  logShift: 50_000,
-  periodsPerYear: 12,
-  incomes: [LC_MIN, LC_AVG, LC_THRESH_23, LC_CAP_SP, 593_575.3],
-});
-const { x0: X0, x1: X1, y0: Y0, yTop: Y_TOP, sx, sy, pctOf } = PLOT;
-
 const AVG_2026 = LAW_2026.avgWageMonthly;
 const THRESH_23 = 3 * AVG_2026; // 146,901
 const CAP_SP = 4 * AVG_2026; // 195,868
@@ -108,20 +85,40 @@ function czWedgeFromGross(gross: number): { lc: number; pct: number } {
   return { lc, pct: (total / lc) * 100 };
 }
 
+// Both the axes and the comparison table follow the same payroll calculation.
+const czMin = czWedgeFromGross(LAW_2026.minWageMonthly);
+const czAvg = czWedgeFromGross(AVG_2026);
+const czThreshold = czWedgeFromGross(THRESH_23);
+const czCap = czWedgeFromGross(CAP_SP);
+const cz1M = czWedgeFromGross(1_000_000);
+const cz0Pct = czWedgeFromGross(0).pct;
+
+const PLOT = createProgressionPlot({
+  y0: 510,
+  maxIncome: cz1M.lc,
+  logShift: 50_000,
+  periodsPerYear: 12,
+  incomes: [czMin.lc, czAvg.lc, czThreshold.lc, czCap.lc],
+});
+const { x0: X0, x1: X1, y0: Y0, yTop: Y_TOP, sx, sy, pctOf } = PLOT;
+
 function buildCzPath(): string {
+  const firstTaxable = SLEVA_M / 0.15;
   const grossSamples = new Set<number>([
     0,
-    17_133.33,
-    22_400,
+    firstTaxable,
+    LAW_2026.minWageMonthly,
     AVG_2026,
     THRESH_23,
     CAP_SP,
     500_000,
     1_000_000,
   ]);
-  for (let i = 1; i <= 110; i++) {
+  // The wedge stays constant up to the end of the personal tax credit.
+  for (let i = 1; i < 110; i++) {
     const t = i / 110;
-    grossSamples.add(Math.exp(t * Math.log(1_000_001)) - 1);
+    const gross = Math.exp(t * Math.log(1_000_001)) - 1;
+    if (gross > firstTaxable) grossSamples.add(gross);
   }
   const sorted = Array.from(grossSamples).toSorted((a, b) => a - b);
   const pts = sorted.map((g) => {
@@ -134,36 +131,44 @@ function buildCzPath(): string {
     .join(" ");
 }
 
-function flipOpacity(drop: number): number {
-  return r2(Math.min(1, Math.max(0, (Math.abs(2 * drop - 1) - 0.25) / 0.55)));
-}
+const czLine = buildCzPath();
 
 const LANDMARKS = [
   {
-    lc: LC_MIN,
+    lc: czMin.lc,
     tick: "30 tis.",
     sub: "min. mzda",
     anchor: "middle" as const,
+    labelDx: -10,
   },
-  { lc: LC_AVG, tick: "65,5 tis.", sub: "průměr", anchor: "middle" as const },
   {
-    lc: LC_THRESH_23,
+    lc: czAvg.lc,
+    tick: "65,5 tis.",
+    sub: "průměr",
+    anchor: "middle" as const,
+    labelDx: 10,
+  },
+  {
+    lc: czThreshold.lc,
     tick: "197 tis.",
     sub: "práh 23 %",
     anchor: "end" as const,
+    labelDx: 0,
   },
   {
-    lc: LC_CAP_SP,
+    lc: czCap.lc,
     tick: "262 tis.",
     sub: "strop SP",
     anchor: "middle" as const,
     accent: true,
+    labelDx: 0,
   },
   {
-    lc: LC_MAX,
+    lc: cz1M.lc,
     tick: "1 139 tis.",
     sub: "1 mil. hrub.",
     anchor: "end" as const,
+    labelDx: 0,
   },
 ] as const;
 
@@ -179,18 +184,15 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
 }) => {
   const descId = `${id}-popis`;
   const panelId = `${id}-panel`;
-  const washId = `${id}-blue-wash`;
 
   const [activeIndex, setActiveIndex] = useState(INITIAL_INDEX);
   const {
     proposal: animParams,
-    geometry: hrGeometry,
+    geometry: proposalLine,
     figureRef,
     beadRef,
     morphTo,
   } = useProgressionCurve(PLOT, SCENARIOS[INITIAL_INDEX], MORPH_MS);
-
-  const czLine = useMemo(() => buildCzPath(), []);
 
   const selectScenario = (index: number) => {
     setActiveIndex(index);
@@ -201,64 +203,46 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
   const active = SCENARIOS[activeIndex];
   const xMonth = animParams.xYear / 12;
   const xPos = sx(xMonth);
-  const yAsym = sy(animParams.yRate);
   const ySro = sy(SRO_PCT);
 
   const liveHeadlineX =
     animParams.xYear < 500
-      ? "X = 0 Kč/rok (rovná)"
+      ? "X = 0 Kč/rok"
       : `X = ${Math.round(animParams.xYear / 1000)} tis. Kč/rok`;
   const liveHeadlineY = `Y = ${fmtPct(animParams.yRate)}`;
 
   const hr0 = pctOf(0, animParams);
-  const hrMin = pctOf(LC_MIN, animParams);
-  const hrAvg = pctOf(LC_AVG, animParams);
-  const hrCap = pctOf(LC_CAP_SP, animParams);
-  const hr1M = pctOf(LC_MAX, animParams);
+  const hrMin = pctOf(czMin.lc, animParams);
+  const hrAvg = pctOf(czAvg.lc, animParams);
+  const hrCap = pctOf(czCap.lc, animParams);
+  const hr1M = pctOf(cz1M.lc, animParams);
 
   // Target scenario values for screen-reader live announcement (1 announcement per switch)
-  const activeMin = pctOf(LC_MIN, active);
-  const activeAvg = pctOf(LC_AVG, active);
-  const active1M = pctOf(LC_MAX, active);
+  const activeMin = pctOf(czMin.lc, active);
+  const activeAvg = pctOf(czAvg.lc, active);
+  const active1M = pctOf(cz1M.lc, active);
 
   const yMin = sy(hrMin);
   const yAvg = sy(hrAvg);
   const yCap = sy(hrCap);
   const y1M = sy(hr1M);
 
-  const cz0Pct = (45.4 / 133.8) * 100;
-  const czAvg = czWedgeFromGross(AVG_2026);
-  const czCap = czWedgeFromGross(CAP_SP);
-  const cz1M = czWedgeFromGross(1_000_000);
-
-  // Smoothly place Blue Min label centered above dot in Žádná & Jako dnes (yMin <= 311), below-right in Velká (yMin ~412)
-  const minDropT = Math.max(0, Math.min(1, (yMin - 318) / 22));
-  const minDrop = minDropT * minDropT * (3 - 2 * minDropT);
-  const minLabelX = r2(sx(LC_MIN) + 48 * minDrop);
-  const minLabelY = r2(yMin - 16 + 44 * minDrop);
-  const minLabelOpacity = flipOpacity(minDrop);
-
-  // Keep Blue Avg label cleanly above-left of the rising blue curve in Velká (centered in Žádná & Jako dnes)
-  const avgLabelX = r2(sx(LC_AVG) - 14 * minDrop);
-  const avgLabelY = r2(Math.min(yAvg, sy(czAvg.pct)) - 18 - 4 * minDrop);
-
-  // Smoothly place Blue Cap label centered above dot in Velká (yCap ~213), cleanly right of the red peak line in Žádná & Jako dnes (yCap >= 264)
-  const capDropT = Math.max(0, Math.min(1, (yCap - 249) / 11));
-  const capDrop = capDropT * capDropT * (3 - 2 * capDropT);
-  const capLabelX = r2(sx(LC_CAP_SP) + 52 * capDrop);
-  const capLabelY = r2(yCap - 16 + 44 * capDrop);
-  const capLabelOpacity = flipOpacity(capDrop);
-
-  // Fade out 1M blue label only at X = 0 (where MEZNÍ SAZBA Y = 42,2 % already sits right above the dot)
-  const hr1MOpacity = r2(Math.max(0, Math.min(1, animParams.xYear / 25_000)));
+  // Both curves rise towards the cap. End each label to the left of its
+  // point and clear the higher curve, even while the two rates cross.
+  const minBelow = yMin > ySro;
+  const minLabelY = minBelow
+    ? r2(yMin + 33)
+    : r2(Math.min(yMin, sy(czMin.pct)) - 18);
+  const avgLabelY = r2(Math.min(yAvg, sy(czAvg.pct)) - 18);
+  const capLabelY = r2(Math.min(yCap, sy(czCap.pct)) - 18);
   const zeroSpan = r2(xPos - X0);
 
   const tableRows = [
-    { label: "Od 1. koruny", hr: fmtPct(hr0), today: "33,9 %" },
-    { label: "Min. mzda", hr: fmtPct(hrMin), today: "36,6 %" },
-    { label: "Průměrná mzda", hr: fmtPct(hrAvg), today: "41,2 %" },
-    { label: "Strop sociálních odvodů", hr: fmtPct(hrCap), today: "45,7 %" },
-    { label: "1 mil. hrubého", hr: fmtPct(hr1M), today: "36,3 %" },
+    { label: "Od 1. koruny", hr: fmtPct(hr0), today: fmtPct(cz0Pct) },
+    { label: "Min. mzda", hr: fmtPct(hrMin), today: fmtPct(czMin.pct) },
+    { label: "Průměrná mzda", hr: fmtPct(hrAvg), today: fmtPct(czAvg.pct) },
+    { label: "Strop soc. odvodů", hr: fmtPct(hrCap), today: fmtPct(czCap.pct) },
+    { label: "1 mil. hrubého", hr: fmtPct(hr1M), today: fmtPct(cz1M.pct) },
   ] as const;
 
   return (
@@ -278,105 +262,35 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
         onSelect={selectScenario}
       />
 
-      <div
+      <DiagramFrame
         id={panelId}
         role="tabpanel"
         aria-labelledby={getDiagramTabId(id, active)}
-        data-grid="figure__frame"
-        {...stylex.props(figure.frame)}
       >
         <svg
-          className={`svg-plot svg-p1 ${stylex.props(figure.svg).className}`}
+          {...stylex.props(figure.svg)}
           viewBox="0 0 1600 640"
           role="img"
           aria-label="Dvě pohlednice (X, Y procent) oproti dnešnímu Česku při stejném celkovém výběru přímých daní a odvodů bez DPH v roce 2026"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <style>{`${plotCss}
-            .svg-p1 .p1-legend {
-              font-size: 20px;
-              font-weight: 700;
-            }
-            .svg-p1 .p1-legend-blue {
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-p1 .p1-legend-red {
-              fill: ${colors["--accent"]};
-            }
-            .svg-p1 .p1-legend-ochre {
-              fill: ${colors["--b-ochre-ink"]};
-            }
-            .svg-p1 .p1-tick-accent {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--accent"]};
-            }
-            .svg-p1 .p1-tick-sub {
-              font-size: 18px;
-              fill: ${colors["--ink-faint"]};
-            }
-            .svg-p1 .p1-red-val {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--accent"]};
-            }
-            .svg-p1 .p1-sro-val {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--b-ochre-ink"]};
-            }
-            .svg-p1 .p1-card-title-y {
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-p1 .p1-table-head-red {
-              fill: ${colors["--accent"]};
-            }
-            .svg-p1 .p1-table-label {
-              font-size: 20px;
-              fill: ${colors["--ink"]};
-            }
-            .svg-p1 .p1-table-sro-label {
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--b-ochre-ink"]};
-            }
-            .svg-p1 .p1-table-rate {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-p1 .p1-table-today {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 600;
-              fill: ${colors["--accent"]};
-            }
-            .svg-p1 .p1-table-sro-today {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--b-ochre-ink"]};
-            }
-          `}</style>
-
-          <PlotWash id={washId} />
-
           {/* Structural Swiss rules */}
           <DiagramRules divider={1086} />
 
           {/* Header */}
-          <text x="28" y="44" className="plot-eyebrow">
+          <text x="28" y="44" {...stylex.props(svgText.eyebrow, svgTone.blue)}>
             DVĚ POHLEDNICE (X, Y %) VS. DNEŠNÍ ČESKO
           </text>
-          <text x="1572" y="44" textAnchor="end" className="plot-tag">
+          <text
+            x="1572"
+            y="44"
+            textAnchor="end"
+            {...stylex.props(svgText.data)}
+          >
             STEJNÝ VÝBĚR JAKO DNES · BEZ DPH · 2026
           </text>
 
-          {/* Chart Legend strip (IBM Plex Sans, 20 px) */}
+          {/* Chart Legend strip */}
           <g>
             <line
               x1="118"
@@ -386,7 +300,11 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               stroke={colors["--b-blue"]}
               strokeWidth="4.5"
             />
-            <text x="160" y="99" className="p1-legend p1-legend-blue">
+            <text
+              x="160"
+              y="99"
+              {...stylex.props(svgText.label, svgMod.strong, svgTone.blue)}
+            >
               Dvě pohlednice
             </text>
 
@@ -398,20 +316,27 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               stroke={colors["--accent"]}
               strokeWidth="4"
             />
-            <text x="386" y="99" className="p1-legend p1-legend-red">
+            <text
+              x="386"
+              y="99"
+              {...stylex.props(svgText.label, svgMod.strong, svgTone.accent)}
+            >
               Bezdětný zaměstnanec dnes
             </text>
 
             <line
-              x1="686"
+              x1="712"
               y1="93"
-              x2="718"
+              x2="744"
               y2="93"
               stroke={colors["--b-ochre"]}
-              strokeWidth="2.8"
-              strokeDasharray="7 4"
+              strokeWidth="3"
             />
-            <text x="728" y="99" className="p1-legend p1-legend-ochre">
+            <text
+              x="754"
+              y="99"
+              {...stylex.props(svgText.label, svgMod.strong, svgTone.ochre)}
+            >
               Majitel firmy dnes
             </text>
           </g>
@@ -428,7 +353,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               stroke={colors["--ink"]}
               strokeWidth="1.5"
             />
-            <text x={X0} y="542" textAnchor="middle" className="plot-tick">
+            <text x={X0} y="540" {...stylex.props(svgText.data)}>
               0
             </text>
 
@@ -446,20 +371,22 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                     strokeWidth="1.5"
                   />
                   <text
-                    x={x}
-                    y="542"
+                    x={x + lm.labelDx}
+                    y="540"
                     textAnchor={lm.anchor}
-                    className={isAccent ? "p1-tick-accent" : "plot-tick"}
+                    {...stylex.props(
+                      svgText.data,
+                      isAccent && [svgMod.bold, svgTone.accent],
+                    )}
                   >
                     {lm.tick}
-                  </text>
-                  <text
-                    x={x}
-                    y="570"
-                    textAnchor={lm.anchor}
-                    className="p1-tick-sub"
-                  >
-                    {lm.sub}
+                    <tspan
+                      x={x + lm.labelDx}
+                      dy="1.35em"
+                      {...stylex.props(svgText.label, svgTone.faint)}
+                    >
+                      {lm.sub}
+                    </tspan>
                   </text>
                 </g>
               );
@@ -478,7 +405,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               y="319"
               textAnchor="middle"
               transform="rotate(-90 30 319)"
-              className="plot-axis-label"
+              {...stylex.props(svgText.eyebrow)}
             >
               STÁT BERE Z PŘÍJMU (%)
             </text>
@@ -486,27 +413,47 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               x="587"
               y="606"
               textAnchor="middle"
-              className="plot-axis-label"
+              {...stylex.props(svgText.eyebrow)}
             >
-              MĚSÍČNÍ CENA PRÁCE / ZISK (KČ)
+              MĚSÍČNÍ CENA PRÁCE / ZISK (KČ) · POSUNUTÁ LOGARITMICKÁ OSA
             </text>
           </g>
 
           {/* Yellow zero-tax floor highlight (0..X) */}
           <ZeroFloor plot={PLOT} width={zeroSpan} />
 
-          {/* Asymptote marginal rate label Y */}
+          {/* Keep the label above every scenario and its leader behind the curves. */}
+          <path
+            d={`M ${X0},${sy(cz0Pct)} V 167 H 132`}
+            fill="none"
+            stroke={colors["--accent"]}
+            strokeWidth="1.6"
+          />
+          <circle
+            cx={X0}
+            cy={sy(cz0Pct)}
+            r="5.5"
+            fill={colors["--accent"]}
+            stroke={colors["--surface-elevated"]}
+            strokeWidth="2"
+          />
+          <rect
+            x="132"
+            y="146"
+            width="108"
+            height="42"
+            fill={colors["--surface-elevated"]}
+            stroke={colors["--accent"]}
+            strokeWidth="1.8"
+          />
           <text
-            x={X1}
-            y={r2(yAsym - 16)}
-            textAnchor="end"
-            className="plot-val plot-halo"
+            x="186"
+            y="174"
+            textAnchor="middle"
+            {...stylex.props(svgText.data, svgMod.bold, svgTone.accent)}
           >
-            Y = {fmtPct(animParams.yRate)}
+            {fmtPct(cz0Pct)}
           </text>
-
-          {/* Area wash under Two Postcards hyperbola */}
-          <path d={hrGeometry.area} fill={`url(#${washId})`} />
 
           {/* Reference benchmark: s. r. o. owner today (32.85 %) */}
           <line
@@ -515,15 +462,18 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             x2={X1}
             y2={ySro}
             stroke={colors["--b-ochre"]}
-            strokeWidth="2.6"
-            strokeDasharray="8 5"
-            strokeOpacity="0.92"
+            strokeWidth="3"
           />
           <text
             x={X1 - 8}
-            y={r2(ySro + 26)}
+            y={r2(ySro + 33)}
             textAnchor="end"
-            className="p1-sro-val plot-halo"
+            {...stylex.props(
+              svgText.data,
+              svgMod.bold,
+              svgTone.ochre,
+              svgMod.halo,
+            )}
           >
             firma 32,85 %
           </text>
@@ -539,40 +489,12 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
 
           {/* Two Postcards smooth hyperbola (Bauhaus blue) */}
           <path
-            d={hrGeometry.line}
+            d={proposalLine}
             fill="none"
             stroke={colors["--b-blue"]}
             strokeWidth="4.5"
             strokeLinejoin="round"
           />
-
-          {/* Czech 2026 reference callouts (single-line, zero redundant sublines) */}
-          <path
-            d={`M ${X0},${sy(cz0Pct).toFixed(1)} L ${X0 + 6},${sy(cz0Pct).toFixed(1)} L ${X0 + 6},362 L 126,362`}
-            fill="none"
-            stroke={colors["--accent"]}
-            strokeWidth="1.6"
-          />
-          <circle
-            cx={X0}
-            cy={sy(cz0Pct)}
-            r="5.5"
-            fill={colors["--accent"]}
-            stroke={colors["--surface-elevated"]}
-            strokeWidth="2"
-          />
-          <rect
-            x="126"
-            y="344"
-            width="92"
-            height="36"
-            fill={colors["--surface-elevated"]}
-            stroke={colors["--accent"]}
-            strokeWidth="1.6"
-          />
-          <text x="172" y="369" textAnchor="middle" className="p1-red-val">
-            33,9 %
-          </text>
 
           {/* CZ Peak at SP Cap: 45,7 % */}
           <line
@@ -600,8 +522,13 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             stroke={colors["--accent"]}
             strokeWidth="1.8"
           />
-          <text x="660" y="430" textAnchor="middle" className="p1-red-val">
-            VRCHOL 45,7 %
+          <text
+            x="660"
+            y="430"
+            textAnchor="middle"
+            {...stylex.props(svgText.data, svgMod.bold, svgTone.accent)}
+          >
+            VRCHOL {fmtPct(czCap.pct)}
           </text>
 
           {/* CZ Top Dip at 1M gross: 36,3 % */}
@@ -630,13 +557,18 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             stroke={colors["--accent"]}
             strokeWidth="1.8"
           />
-          <text x="955" y="430" textAnchor="middle" className="p1-red-val">
-            PÁD NA 36,3 %
+          <text
+            x="955"
+            y="430"
+            textAnchor="middle"
+            {...stylex.props(svgText.data, svgMod.bold, svgTone.accent)}
+          >
+            PÁD NA {fmtPct(cz1M.pct)}
           </text>
 
           {/* HR Landmark Dots & Live Percentages */}
           <circle
-            cx={sx(LC_MIN)}
+            cx={sx(czMin.lc)}
             cy={yMin}
             r="6"
             fill={colors["--b-blue"]}
@@ -644,17 +576,16 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             strokeWidth="2"
           />
           <text
-            x={minLabelX}
+            x={sx(czMin.lc) + (minBelow ? 10 : 0)}
             y={minLabelY}
-            textAnchor="middle"
-            className="plot-val plot-halo"
-            opacity={minLabelOpacity}
+            textAnchor={minBelow ? "start" : "end"}
+            {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
           >
             {fmtPct(hrMin)}
           </text>
 
           <circle
-            cx={sx(LC_AVG)}
+            cx={sx(czAvg.lc)}
             cy={yAvg}
             r="6"
             fill={colors["--b-blue"]}
@@ -662,16 +593,16 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             strokeWidth="2"
           />
           <text
-            x={avgLabelX}
+            x={sx(czAvg.lc)}
             y={avgLabelY}
-            textAnchor="middle"
-            className="plot-val plot-halo"
+            textAnchor="end"
+            {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
           >
             {fmtPct(hrAvg)}
           </text>
 
           <circle
-            cx={sx(LC_CAP_SP)}
+            cx={sx(czCap.lc)}
             cy={yCap}
             r="6"
             fill={colors["--b-blue"]}
@@ -679,11 +610,10 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             strokeWidth="2"
           />
           <text
-            x={capLabelX}
+            x={sx(czCap.lc)}
             y={capLabelY}
-            textAnchor="middle"
-            className="plot-val plot-halo"
-            opacity={capLabelOpacity}
+            textAnchor="end"
+            {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
           >
             {fmtPct(hrCap)}
           </text>
@@ -696,17 +626,14 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
             stroke={colors["--surface-elevated"]}
             strokeWidth="2"
           />
-          {hr1MOpacity > 0 && (
-            <text
-              x={X1 - 8}
-              y={r2(y1M + 28)}
-              textAnchor="end"
-              className="plot-val plot-halo"
-              opacity={hr1MOpacity}
-            >
-              {fmtPct(hr1M)}
-            </text>
-          )}
+          <text
+            x={X1}
+            y={r2(y1M - 18)}
+            textAnchor="end"
+            {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
+          >
+            {fmtPct(hr1M)}
+          </text>
 
           {/* Continuous Bauhaus bead gliding along the live blue curve */}
           <Bead ref={beadRef} />
@@ -729,14 +656,18 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               height="8"
               fill={colors["--b-blue"]}
             />
-            <text x="1128" y="138" className="plot-card-title">
+            <text
+              x="1128"
+              y="138"
+              {...stylex.props(svgText.data, svgMod.bold, svgTone.ink)}
+            >
               {liveHeadlineX}
             </text>
             <text
               x="1552"
               y="138"
               textAnchor="end"
-              className="plot-card-title p1-card-title-y"
+              {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
             >
               {liveHeadlineY}
             </text>
@@ -749,15 +680,19 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               strokeWidth="1.2"
             />
 
-            {/* Column headers (IBM Plex Sans bold, 18 px) */}
-            <text x="1128" y="196" className="plot-table-head">
+            {/* Column headers */}
+            <text
+              x="1128"
+              y="196"
+              {...stylex.props(svgText.eyebrow, svgTone.faint)}
+            >
               SKUPINA
             </text>
             <text
               x="1442"
               y="196"
               textAnchor="end"
-              className="plot-table-head plot-table-head-blue"
+              {...stylex.props(svgText.eyebrow, svgTone.blue)}
             >
               POHLEDNICE
             </text>
@@ -765,7 +700,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               x="1552"
               y="196"
               textAnchor="end"
-              className="plot-table-head p1-table-head-red"
+              {...stylex.props(svgText.eyebrow, svgTone.accent)}
             >
               DNES
             </text>
@@ -778,7 +713,7 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               strokeWidth="1"
             />
 
-            {/* 5 Employee rows (all 3 columns uniformly 20 px) */}
+            {/* 5 Employee rows */}
             {tableRows.map((row, i) => {
               const ry = 260 + i * 60;
               return (
@@ -793,14 +728,14 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                       strokeWidth="1"
                     />
                   )}
-                  <text x="1128" y={ry} className="p1-table-label">
+                  <text x="1128" y={ry} {...stylex.props(svgText.label)}>
                     {row.label}
                   </text>
                   <text
                     x="1442"
                     y={ry}
                     textAnchor="end"
-                    className="p1-table-rate"
+                    {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
                   >
                     {row.hr}
                   </text>
@@ -808,7 +743,11 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
                     x="1552"
                     y={ry}
                     textAnchor="end"
-                    className="p1-table-today"
+                    {...stylex.props(
+                      svgText.data,
+                      svgMod.strong,
+                      svgTone.accent,
+                    )}
                   >
                     {row.today}
                   </text>
@@ -825,24 +764,33 @@ export const ProgresePohledniceDiagram: FC<ProgresePohledniceDiagramProps> = ({
               strokeWidth="1.2"
             />
 
-            {/* Row 6: company owner (all 3 columns uniformly 20 px) */}
-            <text x="1128" y="570" className="p1-table-sro-label">
+            {/* Row 6: company owner */}
+            <text
+              x="1128"
+              y="570"
+              {...stylex.props(svgText.label, svgMod.strong, svgTone.ochre)}
+            >
               Majitel firmy
             </text>
-            <text x="1442" y="570" textAnchor="end" className="p1-table-rate">
+            <text
+              x="1442"
+              y="570"
+              textAnchor="end"
+              {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
+            >
               {fmtPct(animParams.yRate)}
             </text>
             <text
               x="1552"
               y="570"
               textAnchor="end"
-              className="p1-table-sro-today"
+              {...stylex.props(svgText.data, svgMod.bold, svgTone.ochre)}
             >
               32,85 %
             </text>
           </g>
         </svg>
-      </div>
+      </DiagramFrame>
 
       <p {...stylex.props(text.srOnly)} aria-live="polite">
         {active.shortNum} {active.tabLabel} ({active.ariaMeta}): Min. mzda{" "}

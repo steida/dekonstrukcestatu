@@ -3,7 +3,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { useTheme } from "next-themes";
 import { type FC, useSyncExternalStore } from "react";
-import { hover } from "@/styles/link";
+import { hover } from "@/styles/design";
 import { colors, media, sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

@@ -3,6 +3,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useCallback, useEffect, useRef, useState } from "react";
 import { Cz } from "@/components/Cz";
+import { DiagramFrame } from "@/components/DiagramFrame";
 import { DiagramNotes } from "@/components/DiagramNotes";
 import { DiagramPresets } from "@/components/DiagramPresets";
 import { DiagramRules } from "@/components/DiagramRules";
@@ -12,18 +13,18 @@ import {
   type Proposal,
   r2,
 } from "./progression";
-import {
-  Bead,
-  PercentGrid,
-  plotCss,
-  PlotWash,
-  ZeroFloor,
-} from "./ProgressionPlot";
+import { Bead, PercentGrid, ZeroFloor } from "./ProgressionPlot";
 import { useProgressionCurve } from "./useProgressionCurve";
-import { figure, slider } from "@/styles/figure";
-import { layout } from "@/styles/layout";
-import { text } from "@/styles/text";
-import { colors, fonts, media, supports } from "@/styles/tokens.stylex";
+import {
+  figure,
+  layout,
+  slider,
+  svgMod,
+  svgText,
+  svgTone,
+  text,
+} from "@/styles/design";
+import { colors, media, supports } from "@/styles/tokens.stylex";
 
 const NARROW_SLIDER = "@container (inline-size < 21.5rem)";
 
@@ -100,11 +101,11 @@ const PLOT = createProgressionPlot({
 const { x0: X0, x1: X1, y0: Y0, yTop: Y_TOP, sx, sy, pctOf } = PLOT;
 
 const X_TICKS = [
-  { inc: 100_000, label: "100 tis.", key: false },
-  { inc: 200_000, label: "200 tis.", key: true },
-  { inc: 400_000, label: "400 tis.", key: true },
-  { inc: 800_000, label: "800 tis.", key: true },
-  { inc: 2_000_000, label: "2 mil.", key: true, end: true },
+  { inc: 100_000, label: "100 tis.", key: false, labelDx: -6 },
+  { inc: 200_000, label: "200 tis.", key: true, labelDx: 6 },
+  { inc: 400_000, label: "400 tis.", key: true, labelDx: 0 },
+  { inc: 800_000, label: "800 tis.", key: true, labelDx: 0 },
+  { inc: 2_000_000, label: "2 mil.", key: true, end: true, labelDx: 0 },
 ] as const;
 
 const STORY_POINTS = [
@@ -124,12 +125,6 @@ function fmtIntSpace(n: number): string {
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-function fmtTax(czk: number): string {
-  const tis = Math.round(czk / 1000);
-  if (tis <= 0) return "0";
-  return `${fmtIntSpace(tis)} tis.`;
-}
-
 function fmtXValue(xYear: number): string {
   if (xYear < 500) return "0 Kč/rok";
   return `${Math.round(xYear / 1000)} tis. Kč/rok`;
@@ -146,13 +141,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
   const descId = `${id}-popis`;
   const rangeXId = `${id}-range-x`;
   const rangeYId = `${id}-range-y`;
-  const washId = `${id}-blue-wash`;
 
   const [targetParams, setTargetParams] = useState(INITIAL);
   const targetParamsRef = useRef(targetParams);
   const {
     proposal: animParams,
-    geometry: curveGeometry,
+    geometry: curve,
     isMorphing,
     figureRef,
     beadRef,
@@ -218,21 +212,21 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
 
     if (isEnd) {
       labelX = X1 - 8;
-      labelY = r2(Math.min(py + 30 + endDropPct * 3, Y0 - 10));
+      labelY = r2(Math.min(py + 38 + endDropPct * 4, Y0 - 10));
       anchor = "end";
     } else {
-      const aboveY = r2(Math.min(py - 16, Y0 - 26));
+      const aboveY = r2(Math.min(py - 18, Y0 - 26));
       const lineReaches = px - 10 >= xPos - 4;
       const hitsAsym =
         lineReaches &&
         animParams.xYear > 0 &&
-        aboveY - 20 < yAsym &&
-        yAsym < aboveY + 9;
+        aboveY - 30 < yAsym &&
+        yAsym < aboveY + 11;
       if (hitsAsym) {
-        if (!isMorphing && py + 33 <= Y0 - 8) {
+        if (!isMorphing && py + 34 <= Y0 - 15) {
           // Flip cleanly below-right of the dot (strictly under the rising curve)
           labelX = r2(px + 10);
-          labelY = r2(py + 28);
+          labelY = r2(py + 34);
           anchor = "start";
         } else {
           // During preset morph or near Y = 10 %: glide cleanly above yAsym without snapping
@@ -340,62 +334,31 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
         />
       </div>
 
-      <div data-grid="figure__frame" {...stylex.props(figure.frame)}>
+      <DiagramFrame aria-label="Hřiště progrese">
         <svg
-          className={`svg-plot svg-hp ${stylex.props(figure.svg).className}`}
+          {...stylex.props(figure.svg)}
           viewBox="0 0 1600 640"
           role="img"
-          aria-label="Interaktivní hřiště progrese rovné daně s nezdanitelným minimem X a sazbou Y procent: křivka efektivní sazby podle vzorce Y krát závorka jedna minus X děleno roční příjem pro roční příjmy od nuly do dvou milionů korun"
+          aria-label="Efektivní sazba podle ročního příjmu na posunuté logaritmické ose. Do minima X je daň nulová. Nad X se sazbou Y daní pouze část příjmu přesahující X."
           xmlns="http://www.w3.org/2000/svg"
         >
-          <style>{`${plotCss}
-            .svg-hp .hp-legend {
-              font-size: 20px;
-              font-weight: 600;
-              fill: ${colors["--ink-muted"]};
-            }
-            .svg-hp .hp-legend-primary {
-              font-weight: 700;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-hp .hp-tick-key {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--ink"]};
-            }
-            .svg-hp .hp-table-income {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-            }
-            .svg-hp .hp-table-rate {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 700;
-              fill: ${colors["--b-blue"]};
-            }
-            .svg-hp .hp-table-tax {
-              font-family: ${fonts["--font-mono"]};
-              font-size: 20px;
-              font-weight: 600;
-              fill: ${colors["--ink-muted"]};
-            }
-          `}</style>
-
-          <PlotWash id={washId} />
-
           {/* Structural Swiss rules */}
           <DiagramRules divider={1086} />
 
           {/* Header */}
-          <text x="28" y="44" className="plot-eyebrow">
+          <text x="28" y="44" {...stylex.props(svgText.eyebrow, svgTone.blue)}>
             JAK ROVNÁ SAZBA S MINIMEM X VYTVÁŘÍ PROGRESI
           </text>
-          <text x="1572" y="44" textAnchor="end" className="plot-tag">
-            Y × (1 − X / PŘÍJEM)
+          <text
+            x="1572"
+            y="44"
+            textAnchor="end"
+            {...stylex.props(svgText.data)}
+          >
+            0 % DO X · NAD X PLATÍ Y × (1 − X / PŘÍJEM)
           </text>
 
-          {/* Chart Legend strip (IBM Plex Sans, 20 px) */}
+          {/* Chart Legend strip */}
           <g>
             <line
               x1="118"
@@ -405,7 +368,11 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               stroke={colors["--b-blue"]}
               strokeWidth="4.5"
             />
-            <text x="160" y="99" className="hp-legend hp-legend-primary">
+            <text
+              x="160"
+              y="99"
+              {...stylex.props(svgText.label, svgMod.strong, svgTone.blue)}
+            >
               Kolik % z příjmu stát bere
             </text>
 
@@ -416,22 +383,31 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               y2="93"
               stroke={colors["--b-blue"]}
               strokeWidth="2.2"
-              strokeDasharray="6 4"
-              strokeOpacity="0.75"
+              strokeLinecap="round"
+              strokeDasharray="1 6"
+              strokeOpacity="0.85"
             />
-            <text x="518" y="99" className="hp-legend">
-              Y
+            <text
+              x="518"
+              y="99"
+              {...stylex.props(svgText.label, svgTone.muted)}
+            >
+              Sazba Y nad X
             </text>
 
             <rect
-              x="580"
+              x="718"
               y="86"
               width="24"
               height="14"
               fill={colors["--b-yellow"]}
               fillOpacity="0.88"
             />
-            <text x="614" y="99" className="hp-legend">
+            <text
+              x="752"
+              y="99"
+              {...stylex.props(svgText.label, svgTone.muted)}
+            >
               Nezdanitelné minimum X
             </text>
           </g>
@@ -448,7 +424,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               stroke={colors["--ink"]}
               strokeWidth="1.5"
             />
-            <text x={X0} y="566" textAnchor="middle" className="plot-tick">
+            <text x={X0} y="566" {...stylex.props(svgText.data)}>
               0
             </text>
 
@@ -467,10 +443,13 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                     strokeWidth="1.5"
                   />
                   <text
-                    x={x}
+                    x={x + tk.labelDx}
                     y="566"
                     textAnchor={anchor}
-                    className={tk.key ? "hp-tick-key" : "plot-tick"}
+                    {...stylex.props(
+                      svgText.data,
+                      tk.key && [svgMod.bold, svgTone.ink],
+                    )}
                   >
                     {tk.label}
                   </text>
@@ -491,7 +470,7 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               y="330"
               textAnchor="middle"
               transform="rotate(-90 30 330)"
-              className="plot-axis-label"
+              {...stylex.props(svgText.eyebrow)}
             >
               STÁT BERE Z PŘÍJMU (%)
             </text>
@@ -499,41 +478,44 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               x="587"
               y="606"
               textAnchor="middle"
-              className="plot-axis-label"
+              {...stylex.props(svgText.eyebrow)}
             >
-              ROČNÍ PŘÍJEM (KČ)
+              ROČNÍ PŘÍJEM (KČ) · POSUNUTÁ LOGARITMICKÁ OSA
             </text>
           </g>
 
           {/* Yellow zero-tax floor highlight (0..X) */}
           <ZeroFloor plot={PLOT} width={zeroSpan} />
 
-          {/* Dashed horizontal marginal rate line Y (starts where Y applies: xPos) */}
+          {/* Limit of the effective rate, starting where Y applies. */}
           <line
             x1={xPos}
             y1={yAsym}
             x2={X1}
             y2={yAsym}
             stroke={colors["--b-blue"]}
-            strokeWidth="1.8"
-            strokeDasharray="6 5"
-            strokeOpacity="0.65"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeDasharray="1 6"
+            strokeOpacity="0.85"
           />
           <text
             x={X1}
             y={r2(yAsym - 19)}
             textAnchor="end"
-            className="plot-val plot-halo"
+            {...stylex.props(
+              svgText.data,
+              svgMod.bold,
+              svgTone.blue,
+              svgMod.halo,
+            )}
           >
             Y = {roundedY} %
           </text>
 
-          {/* Area wash under curve */}
-          <path d={curveGeometry.area} fill={`url(#${washId})`} />
-
           {/* Smooth Bauhaus blue curve */}
           <path
-            d={curveGeometry.line}
+            d={curve}
             fill="none"
             stroke={colors["--b-blue"]}
             strokeWidth="4.5"
@@ -555,7 +537,12 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                 x={pt.labelX}
                 y={pt.labelY}
                 textAnchor={pt.anchor}
-                className="plot-val plot-halo"
+                {...stylex.props(
+                  svgText.data,
+                  svgMod.bold,
+                  svgTone.blue,
+                  svgMod.halo,
+                )}
               >
                 {fmtPct(pt.pct)}
               </text>
@@ -583,7 +570,11 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               height="8"
               fill={colors["--b-blue"]}
             />
-            <text x="1128" y="138" className="plot-card-title">
+            <text
+              x="1128"
+              y="138"
+              {...stylex.props(svgText.head, svgMod.mono, svgMod.bold)}
+            >
               {cardHeadline}
             </text>
             <line
@@ -595,19 +586,28 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
               strokeWidth="1.2"
             />
 
-            {/* Column headers (IBM Plex Sans bold, 18 px) */}
-            <text x="1128" y="200" className="plot-table-head">
+            {/* Column headers */}
+            <text
+              x="1128"
+              y="200"
+              {...stylex.props(svgText.eyebrow, svgTone.faint)}
+            >
               PŘÍJEM
             </text>
             <text
               x="1372"
               y="200"
               textAnchor="end"
-              className="plot-table-head plot-table-head-blue"
+              {...stylex.props(svgText.eyebrow, svgTone.blue)}
             >
               STÁT BERE
             </text>
-            <text x="1552" y="200" textAnchor="end" className="plot-table-head">
+            <text
+              x="1552"
+              y="200"
+              textAnchor="end"
+              {...stylex.props(svgText.eyebrow, svgTone.faint)}
+            >
               KČ / ROK
             </text>
             <line
@@ -634,14 +634,18 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                       strokeWidth="1"
                     />
                   )}
-                  <text x="1128" y={ry} className="hp-table-income">
+                  <text
+                    x="1128"
+                    y={ry}
+                    {...stylex.props(svgText.data, svgTone.ink)}
+                  >
                     {pt.label}
                   </text>
                   <text
                     x="1372"
                     y={ry}
                     textAnchor="end"
-                    className="hp-table-rate"
+                    {...stylex.props(svgText.data, svgMod.bold, svgTone.blue)}
                   >
                     {fmtPct(pt.pct)}
                   </text>
@@ -649,16 +653,16 @@ export const HristeProgreseDiagram: FC<HristeProgreseDiagramProps> = ({
                     x="1552"
                     y={ry}
                     textAnchor="end"
-                    className="hp-table-tax"
+                    {...stylex.props(svgText.data)}
                   >
-                    {fmtTax(pt.tax)}
+                    {fmtIntSpace(pt.tax)}
                   </text>
                 </g>
               );
             })}
           </g>
         </svg>
-      </div>
+      </DiagramFrame>
 
       <p {...stylex.props(text.srOnly)} aria-live="polite">
         {targetHeadline}: 200 tis. {fmtPct(targetRates[0])}, 400 tis.{" "}

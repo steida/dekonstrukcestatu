@@ -12,11 +12,7 @@ import type { SitePath } from "@/lib/types";
 import { Cz } from "./Cz";
 import { SectionHead } from "./SectionHead";
 import { ExternalLink } from "./ExternalLink";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { meta } from "@/styles/meta";
-import { text } from "@/styles/text";
+import { layout, link, list, meta, text } from "@/styles/design";
 import { sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

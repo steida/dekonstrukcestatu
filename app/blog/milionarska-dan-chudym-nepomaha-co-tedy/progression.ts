@@ -49,7 +49,7 @@ export const createProgressionPlot = ({
     return yRate * (1 - minimum / income);
   };
 
-  const curve = (proposal: Proposal): { line: string; area: string } => {
+  const curve = (proposal: Proposal): string => {
     const samples = new Set<number>([0, ...incomes, maxIncome]);
     const minimum = proposal.xYear / periodsPerYear;
     if (minimum > 0) {
@@ -60,17 +60,17 @@ export const createProgressionPlot = ({
         if (income <= maxIncome) samples.add(income);
       }
     }
-    for (let i = 1; i <= 96; i++) samples.add(incomeAt(i / 96));
+    // Both endpoints are already exact. Recomputing incomeAt(1) can round
+    // differently on the server and in the browser, adding a second endpoint.
+    for (let i = 1; i < 96; i++) samples.add(incomeAt(i / 96));
 
-    const line = Array.from(samples)
+    return Array.from(samples)
       .toSorted((a, b) => a - b)
       .map(
         (income, i) =>
           `${i === 0 ? "M" : "L"} ${sx(income).toFixed(1)},${sy(pctOf(income, proposal)).toFixed(1)}`,
       )
       .join(" ");
-    const area = `${line} L ${X1.toFixed(1)},${y0.toFixed(1)} L ${X0.toFixed(1)},${y0.toFixed(1)} Z`;
-    return { line, area };
   };
 
   /** A point of the curve, from its left end (0) to its right end (1). */

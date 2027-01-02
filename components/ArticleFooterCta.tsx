@@ -3,10 +3,7 @@ import type { FC } from "react";
 import { Cz } from "@/components/Cz";
 import { ExternalLink } from "@/components/ExternalLink";
 import { BANK_ACCOUNT } from "@/lib/payment";
-import { ruled } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { link, ruled, text, tile } from "@/styles/design";
 import {
   colors,
   fonts,

@@ -9,9 +9,7 @@ import {
 } from "@/lib/documents";
 import { getMarkdownReadingMinutes, type RenderOptions } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
-import { link } from "@/styles/link";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { link, text, tile } from "@/styles/design";
 import { colors, media, sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

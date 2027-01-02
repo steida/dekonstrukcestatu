@@ -1,7 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
-import { figure } from "@/styles/figure";
-import { text } from "@/styles/text";
+import { figure, text } from "@/styles/design";
 
 /** What follows the drawing: its description for screen readers and a hint that it scrolls. */
 export const DiagramNotes: FC<{ descId: string; description: string }> = ({

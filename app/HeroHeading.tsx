@@ -2,8 +2,7 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
-import { button } from "@/styles/button";
-import { text } from "@/styles/text";
+import { button, text } from "@/styles/design";
 import { colors, media } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

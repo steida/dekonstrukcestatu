@@ -115,7 +115,7 @@ export function czechNbsp(text: string): string {
  * Czech repeats a hyphen at the start of the next line when a word breaks at
  * it ("Saint-" / "-Exupéry"). Browsers cannot, so such a word must not break
  * there: it goes in an element with white-space: nowrap (`text.nowrap` in
- * styles/text.ts), which keeps the text itself intact for copying and search.
+ * styles/design.ts), which keeps the text itself intact for copying and search.
  * Only plain words qualify: a token with "/", "." or ":" inside (a URL or a
  * domain) is left alone, as are words longer than 28 characters. Words up to
  * 18 characters stay whole from 18em up (all 320px+ phones at 16px, breaking

@@ -6,12 +6,7 @@ import { buildArticleJsonLd, JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { getStaticPageMeta } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
-import { layout, ruled } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { meta } from "@/styles/meta";
-import { prose } from "@/styles/prose";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { layout, link, meta, prose, ruled, text, tile } from "@/styles/design";
 import { colors, sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

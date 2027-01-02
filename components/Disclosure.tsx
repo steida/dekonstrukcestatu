@@ -1,9 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
-import { disclosure } from "@/styles/disclosure";
-import { ruled } from "@/styles/layout";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { disclosure, ruled, text, tile } from "@/styles/design";
 import { colors, media } from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
 

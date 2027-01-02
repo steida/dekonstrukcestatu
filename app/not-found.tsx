@@ -1,9 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/metadata";
-import { button } from "@/styles/button";
-import { layout } from "@/styles/layout";
-import { text } from "@/styles/text";
+import { button, layout, text } from "@/styles/design";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/404",

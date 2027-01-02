@@ -1,109 +1,5 @@
-<svg class="svg-d" viewBox="0 0 1600 640" role="img" aria-label="Cesta jedné vydělané koruny v Daních na dvě pohlednice: jedna přímá daň u zdroje sazbou Y procent, nulové daně z úspor, majetku a dědictví, a u pokladny v čistém modelu 0 % (v EU minimální 15% DPH a spotřební daně)." xmlns="http://www.w3.org/2000/svg">
+<svg class="svg-d" viewBox="0 0 1600 640" role="img" aria-label="Cesta jedné vydělané koruny v čistém modelu Daní na dvě pohlednice. Mince se zmenší jen při zdanění u zdroje. Pak má volnou cestu při útratě i při spoření a investování." xmlns="http://www.w3.org/2000/svg">
   <style>
-    .svg-d {
-      font-family: var(--font-sans);
-      color: var(--ink);
-    }
-    .svg-d text {
-      font-family: var(--font-sans);
-      fill: var(--ink);
-    }
-    .svg-d .d-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-tag {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      fill: var(--ink-muted);
-    }
-    .svg-d .d-coin-val {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      fill: var(--b-on-yellow);
-    }
-    .svg-d .d-coin-sub {
-      font-size: 19px;
-      fill: var(--ink-muted);
-    }
-    .svg-d .d-gate0-head {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-gate0-rate {
-      font-family: var(--font-mono);
-      font-size: 32px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-gate0-sub {
-      font-size: 18px;
-      font-weight: 500;
-      fill: var(--ink-muted);
-    }
-    .svg-d .d-gate0-div {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-branch-blue {
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-note {
-      font-size: 20px;
-      fill: var(--ink-muted);
-    }
-    .svg-d .d-open-title {
-      font-size: 19px;
-      font-weight: 700;
-      fill: var(--ink-muted);
-    }
-    .svg-d .d-open-zero {
-      font-family: var(--font-mono);
-      font-size: 26px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-eu-note {
-      font-size: 18px;
-      fill: var(--ink-muted);
-    }
-    .svg-d .d-end-title {
-      font-size: 23px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-end-sub {
-      font-size: 18px;
-      font-weight: 600;
-      fill: var(--ink-muted);
-    }
-    .svg-d .d-end-sub-blue {
-      font-size: 18px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-d .d-bracket {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      fill: var(--b-blue);
-    }
-
     @keyframes dDashFlow {
       to { stroke-dashoffset: -44; }
     }
@@ -146,46 +42,46 @@
   <line x1="434" y1="64" x2="434" y2="622" stroke="var(--border)" stroke-width="1" />
 
   <!-- Header metadata -->
-  <text x="28" y="44" class="d-eyebrow">CESTA KORUNY – DANĚ NA DVĚ POHLEDNICE</text>
-  <text x="1572" y="44" text-anchor="end" class="d-tag">ČISTÝ MODEL</text>
+  <text x="28" y="44" data-role="eyebrow" data-tone="blue">CESTA KORUNY – DANĚ NA DVĚ POHLEDNICE</text>
+  <text x="1572" y="44" text-anchor="end" data-role="data">ČISTÝ MODEL</text>
 
   <!-- Dismantled / open 0% gates (painted behind rails so coins sail cleanly through) -->
   <g>
     <!-- Open Gate 1: ÚROKY -->
-    <rect x="446" y="392" width="128" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="510" y="428" text-anchor="middle" class="d-open-title">ÚROKY</text>
-    <text x="510" y="503" text-anchor="middle" class="d-open-zero">0 %</text>
+    <rect x="446" y="392" width="104" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="498" y="428" text-anchor="middle" data-role="label" data-tone="muted" data-emphasis="strong">ÚROKY</text>
+    <text x="498" y="503" text-anchor="middle" data-role="metric" data-tone="blue">0 %</text>
 
     <!-- Open Gate 2: BYT / DŮM -->
-    <rect x="584" y="392" width="136" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="652" y="428" text-anchor="middle" class="d-open-title">BYT / DŮM</text>
-    <text x="652" y="503" text-anchor="middle" class="d-open-zero">0 %</text>
+    <rect x="558" y="392" width="134" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="625" y="428" text-anchor="middle" data-role="label" data-tone="muted" data-emphasis="strong">BYT / DŮM</text>
+    <text x="625" y="503" text-anchor="middle" data-role="metric" data-tone="blue">0 %</text>
 
     <!-- Open Gate 3: AKCIE / PODÍL -->
-    <rect x="730" y="392" width="160" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="810" y="428" text-anchor="middle" class="d-open-title">AKCIE / PODÍL</text>
-    <text x="810" y="503" text-anchor="middle" class="d-open-zero">0 %</text>
+    <rect x="700" y="392" width="182" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="791" y="428" text-anchor="middle" data-role="label" data-tone="muted" data-emphasis="strong">AKCIE / PODÍL</text>
+    <text x="791" y="503" text-anchor="middle" data-role="metric" data-tone="blue">0 %</text>
 
     <!-- Open Gate 4: ZLATO, OBRAZY -->
-    <rect x="900" y="392" width="168" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="984" y="428" text-anchor="middle" class="d-open-title">ZLATO, OBRAZY</text>
-    <text x="984" y="503" text-anchor="middle" class="d-open-zero">0 %</text>
+    <rect x="890" y="392" width="194" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="987" y="428" text-anchor="middle" data-role="label" data-tone="muted" data-emphasis="strong">ZLATO, OBRAZY</text>
+    <text x="987" y="503" text-anchor="middle" data-role="metric" data-tone="blue">0 %</text>
 
     <!-- Open Gate 5: EXIT TAX -->
-    <rect x="1078" y="392" width="136" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="1146" y="428" text-anchor="middle" class="d-open-title">EXIT TAX</text>
-    <text x="1146" y="503" text-anchor="middle" class="d-open-zero">0 %</text>
+    <rect x="1092" y="392" width="134" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="1159" y="428" text-anchor="middle" data-role="label" data-tone="muted" data-emphasis="strong">EXIT TAX</text>
+    <text x="1159" y="503" text-anchor="middle" data-role="metric" data-tone="blue">0 %</text>
 
     <!-- Open Gate 6: SMRT -->
-    <rect x="1224" y="392" width="128" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="1288" y="428" text-anchor="middle" class="d-open-title">SMRT</text>
-    <text x="1288" y="503" text-anchor="middle" class="d-open-zero">0 %</text>
+    <rect x="1234" y="392" width="118" height="132" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="1293" y="428" text-anchor="middle" data-role="label" data-tone="muted" data-emphasis="strong">SMRT</text>
+    <text x="1293" y="503" text-anchor="middle" data-role="metric" data-tone="blue">0 %</text>
 
     <!-- Open Upper Gate: 0 % in clean model (EU minimum note once below) -->
     <rect x="762" y="148" width="296" height="104" fill="var(--surface-elevated)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="910" y="178" text-anchor="middle" class="d-open-title">U POKLADNY</text>
-    <text x="910" y="236" text-anchor="middle" class="d-open-zero">0 %</text>
-    <text x="910" y="282" text-anchor="middle" class="d-eu-note">(EU minimum: 15% DPH · spotřební daně)</text>
+    <text x="910" y="178" text-anchor="middle" data-role="label" data-tone="muted" data-emphasis="strong">U POKLADNY</text>
+    <text x="910" y="236" text-anchor="middle" data-role="metric" data-tone="blue">0 %</text>
+    <text x="910" y="282" text-anchor="middle" data-role="label" data-tone="muted">(EU minimum: 15% DPH · spotřební daně)</text>
   </g>
 
   <!-- Rails: solid underlay + animated dashed flow -->
@@ -218,51 +114,48 @@
   <!-- Start Coin: 1 Kč -->
   <g>
     <circle cx="76" cy="330" r="46" fill="var(--b-yellow)" stroke="var(--ink)" stroke-width="2.5" />
-    <text x="76" y="340" text-anchor="middle" class="d-coin-val">1 Kč</text>
-    <text x="76" y="408" text-anchor="middle" class="d-coin-sub">Vydělaná</text>
-    <text x="76" y="434" text-anchor="middle" class="d-coin-sub">hodnota</text>
+    <text x="76" y="340" text-anchor="middle" data-role="metric" data-tone="onYellow">1 Kč</text>
+    <text x="76" y="406" text-anchor="middle" data-role="label" data-tone="muted">Vydělaná<tspan x="76" dy="1.3em">hodnota</tspan></text>
   </g>
 
   <!-- Gate 0: THE ONLY TOLL GATE (Two Postcards at source) -->
   <g>
-    <rect x="146" y="194" width="222" height="272" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
-    <rect x="146" y="194" width="222" height="10" fill="var(--b-blue)" />
-    <text x="257" y="236" text-anchor="middle" class="d-gate0-head">JEDINÁ BRÁNA</text>
+    <rect x="134" y="184" width="246" height="292" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
+    <rect x="134" y="184" width="246" height="10" fill="var(--b-blue)" />
+    <text x="257" y="224" text-anchor="middle" data-role="eyebrow" data-tone="blue">JEDINÁ BRÁNA</text>
 
-    <text x="257" y="284" text-anchor="middle" class="d-gate0-rate">−Y %</text>
-    <text x="257" y="314" text-anchor="middle" class="d-gate0-sub">mzda nad X (Člověk)</text>
+    <text x="257" y="277" text-anchor="middle" data-role="metric" data-step="1" data-tone="blue">−Y %</text>
+    <text x="257" y="316" text-anchor="middle" data-role="label" data-tone="muted">mzda nad <tspan data-mono="true">X</tspan> (Člověk)</text>
 
-    <line x1="170" y1="336" x2="344" y2="336" stroke="var(--border)" stroke-width="1.2" />
+    <line x1="158" y1="336" x2="356" y2="336" stroke="var(--border)" stroke-width="1.2" />
 
-    <text x="257" y="382" text-anchor="middle" class="d-gate0-rate">−Y %</text>
-    <text x="257" y="412" text-anchor="middle" class="d-gate0-sub">zisk firmy (Podnikání)</text>
-    <text x="257" y="442" text-anchor="middle" class="d-gate0-div">dividenda 0 %</text>
+    <text x="257" y="384" text-anchor="middle" data-role="metric" data-step="1" data-tone="blue">−Y %</text>
+    <text x="257" y="426" text-anchor="middle" data-role="label" data-tone="muted">zisk firmy (Podnikání)</text>
+    <text x="257" y="460" text-anchor="middle" data-role="label" data-tone="blue" data-emphasis="strong">dividenda <tspan data-mono="true" data-emphasis="strong">0 %</tspan></text>
   </g>
 
   <!-- UPPER BRANCH: SPEND NOW -->
   <g>
-    <text x="446" y="120" class="d-branch-blue">A · Utratíš hned</text>
-    <text x="662" y="120" class="d-note">už zdaněno u zdroje – žádné další přímé daně</text>
+    <text x="446" y="120" data-role="title" data-tone="blue">A · Utratíš hned<tspan dx="18" data-role="label" data-tone="muted">už zdaněno u zdroje – žádné další přímé daně</tspan></text>
 
     <!-- End badge: Spotřebováno -->
-    <rect x="1372" y="148" width="200" height="104" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.2" />
-    <text x="1472" y="193" text-anchor="middle" class="d-end-title">Spotřebováno.</text>
-    <text x="1472" y="227" text-anchor="middle" class="d-end-sub">= žádná investice</text>
+    <rect x="1364" y="148" width="208" height="104" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.2" />
+    <text x="1468" y="193" text-anchor="middle" data-role="head" data-tone="blue">Spotřebováno.</text>
+    <text x="1468" y="229" text-anchor="middle" data-role="label" data-tone="muted">= žádná investice</text>
   </g>
 
   <!-- LOWER BRANCH: SAVE & INVEST -->
   <g>
-    <text x="446" y="362" class="d-branch-blue">B · Odložíš, spoříš, buduješ</text>
-    <text x="804" y="362" class="d-note">volná dráha bez trestů</text>
+    <text x="446" y="362" data-role="title" data-tone="blue">B · Odložíš, spoříš, buduješ<tspan dx="18" data-role="label" data-tone="muted">volná dráha bez trestů</tspan></text>
 
     <!-- End badge: Navždy tvoje -->
-    <rect x="1372" y="392" width="200" height="132" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.4" />
-    <rect x="1372" y="392" width="200" height="8" fill="var(--b-yellow)" />
-    <text x="1472" y="450" text-anchor="middle" class="d-end-title">Navždy tvoje.</text>
-    <text x="1472" y="486" text-anchor="middle" class="d-end-sub-blue">= koláč může růst</text>
+    <rect x="1364" y="392" width="208" height="132" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.4" />
+    <rect x="1364" y="392" width="208" height="8" fill="var(--b-yellow)" />
+    <text x="1468" y="450" text-anchor="middle" data-role="head" data-tone="blue">Navždy tvoje.</text>
+    <text x="1468" y="486" text-anchor="middle" data-role="label" data-tone="blue" data-emphasis="strong">= koláč může růst</text>
 
     <!-- Bottom grouping bracket: All savings/asset toll gates gone -->
     <line x1="446" y1="550" x2="1352" y2="550" stroke="var(--b-blue)" stroke-width="1.6" stroke-dasharray="6 4" />
-    <text x="899" y="582" text-anchor="middle" class="d-bracket">BRÁNY NA ÚSPORY A MAJETEK ZRUŠENY</text>
+    <text x="899" y="582" text-anchor="middle" data-role="eyebrow" data-tone="blue">BRÁNY NA ÚSPORY A MAJETEK ZRUŠENY</text>
   </g>
 </svg>

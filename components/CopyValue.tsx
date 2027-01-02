@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { text as textStyles } from "@/styles/text";
+import { text as textStyles } from "@/styles/design";
 import { colors, media } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

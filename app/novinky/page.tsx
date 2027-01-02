@@ -10,12 +10,7 @@ import { formatCzechDate, getStaticPageMeta } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { getNewsFeed, groupNewsByMonth } from "@/lib/news";
 import { GITHUB_REPO_URL, REVISIONS_LAUNCH_DATE } from "@/lib/revisions";
-import { button } from "@/styles/button";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { meta } from "@/styles/meta";
-import { text } from "@/styles/text";
+import { button, layout, link, list, meta, text } from "@/styles/design";
 
 export const metadata: Metadata = buildStaticPageMetadata(
   getStaticPageMeta("/novinky"),

@@ -13,10 +13,7 @@ import { SelfHostedVideo } from "./SelfHostedVideo";
 import { SiteLink } from "./SiteLink";
 import { SITE_URL, type StaticSitePageMeta } from "@/lib/documents";
 import { videoAssetUrl, type VideoSpec } from "@/lib/videos";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { text } from "@/styles/text";
+import { layout, link, list, text } from "@/styles/design";
 import { sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

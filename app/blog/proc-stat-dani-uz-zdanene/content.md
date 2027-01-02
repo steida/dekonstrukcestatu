@@ -87,7 +87,7 @@ Dům nezvednete a neodnesete přes hranice. Rodinnou firmu budovanou dvacet let 
 
 ### 4. Inflace jako tichý spolupachatel
 
-**Inflace** spoluvytvářená státními schodky a centrální bankou umí členům státu zvedat daně z úspor a majetku bez jediného hlasování ve sněmovně – a bez politického účtu. V normální ekonomice s technologickým pokrokem by ceny dlouhodobě spíše klesaly (**přirozená deflace**) – počítače, výroba i energie jsou každou dekádu efektivnější.
+**Inflace** spoluvytvářená státními schodky a centrální bankou umožňuje členům státu zvedat daně z úspor a majetku bez jediného hlasování ve sněmovně – a bez politické odpovědnosti. V normální ekonomice s technologickým pokrokem by ceny dlouhodobě spíše klesaly (**přirozená deflace**) – počítače, výroba i energie jsou každou dekádu efektivnější.
 
 Místo toho měna ztrácí kupní sílu a nominální ceny bytů, zlata i firem letí vzhůru. Stát pak z tohoto čistě papírového růstu vybere daň, i když člověk nezbohatl ani o haléř, a nevalorizované limity potichu chytají další lidi. Dokonce i _Chytřejší daně_ na straně 154 spočítaly (tentokrát bez chyby – viz [pitvu celé studie](/blog/zjednodusovaci-a-komplikatori)), že při tříprocentním úroku a dvouprocentní inflaci dělá patnáctiprocentní srážková daň ve skutečnosti **45 % z reálného výnosu** – a přesto v téže kapitole navrhují rušit časový test bez závazné inflační indexace.⁵
 
@@ -97,7 +97,7 @@ Pro členy státu má tahle dvojka ještě druhou výhodu: když inflace a daně
 
 ---
 
-## Skrytý účet: chybné investice
+## Skrytá škoda: chybné investice
 
 Kombinace inflace a dvojího zdanění navíc křiví to, kam peníze v ekonomice tečou. Měnová a úvěrová expanze sama zkresluje ceny aktiv i úrokové signály a vyrábí **chybné investice** (_malinvestments_).⁶ Když k tomu srážková daň a inflace každý rok ukrajují z reálného výnosu úspor, případně je při vyšší inflaci rovnou posílají do ztráty, tlačí obyčejné lidi ven z prostého spoření do nákupů předražených bytů, rizikových firemních dluhopisů nebo drahých fondů, kterým nerozumí. Spor mezi Hayekem a Keynesem o boomu, krachu a chybných investicích s nadsázkou přibližuje legendární rapové video _Fear the Boom and Bust_ (oba díly i s vysvětlením najdete na stránce [Keynes vs. Hayek](/media/keynes-vs-hayek)):
 
@@ -133,7 +133,7 @@ Na toto téma chystá _Dekonstrukce státu_ samostatnou studii, která rozebere 
 
 Pozor – _Dekonstrukce státu_ nebude lidem říkat, kdo jsou ti potřební a kdo ne. Jednak to přesně nevím a ani vědět nemůžu (vysvětlí studie), a hlavně na mém názoru nezáleží: je na lidech, aby si to rozhodli sami, a stát z toho pak udělal průměr (demokracie).
 
-Stát daní už zdaněné z prostého důvodu: rozdělit účet na patnáct nenápadných daní bolí voliče mnohem méně než jediná viditelná cenovka. Já chci jen rozsvítit. Věřím, že smysluplná debata o výdajové straně rozpočtu bude možná teprve pak.
+Stát daní už zdaněné z prostého důvodu: rozdělit cenu státu na patnáct nenápadných daní bolí voliče mnohem méně než jediná viditelná cenovka. Já chci jen rozsvítit. Věřím, že smysluplná debata o výdajové straně rozpočtu bude možná teprve pak.
 
 ---
 

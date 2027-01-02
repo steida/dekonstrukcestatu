@@ -16,13 +16,7 @@ import {
   VIDEO_KEYNES_HAYEK_1,
   videoAssetUrl,
 } from "@/lib/videos";
-import { button } from "@/styles/button";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { meta } from "@/styles/meta";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { button, layout, link, list, meta, text, tile } from "@/styles/design";
 import { sizes } from "@/styles/tokens.stylex";
 
 export const metadata: Metadata = buildStaticPageMetadata(

@@ -6,11 +6,13 @@
 /**
  * Kurátorovaná evidence věcných aktualizací a oprav živých dokumentů.
  *
- * Pravidlo: kdo změní zveřejněné číslo, tvrzení, závěr, metodiku nebo přidá
- * novou sekci či nástroj, zapíše ve stejném commitu 1 záznam sem a sladí
- * `modifiedIsoDate` u dotčených dokumentů v `lib/documents.ts`.
- * U změny citovatelného čísla vždy uveďte starou hodnotu, novou hodnotu a důvod.
- * Překlepy, stylistika, CSS a refaktoring sem nepatří.
+ * Pravidlo: sem patří jen věcné změny čísel, tvrzení, závěrů či metodiky, které
+ * mění smysl nebo řád (případně nová sekce či nástroj) – v takovém případě
+ * zapište ve stejném commitu 1 záznam a slaďte `modifiedIsoDate` u dotčených
+ * dokumentů v `lib/documents.ts` (u změny citovatelného čísla vždy staré → nové
+ * a důvod). Drobné zpřesnění zaokrouhlení, aproximace či popisku grafu při
+ * nezměněném závěru, stejně jako překlepy, stylistika, CSS a refaktoring,
+ * zůstává jen ve veřejné git historii.
  */
 
 import {
@@ -147,12 +149,12 @@ export const REVISIONS: readonly Revision[] = parseOrThrow(
       kind: "Aktualizace",
       target: {
         url: "/blog/proc-stat-dani-uz-zdanene",
-        anchor: "skryty-ucet-chybne-investice",
+        anchor: "skryta-skoda-chybne-investice",
       },
       title:
         "Proč stát daní už zdaněné: doplněny chybné investice (malinvestments)",
       summary:
-        "Doplněna nová sekce Skrytý účet: chybné investice (měnové malinvestments a daňové zkreslení alokace kapitálu včetně poznámky č. 6 k Misesovi a Hayekovi) a zpřesněny dvě výhody inflace pro členy státu v bodě 4.",
+        "Doplněna nová sekce Skrytá škoda: chybné investice (měnové malinvestments a daňové zkreslení alokace kapitálu včetně poznámky č. 6 k Misesovi a Hayekovi) a zpřesněny dvě výhody inflace pro členy státu v bodě 4.",
       includeInRss: false,
     },
   ],

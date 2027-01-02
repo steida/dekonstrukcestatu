@@ -24,11 +24,7 @@ import {
 import { DOPLNENI_LABEL } from "@/lib/doplneni";
 import { renderMarkdownFile } from "@/lib/markdown";
 import { buildDocMetadata } from "@/lib/metadata";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { prose } from "@/styles/prose";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { layout, link, prose, text, tile } from "@/styles/design";
 import { colors, media, sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

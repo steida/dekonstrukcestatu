@@ -37,12 +37,7 @@ import {
 import { MACRO_2026 } from "@/lib/tax-reform-model";
 import { getModelSourceMeta } from "@/lib/tax-reform-model/source-code";
 import { calcSection } from "./calcSection";
-import { layout, ruled } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { prose } from "@/styles/prose";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { layout, link, list, prose, ruled, text, tile } from "@/styles/design";
 import { colors, fonts, media, sizes } from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
 
@@ -84,10 +79,6 @@ const fmtMldInt = (n: number): string =>
     .replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
 
 const TODAY_TOTAL_MLD_LABEL = `${fmtMldInt(MACRO_2026.totalCashGfsMld)} mld. Kč`;
-const TODAY_SOCIAL_TO_STATE_MLD = Math.round(
-  MACRO_2026.revenuesCash.socialCsszMld - MACRO_2026.todayRow3OldAgePensionsMld,
-);
-const TODAY_ZP_STATE_MLD = Math.round(MACRO_2026.zpStateTransferTodayMld);
 
 const ROADMAP_LEGACY_ANCHORS: Readonly<Record<string, readonly string[]>> = {
   "otevrene-body-zakona": ["okruh-04"],
@@ -366,10 +357,7 @@ export default function ImplementacePage() {
             </p>
           </div>
 
-          <DanoveTokyDiagram
-            id="danove-toky"
-            description={`Srovnávací tokový diagram v miliardách korun pro rok 2026: vlevo současný český systém o šesti zdrojích se skrytým křížením (${TODAY_SOCIAL_TO_STATE_MLD} miliard ze sociálních odvodů míří do obecného rozpočtu a ${TODAY_ZP_STATE_MLD} miliard z daní zpět do zdravotnictví), vpravo návrh Dvě pohlednice: v přechodu tři oddělené vrstvy včetně důchodové daně, v cílovém stavu dvě.`}
-          />
+          <DanoveTokyDiagram id="danove-toky" />
         </section>
 
         <div {...stylex.props(layout.narrow)}>

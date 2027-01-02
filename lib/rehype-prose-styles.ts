@@ -1,12 +1,17 @@
 import * as stylex from "@stylexjs/stylex";
 import type { Element, Root, RootContent } from "hast";
 import { ARTICLE_MARKER_VALUE_RE } from "./article-markers";
-import { ruled } from "@/styles/layout";
-import { hover, link } from "@/styles/link";
-import { codeBlock, prose, table } from "@/styles/prose";
-import { headingMarker } from "@/styles/prose.stylex";
-import { scrollTable } from "@/styles/table";
-import { text } from "@/styles/text";
+import {
+  codeBlock,
+  hover,
+  link,
+  prose,
+  ruled,
+  scrollTable,
+  table,
+  text,
+} from "@/styles/design";
+import { headingMarker } from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
 
 /** What the earlier steps know about an element. Never written to the HTML. */
@@ -76,9 +81,9 @@ const endsWithQuote = (node: Element | undefined): boolean => {
 };
 
 const setStyles = (node: Element, ...styles: Styles[]) => {
-  const { className } = stylex.props(...styles);
-  if (className)
-    node.properties = { ...node.properties, className: className.split(" ") };
+  const { className, "data-style-src": source } = stylex.props(...styles);
+  if (className) node.properties.className = className.split(" ");
+  if (source) node.properties["data-style-src"] = source;
 };
 
 /** Blocks whose own style has margins. Others, such as <div>, have none to replace. */
@@ -356,7 +361,7 @@ const isSplitMarker = (node: RootContent) =>
 
 /**
  * The last step of the Markdown pipeline: gives every element its styles from
- * `styles/prose.ts`. The HTML is final here, so neighbors and parents are plain conditions.
+ * `styles/design.ts`. The HTML is final here, so neighbors and parents are plain conditions.
  */
 export function rehypeProseStyles({ essay = false }: { essay?: boolean } = {}) {
   return (tree: Root) => {

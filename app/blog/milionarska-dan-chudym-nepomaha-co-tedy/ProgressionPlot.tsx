@@ -1,92 +1,21 @@
+import * as stylex from "@stylexjs/stylex";
 import type { FC, Ref } from "react";
 import type { ProgressionPlot } from "./progression";
-import { colors, fonts } from "@/styles/tokens.stylex";
+import { svgText } from "@/styles/design";
+import { colors } from "@/styles/tokens.stylex";
 
-/** What the texts of both progression charts look like. The class of the SVG is `svg-plot`. */
-export const plotCss = `
-  .svg-plot {
-    font-family: ${fonts["--font-sans"]};
-    color: ${colors["--ink"]};
-  }
-  .svg-plot text {
-    font-family: ${fonts["--font-sans"]};
-    fill: ${colors["--ink"]};
-  }
-  .svg-plot .plot-eyebrow {
-    font-family: ${fonts["--font-mono"]};
-    font-size: 23px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    fill: ${colors["--b-blue"]};
-  }
-  .svg-plot .plot-tag {
-    font-family: ${fonts["--font-mono"]};
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    fill: ${colors["--ink-muted"]};
-  }
-  .svg-plot .plot-tick {
-    font-family: ${fonts["--font-mono"]};
-    font-size: 20px;
-    font-weight: 500;
-    fill: ${colors["--ink-muted"]};
-  }
-  .svg-plot .plot-axis-label {
-    font-family: ${fonts["--font-mono"]};
-    font-size: 20px;
-    font-weight: 600;
-    fill: ${colors["--ink-muted"]};
-  }
-  .svg-plot .plot-val {
-    font-family: ${fonts["--font-mono"]};
-    font-size: 20px;
-    font-weight: 700;
-    fill: ${colors["--b-blue"]};
-  }
-  .svg-plot .plot-card-title {
-    font-family: ${fonts["--font-mono"]};
-    font-size: 23px;
-    font-weight: 700;
-  }
-  .svg-plot .plot-table-head {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    fill: ${colors["--ink-faint"]};
-  }
-  .svg-plot .plot-table-head-blue {
-    fill: ${colors["--b-blue"]};
-  }
-  .svg-plot .plot-halo {
-    paint-order: stroke;
-    stroke: ${colors["--bg"]};
-    stroke-width: 5px;
-    stroke-opacity: 0.88;
-    stroke-linejoin: round;
-  }
-  .svg-plot .plot-bead {
-    pointer-events: none;
-    opacity: 0;
-  }
-  @media print, (prefers-reduced-motion: reduce) {
-    .svg-plot .plot-bead {
-      display: none;
-    }
-  }
-`;
+const PRINT_OR_REDUCED_MOTION =
+  "@media print, (prefers-reduced-motion: reduce)";
+
+const styles = stylex.create({
+  bead: {
+    pointerEvents: "none",
+    opacity: 0,
+    display: { default: null, [PRINT_OR_REDUCED_MOTION]: "none" },
+  },
+});
 
 const TICKS = [0, 10, 20, 30, 40, 50, 60, 70] as const;
-
-/** The fill under the curve of a proposal. */
-export const PlotWash: FC<{ id: string }> = ({ id }) => (
-  <defs>
-    <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stopColor={colors["--b-blue"]} stopOpacity="0.16" />
-      <stop offset="100%" stopColor={colors["--b-blue"]} stopOpacity="0.02" />
-    </linearGradient>
-  </defs>
-);
 
 /** Horizontal lines from 0 to 70 % with their labels. */
 export const PercentGrid: FC<{ plot: ProgressionPlot }> = ({ plot }) =>
@@ -102,7 +31,12 @@ export const PercentGrid: FC<{ plot: ProgressionPlot }> = ({ plot }) =>
           stroke={pct === 0 ? colors["--ink"] : colors["--border"]}
           strokeWidth={pct === 0 ? 2 : 1}
         />
-        <text x="104" y={y + 7} textAnchor="end" className="plot-tick">
+        <text
+          x="104"
+          y={y + 7}
+          textAnchor="end"
+          {...stylex.props(svgText.data)}
+        >
           {pct} %
         </text>
       </g>
@@ -127,7 +61,7 @@ export const ZeroFloor: FC<{ plot: ProgressionPlot; width: number }> = ({
 
 /** Glides along the curve, see `useProgressionCurve`. */
 export const Bead: FC<{ ref: Ref<SVGGElement> }> = ({ ref }) => (
-  <g ref={ref} className="plot-bead">
+  <g ref={ref} {...stylex.props(styles.bead)}>
     <circle r="10.5" fill={colors["--b-blue"]} fillOpacity="0.16" />
     <circle
       r="5.6"

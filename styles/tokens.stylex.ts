@@ -154,55 +154,25 @@ export const fonts = stylex.defineVars({
     `round(nearest, clamp(${fonts["--ds-rlh-min"]}, 1.8029rem + 0.3606vi, ${fonts["--ds-rlh-max"]}), 1px)`,
 
   // Live scale: adjusting --ds-base-min/max or --ds-ratio-min/max recalculates every step.
+  // Browsers without progress() stay on t = 0 (the mobile geometric scale: 18px, ratio 1.15).
   "--ds-t": {
-    default: null,
+    default: "0",
     [PROGRESS]: "progress(100vi, var(--ds-min-w), var(--ds-max-w))",
   },
-  "--ds-base": {
-    default: null,
-    [PROGRESS]:
-      "calc(var(--ds-base-min) + (var(--ds-base-max) - var(--ds-base-min)) * var(--ds-t))",
-  },
-  "--ds-ratio": {
-    default: null,
-    [PROGRESS]:
-      "calc(var(--ds-ratio-min) + (var(--ds-ratio-max) - var(--ds-ratio-min)) * var(--ds-t))",
-  },
+  "--ds-base":
+    "calc(var(--ds-base-min) + (var(--ds-base-max) - var(--ds-base-min)) * var(--ds-t))",
+  "--ds-ratio":
+    "calc(var(--ds-ratio-min) + (var(--ds-ratio-max) - var(--ds-ratio-min)) * var(--ds-t))",
 
-  // The steps are base * ratio^n. The default is a Utopia clamp() computed from it
-  // (<1px max diff) for older Safari 18 / Firefox ESR without progress().
-  "--ds-step--2": {
-    default: "clamp(0.8398rem, 0.8548rem - 0.0208vi, 0.8507rem)", // 13.6 -> 13.4px
-    [PROGRESS]: "calc(var(--ds-base) * pow(var(--ds-ratio), -2))",
-  },
-  "--ds-step--1": {
-    default: "clamp(0.9783rem, 0.9604rem + 0.0891vi, 1.0246rem)", // 15.7 -> 16.4px
-    [PROGRESS]: "calc(var(--ds-base) * pow(var(--ds-ratio), -1))",
-  },
-  "--ds-step-0": {
-    default: "clamp(1.125rem, 1.0769rem + 0.2404vi, 1.25rem)", // 18.0 -> 20.0px
-    [PROGRESS]: "var(--ds-base)",
-  },
-  "--ds-step-1": {
-    default: "clamp(1.2937rem, 1.2048rem + 0.4447vi, 1.525rem)", // 20.7 -> 24.4px
-    [PROGRESS]: "calc(var(--ds-base) * pow(var(--ds-ratio), 1))",
-  },
-  "--ds-step-2": {
-    default: "clamp(1.4878rem, 1.3445rem + 0.7167vi, 1.8605rem)", // 23.8 -> 29.8px
-    [PROGRESS]: "calc(var(--ds-base) * pow(var(--ds-ratio), 2))",
-  },
-  "--ds-step-3": {
-    default: "clamp(1.711rem, 1.4961rem + 1.0747vi, 2.2698rem)", // 27.4 -> 36.3px
-    [PROGRESS]: "calc(var(--ds-base) * pow(var(--ds-ratio), 3))",
-  },
-  "--ds-step-4": {
-    default: "clamp(1.9676rem, 1.6593rem + 1.5414vi, 2.7692rem)", // 31.5 -> 44.3px
-    [PROGRESS]: "calc(var(--ds-base) * pow(var(--ds-ratio), 4))",
-  },
-  "--ds-step-5": {
-    default: "clamp(2.2628rem, 1.8337rem + 2.1454vi, 3.3784rem)", // 36.2 -> 54.1px
-    [PROGRESS]: "calc(var(--ds-base) * pow(var(--ds-ratio), 5))",
-  },
+  // Geometric steps: base * ratio^n.
+  "--ds-step--2": "calc(var(--ds-base) * pow(var(--ds-ratio), -2))", // 13.6 -> 13.4px
+  "--ds-step--1": "calc(var(--ds-base) * pow(var(--ds-ratio), -1))", // 15.7 -> 16.4px
+  "--ds-step-0": "var(--ds-base)", // 18.0 -> 20.0px
+  "--ds-step-1": "calc(var(--ds-base) * pow(var(--ds-ratio), 1))", // 20.7 -> 24.4px
+  "--ds-step-2": "calc(var(--ds-base) * pow(var(--ds-ratio), 2))", // 23.8 -> 29.8px
+  "--ds-step-3": "calc(var(--ds-base) * pow(var(--ds-ratio), 3))", // 27.4 -> 36.3px
+  "--ds-step-4": "calc(var(--ds-base) * pow(var(--ds-ratio), 4))", // 31.5 -> 44.3px
+  "--ds-step-5": "calc(var(--ds-base) * pow(var(--ds-ratio), 5))", // 36.2 -> 54.1px
 });
 
 export const sizes = stylex.defineVars({
@@ -282,3 +252,6 @@ export const rules = stylex.defineVars({
   // An empty entry for a shadow list whose rules switch off one by one
   "--no-rule": "0 0 transparent",
 });
+
+/** On a heading, so that hovering it shows its "#" link. */
+export const headingMarker = stylex.defineMarker();

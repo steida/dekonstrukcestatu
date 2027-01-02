@@ -3,9 +3,7 @@ import type { FC } from "react";
 import type { TocItem } from "@/lib/markdown";
 import { Cz } from "./Cz";
 import { Disclosure } from "./Disclosure";
-import { hover } from "@/styles/link";
-import { meta } from "@/styles/meta";
-import { text } from "@/styles/text";
+import { hover, meta, text } from "@/styles/design";
 import { colors, fonts, sizes, supports } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

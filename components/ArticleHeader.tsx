@@ -3,10 +3,7 @@ import { Fragment, type FC, type ReactNode } from "react";
 import { type DocMeta, formatCzechDate } from "@/lib/documents";
 import { getRevisionsForUrl } from "@/lib/revisions";
 import { Cz } from "./Cz";
-import { ruled } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { meta } from "@/styles/meta";
-import { text } from "@/styles/text";
+import { link, meta, ruled, text } from "@/styles/design";
 import { sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

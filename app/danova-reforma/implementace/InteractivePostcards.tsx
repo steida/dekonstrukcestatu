@@ -23,10 +23,7 @@ import type {
   SevenNumberConfig,
 } from "@/lib/tax-reform-model/types";
 import { calcSection } from "./calcSection";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { postcard } from "@/styles/postcard";
-import { text } from "@/styles/text";
+import { layout, link, postcard, text } from "@/styles/design";
 import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
 
@@ -263,6 +260,15 @@ export const MoneyInput: FC<MoneyInputProps> = ({
       aria-label={label}
       data-grid="input"
       value={displayValue}
+      onFocus={(e) => {
+        // WebKit's FrameSelection::revealSelection ignores scroll-margin-top on text inputs,
+        // leaving them behind the sticky calculator dock on Shift+Tab.
+        e.currentTarget.scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+          behavior: "instant",
+        });
+      }}
       onBlur={() => {
         setEditDraft(null);
         setIsEmpty(false);
@@ -611,7 +617,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
 
                   <Row
                     total
-                    amountStyle={[styles.accent, styles.valueDouble]}
+                    amountStyle={[styles.tax, styles.valueDouble]}
                     amount={fmtInt(personTotalTax)}
                   >
                     Daň celkem
@@ -666,14 +672,13 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
           <div {...stylex.props(styles.column)}>
             <div
               data-grid="postcard"
-              {...stylex.props(postcard.card, postcard.cardBiz, styles.card)}
+              {...stylex.props(postcard.card, styles.card)}
             >
               <div>
                 <PostcardHead
                   eyebrow={<>Pohlednice 02 · Firmy a{NBSP}OSVČ</>}
                   title="Podnikání (cash flow)"
                   headingAs="h4"
-                  biz
                 />
 
                 <ol {...stylex.props(postcard.rows, styles.rows)}>
@@ -757,7 +762,7 @@ export const InteractivePostcards: FC<InteractivePostcardsProps> = ({
                     Základ daně
                   </Row>
 
-                  <Row total amount={fmtInt(bizTax)}>
+                  <Row total amountStyle={styles.tax} amount={fmtInt(bizTax)}>
                     Daň Y {yPct}
                     {NBSP}%
                   </Row>
@@ -821,7 +826,7 @@ const cardPadding = "clamp(12px, 2vi, 16px)";
 // The writing line of a fillable field, 2px below the text baseline.
 const lineIdle = `0 2px 0 ${colors["--surface-elevated"]}, 0 3px 0 ${colors["--ink-muted"]}`;
 const lineHover = `0 2px 0 ${colors["--surface-elevated"]}, 0 3px 0 ${colors["--ink"]}`;
-const lineFocus = `0 2px 0 ${colors["--surface-elevated"]}, 0 4px 0 ${colors["--accent"]}`;
+const lineFocus = `0 2px 0 ${colors["--surface-elevated"]}, 0 4px 0 ${colors["--b-blue"]}`;
 
 /** The place of an amount in a row. A very narrow card moves it to a second line. */
 const amountPlace = {
@@ -1012,6 +1017,9 @@ const styles = stylex.create({
   muted: {
     color: colors["--ink-muted"],
   },
+  tax: {
+    color: colors["--b-blue"],
+  },
   accent: {
     color: colors["--accent"],
   },
@@ -1192,7 +1200,7 @@ const styles = stylex.create({
     },
     color: {
       default: colors["--ink-muted"],
-      ":focus-visible": colors["--accent"],
+      ":focus-visible": colors["--b-blue"],
       [media.hover]: {
         ":hover": colors["--ink"],
       },
@@ -1203,7 +1211,7 @@ const styles = stylex.create({
   stepButtonOff: {
     color: {
       default: colors["--ink-muted"],
-      ":focus-visible": colors["--accent"],
+      ":focus-visible": colors["--b-blue"],
       [media.forcedColors]: "GrayText",
     },
     cursor: "not-allowed",

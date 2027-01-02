@@ -23,9 +23,7 @@ import {
   sceneAt,
   timecode,
 } from "./programme";
-import { button } from "@/styles/button";
-import { hover, link } from "@/styles/link";
-import { text } from "@/styles/text";
+import { button, hover, link, text } from "@/styles/design";
 
 type View = "poster" | "film" | "end" | "paper";
 const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];

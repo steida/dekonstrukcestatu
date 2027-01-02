@@ -21,10 +21,7 @@ import {
   PAYMENT_NOTE,
   paymentQrSvg,
 } from "@/lib/payment";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { layout, link, text, tile } from "@/styles/design";
 import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 
 const PAGE_META = getStaticPageMeta("/podpora");

@@ -82,7 +82,7 @@ Vraťte se očima k linkám mřížky, které přes tuhle stránku možná poř�
 
 A teď technický epilog pro všechny, kdo staví weby a baví je čisté CSS – zdravím Martina Michálka a čtenáře _Vzhůru dolů_. Když tenhle článek vyšel, běžel celý web na vlastním ručně psaném stylopisu, bez Tailwindu a bez CSS frameworku. Chtěl jsem si vyzkoušet, co dnes zvládne samotné CSS. Zvládne skoro všechno, jen mi za necelý měsíc nakynulo z 9 na 22 KB (brotli), z větší části kvůli [kalkulačce](/danova-reforma/implementace) a [filmu](/media/dane-na-dve-pohlednice).
 
-A protože jsem stejně vždycky věděl, že nejlepší je [StyleX](https://stylexjs.com), koncem prosince jsem do něj web přepsal. Styly teď píšu v TypeScriptu, většinou hned u komponent, a StyleX z nich při buildu vyrobí obyčejné CSS. Překlep v názvu barvy i nepoužitý styl odhalí kontrola ještě před nasazením a opakované deklarace se sloučí. Menší to CSS zatím není, má zhruba 23 KB (s pravidly `@font-face` necelých 25 KB). Ukázky kódu níže nechávám v běžném CSS, jsou to zjednodušené výňatky z [poslední ručně psané verze](https://github.com/steida/dekonstrukcestatu/blob/4348a15/app/design.css). Web dál stojí na pěti stavebních kamenech.
+A protože jsem stejně vždycky věděl, že nejlepší je [StyleX](https://stylexjs.com), koncem prosince jsem do něj web přepsal. Styly teď píšu v TypeScriptu, většinou hned u komponent, a StyleX z nich při buildu vyrobí obyčejné CSS. Překlep v názvu barvy i nepoužitý styl odhalí kontrola ještě před nasazením a opakované deklarace se sloučí. Menší to CSS zatím není, má zhruba 23 KB (s pravidly `@font-face` necelých 25 KB). Ukázky kódu níže nechávám pro čitelnost v běžném CSS – jsou to zjednodušené přepisy aktuálního [`tokens.stylex.ts`](https://github.com/steida/dekonstrukcestatu/blob/main/styles/tokens.stylex.ts), [`design.ts`](https://github.com/steida/dekonstrukcestatu/blob/main/styles/design.ts) a lokálních stylů stránek (pro srovnání zůstává v historii i [poslední ručně psaná verze](https://github.com/steida/dekonstrukcestatu/blob/4348a15/app/design.css)). Web dál stojí na pěti stavebních kamenech.
 
 ### 1. Čtyři konstanty a živá geometrická škála
 
@@ -97,38 +97,33 @@ Místo desítek ručně laděných velikostí definuji jen meze viewportu `320 �
   --ds-ratio-min: 1.15;
   --ds-ratio-max: 1.22;
 
-  /* Progresivní Utopia clamp() fallback pro starší prohlížeče */
-  --ds-step--2: clamp(0.8398rem, 0.8548rem - 0.0208vi, 0.8507rem);
-  --ds-step-0: clamp(1.125rem, 1.0769rem + 0.2404vi, 1.25rem);
-  --ds-step-4: clamp(1.9676rem, 1.6593rem + 1.5414vi, 2.7692rem);
-  --ds-step-5: clamp(2.2628rem, 1.8337rem + 2.1454vi, 3.3784rem);
+  --ds-t: 0;
+  --ds-base: calc(
+    var(--ds-base-min) + (var(--ds-base-max) - var(--ds-base-min)) * var(--ds-t)
+  );
+  --ds-ratio: calc(
+    var(--ds-ratio-min) + (var(--ds-ratio-max) - var(--ds-ratio-min)) *
+      var(--ds-t)
+  );
+
+  --ds-step--2: calc(var(--ds-base) * pow(var(--ds-ratio), -2));
+  --ds-step--1: calc(var(--ds-base) * pow(var(--ds-ratio), -1));
+  --ds-step-0: var(--ds-base);
+  --ds-step-1: calc(var(--ds-base) * pow(var(--ds-ratio), 1));
+  --ds-step-2: calc(var(--ds-base) * pow(var(--ds-ratio), 2));
+  --ds-step-3: calc(var(--ds-base) * pow(var(--ds-ratio), 3));
+  --ds-step-4: calc(var(--ds-base) * pow(var(--ds-ratio), 4));
+  --ds-step-5: calc(var(--ds-base) * pow(var(--ds-ratio), 5));
 }
 
 @supports (opacity: progress(100vi, 20rem, 72rem)) {
   :root {
     --ds-t: progress(100vi, var(--ds-min-w), var(--ds-max-w));
-    --ds-base: calc(
-      var(--ds-base-min) + (var(--ds-base-max) - var(--ds-base-min)) *
-        var(--ds-t)
-    );
-    --ds-ratio: calc(
-      var(--ds-ratio-min) + (var(--ds-ratio-max) - var(--ds-ratio-min)) *
-        var(--ds-t)
-    );
-
-    --ds-step--2: calc(var(--ds-base) * pow(var(--ds-ratio), -2));
-    --ds-step--1: calc(var(--ds-base) * pow(var(--ds-ratio), -1));
-    --ds-step-0: var(--ds-base);
-    --ds-step-1: calc(var(--ds-base) * pow(var(--ds-ratio), 1));
-    --ds-step-2: calc(var(--ds-base) * pow(var(--ds-ratio), 2));
-    --ds-step-3: calc(var(--ds-base) * pow(var(--ds-ratio), 3));
-    --ds-step-4: calc(var(--ds-base) * pow(var(--ds-ratio), 4));
-    --ds-step-5: calc(var(--ds-base) * pow(var(--ds-ratio), 5));
   }
 }
 ```
 
-Starší prohlížeče bez podpory funkce `progress()` automaticky použijí záložní hodnoty přes `clamp()` ve stylu generátoru **Utopia** – vizuálně shodný výsledek (rozdíl pod jeden pixel), jen bez živého přepočtu při úpravě konstant.
+Starší prohlížeče bez podpory funkce `progress()` dostanou jediný záložní řádek `--ds-t: 0` a celou škálu spočítají stejným vzorcem v mobilních velikostech (`18 px`, poměr `1.15`) – bez jediné duplicitní rovnice.
 
 ### 2. Celočíselný rytmus 1rlh
 

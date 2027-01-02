@@ -70,7 +70,7 @@ pnpm verify         # kompletní předcommitová kontrola (lint + format + build
 ```
 
 - `pnpm verify` je jediný příkaz před commitem i v CI: spustí `oxlint`, `oxfmt`, provede čerstvý `next build` (včetně statických Route Handlerů pro `/llms.txt`, `/llms-full.txt` a `/rss.xml` v [`lib/feeds.ts`](lib/feeds.ts) a typové kontroly) a nakonec spustí `verify:export` ([`scripts/verify-export.mjs`](scripts/verify-export.mjs)), který ověří přítomnost očekávaných souborů, neměnnost publikovaných RSS `<pubDate>` a přítomnost přesměrování v `public/_redirects` u zmizelých publikovaných URL proti produkčnímu `/rss.xml` (lokálně při výpadku sítě varuje, v CI po opakování selže), funkčnost interních odkazů, canonical/OG/Twitter metadata, vykreslení vzorců KaTeX a čistotu výsledných HTML, XML, textových i zdrojových souborů (`app/`, `content/blog/diagrams/`, `components/`, `lib/`, `styles/`). Pro rychlý re-run export checku bez nového buildu slouží `pnpm verify:export`.
-- Cílové prohlížeče (`browserslist` v [`package.json`](package.json)): Chrome/Edge 125+, Firefox 121+, Safari a iOS 17.5+. CSS spoléhá na nativní `light-dark()` a `:has()` bez náhrad, takže ve starších prohlížečích (např. iOS 16) se rozpadne barevná paleta.
+- Cílové prohlížeče: [`package.json`](package.json) definuje v `browserslist` průběžná okna posledních verzí (`last 2 chrome/edge`, `last 1 firefox`, `last 2 safari/ios_saf major`); technická spodní hranice CSS vlastností je Chrome/Edge 140+, Firefox 158+ a Safari/iOS 26+. CSS spoléhá bez náhrad na `progress()`, typované dělení v `calc()`, `light-dark()` a `:has()`, takže ve starších prohlížečích zůstává typografická škála na mobilních velikostech, nepřenáší se do SVG diagramů nebo se rozpadne barevná paleta.
 
 ## Nasazení
 

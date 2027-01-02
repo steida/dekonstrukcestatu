@@ -5,10 +5,7 @@ import { Cz } from "./Cz";
 import { ExternalLink } from "./ExternalLink";
 import { SelfHostedVideoPlayer } from "./SelfHostedVideoPlayer";
 import { videoAssetUrl, videoSubtitlePath, type VideoSpec } from "@/lib/videos";
-import { figure } from "@/styles/figure";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { text } from "@/styles/text";
+import { figure, layout, link, text } from "@/styles/design";
 import { colors, media, sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

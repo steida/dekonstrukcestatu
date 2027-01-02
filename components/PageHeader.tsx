@@ -1,8 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import { Cz } from "./Cz";
-import { layout } from "@/styles/layout";
-import { text } from "@/styles/text";
+import { layout, text } from "@/styles/design";
 import type { Styles } from "@/styles/types";
 
 /** The head of a page that is not an article, see `ArticleHeader`. */

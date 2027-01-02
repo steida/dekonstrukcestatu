@@ -2,9 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import { Cz } from "@/components/Cz";
 import { PostcardHead } from "@/components/PostcardHead";
-import { link } from "@/styles/link";
-import { postcard } from "@/styles/postcard";
-import { text } from "@/styles/text";
+import { link, postcard, text } from "@/styles/design";
 import {
   colors,
   fonts,
@@ -80,7 +78,7 @@ const styles = stylex.create({
     color: colors["--ink-faint"],
   },
   numberAccent: {
-    color: colors["--accent"],
+    color: colors["--b-blue"],
   },
   sign: {
     flexShrink: 0,
@@ -91,13 +89,14 @@ const styles = stylex.create({
     fontVariantNumeric: "tabular-nums",
   },
   chip: {
+    "--chip-height": "min(1.5rem, 0.75rlh)",
     flexShrink: 0,
     display: "inline-flex",
     alignItems: "center",
-    height: "1.5rem",
+    height: "var(--chip-height)",
     marginBlockStart: {
-      default: "calc((1rlh - 1.5rem) / 2)",
-      [supports.textBoxTrim]: "calc(1rlh - 1.5rem)",
+      default: "calc((1rlh - var(--chip-height)) / 2)",
+      [supports.textBoxTrim]: "calc(1rlh - var(--chip-height))",
     },
     paddingInline: "0.5rem",
     borderWidth: {
@@ -112,7 +111,7 @@ const styles = stylex.create({
       [media.screenForcedColors]: "CanvasText",
     },
     background: {
-      default: colors["--accent"],
+      default: colors["--b-blue"],
       [media.print]: "transparent",
     },
     color: {
@@ -124,12 +123,6 @@ const styles = stylex.create({
     lineHeight: 1,
     fontWeight: 700,
     fontVariantNumeric: "tabular-nums",
-  },
-  chipInk: {
-    background: {
-      default: colors["--ink"],
-      [media.print]: "transparent",
-    },
   },
   link: {
     textDecoration: {
@@ -155,9 +148,9 @@ const styles = stylex.create({
     borderWidth: { default: 0, [media.printOrForcedColors]: "1px" },
     borderStyle: "solid",
     borderColor: colors["--border-strong"],
-    background: colors["--accent-soft"],
+    background: colors["--surface"],
     boxShadow: {
-      default: `inset 0 0 0 1px color-mix(in srgb, ${colors["--accent"]} 40%, transparent)`,
+      default: rules["--rule-box"],
       [media.printOrForcedColors]: "none",
     },
     fontFamily: fonts["--font-mono"],
@@ -165,14 +158,6 @@ const styles = stylex.create({
     lineHeight: sizes["--v-1"],
     color: colors["--ink"],
     textBox: "trim-both cap alphabetic",
-  },
-  footMuted: {
-    background: colors["--surface"],
-    boxShadow: {
-      default: rules["--rule-box"],
-      [media.printOrForcedColors]: "none",
-    },
-    color: colors["--ink-muted"],
   },
 });
 
@@ -187,17 +172,10 @@ const Row: FC<{
   number: string;
   sign: string;
   total?: boolean;
-  /** The postcard of businesses. */
-  biz?: boolean;
-}> = ({ children, number, sign, total = false, biz = false }) => (
+}> = ({ children, number, sign, total = false }) => (
   <li {...stylex.props(styles.row, total ? styles.rowTotal : styles.rowRuled)}>
     <span {...stylex.props(styles.cell)}>
-      <span
-        {...stylex.props(
-          styles.number,
-          total && (biz ? text.strong : styles.numberAccent),
-        )}
-      >
+      <span {...stylex.props(styles.number, total && styles.numberAccent)}>
         {number}
       </span>
       <Cz>{children}</Cz>
@@ -205,7 +183,7 @@ const Row: FC<{
     <span
       {...stylex.props(
         total
-          ? [styles.chip, biz && styles.chipInk]
+          ? styles.chip
           : [styles.cell, styles.sign, sign !== "+" && text.strong],
       )}
     >
@@ -289,23 +267,19 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
             </div>
 
             <div data-grid="postcard__foot" {...stylex.props(styles.foot)}>
-              <strong {...stylex.props(text.metaAccent)}>0 %:</strong> úspory ·
-              úroky · dividendy · akcie · kryptoaktiva · vlastní bydlení ·
-              dědictví
+              <strong {...stylex.props(styles.numberAccent)}>0 %:</strong>{" "}
+              úspory · úroky · dividendy · akcie · kryptoaktiva · vlastní
+              bydlení · dědictví
             </div>
           </div>
 
           {/* Pohlednice 2 – Firmy a OSVČ */}
-          <div
-            data-grid="postcard"
-            {...stylex.props(postcard.card, postcard.cardBiz)}
-          >
+          <div data-grid="postcard" {...stylex.props(postcard.card)}>
             <div>
               <PostcardHead
                 eyebrow={<>Pohlednice 02 · Firmy a&nbsp;OSVČ</>}
                 title="Podnikání (cash flow)"
                 headingAs="h3"
-                biz
               />
 
               {isDetailed ? (
@@ -337,7 +311,7 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                     </a>
                     )
                   </Row>
-                  <Row number="5." sign="× Y %" total biz>
+                  <Row number="5." sign="× Y %" total>
                     Daň ze zbytku (stejná sazba jako na Pohlednici 1)
                   </Row>
                 </ol>
@@ -349,17 +323,14 @@ export const TwoPostcards: FC<TwoPostcardsProps> = ({
                   <Row number="2." sign="−">
                     Podnikatelské náklady, investice a mzdy
                   </Row>
-                  <Row number="3." sign="× Y %" total biz>
+                  <Row number="3." sign="× Y %" total>
                     Daň ze zbytku
                   </Row>
                 </ol>
               )}
             </div>
 
-            <div
-              data-grid="postcard__foot postcard__foot--muted"
-              {...stylex.props(styles.foot, styles.footMuted)}
-            >
+            <div data-grid="postcard__foot" {...stylex.props(styles.foot)}>
               Bez odpisových skupin · bez hotovostních vratek (karuselů) · bez
               švarcsystému
             </div>

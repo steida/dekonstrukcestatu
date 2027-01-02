@@ -13,10 +13,7 @@ import { PrevNextNav } from "./PrevNextNav";
 import { TableOfContents } from "./TableOfContents";
 import { type TaxSectionKey, TaxSubNav } from "./TaxSubNav";
 import "@/styles/katex.css";
-import { layout, ruled } from "@/styles/layout";
-import { hover, link } from "@/styles/link";
-import { prose } from "@/styles/prose";
-import { text } from "@/styles/text";
+import { hover, layout, link, prose, ruled, text } from "@/styles/design";
 import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
 

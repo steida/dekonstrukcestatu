@@ -4,8 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import { usePathname } from "next/navigation";
 import type { FC } from "react";
 import { DOPLNENI_LABEL } from "@/lib/doplneni";
-import { ruled } from "@/styles/layout";
-import { hover } from "@/styles/link";
+import { hover, ruled } from "@/styles/design";
 import { colors, fonts, media, sizes, supports } from "@/styles/tokens.stylex";
 
 // --ds-fade-l and --ds-fade-r are registered as lengths in global.css, so they animate.

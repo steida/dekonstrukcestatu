@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
-import { text } from "@/styles/text";
+import { text } from "@/styles/design";
 import type { Styles } from "@/styles/types";
 
 interface ExternalLinkProps {

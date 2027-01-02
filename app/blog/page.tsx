@@ -11,13 +11,7 @@ import {
   PITVA_PAQ_ESSAY,
 } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
-import { button } from "@/styles/button";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { meta } from "@/styles/meta";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { button, layout, link, list, meta, text, tile } from "@/styles/design";
 import { media } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

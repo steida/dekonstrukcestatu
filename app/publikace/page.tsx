@@ -12,11 +12,7 @@ import {
 } from "@/lib/documents";
 import { buildStaticPageMetadata } from "@/lib/metadata";
 import { CANONICAL_HOUSEHOLDS } from "@/lib/tax-reform-model/data";
-import { layout } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { list } from "@/styles/list";
-import { text } from "@/styles/text";
-import { tile } from "@/styles/tile";
+import { layout, link, list, text, tile } from "@/styles/design";
 
 export const metadata: Metadata = buildStaticPageMetadata(
   getStaticPageMeta("/publikace"),

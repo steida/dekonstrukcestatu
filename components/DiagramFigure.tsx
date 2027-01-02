@@ -1,9 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
+import { styleDiagramSvg } from "@/lib/diagram-styles";
 import { Cz } from "./Cz";
+import { DiagramFrame } from "./DiagramFrame";
 import { DiagramNotes } from "./DiagramNotes";
-import { figure } from "@/styles/figure";
-import { text } from "@/styles/text";
+import { figure, text } from "@/styles/design";
 
 interface DiagramFigureProps {
   id: string;
@@ -25,12 +26,9 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
   variant = "diagram",
   credit,
 }) => {
-  if (!svg.startsWith('<svg class="')) {
-    throw new Error(`Diagram ${id} must start with <svg class="...">`);
-  }
   const descId = `${id}-popis`;
   const isHero = variant === "hero";
-  const svgProps = stylex.props(figure.svg, isHero && figure.svgHero);
+  const markup = { __html: styleDiagramSvg(svg, id, isHero) };
 
   return (
     <figure
@@ -39,14 +37,15 @@ export const DiagramFigure: FC<DiagramFigureProps> = ({
       data-grid="figure"
       {...stylex.props(figure.root, isHero && figure.rootHero)}
     >
-      {/* Browsers make the frame focusable only when it scrolls (narrow screens). */}
-      <div
-        data-grid="figure__frame"
-        {...stylex.props(figure.frame, isHero && figure.frameHero)}
-        dangerouslySetInnerHTML={{
-          __html: svg.replace('<svg class="', `$&${svgProps.className} `),
-        }}
-      />
+      {isHero ? (
+        <div
+          data-grid="figure__frame"
+          {...stylex.props(figure.frame, figure.frameHero)}
+          dangerouslySetInnerHTML={markup}
+        />
+      ) : (
+        <DiagramFrame aria-label={caption} dangerouslySetInnerHTML={markup} />
+      )}
       {isHero ? (
         <p id={descId} hidden>
           {description}

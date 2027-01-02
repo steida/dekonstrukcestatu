@@ -1,9 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { Cz } from "./Cz";
-import { ruled } from "@/styles/layout";
-import { link } from "@/styles/link";
-import { text } from "@/styles/text";
+import { link, ruled, text } from "@/styles/design";
 import { sizes } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({

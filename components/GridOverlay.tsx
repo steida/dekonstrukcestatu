@@ -2,7 +2,7 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { type FC, useEffect, useState, useSyncExternalStore } from "react";
-import { layout } from "@/styles/layout";
+import { layout } from "@/styles/design";
 import { colors, fonts, media, sizes } from "@/styles/tokens.stylex";
 import "./GridOverlay.css";
 

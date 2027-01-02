@@ -1,85 +1,5 @@
 <svg class="svg-p" viewBox="0 0 1600 640" role="img" aria-label="Omyl fixního koláče versus kynoucí těsto: vlevo přerozdělování a zdanění úspor bez růstu, vpravo odložená spotřeba umožňující investice a růst celého koláče" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .svg-p {
-      font-family: var(--font-sans);
-      color: var(--ink);
-    }
-    .svg-p text {
-      font-family: var(--font-sans);
-      fill: var(--ink);
-    }
-    .svg-p .p-eyebrow-red {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      fill: var(--accent);
-    }
-    .svg-p .p-eyebrow-blue {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      fill: var(--b-blue);
-    }
-    .svg-p .p-title {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      fill: var(--ink);
-    }
-    .svg-p .p-dim-red {
-      font-family: var(--font-mono);
-      font-size: 19px;
-      font-weight: 600;
-      fill: var(--accent);
-    }
-    .svg-p .p-tag-mono {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 700;
-      fill: var(--ink);
-    }
-    .svg-p .p-label {
-      font-size: 20px;
-      font-weight: 700;
-      fill: var(--ink);
-    }
-    .svg-p .p-label-red {
-      font-size: 20px;
-      font-weight: 700;
-      fill: var(--accent);
-    }
-    .svg-p .p-label-blue {
-      font-size: 20px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-p .p-note {
-      font-size: 19px;
-      fill: var(--ink-muted);
-    }
-    .svg-p .p-ghost-lbl {
-      font-size: 18px;
-      fill: var(--ink-faint);
-    }
-    .svg-p .p-result-red {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 700;
-      fill: var(--accent);
-    }
-    .svg-p .p-result-blue {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 700;
-      fill: var(--b-blue);
-    }
-    .svg-p .p-result-text {
-      font-size: 20px;
-      fill: var(--ink-muted);
-    }
-
     @keyframes pSliceFadeA {
       0%, 22% { opacity: 0.15; }
       38%, 85% { opacity: 0.9; }
@@ -152,14 +72,14 @@
 
   <!-- LEFT PANEL: FIXED-PIE FALLACY (Krájení bez kynutí) -->
   <g>
-    <text x="28" y="42" class="p-eyebrow-red">01 · OMYL FIXNÍHO KOLÁČE</text>
-    <text x="36" y="112" class="p-title">Krájení bez kynutí</text>
+    <text x="28" y="42" data-role="eyebrow" data-tone="accent">01 · OMYL FIXNÍHO KOLÁČE</text>
+    <text x="36" y="112" data-role="title">Krájení bez kynutí</text>
 
     <!-- Fixed pie container: cx=340, cy=356, r=126 -->
     <line x1="214" y1="198" x2="466" y2="198" stroke="var(--accent)" stroke-width="1.6" />
     <line x1="214" y1="188" x2="214" y2="208" stroke="var(--accent)" stroke-width="1.6" />
     <line x1="466" y1="188" x2="466" y2="208" stroke="var(--accent)" stroke-width="1.6" />
-    <text x="340" y="182" text-anchor="middle" class="p-dim-red">POŘÁD STEJNÁ VELIKOST</text>
+    <text x="340" y="182" text-anchor="middle" data-role="eyebrow" data-tone="accent">POŘÁD STEJNÁ VELIKOST</text>
 
     <!-- Main fixed circle -->
     <circle cx="340" cy="356" r="126" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.6" />
@@ -184,23 +104,22 @@
 
     <!-- Callouts -->
     <line x1="478" y1="298" x2="524" y2="274" stroke="var(--accent)" stroke-width="1.6" />
-    <text x="534" y="272" class="p-label-red">Větší dílek,</text>
-    <text x="534" y="298" class="p-note">stejný koláč</text>
+    <text x="534" y="268" data-role="label" data-tone="accent" data-emphasis="strong">Větší dílek,</text>
+    <text x="534" y="302" data-role="label" data-tone="muted">stejný koláč</text>
 
     <line x1="478" y1="414" x2="524" y2="434" stroke="var(--ink-faint)" stroke-width="1.4" />
-    <text x="534" y="432" class="p-label">Méně na těsto</text>
-    <text x="534" y="458" class="p-note">zdanění úspor</text>
+    <text x="534" y="428" data-role="label" data-emphasis="strong">Méně na těsto</text>
+    <text x="534" y="462" data-role="label" data-tone="muted">zdanění úspor</text>
 
     <!-- Bottom summary -->
     <line x1="36" y1="556" x2="736" y2="556" stroke="var(--border)" stroke-width="1.2" />
-    <text x="36" y="594" class="p-result-red">VÝSLEDEK:</text>
-    <text x="164" y="594" class="p-result-text">Co jednomu přidáš, druhému vezmeš.</text>
+    <text x="36" y="594" data-role="point"><tspan data-mono="true" data-tone="accent">VÝSLEDEK:</tspan> Co jednomu přidáš, druhému vezmeš.</text>
   </g>
 
   <!-- RIGHT PANEL: DEFERRED CONSUMPTION = RISING DOUGH (Těsto necháš vykynout) -->
   <g>
-    <text x="796" y="42" class="p-eyebrow-blue">02 · ODLOŽENÁ SPOTŘEBA = INVESTICE</text>
-    <text x="796" y="112" class="p-title">Těsto necháš vykynout</text>
+    <text x="796" y="42" data-role="eyebrow" data-tone="blue">02 · ODLOŽENÁ SPOTŘEBA = INVESTICE</text>
+    <text x="796" y="112" data-role="title">Těsto necháš vykynout</text>
 
     <!-- STEP 1: Today (small pie r=64 at cx=868, cy=356) -->
     <g>
@@ -208,8 +127,8 @@
       <g class="p-wedge-pull">
         <path d="M 868,356 L 868,292 A 64,64 0 0,1 928.9,336.2 Z" fill="var(--b-yellow)" stroke="var(--ink)" stroke-width="2" />
       </g>
-      <text x="904" y="264" text-anchor="middle" class="p-tag-mono">ODLOŽENO</text>
-      <text x="868" y="458" text-anchor="middle" class="p-label">Dnes</text>
+      <text x="904" y="264" text-anchor="middle" data-role="eyebrow" data-tone="ink">ODLOŽENO</text>
+      <text x="868" y="458" text-anchor="middle" data-role="label" data-emphasis="strong">Úspory</text>
     </g>
 
     <!-- Flow arrow 1 to 2 -->
@@ -220,8 +139,8 @@
       <circle cx="1124" cy="356" r="90" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.2" />
       <circle cx="1124" cy="356" r="64" fill="none" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="5 4" />
       <path d="M 1124,356 L 1124,266 A 90,90 0 0,1 1209.6,328.2 Z" fill="var(--b-yellow)" fill-opacity="0.55" stroke="var(--b-blue)" stroke-width="1.6" />
-      <text x="1124" y="482" text-anchor="middle" class="p-label">Za 5 let</text>
-      <text x="1124" y="510" text-anchor="middle" class="p-note">stroje, software, firmy</text>
+      <text x="1124" y="482" text-anchor="middle" data-role="label" data-emphasis="strong">Investice</text>
+      <text x="1124" y="518" text-anchor="middle" data-role="label" data-tone="muted">stroje, software, firmy</text>
     </g>
 
     <!-- Flow arrow 2 to 3 -->
@@ -233,15 +152,14 @@
       <circle cx="1436" cy="356" r="130" fill="var(--surface-elevated)" stroke="var(--b-blue)" stroke-width="2.8" />
       <path d="M 1436,356 L 1436,226 A 130,130 0 0,1 1548.6,291 Z" fill="url(#p-hatch-blue)" stroke="var(--b-blue)" stroke-width="2.2" />
       <circle cx="1436" cy="356" r="64" fill="none" stroke="var(--ink-faint)" stroke-width="1.5" stroke-dasharray="5 4" />
-      <text x="1436" y="384" text-anchor="middle" class="p-ghost-lbl">původní</text>
+      <text x="1436" y="384" text-anchor="middle" data-role="label" data-tone="faint">původní</text>
 
-      <text x="1436" y="198" text-anchor="middle" class="p-label-blue">i menší podíl znamená víc</text>
-      <text x="1436" y="520" text-anchor="middle" class="p-label-blue">Za 15 let</text>
+      <text x="1436" y="198" text-anchor="middle" data-role="label" data-tone="blue" data-emphasis="strong">i menší podíl znamená víc</text>
+      <text x="1436" y="520" text-anchor="middle" data-role="label" data-tone="blue" data-emphasis="strong">Větší produkce</text>
     </g>
 
     <!-- Bottom summary -->
     <line x1="796" y1="556" x2="1572" y2="556" stroke="var(--border)" stroke-width="1.2" />
-    <text x="796" y="594" class="p-result-blue">VÝSLEDEK:</text>
-    <text x="924" y="594" class="p-result-text">Vyšší produktivita a mzdy – víc pro celou společnost.</text>
+    <text x="796" y="594" data-role="point"><tspan data-mono="true" data-tone="blue">VÝSLEDEK:</tspan> Vyšší produktivita a mzdy – víc pro všechny.</text>
   </g>
 </svg>

@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { czechNbsp, hyphenWordParts } from "@/lib/czech-typography";
-import { text } from "@/styles/text";
+import { text } from "@/styles/design";
 
 // Text inside these elements is kept verbatim.
 const VERBATIM = new Set([

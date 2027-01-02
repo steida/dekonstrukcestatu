@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { Cz } from "./Cz";
-import { selected } from "@/styles/button";
+import { selected } from "@/styles/design";
 import { colors, fonts, media } from "@/styles/tokens.stylex";
 import type { Styles } from "@/styles/types";
 

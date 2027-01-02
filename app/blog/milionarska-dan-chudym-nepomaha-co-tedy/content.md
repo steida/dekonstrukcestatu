@@ -98,7 +98,7 @@ Empirický výzkum ukazuje, že lidé na špičce reagují na vysoké sazby hlav
 
 ### 3. Fiskální iluze, schodky a inflace
 
-Politický slib _„zaplatí to bohatí“_ funguje jako **fiskální iluze**. Když voliči (a politici) věří, že nové výdaje uhradí hrstka milionářů, přestávají hlídat účet za stát a snáz projdou další sliby i rozpočtové schodky. Jenže tenká špička to neutáhne. Účet se nakonec stejně rozlije na všechny buď přes vyšší daně, nebo přes státní dluh. A zadlužení, které bankovní systém pod pravidly centrální banky proměňuje v nové peníze v oběhu, pak tlačí nahoru inflaci – nebo, když ji centrální banka brzdí, úrokové sazby a splátky hypoték.
+Politický slib _„zaplatí to bohatí“_ funguje jako **fiskální iluze**. Když voliči (a politici) věří, že nové výdaje uhradí hrstka milionářů, přestávají hlídat cenu státu a snáz projdou další sliby i rozpočtové schodky. Jenže tenká špička to neutáhne. Nakonec to stejně zaplatí všichni buď přes vyšší daně, nebo přes státní dluh. A zadlužení, které bankovní systém pod pravidly centrální banky proměňuje v nové peníze v oběhu, pak tlačí nahoru inflaci – nebo, když ji centrální banka brzdí, úrokové sazby a splátky hypoték.
 
 Inflace přitom působí přesně opačně než hesla o pomoci slabším. V ekonomice bez inflačních peněz by běžné věci dlouhodobě zlevňovaly, tak jako elektronika, solární panely nebo mobilní data. Inflace lidem tohle přirozené zlevňování potichu bere: nové peníze a úvěry zvedají ceny bytů a akcií v rukou majetných, zatímco rodinám, které žijí z výplaty a drží úspory na účtu, každý rok ukrajují z kupní síly (tzv. **Cantillonův efekt**).⁷
 
